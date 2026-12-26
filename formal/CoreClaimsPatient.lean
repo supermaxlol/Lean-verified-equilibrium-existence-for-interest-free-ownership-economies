@@ -9,7 +9,7 @@ import CompleteLoopPatientOwner
 /-!
 # A patient owner in the market for claims: the condition cannot be dropped
 
-Status: NEGATIVE (in progress on this branch).
+Status: NEGATIVE (PROVED).
 
 `CoreClaimsForever.claims_market` asks, for every household, that it works
 or that `β (1-δ)^(1-σ) < 1`. The header there says the condition is not
@@ -37,6 +37,29 @@ owner is infinitely bad and none is best, as in
 `CompleteLoopPatientOwner.finite_value`. There is no equilibrium of the
 kind `claims_market` gives, in any band.
 
+## Leak accounting
+
+At a node of any supposed equilibrium, with capital `K`, output `Y`,
+claims worth `v` leaving the node, and the numbers of `wear_numbers`:
+
+- PAID: the dividend `Y/100` in what claims pay, and the worker's wage
+  `(98/100 - fear) Y`, are paid out of output `Y`. The rest of what
+  claims pay, `min v (K/10)`, is the worth of the capital wear leaves,
+  paid by the buyers of claims. Compute rent and investment in compute
+  are both zero: capacity stays at least `81` and demand at most `81`,
+  so no rent is received and none is paid. The levy split is zero, so
+  the levy falls on the wage through `fear`; there is no unnamed levy
+  receipt. Work costs nothing in this economy.
+- CANCELS: what the two households eat together is what claims pay,
+  plus the worker's wage, minus `v` (`WearNums.eaten`): the worth of
+  claims carried out cancels against what claims brought in pay.
+  Capital carried out is `max v (K/10)`, never below the `K/10` wear
+  leaves, so capital is never eaten to pay claims.
+- NOWHERE: none. The owner's falling consumption is bounded by the
+  return times the claims the owner brought in, with no unnamed
+  receipt; the worker's bad-shock consumption is bounded by what
+  claims pay plus the bad-shock wage. No terminal value is used.
+
 ## Limits
 - The economy is made for the proof. Capital's share is one hundredth and
   nine tenths of capital wears out at each date. The numbers are not
@@ -52,7 +75,8 @@ open DatedJointExistence EndogenousLoopClosure CompleteLoopProduction CompleteLo
   CompleteLoopTreeInf CompleteLoopVoteTree CompleteLoopVoteTreeHouse CompleteLoopVoteMarket
   CompleteLoopVoteTreeCut CompleteLoopVoteTreeRange CompleteLoopNodeRange CompleteLoopRationed
   CompleteLoopOneOutcome CompleteLoopPatientOwner CoreClaimsTree CoreClaimsBand
-  CoreClaimsForever CoreClaimsPrice CrraGeneralSigma
+  CoreClaimsForever CoreClaimsPrice CrraGeneralSigma CompleteLoopRepairRisk
+  CompleteLoopRepairInfinite CompleteLoopTreeRangeInfinite
 open CompleteLoopTreeRangeInfinite (ich ipar_ich ich_of_par crraE crraE_eq)
 
 /-! ## The economy -/
@@ -171,13 +195,11 @@ theorem outY_wear_eq {K : ℝ} (hK : 0 < K) : outY wearP K = T1 * K ^ (1 / 99 : 
 
 theorem outY_wear_le_nine {K : ℝ} (hK : 0 < K) (hK18 : K ≤ 18) : outY wearP K ≤ 9 := by
   have h18 : outY wearP 18 ≤ 9 := by
-    rw [outY_wear_eq (by norm_num)]
-    have hT := T1_range
-    have h1 : (18 : ℝ) ^ (1 / 99 : ℝ) ≤ 9 / 8 := by
-      rw [← Real.rpow_le_rpow_iff (z := 99) (by norm_num) (by norm_num) (by norm_num),
-        ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 18)]
-      norm_num
-    nlinarith [hT.1, hT.2, Real.rpow_pos_of_pos (show (0 : ℝ) < 18 by norm_num) (1 / 99 : ℝ)]
+    rw [outY_wear_eq (by norm_num), T1_eq,
+      ← Real.rpow_le_rpow_iff (z := 99) (by positivity) (by norm_num) (by norm_num),
+      Real.mul_rpow (by positivity) (by positivity), ← Real.rpow_mul (by norm_num),
+      ← Real.rpow_mul (by norm_num)]
+    norm_num
   exact (outY_mono wearP_regular hK hK18).trans h18
 
 theorem outY_wear_ge_eight {K : ℝ} (hK : 1 ≤ K) : 8 ≤ outY wearP K := by
@@ -190,7 +212,7 @@ theorem outY_wear_ge_four {K : ℝ} (hK : 1 / 10 ≤ K) : 4 ≤ outY wearP K := 
   rw [outY_wear_eq hK0]
   have h1 : (1 / 2 : ℝ) ≤ K ^ (1 / 99 : ℝ) := by
     refine le_trans ?_ (Real.rpow_le_rpow (by norm_num) hK (by norm_num))
-    rw [← Real.rpow_le_rpow_iff (z := 99) (by norm_num) (by norm_num) (by norm_num),
+    rw [← Real.rpow_le_rpow_iff (z := 99) (by positivity) (by norm_num) (by norm_num),
       ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 1 / 10)]
     norm_num
   nlinarith [T1_range.1, Real.rpow_pos_of_pos hK0 (1 / 99 : ℝ)]
@@ -201,14 +223,15 @@ variable {c : ℝ} {z : Plan (IHist Bool)} {v : IHist Bool → ℝ} {a : Fin 2 �
 
 theorem ain_houseM_root (j : Fin 2) (p : IHist Bool → ℝ) {n : IHist Bool}
     (hn : (itree Bool).par n = none) : ain (houseM wearW c) j p n = 1 / 2 := by
-  unfold ain houseM frameM frame
-  rw [hn]
-  norm_num [wearW, wearD, wearP, patP]
+  unfold ain
+  rw [show (houseM wearW c).tr.par n = none from hn]
+  show (1 / 2 : ℝ) * 1 = 1 / 2
+  norm_num
 
 theorem ain_houseM_child (j : Fin 2) (p : IHist Bool → ℝ) (n : IHist Bool) (s : Bool) :
     ain (houseM wearW c) j p (ich n s) = p n := by
-  unfold ain houseM frameM frame
-  rw [show (wearW.full c).tr.par (ich n s) = some n from ipar_ich n s]
+  unfold ain
+  rw [show (houseM wearW c).tr.par (ich n s) = some n from ipar_ich n s]
 
 theorem ain_houseM_pos (hA : AllocF wearW c z v a) (j : Fin 2) (n : IHist Bool) :
     0 < ain (houseM wearW c) j (a j) n ∨ j = 0 := by
@@ -224,10 +247,17 @@ theorem ain_houseM_pos (hA : AllocF wearW c z v a) (j : Fin 2) (n : IHist Bool) 
       rw [ain_houseM_child] at hpos
       have hy : yM wearW c z v 1 (ich m true) = 0 := by
         unfold yM numsM
-        norm_num [wearW, wearD]
+        show (0 : ℝ) * wgN (wearW.full c) plain z (ich m true) = 0
+        ring
       rw [hy] at hpos
       have ha := (hA.limits 1 (ich m true)).1
-      nlinarith [hpos, ha]
+      have hpar := (hA.limits 1 m).1
+      by_contra hle
+      push Not at hle
+      have : a 1 m = 0 := le_antisymm hle hpar
+      rw [this] at hpos
+      simp at hpos
+      linarith
     · right
       fin_cases j
       · rfl
@@ -239,14 +269,22 @@ theorem owner_hold (hA : AllocF wearW c z v a) (n : IHist Bool) : 0 < a 1 n := b
   rw [ain_houseM_child] at hpos
   have hy : yM wearW c z v 1 (ich n false) = 0 := by
     unfold yM numsM
-    norm_num [wearW, wearD]
+    show (0 : ℝ) * wgN (wearW.full c) plain z (ich n false) = 0
+    ring
   rw [hy] at hpos
   have ha := (hA.limits 1 (ich n false)).1
-  nlinarith [hpos, ha]
+  have hpar := (hA.limits 1 n).1
+  by_contra hle
+  push Not at hle
+  have : a 1 n = 0 := le_antisymm hle hpar
+  rw [this] at hpos
+  simp at hpos
+  linarith
 
 theorem yM_one (n : IHist Bool) : yM wearW c z v 1 n = 0 := by
   unfold yM numsM
-  norm_num [wearW, wearD]
+  show (0 : ℝ) * wgN (wearW.full c) plain z n = 0
+  ring
 
 theorem v_pos (hA : AllocF wearW c z v a) (n : IHist Bool) : 0 < v n := by
   rw [hA.clear n, Fin.sum_univ_two]
@@ -266,13 +304,15 @@ theorem rM_pos (hA : AllocF wearW c z v a) (n : IHist Bool) : 0 < rM wearW c z v
   rw [yM_one] at hpos
   have ha := (hA.limits 1 n).1
   have hain := ain_one_pos hA n
-  nlinarith [hpos, ha, hain, mul_pos (show (0 : ℝ) < 1 by norm_num) hain]
+  have hprod : 0 < rM wearW c z v n * ain (houseM wearW c) 1 (a 1) n := by linarith
+  exact pos_of_mul_pos_right hprod hain.le
 
 theorem vIn_pos_wear (hA : AllocF wearW c z v a) (n : IHist Bool) :
     0 < vIn (wearW.full c) plain v n := by
   unfold vIn
   rcases hq : (wearW.full c).tr.par n with _ | m
-  · norm_num [wearW, wearD, wearP, patP]
+  · show 0 < ∑ j : Fin 2, (1 / 2 : ℝ) * 1
+    norm_num [Fin.sum_univ_two]
   · show 0 < plain m (v m)
     unfold plain
     exact v_pos hA m
@@ -291,7 +331,8 @@ theorem ain_sum (hA : AllocF wearW c z v a) (n : IHist Bool) :
   · rw [ain_houseM_root 0 _ hq, ain_houseM_root 1 _ hq]
     unfold vIn
     rw [show (wearW.full c).tr.par n = none from hq]
-    norm_num [wearW, wearD, wearP, patP]
+    show (1 : ℝ) / 2 + 1 / 2 = ∑ j : Fin 2, (1 / 2 : ℝ) * 1
+    norm_num [Fin.sum_univ_two]
   · obtain ⟨s, rfl⟩ := ich_of_par hq
     rw [ain_houseM_child, ain_houseM_child]
     unfold vIn
@@ -345,7 +386,7 @@ theorem wear_numbers (hA : AllocF wearW c z v a) (hc : c ≤ 81) {n : IHist Bool
       simp [uc, wearP, patP, JointComputeFactorChoice.unitCost]
     have hγ : wearP.γ = 1 / 100 := rfl
     rw [huc, hγ] at h1
-    have h2 : computeAt wearP 18 = outY wearP 18 := by linarith
+    have h2 : computeAt wearP 18 = outY wearP 18 := by linarith [h1]
     have h3 : wearW.prod.D 18 = computeAt wearP 18 := rfl
     rw [h3, h2]
     exact (outY_wear_le_nine (by norm_num) le_rfl).trans (by norm_num)
@@ -360,13 +401,13 @@ theorem wear_numbers (hA : AllocF wearW c z v a) (hc : c ≤ 81) {n : IHist Bool
     linarith
   have hbase : baseN (wearW.full c) z n = 0 := by
     unfold baseN
-    have h1 : (wearW.full c).cl n = c := rfl
-    have h2 : (wearW.full c).bc = 100 := rfl
-    rw [h1, h2, max_eq_left (by linarith : c - wearCap c z n ≤ 0), mul_zero]
+    show 100 * max 0 (c - (1 - 0) * wearCap c z n) = 0
+    rw [max_eq_left (by linarith : c - (1 - 0) * wearCap c z n ≤ 0), mul_zero]
   have htop : topN (wearW.full c) plain z n = 0 := by
     unfold topN
     rw [hrn]
     refine min_eq_left ?_
+    show 0 ≤ 100 * max 0 (wearW.prod.D (plain n (z n 0)) - wearCap c z n)
     positivity
   have hiN : iN (wearW.full c) plain z n = 0 := by
     unfold iN spN
@@ -376,40 +417,47 @@ theorem wear_numbers (hA : AllocF wearW c z v a) (hc : c ≤ 81) {n : IHist Bool
     unfold yN wearK wearCap at *
     refine le_antisymm (wearD_base.mreg.Y_le_top hC hK) ?_
     refine (wearD_base.top.full hK).trans ?_
-    exact wearD_base.mreg.Y_mono (wearD_base.mreg.D_pos hK) hDle hC le_rfl
+    exact wearD_base.mreg.Y_mono (wearD_base.mreg.D_pos hK) hDle hK le_rfl
   have hτ : z n 2 = 0 := by
     have h1 := hA.split_mem n
     norm_num [wearW, wearD] at h1
-    linarith [h1.1, h1.2]
+    exact h1
   have hold : oldN (wearW.full c) plain plain z v n
       = min (v n) (1 / 10 * wearK c z n) := by
     unfold oldN restN wearK
-    rw [ite_eq_left (inner_full n), ite_eq_right (by norm_num [wearW] : (wearW.full c).kap n ≠ 0)]
-    norm_num [plain, wearW, wearD, wearP]
+    rw [ite_eq_left (inner_full n),
+      ite_eq_right (by show ¬(1 : ℝ) = 0; norm_num : (wearW.full c).kap n ≠ 0)]
+    show min (v n) ((1 - 9 / 10) * wearK c z n) = min (v n) (1 / 10 * wearK c z n)
+    norm_num
   have hpay : payN (wearW.full c) plain plain z v n
       = 1 / 100 * outY wearP (wearK c z n) + min (v n) (1 / 10 * wearK c z n) := by
     unfold payN
     rw [hrn, hiN, hold, hY, hτ]
-    norm_num [wearW, wearD, wearP, patP]
+    show (1 / 100 - 0 * fear (ihl n)) * outY wearP (wearK c z n) + (0 - 0)
+        + min (v n) (1 / 10 * wearK c z n)
+      = 1 / 100 * outY wearP (wearK c z n) + min (v n) (1 / 10 * wearK c z n)
     ring
   have hwage : yM wearW c z v 0 n
       = (98 / 100 - fear (ihl n)) * outY wearP (wearK c z n) := by
     unfold yM numsM wgN
     rw [hY, hτ]
-    norm_num [wearW, wearD, wearP, patP, fixedL]
+    show 1 * ((1 - 1 / 100 - 1 / 100 - (1 - 0) * fear (ihl n)) * outY wearP (wearK c z n))
+      = (98 / 100 - fear (ihl n)) * outY wearP (wearK c z n)
     ring
   have hclear : v n = a 0 n + a 1 n := by
     rw [hA.clear n, Fin.sum_univ_two]
   have hcapital : z n 0 = max (v n) (1 / 10 * wearK c z n) := by
     rw [hA.capital n]
     unfold nextK restN wearK
-    rw [ite_eq_right (by norm_num [wearW] : (wearW.full c).kap n ≠ 0)]
-    norm_num [plain, wearW, wearD, wearP]
+    rw [ite_eq_right (by show ¬(1 : ℝ) = 0; norm_num : (wearW.full c).kap n ≠ 0)]
+    show max (v n) ((1 - 9 / 10) * wearK c z n) = max (v n) (1 / 10 * wearK c z n)
+    norm_num
   have hbuild : z n 1 = wearCap c z n := by
     rw [hA.build n]
     unfold capOut wearCap
     rw [ite_eq_left (inner_full n), hiN]
-    norm_num [wearW, wearD]
+    show (1 - 0) * wearCap c z n + 0 / 100 = wearCap c z n
+    ring
   have heaten : cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) n
         + cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 1 (a 1) n
       = payN (wearW.full c) plain plain z v n + yM wearW c z v 0 n - v n := by
@@ -419,9 +467,11 @@ theorem wear_numbers (hA : AllocF wearW c z v a) (hc : c ≤ 81) {n : IHist Bool
     have hv := vIn_pos_wear hA n
     have hr : rM wearW c z v n
         = payN (wearW.full c) plain plain z v n / vIn (wearW.full c) plain v n := rfl
-    rw [hr]
-    field_simp
-    linarith [hain, hclear]
+    have hprod : rM wearW c z v n * ain (houseM wearW c) 0 (a 0) n
+        + rM wearW c z v n * ain (houseM wearW c) 1 (a 1) n
+        = payN (wearW.full c) plain plain z v n := by
+      rw [hr, ← mul_add, hain, div_mul_cancel₀ _ hv.ne']
+    linarith [hprod, hclear]
   exact ⟨hK, hK18, hcap, hY, hpay, hwage, hclear, hcapital, hbuild, heaten⟩
 
 /-- Capital and capacity stay in bounds at every node. -/
@@ -432,12 +482,14 @@ theorem wear_bounds (hA : AllocF wearW c z v a) (hc : c ≤ 81) (n : IHist Bool)
     (fun n hn => ?_) (fun n m hn ih => ?_) n
   · have hK : wearK c z n = 1 := by
       unfold wearK kN
-      rw [hn]
-      norm_num [wearW, wearD, wearP, patP]
+      rw [show (wearW.full c).tr.par n = none from hn]
+      show (1 : ℝ) = 1
+      norm_num
     have hC : wearCap c z n = 81 := by
       unfold wearCap cap
-      rw [hn]
-      norm_num [wearW, wearD, wearP, patP, capTot]
+      rw [show (wearW.full c).tr.par n = none from hn]
+      show capTot wearP = 81
+      norm_num [capTot, wearP, patP]
     rw [hK, hC]
     norm_num
   · obtain ⟨hK, hK18, hcap⟩ := ih
@@ -466,15 +518,566 @@ theorem wear_bounds (hA : AllocF wearW c z v a) (hc : c ≤ 81) (n : IHist Bool)
       exact lt_of_lt_of_le (v_pos hA m) (le_max_left _ _)
     have hKn : wearK c z n = z m 0 := by
       unfold wearK kN
-      rw [hn]
+      rw [show (wearW.full c).tr.par n = some m from hn]
       rfl
     have hCn : wearCap c z n = wearCap c z m := by
       unfold wearCap cap
-      rw [hn, hN.buildcap]
+      rw [show (wearW.full c).tr.par n = some m from hn, hN.buildcap]
     rw [hKn, hCn]
     exact ⟨hz0pos, by linarith, hcap⟩
 
 end Numbers
+
+/-! ## Along the dates with no levy -/
+
+section Path
+
+variable {c : ℝ} {z : Plan (IHist Bool)} {v : IHist Bool → ℝ} {a : Fin 2 → IHist Bool → ℝ}
+
+theorem ain_zero_nonneg (hA : AllocF wearW c z v a) (n : IHist Bool) :
+    0 ≤ ain (houseM wearW c) 0 (a 0) n := by
+  rcases hq : (itree Bool).par n with _ | m
+  · rw [ain_houseM_root 0 _ hq]; norm_num
+  · obtain ⟨s, rfl⟩ := ich_of_par hq
+    rw [ain_houseM_child]
+    exact (hA.limits 0 m).1
+
+/-- At a date with no levy and capital at least one, all claims together are
+worth at least one. Otherwise the worker gains by buying more claims:
+`CoreClaimsPrice.save_le` at the worker, read at the bad shock. -/
+theorem v_ge_one (hA : AllocF wearW c z v a) (hc : c ≤ 81) {n : IHist Bool}
+    (hK1 : 1 ≤ wearK c z n) (hf : fear (ihl n) = 0) : 1 ≤ v n := by
+  obtain ⟨hK, hK18, hcap⟩ := wear_bounds hA hc n
+  have hN := wear_numbers hA hc hK hK18 hcap
+  obtain ⟨hKb, hKb18, hcapb⟩ := wear_bounds hA hc (ich n true)
+  have hNb := wear_numbers hA hc hKb hKb18 hcapb
+  by_contra hv1
+  push Not at hv1
+  have hv0 : 0 < v n := v_pos hA n
+  have hY8 : 8 ≤ outY wearP (wearK c z n) := outY_wear_ge_eight hK1
+  have hY9 : outY wearP (wearK c z n) ≤ 9 := outY_wear_le_nine hK hK18
+  have hYb9 : outY wearP (wearK c z (ich n true)) ≤ 9 := outY_wear_le_nine hKb hKb18
+  have hKbge : 1 / 10 ≤ wearK c z (ich n true) := by
+    have h1 : wearK c z (ich n true) = z n 0 := by
+      unfold wearK kN
+      rw [show (wearW.full c).tr.par (ich n true) = some n from ipar_ich n true]
+      rfl
+    rw [h1, hN.capital]
+    refine le_trans ?_ (le_max_right _ _)
+    linarith
+  have hYb4 : 4 ≤ outY wearP (wearK c z (ich n true)) := outY_wear_ge_four hKbge
+  -- what the worker eats now, and after a bad shock
+  have hc0 : 684 / 100 < cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) n := by
+    unfold cN
+    have hr := (rM_pos hA n).le
+    have hain := ain_zero_nonneg hA n
+    have hwage : 784 / 100 ≤ yM wearW c z v 0 n := by
+      rw [hN.wage0, hf]
+      nlinarith [hY8]
+    have ha0 : a 0 n ≤ v n := by
+      rw [hN.clear]
+      have h1 := owner_hold hA n
+      linarith
+    nlinarith [mul_nonneg hr hain, hwage, ha0, hv1]
+  have hpayb_le : payN (wearW.full c) plain plain z v (ich n true) ≤ 27 / 100 := by
+    rw [hNb.payeq]
+    have h1 : min (v (ich n true)) (1 / 10 * wearK c z (ich n true)) ≤ 18 / 100 := by
+      refine (min_le_right _ _).trans ?_
+      have h2 : wearK c z (ich n true) = z n 0 := by
+        unfold wearK kN
+        rw [show (wearW.full c).tr.par (ich n true) = some n from ipar_ich n true]
+        rfl
+      rw [h2, hN.capital]
+      have h3 : max (v n) (1 / 10 * wearK c z n) ≤ 18 / 10 :=
+        max_le (by linarith) (by linarith)
+      linarith
+    linarith
+  have hpayb_ge : 4 / 100 < payN (wearW.full c) plain plain z v (ich n true) := by
+    rw [hNb.payeq]
+    have h1 : 0 < min (v (ich n true)) (1 / 10 * wearK c z (ich n true)) :=
+      lt_min (v_pos hA _) (by linarith [hKb])
+    linarith
+  have hcbad : cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) (ich n true)
+      ≤ 36 / 100 := by
+    unfold cN
+    rw [ain_houseM_child]
+    have hwage : yM wearW c z v 0 (ich n true) ≤ 9 / 100 := by
+      rw [hNb.wage0]
+      have hfear : fear (ihl (ich n true)) = 97 / 100 := by
+        rw [ihl_ich]
+        rfl
+      rw [hfear]
+      nlinarith [hYb9, outY_pos wearP_regular hKb]
+    have ha0 : a 0 n ≤ v n := by
+      rw [hN.clear]
+      have h1 := owner_hold hA n
+      linarith
+    have hrpay : rM wearW c z v (ich n true) * a 0 n ≤ 27 / 100 := by
+      have hr : rM wearW c z v (ich n true)
+          = payN (wearW.full c) plain plain z v (ich n true) / v n := by
+        unfold rM numsM vIn
+        rw [show (wearW.full c).tr.par (ich n true) = some n from ipar_ich n true]
+        rfl
+      rw [hr, div_mul_eq_mul_div, div_le_iff₀ hv0]
+      nlinarith [hpayb_le, ha0, pay_pos hA (ich n true), hv0, hv1,
+        (hA.limits 0 n).1]
+    have ha := (hA.limits 0 (ich n true)).1
+    linarith
+  have hcbad0 : 0 < cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) (ich n true) :=
+    hA.pos 0 _
+  have hrbad : 4 / 100 < rM wearW c z v (ich n true) := by
+    have hr : rM wearW c z v (ich n true)
+        = payN (wearW.full c) plain plain z v (ich n true) / v n := by
+      unfold rM numsM vIn
+      rw [show (wearW.full c).tr.par (ich n true) = some n from ipar_ich n true]
+      rfl
+    rw [hr, lt_div_iff₀ hv0]
+    nlinarith [hpayb_ge, hv1, pay_pos hA (ich n true)]
+  -- the worker's slope at buying more claims
+  have hsave := save_le hA (W := wearW) (c := c) (z := z) (v := v) (a := a)
+    (fun j => by norm_num [wearW, wearD])
+    (fun j => by norm_num [wearW, wearD, wearP, patP]) 0 n
+  rw [Fintype.sum_bool] at hsave
+  have hpr : 0 < wearW.pr n := wearW_ok.pr_pos n
+  have hprtrue : wearW.pr (ich n true) = wearW.pr n / 4 := by
+    show histProb cutP (ihl (ich n true)) = histProb cutP (ihl n) / 4
+    rw [ihl_ich]
+    show cutP (ihl n) true * histProb cutP (ihl n) = _
+    norm_num [cutP]
+    ring
+  have hterm0 : 0 ≤ wearW.P.β 0 * wearW.pr (ich n false)
+      * (cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) (ich n false)
+          ^ (-wearW.σ 0) * rM wearW c z v (ich n false)) := by
+    refine mul_nonneg (mul_nonneg ?_ (wearW_ok.pr_pos _).le) ?_
+    · norm_num [wearW, wearD, wearP, patP]
+    · exact mul_nonneg (Real.rpow_nonneg (hA.pos 0 _).le _) (rM_pos hA _).le
+  have hbad := le_trans (le_add_of_nonneg_left hterm0) hsave
+  have hβ : wearW.P.β 0 = 9 / 10 := rfl
+  have hσ : wearW.σ 0 = 2 := rfl
+  rw [hβ, hσ, hprtrue] at hbad
+  have hcbad2 : cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) (ich n true)
+        ^ (-(2 : ℝ))
+      = (cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) (ich n true) ^ 2)⁻¹ := by
+    rw [Real.rpow_neg hcbad0.le, Real.rpow_natCast]
+    norm_num
+  have hc02 : cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) n ^ (-(2 : ℝ))
+      = (cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) n ^ 2)⁻¹ := by
+    rw [Real.rpow_neg (hA.pos 0 n).le, Real.rpow_natCast]
+    norm_num
+  rw [hcbad2, hc02] at hbad
+  have hL : (69 : ℝ) / 1000
+      ≤ 9 / 10 * (wearW.pr n / 4)
+        * ((cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) (ich n true) ^ 2)⁻¹
+          * rM wearW c z v (ich n true)) / wearW.pr n := by
+    rw [div_le_iff₀ hpr]
+    have h1 : (36 / 100 : ℝ) ^ 2
+        ≤ 9 / 10 * (1 / 4) * rM wearW c z v (ich n true) / (69 / 1000) := by
+      rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 69 / 1000)]
+      nlinarith [hrbad]
+    have h2 : (cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) (ich n true) ^ 2)⁻¹
+        ≥ (36 / 100 : ℝ) ^ 2 ⁻¹ :=
+      inv_anti₀ (by positivity) (pow_le_pow_left₀ hcbad0.le hcbad 2)
+    nlinarith [h1, h2, hpr, hrbad, hcbad0,
+      inv_pos.mpr (pow_pos hcbad0 2)]
+  have hR : wearW.pr n
+        * (cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) n ^ 2)⁻¹
+        / wearW.pr n ≤ 22 / 1000 := by
+    rw [mul_div_cancel_left₀ _ hpr.ne']
+    rw [inv_le_iff_one_le_mul₀ (pow_pos (hA.pos 0 n) 2)]
+    nlinarith [hc0, hA.pos 0 n]
+  have hbad' := (div_le_div_of_nonneg_right hbad hpr.le)
+  rw [mul_div_assoc] at hbad'
+  linarith [hL, hR, hbad']
+
+/-- Capital and the worth of claims stay at least one along the dates with
+no levy. -/
+theorem wear_path (hA : AllocF wearW c z v a) (hc : c ≤ 81) (t : ℕ) :
+    1 ≤ wearK c z (again false t) ∧ 1 ≤ v (again false t) := by
+  induction t with
+  | zero =>
+    have hK : wearK c z (again false 0) = 1 := by
+      unfold wearK kN again
+      norm_num [wearW, wearD, wearP, patP]
+    refine ⟨by rw [hK], v_ge_one hA hc (by rw [hK]) ?_⟩
+    show fear (ihl (again false 0)) = 0
+    rw [ihl_again]
+    rfl
+  | succ t ih =>
+    obtain ⟨hK1, hv1⟩ := ih
+    obtain ⟨hK, hK18, hcap⟩ := wear_bounds hA hc (again false t)
+    have hN := wear_numbers hA hc hK hK18 hcap
+    have hKchild : 1 ≤ wearK c z (again false (t + 1)) := by
+      show 1 ≤ wearK c z (ich (again false t) false)
+      have h1 : wearK c z (ich (again false t) false) = z (again false t) 0 := by
+        unfold wearK kN
+        rw [show (wearW.full c).tr.par (ich (again false t) false) = some (again false t)
+          from ipar_ich _ _]
+        rfl
+      rw [h1, hN.capital]
+      exact hv1.trans (le_max_left _ _)
+    refine ⟨hKchild, v_ge_one hA hc hKchild ?_⟩
+    show fear (ihl (again false (t + 1))) = 0
+    rw [ihl_again]
+    cases t <;> rfl
+
+/-- The owner's claims, and what the owner eats, fall by a factor of at most
+`27/100` at each date with no levy. -/
+theorem wear_decay (hA : AllocF wearW c z v a) (hc : c ≤ 81) (t : ℕ) :
+    a 1 (again false t) ≤ 10 * (27 / 100) ^ t
+      ∧ cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 1 (a 1) (again false t)
+        ≤ 10 * (27 / 100) ^ t := by
+  induction t with
+  | zero =>
+    obtain ⟨hK, hK18, hcap⟩ := wear_bounds hA hc (again false 0)
+    have hN := wear_numbers hA hc hK hK18 hcap
+    have hK1 : wearK c z (again false 0) = 1 := by
+      unfold wearK kN again
+      norm_num [wearW, wearD, wearP, patP]
+    have hY9 : outY wearP (wearK c z (again false 0)) ≤ 9 :=
+      outY_wear_le_nine hK hK18
+    have hpay : payN (wearW.full c) plain plain z v (again false 0) ≤ 19 / 100 := by
+      rw [hN.payeq, hK1]
+      have h1 : min (v (again false 0)) (1 / 10 * (1 : ℝ)) ≤ 1 / 10 := min_le_right _ _
+      linarith
+    have hwage : yM wearW c z v 0 (again false 0) ≤ 882 / 100 := by
+      rw [hN.wage0]
+      have hf : fear (ihl (again false 0)) = 0 := by
+        rw [ihl_again]; rfl
+      rw [hf]
+      nlinarith [hY9, outY_pos wearP_regular hK]
+    have hsum := hN.eaten
+    have hc0 := (hA.pos 0 (again false 0)).le
+    have hc1 := (hA.pos 1 (again false 0)).le
+    have hv0 := (v_pos hA (again false 0)).le
+    have ha1 : a 1 (again false 0) ≤ v (again false 0) := by
+      rw [hN.clear]
+      have h1 := (hA.limits 0 (again false 0)).1
+      linarith
+    constructor <;> simp only [pow_zero, mul_one] <;> linarith
+  | succ t ih =>
+    obtain ⟨ha_t, -⟩ := ih
+    set n := again false t with hn
+    obtain ⟨hK1, hv1⟩ := wear_path hA hc t
+    obtain ⟨hK, hK18, hcap⟩ := wear_bounds hA hc n
+    have hN := wear_numbers hA hc hK hK18 hcap
+    obtain ⟨hKb, hKb18, hcapb⟩ := wear_bounds hA hc (ich n false)
+    have hNb := wear_numbers hA hc hKb hKb18 hcapb
+    have hYb9 : outY wearP (wearK c z (ich n false)) ≤ 9 :=
+      outY_wear_le_nine hKb hKb18
+    have hKchild : wearK c z (ich n false) = max (v n) (1 / 10 * wearK c z n) := by
+      have h1 : wearK c z (ich n false) = z n 0 := by
+        unfold wearK kN
+        rw [show (wearW.full c).tr.par (ich n false) = some n from ipar_ich n false]
+        rfl
+      rw [h1, hN.capital]
+    have hr_le : rM wearW c z v (ich n false) ≤ 27 / 100 := by
+      have hr : rM wearW c z v (ich n false)
+          = payN (wearW.full c) plain plain z v (ich n false) / v n := by
+        unfold rM numsM vIn
+        rw [show (wearW.full c).tr.par (ich n false) = some n from ipar_ich n false]
+        rfl
+      rw [hr, div_le_iff₀ (v_pos hA n)]
+      rw [hNb.payeq]
+      have h1 : min (v (ich n false)) (1 / 10 * wearK c z (ich n false))
+          ≤ 1 / 10 * max (v n) (1 / 10 * wearK c z n) := by
+        refine (min_le_right _ _).trans ?_
+        rw [hKchild]
+      have h2 : 9 / 100 + 1 / 10 * max (v n) (1 / 10 * wearK c z n)
+          ≤ 27 / 100 * v n := by
+        rcases le_total (v n) (1 / 10 * wearK c z n) with hle | hle
+        · rw [max_eq_right hle]
+          nlinarith [hv1, hK18]
+        · rw [max_eq_left hle]
+          nlinarith [hv1]
+      linarith
+    have hchild : cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 1 (a 1) (ich n false)
+        = rM wearW c z v (ich n false) * a 1 n - a 1 (ich n false) := by
+      unfold cN
+      rw [ain_houseM_child, yM_one]
+      ring
+    have ha_pos : 0 < a 1 n := owner_hold hA n
+    have hAchild : a 1 (ich n false) ≤ 27 / 100 * a 1 n := by
+      have hcpos := (hA.pos 1 (ich n false)).le
+      nlinarith [hchild, hr_le, ha_pos, hcpos, rM_pos hA (ich n false)]
+    have hcchild : cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 1 (a 1) (ich n false)
+        ≤ 27 / 100 * a 1 n := by
+      have ha := (hA.limits 1 (ich n false)).1
+      nlinarith [hchild, hr_le, ha_pos, ha, rM_pos hA (ich n false)]
+    have hpow : (27 / 100 : ℝ) ^ (t + 1) = 27 / 100 * (27 / 100) ^ t := by
+      rw [pow_succ]; ring
+    constructor
+    · show a 1 (ich n false) ≤ 10 * (27 / 100) ^ (t + 1)
+      rw [hpow]
+      nlinarith [hAchild, ha_t, ha_pos]
+    · show cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 1 (a 1) (ich n false)
+          ≤ 10 * (27 / 100) ^ (t + 1)
+      rw [hpow]
+      nlinarith [hcchild, ha_t, ha_pos]
+
+end Path
+
+/-! ## The owner's best plan has finite value, and the contradiction -/
+
+section Finite
+
+variable {c : ℝ} {z : Plan (IHist Bool)} {v : IHist Bool → ℝ} {a : Fin 2 → IHist Bool → ℝ}
+
+open Filter in
+/-- The owner's best plan in the market for claims has finite value. The
+plan that holds a fixed share more claims everywhere eats a fixed share
+more at every date after the first, and half as much at the first date;
+the best plan is at least as good, which bounds the value of the best
+plan. The argument of `CompleteLoopPatientOwner.finite_value`, read in
+the market for claims. -/
+theorem wear_finite (hA : AllocF wearW c z v a) :
+    ∃ B, ∀ᶠ N in atTop,
+      dsum N (fun n => (houseM wearW c).π 1 n
+        * cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 1 (a 1) n ^ (1 - 2)) ≤ B := by
+  set E := houseM wearW c with hE
+  set Rr := rM wearW c z v with hRr
+  set Yy := yM wearW c z v with hYy
+  set C := cN E Rr Yy 1 (a 1) with hC
+  set σ := wearW.σ 1 with hσd
+  have hσ : 1 < σ := by norm_num [hσd, wearW, wearD]
+  have hs : 0 < σ - 1 := by linarith
+  let r0 : IHist Bool := ⟨0, Fin.elim0⟩
+  have hr0 : (itree Bool).par r0 = none := rfl
+  have ha0 : 0 < a 1 r0 := owner_hold hA r0
+  have hc0 : 0 < C r0 := hA.pos 1 r0
+  have hy : ∀ n, Yy 1 n = 0 := fun n => yM_one n
+  set η := C r0 / (2 * a 1 r0) with hη
+  have hη0 : 0 < η := by rw [hη]; positivity
+  set p : IHist Bool → ℝ := fun n => (1 + η) * a 1 n with hp
+  have hroot : ∀ n : IHist Bool, (itree Bool).par n = none → n = r0 := fun n hn => by
+    obtain ⟨t, g⟩ := n
+    have ht : t = 0 := (itree Bool).rank_root _ hn
+    subst ht
+    exact congrArg _ (funext fun i => i.elim0)
+  have c1 : cN E Rr Yy 1 p r0 = C r0 / 2 := by
+    rw [hC]; unfold cN
+    rw [ain_houseM_root 1 p hr0, ain_houseM_root 1 (a 1) hr0]
+    have e : η * a 1 r0 = C r0 / 2 := by rw [hη]; field_simp
+    show Rr r0 * (1 / 2) + Yy 1 r0 - (1 + η) * a 1 r0
+        = (Rr r0 * (1 / 2) + Yy 1 r0 - a 1 r0) / 2
+    have e2 : C r0 = Rr r0 * (1 / 2) + Yy 1 r0 - a 1 r0 := by
+      rw [hC]; unfold cN; rw [ain_houseM_root 1 (a 1) hr0]
+    linarith [e, e2]
+  have c2 : ∀ n, n ≠ r0 → cN E Rr Yy 1 p n = (1 + η) * C n := fun n hn => by
+    rcases hq : (itree Bool).par n with _ | m
+    · exact absurd (hroot n hq) hn
+    · obtain ⟨s, rfl⟩ := ich_of_par hq
+      rw [hC]; unfold cN
+      rw [ain_houseM_child, ain_houseM_child, hy]
+      show Rr (ich m s) * ((1 + η) * a 1 m) + 0 - (1 + η) * a 1 (ich m s)
+          = (1 + η) * (Rr (ich m s) * a 1 m + Yy 1 (ich m s) - a 1 (ich m s))
+      rw [hy]
+      ring
+  have hpos : ∀ n, 0 < cN E Rr Yy 1 p n := fun n => by
+    by_cases hn : n = r0
+    · rw [hn, c1]; linarith
+    · rw [c2 n hn]; exact mul_pos (by linarith) (hA.pos 1 n)
+  have hlim : Limits E 1 p := fun n =>
+    ⟨mul_nonneg (by linarith) (hA.limits 1 n).1,
+      fun h0 => by
+        have h1 : E.κ 1 n = 1 := rfl
+        rw [h1] at h0
+        norm_num at h0⟩
+  have hcr : ∀ x, crraUtility σ x = 1 / (σ - 1) - x ^ (1 - σ) / (σ - 1) := fun x => by
+    unfold crraUtility
+    rw [← neg_div_neg_eq, neg_sub, neg_sub, ← sub_div]
+  set θ := (1 + η) ^ (1 - σ) with hθ
+  have hθ1 : θ < 1 := Real.rpow_lt_one_of_one_lt_of_neg (by linarith) (by linarith)
+  set D := fun n => E.π 1 n * C n ^ (1 - σ) with hD
+  set R := E.π 1 r0 * ((C r0 / 2) ^ (1 - σ) - θ * C r0 ^ (1 - σ)) with hR
+  have hval : ∀ (f : IHist Bool → ℝ) (hf : ∀ n, 0 < cN E Rr Yy 1 f n) (N : ℕ),
+      valN (atM wearW c z v (yM wearW c z v)) 0 1 f N
+        = dsum N fun n => E.π 1 n * crraUtility σ (cN E Rr Yy 1 f n) := by
+    intro f hf N
+    refine dsum_congr fun n _ => ?_
+    show E.π 1 n * crraE σ (cN E Rr Yy 1 f n) = _
+    rw [crraE_eq (hf n)]
+  refine ⟨(R + (σ - 1)) / (1 - θ), ?_⟩
+  filter_upwards [hA.best 1 p hlim hpos 1 one_pos, eventually_gt_atTop 0] with N h1 hN
+  rw [hval p hpos N, hval (a 1) (fun n => hA.pos 1 n) N] at h1
+  rw [le_div_iff₀ (by linarith)]
+  have hd := dsum_one (n := r0) hN (fun n => E.π 1 n
+      * cN E Rr Yy 1 p n ^ (1 - σ) + -θ * D n) fun n hn => by
+    show _ * cN E Rr Yy 1 p n ^ (1 - σ) + _ = 0
+    rw [c2 n hn, Real.mul_rpow (by linarith) (hA.pos 1 n).le, hD]; ring
+  rw [CompleteLoopTreeGain.dsum_add, dsum_cmul] at hd
+  have e1 : ∀ q : IHist Bool → ℝ, dsum N (fun n => E.π 1 n * crraUtility σ (q n))
+      = 1 / (σ - 1) * dsum N (fun n => E.π 1 n)
+        + -(1 / (σ - 1)) * dsum N fun n => E.π 1 n * q n ^ (1 - σ) := fun q => by
+    rw [← dsum_cmul, ← dsum_cmul, ← CompleteLoopTreeGain.dsum_add]
+    exact dsum_congr fun n _ => by rw [hcr]; ring
+  rw [e1, e1] at h1
+  have h2 := mul_le_mul_of_nonneg_left h1 hs.le
+  have e2 : (σ - 1) * (1 / (σ - 1)) = 1 := by field_simp
+  set X := dsum N fun n => E.π 1 n * cN E Rr Yy 1 p n ^ (1 - σ)
+  set Q := dsum N fun n => E.π 1 n
+  have e3 : dsum N D ≤ X + (σ - 1) := by
+    have e4 : (σ - 1) * (1 / (σ - 1) * Q + -(1 / (σ - 1)) * X) = Q - X := by
+      linear_combination (Q - X) * e2
+    have e5 : (σ - 1) * (1 / (σ - 1) * Q + -(1 / (σ - 1)) * dsum N D + 1)
+        = Q - dsum N D + (σ - 1) := by
+      linear_combination (Q - dsum N D) * e2
+    have h3 : (σ - 1) * (1 / (σ - 1) * Q + -(1 / (σ - 1)) * X)
+      ≤ (σ - 1) * (1 / (σ - 1) * Q + -(1 / (σ - 1)) * dsum N D + 1) := h2
+    rw [e4, e5] at h3; linarith
+  have e6 : X + -θ * dsum N D = R := by
+    rw [hd, c1, hR, hD]; ring
+  show dsum N (fun n => E.π 1 n * C n ^ (1 - 2 : ℝ)) * (1 - θ) ≤ R + (σ - 1)
+  have hσ2 : σ = 2 := rfl
+  rw [← hσ2]
+  show dsum N D * (1 - θ) ≤ R + (σ - 1)
+  linarith
+
+end Finite
+
+/-- **NEGATIVE (PROVED).** The condition in `CoreClaimsForever.claims_market`
+that an owner who does no work meets `β (1-δ)^(1-σ) < 1` cannot be
+dropped. In `wearW` the worker works and the owner does not, the owner's
+number is `9`, every other hypothesis of `claims_market` holds, and no
+tuple of the kind `claims_market` returns exists: no banded equilibrium
+of the market for claims with the stated bands. -/
+theorem claims_patient_NEGATIVE :
+    VoteBase wearW.toVData (97 / 100)
+      ∧ InfOK wearW (97 / 100) 0
+      ∧ 0 < wearW.ℓ 0
+      ∧ wearW.ℓ 1 = 0
+      ∧ wearW.P.β 1 * (1 - wearW.P.δ) ^ (1 - wearW.σ 1) = 9
+      ∧ ¬ ∃ m0 M v0 vt c ch, ∃ z : Plan (IHist Bool), ∃ v : IHist Bool → ℝ,
+          ∃ a : Fin 2 → IHist Bool → ℝ,
+          0 < m0 ∧ 0 < v0 ∧ 0 < c ∧ VoteEqF wearW c z v a
+            ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M)
+            ∧ (∀ n, v0 ≤ v n ∧ v n ≤ vt)
+            ∧ (∀ n, c ≤ z n 1 ∧ z n 1 ≤ ch)
+            ∧ VHypT (wearW.full c) (97 / 100) M ch (fun _ => m0)
+            ∧ z ∈ ZBox (wearW.full c) (max vt M) ch := by
+  refine ⟨wearW_base, wearW_ok, by norm_num [wearW, wearD], by norm_num [wearW, wearD],
+    wear_fails, ?_⟩
+  rintro ⟨m0, M, v0, vt, c, ch, z, v, a, hm0, hv0, hc0, heq, hzband, hvband, hcband,
+    hhyp, hbox⟩
+  have hA : AllocF wearW c z v a := heq.toAllocF
+  -- the capacity floor is at most the capacity there is
+  have hc81 : c ≤ 81 := by
+    have hroot : again false 0 = (⟨0, Fin.elim0⟩ : IHist Bool) := rfl
+    have hfloor := hhyp.floor_rent (n := again false 0) (C := 81) (K := 1)
+      (by
+        show cFl (wearW.full c) (again false 0) ≤ 81
+        unfold cFl
+        rw [hroot]
+        norm_num [wearW, wearD, wearP, patP, capTot])
+      (by
+        have h1 := hhyp.le_ch
+        norm_num [wearW, wearD, wearP, patP, capTot] at h1 ⊢
+        linarith)
+      (by
+        show kFl (wearW.full c) (fun _ => m0) (again false 0) ≤ 1
+        unfold kFl
+        rw [hroot]
+        norm_num [wearW, wearD, wearP, patP])
+      (by
+        have h1 := hhyp.K0_le
+        norm_num [wearW, wearD, wearP, patP] at h1 ⊢
+        linarith)
+    have hrn : wearW.prod.rn 81 1 ≤ 0 := by
+      have hnn := wearD_base.mreg.rn_nonneg (show (0 : ℝ) < 81 by norm_num) one_pos
+      refine le_antisymm ?_ hnn
+      by_contra hlt
+      push Not at hlt
+      have h1 := (wearD_base.mreg.rn_pos_iff (show (0 : ℝ) < 81 by norm_num) one_pos).mp hlt
+      have hD1 : wearW.prod.D 1 ≤ 9 := by
+        have h2 := CompleteLoopComputeRent.share_demand wearP_regular one_pos
+        have huc : uc wearP = 1 / 100 := by
+          simp [uc, wearP, patP, JointComputeFactorChoice.unitCost]
+        have hγ : wearP.γ = 1 / 100 := rfl
+        rw [huc, hγ] at h2
+        have h3 : wearW.prod.D 1 = computeAt wearP 1 := rfl
+        have h4 : computeAt wearP 1 = outY wearP 1 := by linarith [h2]
+        rw [h3, h4]
+        exact outY_wear_le_nine one_pos (by norm_num)
+      linarith
+    have hcl : (wearW.full c).cl (again false 0) = c := rfl
+    have hbc : (wearW.full c).bc = 100 := rfl
+    have hdc : (wearW.full c).dc = 0 := rfl
+    rw [hcl, hbc, hdc] at hfloor
+    nlinarith [hfloor, hrn]
+  -- finite value against the fall along the dates with no levy
+  obtain ⟨B, hB⟩ := wear_finite hA
+  obtain ⟨t, ht⟩ := pow_unbounded_of_one_lt (10 * (B + 1)) (show (1 : ℝ) < 5 / 2 by norm_num)
+  obtain ⟨N, hNbound, hNt⟩ := (hB.and (eventually_gt_atTop t)).exists
+  set f : IHist Bool → ℝ := fun n => (houseM wearW c).π 1 n
+    * cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 1 (a 1) n ^ (1 - 2) with hfdef
+  have hfnonneg : ∀ n, 0 ≤ f n := by
+    intro n
+    rw [hfdef]
+    refine mul_nonneg ?_ (Real.rpow_nonneg (hA.pos 1 n).le _)
+    show 0 ≤ wearW.P.β 1 ^ n.1 * wearW.pr n
+    positivity
+  have hterm : B + 1 ≤ f (again false t) := by
+    have hπ : (houseM wearW c).π 1 (again false t) = (27 / 40) ^ t := by
+      show wearW.P.β 1 ^ (again false t).1 * wearW.pr (again false t) = (27 / 40) ^ t
+      have hβ : wearW.P.β 1 = 9 / 10 := rfl
+      have hrank : (again false t).1 = t := by
+        induction t with
+        | zero => rfl
+        | succ t ih => show (ich (again false t) false).1 = t + 1; simp [ich, ih]
+      have hpr : wearW.pr (again false t) = (3 / 4) ^ t := by
+        show histProb cutP (ihl (again false t)) = (3 / 4) ^ t
+        rw [ihl_again]
+        induction t with
+        | zero => rfl
+        | succ t ih =>
+          show histProb cutP (false :: List.replicate t false) = (3 / 4) ^ (t + 1)
+          show cutP (List.replicate t false) false
+              * histProb cutP (List.replicate t false) = (3 / 4) ^ (t + 1)
+          rw [ih]
+          norm_num [cutP, pow_succ]
+          ring
+      rw [hβ, hrank, hpr, ← mul_pow]
+      norm_num
+    have hcdecay := (wear_decay hA hc81 t).2
+    have hcpos := hA.pos 1 (again false t)
+    rw [hfdef]
+    show (houseM wearW c).π 1 (again false t)
+        * cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 1 (a 1) (again false t)
+          ^ (1 - 2 : ℝ) ≥ B + 1
+    rw [hπ, show (1 - 2 : ℝ) = -1 by norm_num,
+      Real.rpow_neg hcpos.le, Real.rpow_one]
+    have h1 : (27 / 40 : ℝ) ^ t * (cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v)
+          1 (a 1) (again false t))⁻¹
+        ≥ (5 / 2) ^ t / 10 := by
+      rw [ge_iff_le, div_le_iff₀ (by norm_num : (0 : ℝ) < 10)]
+      have h2 : (cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 1 (a 1)
+            (again false t))⁻¹ ≥ (10 * (27 / 100) ^ t)⁻¹ :=
+        inv_anti₀ hcpos hcdecay
+      have h3 : (27 / 40 : ℝ) ^ t * (10 * (27 / 100) ^ t)⁻¹ * 10 = (5 / 2) ^ t := by
+        field_simp
+        rw [← div_pow]
+        norm_num
+      nlinarith [h2, h3, pow_pos (show (0 : ℝ) < 27 / 40 by norm_num) t,
+        inv_pos.mpr (mul_pos (by norm_num : (0 : ℝ) < 10)
+          (pow_pos (show (0 : ℝ) < 27 / 100 by norm_num) t))]
+    linarith [h1, ht]
+  have hdsum : f (again false t) ≤ dsum N f := by
+    have h1 : f (again false t) ≤ dsum (t + 1) f := by
+      rw [dsum_eq]
+      refine le_trans ?_ (single_le_sum (fun s _ => ?_) (mem_range.mpr (Nat.lt_succ_self t)))
+      · show f (again false t) ≤ dat t f
+        unfold dat
+        obtain ⟨s, g⟩ := again false t
+        have hs : s = t := by
+          have h2 : (again false t).1 = t := by
+            induction t with
+            | zero => rfl
+            | succ t ih => show (ich (again false t) false).1 = t + 1; simp [ich, ih]
+          exact h2
+        subst hs
+        exact single_le_sum (fun g _ => hfnonneg ⟨t, g⟩) (mem_univ g)
+      · exact Finset.sum_nonneg fun g _ => hfnonneg ⟨s, g⟩
+    exact h1.trans (dsum_mono hfnonneg (by omega : t + 1 ≤ N))
+  linarith [hterm, hdsum, hNbound]
 
 end CoreClaimsPatient
 
