@@ -691,7 +691,555 @@ theorem debt_level {K w : ℝ} (hK : 0 ≤ K) (hw : 0 < w) :
   simp only at this
   linarith
 
+/-- What the worker holds in claims. It owes `D` at the first date. After the
+good shock it owes `D - 12w/125`, after the bad shock `D + 12w/125`, and then
+the same at every later date in that branch. -/
+def debtClaims (w D : ℝ) (n : IHist Bool) : ℝ :=
+  if n.1 = 0 then -D else if good n then 12 * w / 125 - D else -12 * w / 125 - D
+
+/-- Claims plans of the two households. They sum to `K` at every node. -/
+def shockClaims (K w D : ℝ) (j : Fin 2) (n : IHist Bool) : ℝ :=
+  if j = 1 then debtClaims w D n else K - debtClaims w D n
+
+/-- Borrower limits. The worker's limit is exactly what it owes, node by node.
+The lender may not borrow. -/
+def shockLimits (w D : ℝ) (j : Fin 2) (n : IHist Bool) : ℝ :=
+  if j = 1 then -debtClaims w D n else 0
+
+/-- **Witness: somebody owes at a fixed interest, with real shocks (PROVED).**
+Yearly numbers. Patience differs, `24/25` against `47/50`. The worker earns a
+quarter of all wages at the first date, `2/5` after the bad shock and `3/5`
+after the good shock at the second date, and a half from then on. The return
+on claims is `25/24` at every node, known one date ahead. At the fixed price
+`24/25` the worker owes at every node and is at its borrower limit there, with
+a safe unit worth no more than the price to it. The lender lends at every node
+and a safe unit is worth exactly the price to it. This is a vote equilibrium
+with no last date. The votes are quiet. A return that differs by shock is not
+shown, and remains OPEN. -/
+theorem fixed_shocks_witness :
+    ∃ (K q c w D : ℝ) (z : Plan (IHist Bool)) (a d s : Fin 2 → IHist Bool → ℝ),
+      0 < K ∧ 0 < w ∧ 6 * w / 25 ≤ D ∧ D ≤ 241 * w / 1000 ∧
+      VoteBase (shockW K q).toVData (1 / 50) ∧ InfOK (shockW K q) (1 / 50) 0 ∧
+      (shockW K q).P.β 0 = 24 / 25 ∧ (shockW K q).P.β 1 = 47 / 50 ∧
+      VoteEqX (shockW K q) s c (fun _ => 24 / 25) z a d ∧
+      (∀ n, d 1 n < 0 ∧ 0 < d 0 n) ∧
+      (∀ n t, (shockW K q).r c z (ich n t) = 25 / 24) ∧
+      (shockW K q).y c z 1 (ich ⟨0, Fin.elim0⟩ false) = 2 / 5 * w ∧
+      (shockW K q).y c z 1 (ich ⟨0, Fin.elim0⟩ true) = 3 / 5 * w ∧
+      (∀ n, worthX (shockW K q) c (fun _ => 24 / 25) z a d 0 n = 24 / 25) ∧
+      ∀ n, worthX (shockW K q) c (fun _ => 24 / 25) z a d 1 n ≤ 24 / 25
+        ∧ (24 / 25) * d 1 n = -s 1 n := by
+  obtain ⟨K, q, hK, hq, hDcap, hR⟩ := rest_level
+  have hb := shockW_base hK hq
+  have ho := shockW_ok K q
+  have hcq : capTot (shockW K q).P = q := by show ∑ _j : Fin 1, q = q; simp
+  set w : ℝ := 61 / 100 * (fixedL (shockP K q)).Y q K with hw_def
+  have hw : 0 < w := by
+    refine mul_pos (by norm_num) ?_
+    exact hb.mreg.Y_pos (by rw [← hcq]; exact capTot_pos hb.reg) hK
+  obtain ⟨D, hD1, hD2, hDeq⟩ := debt_level hK.le hw
+  set z : Plan (IHist Bool) := stillB K (capTot (shockW K q).P) with hz_def
+  obtain ⟨eK, er, ey, eco, eiv⟩ := shock_facts hK hq hDcap hR
+  set p : Fin 2 → IHist Bool → ℝ := shockClaims K w D with hp_def
+  set s : Fin 2 → IHist Bool → ℝ := shockLimits w D with hs_def
+  have hp1 : ∀ n, p 1 n = debtClaims w D n := fun n => rfl
+  have hp0 : ∀ n, p 0 n = K - debtClaims w D n := fun n => rfl
+  have hs1 : ∀ n, s 1 n = -debtClaims w D n := fun n => rfl
+  have hs0 : ∀ n, s 0 n = 0 := fun n => rfl
+  have hdebt_neg : ∀ n, debtClaims w D n < 0 := by
+    intro n
+    unfold debtClaims
+    split_ifs <;> linarith
+  have hdebt_low : ∀ n, -D - 12 * w / 125 ≤ debtClaims w D n := by
+    intro n
+    unfold debtClaims
+    split_ifs <;> linarith
+  have hβ0 : (shockW K q).P.β 0 = 24 / 25 := rfl
+  have hβ1 : (shockW K q).P.β 1 = 47 / 50 := rfl
+  -- meals in claims
+  have hcons1 : ∀ n, cN ((shockW K q).house q) ((shockW K q).r q z) ((shockW K q).y q z)
+        1 (p 1) n
+      = if n.1 = 0 then w / 4 + D
+        else if good n then 63 * w / 125 - D / 24 else 62 * w / 125 - D / 24 := by
+    intro n
+    rcases Nat.eq_zero_or_pos n.1 with h0 | h0
+    · have hain : ain ((shockW K q).house q) 1 (p 1) n = 0 := by
+        unfold ain
+        rw [show ((shockW K q).house q).tr.par n = (itree Bool).par n from rfl]
+        have hp : (itree Bool).par n = none := by
+          obtain ⟨t, v⟩ := n
+          cases t with
+          | zero => rfl
+          | succ t => simp at h0
+        rw [hp]
+        rfl
+      unfold cN
+      rw [er, ey, hain, hp1]
+      unfold shockLab debtClaims
+      rw [if_pos h0, if_pos h0]
+      norm_num
+      ring
+    · obtain ⟨m, t, rfl⟩ := exists_ich h0
+      have hain : ain ((shockW K q).house q) 1 (p 1) (ich m t) = p 1 m := by
+        unfold ain
+        rw [show ((shockW K q).house q).tr.par (ich m t) = (itree Bool).par (ich m t)
+          from rfl, ipar_ich]
+      unfold cN
+      rw [er, ey, hain, hp1, hp1]
+      by_cases hm : m.1 = 0
+      · have hn : (ich m t).1 = 1 := by show m.1 + 1 = 1; omega
+        unfold shockLab debtClaims
+        rw [if_neg (by omega : (ich m t).1 ≠ 0), if_pos hn, good_ich, if_pos hm,
+          if_pos hm, if_neg (by omega : (ich m t).1 ≠ 0)]
+        cases t <;> norm_num <;> ring
+      · have hn0 : (ich m t).1 ≠ 0 := by show m.1 + 1 ≠ 0; omega
+        have hn1 : (ich m t).1 ≠ 1 := by show m.1 + 1 ≠ 1; omega
+        unfold shockLab debtClaims
+        rw [if_neg hn0, if_neg hn1, good_ich, if_neg hm, if_neg hm, if_neg hn0]
+        split_ifs <;> ring
+  have hcons0 : ∀ n, cN ((shockW K q).house q) ((shockW K q).r q z) ((shockW K q).y q z)
+        0 (p 0) n
+      = if n.1 = 0 then K / 24 + 3 * w / 4 - D
+        else if good n then K / 24 + 62 * w / 125 + D / 24
+        else K / 24 + 63 * w / 125 + D / 24 := by
+    intro n
+    rcases Nat.eq_zero_or_pos n.1 with h0 | h0
+    · have hain : ain ((shockW K q).house q) 0 (p 0) n = K := by
+        unfold ain
+        rw [show ((shockW K q).house q).tr.par n = (itree Bool).par n from rfl]
+        have hp : (itree Bool).par n = none := by
+          obtain ⟨t, v⟩ := n
+          cases t with
+          | zero => rfl
+          | succ t => simp at h0
+        rw [hp]
+        show (shockW K q).x0 0 * K = K
+        norm_num [shockW]
+      unfold cN
+      rw [er, ey, hain, hp0]
+      unfold shockLab debtClaims
+      rw [if_pos h0, if_pos h0]
+      norm_num
+      ring
+    · obtain ⟨m, t, rfl⟩ := exists_ich h0
+      have hain : ain ((shockW K q).house q) 0 (p 0) (ich m t) = p 0 m := by
+        unfold ain
+        rw [show ((shockW K q).house q).tr.par (ich m t) = (itree Bool).par (ich m t)
+          from rfl, ipar_ich]
+      unfold cN
+      rw [er, ey, hain, hp0, hp0]
+      by_cases hm : m.1 = 0
+      · have hn : (ich m t).1 = 1 := by show m.1 + 1 = 1; omega
+        unfold shockLab debtClaims
+        rw [if_neg (by omega : (ich m t).1 ≠ 0), if_pos hn, good_ich, if_pos hm,
+          if_pos hm, if_neg (by omega : (ich m t).1 ≠ 0)]
+        cases t <;> norm_num <;> ring
+      · have hn0 : (ich m t).1 ≠ 0 := by show m.1 + 1 ≠ 0; omega
+        have hn1 : (ich m t).1 ≠ 1 := by show m.1 + 1 ≠ 1; omega
+        unfold shockLab debtClaims
+        rw [if_neg hn0, if_neg hn1, good_ich, if_neg hm, if_neg hm, if_neg hn0]
+        split_ifs <;> ring
+  have hpos : ∀ j n, 0 < cN ((shockW K q).house q) ((shockW K q).r q z)
+      ((shockW K q).y q z) j (p j) n := by
+    intro j n
+    fin_cases j
+    · rw [hcons0]
+      split_ifs <;> linarith
+    · rw [hcons1]
+      split_ifs <;> linarith
+  -- marginal utility weights in claims
+  have hmuC : ∀ j n, muC (shockW K q) q z p j n
+      = (shockW K q).P.β j ^ n.1 * (1 / 2) ^ n.1
+        * cN ((shockW K q).house q) ((shockW K q).r q z) ((shockW K q).y q z) j (p j) n
+          ^ (-2 : ℝ) := by
+    intro j n
+    unfold muC
+    rfl
+  have hmu_pos : ∀ j n, 0 < muC (shockW K q) q z p j n := by
+    intro j n
+    rw [hmuC]
+    refine mul_pos (mul_pos (pow_pos ?_ _) (by positivity))
+      (Real.rpow_pos_of_pos (hpos j n) _)
+    fin_cases j
+    · rw [hβ0]; norm_num
+    · rw [hβ1]; norm_num
+  have hcons_child : ∀ j n t, n.1 ≠ 0 →
+      cN ((shockW K q).house q) ((shockW K q).r q z) ((shockW K q).y q z) j (p j) (ich n t)
+        = cN ((shockW K q).house q) ((shockW K q).r q z) ((shockW K q).y q z) j (p j) n := by
+    intro j n t hn
+    fin_cases j
+    · rw [hcons0, hcons0, if_neg hn, if_neg (by show n.1 + 1 ≠ 0; omega),
+        good_ich, if_neg hn]
+    · rw [hcons1, hcons1, if_neg hn, if_neg (by show n.1 + 1 ≠ 0; omega),
+        good_ich, if_neg hn]
+  have hsum_child : ∀ j n, n.1 ≠ 0 →
+      (∑ t, muC (shockW K q) q z p j (ich n t))
+        = (shockW K q).P.β j * muC (shockW K q) q z p j n := by
+    intro j n hn
+    rw [Fintype.sum_bool, hmuC, hmuC, hmuC, hcons_child j n false hn,
+      hcons_child j n true hn]
+    show (shockW K q).P.β j ^ (n.1 + 1) * (1 / 2) ^ (n.1 + 1) * _ 
+        + (shockW K q).P.β j ^ (n.1 + 1) * (1 / 2) ^ (n.1 + 1) * _
+      = (shockW K q).P.β j * ((shockW K q).P.β j ^ n.1 * (1 / 2) ^ n.1 * _)
+    rw [pow_succ, pow_succ]
+    ring
+  -- the Euler bracket, at the root and after it
+  have hbracket : ∀ j n,
+      25 / 24 * (∑ t, muC (shockW K q) q z p j (ich n t)) - muC (shockW K q) q z p j n ≤ 0
+      ∧ (j = 0 → 25 / 24 * (∑ t, muC (shockW K q) q z p j (ich n t))
+          - muC (shockW K q) q z p j n = 0) := by
+    intro j n
+    by_cases hn : n.1 = 0
+    · -- root: children are the two branches
+      have hroot : ∀ j, muC (shockW K q) q z p j n
+          = cN ((shockW K q).house q) ((shockW K q).r q z) ((shockW K q).y q z) j (p j) n
+            ^ (-2 : ℝ) := by
+        intro j
+        rw [hmuC, hn]
+        simp
+      have hchild : ∀ j (t : Bool), muC (shockW K q) q z p j (ich n t)
+          = (shockW K q).P.β j / 2
+            * cN ((shockW K q).house q) ((shockW K q).r q z) ((shockW K q).y q z) j (p j)
+                (ich n t) ^ (-2 : ℝ) := by
+        intro j t
+        rw [hmuC]
+        show (shockW K q).P.β j ^ (n.1 + 1) * (1 / 2) ^ (n.1 + 1) * _ = _
+        rw [hn]
+        norm_num
+        ring
+      have hcn : ∀ t : Bool, (ich n t).1 ≠ 0 ∧ good (ich n t) = t := fun t =>
+        ⟨by show n.1 + 1 ≠ 0; omega, by rw [good_ich, if_pos hn]⟩
+      fin_cases j
+      · have hcroot : cN ((shockW K q).house q) ((shockW K q).r q z) ((shockW K q).y q z)
+            0 (p 0) n = K / 24 + 3 * w / 4 - D := by rw [hcons0, if_pos hn]
+        have hcbad : cN ((shockW K q).house q) ((shockW K q).r q z) ((shockW K q).y q z)
+            0 (p 0) (ich n false) = K / 24 + 63 * w / 125 + D / 24 := by
+          rw [hcons0, if_neg (hcn false).1, if_neg (by rw [(hcn false).2]; simp)]
+        have hcgood : cN ((shockW K q).house q) ((shockW K q).r q z) ((shockW K q).y q z)
+            0 (p 0) (ich n true) = K / 24 + 62 * w / 125 + D / 24 := by
+          rw [hcons0, if_neg (hcn true).1, if_pos (by rw [(hcn true).2])]
+        have heq : 25 / 24 * (∑ t, muC (shockW K q) q z p 0 (ich n t))
+            - muC (shockW K q) q z p 0 n = 0 := by
+          rw [Fintype.sum_bool, hchild, hchild, hroot, hcroot, hcbad, hcgood, hβ0]
+          have e1 : ∀ x : ℝ, x ^ (-2 : ℝ) = 1 / x ^ 2 := fun x => by
+            rw [show (-2 : ℝ) = -((2 : ℕ) : ℝ) by norm_num, Real.rpow_neg (by positivity),
+              Real.rpow_natCast]
+            simp [one_div]
+          rw [e1, e1, e1]
+          linarith [hDeq]
+        exact ⟨heq.le, fun _ => heq⟩
+      · have hcroot : cN ((shockW K q).house q) ((shockW K q).r q z) ((shockW K q).y q z)
+            1 (p 1) n = w / 4 + D := by rw [hcons1, if_pos hn]
+        have hcbad : cN ((shockW K q).house q) ((shockW K q).r q z) ((shockW K q).y q z)
+            1 (p 1) (ich n false) = 62 * w / 125 - D / 24 := by
+          rw [hcons1, if_neg (hcn false).1, if_neg (by rw [(hcn false).2]; simp)]
+        have hcgood : cN ((shockW K q).house q) ((shockW K q).r q z) ((shockW K q).y q z)
+            1 (p 1) (ich n true) = 63 * w / 125 - D / 24 := by
+          rw [hcons1, if_neg (hcn true).1, if_pos (by rw [(hcn true).2])]
+        refine ⟨?_, fun h => absurd h (by norm_num)⟩
+        rw [Fintype.sum_bool, hchild, hchild, hroot, hcroot, hcbad, hcgood, hβ1]
+        have e1 : ∀ x : ℝ, 0 < x → x ^ (-2 : ℝ) = 1 / x ^ 2 := fun x _ => by
+          rw [show (-2 : ℝ) = -((2 : ℕ) : ℝ) by norm_num, Real.rpow_neg (by positivity),
+            Real.rpow_natCast]
+          simp [one_div]
+        have hbad_pos : 0 < 62 * w / 125 - D / 24 := by linarith
+        have hgood_pos : 0 < 63 * w / 125 - D / 24 := by linarith
+        have hroot_pos : 0 < w / 4 + D := by linarith
+        rw [e1 _ hbad_pos, e1 _ hgood_pos, e1 _ hroot_pos]
+        have hbad_low : 11663 * w / 24000 ≤ 62 * w / 125 - D / 24 := by linarith
+        have hgood_low : 11855 * w / 24000 ≤ 63 * w / 125 - D / 24 := by linarith
+        have hroot_high : w / 4 + D ≤ 491 * w / 1000 := by linarith
+        have h1 : 1 / (62 * w / 125 - D / 24) ^ 2 ≤ 1 / (11663 * w / 24000) ^ 2 :=
+          one_div_le_one_div_of_le (by positivity)
+            (pow_le_pow_left₀ (by positivity) hbad_low 2)
+        have h2 : 1 / (63 * w / 125 - D / 24) ^ 2 ≤ 1 / (11855 * w / 24000) ^ 2 :=
+          one_div_le_one_div_of_le (by positivity)
+            (pow_le_pow_left₀ (by positivity) hgood_low 2)
+        have h3 : 1 / (491 * w / 1000) ^ 2 ≤ 1 / (w / 4 + D) ^ 2 :=
+          one_div_le_one_div_of_le (by positivity)
+            (pow_le_pow_left₀ hroot_pos hroot_high 2)
+        have hnum : (25 / 24) * (47 / 50 / 2 * ((24000 / 11663) ^ 2 + (24000 / 11855) ^ 2))
+            ≤ (1000 / 491) ^ 2 := by norm_num
+        have hscale : (25 / 24) * (47 / 50 / 2
+              * (1 / (11663 * w / 24000) ^ 2 + 1 / (11855 * w / 24000) ^ 2))
+            ≤ 1 / (491 * w / 1000) ^ 2 := by
+          have hw' : w ≠ 0 := hw.ne'
+          have eL : (25 / 24) * (47 / 50 / 2
+                * (1 / (11663 * w / 24000) ^ 2 + 1 / (11855 * w / 24000) ^ 2))
+              = ((25 / 24) * (47 / 100)
+                * ((24000 / 11663) ^ 2 + (24000 / 11855) ^ 2)) / w ^ 2 := by
+            field_simp
+            ring
+          have eR : 1 / (491 * w / 1000) ^ 2 = (1000 / 491) ^ 2 / w ^ 2 := by
+            field_simp
+            ring
+          rw [eL, eR]
+          gcongr
+          linarith [hnum]
+        linarith [h1, h2, h3, hscale]
+    · rw [hsum_child j n hn]
+      fin_cases j
+      · have heq : 25 / 24 * ((shockW K q).P.β 0 * muC (shockW K q) q z p 0 n)
+            - muC (shockW K q) q z p 0 n = 0 := by rw [hβ0]; ring
+        exact ⟨heq.le, fun _ => heq⟩
+      · refine ⟨?_, fun h => absurd h (by norm_num)⟩
+        rw [hβ1]
+        have := hmu_pos 1 n
+        linarith
+  -- terminal term
+  have hterm : ∀ j, Tendsto (fun N => dat N fun n => muC (shockW K q) q z p j n
+      * (p j n + s j n)) atTop (𝓝 0) := by
+    intro j
+    fin_cases j
+    · -- lender: meals are at least `49w/100`, claims at most `K + D + 12w/125`
+      set C : ℝ := (49 * w / 100) ^ (-2 : ℝ) * (K + D + 12 * w / 125) with hC_def
+      have hC : 0 ≤ C := by
+        refine mul_nonneg (Real.rpow_nonneg (by positivity) _) (by linarith)
+      refine squeeze_zero (fun N => ?_) (fun N => ?_)
+        (by simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one
+          (by norm_num : (0 : ℝ) ≤ 24 / 25) (by norm_num)).mul_const C)
+      · unfold dat
+        refine sum_nonneg fun h _ => mul_nonneg (hmu_pos 0 ⟨N, h⟩).le ?_
+        rw [hp0, hs0]
+        have := hdebt_neg ⟨N, h⟩
+        linarith
+      · have hbound : ∀ h : Fin N → Bool,
+            muC (shockW K q) q z p 0 ⟨N, h⟩ * (p 0 ⟨N, h⟩ + s 0 ⟨N, h⟩)
+              ≤ (24 / 25) ^ N * C * (1 / 2) ^ N := by
+          intro h
+          have hc_low : 49 * w / 100
+              ≤ cN ((shockW K q).house q) ((shockW K q).r q z) ((shockW K q).y q z)
+                  0 (p 0) ⟨N, h⟩ := by
+            rw [hcons0]
+            split_ifs <;> linarith
+          have hmu_le : muC (shockW K q) q z p 0 ⟨N, h⟩
+              ≤ (24 / 25) ^ N * (1 / 2) ^ N * (49 * w / 100) ^ (-2 : ℝ) := by
+            rw [hmuC, hβ0]
+            refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+            exact Real.rpow_le_rpow_of_nonpos (by positivity) hc_low (by norm_num)
+          have hp_le : p 0 ⟨N, h⟩ + s 0 ⟨N, h⟩ ≤ K + D + 12 * w / 125 := by
+            rw [hp0, hs0]
+            have := hdebt_low ⟨N, h⟩
+            linarith
+          have hp_nonneg : 0 ≤ p 0 ⟨N, h⟩ + s 0 ⟨N, h⟩ := by
+            rw [hp0, hs0]
+            have := hdebt_neg ⟨N, h⟩
+            linarith
+          calc muC (shockW K q) q z p 0 ⟨N, h⟩ * (p 0 ⟨N, h⟩ + s 0 ⟨N, h⟩)
+              ≤ ((24 / 25) ^ N * (1 / 2) ^ N * (49 * w / 100) ^ (-2 : ℝ))
+                * (K + D + 12 * w / 125) :=
+                mul_le_mul hmu_le hp_le hp_nonneg (by positivity)
+            _ = (24 / 25) ^ N * C * (1 / 2) ^ N := by rw [hC_def]; ring
+        unfold dat
+        calc (∑ h : Fin N → Bool, muC (shockW K q) q z p 0 ⟨N, h⟩
+              * (p 0 ⟨N, h⟩ + s 0 ⟨N, h⟩))
+            ≤ ∑ _h : Fin N → Bool, (24 / 25) ^ N * C * (1 / 2) ^ N :=
+              sum_le_sum fun h _ => hbound h
+          _ = (24 / 25) ^ N * C := by
+              rw [sum_const, card_univ]
+              simp [Fintype.card_fun, Fintype.card_bool, nsmul_eq_mul, ← mul_pow]
+    · have : (fun N => dat N fun n => muC (shockW K q) q z p 1 n * (p 1 n + s 1 n))
+          = fun _ => 0 := by
+        funext N
+        unfold dat
+        refine sum_eq_zero fun h _ => ?_
+        rw [hp1, hs1]
+        simp
+      rw [this]
+      exact tendsto_const_nhds
+  -- allocation in claims
+  have hAllocF : AllocF (shockW K q) s q z p where
+    limits := by
+      intro j n
+      refine ⟨?_, fun hκ => absurd hκ one_ne_zero⟩
+      fin_cases j
+      · show 0 ≤ p 0 n + s 0 n
+        rw [hp0, hs0]
+        have := hdebt_neg n
+        linarith
+      · show 0 ≤ p 1 n + s 1 n
+        rw [hp1, hs1]
+        simp
+    pos := hpos
+    best := by
+      refine claims_best_of_euler hb ho er hpos (fun j n b hbnd => ?_) hterm
+      rcases hbracket j n with ⟨h1, h2⟩
+      fin_cases j
+      · rw [h2 rfl]
+        simp
+      · refine mul_nonpos_of_nonpos_of_nonneg h1 ?_
+        rw [hp1, hs1] at hbnd ⊢
+        linarith
+    clear := by
+      intro n
+      show z n 0 = ∑ j, p j n
+      rw [Fin.sum_univ_two, hp0, hp1]
+      show K = (K - debtClaims w D n) + debtClaims w D n
+      ring
+    build := by
+      intro n
+      show z n 1 = capOut ((shockW K q).full q) plain z n
+      rw [eco n]
+      rfl
+    split_mem := by
+      intro n
+      show z n 2 ∈ Set.Icc ((shockW K q).lo n) ((shockW K q).hi n)
+      exact ⟨le_rfl, le_rfl⟩
+    share_mem := by
+      intro n
+      show z n 3 ∈ Set.Icc (0 : ℝ) 1
+      exact ⟨le_rfl, zero_le_one⟩
+  -- fixed loans, by `claims_to_fixed`
+  set d : Fin 2 → IHist Bool → ℝ :=
+    fun j n => 25 / 24 * (p j n - keepClaims p j n) with hd_def
+  have hs_nonneg : ∀ j n, 0 ≤ s j n := by
+    intro j n
+    fin_cases j
+    · rw [hs0]
+    · rw [hs1]
+      have := hdebt_neg n
+      linarith
+  have hsafe : Safe (shockW K q) s q (fun _ => 1 / (25 / 24)) z := by
+    intro j n t
+    rw [ey]
+    fin_cases j
+    · rw [hs0]
+      simp only [zero_div]
+      refine mul_nonneg ?_ hw.le
+      unfold shockLab
+      split_ifs <;> norm_num
+    · rw [hs1]
+      have hlab : 2 / 5 ≤ shockLab 1 (ich n t) := by
+        unfold shockLab
+        by_cases hn : n.1 = 0
+        · have h1 : (ich n t).1 = 1 := by show n.1 + 1 = 1; omega
+          rw [if_neg (by omega : (ich n t).1 ≠ 0), if_pos h1, good_ich, if_pos hn]
+          cases t <;> norm_num
+        · rw [if_neg (by show n.1 + 1 ≠ 0; omega),
+            if_neg (by show n.1 + 1 ≠ 1; omega)]
+          norm_num
+      have hdebt : -debtClaims w D n ≤ D + 12 * w / 125 := by
+        have := hdebt_low n
+        linarith
+      have h1 : (-debtClaims w D n) / (1 / (25 / 24)) ≤ 2 / 5 * w := by
+        rw [div_div_eq_mul_div, div_one]
+        linarith [hdebt, hw, hD2]
+      exact h1.trans (mul_le_mul_of_nonneg_right hlab hw.le)
+  have hAllocX : AllocX (shockW K q) s q (fun _ => 24 / 25) z (keepClaims p) d := by
+    have h1 := claims_to_fixed (rr := fun _ => 25 / 24) hAllocF hs_nonneg
+      (fun _ => rfl) (fun n => hK) (fun n t => er (ich n t))
+      (fun _ => by norm_num) hsafe
+    have hprice : (fun _ : IHist Bool => 1 / (25 / 24 : ℝ)) = fun _ => 24 / 25 := by
+      funext n
+      norm_num
+    rw [hprice] at h1
+    exact h1
+  have hVote : VoteEqX (shockW K q) s q (fun _ => 24 / 25) z (keepClaims p) d := by
+    refine quiet_votes hb (fun n => hK) hAllocX (fun n τ hτ => ?_)
+      (fun n θ _ => eiv (keepClaims p) n θ)
+    have hτ' : τ = z n 2 := le_antisymm hτ.2 hτ.1
+    funext i m
+    unfold ySplit VInf.y
+    rw [hτ', sub_self, zero_mul, zero_mul, ite_self, add_zero]
+  -- claims held, loans, and worths
+  have hkeep1 : ∀ n, keepClaims p 1 n = 0 := by
+    intro n
+    unfold keepClaims
+    rw [hp1, max_eq_left (hdebt_neg n).le, mul_zero]
+  have hkeep0 : ∀ n, keepClaims p 0 n = K := by
+    intro n
+    unfold keepClaims lentPart
+    rw [Fin.sum_univ_two, Fin.sum_univ_two, hp0, hp1,
+      max_eq_left (show -(K - debtClaims w D n) ≤ 0 by
+        have := hdebt_neg n; linarith),
+      max_eq_right (show (0 : ℝ) ≤ -debtClaims w D n by
+        have := hdebt_neg n; linarith),
+      max_eq_right (show (0 : ℝ) ≤ K - debtClaims w D n by
+        have := hdebt_neg n; linarith),
+      max_eq_left (hdebt_neg n).le]
+    have hne : K - debtClaims w D n ≠ 0 := by
+      have := hdebt_neg n
+      positivity
+    field_simp
+    ring
+  have hd1 : ∀ n, d 1 n = 25 / 24 * debtClaims w D n := by
+    intro n
+    show 25 / 24 * (p 1 n - keepClaims p 1 n) = _
+    rw [hp1, hkeep1, sub_zero]
+  have hd0 : ∀ n, d 0 n = 25 / 24 * (-debtClaims w D n) := by
+    intro n
+    show 25 / 24 * (p 0 n - keepClaims p 0 n) = _
+    rw [hp0, hkeep0]
+    ring
+  have hcd : ∀ j n, cN ((shockW K q).house q) ((shockW K q).r q z)
+        (yF (fun _ => 24 / 25) d ((shockW K q).y q z)) j (keepClaims p j) n
+      = cN ((shockW K q).house q) ((shockW K q).r q z) ((shockW K q).y q z) j (p j) n := by
+    intro j n
+    have h1 := eats_same ((shockW K q).house q) rfl (rr := fun _ => 25 / 24)
+      (fun n t => er (ich n t)) (fun _ => by norm_num) ((shockW K q).y q z)
+      (keepClaims p j) d j n
+    have hprice : (fun _ : IHist Bool => 1 / (25 / 24 : ℝ)) = fun _ => 24 / 25 := by
+      funext n
+      norm_num
+    rw [hprice] at h1
+    rw [h1]
+    congr 1
+    funext m
+    show keepClaims p j m + 1 / (25 / 24) * d j m = p j m
+    show keepClaims p j m + 1 / (25 / 24)
+        * (25 / 24 * (p j m - keepClaims p j m)) = p j m
+    field_simp
+    ring
+  have hmuX : ∀ j n, muX (shockW K q) q (fun _ => 24 / 25) z (keepClaims p) d j n
+      = muC (shockW K q) q z p j n := by
+    intro j n
+    unfold muX muC
+    rw [hcd]
+  have hworth : ∀ j n, worthX (shockW K q) q (fun _ => 24 / 25) z (keepClaims p) d j n
+      = (∑ t, muC (shockW K q) q z p j (ich n t)) / muC (shockW K q) q z p j n := by
+    intro j n
+    unfold worthX
+    rw [hmuX]
+    congr 1
+    exact sum_congr rfl fun t _ => hmuX j (ich n t)
+  refine ⟨K, q, q, w, D, z, keepClaims p, d, s, hK, hw, hD1, hD2, hb, ho, hβ0, hβ1,
+    hVote, fun n => ⟨?_, ?_⟩, fun n t => er (ich n t), ?_, ?_, fun n => ?_, fun n => ⟨?_, ?_⟩⟩
+  · rw [hd1]
+    have := hdebt_neg n
+    positivity
+  · rw [hd0]
+    have := hdebt_neg n
+    positivity
+  · rw [ey]
+    show shockLab 1 (ich ⟨0, Fin.elim0⟩ false) * w = 2 / 5 * w
+    unfold shockLab
+    norm_num [good_ich]
+  · rw [ey]
+    show shockLab 1 (ich ⟨0, Fin.elim0⟩ true) * w = 3 / 5 * w
+    unfold shockLab
+    norm_num [good_ich]
+  · rw [hworth, div_eq_iff (hmu_pos 0 n).ne']
+    have h1 := (hbracket 0 n).2 rfl
+    linarith
+  · rw [hworth, div_le_iff₀ (hmu_pos 1 n)]
+    have h1 := (hbracket 1 n).1
+    linarith
+  · rw [hd1, hs1]
+    ring
+
+
+
 end Witness
 
+
+#print axioms CompleteLoopFixedLoanShocks.trade_supports_alloc
+#print axioms CompleteLoopFixedLoanShocks.trade_supports_quiet
+#print axioms CompleteLoopFixedLoanShocks.worthX_zero
+#print axioms CompleteLoopFixedLoanShocks.limit_zero_no_trade
+#print axioms CompleteLoopFixedLoanShocks.return_differ_NEGATIVE
+#print axioms CompleteLoopFixedLoanShocks.claims_best_of_euler
+#print axioms CompleteLoopFixedLoanShocks.shock_facts
+#print axioms CompleteLoopFixedLoanShocks.debt_level
+#print axioms CompleteLoopFixedLoanShocks.fixed_shocks_witness
 
 end CompleteLoopFixedLoanShocks
