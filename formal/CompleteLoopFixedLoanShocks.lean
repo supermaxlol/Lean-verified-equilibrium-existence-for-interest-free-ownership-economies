@@ -111,6 +111,23 @@ This file does the following.
   price (`worth_eq_of_not_at_limit`), and the repeated-shocks witness
   meets both halves at every node
   (`worth_dispersion_sharp_witness`).
+- `worth_condition_of_best`: the worth condition of the support theorems
+  is necessary, derived from best plans and not given. Moving one loan a
+  little at an open node (`loanPerturb`, `worth_slope_nonpos_of_best`)
+  changes the meals at that node and its children and nowhere else, and
+  the slope of that finite sum against `AllocX.best` gives
+  `worthX ≤ q` for every household (`worth_le_of_best`) and
+  `worthX = q` off the borrower limit
+  (`worth_eq_of_best_of_not_at_limit`). So in any allocation a lender
+  with a nonnegative limit values a safe unit at exactly the price and a
+  borrower at no more (`worth_dispersion_of_alloc`,
+  `owe_worth_necessary`), and where somebody lends the price is the
+  maximum worth over all households (`price_eq_sup_worth_of_lend`, met
+  in the repeated-shocks witness,
+  `price_eq_sup_worth_sharp_witness`). Necessary and sufficient now
+  agree on the worth condition. They do not yet meet overall: finding
+  the allocation, price, bracket and blocker data from primitives alone
+  remains OPEN below.
 - `fixed_differing_return_witness`: yearly numbers on the `Bool` tree in which the
   return on claims differs between the two shocks and somebody still owes at a fixed
   interest. The levy is `0` after the good shock at the second date, `1/50` after the
@@ -203,6 +220,11 @@ This file does the following.
   nonnegative in `worth_dispersion_of_support`. A lender can then meet
   the at-limit half of the worth condition with worth below the price,
   so that conclusion really uses the nonnegative limit.
+- `worth_eq_drop_not_at_limit_NEGATIVE`: drop only that the household is
+  off its borrower limit in `worth_eq_of_best_of_not_at_limit`. A loan
+  at the limit with worth strictly below the price then meets the worth
+  condition through its at-limit half, so that half cannot be
+  strengthened to equality. Arithmetic boundary, not an economy.
 
 ## Where every quantity is paid for
 
@@ -273,15 +295,27 @@ This file does the following.
   at most the borrower pay at every shock, by safety and the limit.
   PAID, by wages at that shock. A due above pay at some shock, paid by
   a new loan or by nobody, is NOWHERE in this file.
+- In `worth_slope_nonpos_of_best` the moved loan is a rival plan of one
+  household at the given price, not a new allocation. Moving it by
+  `δ * t` at a node pays `q n * (δ * t)` more goods at that node and
+  receives `δ * t` more at the child node that occurs, whichever shock
+  comes. PAID at the node, received at that child. No meal, claim or
+  loan in force changes, and no counterparty is created: the slope only
+  weighs those two dated changes at marginal utility. A child receipt
+  with no payment at the node is NOWHERE in this file.
 
 ## Limits
 
-- Existence in general, from differing patience alone, is **OPEN**. The support and
-  bracket theorems take the traded allocation, its worths and its brackets as given,
-  and the witnesses are two economies with tuned numbers. The exact missing step is
-  finding, from primitives alone, a price and an allocation meeting the worth
-  condition, the varying-return bracket condition, safety, clearing and the terminal
-  terms together. No counterexample is claimed: the differing-return witness shows
+- Existence in general, from differing patience alone, is **OPEN**. The support
+  theorems take the traded allocation and its brackets as given, and the
+  witnesses are two economies with tuned numbers. The worth condition is
+  no longer part of what is given: it is necessary in any allocation
+  (`worth_condition_of_best`) and sufficient as part of the support data
+  (`exists_owe_of_support`). The exact missing step is finding, from
+  primitives alone, a price and an allocation meeting the worth
+  condition, the varying-return bracket condition, safety, clearing and
+  the terminal terms together. No counterexample is claimed: the
+  differing-return witness shows
   the conditions can hold with a return that differs by shock, in one economy.
   Differing patience alone cannot be the whole hypothesis:
   `differing_patience_no_owe_NEGATIVE` shows nobody owes at a zero limit
@@ -290,9 +324,11 @@ This file does the following.
   (`owe_necessary`): another household lending at the node, a positive
   limit there, financing open there, and the due at most pay at every
   shock, with `single_no_owe_NEGATIVE` and `shut_no_owe_NEGATIVE`
-  dropping the second household and the open node. The sufficient side
-  is the support data (`exists_owe_of_support`). The two sides do not
-  meet, and closing that gap from primitives alone is the OPEN step.
+  dropping the second household and the open node, and with the worth
+  side exact (`owe_worth_necessary`, `price_eq_sup_worth_of_lend`).
+  The sufficient side is the support data (`exists_owe_of_support`).
+  The two sides agree on worths and do not yet meet overall, and
+  closing that gap from primitives alone is the OPEN step.
 - Existence with ballots that move incomes in general is **OPEN**, as in
   `CompleteLoopFixedLoan`. What is shown is narrower and exact: a support
   theorem when a named household is in every decisive coalition and its
@@ -5014,6 +5050,452 @@ theorem worth_dispersion_sharp_witness :
     · rw [(hd n).2]; exact hX
     · rw [(hd n).1]; linarith
 
+/-- **One household lends a little more, or owes a little more, at one node.**
+`loanPerturb d j n δ t` is the loan plan `d` with the loan of `j` at `n`
+moved by `δ * t`, and no other loan moved. At the node the household pays
+`q n * (δ * t)` more goods now; at each child node it receives `δ * t` more
+goods, whichever shock comes. That is the safe unit of `worthX`, bought or
+sold in a small amount. The goods are PAID at the node and received at the
+child that occurs; no goods are created by the perturbation, which is a
+rival plan of one household at the given price, not a new allocation. -/
+open Classical in
+noncomputable def loanPerturb (d : I → IHist S → ℝ) (j : I) (n : IHist S)
+    (δ t : ℝ) : I → IHist S → ℝ :=
+  fun i m => if i = j ∧ m = n then d j n + δ * t else d i m
+
+/-- **A best plan does not gain from a small move in its loan (PROVED).**
+In any allocation with fixed loans, if the loan of `j` at `n` can be moved
+by `δ * t` for every small positive `t`, staying inside the borrower limit
+and the financing rule, then `δ * (worthX - q n) ≤ 0`: moving the loan in
+that direction does not pay at the margin. The proof is the slope at zero
+of the finite sum that the move changes, the meal at `n` and the meals at
+its children and nowhere else, against `AllocX.best` applied to the moved
+plan with the same claims plan. This derives the worth condition of the
+support theorems from best plans; it was given there. Finding an
+allocation meeting it together with the bracket, clearing and blocker
+conditions, from primitives alone, remains OPEN. -/
+theorem worth_slope_nonpos_of_best {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : AllocX W s c q z a d) {j : I} {n : IHist S} {δ B : ℝ} (hB : 0 < B)
+    (hloan : ∀ t, 0 < t → t < B → LoanPlan W s q (loanPerturb d j n δ t) j) :
+    δ * (worthX W c q z a d j n - q n) ≤ 0 := by
+  classical
+  have hπpos : ∀ m, 0 < (W.house c).π j m := fun m =>
+    mul_pos (pow_pos (hb.reg.β_pos j) _) (ho.pr_pos m)
+  have hmu : ∀ m, 0 < muX W c q z a d j m := fun m =>
+    mul_pos (hπpos m) (Real.rpow_pos_of_pos (h.pos j m) _)
+  have hparn : ipar n ≠ some n := fun e => by
+    have hrank := (itree S).rank_par n n e
+    omega
+  have hich_ne : ∀ t : S, ich n t ≠ n := fun t e => by
+    have h1 := congrArg Sigma.fst e
+    simp [ich] at h1
+  -- what the move does to the meals of `j`: at `n`, at its children, nowhere else
+  have hmeal : ∀ t m,
+      cN (W.house c) (W.r c z) (yF q (loanPerturb d j n δ t) (W.y c z)) j (a j) m
+        = cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m
+          + (if m = n then -q n * (δ * t)
+             else if ipar m = some n then δ * t else 0) := by
+    intro t m
+    have he : loanPerturb d j n δ t j m
+        = d j m + (if m = n then δ * t else 0) := by
+      by_cases hm : m = n <;> simp [loanPerturb, hm]
+    have hbef : bef (itree S) (loanPerturb d j n δ t) j m
+        = bef (itree S) d j m + (if ipar m = some n then δ * t else 0) := by
+      unfold bef
+      rcases hp : (itree S).par m with _ | p
+      · simp [show ipar m = none from hp]
+      · by_cases hpn : p = n
+        · subst hpn
+          simp [loanPerturb, hp, show ipar m = some n from hp]
+        · have hpar : ipar m ≠ some n := fun e =>
+            hpn (Option.some.inj (hp.symm.trans e))
+          simp [loanPerturb, hp, hpn, hpar]
+    unfold cN yF
+    rw [he, hbef]
+    by_cases hm : m = n
+    · subst hm
+      simp [hparn]
+      ring
+    · by_cases hpar : ipar m = some n <;> simp [hm, hpar] <;> ring
+  have hmeal_node : ∀ t,
+      cN (W.house c) (W.r c z) (yF q (loanPerturb d j n δ t) (W.y c z)) j (a j) n
+        = cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n - q n * (δ * t) :=
+    fun t => by rw [hmeal t n]; simp [sub_eq_add_neg]
+  have hmeal_child : ∀ t (u : S),
+      cN (W.house c) (W.r c z) (yF q (loanPerturb d j n δ t) (W.y c z)) j (a j)
+          (ich n u)
+        = cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u) + δ * t :=
+    fun t u => by rw [hmeal t (ich n u)]; simp [hich_ne u, ipar_ich]
+  -- the meals stay positive for a small move
+  have htend_node : Tendsto
+      (fun t : ℝ => cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n
+        - q n * (δ * t)) (𝓝 0)
+      (𝓝 (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n)) := by
+    have htend : Tendsto
+        (fun t : ℝ => cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n
+          - q n * (δ * t)) (𝓝 0)
+        (𝓝 (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n
+          - q n * (δ * 0))) :=
+      tendsto_const_nhds.sub (tendsto_const_nhds.mul (tendsto_id.const_mul δ))
+    simpa using htend
+  have htend_child : ∀ u : S, Tendsto
+      (fun t : ℝ => cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u)
+        + δ * t) (𝓝 0)
+      (𝓝 (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u))) := by
+    intro u
+    have htend : Tendsto
+        (fun t : ℝ => cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u)
+          + δ * t) (𝓝 0)
+        (𝓝 (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u)
+          + δ * 0)) :=
+      tendsto_const_nhds.add (tendsto_id.const_mul δ)
+    simpa using htend
+  have hpos_ev : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ m,
+      0 < cN (W.house c) (W.r c z) (yF q (loanPerturb d j n δ t) (W.y c z))
+        j (a j) m := by
+    have hnode_ev : ∀ᶠ t in 𝓝[>] (0 : ℝ),
+        0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n
+          - q n * (δ * t) :=
+      (htend_node.eventually (gt_mem_nhds (h.pos j n))).filter_mono
+        nhdsWithin_le_nhds
+    have hchild_ev : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ u : S,
+        0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u)
+          + δ * t :=
+      eventually_all.mpr fun u =>
+        ((htend_child u).eventually (gt_mem_nhds (h.pos j (ich n u)))).filter_mono
+          nhdsWithin_le_nhds
+    filter_upwards [hnode_ev, hchild_ev] with t ht htc m
+    by_cases hm : m = n
+    · subst hm
+      rw [hmeal_node t]
+      exact ht
+    · by_cases hpar : ipar m = some n
+      · obtain ⟨u, rfl⟩ := ich_of_par hpar
+        rw [hmeal_child t u]
+        exact htc u
+      · rw [hmeal t m]
+        simp [hm, hpar]
+        exact h.pos j m
+  -- the finite sum the move changes
+  set G : ℝ → ℝ := fun t =>
+    (W.house c).π j n * crraUtility (W.σ j)
+        (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n - q n * (δ * t))
+      + ∑ u, (W.house c).π j (ich n u) * crraUtility (W.σ j)
+          (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u) + δ * t)
+    with hG_def
+  have hGle : ∀ᶠ t in 𝓝[>] (0 : ℝ), G t ≤ G 0 := by
+    filter_upwards [Ioo_mem_nhdsGT hB, hpos_ev] with t ht htpos
+    refine le_of_forall_pos_le_add fun ε hε => ?_
+    obtain ⟨N, hbestN, hN⟩ :=
+      ((h.best j (a j) (loanPerturb d j n δ t) (h.limits j)
+        (hloan t ht.1 ht.2) htpos ε hε).and
+        (eventually_ge_atTop (n.1 + 2))).exists
+    rw [val_eq_dsum j htpos, val_eq_dsum j (h.pos j)] at hbestN
+    have hdiff :
+        dsum N (fun m => (W.house c).π j m * crraUtility (W.σ j)
+            (cN (W.house c) (W.r c z)
+              (yF q (loanPerturb d j n δ t) (W.y c z)) j (a j) m))
+          - dsum N (fun m => (W.house c).π j m * crraUtility (W.σ j)
+              (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m))
+          = G t - G 0 := by
+      rw [← dsum_sub, dsum_two (by omega : n.1 + 1 < N) _
+        (fun m hm hpar => by rw [hmeal t m]; simp [hm, hpar])]
+      rw [hmeal_node t]
+      simp only [hG_def, hmeal_child t, sum_sub_distrib, mul_zero, sub_zero,
+        add_zero]
+      ring
+    linarith
+  -- its slope at zero is the worth gap, weighed
+  have hσ : W.σ j ≠ 1 := (hb.σ_gt_one j).ne'
+  have hnode_der : HasDerivAt
+      (fun t : ℝ => (W.house c).π j n * crraUtility (W.σ j)
+        (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n - q n * (δ * t)))
+      ((W.house c).π j n
+        * ((cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n) ^ (-W.σ j)
+          * (-(q n * δ)))) 0 := by
+    have g1 : HasDerivAt
+        (fun t : ℝ => cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n
+          - q n * (δ * t)) (-(q n * δ)) 0 := by
+      have g0 := (((hasDerivAt_id (0 : ℝ)).const_mul δ).const_mul
+        (q n)).const_sub
+        (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n)
+      exact g0.congr_deriv (by ring)
+    have g2 := (HasDerivAt.comp (0 : ℝ)
+      (by simpa using crra_deriv hσ (h.pos j n)) g1).const_mul
+      ((W.house c).π j n)
+    exact g2.congr_deriv (by ring)
+  have hchild_der : ∀ u : S, HasDerivAt
+      (fun t : ℝ => (W.house c).π j (ich n u) * crraUtility (W.σ j)
+        (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u) + δ * t))
+      ((W.house c).π j (ich n u)
+        * ((cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u))
+            ^ (-W.σ j) * δ)) 0 := by
+    intro u
+    have g1 : HasDerivAt
+        (fun t : ℝ => cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j)
+          (ich n u) + δ * t) δ 0 := by
+      have g0 := ((hasDerivAt_id (0 : ℝ)).const_mul δ).const_add
+        (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u))
+      exact g0.congr_deriv (by ring)
+    have g2 := (HasDerivAt.comp (0 : ℝ)
+      (by simpa using crra_deriv hσ (h.pos j (ich n u))) g1).const_mul
+      ((W.house c).π j (ich n u))
+    exact g2.congr_deriv (by ring)
+  have hGder : HasDerivAt G
+      (δ * ((∑ u, muX W c q z a d j (ich n u)) - q n * muX W c q z a d j n)) 0 := by
+    refine (hnode_der.add
+      (HasDerivAt.fun_sum fun u _ => hchild_der u)).congr_deriv ?_
+    have hsum_eq :
+        (∑ u, (W.house c).π j (ich n u)
+          * ((cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u))
+              ^ (-W.σ j) * δ))
+          = δ * ∑ u, muX W c q z a d j (ich n u) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun u _ => ?_
+      unfold muX
+      ring
+    rw [hsum_eq]
+    unfold muX
+    ring
+  have hslope := slope_nonpos hGder hGle
+  have hsum_mu : (∑ u, muX W c q z a d j (ich n u))
+      = worthX W c q z a d j n * muX W c q z a d j n := by
+    unfold worthX
+    rw [div_mul_cancel₀ _ (hmu n).ne']
+  rw [hsum_mu] at hslope
+  have hid : δ * (worthX W c q z a d j n * muX W c q z a d j n
+        - q n * muX W c q z a d j n)
+      = muX W c q z a d j n * (δ * (worthX W c q z a d j n - q n)) := by ring
+  rw [hid] at hslope
+  by_contra hcon
+  push_neg at hcon
+  exact not_lt.mpr hslope (mul_pos (hmu n) hcon)
+
+/-- **At an open node a safe unit is worth no more than the price (PROVED).**
+Lending a little more, or owing a little less, is always inside the
+borrower limit, so `worth_slope_nonpos_of_best` with `δ = 1` applies to
+every household in any allocation with fixed loans, borrower at its limit
+included. The worth condition of the support theorems is therefore
+necessary, not an extra assumption on an allocation. -/
+theorem worth_le_of_best {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : AllocX W s c q z a d) {j : I} {n : IHist S} (hkap : W.kap n ≠ 0) :
+    worthX W c q z a d j n ≤ q n := by
+  have hloan : ∀ t, 0 < t → t < 1 →
+      LoanPlan W s q (loanPerturb d j n 1 t) j := by
+    intro t ht _
+    intro m
+    refine ⟨?_, fun hk => ?_⟩
+    · by_cases hm : m = n
+      · subst hm
+        have hlim := (h.loans j n).1
+        have hqt : 0 ≤ q n * t := mul_nonneg (h.price n).le ht.le
+        simp only [loanPerturb]
+        rw [if_pos ⟨rfl, rfl⟩, mul_add]
+        simp
+        linarith
+      · simp only [loanPerturb]
+        rw [if_neg (fun hcon => hm hcon.2)]
+        exact (h.loans j m).1
+    · by_cases hm : m = n
+      · subst hm
+        exact absurd hk hkap
+      · simp only [loanPerturb]
+        rw [if_neg (fun hcon => hm hcon.2)]
+        exact (h.loans j m).2 hk
+  have hslope := worth_slope_nonpos_of_best hb ho h (δ := 1) (B := 1)
+    one_pos hloan
+  simpa using hslope
+
+/-- **Off its borrower limit a safe unit is worth exactly the price
+(PROVED).** Owing a little more is also inside the limit when the household
+is not at it, so the slope the other way, `δ = -1`, gives the reverse
+inequality to `worth_le_of_best`. A lender with a nonnegative limit is off
+its limit, and so is a borrower who owes less than it may. The only
+household that can value a safe unit below the price in an allocation is a
+borrower at its limit. -/
+theorem worth_eq_of_best_of_not_at_limit {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : AllocX W s c q z a d) {j : I} {n : IHist S} (hkap : W.kap n ≠ 0)
+    (hlim : -s j n < q n * d j n) :
+    worthX W c q z a d j n = q n := by
+  have hB : 0 < (q n * d j n + s j n) / q n :=
+    div_pos (by linarith) (h.price n)
+  have hloan : ∀ t, 0 < t → t < (q n * d j n + s j n) / q n →
+      LoanPlan W s q (loanPerturb d j n (-1) t) j := by
+    intro t ht htB
+    intro m
+    refine ⟨?_, fun hk => ?_⟩
+    · by_cases hm : m = n
+      · subst hm
+        have hqt : q n * t < q n * d j n + s j n := by
+          rw [lt_div_iff₀ (h.price n)] at htB
+          linarith
+        simp only [loanPerturb]
+        rw [if_pos ⟨rfl, rfl⟩, mul_add]
+        simp
+        linarith
+      · simp only [loanPerturb]
+        rw [if_neg (fun hcon => hm hcon.2)]
+        exact (h.loans j m).1
+    · by_cases hm : m = n
+      · subst hm
+        exact absurd hk hkap
+      · simp only [loanPerturb]
+        rw [if_neg (fun hcon => hm hcon.2)]
+        exact (h.loans j m).2 hk
+  have hslope := worth_slope_nonpos_of_best hb ho h (δ := -1)
+    (B := (q n * d j n + s j n) / q n) hB hloan
+  have hle := worth_le_of_best hb ho h hkap (j := j) (n := n)
+  simp at hslope
+  linarith
+
+/-- **The worth condition of support is necessary (PROVED).** At an open
+node, in any allocation with fixed loans, every household either values a
+safe unit at exactly the price, or is at its borrower limit and values it
+at no more than the price. That is exactly the `hworth` hypothesis of
+`trade_supports_alloc` and of `exists_owe_of_support`, now derived from
+`AllocX.best` instead of given. The sufficient side and the necessary side
+therefore agree on the worth condition. What remains OPEN is finding, from
+primitives alone, an allocation and price meeting it together with the
+claims bracket, safety, clearing, terminal and blocker conditions. -/
+theorem worth_condition_of_best {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : AllocX W s c q z a d) {j : I} {n : IHist S} (hkap : W.kap n ≠ 0) :
+    (worthX W c q z a d j n ≤ q n ∧ q n * d j n = -s j n)
+      ∨ worthX W c q z a d j n = q n := by
+  by_cases hlim : q n * d j n = -s j n
+  · exact Or.inl ⟨worth_le_of_best hb ho h hkap, hlim⟩
+  · refine Or.inr (worth_eq_of_best_of_not_at_limit hb ho h hkap ?_)
+    have hge := (h.loans j n).1
+    rcases eq_or_lt_of_le hge with heq | hlt
+    · exact absurd heq.symm hlim
+    · exact hlt
+
+/-- **Worths are dispersed in any allocation, not only under support
+(PROVED).** At an open node where a household with a nonnegative limit
+lends and another owes, the lender values a safe unit at exactly the price
+and the borrower at no more, so the price lies between borrower and lender
+worths. This is `worth_dispersion_of_support` with its given worth
+condition replaced by `worth_condition_of_best`, derived from best plans.
+Finding such an allocation from primitives alone remains OPEN. -/
+theorem worth_dispersion_of_alloc {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : AllocX W s c q z a d) {n : IHist S} (hkap : W.kap n ≠ 0)
+    {i j : I} (hi : 0 < d i n) (hj : d j n < 0) (hsi : 0 ≤ s i n) :
+    worthX W c q z a d i n = q n ∧ worthX W c q z a d j n ≤ q n
+      ∧ worthX W c q z a d j n ≤ worthX W c q z a d i n := by
+  have hlend : worthX W c q z a d i n = q n :=
+    worth_eq_of_best_of_not_at_limit hb ho h hkap (by
+      have hprod : 0 < q n * d i n := mul_pos (h.price n) hi
+      linarith)
+  have hborrow : worthX W c q z a d j n ≤ q n :=
+    worth_le_of_best hb ho h hkap
+  exact ⟨hlend, hborrow, by rw [hlend]; exact hborrow⟩
+
+/-- **Where somebody lends, the price is the most anybody values a safe
+unit (PROVED).** At an open node, every household values a safe unit at no
+more than the price (`worth_le_of_best`), and a lender with a nonnegative
+limit values it at exactly the price, so the price is the maximum worth
+over all households. The price is therefore read off the allocation where
+trade occurs; it is not a free number there. Where nobody lends, every
+household may be at its limit and the price need not be that maximum.
+Finding the allocation, and with it that maximum, from primitives alone
+remains OPEN. -/
+theorem price_eq_sup_worth_of_lend [Nonempty I] {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : AllocX W s c q z a d) {n : IHist S} (hkap : W.kap n ≠ 0)
+    {i : I} (hi : 0 < d i n) (hsi : 0 ≤ s i n) :
+    q n = Finset.univ.sup' Finset.univ_nonempty
+      (fun j => worthX W c q z a d j n) := by
+  haveI : Nonempty I := ⟨i⟩
+  have hlend : worthX W c q z a d i n = q n :=
+    worth_eq_of_best_of_not_at_limit hb ho h hkap (by
+      have hprod : 0 < q n * d i n := mul_pos (h.price n) hi
+      linarith)
+  refine le_antisymm ?_ ?_
+  · have hle := Finset.le_sup' (fun j => worthX W c q z a d j n)
+      (Finset.mem_univ i)
+    rw [hlend] at hle
+    exact hle
+  · exact Finset.sup'_le Finset.univ Finset.univ_nonempty
+      (fun j _ => worth_le_of_best hb ho h hkap)
+
+/-- **Exact necessary conditions for somebody to owe, with worths (PROVED).**
+`owe_necessary` together with `worth_dispersion_of_alloc`: where `j` owes,
+another household lends there and values a safe unit at exactly the price
+when its limit is nonnegative, `j` values it at no more than the price,
+the limit of `j` there is positive, financing is open there, and what is
+due is at most the pay of `j` at every shock. The goods lent and borrowed
+CANCEL at the node and the due is PAID by that pay, as in `owe_necessary`.
+These conditions are necessary, not sufficient: an allocation meeting them
+together with the bracket, clearing and blocker conditions, found from
+primitives alone, remains OPEN. -/
+theorem owe_worth_necessary {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : AllocX W s c q z a d) {j : I} {n : IHist S} (hj : d j n < 0)
+    (hs : ∀ i, 0 ≤ s i n) :
+    (∃ i, i ≠ j ∧ 0 < d i n ∧ worthX W c q z a d i n = q n)
+      ∧ worthX W c q z a d j n ≤ q n ∧ 0 < s j n ∧ W.kap n ≠ 0
+      ∧ ∀ t, -d j n ≤ W.y c z j (ich n t) := by
+  obtain ⟨⟨i, hi, hid⟩, hsj, hkap, hdue⟩ := owe_necessary h hj
+  obtain ⟨hlend, hborrow, -⟩ :=
+    worth_dispersion_of_alloc hb ho h hkap hid hj (hs i)
+  exact ⟨⟨i, hi, hid, hlend⟩, hborrow, hsj, hkap, hdue⟩
+
+/-- **NEGATIVE: at the borrower limit, worth need not be the price
+(PROVED).** Drop only that the household is off its borrower limit in
+`worth_eq_of_best_of_not_at_limit`. Numbers with a positive price, a
+positive limit, a loan at the limit and worth strictly below the price
+then exist, and they meet the worth condition of
+`worth_condition_of_best` through its at-limit half. So that half cannot
+be strengthened to equality in general. This is the arithmetic boundary
+of the implication, not an economy; the repeated-shocks witness meets the
+at-limit half at every node (`worth_dispersion_sharp_witness`). -/
+theorem worth_eq_drop_not_at_limit_NEGATIVE :
+    ∃ (q s worth d : ℝ), 0 < q ∧ 0 < s ∧ d < 0
+      ∧ (worth ≤ q ∧ q * d = -s) ∧ worth < q :=
+  ⟨1, 1, 0, -1, by norm_num⟩
+
+/-- **The price is the maximum worth in the repeated-shocks witness
+(PROVED).** Patience differs, the lender lends and the worker owes at
+every node, and at every node the fixed price is the maximum over the two
+households of what a safe unit is worth to them, by
+`worth_le_of_best` for both households and the lender worth in the
+witness. So `price_eq_sup_worth_of_lend` is not vacuous, and its
+conclusion is met where the return differs by shock at every date.
+Finding such an allocation from primitives alone, outside tuned
+economies, remains OPEN. -/
+theorem price_eq_sup_worth_sharp_witness :
+    ∃ (K q c : ℝ) (z : Plan (IHist Bool)) (a d s : Fin 2 → IHist Bool → ℝ),
+      VoteEqX (repW K q) s c (fun _ => diffQ) z a d
+        ∧ (repW K q).P.β 0 ≠ (repW K q).P.β 1
+        ∧ ∀ n, 0 < d 0 n ∧ d 1 n < 0
+          ∧ diffQ = Finset.univ.sup' Finset.univ_nonempty
+              (fun j => worthX (repW K q) c (fun _ => diffQ) z a d j n) := by
+  obtain ⟨K, q, c, _Y, _X, z, a, d, s, -, -, hX, -, hb, ho, hβ0, hβ1, hVote,
+    hd, -, -, -, hw0, -, -, -, -⟩ := fixed_repeated_shocks_witness
+  refine ⟨K, q, c, z, a, d, s, hVote, ?_, fun n => ?_⟩
+  · rw [hβ0, hβ1]
+    norm_num [diffQ]
+  · have hd0 : 0 < d 0 n := by
+      rw [(hd n).2]
+      exact hX
+    have hd1 : d 1 n < 0 := by
+      rw [(hd n).1]
+      linarith
+    have hkap : (repW K q).kap n ≠ 0 :=
+      (owe_necessary hVote.toAllocX hd1).2.2.1
+    refine ⟨hd0, hd1, le_antisymm ?_ ?_⟩
+    · have hle := Finset.le_sup'
+        (fun j => worthX (repW K q) c (fun _ => diffQ) z a d j n)
+        (Finset.mem_univ 0)
+      rw [hw0 n] at hle
+      exact hle
+    · exact Finset.sup'_le Finset.univ Finset.univ_nonempty
+        (fun j _ => worth_le_of_best hb ho hVote.toAllocX hkap)
+
 end GeneralExistence
 
 #print axioms CompleteLoopFixedLoanShocks.trade_supports_alloc
@@ -5068,5 +5550,14 @@ end GeneralExistence
 #print axioms CompleteLoopFixedLoanShocks.worth_eq_of_not_at_limit
 #print axioms CompleteLoopFixedLoanShocks.worth_lender_drop_nonneg_NEGATIVE
 #print axioms CompleteLoopFixedLoanShocks.worth_dispersion_sharp_witness
+#print axioms CompleteLoopFixedLoanShocks.worth_slope_nonpos_of_best
+#print axioms CompleteLoopFixedLoanShocks.worth_le_of_best
+#print axioms CompleteLoopFixedLoanShocks.worth_eq_of_best_of_not_at_limit
+#print axioms CompleteLoopFixedLoanShocks.worth_condition_of_best
+#print axioms CompleteLoopFixedLoanShocks.worth_dispersion_of_alloc
+#print axioms CompleteLoopFixedLoanShocks.price_eq_sup_worth_of_lend
+#print axioms CompleteLoopFixedLoanShocks.owe_worth_necessary
+#print axioms CompleteLoopFixedLoanShocks.worth_eq_drop_not_at_limit_NEGATIVE
+#print axioms CompleteLoopFixedLoanShocks.price_eq_sup_worth_sharp_witness
 
 end CompleteLoopFixedLoanShocks
