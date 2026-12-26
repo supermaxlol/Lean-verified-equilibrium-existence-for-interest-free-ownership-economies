@@ -316,12 +316,6 @@ theorem trade_supports_alloc [Nonempty S] [DecidableEq S] {lbar : ℝ} {k : ℕ}
   rw [hzero, yF_sub] at key
   linarith
 
-omit [Fintype S] in
-/-- At the income after the loans in force, `muY` is `muX`. -/
-theorem muY_yF (j : I) (n : IHist S) :
-    muY (W := W) (c := c) (z := z) (y' := yF q d (W.y c z)) (a := a) j n
-      = muX W c q z a d j n := rfl
-
 /-- **A traded allocation with quiet ballots is a vote equilibrium (PROVED).**
 All hypotheses of `trade_supports_alloc`, and no ballot moves anybody's income. -/
 theorem trade_supports_quiet [Nonempty S] [DecidableEq S] {lbar : ℝ} {k : ℕ}
@@ -667,6 +661,12 @@ variable [Fintype S] (W : VInf S I κ J) (s : I → IHist S → ℝ) (c : ℝ) (
   (z : Plan (IHist S)) (a d : I → IHist S → ℝ)
 
 variable {W s c q z a d}
+
+omit [Fintype S] in
+/-- At the income after the loans in force, `muY` is `muX`. -/
+theorem muY_yF (j : I) (n : IHist S) :
+    muY (W := W) (c := c) (z := z) (y' := yF q d (W.y c z)) (a := a) j n
+      = muX W c q z a d j n := rfl
 
 /-- **A traded allocation with quiet ballots is a vote equilibrium, at any return
 (PROVED).** All hypotheses of `trade_supports_quiet`, except that the claims plan
@@ -2283,7 +2283,10 @@ theorem fixed_differing_return_witness :
   have hmv_worker_deep : ∀ n, n.1 ≠ 0 → n.1 ≠ 1 → mv 1 n = Mval := by
     intro n _ hn
     rw [hmv_def]
-    simp only [show (1 : Fin 2) ≠ 0 by norm_num, ite_false, hn, ite_false]
+    show (if (1 : Fin 2) = 0 then Lval
+      else if n.1 = 1 then if good n then Mval + Y / 100 else Mval - Y / 100
+      else Mval) = Mval
+    rw [ite_eq_right (by norm_num : (1 : Fin 2) ≠ 0), ite_eq_right hn]
   have hmv_worker_root_child : ∀ n t, n.1 = 0 →
       mv 1 (ich n t) = if t then Mval + Y / 100 else Mval - Y / 100 := by
     intro n t hn
