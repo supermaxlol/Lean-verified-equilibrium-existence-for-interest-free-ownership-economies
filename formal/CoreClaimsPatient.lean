@@ -1390,7 +1390,7 @@ method).** If `β (1-δ)^(1-σ) = 1` then every rate below what wear
 leaves meets `1 ≤ β q^(1-σ)`. Existence of an equilibrium at the
 boundary is OPEN: this says only that the selling plan and the safe
 plan below do not reach it. -/
-theorem boundary_no_sell_rate {β σ δ : ℝ} (hβ : 0 < β) (hσ : 1 < σ) (hδ : δ < 1)
+theorem boundary_no_sell_rate {β σ δ : ℝ} (hβ : 0 < β) (hσ : 1 < σ)
     (hbd : β * (1 - δ) ^ (1 - σ) = 1) :
     ¬ ∃ q, 0 < q ∧ q < 1 - δ ∧ β * q ^ (1 - σ) < 1 := by
   rw [sell_rate_exists_iff hβ hσ hδ, hbd]
@@ -1881,7 +1881,7 @@ theorem return_floor_bounded_iff {S : Type*} [Fintype S] {kap pp : IHist S → �
         ≤ C ^ (1 - σ) * (1 / (1 - β * q ^ (1 - σ))) :=
           mul_le_mul_of_nonneg_left hsum hCpow.le
       _ = C ^ (1 - σ) / (1 - β * q ^ (1 - σ)) := by
-          rw [div_eq_mul_one_div]
+          rw [one_mul, div_eq_mul_one_div]
 
 /-- **No return floor at or below what wear leaves is bounded for a
 patient owner (NEGATIVE, for the method).** If
@@ -1891,7 +1891,7 @@ leaves only raises the need at each date. Existence of an equilibrium
 by a different plan is OPEN and is not claimed here. -/
 theorem patient_return_floor_NEGATIVE {S : Type*} [Fintype S]
     {kap pp : IHist S → ℝ} (H : IChance kap pp 1) {β σ δ C q : ℝ}
-    (hβ : 0 < β) (hσ : 1 < σ) (hδ : δ < 1)
+    (hβ : 0 < β) (hσ : 1 < σ)
     (hpat : 1 ≤ β * (1 - δ) ^ (1 - σ)) (hC : 0 < C) (hq0 : 0 < q)
     (hq : q ≤ 1 - δ) :
     ¬ ∃ Q, ∀ N, dsum N (fun n => β ^ (itree S).rank n * pp n
@@ -1907,12 +1907,12 @@ bounded (NEGATIVE, for the method).** The case `q = 1-δ` is
 boundary remains OPEN. -/
 theorem boundary_return_floor_NEGATIVE {S : Type*} [Fintype S]
     {kap pp : IHist S → ℝ} (H : IChance kap pp 1) {β σ δ C q : ℝ}
-    (hβ : 0 < β) (hσ : 1 < σ) (hδ : δ < 1)
+    (hβ : 0 < β) (hσ : 1 < σ)
     (hbd : β * (1 - δ) ^ (1 - σ) = 1) (hC : 0 < C) (hq0 : 0 < q)
     (hq : q ≤ 1 - δ) :
     ¬ ∃ Q, ∀ N, dsum N (fun n => β ^ (itree S).rank n * pp n
         * (C * q ^ (itree S).rank n) ^ (1 - σ)) ≤ Q :=
-  patient_return_floor_NEGATIVE H hβ hσ hδ hbd.ge hC hq0 hq
+  patient_return_floor_NEGATIVE H hβ hσ hbd.ge hC hq0 hq
 
 /-- **When every owner is patient, no owner has a bounded return floor
 at or below what wear leaves (NEGATIVE, for the method).** For each
@@ -1922,12 +1922,12 @@ price of one at every node can then last is OPEN and is not claimed
 here. -/
 theorem all_patient_return_floor_NEGATIVE {S I : Type*} [Fintype S]
     {kap pp : IHist S → ℝ} (H : IChance kap pp 1) {β σ : I → ℝ}
-    {δ C q : ℝ} (hβ : ∀ j, 0 < β j) (hσ : ∀ j, 1 < σ j) (hδ : δ < 1)
+    {δ C q : ℝ} (hβ : ∀ j, 0 < β j) (hσ : ∀ j, 1 < σ j)
     (hall : ∀ j, 1 ≤ β j * (1 - δ) ^ (1 - σ j)) (hC : 0 < C)
     (hq0 : 0 < q) (hq : q ≤ 1 - δ) (j : I) :
     ¬ ∃ Q, ∀ N, dsum N (fun n => β j ^ (itree S).rank n * pp n
         * (C * q ^ (itree S).rank n) ^ (1 - σ j)) ≤ Q :=
-  patient_return_floor_NEGATIVE H (hβ j) (hσ j) hδ (hall j) hC hq0 hq
+  patient_return_floor_NEGATIVE H (hβ j) (hσ j) (hall j) hC hq0 hq
 
 /-- **A bounded selling floor exists exactly below the boundary
 (PROVED).** There is a selling rate `q` with `0 < q < 1-δ` whose floor
@@ -1972,8 +1972,7 @@ theorem return_floor_boundary_witness :
     norm_num
   exact ⟨wearW.kap, wearW.pr, chance_of wearW_ok, hbd,
     boundary_return_floor_NEGATIVE (chance_of wearW_ok) (by norm_num)
-      (by norm_num) (by norm_num) hbd (by norm_num) (by norm_num)
-      (by norm_num)⟩
+      (by norm_num) hbd (by norm_num) (by norm_num) (by norm_num)⟩
 
 end ReturnFloor
 
