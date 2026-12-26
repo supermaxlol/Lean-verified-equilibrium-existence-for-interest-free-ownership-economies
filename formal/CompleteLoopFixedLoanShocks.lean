@@ -607,8 +607,13 @@ theorem shock_facts {K q : ℝ} (hK : 0 < K) (hq : 0 < q)
       rw [show capTot (shockP K q) = q from hcq]
       exact hq
     show (shockW K q).prod.rn (capTot (shockP K q)) K = 0
-    refine le_antisymm (not_lt.1 fun h' => ?_) (hb.mreg.rn_nonneg hC hK)
-    exact absurd ((hb.mreg.rn_pos_iff hC hK).1 h') (not_lt.2 hD')
+    have hnn : 0 ≤ (shockW K q).prod.rn (capTot (shockP K q)) K :=
+      hb.mreg.rn_nonneg hC hK
+    have hiff : 0 < (shockW K q).prod.rn (capTot (shockP K q)) K
+        ↔ capTot (shockP K q) < (shockW K q).prod.D K :=
+      hb.mreg.rn_pos_iff hC hK
+    refine le_antisymm (not_lt.1 fun h' => ?_) hnn
+    exact absurd (hiff.1 h') (not_lt.2 hD')
   have ebase : ∀ n, baseN ((shockW K q).full q) z n = 0 := fun n => by
     unfold baseN
     rw [eC, show ((shockW K q).full q).dc = 0 from rfl,
@@ -738,7 +743,7 @@ theorem debt_level {K w : ℝ} (hK : 0 ≤ K) (hw : 0 < w) :
       have h8 : (B ^ 2 - u ^ 2) ^ 2 ≠ 0 := pow_ne_zero 2 h4
       have hsum : (1 / 2 : ℝ) * (1 / (B + u) ^ 2 + 1 / (B - u) ^ 2)
           = (B ^ 2 + u ^ 2) / (B ^ 2 - u ^ 2) ^ 2 := by
-        rw [div_add_div _ _ h6 h5, mul_div_assoc,
+        rw [div_add_div _ _ h6 h5, ← mul_div_assoc,
           div_eq_div_iff (mul_ne_zero h6 h5) h8]
         ring
       rw [hsum, div_sub_div _ _ h8 h7]
@@ -1063,6 +1068,7 @@ theorem fixed_shocks_witness :
             field_simp
           rw [eL, eR]
           gcongr
+          norm_num
         linarith [h1, h2, h3, hscale]
     · rw [hsum_child j n hn]
       rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
