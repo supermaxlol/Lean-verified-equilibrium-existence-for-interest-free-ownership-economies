@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,073 modules and 22,552 audited declarations. Capstones
+manifest holds 2,074 modules and 22,609 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -31,7 +31,7 @@ Added in v2.37:
   equilibrium for every split of the levy between claims and wages, though people differ. When compute
   is short, one path of compute gives one outcome, if households start in proportion and financing
   never closes. **OPEN**: two answers in the vote on new compute, one outcome when people differ with
-  the split fixed, and nodes where financing closes.
+  the split fixed (`CoreOneWhenUnlike` below has two cases), and nodes where financing closes.
 - The rule on idle compute can't be dropped (`CompleteLoopHoursNoRule.no_rule_NEGATIVE`): one economy
   has an equilibrium with the rule (`rule_restores`). Without it there is none in which investment is paid
   from the rent and compute keeps its floor, and none at all when there is no floor. Whether that can happen
@@ -139,6 +139,11 @@ the formula repository, and 138 of the audited declarations on main are its own,
 - **Capital that starts in the wrong sectors** (`CoreWrongSectors.wrong_loop`): a wrong start costs a part of the first date's output, and from the second date on
   every sector has its best stock, because the core turns capital back into goods one for one. People who hold unlike parts of the stocks, and
   capital that can't be turned back, stay **OPEN**.
+- **One outcome when people differ** (`CoreOneWhenUnlike.one_outcome_owners_workers`): owners in proportion among themselves, and workers who start with
+  nothing and are impatient enough. With real risk, one split of the levy and one path of compute, there is at most one outcome in a band of capital,
+  and the workers never save. How impatient has no formula, and in the example their patience may be far below any yearly number. `exactly_one` shows that it exists, for one owner who also works and compute that is never short.
+  In a certain future the same holds for any division of claims, among the outcomes in which everybody holds claims at every date
+  (`one_outcome_any_division`). Whether people who differ can have two outcomes is **OPEN**.
 - **A plan that later voters open again** (`CoreBrokenPromise.promise_broken_NEGATIVE`): people vote once on a promise about who will bear the levy. When the vote is
   carried by owners who never work, every promise that puts more than the least on claims is overturned as soon as they vote on it again.
   A later vote changes one date and takes later returns as given.
@@ -258,7 +263,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,073 Lean modules and 22,552 audited results, each resting
+- **Scale.** Main has 2,074 Lean modules and 22,609 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always

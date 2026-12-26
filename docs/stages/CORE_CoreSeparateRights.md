@@ -16,7 +16,7 @@ paid. Which of them does the core need in one hand?
   ends of the ballot, in every outcome, and each of the two households owes less with the votes than without.
 - `rights_witness` (**PROVED**): yearly numbers. Two owners hold the same claims and the same unsold income right. Whoever holds the votes owes
   less of the levy at the first date.
-- `sale_kept` (**PROVED**): an equilibrium in which some households never sell is also one when they have no right to sell.
+- `sale_kept` (**PROVED**): an equilibrium in which some households never sell is also one when they have no right to sell. `sale_iff` (**PROVED**): and only then.
 
 ## NEGATIVE
 
