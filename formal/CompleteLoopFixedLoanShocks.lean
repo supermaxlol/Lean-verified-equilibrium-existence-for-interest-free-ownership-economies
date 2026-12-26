@@ -56,7 +56,9 @@ This file does the following.
   part, at a node with positive levy and output, the split in force in any
   such equilibrium is the lower bound of the ballot, since lowering it a
   little would raise the blocker's income (`split_below_NEGATIVE`) and the
-  blocker alone would gain (`split_gainX`).
+  blocker alone would gain (`split_gainX`). `split_at_upper_of_blocker` is
+  the same statement the other way, for a blocker whose labour part is
+  above its claims part.
 - `fixed_differing_return_witness`: yearly numbers on the `Bool` tree in which the
   return on claims differs between the two shocks and somebody still owes at a fixed
   interest. The levy is `0` after the good shock at the second date, `1/50` after the
@@ -825,6 +827,7 @@ theorem ySplit_sub_of_ne {j : I} {n m : IHist S} {τ : ℝ} (hm : m ≠ n) :
   rw [ite_eq_right hm]
   ring
 
+omit [Fintype S] in
 /-- **NEGATIVE: below the split in force, the claims holder gains income
 (PROVED).** Drop only that the ballot does not go below the split in force.
 At a node with a positive levy and positive output, a household whose part
@@ -1141,6 +1144,44 @@ theorem split_at_lower_of_blocker {lbar : ℝ} {k : ℕ}
   have hgain : GainsX W s c q z a d j0 n (ySplit (W.full c) plain z a n τ) :=
     split_gainX hb ho h.toAllocX
       (sub_pos.mpr (split_below_NEGATIVE hτlt hlam hyN hlab))
+  exact h.split_unbeaten n τ hτ
+    ⟨{j0}, hdec, fun i hi => by
+      rw [Finset.mem_singleton] at hi
+      rw [hi]
+      exact hgain⟩
+
+/-- **With a decisive blocker, the split in force sits at the bound the
+blocker wants, the other way (PROVED).** If the singleton `{j0}` is decisive
+at `n`, the levy and output there are positive, and `j0`'s part of labour is
+above its part of the claims brought in, then in a vote equilibrium with
+fixed loans the split in force is the upper bound of the ballot. Any split
+below the upper bound could be raised a little, that would raise the
+blocker's income at `n` by `ySplit_sub`, and the blocker alone would gain
+by `split_gainX`. Together with `split_at_lower_of_blocker` this says a
+decisive singleton blocker whose labour and claims parts differ holds the
+split at one bound or the other, never in the interior. Existence of such
+an equilibrium from primitives alone remains OPEN. -/
+theorem split_at_upper_of_blocker {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : VoteEqX W s c q z a d) {j0 : I} {n : IHist S}
+    (hdec : VotingPower.Decisive
+      ((W.rl n).weights (xN (W.full c) plain z a n)) (W.rl n).quota {j0})
+    (hlam : 0 < (W.full c).lam n)
+    (hyN : 0 < yN (W.full c) plain z n)
+    (hlab : xN (W.full c) plain z a n j0 < (W.full c).lab j0 n) :
+    z n 2 = W.hi n := by
+  refine le_antisymm (h.split_mem n).2 ?_
+  by_contra hlt
+  rw [not_le] at hlt
+  obtain ⟨τ, hτgt, hτhi⟩ := exists_between hlt
+  have hτ : τ ∈ Set.Icc (W.lo n) (W.hi n) :=
+    ⟨(h.split_mem n).1.trans hτgt.le, hτhi.le⟩
+  have hdiff : 0 < ySplit (W.full c) plain z a n τ j0 n - W.y c z j0 n := by
+    rw [ySplit_sub]
+    exact mul_pos (mul_pos (sub_pos.mpr hτgt) (mul_pos hlam hyN))
+      (sub_pos.mpr hlab)
+  have hgain : GainsX W s c q z a d j0 n (ySplit (W.full c) plain z a n τ) :=
+    split_gainX hb ho h.toAllocX hdiff
   exact h.split_unbeaten n τ hτ
     ⟨{j0}, hdec, fun i hi => by
       rw [Finset.mem_singleton] at hi
@@ -4149,6 +4190,7 @@ end Repeated
 #print axioms CompleteLoopFixedLoanShocks.gain_keepX
 #print axioms CompleteLoopFixedLoanShocks.split_gainX
 #print axioms CompleteLoopFixedLoanShocks.split_at_lower_of_blocker
+#print axioms CompleteLoopFixedLoanShocks.split_at_upper_of_blocker
 #print axioms CompleteLoopFixedLoanShocks.diff_facts
 #print axioms CompleteLoopFixedLoanShocks.fixed_differing_return_witness
 #print axioms CompleteLoopFixedLoanShocks.lastShock_ich
