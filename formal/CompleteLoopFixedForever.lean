@@ -9,6 +9,37 @@ import CompleteLoopFixedLoan
 
 /-!
 # Loans with a fixed interest, with real shocks and no last date
+
+This is a comparison. The core has no loan with a fixed interest. Here households may also lend and owe a payment
+that is the same at every shock. The question is whether the core's economy still has an equilibrium then, with
+risk, closures and votes.
+
+## PROVED
+
+- `fixed_small_limits`: technology, patience, labour, the bound on the levy and a bound on closures in a row give one band
+  for capital and one `ε > 0`. They serve every finite set of shocks and its tree with no last date, and every limit on
+  what is due up to `ε` times a household's least labour. For each there is a vote equilibrium with claims,
+  loans and a price for the loans at every node (`CompleteLoopFixedLoan.VoteEqX`). Loans add up to zero. All are paid, at every shock.
+- `fixed_limit`: how it is reached. Equilibria on trees cut at later and later dates have a limit. The dislike of loans,
+  the top on lending, the smoothing of ballots and the part of labour shared alike go away together with the last date.
+- `vote_of_limit`: the limit is a vote equilibrium. Best plans and the slopes of the ballots are enough for it.
+- `price_pos`: where financing is open a loan has a price above zero.
+- `interest_ge_worst`: if somebody lends at a node, the return on claims is no better than the interest at one of the next nodes.
+- `no_free`: no plan within the limits eats as much as a best one everywhere and more somewhere.
+
+## What this says
+
+A loan with a fixed interest does not break the core's economy when the limits on it are small. The payment does not
+move with the harvest, so the one who owes carries that risk. Votes go with claims, and a loan gives none.
+
+## Limits
+
+- With every limit at zero this gives back the core (`CompleteLoopFixedLoan.zero_is_core_fixed`). So the theorem alone does not show that
+  anybody owes. That is `CompleteLoopFixedUsed.somebody_owes`.
+- The limit is on what is due, not on the goods borrowed now. It is so small that it can be paid from pay alone after
+  every shock. So nobody fails to pay, and what happens after a failure is not treated here.
+- `ε` is above zero, but its size is not worked out.
+- The interest is a comparison only. Nothing in the core uses it.
 -/
 
 namespace CompleteLoopFixedForever
@@ -800,26 +831,24 @@ theorem vote_of_limit [Nonempty S] {lbar ε wl m0 M c ch : ℝ} {k : ℕ} {D : I
             omega)]
         ring }
 
-/-- **Loans with a fixed interest, real shocks and no last date (PROVED).** Technology, patience, labour, the bound on the
-levy and a bound `k` on closures in a row give one band for capital and one `ε > 0`. They serve every finite set of
-shocks and its tree with no last date, and all limits on what is due up to `ε` times a household's least labour. For
-each there is a vote equilibrium with claims and loans, and a price for the loans at every node. With `D = 0` nobody
-may owe, and this gives back the core. So the theorem alone does not show that loans are used. -/
-theorem fixed_small_limits [Nonempty I] {D0 : VData I κ J} {lbar : ℝ} (hb : VoteBase D0 lbar) (k : ℕ)
+/-- **The band, the bound on limits and what they give (PROVED).** This is `fixed_small_limits` with the standing
+conditions kept, for later use. -/
+theorem fixed_small_data [Nonempty I] {D0 : VData I κ J} {lbar : ℝ} (hb : VoteBase D0 lbar) (k : ℕ)
     (hj : ∀ j, 0 < D0.ℓ j ∨ D0.P.β j * (1 - D0.P.δ) ^ (1 - D0.σ j) < 1) :
-    ∃ m0 M cT ch ε wl, 0 < m0 ∧ 0 < cT ∧ 0 < ε ∧ 0 < wl ∧ ε ≤ wl ∧
+    ∃ m0 M cT ch ε wl, 0 < m0 ∧ m0 ≤ D0.P.K0 ∧ 0 < cT ∧ 0 < ε ∧ 0 < wl ∧ ε ≤ wl ∧
       ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J), W.toVData = D0 →
-      InfOK W lbar k → ∀ D, DueOK W ε D → ∃ (z : Plan (IHist S)) (q : IHist S → ℝ) (a d : I → IHist S → ℝ),
+      InfOK W lbar k → VHypT (W.full cT) lbar M ch (fun _ => m0) ∧ ∀ D, DueOK W ε D → ∃ (z : Plan (IHist S)) (q : IHist S → ℝ) (a d : I → IHist S → ℝ),
         VoteEqX W (fun j n => q n * D j n) cT q z a d ∧ (∀ j, BestX W cT z q (D j) j (a j) (d j)) ∧
-        (∀ n, q n ≤ 1 / (1 - W.P.δ)) ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
-        (∀ n, 1 - W.P.δ ≤ W.r cT z n) ∧ ∀ j n, W.lq * W.ℓ j * wl ≤ W.y cT z j n := by
+        (∀ n, q n ≤ 1 / (1 - W.P.δ)) ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ z ∈ ZBox (W.full cT) M ch ∧
+        ∀ j n, W.lq * W.ℓ j * wl ≤ W.y cT z j n := by
   obtain ⟨m0, M, cT, ch, ε, R, wl, h1, h2, h3, h4, h5, h6, h7, H⟩ := fixed_on_every_tree.{u} hb k
-  refine ⟨m0, M, cT, ch, ε, wl, h1, h4, h5, h6, by linarith, fun S _ _ _ W hW h D l => ?_⟩
+  refine ⟨m0, M, cT, ch, ε, wl, h1, h2, h4, h5, h6, by linarith, fun S _ _ _ W hW h => ?_⟩
   subst hW
   have : ∀ T, Nonempty (Hist S T) := fun T => ⟨⟨⟨0, Nat.succ_pos T⟩, Fin.elim0⟩⟩
   have hT := fun T => H (Hist S T) (W.cut T cT) rfl rfl (cut_ok h T cT)
   have hyp := fun T => (hT T).1
   have hfull := full_hyp h hyp
+  refine ⟨hfull, fun D l => ?_⟩
   have hk0 : ∀ T : ℕ, (0 : ℝ) < 1 / ((T : ℝ) + 1) := fun T => by positivity
   have he0 : ∀ T : ℕ, (0 : ℝ) < 1 / ((T : ℝ) + 2) := fun T => by positivity
   have he1 : ∀ T : ℕ, 1 / ((T : ℝ) + 2) ≤ (1 : ℝ) / 2 := fun T =>
@@ -857,13 +886,28 @@ theorem fixed_small_limits [Nonempty I] {D0 : VData I κ J} {lbar : ℝ} (hb : V
   have hS : SlopesX W cT q' z a d := ⟨g7.split_up, g7.split_down, by rw [hm]; exact g7.invest_up,
     by rw [hm]; exact g7.invest_down⟩
   refine ⟨z, q', a, d, vote_of_limit hb h hj h6 (by linarith) l hfull h1 h2 hq0 hB g3 g4 g5 g6 hS g8 g9, hB,
-    fun n => ?_, g8, fun n => (g9 n).2.1, fun n => ?_, g6⟩
-  · simp only [hq']
-    split_ifs
-    · exact (g1 n).2
-    · rw [le_div_iff₀ hd]; linarith [hb.δ_pos]
-  · have h1 := (ret_mem hfull g9 h1 (fun n => kFl_ge hfull h2 n) n).1
-    rwa [(nums_hold_plain (V := W.full cT) (ψ := fun _ => m0) (M := M) (z := z) fun n _ => g8 n).1] at h1
+    fun n => ?_, g8, g9, g6⟩
+  simp only [hq']
+  split_ifs
+  · exact (g1 n).2
+  · rw [le_div_iff₀ hd]; linarith [hb.δ_pos]
+
+/-- **Loans with a fixed interest, real shocks and no last date (PROVED).** Technology, patience, labour, the bound on the
+levy and a bound `k` on closures in a row give one band for capital and one `ε > 0`. They serve every finite set of
+shocks and its tree with no last date, and all limits on what is due up to `ε` times a household's least labour. For
+each there is a vote equilibrium with claims and loans, and a price for the loans at every node. With `D = 0` nobody
+may owe, and this gives back the core. So the theorem alone does not show that loans are used. -/
+theorem fixed_small_limits [Nonempty I] {D0 : VData I κ J} {lbar : ℝ} (hb : VoteBase D0 lbar) (k : ℕ)
+    (hj : ∀ j, 0 < D0.ℓ j ∨ D0.P.β j * (1 - D0.P.δ) ^ (1 - D0.σ j) < 1) :
+    ∃ m0 M cT ch ε, 0 < m0 ∧ 0 < cT ∧ 0 < ε ∧
+      ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J), W.toVData = D0 →
+      InfOK W lbar k → ∀ D, DueOK W ε D → ∃ (z : Plan (IHist S)) (q : IHist S → ℝ) (a d : I → IHist S → ℝ),
+        VoteEqX W (fun j n => q n * D j n) cT q z a d ∧ (∀ j n, -D j n ≤ d j n) ∧
+        (∀ n, 0 < q n ∧ q n ≤ 1 / (1 - W.P.δ)) ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ ∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch := by
+  obtain ⟨m0, M, cT, ch, ε, wl, h1, -, h3, h4, -, -, H⟩ := fixed_small_data.{u} hb k hj
+  refine ⟨m0, M, cT, ch, ε, h1, h3, h4, fun S _ _ _ W hW h D l => ?_⟩
+  obtain ⟨z, q, a, d, hv, hB, h5, h6, h7, -⟩ := (H S W hW h).2 D l
+  exact ⟨z, q, a, d, hv, fun j n => ((hB j).2.1 n).1, fun n => ⟨hv.price n, h5 n⟩, h6, fun n => (h7 n).2.1⟩
 
 end Head
 
@@ -880,4 +924,5 @@ end CompleteLoopFixedForever
 #print axioms CompleteLoopFixedForever.power_sum
 #print axioms CompleteLoopFixedForever.ct_price
 #print axioms CompleteLoopFixedForever.vote_of_limit
+#print axioms CompleteLoopFixedForever.fixed_small_data
 #print axioms CompleteLoopFixedForever.fixed_small_limits

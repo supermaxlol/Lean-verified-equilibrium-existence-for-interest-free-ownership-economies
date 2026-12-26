@@ -5,9 +5,40 @@ Author: Shehzad Ahmed
 -/
 import CompleteLoopFixedForever
 import CompleteLoopLongShareRisk
+import CompleteLoopLongShareWorkers
+import CompleteLoopOutcomes
 
 /-!
-# Somebody owes
+# With unlike patience somebody owes, again and again
+
+This goes with `CompleteLoopFixedForever`, a comparison with loans at a fixed interest. There it is shown that an
+equilibrium is there, but not that anybody owes in it.
+
+## PROVED
+
+- `somebody_owes`: two households work, may both owe, and differ in patience. There is a number `N` for the economy.
+  In **every** equilibrium with loans in the band, after every node, somebody owes within `N` dates, if
+  financing stays open there. Shocks, levies and votes go on as in the core, and curvature may differ.
+- `loans_go_on`: from primitives. There is `ε > 0` such that with financing always open and all limits up to `ε` there is a vote
+  equilibrium with no last date in which debts never stop coming, after any history.
+- `price_at_zero`: a household that may owe, and neither owes nor lends, values a sure unit at the next date just at its price.
+- `eats_floor`, `eats_top`: meals lie between a floor and a top that name no date.
+- `owes_witness`: yearly numbers, a levy of 1% or 2% with even chances, two workers of patience `0.96` and `0.94`.
+- `no_limit_NEGATIVE`: in the same economy with the limits at zero there is an equilibrium in which nobody ever owes. So the
+  condition that both may owe cannot be dropped.
+
+## Why it is so
+
+Say nobody owes on a long stretch. Loans add up to zero, so nobody lends either. Then both households agree with
+the price at every node. The less patient one must then become hungrier against the other at a fixed rate, along
+some path of shocks. Meals lie between a floor and a top, so this cannot last.
+
+## Limits
+
+- OPEN: when all who may owe have the same patience. Unlike luck may still lead to loans, but that is not shown here.
+- It is not said who owes, or how much. The less patient household need not be the one at every node.
+- `N` depends on the economy. It is not worked out.
+- Both households work. An owner without pay may owe nothing here, since limits go with labour.
 -/
 
 namespace CompleteLoopFixedUsed
@@ -375,6 +406,80 @@ theorem somebody_owes [Nonempty S] (hb : VoteBase W.toVData lbar) (ho : InfOK W 
   rw [hX, div_lt_iff₀ (mul_pos t1 t2)] at hN
   linarith
 
+/-! ## From primitives -/
+
+/-- **Debts that never stop coming (PROVED).** Technology, patience and labour give `ε > 0`. Take any shocks, with
+financing always open, and any limits on what is due up to `ε` times a household's least labour, above zero for two workers of
+unlike patience. Then there is a vote equilibrium with fixed loans, and a number `N`, such that after every history somebody
+owes within `N` dates. -/
+theorem loans_go_on [Nonempty I] {D0 : VData I κ J} {lbar : ℝ} (hb : VoteBase D0 lbar) (k : ℕ)
+    (hj : ∀ j, 0 < D0.ℓ j ∨ D0.P.β j * (1 - D0.P.δ) ^ (1 - D0.σ j) < 1) {i p : I} (hi : 0 < D0.ℓ i) (hp : 0 < D0.ℓ p)
+    (hβ : D0.P.β i < D0.P.β p) :
+    ∃ cT ε, 0 < cT ∧ 0 < ε ∧ ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J),
+      W.toVData = D0 → InfOK W lbar k → (∀ n, W.kap n ≠ 0) → ∀ D, DueOK W ε D → (∀ n, 0 < D i n ∧ 0 < D p n) →
+      ∃ (N : ℕ) (z : Plan (IHist S)) (q : IHist S → ℝ) (a d : I → IHist S → ℝ),
+        VoteEqX W (fun j n => q n * D j n) cT q z a d ∧
+        ∀ n0, ∃ n, Below (itree S) n0 n ∧ n.1 ≤ n0.1 + N ∧ ∃ j, d j n < 0 := by
+  obtain ⟨m0, M, cT, ch, ε, wl, h1, h2, h3, h4, -, -, H⟩ := fixed_small_data.{u} hb k hj
+  refine ⟨cT, ε, h3, h4, fun S _ _ _ W hW h hop D l hD => ?_⟩
+  obtain ⟨hfull, H'⟩ := H S W hW h
+  subst hW
+  obtain ⟨z, q, a, d, hv, -, -, h6, h7, -⟩ := H' D l
+  obtain ⟨N, hN⟩ := somebody_owes hb h hfull h1 h2 hi hp hβ
+  exact ⟨N, z, q, a, d, hv, fun n0 => hN _ z q a d hv.toAllocX h6 h7
+    (fun j n => mul_nonneg (hv.price n).le (l.nonneg j n)) n0
+    fun n _ _ => ⟨hop n, mul_pos (hv.price n) (hD n).1, mul_pos (hv.price n) (hD n).2⟩⟩
+
+/-! ## A yearly economy with real shocks -/
+
+section Witness
+
+open CompleteLoopLongShareWorkers (pairP pairW pairW_base)
+open CompleteLoopOutcomes (sizesW sizesW_ok)
+
+/-- Two workers with the same labour and the same first claims, of patience `0.96` and `0.94`. After every history the
+levy of the next date is 1% or 2% of output, with even chances. Financing stays open. -/
+noncomputable def luckW : VInf Bool (Fin 2) (Fin 1) (Fin 1) :=
+  { pairW.toVData with lam := sizesW.lam, kap := sizesW.kap, pr := sizesW.pr }
+
+theorem luckW_base : VoteBase luckW.toVData (1 / 50) := pairW_base
+
+theorem luckW_ok : InfOK luckW (1 / 50) 0 :=
+  have h := sizesW_ok
+  ⟨h.lam_nonneg, h.lam_le, h.open_or, h.rows, h.pr_pos, h.pr_root, h.pr_sum⟩
+
+theorem luck_works (j : Fin 2) : luckW.ℓ j = 1 / 2 := rfl
+
+/-- **Witness (PROVED).** The yearly economy has a vote equilibrium with loans at a fixed interest and no last date. The limits on what is
+due are above zero, all loans are paid after every shock, and after every history somebody owes within `N` dates. -/
+theorem owes_witness : ∃ (e c : ℝ) (N : ℕ) (z : Plan (IHist Bool)) (q : IHist Bool → ℝ) (a d : Fin 2 → IHist Bool → ℝ),
+    0 < e ∧ 0 < c ∧ VoteEqX luckW (fun _ n => q n * e) c q z a d ∧
+      ∀ n0, ∃ n, Below (itree Bool) n0 n ∧ n.1 ≤ n0.1 + N ∧ ∃ j, d j n < 0 := by
+  have hℓ : ∀ j, 0 < luckW.ℓ j := fun j => by rw [luck_works]; norm_num
+  obtain ⟨c, ε, hc, hε, H⟩ := loans_go_on.{0} luckW_base 0 (fun j => Or.inl (hℓ j)) (i := 1) (p := 0) (hℓ 1) (hℓ 0)
+    (by show pairP.β 1 < pairP.β 0; norm_num [pairP])
+  have hop : ∀ n, luckW.kap n ≠ 0 := fun n => by show (1 : ℝ) ≠ 0; norm_num
+  obtain ⟨N, z, q, a, d, hv, h⟩ := H Bool luckW rfl luckW_ok hop (fun _ _ => ε / 2)
+    { nonneg := fun _ _ => by linarith
+      small := fun j n => by rw [luck_works]; show _ ≤ ε * (1 * (1 / 2)); linarith
+      shut := fun n hn => absurd hn (hop n) } fun _ => ⟨half_pos hε, half_pos hε⟩
+  exact ⟨ε / 2, c, N, z, q, a, d, half_pos hε, hc, hv, h⟩
+
+/-- **NEGATIVE: not with limits at zero (PROVED).** The same economy, with the same patience and the same shocks, has an equilibrium
+in which nobody owes after any history. The limits are zero there. -/
+theorem no_limit_NEGATIVE : ∃ (c : ℝ) (z : Plan (IHist Bool)) (q : IHist Bool → ℝ) (a d : Fin 2 → IHist Bool → ℝ),
+    luckW.P.β 1 < luckW.P.β 0 ∧ VoteEqX luckW (fun _ _ => 0) c q z a d ∧ ∀ j n, d j n = 0 := by
+  have hℓ : ∀ j, 0 < luckW.ℓ j := fun j => by rw [luck_works]; norm_num
+  obtain ⟨m0, M, c, ch, ε, -, -, hε, H⟩ := fixed_small_limits.{0} luckW_base 0 fun j => Or.inl (hℓ j)
+  obtain ⟨z, q, a, d, hv, -⟩ := H Bool luckW rfl luckW_ok (fun _ _ => 0)
+    { nonneg := fun _ _ => le_rfl
+      small := fun j n => by rw [luck_works]; show _ ≤ ε * (1 * (1 / 2)); linarith
+      shut := fun _ _ _ => rfl }
+  simp only [mul_zero] at hv
+  exact ⟨c, z, q, a, d, by show pairP.β 1 < pairP.β 0; norm_num [pairP], hv, limit_zero hv.toAllocX⟩
+
+end Witness
+
 end CompleteLoopFixedUsed
 
 #print axioms CompleteLoopFixedUsed.best_of_vote
@@ -382,3 +487,8 @@ end CompleteLoopFixedUsed
 #print axioms CompleteLoopFixedUsed.eats_floor
 #print axioms CompleteLoopFixedUsed.eats_top
 #print axioms CompleteLoopFixedUsed.somebody_owes
+#print axioms CompleteLoopFixedUsed.loans_go_on
+#print axioms CompleteLoopFixedUsed.luckW_base
+#print axioms CompleteLoopFixedUsed.luckW_ok
+#print axioms CompleteLoopFixedUsed.owes_witness
+#print axioms CompleteLoopFixedUsed.no_limit_NEGATIVE
