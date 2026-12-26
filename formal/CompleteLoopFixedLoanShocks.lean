@@ -2548,7 +2548,8 @@ theorem fixed_differing_return_witness :
       have h3 := hlam_nonneg n
       have h4 : 0 ≤ diffLam n * Y := mul_nonneg h3 hY.le
       linarith [h, h1, h2, hL_low, h4, hY]
-    · simp only [ha1, Matrix.cons_val_one, sub_zero] at h
+    · simp only [ha1, Matrix.cons_val_one, Matrix.cons_val_zero, mul_zero, zero_add,
+        sub_zero] at h
       rw [h]
       exact (hmv_pos 1 n).le
   have hlim : ∀ j, Limits ((diffW K q).house q) j (a j) := by
