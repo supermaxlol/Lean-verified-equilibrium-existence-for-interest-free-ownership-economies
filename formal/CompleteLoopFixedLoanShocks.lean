@@ -5564,7 +5564,7 @@ noncomputable def claimsPerturb (b : IHist S → ℝ) (n : IHist S)
   fun m => if m = n then b n + δ * t else b m
 
 open Classical in
-omit s q d in
+omit [Fintype S] s q d in
 /-- Claims brought in move only at the children of `n`, by the move at
 `n`. -/
 theorem ain_claimsPerturb (j : I) (n m : IHist S) (δ t : ℝ) :
