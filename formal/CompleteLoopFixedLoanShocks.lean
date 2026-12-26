@@ -16,7 +16,7 @@ the return of the next date is known one date ahead. Its `fixed_witness` has som
 with no shocks, from `CompleteLoopLoansUsed.loans_used`. `CompleteLoopBorrowSmall.small_limits_used`
 has somebody owing at small claim limits, also with no shocks.
 
-This file does two things.
+This file does the following.
 
 ## PROVED
 
@@ -61,6 +61,18 @@ This file does two things.
   `claims_to_fixed`: no fixed payment is the loan in claims at both shocks
   (`return_differ_NEGATIVE`). The fixed loan and the claims are held side by side,
   and the bracket above is what makes the claims plan best.
+- `fixed_repeated_shocks_witness`: the differing-return economy with the
+  shock repeated at every date. The levy is `0` after a good shock and `1/50`
+  after a bad shock at every date after the first, labour parts are a half
+  for the worker after a good shock and `29/61` after a bad shock, so the
+  return is `25/24` after a good shock and `2569/2475` after a bad shock at
+  every date, and the worker's pay is `31Y/100` against `29Y/100`. The amount
+  due on the fixed loan is the same `117Y/800` at every node, whichever shock
+  comes, the worker is at its borrower limit at every node, the lender holds
+  all claims, lends at every node and eats the same meal at every node, and
+  the worker's meal moves by `Y/100` with the latest shock at every date.
+  At every node no one fixed payment is a loan in claims at both shocks.
+  Votes are quiet, as above.
 - `fixed_shocks_witness`: yearly numbers on the `Bool` tree. The two households differ
   in patience, `24/25` and `47/50`. At the first date the worker earns a quarter of all
   wages. At the second date its part is `2/5` after the bad shock and `3/5` after the
@@ -75,8 +87,10 @@ This file does two things.
 
 - `return_differ_NEGATIVE`: `CompleteLoopFixedLoan.differ_NEGATIVE` at the witness
   return. If the return on claims differed between the two shocks, no one fixed
-  payment would be the loan in claims at both. The differing-return witness does not
-  claim otherwise: its fixed loan is not a loan in claims in disguise.
+  payment would be the loan in claims at both. Neither witness claims otherwise:
+  the fixed loan is not a loan in claims in disguise, at the second date in
+  `fixed_differing_return_witness` and at every date in
+  `fixed_repeated_shocks_witness`.
 - `limit_zero_no_trade`: with the limit zero nobody lends or owes, by
   `CompleteLoopFixedLoan.limit_zero`. The witness debt is really used.
 - `CompleteLoopFixedLoan.default_NEGATIVE`, cited here. Drop only that loans
@@ -110,6 +124,21 @@ This file does two things.
   every node, a given limit that binds everywhere. The levy and labour parts at the
   second date are given numbers of that economy, chosen so these sums hold; they are
   not derived from anything. Named here, not hidden.
+- In the repeated-shocks witness the same payment is made at every date. After
+  a good shock capital income is higher by `Y/100` and all wages are higher by
+  `Y/100` than after a bad shock, so meals together are higher by `2Y/100`:
+  the levy there is `0` against `1/50` of output, at every date. The lender's
+  pay for work is lower by `Y/100` after a good shock, which CANCELS its higher
+  capital income and leaves its meal unchanged. The worker's pay is higher by
+  `2Y/100` after a good shock, which PAID for its meal being higher by
+  `2Y/100` there. The amount due, `117Y/800`, is the same at every node, so
+  the loan carries none of the difference; it is the gap between the lender's
+  first-date income before loans and its income after either shock, which is
+  what makes its meal the same at the first date as at every later date. The
+  worker's limit is set at exactly what it owes at every node, a given limit
+  that binds everywhere. The levy and labour parts are given numbers of that
+  economy, chosen so these sums hold; they are not derived from anything.
+  Named here, not hidden.
 - A payment that insured the worker against a return that differs by shock, with no
   levy, wage or labour difference paying for it, is NOWHERE in this file.
 
@@ -125,10 +154,12 @@ This file does two things.
 - Existence with ballots that move incomes is **OPEN**, as in `CompleteLoopFixedLoan`.
   The witness votes are quiet, and in the differing-return witness the split ballot
   is the single value a half at every node.
-- The shocks are at the second date only. From then on labour parts are a half each
-  and the levy is `1/100`, so meals are constant within each branch in the first
-  witness and constant from the second date on in the second. Repeated shocks, and
-  a return that differs at every date, are not shown.
+- Repeated shocks are shown only in the tuned economy of
+  `fixed_repeated_shocks_witness`: the levy and labour parts depend only on
+  the latest shock, the split ballot is fixed, and the worker's limit binds
+  everywhere. A return that differs by shock at every date in an economy
+  found from primitives alone is part of the general existence step above,
+  and remains OPEN.
 - Not claimed: that a fixed interest is allowed or good, or better or worse than
   sharing. This file is beside the core, as `CompleteLoopFixedLoan` is.
 -/
@@ -1898,8 +1929,8 @@ and a safe unit is worth exactly the price to it. The worker's meal at the
 second date is `Y/100` above its meal at every other node after the good shock
 and `Y/100` below it after the bad shock, paid for by its pay there. This is a
 vote equilibrium with no last date. The votes are quiet. Existence in general
-from differing patience alone remains OPEN, as does a return that differs at
-every date. -/
+from differing patience alone remains OPEN. A return that differs at every
+date is `fixed_repeated_shocks_witness` below. -/
 theorem fixed_differing_return_witness :
     ∃ (K q c Y X0 X1 : ℝ) (z : Plan (IHist Bool)) (a d s : Fin 2 → IHist Bool → ℝ),
       0 < K ∧ 0 < Y ∧ 0 < X0 ∧ X0 < X1 ∧
@@ -2646,6 +2677,904 @@ theorem fixed_differing_return_witness :
 
 end Differing
 
+
+/-! ## The yearly economy in which the shock repeats at every date -/
+
+section Repeated
+
+/-- The most recent shock in a history, `false` at the root. -/
+def lastShock (n : IHist Bool) : Bool :=
+  if h : 0 < n.1 then n.2 ⟨n.1 - 1, by omega⟩ else false
+
+theorem lastShock_ich (n : IHist Bool) (t : Bool) : lastShock (ich n t) = t := by
+  unfold lastShock ich
+  rw [dite_eq_left (by omega : 0 < n.1 + 1)]
+  exact Fin.snoc_last t n.2
+
+/-- The levy, at every date. Nothing after a good shock, `1/50` after a bad
+shock, and `1/100` at the first date. This is what makes the return differ
+between the two shocks at every date, not only the second. -/
+noncomputable def repLam (n : IHist Bool) : ℝ :=
+  if n.1 = 0 then 1 / 100 else if lastShock n then 0 else 1 / 50
+
+/-- Labour parts, at every date. A quarter for the worker at the first date,
+a half after a good shock and `29/61` after a bad shock at every later date.
+These parts make the lender's income the same after either shock at every
+date: its part is a half of wages `62Y/100` after a good shock, and `32/61`
+of wages `61Y/100` after a bad shock, and both are `31Y/100` before the
+return on capital brought in. The worker's pay is `31Y/100` after a good
+shock and `29Y/100` after a bad shock, at every date. -/
+noncomputable def repLab (j : Fin 2) (n : IHist Bool) : ℝ :=
+  if n.1 = 0 then ![3 / 4, 1 / 4] j
+  else if lastShock n then ![1 / 2, 1 / 2] j else ![32 / 61, 29 / 61] j
+
+/-- The yearly primitives, with patience `diffQ` and `17/20`. -/
+noncomputable def repP (K q : ℝ) : CanonicalPrimitives (Fin 2) (Fin 1) (Fin 1) :=
+  { restP K q with β := ![diffQ, 17 / 20] }
+
+/-- The yearly economy on the shock tree. The split of the levy is fixed at a
+half, financing is open, each shock has chance a half, and the first household
+holds all first claims. -/
+noncomputable def repW (K q : ℝ) : VInf Bool (Fin 2) (Fin 1) (Fin 1) :=
+  { twinD q (1 / 2) (1 / 2) 0 with
+    P := repP K q, prod := fixedL (repP K q), x0 := ![1, 0]
+    lam := repLam, kap := fun _ => 1, pr := fun n => (1 / 2) ^ n.1
+    lq := 1 / 2, lab := repLab
+    keep :=
+      { lq_pos := by norm_num
+        lq_le := by norm_num
+        lab_low := fun j n => by
+          show 1 / 2 * (1 / 2 : ℝ) ≤ repLab j n
+          unfold repLab
+          split_ifs <;> fin_cases j <;> norm_num
+        lab_sum := fun _ n => by
+          unfold repLab
+          split_ifs <;> norm_num [Fin.sum_univ_two]
+        lab_shut := fun _ _ _ h0 _ => absurd h0 one_ne_zero
+        lo_ge := fun _ => le_rfl
+        lo_le := fun h _ => h
+        hi_le := fun _ => le_rfl
+        quota := fun h _ => h
+        cont := fun h _ j => h j } }
+
+theorem repP_regular {K q : ℝ} (hK : 0 < K) (hq : 0 < q) : Regular (repP K q) :=
+  { restP_regular hK hq with
+    β_pos := fun j => by fin_cases j <;> norm_num [repP, diffQ] }
+
+theorem repW_base {K q : ℝ} (hK : 0 < K) (hq : 0 < q) :
+    VoteBase (repW K q).toVData (1 / 50) :=
+  { twinD_base (q := q) (lo := 1 / 2) (hi := 1 / 2) (d := 0) hq (by norm_num) le_rfl
+      (by norm_num) le_rfl one_pos with
+    reg := repP_regular hK hq
+    mreg := fixedL_reg (repP_regular hK hq) (by norm_num [repP, restP, twinP, scarceP, ordP])
+    top := fixedL_top (repP_regular hK hq) (by norm_num [repP, restP, twinP, scarceP, ordP])
+    β_lt_one := fun j => by
+      show (repP K q).β j < 1
+      fin_cases j <;> norm_num [repP, diffQ]
+    able := fun _ => Or.inl (by show (0 : ℝ) < 1 / 2; norm_num)
+    x0_nonneg := fun j => by
+      show 0 ≤ (![1, 0] : Fin 2 → ℝ) j
+      fin_cases j <;> norm_num
+    x0_sum := by show ∑ j, (![1, 0] : Fin 2 → ℝ) j = 1; rw [Fin.sum_univ_two]; simp }
+
+theorem repW_ok (K q : ℝ) : InfOK (repW K q) (1 / 50) 0 where
+  lam_nonneg := fun n => by
+    show (0 : ℝ) ≤ repLam n
+    unfold repLam
+    split_ifs <;> norm_num
+  lam_le := fun n => by
+    show repLam n ≤ 1 / 50
+    unfold repLam
+    split_ifs <;> norm_num
+  open_or := fun _ => Or.inr rfl
+  rows := fun n => by rw [row_eq]; simp [repW]
+  pr_pos := fun n => by show 0 < (1 / 2 : ℝ) ^ n.1; positivity
+  pr_root := fun _ => rfl
+  pr_sum := fun n => by
+    show (∑ t : Bool, (1 / 2 : ℝ) ^ (ich n t).1) = (1 / 2) ^ n.1
+    rw [Fintype.sum_bool]
+    show (1 / 2 : ℝ) ^ (n.1 + 1) + (1 / 2) ^ (n.1 + 1) = (1 / 2) ^ n.1
+    rw [pow_succ]
+    ring
+
+/-- Capital, capacity, split and share that do not move. The split is a half. -/
+noncomputable def repZ (K C : ℝ) : Plan (IHist Bool) := fun _ => ![K, C, 1 / 2, 0]
+
+/-- Prices, incomes and ballots of the differing-return economy at rest. The
+return is `25/24 - repLam n * Y / (2K)`, so it is `25/24` after a good shock
+at every date, `2569/2475` after a bad shock at every date, and `41177/39600`
+at the first date. Wages are `(62/100 - repLam n / 2) * Y`. -/
+theorem rep_facts {K q : ℝ} (hK : 0 < K) (hq : 0 < q)
+    (hD : (fixedL (restP K q)).D K = q)
+    (hR : 24 / 25 * (33 / 100 * (fixedL (restP K q)).Y q K / K + 23 / 25) = 1) :
+    let z := repZ K (capTot (repW K q).P)
+    let Y := (fixedL (restP K q)).Y q K
+    (∀ n, kN ((repW K q).full q) plain z n = K)
+      ∧ (∀ n, (repW K q).r q z n = 25 / 24 - repLam n * Y / (2 * K))
+      ∧ (∀ j n, (repW K q).y q z j n = repLab j n * (62 / 100 - repLam n / 2) * Y)
+      ∧ (∀ n, capOut ((repW K q).full q) plain z n = capTot (repW K q).P)
+      ∧ ∀ (a : Fin 2 → IHist Bool → ℝ) n θ,
+          yInv ((repW K q).full q) plain z a n θ = (repW K q).y q z := by
+  intro z Y
+  have hb := repW_base hK hq
+  have hcq : capTot (repW K q).P = q := by show ∑ _j : Fin 1, q = q; simp
+  have eα : ((repW K q).full q).prod.α = 33 / 100 := by
+    show (repP K q).α = 33 / 100
+    norm_num [repP, restP, twinP, scarceP, ordP]
+  have eδ : ((repW K q).full q).P.δ = 2 / 25 := by
+    show (repP K q).δ = 2 / 25
+    norm_num [repP, restP, twinP, scarceP, ordP]
+  have eω : ((repW K q).full q).prod.ω = 62 / 100 := by
+    show 1 - (repP K q).α - (repP K q).γ = 62 / 100
+    norm_num [repP, restP, twinP, scarceP, ordP]
+  have hY : ((repW K q).full q).prod.Y q K = (fixedL (restP K q)).Y q K := rfl
+  have hD' : (repW K q).prod.D K ≤ capTot (repP K q) := by
+    show (fixedL (repP K q)).D K ≤ capTot (repP K q)
+    rw [show capTot (repP K q) = q from hcq]
+    have h1 : (fixedL (repP K q)).D K = (fixedL (restP K q)).D K := rfl
+    rw [h1, hD]
+  have eK : ∀ n, kN ((repW K q).full q) plain z n = K := fun n => by
+    unfold kN
+    rcases ((repW K q).full q).tr.par n with _ | m <;> rfl
+  have eC : ∀ n, cap ((repW K q).full q) z n = capTot (repW K q).P := fun n => by
+    unfold cap
+    rcases ((repW K q).full q).tr.par n with _ | m <;> rfl
+  have ern : ∀ n, rnN ((repW K q).full q) plain z n = 0 := fun n => by
+    unfold rnN
+    rw [eK, eC]
+    have hC : 0 < capTot (repP K q) := by
+      rw [show capTot (repP K q) = q from hcq]
+      exact hq
+    show (repW K q).prod.rn (capTot (repP K q)) K = 0
+    have hnn : 0 ≤ (repW K q).prod.rn (capTot (repP K q)) K :=
+      hb.mreg.rn_nonneg hC hK
+    have hiff : 0 < (repW K q).prod.rn (capTot (repP K q)) K
+        ↔ capTot (repP K q) < (repW K q).prod.D K :=
+      hb.mreg.rn_pos_iff hC hK
+    refine le_antisymm (not_lt.1 fun h' => ?_) hnn
+    linarith [hiff.1 h', hD']
+  have ebase : ∀ n, baseN ((repW K q).full q) z n = 0 := fun n => by
+    unfold baseN
+    rw [eC, show ((repW K q).full q).dc = 0 from rfl,
+      show ((repW K q).full q).cl n = q from rfl, hcq]
+    simp
+  have etop : ∀ n, topN ((repW K q).full q) plain z n = 0 := fun n => by
+    unfold topN
+    rw [ern]
+    exact min_eq_left (mul_nonneg hb.bc_pos.le (le_max_left _ _))
+  have esp : ∀ n θ, spN ((repW K q).full q) plain z n θ = 0 := fun n θ => by
+    unfold spN
+    rw [ebase, etop]
+    split_ifs <;> ring
+  have ei : ∀ n, iN ((repW K q).full q) plain z n = 0 := fun n => esp n _
+  refine ⟨eK, fun n => ?_, fun j n => ?_, fun n => ?_, fun a n θ => ?_⟩
+  · show capI ((repW K q).full q) plain z n / kN ((repW K q).full q) plain z n
+      = 25 / 24 - repLam n * Y / (2 * K)
+    unfold capI yN
+    rw [ern, ei, eK, eC, hcq, show z n 2 = 1 / 2 from rfl,
+      show ((repW K q).full q).lam n = repLam n from rfl, eα, eδ, hY]
+    have hK' : K ≠ 0 := hK.ne'
+    have hR2 : 33 / 100 * Y + 23 / 25 * K = 25 / 24 * K := by
+      have h1 := congrArg (· * K) hR
+      field_simp at h1
+      linarith [h1]
+    field_simp
+    linarith [hR2]
+  · show repLab j n * wgN ((repW K q).full q) plain z n
+      = repLab j n * (62 / 100 - repLam n / 2) * Y
+    rw [show repLab j n * (62 / 100 - repLam n / 2) * Y
+        = repLab j n * ((62 / 100 - repLam n / 2) * Y) by ring]
+    congr 1
+    unfold wgN yN
+    rw [eK, eC, hcq, show z n 2 = 1 / 2 from rfl,
+      show ((repW K q).full q).lam n = repLam n from rfl, eω, hY]
+    ring
+  · unfold capOut
+    rw [ite_eq_left (inner_full n), ei, eC]
+    show (1 - ((repW K q).full q).dc) * capTot (repW K q).P + 0 / ((repW K q).full q).bc
+      = capTot (repW K q).P
+    rw [show ((repW K q).full q).dc = 0 from rfl]
+    simp
+  · funext i m
+    unfold yInv
+    have e1 : capTh ((repW K q).full q) plain z n θ
+        = capTh ((repW K q).full q) plain z n (z n 3) := by
+      unfold capTh
+      rw [esp, esp]
+    rw [ei, esp, e1, sub_self, sub_self, mul_zero, ite_self, ite_self, add_zero, add_zero]
+    rfl
+
+set_option maxHeartbeats 1600000 in
+/-- **Witness: somebody owes at a fixed interest, and the return differs by
+shock at every date (PROVED).** Yearly numbers, repeated shocks. The levy is
+`0` after a good shock and `1/50` after a bad shock at every date after the
+first, `1/100` at the first date, and the split is fixed at a half, so the
+return on claims is `25/24` after a good shock and `2569/2475` after a bad
+shock at every date. Patience is `39600/41177`, the reciprocal of the average
+return `41177/39600`, against `17/20`. At the fixed price `39600/41177` the
+worker owes the same amount `X = 117Y/800` due at every node, whichever
+shock comes, and is at its borrower limit there, with a safe unit worth less
+than the price to it. The lender holds all the claims, lends at every node,
+eats the same meal at every node, and a safe unit is worth exactly the price
+to it: its higher capital income after a good shock is cancelled by its
+lower pay for work there, at every date. The worker's meal is `Y/100` above
+its first-date meal after a good shock and `Y/100` below it after a bad
+shock, at every date, paid for by its pay there. At every node no one fixed
+payment is a loan in claims at both shocks (`return_differ_NEGATIVE`): the
+fixed loan and the claims are held side by side, and the varying-return
+bracket is what makes the claims plan best. This is a vote equilibrium with
+no last date. The votes are quiet: the split ballot is the single value a
+half and there is compute to spare, so no ballot moves anybody's income.
+Existence in general from differing patience alone remains OPEN, as does
+existence with ballots that move incomes. -/
+theorem fixed_repeated_shocks_witness :
+    ∃ (K q c Y X : ℝ) (z : Plan (IHist Bool)) (a d s : Fin 2 → IHist Bool → ℝ),
+      0 < K ∧ 0 < Y ∧ 0 < X ∧ X = 117 * Y / 800 ∧
+      VoteBase (repW K q).toVData (1 / 50) ∧ InfOK (repW K q) (1 / 50) 0 ∧
+      (repW K q).P.β 0 = diffQ ∧ (repW K q).P.β 1 = 17 / 20 ∧
+      VoteEqX (repW K q) s c (fun _ => diffQ) z a d ∧
+      (∀ n, d 1 n = -X ∧ d 0 n = X) ∧
+      (∀ n, (repW K q).r c z (ich n true) = 25 / 24
+        ∧ (repW K q).r c z (ich n false) = 2569 / 2475
+        ∧ (repW K q).r c z (ich n true) ≠ (repW K q).r c z (ich n false)) ∧
+      (∀ n (x : ℝ), x ≠ 0 → ¬ ∃ p : ℝ,
+        p = (repW K q).r c z (ich n true) * x
+          ∧ p = (repW K q).r c z (ich n false) * x) ∧
+      (∀ n, (repW K q).y c z 1 (ich n true) = 31 * Y / 100
+        ∧ (repW K q).y c z 1 (ich n false) = 29 * Y / 100) ∧
+      (∀ n, worthX (repW K q) c (fun _ => diffQ) z a d 0 n = diffQ) ∧
+      ∀ n, worthX (repW K q) c (fun _ => diffQ) z a d 1 n ≤ diffQ
+        ∧ diffQ * d 1 n = -s 1 n := by
+  obtain ⟨K, q, hK, hq, hDcap, hR⟩ := rest_level
+  have hb := repW_base hK hq
+  have ho := repW_ok K q
+  have hcq : capTot (repW K q).P = q := by show ∑ _j : Fin 1, q = q; simp
+  set Y : ℝ := (fixedL (restP K q)).Y q K with hY_def
+  have hY : 0 < Y := hb.mreg.Y_pos (by rw [← hcq]; exact capTot_pos hb.reg) hK
+  have hYK : Y = 73 * K / 198 := by
+    have h1 := congrArg (· * K) hR
+    field_simp at h1
+    linarith [h1]
+  set z : Plan (IHist Bool) := repZ K (capTot (repW K q).P) with hz_def
+  obtain ⟨eK, er, ey, eco, eiv⟩ := rep_facts hK hq hDcap hR
+  rw [← hz_def] at eK er ey eco eiv
+  rw [← hY_def] at er ey
+  have hq0 : 0 < diffQ := by norm_num [diffQ]
+  have hq1 : diffQ < 1 := by norm_num [diffQ]
+  have hqlo : 24 / 25 < diffQ := by norm_num [diffQ]
+  have hβ0 : (repW K q).P.β 0 = diffQ := rfl
+  have hβ1 : (repW K q).P.β 1 = 17 / 20 := rfl
+  have hrest : diffQ * (25 / 24 - Y / (200 * K)) = 1 := by
+    rw [hYK]
+    unfold diffQ
+    field_simp
+    norm_num
+  -- The amount due is the same at every node. `117Y/800` is the difference
+  -- between the lender's first-date income before loans and its income after
+  -- either shock, so its meal is the same at every node. The worker's meal
+  -- is then `Mval` at the first date and `Mval ± Y/100` by the latest shock.
+  set X : ℝ := 117 * Y / 800 with hX_def
+  have hXpos : 0 < X := by rw [hX_def]; positivity
+  have hXle : X ≤ 29 * Y / 100 := by rw [hX_def]; linarith [hY]
+  set Lval : ℝ := K / 24 + 31 * Y / 100 + (1 - diffQ) * X with hL_def
+  set Mval : ℝ := 123 * Y / 800 + diffQ * X with hM_def
+  have hM_low : 29 * Y / 100 ≤ Mval := by
+    rw [hM_def, hX_def]
+    have h1 : (24 / 25) * (117 * Y / 800) ≤ diffQ * (117 * Y / 800) :=
+      mul_le_mul_of_nonneg_right hqlo.le (by positivity)
+    linarith [h1, hY]
+  have hM_high : Mval ≤ 3 * Y / 10 := by
+    rw [hM_def, hX_def]
+    have h1 : diffQ * (117 * Y / 800) ≤ 1 * (117 * Y / 800) :=
+      mul_le_mul_of_nonneg_right hq1.le (by positivity)
+    linarith [h1, hY]
+  have hL_low : K / 24 + 31 * Y / 100 ≤ Lval := by
+    rw [hL_def]
+    have h1 : 0 ≤ (1 - diffQ) * X := mul_nonneg (by linarith) hXpos.le
+    linarith [h1]
+  -- claims, loans and limits
+  set a : Fin 2 → IHist Bool → ℝ := fun j _ => ![K, 0] j with ha_def
+  set due : IHist Bool → ℝ := fun _ => X with hdue_def
+  set d : Fin 2 → IHist Bool → ℝ := fun j n => if j = 1 then -due n else due n with hd_def
+  set s : Fin 2 → IHist Bool → ℝ := fun j n => if j = 1 then diffQ * due n else 0 with hs_def
+  have ha0 : ∀ n, a 0 n = K := fun n => rfl
+  have ha1 : ∀ n, a 1 n = 0 := fun n => rfl
+  have hd0 : ∀ n, d 0 n = due n := fun n => rfl
+  have hd1 : ∀ n, d 1 n = -due n := fun n => rfl
+  have hs0 : ∀ n, s 0 n = 0 := fun n => rfl
+  have hs1 : ∀ n, s 1 n = diffQ * due n := fun n => rfl
+  have hdue_pos : ∀ n, 0 < due n := fun _ => hXpos
+  have hdue_le : ∀ n, due n ≤ X := fun _ => le_rfl
+  have hlam_nonneg : ∀ n, 0 ≤ repLam n := by
+    intro n
+    unfold repLam
+    split_ifs <;> norm_num
+  have hlam_le : ∀ n, repLam n ≤ 1 / 50 := by
+    intro n
+    unfold repLam
+    split_ifs <;> norm_num
+  have hlab0_low : ∀ n, 1 / 2 ≤ repLab 0 n := by
+    intro n
+    unfold repLab
+    split_ifs <;> norm_num
+  have hlab1_low : ∀ n, 1 / 4 ≤ repLab 1 n := by
+    intro n
+    unfold repLab
+    split_ifs <;> norm_num
+  have hlab1_child : ∀ n t, 29 / 61 ≤ repLab 1 (ich n t) := by
+    intro n t
+    unfold repLab
+    rw [ite_eq_right (by show n.1 + 1 ≠ 0; omega), lastShock_ich]
+    cases t <;> norm_num
+  have hwg_low : ∀ n, 61 / 100 ≤ 62 / 100 - repLam n / 2 := fun n => by
+    have := hlam_le n
+    linarith
+  have hy0_low : ∀ n, 61 * Y / 200 ≤ (repW K q).y q z 0 n := by
+    intro n
+    rw [ey]
+    calc 61 * Y / 200 = (1 / 2) * (61 / 100) * Y := by ring
+      _ ≤ repLab 0 n * (62 / 100 - repLam n / 2) * Y :=
+          mul_le_mul_of_nonneg_right
+            (mul_le_mul (hlab0_low n) (hwg_low n) (by norm_num)
+              (by linarith [hlab0_low n])) hY.le
+  have hy1_nonneg : ∀ n, 0 ≤ (repW K q).y q z 1 n := by
+    intro n
+    rw [ey]
+    refine mul_nonneg (mul_nonneg (by linarith [hlab1_low n]) ?_) hY.le
+    have := hwg_low n
+    linarith
+  have hrK : ∀ n, (repW K q).r q z n * K = 25 * K / 24 - repLam n * Y / 2 := by
+    intro n
+    rw [er]
+    field_simp
+  -- meals with the loans in force
+  set mv : Fin 2 → IHist Bool → ℝ := fun j n =>
+    if j = 0 then Lval
+    else if n.1 = 0 then Mval
+    else if lastShock n then Mval + Y / 100 else Mval - Y / 100 with hmv_def
+  have hmv_low : ∀ j n, Y / 4 ≤ mv j n := by
+    intro j n
+    rw [hmv_def]
+    show Y / 4 ≤ if j = 0 then Lval
+      else if n.1 = 0 then Mval
+      else if lastShock n then Mval + Y / 100 else Mval - Y / 100
+    split_ifs <;> linarith [hL_low, hM_low, hK, hY]
+  have hmv_pos : ∀ j n, 0 < mv j n := fun j n => by
+    have := hmv_low j n
+    linarith [hY]
+  have hain_val : ∀ j n, ain ((repW K q).house q) j (a j) n = ![K, 0] j := by
+    intro j n
+    unfold ain
+    rcases hpar : ((repW K q).house q).tr.par n with _ | m
+    · show (repW K q).x0 j * K = ![K, 0] j
+      fin_cases j <;> norm_num [repW]
+    · rfl
+  have hmeal : ∀ j n, cN ((repW K q).house q) ((repW K q).r q z)
+      (yF (fun _ => diffQ) d ((repW K q).y q z)) j (a j) n = mv j n := by
+    intro j n
+    by_cases h0 : n.1 = 0
+    · have hbef : bef (itree Bool) d j n = 0 := by
+        unfold bef
+        have hp : (itree Bool).par n = none := by
+          obtain ⟨t, v⟩ := n
+          cases t with
+          | zero => rfl
+          | succ t => simp at h0
+        rw [hp]
+      have hdue : due n = X := rfl
+      have hlam : repLam n = 1 / 100 := by
+        unfold repLam
+        rw [ite_eq_left h0]
+      have hlab : repLab j n = ![3 / 4, 1 / 4] j := by
+        unfold repLab
+        rw [ite_eq_left h0]
+      have hr := hrK n
+      rw [hlam] at hr
+      rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl <;>
+        unfold cN yF <;>
+        rw [hain_val, ey, hbef] <;>
+        simp [hd0, hd1, ha0, ha1, hdue, hlam, hlab, hmv_def, h0, hr] <;>
+        simp only [hL_def, hM_def, hX_def] <;> ring
+    · obtain ⟨m, t, rfl⟩ := exists_ich (Nat.pos_of_ne_zero h0)
+      have hbef : bef (itree Bool) d j (ich m t) = d j m := by
+        unfold bef
+        rw [show (itree Bool).par (ich m t) = some m from ipar_ich m t]
+      have hdue_child : due (ich m t) = X := rfl
+      have hdue_parent : due m = X := rfl
+      have hdepth : (ich m t).1 ≠ 0 := by show m.1 + 1 ≠ 0; omega
+      have hlast : lastShock (ich m t) = t := lastShock_ich m t
+      have hlam : repLam (ich m t) = if t then 0 else 1 / 50 := by
+        unfold repLam
+        rw [ite_eq_right hdepth, hlast]
+      have hlab : repLab j (ich m t)
+          = if t then ![1 / 2, 1 / 2] j else ![32 / 61, 29 / 61] j := by
+        unfold repLab
+        rw [ite_eq_right hdepth, hlast]
+      have hr := hrK (ich m t)
+      rw [hlam] at hr
+      rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl <;>
+        cases t <;>
+        unfold cN yF <;>
+        rw [hain_val, ey, hbef] <;>
+        simp [hd0, hd1, ha0, ha1, hdue_child, hdue_parent, hlam, hlab, hmv_def,
+          hdepth, hlast, hr] <;>
+        simp only [hL_def, hM_def, hX_def] <;> ring
+  have hpos : ∀ j n, 0 < cN ((repW K q).house q) ((repW K q).r q z)
+      (yF (fun _ => diffQ) d ((repW K q).y q z)) j (a j) n := by
+    intro j n
+    rw [hmeal]
+    exact hmv_pos j n
+  -- marginal weights, worths and brackets
+  have hβpos : ∀ j, 0 < (repW K q).P.β j := by
+    intro j
+    rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
+    · rw [hβ0]; exact hq0
+    · rw [hβ1]; norm_num
+  have hβlt : ∀ j, (repW K q).P.β j < 1 := by
+    intro j
+    rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
+    · rw [hβ0]; exact hq1
+    · rw [hβ1]; norm_num
+  have hmu : ∀ j n, muX (repW K q) q (fun _ => diffQ) z a d j n
+      = (repW K q).P.β j ^ n.1 * (1 / 2 : ℝ) ^ n.1 * mv j n ^ (-2 : ℝ) := by
+    intro j n
+    unfold muX
+    rw [hmeal]
+    rfl
+  have hmu_pos : ∀ j n, 0 < muX (repW K q) q (fun _ => diffQ) z a d j n := by
+    intro j n
+    rw [hmu]
+    refine mul_pos (mul_pos (pow_pos (hβpos j) _) (by positivity)) ?_
+    exact Real.rpow_pos_of_pos (hmv_pos j n) _
+  have he2 : ∀ x : ℝ, 0 < x → x ^ (-2 : ℝ) = (x ^ 2)⁻¹ := fun x hx => by
+    rw [show (-2 : ℝ) = -((2 : ℕ) : ℝ) by norm_num, Real.rpow_neg hx.le,
+      Real.rpow_natCast]
+  have hworth_factor : ∀ j n, worthX (repW K q) q (fun _ => diffQ) z a d j n
+      = (repW K q).P.β j * (mv j n) ^ 2
+        * ((mv j (ich n false)) ^ (-2 : ℝ) + (mv j (ich n true)) ^ (-2 : ℝ)) / 2 := by
+    intro j n
+    unfold worthX
+    rw [Fintype.sum_bool, hmu, hmu, hmu, he2 _ (hmv_pos j n),
+      he2 _ (hmv_pos j (ich n false)), he2 _ (hmv_pos j (ich n true))]
+    show ((repW K q).P.β j ^ (n.1 + 1) * (1 / 2 : ℝ) ^ (n.1 + 1)
+          * (mv j (ich n true) ^ 2)⁻¹
+        + (repW K q).P.β j ^ (n.1 + 1) * (1 / 2 : ℝ) ^ (n.1 + 1)
+          * (mv j (ich n false) ^ 2)⁻¹)
+        / ((repW K q).P.β j ^ n.1 * (1 / 2 : ℝ) ^ n.1 * (mv j n ^ 2)⁻¹)
+      = (repW K q).P.β j * mv j n ^ 2
+        * ((mv j (ich n false) ^ 2)⁻¹ + (mv j (ich n true) ^ 2)⁻¹) / 2
+    rw [pow_succ, pow_succ]
+    field_simp [(hβpos j).ne', (hmv_pos j n).ne']
+    ring
+  have hbracket_factor : ∀ j n,
+      (∑ t, muX (repW K q) q (fun _ => diffQ) z a d j (ich n t)
+          * (repW K q).r q z (ich n t))
+        - muX (repW K q) q (fun _ => diffQ) z a d j n
+      = muX (repW K q) q (fun _ => diffQ) z a d j n
+        * ((repW K q).P.β j * (mv j n) ^ 2
+          * ((mv j (ich n false)) ^ (-2 : ℝ) * (repW K q).r q z (ich n false)
+            + (mv j (ich n true)) ^ (-2 : ℝ) * (repW K q).r q z (ich n true)) / 2 - 1) := by
+    intro j n
+    rw [Fintype.sum_bool, hmu, hmu, hmu, he2 _ (hmv_pos j n),
+      he2 _ (hmv_pos j (ich n false)), he2 _ (hmv_pos j (ich n true))]
+    show (repW K q).P.β j ^ (n.1 + 1) * (1 / 2 : ℝ) ^ (n.1 + 1)
+          * (mv j (ich n true) ^ 2)⁻¹ * (repW K q).r q z (ich n true)
+        + (repW K q).P.β j ^ (n.1 + 1) * (1 / 2 : ℝ) ^ (n.1 + 1)
+          * (mv j (ich n false) ^ 2)⁻¹ * (repW K q).r q z (ich n false)
+        - (repW K q).P.β j ^ n.1 * (1 / 2 : ℝ) ^ n.1 * (mv j n ^ 2)⁻¹
+      = (repW K q).P.β j ^ n.1 * (1 / 2 : ℝ) ^ n.1 * (mv j n ^ 2)⁻¹
+        * ((repW K q).P.β j * mv j n ^ 2
+          * ((mv j (ich n false) ^ 2)⁻¹ * (repW K q).r q z (ich n false)
+            + (mv j (ich n true) ^ 2)⁻¹ * (repW K q).r q z (ich n true)) / 2 - 1)
+    rw [pow_succ, pow_succ]
+    field_simp [(hmv_pos j n).ne']
+    ring
+  have hmv_lender : ∀ n, mv 0 n = Lval := fun n => rfl
+  have hmv_worker_child : ∀ n t,
+      mv 1 (ich n t) = if t then Mval + Y / 100 else Mval - Y / 100 := by
+    intro n t
+    rw [hmv_def]
+    simp only [show (1 : Fin 2) ≠ 0 by norm_num, ite_false,
+      show (ich n t).1 ≠ 0 by show n.1 + 1 ≠ 0; omega, ite_false, lastShock_ich]
+  have hr_child : ∀ n t,
+      (repW K q).r q z (ich n t)
+        = if t then 25 / 24 else 25 / 24 - Y / (100 * K) := by
+    intro n t
+    rw [er]
+    have hlam : repLam (ich n t) = if t then 0 else 1 / 50 := by
+      unfold repLam
+      rw [ite_eq_right (by show n.1 + 1 ≠ 0; omega), lastShock_ich]
+    rw [hlam]
+    cases t <;> simp only [Bool.false_eq_true, ite_false, ite_true] <;> ring
+  have hr_le : ∀ n, (repW K q).r q z n ≤ 25 / 24 := by
+    intro n
+    rw [er]
+    have h1 : 0 ≤ repLam n * Y / (2 * K) :=
+      div_nonneg (mul_nonneg (hlam_nonneg n) hY.le) (by linarith [hK])
+    linarith [h1]
+  -- ratio bounds for the worker's meal
+  have hMpos : 0 < Mval := by linarith [hM_low, hY]
+  have hratio1 : (Mval / (Mval - Y / 100)) ^ 2 ≤ 961 / 841 := by
+    have h1 : Mval / (Mval - Y / 100) ≤ 31 / 29 := by
+      rw [div_le_iff₀ (by linarith [hM_low, hY])]
+      linarith [hM_low, hY]
+    calc (Mval / (Mval - Y / 100)) ^ 2 ≤ (31 / 29 : ℝ) ^ 2 :=
+          pow_le_pow_left₀ (div_nonneg hMpos.le (by linarith [hM_low, hY])) h1 2
+      _ = 961 / 841 := by norm_num
+  have hratio2 : (Mval / (Mval + Y / 100)) ^ 2 ≤ 1 := by
+    have h1 : Mval / (Mval + Y / 100) ≤ 1 :=
+      div_le_one_of_le₀ (by linarith [hY]) (by linarith [hMpos, hY])
+    calc (Mval / (Mval + Y / 100)) ^ 2 ≤ (1 : ℝ) ^ 2 :=
+          pow_le_pow_left₀ (div_nonneg hMpos.le (by linarith [hMpos, hY])) h1 2
+      _ = 1 := by norm_num
+  have hratio5 : ((Mval + Y / 100) / (Mval - Y / 100)) ^ 2 ≤ 225 / 196 := by
+    have h1 : (Mval + Y / 100) / (Mval - Y / 100) ≤ 15 / 14 := by
+      rw [div_le_iff₀ (by linarith [hM_low, hY])]
+      linarith [hM_low, hY]
+    calc ((Mval + Y / 100) / (Mval - Y / 100)) ^ 2 ≤ (15 / 14 : ℝ) ^ 2 :=
+          pow_le_pow_left₀ (div_nonneg (by linarith [hMpos, hY])
+            (by linarith [hM_low, hY])) h1 2
+      _ = 225 / 196 := by norm_num
+  have hratio6 : ((Mval - Y / 100) / (Mval + Y / 100)) ^ 2 ≤ 1 := by
+    have h1 : (Mval - Y / 100) / (Mval + Y / 100) ≤ 1 :=
+      div_le_one_of_le₀ (by linarith [hY]) (by linarith [hMpos, hY])
+    calc ((Mval - Y / 100) / (Mval + Y / 100)) ^ 2 ≤ (1 : ℝ) ^ 2 :=
+          pow_le_pow_left₀ (div_nonneg (by linarith [hM_low, hY])
+            (by linarith [hMpos, hY])) h1 2
+      _ = 1 := by norm_num
+  have hfactor_eq : ∀ {β x u v : ℝ}, 0 < x → 0 < u → 0 < v →
+      β * x ^ 2 * (u ^ (-2 : ℝ) + v ^ (-2 : ℝ)) / 2
+        = β * ((x / u) ^ 2 + (x / v) ^ 2) / 2 := by
+    intro β x u v hx hu hv
+    have e1 : (x / u) ^ 2 = x ^ 2 * (u ^ 2)⁻¹ := by rw [div_pow, div_eq_mul_inv]
+    have e2 : (x / v) ^ 2 = x ^ 2 * (v ^ 2)⁻¹ := by rw [div_pow, div_eq_mul_inv]
+    rw [he2 u hu, he2 v hv, e1, e2]
+    ring
+  have hfactor_eq_r : ∀ {β x u v r₁ r₂ : ℝ}, 0 < x → 0 < u → 0 < v →
+      β * x ^ 2 * (u ^ (-2 : ℝ) * r₁ + v ^ (-2 : ℝ) * r₂) / 2
+        = β * ((x / u) ^ 2 * r₁ + (x / v) ^ 2 * r₂) / 2 := by
+    intro β x u v r₁ r₂ hx hu hv
+    have e1 : (x / u) ^ 2 = x ^ 2 * (u ^ 2)⁻¹ := by rw [div_pow, div_eq_mul_inv]
+    have e2 : (x / v) ^ 2 = x ^ 2 * (v ^ 2)⁻¹ := by rw [div_pow, div_eq_mul_inv]
+    rw [he2 u hu, he2 v hv, e1, e2]
+    ring
+  have hLpos : 0 < Lval := by linarith [hL_low, hK, hY]
+  have hmv_worker_root : ∀ n, n.1 = 0 → mv 1 n = Mval := by
+    intro n hn
+    rw [hmv_def]
+    simp only [show (1 : Fin 2) ≠ 0 by norm_num, ite_false, hn, ite_true]
+  have hmv_worker_nonroot : ∀ n, n.1 ≠ 0 →
+      mv 1 n = if lastShock n then Mval + Y / 100 else Mval - Y / 100 := by
+    intro n hn
+    rw [hmv_def]
+    simp only [show (1 : Fin 2) ≠ 0 by norm_num, ite_false, hn, ite_false]
+  have hr_nonneg : ∀ n, 0 ≤ (repW K q).r q z n := by
+    intro n
+    rw [er, hYK]
+    have h1 : repLam n * (73 * K / 198) / (2 * K) = repLam n * 73 / 396 := by
+      field_simp
+      ring
+    rw [h1]
+    have h2 := hlam_le n
+    linarith [h2]
+  have hworth_lender : ∀ n, worthX (repW K q) q (fun _ => diffQ) z a d 0 n = diffQ := by
+    intro n
+    rw [hworth_factor, hβ0, hmv_lender, hmv_lender, hmv_lender,
+      hfactor_eq (β := diffQ) (x := Lval) (u := Lval) (v := Lval) hLpos hLpos hLpos,
+      div_self hLpos.ne']
+    norm_num
+  have hworth_worker : ∀ n, worthX (repW K q) q (fun _ => diffQ) z a d 1 n ≤ diffQ := by
+    intro n
+    by_cases h0 : n.1 = 0
+    · rw [hworth_factor, hβ1, hmv_worker_root n h0,
+        hmv_worker_child n false, hmv_worker_child n true]
+      simp only [Bool.false_eq_true, ite_false, ite_true]
+      rw [hfactor_eq (β := 17 / 20) (x := Mval) (u := Mval - Y / 100) (v := Mval + Y / 100)
+        hMpos (by linarith [hM_low, hY]) (by linarith [hMpos, hY])]
+      linarith [hratio1, hratio2, hqlo]
+    · rw [hworth_factor, hβ1, hmv_worker_nonroot n h0,
+        hmv_worker_child n false, hmv_worker_child n true]
+      simp only [Bool.false_eq_true, ite_false, ite_true]
+      by_cases hg : lastShock n
+      · rw [ite_eq_left hg, hfactor_eq (β := 17 / 20) (x := Mval + Y / 100)
+          (u := Mval - Y / 100) (v := Mval + Y / 100)
+          (by linarith [hMpos, hY]) (by linarith [hM_low, hY])
+          (by linarith [hMpos, hY]),
+          div_self (by linarith [hMpos, hY] : Mval + Y / 100 ≠ 0)]
+        linarith [hratio5, hqlo]
+      · rw [ite_eq_right hg, hfactor_eq (β := 17 / 20) (x := Mval - Y / 100)
+          (u := Mval - Y / 100) (v := Mval + Y / 100)
+          (by linarith [hM_low, hY]) (by linarith [hM_low, hY])
+          (by linarith [hMpos, hY]),
+          div_self (by linarith [hM_low, hY] : Mval - Y / 100 ≠ 0)]
+        linarith [hratio6, hqlo]
+  have hbracket_lender : ∀ n,
+      (∑ t, muX (repW K q) q (fun _ => diffQ) z a d 0 (ich n t)
+          * (repW K q).r q z (ich n t))
+        - muX (repW K q) q (fun _ => diffQ) z a d 0 n = 0 := by
+    intro n
+    rw [hbracket_factor, hβ0, hmv_lender, hmv_lender, hmv_lender,
+      hfactor_eq_r (β := diffQ) (x := Lval) (u := Lval) (v := Lval) hLpos hLpos hLpos,
+      div_self hLpos.ne', hr_child n false, hr_child n true]
+    simp only [Bool.false_eq_true, ite_false, ite_true, one_pow, one_mul]
+    have h1 : diffQ * ((25 / 24 - Y / (100 * K)) + 25 / 24) / 2 = 1 := by
+      have h2 : (25 / 24 - Y / (100 * K) + 25 / 24) / 2 = 25 / 24 - Y / (200 * K) := by
+        field_simp
+        ring
+      calc diffQ * ((25 / 24 - Y / (100 * K)) + 25 / 24) / 2
+          = diffQ * (25 / 24 - Y / (200 * K)) := by rw [← h2]; ring
+        _ = 1 := hrest
+    rw [h1]
+    simp
+  have hYKb1 : Y / (100 * K) ≤ 25 / 24 := by
+    rw [div_le_iff₀ (by positivity : (0:ℝ) < 100 * K)]
+    linarith [hYK, hK]
+  have hYKb2 : Y / (200 * K) ≤ 25 / 24 := by
+    rw [div_le_iff₀ (by positivity : (0:ℝ) < 200 * K)]
+    linarith [hYK, hK]
+  have hbracket_worker : ∀ n,
+      (∑ t, muX (repW K q) q (fun _ => diffQ) z a d 1 (ich n t)
+          * (repW K q).r q z (ich n t))
+        - muX (repW K q) q (fun _ => diffQ) z a d 1 n ≤ 0 := by
+    intro n
+    rw [hbracket_factor, hβ1]
+    refine mul_nonpos_of_nonneg_of_nonpos (hmu_pos 1 n).le ?_
+    by_cases h0 : n.1 = 0
+    · rw [hmv_worker_root n h0, hmv_worker_child n false, hmv_worker_child n true,
+        hr_child n false, hr_child n true]
+      simp only [Bool.false_eq_true, ite_false, ite_true]
+      rw [hfactor_eq_r (β := 17 / 20) (x := Mval) (u := Mval - Y / 100)
+        (v := Mval + Y / 100) hMpos (by linarith [hM_low, hY])
+        (by linarith [hMpos, hY])]
+      have ht1 : (Mval / (Mval - Y / 100)) ^ 2 * (25 / 24 - Y / (100 * K))
+          ≤ (961 / 841) * (25 / 24) :=
+        mul_le_mul hratio1 (by
+          have h1 : 0 ≤ Y / (100 * K) := by positivity
+          linarith [h1]) (by
+          have h1 : 0 ≤ Y / (100 * K) := by positivity
+          linarith [hYKb1]) (by norm_num)
+      have ht2 : (Mval / (Mval + Y / 100)) ^ 2 * (25 / 24 : ℝ) ≤ 25 / 24 := by
+        have h1 := mul_le_mul_of_nonneg_right hratio2 (by norm_num : (0:ℝ) ≤ 25 / 24)
+        linarith [h1]
+      linarith [ht1, ht2]
+    · rw [hmv_worker_nonroot n h0, hmv_worker_child n false, hmv_worker_child n true,
+        hr_child n false, hr_child n true]
+      simp only [Bool.false_eq_true, ite_false, ite_true]
+      by_cases hg : lastShock n
+      · rw [ite_eq_left hg, hfactor_eq_r (β := 17 / 20) (x := Mval + Y / 100)
+          (u := Mval - Y / 100) (v := Mval + Y / 100)
+          (by linarith [hMpos, hY]) (by linarith [hM_low, hY])
+          (by linarith [hMpos, hY]),
+          div_self (by linarith [hMpos, hY] : Mval + Y / 100 ≠ 0)]
+        have ht1 : ((Mval + Y / 100) / (Mval - Y / 100)) ^ 2
+            * (25 / 24 - Y / (100 * K)) ≤ (225 / 196) * (25 / 24) :=
+          mul_le_mul hratio5 (by
+            have h1 : 0 ≤ Y / (100 * K) := by positivity
+            linarith [h1]) (by
+            have h1 : 0 ≤ Y / (100 * K) := by positivity
+            linarith [hYKb1]) (by norm_num)
+        simp only [one_pow, one_mul]
+        linarith [ht1]
+      · rw [ite_eq_right hg, hfactor_eq_r (β := 17 / 20) (x := Mval - Y / 100)
+          (u := Mval - Y / 100) (v := Mval + Y / 100)
+          (by linarith [hM_low, hY]) (by linarith [hM_low, hY])
+          (by linarith [hMpos, hY]),
+          div_self (by linarith [hM_low, hY] : Mval - Y / 100 ≠ 0)]
+        have ht2 : ((Mval - Y / 100) / (Mval + Y / 100)) ^ 2 * (25 / 24 : ℝ)
+            ≤ 25 / 24 := by
+          have h1 := mul_le_mul_of_nonneg_right hratio6 (by norm_num : (0:ℝ) ≤ 25 / 24)
+          linarith [h1]
+        have ht1 : (1 : ℝ) ^ 2 * (25 / 24 - Y / (100 * K)) ≤ 25 / 24 := by
+          have h1 : 0 ≤ Y / (100 * K) := by positivity
+          simp only [one_pow, one_mul]
+          linarith [h1]
+        linarith [ht1, ht2]
+  have heuler : ∀ j n (b : ℝ), 0 ≤ b →
+      ((∑ t, muX (repW K q) q (fun _ => diffQ) z a d j (ich n t)
+          * (repW K q).r q z (ich n t))
+        - muX (repW K q) q (fun _ => diffQ) z a d j n) * (b - a j n) ≤ 0 := by
+    intro j n b hbnd
+    rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
+    · rw [hbracket_lender n, zero_mul]
+    · simp only [ha1, sub_zero]
+      exact mul_nonpos_of_nonpos_of_nonneg (hbracket_worker n) hbnd
+  have hterm : ∀ j, Tendsto (fun N => dat N fun n =>
+      muX (repW K q) q (fun _ => diffQ) z a d j n * a j n) atTop (𝓝 0) := by
+    intro j
+    have h1 := dat_tendsto_zero_of_meal_bound (β := (repW K q).P.β j) (m := Y / 4)
+      (C := K) (meal := mv j) (hold := a j) (hβpos j).le (hβlt j) (by linarith [hY])
+      hK.le (hmv_low j) (fun n => by
+        rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
+        · simp only [ha0]; exact ⟨hK.le, le_rfl⟩
+        · simp only [ha1]; exact ⟨le_rfl, hK.le⟩)
+    simpa only [hmu] using h1
+  have hQ : ∀ j, ∃ Q, Tendsto (fun N => dsum N fun n => ((repW K q).house q).π j n
+      * cN ((repW K q).house q) ((repW K q).r q z)
+          (yF (fun _ => diffQ) d ((repW K q).y q z)) j (a j) n
+        ^ (1 - (repW K q).σ j)) atTop (𝓝 Q) := by
+    intro j
+    obtain ⟨Q, hQj⟩ := dsum_tendsto_of_meal_bound (β := (repW K q).P.β j) (m := Y / 4)
+      (meal := mv j) (hβpos j).le (hβlt j) (by linarith [hY]) (hmv_low j)
+    refine ⟨Q, hQj.congr fun N => ?_⟩
+    refine dsum_congr fun n _ => ?_
+    rw [hmeal]
+    show (repW K q).P.β j ^ n.1 * (1 / 2 : ℝ) ^ n.1 * mv j n ^ (-1 : ℝ)
+      = (repW K q).P.β j ^ n.1 * (1 / 2 : ℝ) ^ n.1 * mv j n ^ (1 - (2 : ℝ))
+    rw [show (1 : ℝ) - 2 = -1 by norm_num]
+  have hsafe : Safe (repW K q) s q (fun _ => diffQ) z := by
+    intro j n t
+    rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
+    · rw [hs0, zero_div]
+      have := hy0_low (ich n t)
+      linarith [this, hY, hK]
+    · rw [hs1, mul_div_cancel_left₀ _ hq0.ne', ey]
+      have h1 : 29 * Y / 100 ≤ repLab 1 (ich n t)
+          * (62 / 100 - repLam (ich n t) / 2) * Y := by
+        calc 29 * Y / 100 = (29 / 61) * (61 / 100) * Y := by ring
+          _ ≤ repLab 1 (ich n t) * (62 / 100 - repLam (ich n t) / 2) * Y :=
+              mul_le_mul_of_nonneg_right
+                (mul_le_mul (hlab1_child n t) (hwg_low (ich n t)) (by norm_num)
+                  (by linarith [hlab1_child n t])) hY.le
+      linarith [h1, hdue_le n, hXle]
+  have hsafeD : SafeD (repW K q) s q (fun _ => diffQ) z d := by
+    intro j n
+    rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
+    · have hbef : bef (itree Bool) (fun i m => s i m / (fun _ => diffQ) m) 0 n = 0 := by
+        unfold bef
+        rcases (itree Bool).par n with _ | m
+        · rfl
+        · simp [hs0]
+      rw [hd0, hbef, add_zero]
+      have h1 : diffQ * due n ≤ X := by
+        calc diffQ * due n ≤ 1 * due n :=
+              mul_le_mul_of_nonneg_right hq1.le (hdue_pos n).le
+          _ ≤ X := by simpa using hdue_le n
+      have h2 := hy0_low n
+      linarith [h1, h2, hXle, hY]
+    · by_cases h0 : n.1 = 0
+      · have hbef : bef (itree Bool) (fun i m => s i m / (fun _ => diffQ) m) 1 n = 0 := by
+          unfold bef
+          have hp : (itree Bool).par n = none := by
+            obtain ⟨t, v⟩ := n
+            cases t with
+            | zero => rfl
+            | succ t => simp at h0
+          rw [hp]
+        rw [hd1, hbef, add_zero]
+        have h1 : diffQ * (-due n) ≤ 0 :=
+          mul_nonpos_of_nonneg_of_nonpos hq0.le (by linarith [hdue_pos n])
+        linarith [h1, hy1_nonneg n]
+      · obtain ⟨m, t, rfl⟩ := exists_ich (Nat.pos_of_ne_zero h0)
+        have hbef : bef (itree Bool) (fun i m => s i m / (fun _ => diffQ) m) 1 (ich m t)
+            = due m := by
+          unfold bef
+          rw [show (itree Bool).par (ich m t) = some m from ipar_ich m t]
+          show s 1 m / diffQ = due m
+          rw [hs1, mul_div_cancel_left₀ _ hq0.ne']
+        rw [hd1, hbef]
+        have hdue_child : due (ich m t) = X := rfl
+        rw [hdue_child]
+        have h1 : diffQ * (-X) + due m ≤ X := by
+          have h2 := hdue_le m
+          have h3 : diffQ * (-X) ≤ 0 :=
+            mul_nonpos_of_nonneg_of_nonpos hq0.le (by linarith [hXpos])
+          linarith [h2, h3]
+        have h2 : 29 * Y / 100 ≤ (repW K q).y q z 1 (ich m t) := by
+          rw [ey]
+          calc 29 * Y / 100 = (29 / 61) * (61 / 100) * Y := by ring
+            _ ≤ repLab 1 (ich m t) * (62 / 100 - repLam (ich m t) / 2) * Y :=
+                mul_le_mul_of_nonneg_right
+                  (mul_le_mul (hlab1_child m t) (hwg_low (ich m t)) (by norm_num)
+                    (by linarith [hlab1_child m t])) hY.le
+        linarith [h1, h2, hXle, hY]
+  have hyD : ∀ j n, 0 ≤ yF (fun _ => diffQ) d ((repW K q).y q z) j n := by
+    intro j n
+    have h := hmeal j n
+    unfold cN at h
+    rw [hain_val] at h
+    rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
+    · simp only [ha0, Matrix.cons_val_zero] at h
+      have h1 := hrK n
+      have h2 := hmv_lender n
+      have h3 := hlam_nonneg n
+      have h4 : 0 ≤ repLam n * Y := mul_nonneg h3 hY.le
+      linarith [h, h1, h2, hL_low, h4, hlam_le n, hY]
+    · simp only [ha1, Matrix.cons_val_one, Matrix.cons_val_zero, mul_zero, zero_add,
+        sub_zero] at h
+      rw [h]
+      exact (hmv_pos 1 n).le
+  have hlim : ∀ j, Limits ((repW K q).house q) j (a j) := by
+    intro j n
+    refine ⟨?_, fun hκ => absurd hκ one_ne_zero⟩
+    rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
+    · simp only [ha0]; exact hK.le
+    · simp only [ha1]; exact le_rfl
+  have hloans : ∀ j, LoanPlan (repW K q) s (fun _ => diffQ) d j := by
+    intro j n
+    refine ⟨?_, fun hκ => absurd hκ one_ne_zero⟩
+    rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
+    · rw [hs0, hd0, neg_zero]
+      exact mul_nonneg hq0.le (hdue_pos n).le
+    · rw [hs1, hd1]
+      ring_nf
+      exact le_rfl
+  have hworth : ∀ j n, (repW K q).kap n ≠ 0 →
+      (worthX (repW K q) q (fun _ => diffQ) z a d j n ≤ diffQ
+        ∧ diffQ * d j n = -s j n)
+        ∨ worthX (repW K q) q (fun _ => diffQ) z a d j n = diffQ := by
+    intro j n _
+    rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
+    · exact Or.inr (hworth_lender n)
+    · refine Or.inl ⟨hworth_worker n, ?_⟩
+      rw [hd1, hs1]
+      ring
+  have hVote : VoteEqX (repW K q) s q (fun _ => diffQ) z a d := by
+    refine trade_supports_quiet_of_euler_varying hb ho (fun n => hK) (fun _ => hq0)
+      hsafe hsafeD hlim hloans hpos hyD hr_nonneg heuler hterm hQ hworth
+      (fun n => ?_) (fun n => ?_) (fun n => ?_) (fun n => ?_) (fun n => ?_)
+      (fun n τ hτ => ?_) (fun n θ _ => eiv a n θ)
+    · show K = ∑ j, a j n
+      simp only [Fin.sum_univ_two, ha0, ha1, add_zero]
+    · rw [Fin.sum_univ_two, hd0, hd1, add_neg_cancel]
+    · rw [eco n]
+      rfl
+    · exact ⟨le_rfl, le_rfl⟩
+    · exact ⟨le_rfl, zero_le_one⟩
+    · have hτ' : τ = z n 2 := le_antisymm hτ.2 hτ.1
+      funext i m
+      unfold ySplit VInf.y
+      rw [hτ', sub_self, zero_mul, zero_mul, ite_self, add_zero]
+  have hr_vals : ∀ n, (repW K q).r q z (ich n true) = 25 / 24
+      ∧ (repW K q).r q z (ich n false) = 2569 / 2475
+      ∧ (repW K q).r q z (ich n true) ≠ (repW K q).r q z (ich n false) := by
+    intro n
+    have hgood : (repW K q).r q z (ich n true) = 25 / 24 := by
+      rw [hr_child n true]
+      simp
+    have hbad : (repW K q).r q z (ich n false) = 2569 / 2475 := by
+      rw [hr_child n false]
+      simp only [Bool.false_eq_true, ite_false]
+      rw [hYK]
+      field_simp
+      norm_num
+    exact ⟨hgood, hbad, by rw [hgood, hbad]; norm_num⟩
+  have hy_vals : ∀ n, (repW K q).y q z 1 (ich n true) = 31 * Y / 100
+      ∧ (repW K q).y q z 1 (ich n false) = 29 * Y / 100 := by
+    intro n
+    constructor
+    · rw [ey]
+      have hlam : repLam (ich n true) = 0 := by
+        unfold repLam
+        rw [ite_eq_right (by show n.1 + 1 ≠ 0; omega), lastShock_ich]
+        rfl
+      have hlab : repLab 1 (ich n true) = 1 / 2 := by
+        unfold repLab
+        rw [ite_eq_right (by show n.1 + 1 ≠ 0; omega), lastShock_ich]
+        rfl
+      rw [hlam, hlab]
+      ring
+    · rw [ey]
+      have hlam : repLam (ich n false) = 1 / 50 := by
+        unfold repLam
+        rw [ite_eq_right (by show n.1 + 1 ≠ 0; omega), lastShock_ich]
+        rfl
+      have hlab : repLab 1 (ich n false) = 29 / 61 := by
+        unfold repLab
+        rw [ite_eq_right (by show n.1 + 1 ≠ 0; omega), lastShock_ich]
+        rfl
+      rw [hlam, hlab]
+      ring
+  refine ⟨K, q, q, Y, X, z, a, d, s, hK, hY, hXpos, hX_def, hb, ho, hβ0, hβ1,
+    hVote, fun n => ⟨?_, ?_⟩, hr_vals,
+    fun n x hx => return_differ_NEGATIVE (hr_vals n).2.2 hx, hy_vals, hworth_lender,
+    fun n => ⟨hworth_worker n, ?_⟩⟩
+  · exact hd1 n
+  · exact hd0 n
+  · rw [hd1, hs1]
+    ring
+
+end Repeated
+
 #print axioms CompleteLoopFixedLoanShocks.trade_supports_alloc
 #print axioms CompleteLoopFixedLoanShocks.trade_supports_quiet
 #print axioms CompleteLoopFixedLoanShocks.worthX_zero
@@ -2659,5 +3588,8 @@ end Differing
 #print axioms CompleteLoopFixedLoanShocks.trade_supports_quiet_of_euler_varying
 #print axioms CompleteLoopFixedLoanShocks.diff_facts
 #print axioms CompleteLoopFixedLoanShocks.fixed_differing_return_witness
+#print axioms CompleteLoopFixedLoanShocks.lastShock_ich
+#print axioms CompleteLoopFixedLoanShocks.rep_facts
+#print axioms CompleteLoopFixedLoanShocks.fixed_repeated_shocks_witness
 
 end CompleteLoopFixedLoanShocks
