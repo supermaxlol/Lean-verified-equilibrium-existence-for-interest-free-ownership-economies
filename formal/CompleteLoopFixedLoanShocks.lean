@@ -613,7 +613,7 @@ theorem shock_facts {K q : ℝ} (hK : 0 < K) (hq : 0 < q)
         ↔ capTot (shockP K q) < (shockW K q).prod.D K :=
       hb.mreg.rn_pos_iff hC hK
     refine le_antisymm (not_lt.1 fun h' => ?_) hnn
-    exact absurd (hiff.1 h') (not_lt.2 hD')
+    linarith [hiff.1 h', hD']
   have ebase : ∀ n, baseN ((shockW K q).full q) z n = 0 := fun n => by
     unfold baseN
     rw [eC, show ((shockW K q).full q).dc = 0 from rfl,
