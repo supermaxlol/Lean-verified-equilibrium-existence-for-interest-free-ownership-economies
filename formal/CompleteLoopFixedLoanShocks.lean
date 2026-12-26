@@ -617,7 +617,7 @@ theorem shock_facts {K q : ℝ} (hK : 0 < K) (hq : 0 < q)
   have ebase : ∀ n, baseN ((shockW K q).full q) z n = 0 := fun n => by
     unfold baseN
     rw [eC, show ((shockW K q).full q).dc = 0 from rfl,
-      show ((shockW K q).full q).cl n = q from rfl, ← hcq]
+      show ((shockW K q).full q).cl n = q from rfl, hcq]
     simp
   have etop : ∀ n, topN ((shockW K q).full q) plain z n = 0 := fun n => by
     unfold topN
