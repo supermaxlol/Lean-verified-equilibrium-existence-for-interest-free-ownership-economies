@@ -669,6 +669,11 @@ Euler bracket condition and terminal term, at the meals eaten with the loans in
 force. No hypothesis says the return is known one date ahead or the same at two
 shocks. What is not proved is that such an allocation exists from primitives
 alone: that is the open step named in the header. -/
+/-- At the income after the loans in force, `muY` is `muX`. -/
+theorem muY_yF (j : I) (n : IHist S) :
+    muY (W := W) (c := c) (z := z) (y' := yF q d (W.y c z)) (a := a) j n
+      = muX W c q z a d j n := rfl
+
 theorem trade_supports_quiet_of_euler_varying [Nonempty S] [DecidableEq S] {lbar : ℝ} {k : ℕ}
     (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hz : ∀ n, 0 < z n 0)
     (hq : ∀ n, 0 < q n) (hsafe : Safe W s c q z) (hsafeD : SafeD W s c q z d)
@@ -700,7 +705,7 @@ theorem trade_supports_quiet_of_euler_varying [Nonempty S] [DecidableEq S] {lbar
   have hbest := claims_best_of_euler_varying (W := W) (s := fun _ _ => 0) (c := c) (z := z)
     (a := a) (y' := yF q d (W.y c z)) hb ho hpos
     (fun j n b hbnd => heuler j n b (by simpa using hbnd))
-    (fun j => by simpa using hterm j) j b (by simpa using hbl) hbp ε hε
+    (fun j => by simpa only [Pi.zero_apply, add_zero, muY_yF] using hterm j) j b (by simpa using hbl) hbp ε hε
   exact hbest
 
 end VaryingSupport
@@ -744,16 +749,16 @@ theorem dsum_tendsto_of_meal_bound {β m : ℝ} (hβ0 : 0 ≤ β) (hβ1 : β < 1
         ≤ ∑ t ∈ range N, β ^ t / m := sum_le_sum fun t _ => hdat t
       _ ≤ 1 / (m * (1 - β)) := by
           have hsum : (∑ t ∈ range N, β ^ t) ≤ 1 / (1 - β) := by
-            rw [← tsum_geometric_of_lt_one hβ0 hβ1]
+            rw [one_div, ← tsum_geometric_of_lt_one hβ0 hβ1]
             exact (summable_geometric_of_lt_one hβ0 hβ1).sum_le_tsum (range N)
               fun t _ => pow_nonneg hβ0 t
-          calc (∑ t ∈ range N, β ^ t / m) = (∑ t ∈ range N, β ^ t) / m := sum_div.symm
+          calc (∑ t ∈ range N, β ^ t / m) = (∑ t ∈ range N, β ^ t) / m := (Finset.sum_div).symm
             _ ≤ (1 / (1 - β)) / m := div_le_div_of_nonneg_right hsum hm.le
-            _ = 1 / (m * (1 - β)) := by field_simp; ring
+            _ = 1 / (m * (1 - β)) := by field_simp
 
 /-- Discounted marginal weights against a bounded holding vanish at depth. -/
 theorem dat_tendsto_zero_of_meal_bound {β m C : ℝ} (hβ0 : 0 ≤ β) (hβ1 : β < 1)
-    (hm : 0 < m) (hC : 0 ≤ C) {meal hold : IHist Bool → ℝ}
+    (hm : 0 < m) (_hC : 0 ≤ C) {meal hold : IHist Bool → ℝ}
     (hmeal : ∀ n, m ≤ meal n) (hhold : ∀ n, 0 ≤ hold n ∧ hold n ≤ C) :
     Tendsto (fun N => dat N fun n => β ^ n.1 * (1 / 2 : ℝ) ^ n.1
       * meal n ^ (-2 : ℝ) * hold n) atTop (𝓝 0) := by
@@ -986,6 +991,8 @@ theorem shock_facts {K q : ℝ} (hK : 0 < K) (hq : 0 < q)
     field_simp
     linarith [hR2]
   · show shockLab j n * wgN ((shockW K q).full q) plain z n = shockLab j n * w
+    rw [show diffLab j n * (62 / 100 - diffLam n / 2) * Y
+        = diffLab j n * ((62 / 100 - diffLam n / 2) * Y) by ring]
     congr 1
     unfold wgN yN
     rw [eK, eC, hcq, show z n 2 = 0 from rfl,
@@ -1683,7 +1690,7 @@ section Differing
 
 /-- The price of a safe unit in the differing-return economy: the reciprocal of
 the return at every node but the second date, `41177/39600`. -/
-def diffQ : ℝ := 39600 / 41177
+noncomputable def diffQ : ℝ := 39600 / 41177
 
 /-- The levy. Nothing after the good shock at the second date, `1/50` after the
 bad shock, `1/100` at every other node. This is what makes the return differ. -/
@@ -1771,7 +1778,7 @@ theorem diffW_ok (K q : ℝ) : InfOK (diffW K q) (1 / 50) 0 where
     ring
 
 /-- Capital, capacity, split and share that do not move. The split is a half. -/
-def diffZ (K C : ℝ) : Plan (IHist Bool) := fun _ => ![K, C, 1 / 2, 0]
+noncomputable def diffZ (K C : ℝ) : Plan (IHist Bool) := fun _ => ![K, C, 1 / 2, 0]
 
 /-- Prices, incomes and ballots of the differing-return economy at rest. The
 return is `25/24 - diffLam n * Y / (2K)`, so it is `25/24` after the good shock
@@ -1916,7 +1923,6 @@ theorem fixed_differing_return_witness :
   have hYK : Y = 73 * K / 198 := by
     have h1 := congrArg (· * K) hR
     field_simp at h1
-    rw [← hY_def] at h1
     linarith [h1]
   set z : Plan (IHist Bool) := diffZ K (capTot (diffW K q).P) with hz_def
   obtain ⟨eK, er, ey, eco, eiv⟩ := diff_facts hK hq hDcap hR
@@ -1929,8 +1935,9 @@ theorem fixed_differing_return_witness :
   have hβ1 : (diffW K q).P.β 1 = 17 / 20 := rfl
   have hrest : diffQ * (25 / 24 - Y / (200 * K)) = 1 := by
     rw [hYK]
-    field_simp [diffQ]
-    ring
+    unfold diffQ
+    field_simp
+    norm_num
   -- amounts due on the fixed loan, and the two meals
   set X1 : ℝ := (123 / 800 + 3 * diffQ / 400) * Y with hX1_def
   set X0 : ℝ := X1 - 3 * Y / 400 with hX0_def
@@ -1976,12 +1983,14 @@ theorem fixed_differing_return_witness :
   have hdue_pos : ∀ n, 0 < due n := by
     intro n
     rw [hdue_def]
+    show 0 < if n.1 = 0 then X0 else X1
     split_ifs
     · exact hX0pos
     · exact hX1pos
   have hdue_le : ∀ n, due n ≤ X1 := by
     intro n
     rw [hdue_def]
+    show (if n.1 = 0 then X0 else X1) ≤ X1
     split_ifs
     · exact hX0lt.le
     · exact le_rfl
@@ -2033,7 +2042,6 @@ theorem fixed_differing_return_witness :
     intro n
     rw [er]
     field_simp
-    ring
   -- meals with the loans in force
   set mv : Fin 2 → IHist Bool → ℝ := fun j n =>
     if j = 0 then Lval
@@ -2042,6 +2050,9 @@ theorem fixed_differing_return_witness :
   have hmv_low : ∀ j n, Y / 4 ≤ mv j n := by
     intro j n
     rw [hmv_def]
+    show Y / 4 ≤ if j = 0 then Lval
+      else if n.1 = 1 then if good n then Mval + Y / 100 else Mval - Y / 100
+      else Mval
     split_ifs <;> linarith [hL_low, hM_low, hK, hY]
   have hmv_pos : ∀ j n, 0 < mv j n := fun j n => by
     have := hmv_low j n
@@ -2065,7 +2076,7 @@ theorem fixed_differing_return_witness :
           | zero => rfl
           | succ t => simp at h0
         rw [hp]
-      have hdue : due n = X0 := by rw [hdue_def]; exact if_pos h0
+      have hdue : due n = X0 := by rw [hdue_def]; exact ite_eq_left h0
       have hlam : diffLam n = 1 / 100 := by
         unfold diffLam
         rw [ite_eq_right (by omega : n.1 ≠ 1)]
@@ -2078,18 +2089,18 @@ theorem fixed_differing_return_witness :
         unfold cN yF <;>
         rw [hain_val, ey, hbef] <;>
         simp [hd0, hd1, ha0, ha1, hdue, hlam, hlab, hmv_def, h0, hr] <;>
-        rw [hL_def, hM_def, hX0_def, hX1_def] <;> ring
+        simp only [hL_def, hM_def, hX0_def, hX1_def] <;> ring
     · obtain ⟨m, t, rfl⟩ := exists_ich (Nat.pos_of_ne_zero h0)
       have hbef : bef (itree Bool) d j (ich m t) = d j m := by
         unfold bef
         rw [show (itree Bool).par (ich m t) = some m from ipar_ich m t]
       have hdue_child : due (ich m t) = X1 := by
         rw [hdue_def]
-        exact if_neg (by show m.1 + 1 ≠ 0; omega)
+        exact ite_eq_right (by show m.1 + 1 ≠ 0; omega)
       by_cases hm : m.1 = 0
       · have hdepth1 : (ich m t).1 = 1 := by show m.1 + 1 = 1; omega
         have hgood : good (ich m t) = t := by rw [good_ich, ite_eq_left hm]
-        have hdue_parent : due m = X0 := by rw [hdue_def]; exact if_pos hm
+        have hdue_parent : due m = X0 := by rw [hdue_def]; exact ite_eq_left hm
         have hlam : diffLam (ich m t) = if t then 0 else 1 / 50 := by
           unfold diffLam
           rw [ite_eq_left hdepth1, hgood]
@@ -2105,9 +2116,9 @@ theorem fixed_differing_return_witness :
           rw [hain_val, ey, hbef] <;>
           simp [hd0, hd1, ha0, ha1, hdue_child, hdue_parent, hlam, hlab, hmv_def,
             hdepth1, hgood, hr] <;>
-          rw [hL_def, hM_def, hX0_def, hX1_def] <;> ring
+          simp only [hL_def, hM_def, hX0_def, hX1_def] <;> ring
       · have hdepth2 : (ich m t).1 ≠ 1 := by show m.1 + 1 ≠ 1; omega
-        have hdue_parent : due m = X1 := by rw [hdue_def]; exact if_neg hm
+        have hdue_parent : due m = X1 := by rw [hdue_def]; exact ite_eq_right hm
         have hlam : diffLam (ich m t) = 1 / 100 := by
           unfold diffLam
           rw [ite_eq_right hdepth2]
@@ -2121,7 +2132,7 @@ theorem fixed_differing_return_witness :
           rw [hain_val, ey, hbef] <;>
           simp [hd0, hd1, ha0, ha1, hdue_child, hdue_parent, hlam, hlab, hmv_def,
             hdepth2, hr] <;>
-          rw [hL_def, hM_def, hX0_def, hX1_def] <;> ring
+          simp only [hL_def, hM_def, hX0_def, hX1_def] <;> ring
   have hpos : ∀ j n, 0 < cN ((diffW K q).house q) ((diffW K q).r q z)
       (yF (fun _ => diffQ) d ((diffW K q).y q z)) j (a j) n := by
     intro j n
@@ -2160,9 +2171,9 @@ theorem fixed_differing_return_witness :
     rw [Fintype.sum_bool, hmu, hmu, hmu, he2 _ (hmv_pos j n),
       he2 _ (hmv_pos j (ich n false)), he2 _ (hmv_pos j (ich n true))]
     show ((diffW K q).P.β j ^ (n.1 + 1) * (1 / 2 : ℝ) ^ (n.1 + 1)
-          * (mv j (ich n false) ^ 2)⁻¹
+          * (mv j (ich n true) ^ 2)⁻¹
         + (diffW K q).P.β j ^ (n.1 + 1) * (1 / 2 : ℝ) ^ (n.1 + 1)
-          * (mv j (ich n true) ^ 2)⁻¹)
+          * (mv j (ich n false) ^ 2)⁻¹)
         / ((diffW K q).P.β j ^ n.1 * (1 / 2 : ℝ) ^ n.1 * (mv j n ^ 2)⁻¹)
       = (diffW K q).P.β j * mv j n ^ 2
         * ((mv j (ich n false) ^ 2)⁻¹ + (mv j (ich n true) ^ 2)⁻¹) / 2
@@ -2178,12 +2189,12 @@ theorem fixed_differing_return_witness :
           * ((mv j (ich n false)) ^ (-2 : ℝ) * (diffW K q).r q z (ich n false)
             + (mv j (ich n true)) ^ (-2 : ℝ) * (diffW K q).r q z (ich n true)) / 2 - 1) := by
     intro j n
-    rw [Fintype.sum_bool, hmu, hmu, hmu, hmu, he2 _ (hmv_pos j n),
+    rw [Fintype.sum_bool, hmu, hmu, hmu, he2 _ (hmv_pos j n),
       he2 _ (hmv_pos j (ich n false)), he2 _ (hmv_pos j (ich n true))]
     show (diffW K q).P.β j ^ (n.1 + 1) * (1 / 2 : ℝ) ^ (n.1 + 1)
-          * (mv j (ich n false) ^ 2)⁻¹ * (diffW K q).r q z (ich n false)
-        + (diffW K q).P.β j ^ (n.1 + 1) * (1 / 2 : ℝ) ^ (n.1 + 1)
           * (mv j (ich n true) ^ 2)⁻¹ * (diffW K q).r q z (ich n true)
+        + (diffW K q).P.β j ^ (n.1 + 1) * (1 / 2 : ℝ) ^ (n.1 + 1)
+          * (mv j (ich n false) ^ 2)⁻¹ * (diffW K q).r q z (ich n false)
         - (diffW K q).P.β j ^ n.1 * (1 / 2 : ℝ) ^ n.1 * (mv j n ^ 2)⁻¹
       = (diffW K q).P.β j ^ n.1 * (1 / 2 : ℝ) ^ n.1 * (mv j n ^ 2)⁻¹
         * ((diffW K q).P.β j * mv j n ^ 2
@@ -2196,8 +2207,8 @@ theorem fixed_differing_return_witness :
   have hmv_worker_child : ∀ n t, n.1 ≠ 0 → mv 1 (ich n t) = Mval := by
     intro n t hn
     rw [hmv_def]
-    simp only [show (1 : Fin 2) ≠ 0 by norm_num, if_false,
-      show (ich n t).1 ≠ 1 by show n.1 + 1 ≠ 1; omega, if_false]
+    simp only [show (1 : Fin 2) ≠ 0 by norm_num, ite_false,
+      show (ich n t).1 ≠ 1 by show n.1 + 1 ≠ 1; omega, ite_false]
   have hr_child : ∀ n t, n.1 ≠ 0 →
       (diffW K q).r q z (ich n t) = 25 / 24 - Y / (200 * K) := by
     intro n t hn
@@ -2247,29 +2258,27 @@ theorem fixed_differing_return_witness :
     intro β x u v hx hu hv
     rw [he2 u hu, he2 v hv]
     field_simp
-    ring
   have hfactor_eq_r : ∀ {β x u v r₁ r₂ : ℝ}, 0 < x → 0 < u → 0 < v →
       β * x ^ 2 * (u ^ (-2 : ℝ) * r₁ + v ^ (-2 : ℝ) * r₂) / 2
         = β * ((x / u) ^ 2 * r₁ + (x / v) ^ 2 * r₂) / 2 := by
     intro β x u v r₁ r₂ hx hu hv
     rw [he2 u hu, he2 v hv]
     field_simp
-    ring
   have hLpos : 0 < Lval := by linarith [hL_low, hK, hY]
   have hmv_worker_root : ∀ n, n.1 = 0 → mv 1 n = Mval := by
     intro n hn
     rw [hmv_def]
-    simp only [show (1 : Fin 2) ≠ 0 by norm_num, if_false,
-      show n.1 ≠ 1 by omega, if_false]
+    simp only [show (1 : Fin 2) ≠ 0 by norm_num, ite_false,
+      show n.1 ≠ 1 by omega, ite_false]
   have hmv_worker_one : ∀ n, n.1 = 1 →
       mv 1 n = if good n then Mval + Y / 100 else Mval - Y / 100 := by
     intro n hn
     rw [hmv_def]
-    simp only [show (1 : Fin 2) ≠ 0 by norm_num, if_false, hn, if_true]
+    simp only [show (1 : Fin 2) ≠ 0 by norm_num, ite_false, hn, ite_true]
   have hmv_worker_deep : ∀ n, n.1 ≠ 0 → n.1 ≠ 1 → mv 1 n = Mval := by
     intro n _ hn
     rw [hmv_def]
-    simp only [show (1 : Fin 2) ≠ 0 by norm_num, if_false, hn, if_false]
+    simp only [show (1 : Fin 2) ≠ 0 by norm_num, ite_false, hn, ite_false]
   have hmv_worker_root_child : ∀ n t, n.1 = 0 →
       mv 1 (ich n t) = if t then Mval + Y / 100 else Mval - Y / 100 := by
     intro n t hn
@@ -2298,26 +2307,32 @@ theorem fixed_differing_return_witness :
   have hworth_lender : ∀ n, worthX (diffW K q) q (fun _ => diffQ) z a d 0 n = diffQ := by
     intro n
     rw [hworth_factor, hβ0, hmv_lender, hmv_lender, hmv_lender,
-      hfactor_eq hLpos hLpos hLpos, div_self hLpos.ne']
+      hfactor_eq (β := diffQ) (x := Lval) (u := Lval) (v := Lval) hLpos hLpos hLpos,
+      div_self hLpos.ne']
     norm_num
   have hworth_worker : ∀ n, worthX (diffW K q) q (fun _ => diffQ) z a d 1 n ≤ diffQ := by
     intro n
     by_cases h0 : n.1 = 0
     · rw [hworth_factor, hβ1, hmv_worker_root n h0,
         hmv_worker_root_child n false h0, hmv_worker_root_child n true h0]
-      simp only [Bool.false_eq_true, if_false, if_true]
-      rw [hfactor_eq hMpos (by linarith [hM_low, hY]) (by linarith [hMpos, hY])]
+      simp only [Bool.false_eq_true, ite_false, ite_true]
+      rw [hfactor_eq (β := 17 / 20) (x := Mval) (u := Mval - Y / 100) (v := Mval + Y / 100)
+        hMpos (by linarith [hM_low, hY]) (by linarith [hMpos, hY])]
       linarith [hratio1, hratio2, hqlo]
     · by_cases h1 : n.1 = 1
       · rw [hworth_factor, hβ1, hmv_worker_one n h1, hmv_worker_child n false h0,
           hmv_worker_child n true h0]
         by_cases hg : good n
-        · rw [ite_eq_left hg, hfactor_eq (by linarith [hMpos, hY]) hMpos hMpos]
+        · rw [ite_eq_left hg, hfactor_eq (β := 17 / 20) (x := Mval + Y / 100) (u := Mval)
+          (v := Mval) (by linarith [hMpos, hY]) hMpos hMpos]
           linarith [hratio3, hqlo]
-        · rw [ite_eq_right hg, hfactor_eq (by linarith [hM_low, hY]) hMpos hMpos]
+        · rw [ite_eq_right hg, hfactor_eq (β := 17 / 20) (x := Mval - Y / 100) (u := Mval)
+          (v := Mval) (by linarith [hM_low, hY]) hMpos hMpos]
           linarith [hratio4, hqlo]
       · rw [hworth_factor, hβ1, hmv_worker_deep n h0 h1, hmv_worker_child n false h0,
-          hmv_worker_child n true h0, hfactor_eq hMpos hMpos hMpos, div_self hMpos.ne']
+          hmv_worker_child n true h0,
+          hfactor_eq (β := 17 / 20) (x := Mval) (u := Mval) (v := Mval) hMpos hMpos hMpos,
+          div_self hMpos.ne']
         linarith [hqlo]
   have hbracket_lender : ∀ n,
       (∑ t, muX (diffW K q) q (fun _ => diffQ) z a d 0 (ich n t)
@@ -2325,10 +2340,11 @@ theorem fixed_differing_return_witness :
         - muX (diffW K q) q (fun _ => diffQ) z a d 0 n = 0 := by
     intro n
     rw [hbracket_factor, hβ0, hmv_lender, hmv_lender, hmv_lender,
-      hfactor_eq_r hLpos hLpos hLpos, div_self hLpos.ne']
+      hfactor_eq_r (β := diffQ) (x := Lval) (u := Lval) (v := Lval) hLpos hLpos hLpos,
+      div_self hLpos.ne']
     by_cases h0 : n.1 = 0
     · rw [hr_root_child n false h0, hr_root_child n true h0]
-      simp only [Bool.false_eq_true, if_false, if_true, one_pow, one_mul]
+      simp only [Bool.false_eq_true, ite_false, ite_true, one_pow, one_mul]
       have h1 : diffQ * ((25 / 24 - Y / (100 * K)) + 25 / 24) / 2 = 1 := by
         have h2 : (25 / 24 - Y / (100 * K) + 25 / 24) / 2 = 25 / 24 - Y / (200 * K) := by
           field_simp
@@ -2357,8 +2373,10 @@ theorem fixed_differing_return_witness :
     · rw [hmv_worker_root n h0, hmv_worker_root_child n false h0,
         hmv_worker_root_child n true h0, hr_root_child n false h0,
         hr_root_child n true h0]
-      simp only [Bool.false_eq_true, if_false, if_true]
-      rw [hfactor_eq_r hMpos (by linarith [hM_low, hY]) (by linarith [hMpos, hY])]
+      simp only [Bool.false_eq_true, ite_false, ite_true]
+      rw [hfactor_eq_r (β := 17 / 20) (x := Mval) (u := Mval - Y / 100)
+        (v := Mval + Y / 100) hMpos (by linarith [hM_low, hY])
+        (by linarith [hMpos, hY])]
       have ht1 : (Mval / (Mval - Y / 100)) ^ 2 * (25 / 24 - Y / (100 * K))
           ≤ (961 / 841) * (25 / 24) :=
         mul_le_mul hratio1 (by
@@ -2374,7 +2392,8 @@ theorem fixed_differing_return_witness :
       · rw [hmv_worker_one n h1, hmv_worker_child n false h0, hmv_worker_child n true h0,
           hr_child n false h0, hr_child n true h0]
         by_cases hg : good n
-        · rw [ite_eq_left hg, hfactor_eq_r (by linarith [hMpos, hY]) hMpos hMpos]
+        · rw [ite_eq_left hg, hfactor_eq_r (β := 17 / 20) (x := Mval + Y / 100)
+          (u := Mval) (v := Mval) (by linarith [hMpos, hY]) hMpos hMpos]
           have ht : ((Mval + Y / 100) / Mval) ^ 2 * (25 / 24 - Y / (200 * K))
               ≤ (16129 / 14400) * (25 / 24) :=
             mul_le_mul hratio3 (by
@@ -2383,7 +2402,8 @@ theorem fixed_differing_return_witness :
               have h2 : 0 ≤ Y / (200 * K) := by positivity
               linarith [h2]) (by norm_num)
           linarith [ht]
-        · rw [ite_eq_right hg, hfactor_eq_r (by linarith [hM_low, hY]) hMpos hMpos]
+        · rw [ite_eq_right hg, hfactor_eq_r (β := 17 / 20) (x := Mval - Y / 100)
+          (u := Mval) (v := Mval) (by linarith [hM_low, hY]) hMpos hMpos]
           have ht : ((Mval - Y / 100) / Mval) ^ 2 * (25 / 24 - Y / (200 * K))
               ≤ 25 / 24 := by
             have h2 : ((Mval - Y / 100) / Mval) ^ 2 * (25 / 24 - Y / (200 * K))
@@ -2397,7 +2417,8 @@ theorem fixed_differing_return_witness :
           linarith [ht]
       · rw [hmv_worker_deep n h0 h1, hmv_worker_child n false h0,
           hmv_worker_child n true h0, hr_child n false h0, hr_child n true h0,
-          hfactor_eq_r hMpos hMpos hMpos, div_self hMpos.ne']
+          hfactor_eq_r (β := 17 / 20) (x := Mval) (u := Mval) (v := Mval)
+          hMpos hMpos hMpos, div_self hMpos.ne']
         have h2 : 0 ≤ Y / (200 * K) := by positivity
         simp only [one_pow, one_mul]
         linarith [h2]
@@ -2487,7 +2508,7 @@ theorem fixed_differing_return_witness :
         rw [hd1, hbef]
         have hdue_child : due (ich m t) = X1 := by
           rw [hdue_def]
-          exact if_neg (by show m.1 + 1 ≠ 0; omega)
+          exact ite_eq_right (by show m.1 + 1 ≠ 0; omega)
         rw [hdue_child]
         have h1 : diffQ * (-X1) + due m ≤ X1 := by
           have h2 := hdue_le m
@@ -2562,7 +2583,7 @@ theorem fixed_differing_return_witness :
     simp
   have hr_bad : (diffW K q).r q z (ich ⟨0, Fin.elim0⟩ false) = 2569 / 2475 := by
     rw [hr_root_child _ false rfl]
-    simp only [Bool.false_eq_true, if_false]
+    simp only [Bool.false_eq_true, ite_false]
     rw [hYK]
     field_simp
     norm_num
