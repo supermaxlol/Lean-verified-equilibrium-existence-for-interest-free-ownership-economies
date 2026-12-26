@@ -134,8 +134,8 @@ structure VoteEqM : Prop where
   best : ∀ j, BestN (frameM V fun j => crraUtility (V.σ j)) (V.σ j) (numsM V ρ q z v).1 (numsM V ρ q z v).2 j (a j)
   /-- the market for claims clears -/
   clear : ∀ n, v n = ∑ j, a j n
-  /-- capital is never eaten, and people build where it is worth it -/
-  capital : ∀ n, z n 0 = nextK V ρ q z v n
+  /-- capital is never eaten, and people build where it is worth it. After a last date nothing is asked. -/
+  capital : ∀ n, Inner V n → z n 0 = nextK V ρ q z v n
   build : ∀ n, z n 1 = capOut V ρ z n
   split_mem : ∀ n, z n 2 ∈ Set.Icc (V.lo n) (V.hi n)
   share_mem : ∀ n, z n 3 ∈ Set.Icc (0 : ℝ) 1
@@ -537,7 +537,7 @@ theorem voteEqM_of_slopes [Fintype Nd] {V : VTree Nd I κ J} {lbar M ch MM vb vt
     (hK : ∀ n, z n 0 = nextK V (hold ψ M) (holdV bl bh) z v n)
     (hcap : ∀ n, z n 1 = capOut V (hold ψ M) z n) (hs : SlopesM V (hold ψ M) (holdV bl bh) z v a) :
     VoteEqM V (hold ψ M) (holdV bl bh) z v a := by
-  refine ⟨hb, hc, hK, hcap, fun n => (hz n).2.2.1, fun n => (hz n).2.2.2, fun n τ hτ => ?_,
+  refine ⟨hb, hc, fun n _ => hK n, hcap, fun n => (hz n).2.2.1, fun n => (hz n).2.2.2, fun n τ hτ => ?_,
     fun n θ hθ => ?_⟩
   · rintro ⟨G, hG, hg⟩
     exact ballot_of_slopes (decisive_nonempty (V.keep.quota h.quota n) (xM_nonneg h B hb n) hG) hτ
@@ -953,8 +953,8 @@ theorem mixM_floor [Nonempty I] (h : VHypT V lbar M ch ψ) (B : VBand bl bh vb v
     linarith
 
 /-- **A vote equilibrium on the tree under the reading (PROVED).** Capital is
-read in the band. That the band is never left is the separate input
-`RangeIn`. A household may have no labour, when it starts with some claims. -/
+read in the band. That the band is never left is
+`CoreClaimsBand.claims_range`. A household may have no labour, when it starts with some claims. -/
 theorem heldM_exists [Nonempty I] (h : VHypT V lbar M ch ψ) (B : VBand bl bh vb vt) :
     ∃ MM z a, z ∈ ZBox V MM ch ∧ 
       VoteEqM V (hold ψ M) (holdV bl bh) (zH V ψ M bl bh z) (vP z) a ∧ SlopesM V (hold ψ M) (holdV bl bh) (zH V ψ M bl bh z) (vP z) a := by
