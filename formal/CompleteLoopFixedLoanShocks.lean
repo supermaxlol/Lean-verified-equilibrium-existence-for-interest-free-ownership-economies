@@ -90,6 +90,20 @@ This file does the following.
   composes the finite sign with the blocking set. Finding the
   allocation, blocking set and signs from primitives alone remains
   OPEN below.
+- `owe_necessary` and `lend_necessary`: exact necessary conditions for
+  somebody to owe or lend in any allocation with fixed loans, with no
+  tuned numbers. Where a household owes, another household lends at the
+  same node (`exists_lender_of_owe`, loans clearing), its borrower limit
+  there is positive, financing is open there, and what is due is at most
+  its pay at every shock. `exists_owe_of_support` is the sufficient side
+  as an existence claim: the support data of
+  `trade_supports_moving_of_inv_finite_blocker_set` with one loan negative
+  gives a vote equilibrium in which that household owes.
+  `necessary_conditions_sharp_witness` checks every necessary condition
+  in the repeated-shocks witness, where patience differs and the worker
+  owes at every node, so none of them can be strengthened away in
+  general. Necessary and sufficient do not meet: finding the support
+  data from primitives alone remains OPEN below.
 - `fixed_differing_return_witness`: yearly numbers on the `Bool` tree in which the
   return on claims differs between the two shocks and somebody still owes at a fixed
   interest. The levy is `0` after the good shock at the second date, `1/50` after the
@@ -169,6 +183,15 @@ This file does the following.
   owes (`limit_zero_no_trade`), however much patience differs. Differing
   patience alone does not make somebody owe; a positive safe limit is
   part of what general existence from primitives has to supply.
+- `single_no_owe_NEGATIVE`: drop only that there is another household.
+  One household never owes or lends, however positive its safe limit,
+  since loans add up to zero and somebody owing needs somebody else
+  lending (`exists_lender_of_owe`). At least two households is part of
+  what general existence from primitives has to supply.
+- `shut_no_owe_NEGATIVE`: drop only that financing is open somewhere.
+  With `kap` zero at every node no loan is made anywhere, however much
+  patience differs and however positive the limits are. An open node is
+  part of what general existence from primitives has to supply.
 
 ## Where every quantity is paid for
 
@@ -233,6 +256,12 @@ This file does the following.
   NOWHERE in this file.
 - A payment that insured the worker against a return that differs by shock, with no
   levy, wage or labour difference paying for it, is NOWHERE in this file.
+- In `owe_necessary` nothing is received from nowhere. The goods a
+  borrower gets at a node are the goods another household lends there,
+  since loans add up to zero. CANCELS. What is due at the next date is
+  at most the borrower pay at every shock, by safety and the limit.
+  PAID, by wages at that shock. A due above pay at some shock, paid by
+  a new loan or by nobody, is NOWHERE in this file.
 
 ## Limits
 
@@ -246,7 +275,13 @@ This file does the following.
   Differing patience alone cannot be the whole hypothesis:
   `differing_patience_no_owe_NEGATIVE` shows nobody owes at a zero limit
   however much patience differs, so a positive safe limit is part of the
-  missing step, not a detail.
+  missing step, not a detail. The necessary side is now exact
+  (`owe_necessary`): another household lending at the node, a positive
+  limit there, financing open there, and the due at most pay at every
+  shock, with `single_no_owe_NEGATIVE` and `shut_no_owe_NEGATIVE`
+  dropping the second household and the open node. The sufficient side
+  is the support data (`exists_owe_of_support`). The two sides do not
+  meet, and closing that gap from primitives alone is the OPEN step.
 - Existence with ballots that move incomes in general is **OPEN**, as in
   `CompleteLoopFixedLoan`. What is shown is narrower and exact: a support
   theorem when a named household is in every decisive coalition and its
@@ -4709,6 +4744,186 @@ theorem fixed_repeated_shocks_witness :
 
 end Repeated
 
+/-! ## General existence: what is necessary, what is sufficient, what is open -/
+
+section GeneralExistence
+
+variable {S : Type u} {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+variable [Fintype S] {W : VInf S I κ J} {s : I → IHist S → ℝ} {c : ℝ}
+  {q : IHist S → ℝ} {z : Plan (IHist S)} {a d : I → IHist S → ℝ}
+
+/-- **Somebody owing means somebody else lending (PROVED).** Loans add up to
+zero at the node (`AllocX.loans_clear`), so a negative loan is paid for by a
+positive loan of another household at the same node. CANCELS, at that node:
+no goods are created by the pair. -/
+theorem exists_lender_of_owe (h : AllocX W s c q z a d) {j : I} {n : IHist S}
+    (hj : d j n < 0) : ∃ i, i ≠ j ∧ 0 < d i n := by
+  by_contra hcon
+  push_neg at hcon
+  have herase : ∑ i ∈ Finset.univ.erase j, d i n ≤ 0 :=
+    Finset.sum_nonpos fun i hi =>
+      hcon i (Finset.ne_of_mem_erase hi)
+  have hsum := Finset.add_sum_erase Finset.univ (fun i => d i n) (Finset.mem_univ j)
+  rw [h.loans_clear n] at hsum
+  linarith
+
+/-- **Somebody lending means somebody else owing (PROVED).** The same
+clearing sum, the other way round. -/
+theorem exists_borrower_of_lend (h : AllocX W s c q z a d) {j : I} {n : IHist S}
+    (hj : 0 < d j n) : ∃ i, i ≠ j ∧ d i n < 0 := by
+  by_contra hcon
+  push_neg at hcon
+  have herase : 0 ≤ ∑ i ∈ Finset.univ.erase j, d i n :=
+    Finset.sum_nonneg fun i hi =>
+      hcon i (Finset.ne_of_mem_erase hi)
+  have hsum := Finset.add_sum_erase Finset.univ (fun i => d i n) (Finset.mem_univ j)
+  rw [h.loans_clear n] at hsum
+  linarith
+
+/-- **Exact necessary conditions for somebody to owe (PROVED).** In any
+allocation with fixed loans, at a node where `j` owes: another household
+lends there, the borrower limit of `j` at that node is positive, financing
+is open at that node, and what is due at the next date is at most the pay
+of `j` at every shock. The due is PAID by that pay at each shock, by
+safety (`AllocX.safe`) and the limit (`LoanPlan`); the goods lent and
+borrowed at the node CANCEL by `exists_lender_of_owe`. These conditions
+are necessary, not sufficient: finding a price and allocation meeting
+them together with the worth, bracket, clearing and terminal conditions,
+from primitives alone, remains OPEN. -/
+theorem owe_necessary (h : AllocX W s c q z a d) {j : I} {n : IHist S}
+    (hj : d j n < 0) :
+    (∃ i, i ≠ j ∧ 0 < d i n) ∧ 0 < s j n ∧ W.kap n ≠ 0
+      ∧ ∀ t, -d j n ≤ W.y c z j (ich n t) := by
+  have hlim := (h.loans j n).1
+  have hq := h.price n
+  refine ⟨exists_lender_of_owe h hj, ?_, ?_, fun t => ?_⟩
+  · have hprod : q n * d j n < 0 := mul_neg_of_pos_of_neg hq hj
+    linarith
+  · intro hk
+    rw [(h.loans j n).2 hk] at hj
+    exact lt_irrefl 0 hj
+  · have hdue : -d j n ≤ s j n / q n := by
+      rw [le_div_iff₀ hq]
+      have hcomm : -d j n * q n = -(q n * d j n) := by ring
+      rw [hcomm]
+      linarith
+    exact hdue.trans (h.safe j n t)
+
+/-- **Exact necessary conditions for somebody to lend (PROVED).** Another
+household owes at that node, with a positive borrower limit there, and
+financing is open at that node. -/
+theorem lend_necessary (h : AllocX W s c q z a d) {j : I} {n : IHist S}
+    (hj : 0 < d j n) :
+    (∃ i, i ≠ j ∧ d i n < 0 ∧ 0 < s i n) ∧ W.kap n ≠ 0 := by
+  obtain ⟨i, hi, hid⟩ := exists_borrower_of_lend h hj
+  exact ⟨⟨i, hi, hid, (owe_necessary h hid).2.1⟩,
+    (owe_necessary h hid).2.2.1⟩
+
+/-- **NEGATIVE: one household never owes or lends (PROVED).** Drop only
+that there is another household to take the other side. With a single
+household nobody trades at a fixed interest, however positive its safe
+limit and however open financing is, since loans must add up to zero
+(`exists_lender_of_owe`, `exists_borrower_of_lend`). So at least two
+households is part of what general existence from primitives has to
+supply, beside a positive safe limit
+(`differing_patience_no_owe_NEGATIVE`). -/
+theorem single_no_owe_NEGATIVE [Unique I] (h : AllocX W s c q z a d) :
+    d = fun _ _ => 0 := by
+  funext j n
+  rcases lt_trichotomy (d j n) 0 with hlt | heq | hgt
+  · obtain ⟨i, hi, -⟩ := exists_lender_of_owe h hlt
+    exact absurd (Subsingleton.elim i j) hi
+  · exact heq
+  · obtain ⟨i, hi, -⟩ := exists_borrower_of_lend h hgt
+    exact absurd (Subsingleton.elim i j) hi
+
+/-- **NEGATIVE: financing shut everywhere, nobody owes (PROVED).** Drop
+only that financing is open somewhere. If `W.kap n = 0` at every node, no
+loan is made at any node (`LoanPlan`), however much patience differs and
+however positive the limits are. An open node is part of what general
+existence from primitives has to supply. -/
+theorem shut_no_owe_NEGATIVE (hkap : ∀ n, W.kap n = 0)
+    (h : AllocX W s c q z a d) : d = fun _ _ => 0 := by
+  funext j n
+  exact (h.loans j n).2 (hkap n)
+
+/-- **Support data is sufficient for somebody to owe (PROVED).** The
+hypotheses of `trade_supports_moving_of_inv_finite_blocker_set`, with one
+loan negative, give a vote equilibrium with fixed loans in which that
+household owes at that node. This is the sufficient side of the general
+existence question, stated as an existence claim: the allocation, price,
+blocking set and signs are still given, not found from primitives alone.
+That search remains OPEN, and `owe_necessary` says any answer to it must
+have another household lending, a positive limit, an open node, and the
+due paid by pay at every shock. -/
+theorem exists_owe_of_support [Nonempty S] [DecidableEq S] {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (hq : ∀ n, 0 < q n) (hsafe : Safe W s c q z) (hsafeD : SafeD W s c q z d)
+    (hlim : ∀ j, Limits (W.house c) j (a j)) (hloans : ∀ j, LoanPlan W s q d j)
+    (hpos : ∀ j n, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n)
+    (hyD : ∀ j n, 0 ≤ yF q d (W.y c z) j n)
+    (hr0 : ∀ n, 0 ≤ W.r c z n)
+    (heuler : ∀ j n (b : ℝ), 0 ≤ b →
+      ((∑ t, muX W c q z a d j (ich n t) * W.r c z (ich n t)) - muX W c q z a d j n)
+        * (b - a j n) ≤ 0)
+    (hterm : ∀ j, Tendsto (fun N => dat N fun n => muX W c q z a d j n * a j n)
+      atTop (𝓝 0))
+    (hQ : ∀ j, ∃ Q, Tendsto (fun N => dsum N fun n => (W.house c).π j n
+      * cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n ^ (1 - W.σ j))
+      atTop (𝓝 Q))
+    (hworth : ∀ j n, W.kap n ≠ 0 →
+      (worthX W c q z a d j n ≤ q n ∧ q n * d j n = -s j n)
+        ∨ worthX W c q z a d j n = q n)
+    (hclear : ∀ n, z n 0 = ∑ j, a j n) (hloans_clear : ∀ n, ∑ j, d j n = 0)
+    (hbuild : ∀ n, z n 1 = capOut (W.full c) plain z n)
+    (hsplit : ∀ n, z n 2 ∈ Set.Icc (W.lo n) (W.hi n))
+    (hshare : ∀ n, z n 3 ∈ Set.Icc (0 : ℝ) 1)
+    {B : Finset I}
+    (hblock : ∀ n (G : Finset I),
+      VotingPower.Decisive ((W.rl n).weights (xN (W.full c) plain z a n))
+        (W.rl n).quota G → ∃ j ∈ B, j ∈ G)
+    (hsplit_weighted : ∀ j ∈ B, ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n),
+      ∀ ε > 0, ∀ᶠ N in atTop, dsum N (fun m => muX W c q z a d j m
+        * (ySplit (W.full c) plain z a n τ j m - W.y c z j m)) ≤ ε)
+    (hinv_finite : ∀ j ∈ B, ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1,
+      invWeighted (W := W) (c := c) (q := q) (z := z) (a := a) (d := d)
+        j n θ ≤ 0)
+    {j0 : I} {n0 : IHist S} (howe : d j0 n0 < 0) :
+    ∃ (q' : IHist S → ℝ) (z' : Plan (IHist S)) (a' d' : I → IHist S → ℝ),
+      VoteEqX W s c q' z' a' d' ∧ d' j0 n0 < 0 :=
+  ⟨q, z, a, d,
+    trade_supports_moving_of_inv_finite_blocker_set hb ho hq hsafe hsafeD hlim
+      hloans hpos hyD hr0 heuler hterm hQ hworth hclear hloans_clear hbuild
+      hsplit hshare hblock hsplit_weighted hinv_finite,
+    howe⟩
+
+/-- **The necessary conditions are sharp (PROVED).** In the repeated-shocks
+witness patience differs, the worker owes at every node, and every
+necessary condition of `owe_necessary` holds there at every node: the
+lender lends, the worker limit is positive, financing is open, and the
+due is at most the worker pay after either shock. So none of those
+conditions can be strengthened away in general; what remains OPEN is
+finding such an allocation from primitives alone, outside tuned
+economies. -/
+theorem necessary_conditions_sharp_witness :
+    ∃ (K q c : ℝ) (z : Plan (IHist Bool)) (a d s : Fin 2 → IHist Bool → ℝ),
+      VoteEqX (repW K q) s c (fun _ => diffQ) z a d
+        ∧ (repW K q).P.β 0 ≠ (repW K q).P.β 1
+        ∧ ∀ n, d 1 n < 0 ∧ (∃ i, i ≠ 1 ∧ 0 < d i n) ∧ 0 < s 1 n
+          ∧ (repW K q).kap n ≠ 0
+          ∧ ∀ t, -d 1 n ≤ (repW K q).y c z 1 (ich n t) := by
+  obtain ⟨K, q, c, _Y, _X, z, a, d, s, -, -, hX, -, -, -, hβ0, hβ1, hVote, hd,
+    -, -, -, -, -, -, -, -⟩ := fixed_repeated_shocks_witness
+  refine ⟨K, q, c, z, a, d, s, hVote, ?_, fun n => ?_⟩
+  · rw [hβ0, hβ1]
+    norm_num [diffQ]
+  · have hlt : d 1 n < 0 := by
+      rw [(hd n).1]
+      linarith
+    exact ⟨hlt, owe_necessary hVote.toAllocX hlt⟩
+
+end GeneralExistence
+
 #print axioms CompleteLoopFixedLoanShocks.trade_supports_alloc
 #print axioms CompleteLoopFixedLoanShocks.trade_supports_quiet
 #print axioms CompleteLoopFixedLoanShocks.worthX_zero
@@ -4749,5 +4964,13 @@ end Repeated
 #print axioms CompleteLoopFixedLoanShocks.lastShock_ich
 #print axioms CompleteLoopFixedLoanShocks.rep_facts
 #print axioms CompleteLoopFixedLoanShocks.fixed_repeated_shocks_witness
+#print axioms CompleteLoopFixedLoanShocks.exists_lender_of_owe
+#print axioms CompleteLoopFixedLoanShocks.exists_borrower_of_lend
+#print axioms CompleteLoopFixedLoanShocks.owe_necessary
+#print axioms CompleteLoopFixedLoanShocks.lend_necessary
+#print axioms CompleteLoopFixedLoanShocks.single_no_owe_NEGATIVE
+#print axioms CompleteLoopFixedLoanShocks.shut_no_owe_NEGATIVE
+#print axioms CompleteLoopFixedLoanShocks.exists_owe_of_support
+#print axioms CompleteLoopFixedLoanShocks.necessary_conditions_sharp_witness
 
 end CompleteLoopFixedLoanShocks
