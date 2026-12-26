@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2069,
-  "audited_endpoints": 22485,
+  "module_count": 2070,
+  "audited_endpoints": 22511,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -46103,9 +46103,9 @@
       "stage": "CORE",
       "title": "Loans in the core with no last date",
       "source": "formal/CompleteLoopBorrowForever.lean",
-      "source_sha256": "07704d63c73c316586a167b438554f96c29a06366ba313caaf8761c77d3b8af7",
+      "source_sha256": "142b10591209c540973fe841b0ae4031b4ba2921408a087c994c973d0531704b",
       "audit_log": "evidence/axioms/CompleteLoopBorrowForever.txt",
-      "audit_log_sha256": "506e266558fd107268db853ea7faff2ab16f0d911d1f422f88d74ae1ff537bc4",
+      "audit_log_sha256": "ea78a3089911af6a044cb85fefbd49b3ab849286ac9c27e2f278ccda9038203c",
       "audited_declarations": [
         "CompleteLoopBorrowForever.zero_is_core_inf",
         "CompleteLoopBorrowForever.cutS_in",
@@ -46119,7 +46119,9 @@
         "CompleteLoopBorrowForever.gainF_pos",
         "CompleteLoopBorrowForever.oweF_le",
         "CompleteLoopBorrowForever.kFl_ge",
+        "CompleteLoopBorrowForever.split_no_move",
         "CompleteLoopBorrowForever.split_unbeatenF",
+        "CompleteLoopBorrowForever.invest_no_move",
         "CompleteLoopBorrowForever.invest_unbeatenF",
         "CompleteLoopBorrowForever.small_limit_data",
         "CompleteLoopBorrowForever.small_limit_loop"
@@ -46163,6 +46165,40 @@
         "CompleteLoopBorrowZero.back_to_core",
         "CompleteLoopBorrowZero.zero_witness",
         "CompleteLoopBorrowZero.fixed_limit_NEGATIVE"
+      ]
+    },
+    "CompleteLoopFixedLoan": {
+      "stage": "CORE",
+      "title": "Loans with a fixed interest, beside the core",
+      "source": "formal/CompleteLoopFixedLoan.lean",
+      "source_sha256": "28fc07fb51ed6aae0c30141859fd84c4b0d3069a96ea13cf82fa9b0f14635a23",
+      "audit_log": "evidence/axioms/CompleteLoopFixedLoan.txt",
+      "audit_log_sha256": "6539252e519bc9ee21edbbacacb3db0630239c01ec0d08313f3b6ced5424ec7b",
+      "audited_declarations": [
+        "CompleteLoopFixedLoan.due_sum",
+        "CompleteLoopFixedLoan.slope_nonpos",
+        "CompleteLoopFixedLoan.loan_bound",
+        "CompleteLoopFixedLoan.yF_none",
+        "CompleteLoopFixedLoan.goods_same",
+        "CompleteLoopFixedLoan.limit_zero",
+        "CompleteLoopFixedLoan.zero_is_core_fixed",
+        "CompleteLoopFixedLoan.worth_sum",
+        "CompleteLoopFixedLoan.price_supports",
+        "CompleteLoopFixedLoan.pay_low",
+        "CompleteLoopFixedLoan.worth_pos",
+        "CompleteLoopFixedLoan.priced_core",
+        "CompleteLoopFixedLoan.alike_no_loans",
+        "CompleteLoopFixedLoan.eats_same",
+        "CompleteLoopFixedLoan.claims_to_fixed",
+        "CompleteLoopFixedLoan.quiet_votes",
+        "CompleteLoopFixedLoan.fixed_small_loop",
+        "CompleteLoopFixedLoan.fixed_witness",
+        "CompleteLoopFixedLoan.no_loans_witness",
+        "CompleteLoopFixedLoan.safe_pays",
+        "CompleteLoopFixedLoan.default_NEGATIVE",
+        "CompleteLoopFixedLoan.default_example",
+        "CompleteLoopFixedLoan.differ_NEGATIVE",
+        "CompleteLoopFixedLoan.stakes_differ_NEGATIVE"
       ]
     }
   },

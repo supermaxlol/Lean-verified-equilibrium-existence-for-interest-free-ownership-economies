@@ -697,13 +697,17 @@ theorem kFl_ge {lbar M ch m0 : ℝ} (_hfull : VHypT (W.full c) lbar M ch (fun _ 
   · exact hmK
   · exact le_rfl
 
-/-- **No split beats the one in force (PROVED)**, with loans and no last date. -/
-theorem split_unbeatenF {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a) (hs : SlopesF W c z a)
+/-- **No decisive group is better off with another split (PROVED)**, when better off means that the
+change in income is worth something at the member's own marginal utility. -/
+theorem split_no_move {lbar M ch m0 : ℝ} (hs : SlopesF W c z a)
     (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hzB : z ∈ ZBox (W.full c) M ch)
     (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) :
-    ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n), ¬ MovesF W sl c z a n (ySplit (W.full c) plain z a n τ) := by
+    ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n), ∀ G : Finset I,
+      VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n)) (W.rl n).quota G →
+      ¬ ∀ i ∈ G, 0 < dsum (n.1 + 1) (fun k => mu (W.full c) plain z a i k
+        * (ySplit (W.full c) plain z a n τ i k - W.y c z i k)) := by
   classical
-  rintro n τ hτ ⟨G, hG, hgain⟩
+  intro n τ hτ G hG hgain
   have hk : kN (W.full c) plain z = kN (W.full c) (hold (fun _ => m0) M) z :=
     (kN_plain (V := W.full c) fun n _ => hband n).symm
   have hy : 0 < yN (W.full c) plain z n := by
@@ -722,22 +726,35 @@ theorem split_unbeatenF {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a) (hs : Slop
   intro i hi
   have hz0 : ∀ k, k ≠ n → ySplit (W.full c) plain z a n τ i k - W.y c z i k = 0 := fun k hkn => by
     unfold ySplit VInf.y; rw [ite_eq_right hkn]; ring
-  have h1 := gainF_pos (N0 := n.1 + 1) hA hfull.σ_gt_one
-    (fun j k => mul_pos (pow_pos (hfull.reg.β_pos j) _) (hfull.pr_pos k)) hfull.kap_open
-    (fun (k : IHist S) (hk' : n.1 + 1 ≤ k.1) => hz0 k fun e => by rw [e] at hk'; omega)
-    (hgain i hi)
+  have h1 := hgain i hi
   rw [dsum_one (n := n) (by omega) _ fun k hkn => by rw [hz0 k hkn, mul_zero]] at h1
   refine h1.trans_le (le_of_eq ?_)
   unfold ySplit VInf.y dSplit; rw [ite_eq_left rfl]; ring
 
-/-- **No investment share beats the one in force (PROVED)**, with loans and no last date. -/
-theorem invest_unbeatenF [Nonempty S] {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a)
+/-- **No split beats the one in force (PROVED)**, with loans and no last date. -/
+theorem split_unbeatenF {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a) (hs : SlopesF W c z a)
+    (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hzB : z ∈ ZBox (W.full c) M ch)
+    (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) :
+    ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n), ¬ MovesF W sl c z a n (ySplit (W.full c) plain z a n τ) := by
+  classical
+  rintro n τ hτ ⟨G, hG, hgain⟩
+  refine split_no_move hs hfull hzB hband n τ hτ G hG fun i hi =>
+    gainF_pos hA hfull.σ_gt_one (fun j k => mul_pos (pow_pos (hfull.reg.β_pos j) _) (hfull.pr_pos k))
+      hfull.kap_open (fun k hk => ?_) (hgain i hi)
+  unfold ySplit VInf.y
+  rw [ite_eq_right fun e => by rw [e] at hk; omega]; ring
+
+/-- **No decisive group is better off with another investment (PROVED)**, in the same sense. -/
+theorem invest_no_move [Nonempty S] {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a)
     (hs : SlopesF W c z a) (hfull : VHypT (W.full c) lbar M ch (fun _ => m0))
     (hl : LoanOK (W.full c) lbar M m0 4 (fun _ => m0) sl) (hm0 : 0 < m0) (hmK : m0 ≤ W.P.K0)
     (hzB : z ∈ ZBox (W.full c) M ch) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) :
-    ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, ¬ MovesF W sl c z a n (yInv (W.full c) plain z a n θ) := by
+    ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, ∀ G : Finset I,
+      VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n)) (W.rl n).quota G →
+      ¬ ∀ i ∈ G, 0 < dsum (n.1 + 2) (fun k => mu (W.full c) plain z a i k
+        * (yInv (W.full c) plain z a n θ i k - W.y c z i k)) := by
   classical
-  rintro n θ hθ ⟨G, hG, hgain⟩
+  intro n θ hθ G hG hgain
   set ρ : IHist S → ℝ → ℝ := hold (fun _ => m0) M
   have hr' : ∀ n, Inner (W.full c) n → m0 ≤ z n 0 ∧ z n 0 ≤ M := fun n _ => hband n
   have hk := kN_plain (V := W.full c) hr'
@@ -780,11 +797,8 @@ theorem invest_unbeatenF [Nonempty S] {lbar M ch m0 : ℝ} (hA : AllocF W sl c z
     unfold yInv VInf.y
     rw [ite_eq_right h1, ite_eq_right (show ¬ (W.full c).tr.par k = some n from h2)]
     ring
-  have h1 := gainF_pos (N0 := n.1 + 2) hA hfull.σ_gt_one
-    (fun j k => mul_pos (pow_pos (hfull.reg.β_pos j) _) (hfull.pr_pos k)) hfull.kap_open
-    (fun (k : IHist S) (hk' : n.1 + 2 ≤ k.1) => hzero k (fun e => by rw [e] at hk'; omega)
-      fun e => by have := hpar k e; omega)
-    (hgain i hi)
+  have h1 := hgain i hi
+  change 0 < dsum (n.1 + 2) (fun k => mu (W.full c) plain z a i k * g k) at h1
   rw [dsum_two (n := n) (by omega) _ fun k h1 h2 => by
     show _ * g k = 0
     rw [hzero k h1 h2, mul_zero]] at h1
@@ -839,6 +853,24 @@ theorem invest_unbeatenF [Nonempty S] {lbar M ch m0 : ℝ} (hA : AllocF W sl c z
       show _ = _ * (Jn * (mu (W.full c) plain z a i (ich n s)
         * mInc (W.full c) plain z a (ich n s) i / W.bc))
       ring
+
+/-- **No investment share beats the one in force (PROVED)**, with loans and no last date. -/
+theorem invest_unbeatenF [Nonempty S] {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a)
+    (hs : SlopesF W c z a) (hfull : VHypT (W.full c) lbar M ch (fun _ => m0))
+    (hl : LoanOK (W.full c) lbar M m0 4 (fun _ => m0) sl) (hm0 : 0 < m0) (hmK : m0 ≤ W.P.K0)
+    (hzB : z ∈ ZBox (W.full c) M ch) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) :
+    ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, ¬ MovesF W sl c z a n (yInv (W.full c) plain z a n θ) := by
+  classical
+  rintro n θ hθ ⟨G, hG, hgain⟩
+  refine invest_no_move hA hs hfull hl hm0 hmK hzB hband n θ hθ G hG fun i hi =>
+    gainF_pos hA hfull.σ_gt_one (fun j k => mul_pos (pow_pos (hfull.reg.β_pos j) _) (hfull.pr_pos k))
+      hfull.kap_open (fun k hk => ?_) (hgain i hi)
+  unfold yInv VInf.y
+  rw [ite_eq_right fun e => by rw [e] at hk; omega,
+    ite_eq_right (show ¬ (W.full c).tr.par k = some n from fun e => by
+      have : k.1 = n.1 + 1 := (itree S).rank_par k n e
+      omega)]
+  ring
 
 end NoGain
 
@@ -910,7 +942,9 @@ end CompleteLoopBorrowForever
 #print axioms CompleteLoopBorrowForever.gainF_pos
 #print axioms CompleteLoopBorrowForever.oweF_le
 #print axioms CompleteLoopBorrowForever.kFl_ge
+#print axioms CompleteLoopBorrowForever.split_no_move
 #print axioms CompleteLoopBorrowForever.split_unbeatenF
+#print axioms CompleteLoopBorrowForever.invest_no_move
 #print axioms CompleteLoopBorrowForever.invest_unbeatenF
 #print axioms CompleteLoopBorrowForever.small_limit_data
 #print axioms CompleteLoopBorrowForever.small_limit_loop
