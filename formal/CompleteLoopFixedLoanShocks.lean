@@ -5578,7 +5578,7 @@ theorem ain_claimsPerturb (j : I) (n m : IHist S) (δ t : ℝ) :
     simp
   · by_cases hpn : p = n
     · subst hpn
-      rw [show ipar m = some n from hp]
+      rw [show ipar m = some p from hp]
       simp [claimsPerturb]
     · have hpar : ipar m ≠ some n := fun e =>
         hpn (Option.some.inj (hp.symm.trans e))
@@ -5881,7 +5881,8 @@ theorem bracket_eq_of_best_of_slack {lbar : ℝ} {k : ℕ}
         · simp only [hpar, ↓reduceIte, add_zero]
           exact hlim_m
   have hslope := bracket_slope_nonpos_of_best hb ho h (δ := -1) hlim
-  have hle := bracket_le_of_best hb ho h hkap
+  have hle : bracketX W c q z a d j n ≤ 0 :=
+    bracket_le_of_best hb ho h hkap
   simp at hslope
   linarith
 
