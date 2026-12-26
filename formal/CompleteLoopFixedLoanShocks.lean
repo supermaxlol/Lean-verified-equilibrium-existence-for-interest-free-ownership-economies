@@ -5118,7 +5118,7 @@ theorem worth_slope_nonpos_of_best {lbar : ℝ} {k : ℕ}
     · rw [hm]
       simp [hparn]
       ring
-    · by_cases hpar : ipar m = some n <;> simp [hm, hpar] <;> ring
+    · by_cases hpar : ipar m = some n <;> simp [hm, hpar]; ring
   have hmeal_node : ∀ t,
       cN (W.house c) (W.r c z) (yF q (loanPerturb d j n δ t) (W.y c z)) j (a j) n
         = cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n - q n * (δ * t) :=
@@ -5416,7 +5416,8 @@ theorem price_eq_sup_worth_of_lend [Nonempty I] {lbar : ℝ} {k : ℕ}
       (Finset.mem_univ i)
     rw [hlend] at hle
     exact hle
-  · exact (Finset.sup'_le_iff Finset.univ Finset.univ_nonempty).2
+  · exact (Finset.sup'_le_iff Finset.univ_nonempty
+      (fun j => worthX W c q z a d j n)).2
       (fun j _ => worth_le_of_best hb ho h hkap)
 
 /-- **Exact necessary conditions for somebody to owe, with worths (PROVED).**
@@ -5490,7 +5491,8 @@ theorem price_eq_sup_worth_sharp_witness :
         (Finset.mem_univ 0)
       rw [hw0 n] at hle
       exact hle
-    · exact (Finset.sup'_le_iff Finset.univ Finset.univ_nonempty).2
+    · exact (Finset.sup'_le_iff Finset.univ_nonempty
+        (fun j => worthX (repW K q) c (fun _ => diffQ) z a d j n)).2
         (fun j _ => worth_le_of_best hb ho hVote.toAllocX hkap)
 
 end GeneralExistence
