@@ -140,7 +140,6 @@ theorem eats_share_of_inProportion [W.Plain] (b : VoteBase W.toVData lbar)
         * (W.ℓ i * kN (W.full c) plain z n)
         = W.ℓ i * capI (W.full c) plain z n := by
       field_simp [(hk n).ne']
-      ring
     unfold eats
     rw [hwork i n, add_zero]
     show capI (W.full c) plain z n / kN (W.full c) plain z n
@@ -232,7 +231,7 @@ end Loop
 spending, scaled by the household's own index `∏ g, θ g ^ θ g`. -/
 theorem comp_basketAt_const {θ : Fin 2 → ℝ} (hθ : ∀ g, 0 ≤ θ g)
     (hθ1 : ∑ g, θ g = 1) {c e : ℝ} (hc : 0 < c) (he : 0 < e) :
-    CoreGoods.comp θ (basketAt θ (fun _ => c) e)
+    CoreGoods.comp θ (basketAt (fun _ => θ) (fun _ => c) 0 e)
       = (∏ g, θ g ^ θ g) * (e / c) := by
   have hterm : ∀ g ∈ univ, (θ g * e / c) ^ θ g
       = θ g ^ θ g * (e / c) ^ θ g := fun g _ => by
@@ -271,12 +270,10 @@ theorem spending_best_not_basket_best_NEGATIVE :
   · intro e0 e1 he0 he1 hsum
     rw [hu e0 he0.ne', hu e1 he1.ne', hu 2 (by norm_num), hu 1 (by norm_num)]
     have h1 : (4 - e0) / 4 ≤ 1 / e0 := by
-      rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 4)]
-      rw [le_div_iff₀ he0]
+      rw [div_le_div_iff (by norm_num : (0 : ℝ) < 4) he0]
       nlinarith [sq_nonneg (e0 - 2)]
     have h2 : (2 - e1) / 4 ≤ 1 / (4 * e1) := by
-      rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 4)]
-      rw [le_div_iff₀ (by positivity : (0 : ℝ) < 4 * e1)]
+      rw [div_le_div_iff (by norm_num : (0 : ℝ) < 4) (by positivity : (0 : ℝ) < 4 * e1)]
       nlinarith [sq_nonneg (e1 - 1)]
     have h3 : (1 : ℝ) / (4 * e1) = (1 / 4) * (1 / e1) := by ring
     linarith
@@ -286,7 +283,7 @@ theorem spending_best_not_basket_best_NEGATIVE :
       norm_num [Fin.sum_univ_two]
     set w : ℝ := ∏ g, (![3 / 4, 1 / 4] : Fin 2 → ℝ) g ^ ![3 / 4, 1 / 4] g with hw
     have hwpos : 0 < w :=
-      prod_pos fun g _ => Real.rpow_pos_of_pos (by fin_cases g <;> norm_num) _
+      prod_pos fun g _ => Real.rpow_pos_of_pos (by fin_cases g <;> norm_num : (0 : ℝ) < ![3 / 4, 1 / 4] g) _
     have hcomp : ∀ c e : ℝ, 0 < c → 0 < e →
         CoreGoods.comp ![3 / 4, 1 / 4]
             (basketAt (fun _ => ![3 / 4, 1 / 4]) (fun _ => c) 0 e)
