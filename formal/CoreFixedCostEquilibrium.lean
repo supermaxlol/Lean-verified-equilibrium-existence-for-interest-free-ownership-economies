@@ -145,11 +145,10 @@ theorem fixed_cost_dichotomy (hA : 0 < A) (hα : 0 < α) (hω : 0 < ω) (hγ : 0
       (lt_of_lt_of_le one_pos (le_max_right _ _))]
     have hpos : (0:ℝ) < (p - 1) * make A α ω γ K L C := mul_pos (by linarith) hY
     rw [div_lt_iff₀ hpos] at ht
-    have ht' : (t : ℝ) ≤ ((max t 1 : ℕ) : ℝ) := by
-      exact_mod_cast le_max_left t 1
+    have ht' : (t : ℝ) ≤ max (t : ℝ) 1 := le_max_left _ _
     have hle := mul_le_mul_of_nonneg_right ht' hpos.le
-    have heq : ((max t 1 : ℕ) : ℝ) * (p - 1) * make A α ω γ K L C
-        = ((max t 1 : ℕ) : ℝ) * ((p - 1) * make A α ω γ K L C) := by ring
+    have heq : max (t : ℝ) 1 * (p - 1) * make A α ω γ K L C
+        = max (t : ℝ) 1 * ((p - 1) * make A α ω γ K L C) := by ring
     rw [heq]
     linarith
 
