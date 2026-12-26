@@ -1157,10 +1157,11 @@ theorem dear_above [Nonempty S] {lbar m0 M v0 vt ch t : ℝ} {k : ℕ}
     have h4 : 0 < (W.prod.α - z (ich n s) 2 * W.lam (ich n s)) * yN (W.full c) plain z (ich n s) :=
       mul_pos (split_pos E.hyp E.box (ich n s)).2.2.1 (E.yN_pos _)
     have h5 : R / t ≤ ((W.prod.α - z (ich n s) 2 * W.lam (ich n s)) * yN (W.full c) plain z (ich n s)) / (t * z n 0) := by
-      rw [div_le_div_iff₀ (mul_pos ht hz) ht]
       have h6 := (div_le_iff₀ hz).mp (hR s)
-      nlinarith [h6, ht, hz, hR0]
-    exact h5.trans (div_le_div₀ h4.le h3 hvn hvz)
+      have e : R / t = (R * z n 0) / (t * z n 0) := by field_simp
+      rw [e]
+      exact div_le_div_of_nonneg_right h6 (mul_pos ht hz).le
+    exact h5.trans (div_le_div₀ (h4.le.trans h3) h3 hvn hvz)
   have hwant : ∀ j, cN (houseM W c) (rM W c z v) (yM W c z v) j (a j) n ≤ Y' / (W.P.β j * (R / t)) ^ (1 / W.σ j) := fun j => by
     have hσ0 : 0 < W.σ j := one_pos.trans (hσ j)
     refine le_of_rpow_neg hσ0 (E.eq.pos j n) hY0 (mul_pos (hβ j) hRt) ?_
