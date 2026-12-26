@@ -1615,10 +1615,7 @@ zero. -/
 theorem invWeighted_self (j : I) (n : IHist S) :
     invWeighted (W := W) (c := c) (q := q) (z := z) (a := a) (d := d)
         j n (z n 3) = 0 := by
-  unfold invWeighted iN
-  rw [sub_self, mul_zero, zero_add]
-  refine Finset.sum_eq_zero fun t _ => ?_
-  rw [sub_self, mul_zero]
+  simp [invWeighted, iN]
 
 /-- **A nonpositive finite sum blocks a two-sided investment ballot
 (PROVED).** If `invWeighted j n θ ≤ 0` then the weighted condition of
