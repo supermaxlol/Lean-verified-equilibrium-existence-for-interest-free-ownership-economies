@@ -104,6 +104,13 @@ This file does the following.
   owes at every node, so none of them can be strengthened away in
   general. Necessary and sufficient do not meet: finding the support
   data from primitives alone remains OPEN below.
+  `worth_dispersion_of_support` adds the price side of support data:
+  with nonnegative limits, a lender values a safe unit at exactly the
+  price and a borrower at no more, so the price lies between borrower
+  and lender worths; off its limit every household values it at the
+  price (`worth_eq_of_not_at_limit`), and the repeated-shocks witness
+  meets both halves at every node
+  (`worth_dispersion_sharp_witness`).
 - `fixed_differing_return_witness`: yearly numbers on the `Bool` tree in which the
   return on claims differs between the two shocks and somebody still owes at a fixed
   interest. The levy is `0` after the good shock at the second date, `1/50` after the
@@ -192,6 +199,10 @@ This file does the following.
   With `kap` zero at every node no loan is made anywhere, however much
   patience differs and however positive the limits are. An open node is
   part of what general existence from primitives has to supply.
+- `worth_lender_drop_nonneg_NEGATIVE`: drop only that limits are
+  nonnegative in `worth_dispersion_of_support`. A lender can then meet
+  the at-limit half of the worth condition with worth below the price,
+  so that conclusion really uses the nonnegative limit.
 
 ## Where every quantity is paid for
 
@@ -4922,6 +4933,87 @@ theorem necessary_conditions_sharp_witness :
       linarith
     exact ⟨hlt, owe_necessary hVote.toAllocX hlt⟩
 
+/-- **Under support, the price is the lender worth and at least the
+borrower worth (PROVED).** At a node where financing is open, limits are
+nonnegative, and the worth condition of `trade_supports_alloc` holds for
+every household: a household that lends values a safe unit at exactly
+the price, since lending puts it off its borrower limit, and a household
+that owes values it at no more than the price. So worths are dispersed
+the right way round, lender at least borrower, with the price between
+them. This is a property of support data, not of every allocation: the
+worth condition is given here, and deriving it from best plans in
+general, or finding data meeting it from primitives alone, remains
+OPEN. -/
+theorem worth_dispersion_of_support {n : IHist S} (hq : 0 < q n)
+    (hs : ∀ j, 0 ≤ s j n)
+    (hworth : ∀ j, (worthX W c q z a d j n ≤ q n ∧ q n * d j n = -s j n)
+      ∨ worthX W c q z a d j n = q n)
+    {i j : I} (hi : 0 < d i n) (_hj : d j n < 0) :
+    worthX W c q z a d i n = q n ∧ worthX W c q z a d j n ≤ q n
+      ∧ worthX W c q z a d j n ≤ worthX W c q z a d i n := by
+  have hlend : worthX W c q z a d i n = q n := by
+    rcases hworth i with ⟨-, hlim⟩ | heq
+    · have hprod : 0 < q n * d i n := mul_pos hq hi
+      rw [hlim] at hprod
+      have := hs i
+      linarith
+    · exact heq
+  have hborrow : worthX W c q z a d j n ≤ q n := by
+    rcases hworth j with ⟨hle, -⟩ | heq
+    · exact hle
+    · exact heq.le
+  exact ⟨hlend, hborrow, by rw [hlend]; exact hborrow⟩
+
+/-- **Off the borrower limit, worth is the price (PROVED).** Under the
+worth condition at a household, if it is not at its borrower limit then
+a safe unit is worth exactly the price to it, whether it lends, owes or
+does neither. The only household that can value a safe unit below the
+price under support is a borrower at its limit. -/
+theorem worth_eq_of_not_at_limit {j : I} {n : IHist S}
+    (hworth : (worthX W c q z a d j n ≤ q n ∧ q n * d j n = -s j n)
+      ∨ worthX W c q z a d j n = q n)
+    (hlim : q n * d j n ≠ -s j n) : worthX W c q z a d j n = q n := by
+  rcases hworth with ⟨-, hlim'⟩ | heq
+  · exact absurd hlim' hlim
+  · exact heq
+
+/-- **NEGATIVE: a negative limit breaks the lender worth conclusion
+(PROVED).** Drop only that limits are nonnegative in
+`worth_dispersion_of_support`. Numbers with a positive price, a positive
+loan, the at-limit half of the worth condition, and worth below the
+price then exist: the at-limit case no longer rules out lending. So the
+nonnegative limit is doing real work in that theorem. This is the
+arithmetic boundary of the implication, not an economy. -/
+theorem worth_lender_drop_nonneg_NEGATIVE :
+    ∃ (q s worth d : ℝ), 0 < q ∧ 0 < d ∧ s < 0
+      ∧ (worth ≤ q ∧ q * d = -s) ∧ worth ≠ q :=
+  ⟨1, -1, 0, 1, by norm_num⟩
+
+/-- **The worth dispersion is sharp (PROVED).** In the repeated-shocks
+witness patience differs, the lender lends and values a safe unit at
+exactly the price at every node, and the worker owes at its limit and
+values it at no more than the price at every node. So the lender half
+of `worth_dispersion_of_support` cannot be weakened to an inequality
+that never binds, and the borrower half is met at the limit in a real
+economy of this file. Finding such dispersion from primitives alone,
+outside tuned economies, remains OPEN. -/
+theorem worth_dispersion_sharp_witness :
+    ∃ (K q c : ℝ) (z : Plan (IHist Bool)) (a d s : Fin 2 → IHist Bool → ℝ),
+      VoteEqX (repW K q) s c (fun _ => diffQ) z a d
+        ∧ (repW K q).P.β 0 ≠ (repW K q).P.β 1
+        ∧ ∀ n, 0 < d 0 n ∧ d 1 n < 0
+          ∧ worthX (repW K q) c (fun _ => diffQ) z a d 0 n = diffQ
+          ∧ worthX (repW K q) c (fun _ => diffQ) z a d 1 n ≤ diffQ
+          ∧ diffQ * d 1 n = -s 1 n := by
+  obtain ⟨K, q, c, _Y, _X, z, a, d, s, -, -, hX, -, -, -, hβ0, hβ1, hVote, hd,
+    -, -, -, hw0, hw1, -, -, -⟩ := fixed_repeated_shocks_witness
+  refine ⟨K, q, c, z, a, d, s, hVote, ?_, fun n => ?_⟩
+  · rw [hβ0, hβ1]
+    norm_num [diffQ]
+  · refine ⟨?_, ?_, hw0 n, (hw1 n).1, (hw1 n).2⟩
+    · rw [(hd n).2]; exact hX
+    · rw [(hd n).1]; linarith
+
 end GeneralExistence
 
 #print axioms CompleteLoopFixedLoanShocks.trade_supports_alloc
@@ -4972,5 +5064,9 @@ end GeneralExistence
 #print axioms CompleteLoopFixedLoanShocks.shut_no_owe_NEGATIVE
 #print axioms CompleteLoopFixedLoanShocks.exists_owe_of_support
 #print axioms CompleteLoopFixedLoanShocks.necessary_conditions_sharp_witness
+#print axioms CompleteLoopFixedLoanShocks.worth_dispersion_of_support
+#print axioms CompleteLoopFixedLoanShocks.worth_eq_of_not_at_limit
+#print axioms CompleteLoopFixedLoanShocks.worth_lender_drop_nonneg_NEGATIVE
+#print axioms CompleteLoopFixedLoanShocks.worth_dispersion_sharp_witness
 
 end CompleteLoopFixedLoanShocks
