@@ -19,5 +19,6 @@
 'CompleteLoopFixedLoan.no_loans_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopFixedLoan.safe_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopFixedLoan.default_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopFixedLoan.default_example' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopFixedLoan.differ_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopFixedLoan.stakes_differ_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

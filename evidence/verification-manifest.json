@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 2070,
-  "audited_endpoints": 22510,
+  "audited_endpoints": 22511,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -46171,9 +46171,9 @@
       "stage": "CORE",
       "title": "Loans with a fixed interest, beside the core",
       "source": "formal/CompleteLoopFixedLoan.lean",
-      "source_sha256": "e923d18c0875f0c255f369e3aacde7b8133dfa721fbb66d5cdc4015a25f1cca9",
+      "source_sha256": "28fc07fb51ed6aae0c30141859fd84c4b0d3069a96ea13cf82fa9b0f14635a23",
       "audit_log": "evidence/axioms/CompleteLoopFixedLoan.txt",
-      "audit_log_sha256": "2369ba09cacebcd14e735b9f5e06f3b5c347ab8c2eec8b2a9f81820dcbe7778d",
+      "audit_log_sha256": "6539252e519bc9ee21edbbacacb3db0630239c01ec0d08313f3b6ced5424ec7b",
       "audited_declarations": [
         "CompleteLoopFixedLoan.due_sum",
         "CompleteLoopFixedLoan.slope_nonpos",
@@ -46196,6 +46196,7 @@
         "CompleteLoopFixedLoan.no_loans_witness",
         "CompleteLoopFixedLoan.safe_pays",
         "CompleteLoopFixedLoan.default_NEGATIVE",
+        "CompleteLoopFixedLoan.default_example",
         "CompleteLoopFixedLoan.differ_NEGATIVE",
         "CompleteLoopFixedLoan.stakes_differ_NEGATIVE"
       ]

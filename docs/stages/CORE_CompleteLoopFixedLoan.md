@@ -42,7 +42,7 @@ do in the core, and what it would cost. It must be kept apart from a loan in cla
 ## NEGATIVE
 
 - `default_NEGATIVE`: drop only that loans are safe. A household that owes all it may can come to a shock at which
-  it can't pay, whatever it plans.
+  it can't pay, whatever it plans. `default_example` has numbers.
 - `differ_NEGATIVE`: with returns that differ between two shocks, no fixed payment is a loan in claims.
 - `stakes_differ_NEGATIVE`: with a loan in claims a change in the return reaches lender and debtor. With a fixed
   loan it reaches only who holds the claims. So a household can gain from a ballot with one loan and lose from the
@@ -55,6 +55,9 @@ do in the core, and what it would cost. It must be kept apart from a loan in cla
 - Existence with fixed loans and with ballots that matter is **OPEN**, also without shocks.
 - In `priced_core` nobody may owe. When some may owe and value a safe unit less than others, there would be trade.
   That is the open case above.
+- The interest can be below zero. That a price `q` is at most one is not shown in `priced_core`, `alike_no_loans` or
+  `fixed_small_loop`. In `fixed_witness` it is `24/25`.
+- In `fixed_witness` the votes hold because no ballot moves anything.
 - Loans that can be missed, with a price that foresees it, are not here.
 - The limits are given. The band is asked of the equilibrium, as in `CompleteLoopBorrowZero`.
 - Not claimed: that a fixed interest is allowed or good, or that it is better or worse than sharing.
