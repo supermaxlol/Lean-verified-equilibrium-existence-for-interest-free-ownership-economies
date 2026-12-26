@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2060,
-  "audited_endpoints": 22363,
+  "module_count": 2061,
+  "audited_endpoints": 22376,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -45951,6 +45951,29 @@
         "CoreForgetsStart.two_starts",
         "CoreForgetsStart.twin_falls",
         "CoreForgetsStart.starts_witness"
+      ]
+    },
+    "CoreGroupsPlan": {
+      "stage": "CORE",
+      "title": "Groups that plan together",
+      "source": "formal/CoreGroupsPlan.lean",
+      "source_sha256": "baef83dc860b950555a8a175385eefaede1bd6eb4cb3dcc5817b845b49bc04ac",
+      "audit_log": "evidence/axioms/CoreGroupsPlan.txt",
+      "audit_log_sha256": "81e1c4699edc8896a70e2ef2b356c413856dcc951fd3af7086437e47d777fb46",
+      "audited_declarations": [
+        "CoreGroupsPlan.group_no_gain",
+        "CoreGroupsPlan.group_not_all_ahead",
+        "CoreGroupsPlan.own_plan",
+        "CoreGroupsPlan.all_no_gain",
+        "CoreGroupsPlan.all_not_ahead",
+        "CoreGroupsPlan.split_ballot_flat",
+        "CoreGroupsPlan.all_gain_NEGATIVE",
+        "CoreGroupsPlan.less_compute_NEGATIVE",
+        "CoreGroupsPlan.unlike_gain_NEGATIVE",
+        "CoreGroupsPlan.unlike_pair",
+        "CoreGroupsPlan.adds_fixedL",
+        "CoreGroupsPlan.cut_shuts",
+        "CoreGroupsPlan.groups_witness"
       ]
     }
   },
