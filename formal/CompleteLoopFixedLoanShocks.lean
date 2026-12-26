@@ -2283,10 +2283,8 @@ theorem fixed_differing_return_witness :
   have hmv_worker_deep : ∀ n, n.1 ≠ 0 → n.1 ≠ 1 → mv 1 n = Mval := by
     intro n _ hn
     rw [hmv_def]
-    show (if (1 : Fin 2) = 0 then Lval
-      else if n.1 = 1 then if good n then Mval + Y / 100 else Mval - Y / 100
-      else Mval) = Mval
-    rw [ite_eq_right (by norm_num : (1 : Fin 2) ≠ 0), ite_eq_right hn]
+    dsimp only
+    rw [ite_eq_right hn]
   have hmv_worker_root_child : ∀ n t, n.1 = 0 →
       mv 1 (ich n t) = if t then Mval + Y / 100 else Mval - Y / 100 := by
     intro n t hn
