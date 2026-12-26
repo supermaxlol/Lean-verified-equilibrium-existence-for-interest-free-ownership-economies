@@ -813,13 +813,9 @@ theorem two_person_out_holds_all (h : Out W c z a m0 M cT) {i j : I} (h2 : ∀ m
     a i (at' t) = z (at' t) 0 ∧ m0 ≤ a i (at' t) ∧ a i (at' t) ≤ M := by
   have huniv : (Finset.univ : Finset I) = {i, j} := by
     ext m
-    constructor
-    · intro _
-      rcases h2 m with rfl | rfl
-      · exact Finset.mem_insert_self i {j}
-      · exact Finset.mem_insert_of_mem (Finset.mem_singleton_self j)
-    · intro _
-      exact Finset.mem_univ m
+    simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton,
+      true_iff]
+    exact h2 m
   have hclear := h.votes.clear (at' t)
   rw [huniv, Finset.sum_pair hij, hj, add_zero] at hclear
   refine ⟨hclear.symm, ?_, ?_⟩ <;> rw [← hclear]
@@ -873,7 +869,7 @@ theorem tail_side [W.Plain] (G : Givens W lbar k m0 M cT e)
     (hℓi : 0 < W.ℓ i) {T : ℕ}
     (hout : ∀ t, T ≤ t → a j (at' t) = 0) :
     ∃ fl > 0, ∀ f, f ≤ fl →
-      Side (W.σ i) (W.P.β i) f
+      Side (S := Unit) (W.σ i) (W.P.β i) f
         (((W.prod.α + W.prod.γ) * W.prod.top M / m0 + 1) * M
           + W.prod.ω * W.prod.top M)
         (1 - W.P.δ) 0 (fun _ => 0) (fun _ => False) (fun _ => 1)
@@ -958,7 +954,7 @@ theorem tail_gap [W.Plain] (G : Givens W lbar k m0 M cT e)
     {i j : I} (h2 : ∀ m, m = i ∨ m = j) (hij : i ≠ j) {T : ℕ}
     (hout : ∀ t, T ≤ t → a j (at' t) = 0)
     (hout' : ∀ t, T ≤ t → a' j (at' t) = 0) :
-    Gap (fall W lbar m0 M cT e) (1 - W.P.δ)
+    Gap (S := Unit) (fall W lbar m0 M cT e) (1 - W.P.δ)
       (fun n => ain (W.house c) i (a i) (at' (n.1 + T + 1)))
       (fun n => a i (at' (n.1 + T + 1)))
       (fun n => eatN W c z a i (at' (n.1 + T + 1)))
@@ -971,7 +967,7 @@ theorem tail_gap [W.Plain] (G : Givens W lbar k m0 M cT e)
     (two_person_out_holds_all h.one h2 hij (hout t ht)).1
   have sole' : ∀ t, T ≤ t → a' i (at' t) = z' (at' t) 0 := fun t ht =>
     (two_person_out_holds_all h.two h2 hij (hout' t ht)).1
-  have hAeq : ∀ n, ain (W.house c) i (a i) (at' (n.1 + T + 1))
+  have hAeq : ∀ n : IHist Unit, ain (W.house c) i (a i) (at' (n.1 + T + 1))
       = kN (W.full c) plain z (at' (n.1 + T + 1)) := by
     intro n
     have e1 : ain (W.house c) i (a i) (at' (n.1 + T + 1))
@@ -984,7 +980,7 @@ theorem tail_gap [W.Plain] (G : Givens W lbar k m0 M cT e)
       rw [← CompleteLoopLongShare.at_succ]
       exact kN_ich W c z (at' (n.1 + T)) ()
     rw [e1, e2]
-  have hAeq' : ∀ n, ain (W.house c) i (a' i) (at' (n.1 + T + 1))
+  have hAeq' : ∀ n : IHist Unit, ain (W.house c) i (a' i) (at' (n.1 + T + 1))
       = kN (W.full c) plain z' (at' (n.1 + T + 1)) := by
     intro n
     have e1 : ain (W.house c) i (a' i) (at' (n.1 + T + 1))
