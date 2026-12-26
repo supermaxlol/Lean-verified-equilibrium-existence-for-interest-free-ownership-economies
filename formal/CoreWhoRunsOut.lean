@@ -337,10 +337,10 @@ theorem stays_out_NEGATIVE :
     fun t => if Even t then 81 / 128 else 2,
     8 / 9, 25 / 32, 2, 13 / 3,
     by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    fun t => by by_cases ht : Even t <;> simp [ht],
     fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
     fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
-    fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
-    fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
+    fun t => by by_cases ht : Even t <;> simp [ht],
     ?_, ?_, ?_, by simp only [show Even (0 : ℕ) from ⟨0, by ring⟩, ite_true]; norm_num, ?_, ?_, ?_⟩
   · -- the more patient's margin equation at every date
     intro t
