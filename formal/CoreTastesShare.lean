@@ -108,6 +108,7 @@ of total eating. Claims brought in are that part of capital
 capital carried out (`CompleteLoopLongShare.scaled_ratio` summed over
 households), and wages are that part of the wage bill, so consumption is
 that part of the total. -/
+omit [DecidableEq J] in
 theorem eats_share_of_inProportion [W.Plain] (b : VoteBase W.toVData lbar)
     (ho : InfOK W lbar k) (hA : InProportion W.toVData) (h : W.VoteEq c z a)
     (hk : ∀ n, 0 < kN (W.full c) plain z n)
@@ -270,10 +271,10 @@ theorem spending_best_not_basket_best_NEGATIVE :
   · intro e0 e1 he0 he1 hsum
     rw [hu e0 he0.ne', hu e1 he1.ne', hu 2 (by norm_num), hu 1 (by norm_num)]
     have h1 : (4 - e0) / 4 ≤ 1 / e0 := by
-      rw [div_le_div_iff (by norm_num : (0 : ℝ) < 4) he0]
+      rw [div_le_div_iff₀ (by norm_num : (0 : ℝ) < 4) he0]
       nlinarith [sq_nonneg (e0 - 2)]
     have h2 : (2 - e1) / 4 ≤ 1 / (4 * e1) := by
-      rw [div_le_div_iff (by norm_num : (0 : ℝ) < 4) (by positivity : (0 : ℝ) < 4 * e1)]
+      rw [div_le_div_iff₀ (by norm_num : (0 : ℝ) < 4) (by positivity : (0 : ℝ) < 4 * e1)]
       nlinarith [sq_nonneg (e1 - 1)]
     have h3 : (1 : ℝ) / (4 * e1) = (1 / 4) * (1 / e1) := by ring
     linarith
@@ -282,8 +283,10 @@ theorem spending_best_not_basket_best_NEGATIVE :
     have hθ1 : ∑ g, (![3 / 4, 1 / 4] : Fin 2 → ℝ) g = 1 := by
       norm_num [Fin.sum_univ_two]
     set w : ℝ := ∏ g, (![3 / 4, 1 / 4] : Fin 2 → ℝ) g ^ ![3 / 4, 1 / 4] g with hw
+    have hθpos : ∀ g, (0 : ℝ) < ![3 / 4, 1 / 4] g := fun g => by
+      fin_cases g <;> norm_num
     have hwpos : 0 < w :=
-      prod_pos fun g _ => Real.rpow_pos_of_pos (by fin_cases g <;> norm_num : (0 : ℝ) < ![3 / 4, 1 / 4] g) _
+      prod_pos fun g _ => Real.rpow_pos_of_pos (hθpos g) _
     have hcomp : ∀ c e : ℝ, 0 < c → 0 < e →
         CoreGoods.comp ![3 / 4, 1 / 4]
             (basketAt (fun _ => ![3 / 4, 1 / 4]) (fun _ => c) 0 e)
