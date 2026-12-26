@@ -394,7 +394,7 @@ theorem claims_best_of_euler [Nonempty S] {lbar : ℝ} {k : ℕ} {R : ℝ}
     unfold cN
     rw [hr n]
     simp only [hdiff] at hain ⊢
-    linarith [hain]
+    linear_combination R * hain
   have htele : dsum (M + 1) (fun n => muC W c z a j n
         * (cN (W.house c) (W.r c z) (W.y c z) j b n
           - cN (W.house c) (W.r c z) (W.y c z) j (a j) n))
@@ -588,7 +588,8 @@ theorem shock_facts {K q : ℝ} (hK : 0 < K) (hq : 0 < q)
   have eω : ((shockW K q).full q).prod.ω = 62 / 100 := by
     show 1 - (shockP K q).α - (shockP K q).γ = 62 / 100
     norm_num [shockP, restP, twinP, scarceP, ordP]
-  have hY : (fixedL (shockP K q)).Y q K = (fixedL (restP K q)).Y q K := rfl
+  have hY : ((shockW K q).full q).prod.Y q K = (fixedL (restP K q)).Y q K := rfl
+  have hY2 : ((shockW K q).full q).prod.Y q K = (fixedL (shockP K q)).Y q K := rfl
   have hD' : (shockW K q).prod.D K ≤ capTot (shockW K q).P := by
     show (fixedL (shockP K q)).D K ≤ capTot (shockW K q).P
     rw [hcq]
@@ -603,8 +604,8 @@ theorem shock_facts {K q : ℝ} (hK : 0 < K) (hq : 0 < q)
   have ern : ∀ n, rnN ((shockW K q).full q) plain z n = 0 := fun n => by
     unfold rnN
     rw [eK, eC]
-    have hC : 0 < capTot (shockW K q).P := capTot_pos hb.reg
-    show (shockW K q).prod.rn (capTot (shockW K q).P) K = 0
+    have hC : 0 < capTot (shockP K q) := capTot_pos hb.reg
+    show (shockW K q).prod.rn (capTot (shockP K q)) K = 0
     refine le_antisymm (not_lt.1 fun h' => ?_) (hb.mreg.rn_nonneg hC hK)
     exact absurd ((hb.mreg.rn_pos_iff hC hK).1 h') (not_lt.2 hD')
   have ebase : ∀ n, baseN ((shockW K q).full q) z n = 0 := fun n => by
@@ -633,7 +634,7 @@ theorem shock_facts {K q : ℝ} (hK : 0 < K) (hq : 0 < q)
     congr 1
     unfold wgN yN
     rw [eK, eC, hcq, show z n 2 = 0 from rfl,
-      show ((shockW K q).full q).lam n = 1 / 100 from rfl, eω]
+      show ((shockW K q).full q).lam n = 1 / 100 from rfl, eω, hY2]
     ring
   · unfold capOut
     rw [ite_eq_left (inner_full n), ei, eC]
@@ -730,10 +731,17 @@ theorem debt_level {K w : ℝ} (hK : 0 ≤ K) (hw : 0 < w) :
       have h6 : (B + u) ^ 2 ≠ 0 := pow_ne_zero 2 h2
       have h7 : (B - w / 960) ^ 2 ≠ 0 := pow_ne_zero 2 h3
       have h8 : (B ^ 2 - u ^ 2) ^ 2 ≠ 0 := pow_ne_zero 2 h4
+      have hsum : (1 / 2 : ℝ) * (1 / (B + u) ^ 2 + 1 / (B - u) ^ 2)
+          = (B ^ 2 + u ^ 2) / (B ^ 2 - u ^ 2) ^ 2 := by
+        field_simp
+        ring
+      rw [hsum]
       field_simp
       ring
     rw [hid]
-    refine div_neg_of_neg_of_pos ?_ (mul_pos (by positivity) (by positivity))
+    refine div_neg_of_neg_of_pos ?_ (mul_pos
+      (pow_pos (by nlinarith [hBu, hu, hB, hw] : (0:ℝ) < B ^ 2 - u ^ 2) 2)
+      (pow_pos (by linarith : (0:ℝ) < B - w / 960) 2))
     have hpoly : (B ^ 2 - u ^ 2) ^ 2 - (B ^ 2 + u ^ 2) * (B - w / 960) ^ 2
         = B ^ 3 * w / 480 - 28273 * B ^ 2 * w ^ 2 / 576000000
           + B * w ^ 3 / 30000000 + 8591 * w ^ 4 / 36000000000000 := by
@@ -836,25 +844,27 @@ theorem fixed_shocks_witness :
           | zero => rfl
           | succ t => simp at h0
         rw [hp]
-        simp [shockW]
+        show (shockW K q).x0 1 * K = 0
+        norm_num [shockW]
       unfold cN
       rw [er, ey, hain, hp1]
       unfold shockLab debtClaims
-      rw [ite_eq_left h0, ite_eq_left h0]
+      rw [ite_eq_left h0, ite_eq_left h0, ite_eq_left h0]
       norm_num
       ring
     · obtain ⟨m, t, rfl⟩ := exists_ich h0
       have hain : ain ((shockW K q).house q) 1 (p 1) (ich m t) = p 1 m := by
         unfold ain
         rw [show ((shockW K q).house q).tr.par (ich m t) = (itree Bool).par (ich m t)
-          from rfl, ipar_ich m t]
+          from rfl, show (itree Bool).par (ich m t) = some m from ipar_ich m t]
       unfold cN
       rw [er, ey, hain, hp1, hp1]
       by_cases hm : m.1 = 0
       · have hn : (ich m t).1 = 1 := by show m.1 + 1 = 1; omega
         unfold shockLab debtClaims
         rw [ite_eq_right (by omega : (ich m t).1 ≠ 0), ite_eq_left hn, good_ich, ite_eq_left hm,
-          ite_eq_left hm, ite_eq_right (by omega : (ich m t).1 ≠ 0)]
+          ite_eq_left hm, ite_eq_right (by omega : (ich m t).1 ≠ 0),
+          ite_eq_right (by omega : (ich m t).1 ≠ 0)]
         cases t <;> norm_num <;> ring
       · have hn0 : (ich m t).1 ≠ 0 := by show m.1 + 1 ≠ 0; omega
         have hn1 : (ich m t).1 ≠ 1 := by show m.1 + 1 ≠ 1; omega
@@ -882,21 +892,22 @@ theorem fixed_shocks_witness :
       unfold cN
       rw [er, ey, hain, hp0]
       unfold shockLab debtClaims
-      rw [ite_eq_left h0, ite_eq_left h0]
+      rw [ite_eq_left h0, ite_eq_left h0, ite_eq_left h0]
       norm_num
       ring
     · obtain ⟨m, t, rfl⟩ := exists_ich h0
       have hain : ain ((shockW K q).house q) 0 (p 0) (ich m t) = p 0 m := by
         unfold ain
         rw [show ((shockW K q).house q).tr.par (ich m t) = (itree Bool).par (ich m t)
-          from rfl, ipar_ich m t]
+          from rfl, show (itree Bool).par (ich m t) = some m from ipar_ich m t]
       unfold cN
       rw [er, ey, hain, hp0, hp0]
       by_cases hm : m.1 = 0
       · have hn : (ich m t).1 = 1 := by show m.1 + 1 = 1; omega
         unfold shockLab debtClaims
         rw [ite_eq_right (by omega : (ich m t).1 ≠ 0), ite_eq_left hn, good_ich, ite_eq_left hm,
-          ite_eq_left hm, ite_eq_right (by omega : (ich m t).1 ≠ 0)]
+          ite_eq_left hm, ite_eq_right (by omega : (ich m t).1 ≠ 0),
+          ite_eq_right (by omega : (ich m t).1 ≠ 0)]
         cases t <;> norm_num <;> ring
       · have hn0 : (ich m t).1 ≠ 0 := by show m.1 + 1 ≠ 0; omega
         have hn1 : (ich m t).1 ≠ 1 := by show m.1 + 1 ≠ 1; omega
@@ -960,7 +971,7 @@ theorem fixed_shocks_witness :
             ^ (-2 : ℝ) := by
         intro j
         rw [hmuC, hn]
-        simp
+        simp only [pow_zero, one_mul]
       have hchild : ∀ j (t : Bool), muC (shockW K q) q z p j (ich n t)
           = (shockW K q).P.β j / 2
             * cN ((shockW K q).house q) ((shockW K q).r q z) ((shockW K q).y q z) j (p j)
@@ -1020,7 +1031,7 @@ theorem fixed_shocks_witness :
             (pow_le_pow_left₀ (by positivity) hgood_low 2)
         have h3 : 1 / (491 * w / 1000) ^ 2 ≤ 1 / (w / 4 + D) ^ 2 :=
           one_div_le_one_div_of_le (by positivity)
-            (pow_le_pow_left₀ hroot_pos hroot_high 2)
+            (pow_le_pow_left₀ hroot_pos.le hroot_high 2)
         have hnum : (25 / 24) * (47 / 50 / 2 * ((24000 / 11663) ^ 2 + (24000 / 11855) ^ 2))
             ≤ (1000 / 491) ^ 2 := by norm_num
         have hscale : (25 / 24) * (47 / 50 / 2
@@ -1104,6 +1115,7 @@ theorem fixed_shocks_witness :
                 nsmul_eq_mul]
               rw [show (1 / 2 : ℝ) ^ N = (2 ^ N)⁻¹ by rw [one_div, inv_pow]]
               field_simp
+              ring
     · have : (fun N => dat N fun n => muC (shockW K q) q z p 1 n * (p 1 n + s 1 n))
           = fun _ => 0 := by
         funext N
@@ -1132,7 +1144,8 @@ theorem fixed_shocks_witness :
       · rw [h2 rfl]
         simp
       · refine mul_nonpos_of_nonpos_of_nonneg h1 ?_
-        rw [hp1, hs1] at hbnd ⊢
+        rw [hs1] at hbnd
+        rw [hp1]
         linarith
     · intro n
       show z n 0 = ∑ j, p j n
@@ -1219,7 +1232,7 @@ theorem fixed_shocks_witness :
       max_eq_left (hdebt_neg n).le]
     have hne : K - debtClaims w D n ≠ 0 := by
       have := hdebt_neg n
-      positivity
+      linarith [hK]
     field_simp
     ring
   have hd1 : ∀ n, d 1 n = 25 / 24 * debtClaims w D n := by
@@ -1265,19 +1278,23 @@ theorem fixed_shocks_witness :
   refine ⟨K, q, q, w, D, z, keepClaims p, d, s, hK, hw, hD1, hD2, hb, ho, hβ0, hβ1,
     hVote, fun n => ⟨?_, ?_⟩, fun n t => er (ich n t), ?_, ?_, fun n => ?_, fun n => ⟨?_, ?_⟩⟩
   · rw [hd1]
-    have := hdebt_neg n
-    positivity
+    exact mul_neg_of_pos_of_neg (by norm_num) (hdebt_neg n)
   · rw [hd0]
-    have := hdebt_neg n
-    positivity
+    exact mul_pos (by norm_num) (by linarith [hdebt_neg n])
   · rw [ey]
     show shockLab 1 (ich ⟨0, Fin.elim0⟩ false) * w = 2 / 5 * w
     unfold shockLab
-    norm_num [good_ich]
+    rw [ite_eq_right (by norm_num : (ich ⟨0, Fin.elim0⟩ false).1 ≠ 0),
+      ite_eq_left (by rfl : (ich ⟨0, Fin.elim0⟩ false).1 = 1), good_ich,
+      ite_eq_left rfl]
+    norm_num
   · rw [ey]
     show shockLab 1 (ich ⟨0, Fin.elim0⟩ true) * w = 3 / 5 * w
     unfold shockLab
-    norm_num [good_ich]
+    rw [ite_eq_right (by norm_num : (ich ⟨0, Fin.elim0⟩ true).1 ≠ 0),
+      ite_eq_left (by rfl : (ich ⟨0, Fin.elim0⟩ true).1 = 1), good_ich,
+      ite_eq_left rfl]
+    norm_num
   · rw [hworth, div_eq_iff (hmu_pos 0 n).ne']
     have h1 := (hbracket 0 n).2 rfl
     linarith
