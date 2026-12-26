@@ -14,3 +14,4 @@
 'CoreBackingRule.lock_out' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoreBackingRule.in_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoreBackingRule.backing_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBackingRule.strike_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

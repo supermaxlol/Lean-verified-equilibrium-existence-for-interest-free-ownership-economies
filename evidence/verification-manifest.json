@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2070,
-  "audited_endpoints": 22511,
+  "module_count": 2073,
+  "audited_endpoints": 22552,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -45858,9 +45858,9 @@
       "stage": "CORE",
       "title": "A rule on what counts as good backing, revised by what it brings",
       "source": "formal/CoreBackingRule.lean",
-      "source_sha256": "c2efdb0add617dcc5f70f97b05698d3e313c4251b3fbcd640c6814e7d5b619b3",
+      "source_sha256": "80393f54c4ded63a27801e4a622140c9ffe2cff5423b558338badd0ba60f4939",
       "audit_log": "evidence/axioms/CoreBackingRule.txt",
-      "audit_log_sha256": "b7da6cc94b2f696847b2966b91fe2c4a63a510b6a149bcee5efdabedd41be47f",
+      "audit_log_sha256": "31c8280f0f4d0122b98e395e0cd295c322d4c152ce9a3f9dc50c39de11761253",
       "audited_declarations": [
         "CoreBackingRule.ruleAt_cons",
         "CoreBackingRule.Room.lost",
@@ -45877,7 +45877,8 @@
         "CoreBackingRule.one_strike_NEGATIVE",
         "CoreBackingRule.lock_out",
         "CoreBackingRule.in_turn",
-        "CoreBackingRule.backing_witness"
+        "CoreBackingRule.backing_witness",
+        "CoreBackingRule.strike_witness"
       ]
     },
     "CoreSharpRule": {
@@ -46165,6 +46166,76 @@
         "CompleteLoopBorrowZero.back_to_core",
         "CompleteLoopBorrowZero.zero_witness",
         "CompleteLoopBorrowZero.fixed_limit_NEGATIVE"
+      ]
+    },
+    "CoreSeparateRights": {
+      "stage": "CORE",
+      "title": "Ownership as separate rights",
+      "source": "formal/CoreSeparateRights.lean",
+      "source_sha256": "15592b4bb7b01808b8acdd4c242497c46739062c0c168b5ac00e449fd384d26b",
+      "audit_log": "evidence/axioms/CoreSeparateRights.txt",
+      "audit_log_sha256": "729ae59a6af200bb73f8c05d7768f33e9a1e9c45cde86ee794b20c0a7eaccfa2",
+      "audited_declarations": [
+        "CoreSeparateRights.rights_base",
+        "CoreSeparateRights.paid",
+        "CoreSeparateRights.rights_apart",
+        "CoreSeparateRights.owes_first",
+        "CoreSeparateRights.votes_only",
+        "CoreSeparateRights.sale_kept",
+        "CoreSeparateRights.keeps_pos",
+        "CoreSeparateRights.sale_used_NEGATIVE",
+        "CoreSeparateRights.halfD_base",
+        "CoreSeparateRights.voice_tables",
+        "CoreSeparateRights.voice_within",
+        "CoreSeparateRights.rights_witness",
+        "CoreSeparateRights.sale_witness"
+      ]
+    },
+    "CoreWrongSectors": {
+      "stage": "CORE",
+      "title": "Capital that starts in the wrong sectors",
+      "source": "formal/CoreWrongSectors.lean",
+      "source_sha256": "a50cb4b97c01b4288db8c83cc2589cc482b11cd720361007b093482b88cca44f",
+      "audit_log": "evidence/axioms/CoreWrongSectors.txt",
+      "audit_log_sha256": "a80938b3c6c338163f3dccc03f62f258856b947f0d5808ce6161f85f397053ce",
+      "audited_declarations": [
+        "CoreWrongSectors.fit_pos",
+        "CoreWrongSectors.atStocks_reg",
+        "CoreWrongSectors.mk_atStocks",
+        "CoreWrongSectors.lvl_atStocks",
+        "CoreWrongSectors.left_le",
+        "CoreWrongSectors.unlike_pay_NEGATIVE",
+        "CoreWrongSectors.wrong_date",
+        "CoreWrongSectors.mended_by_wear",
+        "CoreWrongSectors.by_share_NEGATIVE",
+        "CoreWrongSectors.first_data",
+        "CoreWrongSectors.income_eq",
+        "CoreWrongSectors.less_compute",
+        "CoreWrongSectors.wrong_loop",
+        "CoreWrongSectors.even_fit",
+        "CoreWrongSectors.even_left",
+        "CoreWrongSectors.twoN_lvl",
+        "CoreWrongSectors.even_compute",
+        "CoreWrongSectors.ownD_wide",
+        "CoreWrongSectors.wrong_witness"
+      ]
+    },
+    "CoreBrokenPromise": {
+      "stage": "CORE",
+      "title": "A plan for the rules that later voters open again",
+      "source": "formal/CoreBrokenPromise.lean",
+      "source_sha256": "0b58b370573e23da2201290fae39b181a551d50632df3e5e5dacd98236af6d61",
+      "audit_log": "evidence/axioms/CoreBrokenPromise.txt",
+      "audit_log_sha256": "fbdf1d1e1bbb0d75794f400429f7afcd7a829d8b8acea549e3825ceab86a1935",
+      "audited_declarations": [
+        "CoreBrokenPromise.gain_split",
+        "CoreBrokenPromise.idle_owns",
+        "CoreBrokenPromise.open_kept",
+        "CoreBrokenPromise.promised_fits",
+        "CoreBrokenPromise.promise_broken_NEGATIVE",
+        "CoreBrokenPromise.idleV_base",
+        "CoreBrokenPromise.twoSplits_mem",
+        "CoreBrokenPromise.promise_witness"
       ]
     },
     "CompleteLoopFixedLoan": {

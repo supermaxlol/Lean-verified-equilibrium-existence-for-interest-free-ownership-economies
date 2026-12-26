@@ -36,7 +36,8 @@ only that. A rule that reads how much is made, which people do choose, is in `lo
 ## NEGATIVE
 
 - `one_strike_NEGATIVE`: a rule that strikes a kind off for good after one bad loss, when any kind can show one at any date.
-  On some history all kinds are out, and there is no equilibrium with capital in a band above zero.
+  On some history all kinds are out, and there is no equilibrium with capital in a band above zero. `strike_witness` has an
+  economy at yearly numbers that meets all of its conditions.
 
 ## Limits
 
@@ -539,6 +540,32 @@ theorem backing_witness :
     have := congrArg List.length h
     simp at this
 
+/-- Each kind loses 1.5% of output when the last shock was bad, and nothing otherwise. -/
+noncomputable def badLuck (_ : Fin 2) : List Bool → ℝ
+  | true :: _ => 3 / 200
+  | _ => 0
+
+/-- **The conditions of `one_strike_NEGATIVE` hold together (PROVED).** Yearly numbers, two kinds and a levy of 0.5% of output. A kind is
+struck off after a loss above 1%. There is room for every loss, and there is no equilibrium with capital in a band
+above zero. If the last kind is kept instead, there is one. -/
+theorem strike_witness :
+    Room (oneStrike 2 (1 / 100)) badLuck (fun _ => 1 / 200) (1 / 50) ∧
+    ¬ Lasts (underRule (oneStrike 2 (1 / 100)) badLuck (fun _ => 1 / 200) half yearF) ∧
+    Lasts (underRule (keepLast 1 (1 / 100)) badLuck (fun _ => 1 / 200) half yearF) := by
+  classical
+  have hℓ : ∀ j, 0 < yearF.ℓ j := fun _ => by norm_num [yearF, yearD]
+  have hl : ∀ k h, 0 ≤ badLuck k h ∧ (1 / 200 : ℝ) + badLuck k h ≤ 1 / 50 := fun k h => by
+    unfold badLuck; split <;> norm_num
+  have h1 : ∀ h (s : Bool), 0 < half h s := fun _ _ => by norm_num [half]
+  have h2 : ∀ h : List Bool, ∑ s, half h s = 1 := fun _ => by norm_num [half]
+  have r : Room (oneStrike 2 (1 / 100)) badLuck (fun _ => 1 / 200) (1 / 50) :=
+    ⟨fun _ => by norm_num, fun _ k _ h => hl k h⟩
+  refine ⟨r, one_strike_NEGATIVE yearF_base (fun j => .inl (hℓ j)) r h1 h2 fun _ _ => ⟨true, ?_⟩,
+    (backing_iff yearF_base (fun j => .inl (hℓ j)) ⟨fun _ => by norm_num, fun _ k _ h => hl k h⟩ h1 h2).2
+      ⟨0, never_shut (fun _ => rfl) _⟩⟩
+  show (1 / 100 : ℝ) < 3 / 200
+  norm_num
+
 end Witness
 
 end CoreBackingRule
@@ -559,3 +586,4 @@ end CoreBackingRule
 #print axioms CoreBackingRule.lock_out
 #print axioms CoreBackingRule.in_turn
 #print axioms CoreBackingRule.backing_witness
+#print axioms CoreBackingRule.strike_witness
