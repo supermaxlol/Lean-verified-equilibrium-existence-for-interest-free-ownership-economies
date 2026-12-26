@@ -1456,7 +1456,7 @@ theorem boundary_low_unbounded {S : Type*} [Fintype S] {kap pp : IHist S → ℝ
     (hbd : β * (1 - δ) ^ (1 - σ) = 1) :
     Tendsto (fun N => dsum N (fun n => β ^ (itree S).rank n * pp n
         * (C * (1 - δ) ^ (itree S).rank n) ^ (1 - σ))) atTop atTop := by
-  refine Tendsto.congr (fun N => boundary_low_dsum H hC hs hbd N) ?_
+  refine Tendsto.congr (fun N => (boundary_low_dsum H hC hs hbd N).symm) ?_
   exact (tendsto_natCast_atTop_atTop (R := ℝ)).atTop_mul_const
     (Real.rpow_pos_of_pos hC _)
 
@@ -1626,7 +1626,7 @@ theorem price_one_explicit [Nonempty S] {μ : Mkt} {β σ δ x q Kbar : ℝ}
     rw [← e1]; exact E.hyp.mreg.Y_le_top (cap_pos E.hyp E.box r0) (E.kN_pos r0)
   have h4 := hKbar _ hK
   have hκx : (1 - δ - q) * (1 - β * q ^ (1 - σ)) ^ (1 / (σ - 1)) * x = κ0 * x := by
-    rw [hκ0, hρ, hs]; ring
+    rw [hκ0, hρ, hs]
   rw [hκx] at h4
   have h4 := (div_lt_iff₀ (show (0 : ℝ) < W.P.K0 from hK0)).mp h4
   have h5 : κ0 * x * W.P.K0 ≤ κ0 * F := by
