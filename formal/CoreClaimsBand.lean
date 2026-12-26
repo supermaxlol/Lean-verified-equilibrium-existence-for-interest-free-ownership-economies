@@ -27,7 +27,11 @@ At a last date claims are worth nothing (`last_zero`), while the reading there g
 - The tree is finite. The version with no last date is a separate file.
 - Votes on the split and on compute take the prices of claims as given.
 - The band is proved to exist and is not computed. Uniqueness is not claimed.
-- A household without work has to meet `β (1-δ)^(1-σ) < 1`. The core asks the same with no last date.
+- Curvature `σ` is above one for every household.
+- A household without work has to meet `β (1-δ)^(1-σ) < 1`, that is `β < (1-δ)^(σ-1)`. It rules out very patient owners when wear or curvature is high. The core asks the
+  same with no last date. The proof uses it to bound what an owner eats. It is not shown to be needed here.
+- After a last date the capital that wear leaves is worth nothing and stays unused. `goods_balance` is about output, not about that capital.
+- The band can be very wide. Its top grows by a factor with each closure in a row. So prices are bounded, and nothing says that they stay near one.
 - Nothing here says that a price is at most what later payments are worth to one holder.
 -/
 
@@ -1048,10 +1052,18 @@ variable {Nd I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J
   (hr : ∀ n, Inner V n → (bl n ≤ v n ∧ v n ≤ bh n) ∧ ψ n ≤ z n 0 ∧ z n 0 ≤ M)
 include hr
 
-/-- **When capital and the worth of claims stay in the band, the reading changes nothing (PROVED).** -/
-theorem market_hold_iff {a : I → Nd → ℝ} :
-    (VoteEqM V (hold ψ M) (holdV bl bh) z v a ↔ VoteEqM V plain plain z v a) ∧
-      (SlopesM V (hold ψ M) (holdV bl bh) z v a ↔ SlopesM V plain plain z v a) := by
+omit [Fintype Nd] in
+/-- **Inside the band every number is the economy's own (PROVED).** -/
+theorem market_plain (a : I → Nd → ℝ) :
+    numsM V (hold ψ M) (holdV bl bh) z v = numsM V plain plain z v ∧
+    (∀ n, Inner V n → nextK V (hold ψ M) (holdV bl bh) z v n = nextK V plain plain z v n) ∧
+    capOut V (hold ψ M) z = capOut V plain z ∧
+    xM V (holdV bl bh) v a = xM V plain v a ∧
+    ySplitM V (hold ψ M) (holdV bl bh) z v a = ySplitM V plain plain z v a ∧
+    yInvM V (hold ψ M) (holdV bl bh) z v a = yInvM V plain plain z v a ∧
+    muM V (hold ψ M) (holdV bl bh) z v a = muM V plain plain z v a ∧
+    dSplitM V (hold ψ M) (holdV bl bh) z v a = dSplitM V plain plain z v a ∧
+    mIncM V (hold ψ M) (holdV bl bh) z v a = mIncM V plain plain z v a := by
   have hr' : ∀ n, Inner V n → ψ n ≤ z n 0 ∧ z n 0 ≤ M := fun n hn => (hr n hn).2
   have hq : ∀ n, Inner V n → holdV bl bh n (v n) = plain n (v n) := fun n hn => by
     unfold holdV; rw [min_eq_left (hr n hn).1.2, max_eq_right (hr n hn).1.1]; rfl
@@ -1086,8 +1098,6 @@ theorem market_hold_iff {a : I → Nd → ℝ} :
     funext n τ j k; unfold ySplitM; rw [hn, hy, hx]
   have h2 : yInvM V (hold ψ M) (holdV bl bh) z v a = yInvM V plain plain z v a := by
     funext n θ j k; unfold yInvM; rw [hn, hx, hi, hs, hinc, ht]
-  have hm : MovesM V (hold ψ M) (holdV bl bh) z v a = MovesM V plain plain z v a := by
-    funext n y'; unfold MovesM; rw [hx, hn]
   have hmu : muM V (hold ψ M) (holdV bl bh) z v a = muM V plain plain z v a := by funext j n; unfold muM; rw [hn]
   have hd1 : dSplitM V (hold ψ M) (holdV bl bh) z v a = dSplitM V plain plain z v a := by
     funext n j; unfold dSplitM; rw [hmu, hx]
@@ -1095,6 +1105,15 @@ theorem market_hold_iff {a : I → Nd → ℝ} :
     funext k; unfold CompleteLoopVoteTree.mpc; rw [hk]
   have hmi : mIncM V (hold ψ M) (holdV bl bh) z v a = mIncM V plain plain z v a := by
     funext k j; unfold mIncM; rw [hx, hmp]
+  exact ⟨hn, hnx, ho, hx, h1, h2, hmu, hd1, hmi⟩
+
+/-- **When capital and the worth of claims stay in the band, the reading changes nothing (PROVED).** -/
+theorem market_hold_iff {a : I → Nd → ℝ} :
+    (VoteEqM V (hold ψ M) (holdV bl bh) z v a ↔ VoteEqM V plain plain z v a) ∧
+      (SlopesM V (hold ψ M) (holdV bl bh) z v a ↔ SlopesM V plain plain z v a) := by
+  obtain ⟨hn, hnx, ho, hx, h1, h2, hmu, hd1, hmi⟩ := market_plain (V := V) hr a
+  have hm : MovesM V (hold ψ M) (holdV bl bh) z v a = MovesM V plain plain z v a := by
+    funext n y'; unfold MovesM; rw [hx, hn]
   have hd2 : dInvM V (hold ψ M) (holdV bl bh) z v a = dInvM V plain plain z v a := by
     funext n j; unfold dInvM; rw [hmu, hx, hmi]
   refine ⟨?_, by
@@ -1141,15 +1160,11 @@ structure MarketEq {Nd : Type*} [Fintype Nd] (V : VTree Nd I κ J) (m0 M v0 vt :
   last : ∀ n, ¬ Inner V n → v n = 0
   cap_pos : ∀ n, 0 < cap V z n
 
-/-- **The rule of the price (PROVED).** Capital is never eaten. Where financing is open a claim costs at most one, and less than one only where nothing is
-built. Where it is shut nothing is built, and the price is above zero. -/
-theorem price_rule {Nd : Type*} [Fintype Nd] {V : VTree Nd I κ J} {m0 M v0 vt : ℝ} {z : Plan Nd} {v : Nd → ℝ} {a : I → Nd → ℝ}
-    (hm : 0 < m0) (hv0 : 0 < v0) (hE : MarketEq V m0 M v0 vt z v a) {n : Nd} (hn : Inner V n) :
+/-- **The rule of the price at one node (PROVED).** It uses the law of capital there, and nothing else. -/
+theorem price_at {Nd : Type*} {V : VTree Nd I κ J} {z : Plan Nd} {v : Nd → ℝ} {n : Nd} (hz : 0 < z n 0) (hw : 0 < v n)
+    (hc : z n 0 = nextK V plain plain z v n) :
     0 ≤ builtN V z n ∧ 0 < price z v n ∧ (V.kap n ≠ 0 → price z v n ≤ 1 ∧ (price z v n < 1 → builtN V z n = 0)) ∧
       (V.kap n = 0 → builtN V z n = 0) := by
-  have hz : 0 < z n 0 := hm.trans_le (hE.capital n hn).1
-  have hc := hE.eq.capital n hn
-  have hw := hv0.trans_le (hE.worth n hn).1
   unfold nextK restN at hc
   unfold builtN price
   by_cases h0 : V.kap n = 0
@@ -1164,27 +1179,23 @@ theorem price_rule {Nd : Type*} [Fintype Nd] {V : VTree Nd I κ J} {m0 M v0 vt :
     · rw [h4] at hc; exact absurd h3 (by rw [hc]; exact lt_irrefl _)
     · rw [h4] at hc; linarith
 
-/-- **Where output goes (PROVED).** At every node all output is eaten, built into capital or compute, paid as levy or as compute's running cost, or
-is the households' own cost of work. Trade in old claims uses none. -/
-theorem goods_balance {Nd : Type*} [Fintype Nd] {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ} (h : VHypT V lbar M ch ψ)
-    {m0 v0 vt : ℝ} {z : Plan Nd} {v : Nd → ℝ} {a : I → Nd → ℝ} (hv0 : 0 < v0) (hE : MarketEq V m0 M v0 vt z v a) (n : Nd)
-    (hm : 0 < m0) :
-    ∑ j, cN (frameM V fun j => crraUtility (V.σ j)) (numsM V plain plain z v).1 (numsM V plain plain z v).2 j (a j) n
+/-- **The rule of the price (PROVED).** Capital is never eaten. Where financing is open a claim costs at most one, and less than one only where nothing is
+built. Where it is shut nothing is built, and the price is above zero. -/
+theorem price_rule {Nd : Type*} [Fintype Nd] {V : VTree Nd I κ J} {m0 M v0 vt : ℝ} {z : Plan Nd} {v : Nd → ℝ} {a : I → Nd → ℝ}
+    (hm : 0 < m0) (hv0 : 0 < v0) (hE : MarketEq V m0 M v0 vt z v a) {n : Nd} (hn : Inner V n) :
+    0 ≤ builtN V z n ∧ 0 < price z v n ∧ (V.kap n ≠ 0 → price z v n ≤ 1 ∧ (price z v n < 1 → builtN V z n = 0)) ∧
+      (V.kap n = 0 → builtN V z n = 0) :=
+  price_at (hm.trans_le (hE.capital n hn).1) (hv0.trans_le (hE.worth n hn).1) (hE.eq.capital n hn)
+
+/-- **Where output goes at one node (PROVED).** It uses that claims add up, and the law of capital. `ut` is any utility, since none is read. -/
+theorem goods_at {Nd : Type*} {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ} (h : VHypT V lbar M ch ψ)
+    {z : Plan Nd} {v : Nd → ℝ} {a : I → Nd → ℝ} (ut : I → ℝ → ℝ) (hcl : ∀ n, v n = ∑ j, a j n) (n : Nd) (hvp : vIn V plain v n ≠ 0)
+    (hK : 0 < kN V plain z n) (hC : 0 < cap V z n) (hin : Inner V n → z n 0 = nextK V plain plain z v n) (hlast : ¬ Inner V n → v n = 0) :
+    ∑ j, cN (frameM V ut) (numsM V plain plain z v).1 (numsM V plain plain z v).2 j (a j) n
       + (open Classical in if Inner V n then builtN V z n else 0) + iN V plain z n + V.lam n * yN V plain z n
       + V.prod.uc * min (V.prod.D (kN V plain z n)) (cap V z n) + ∑ j, V.work j (cap V z n) (kN V plain z n) = yN V plain z n := by
-  have hC := hE.cap_pos n
-  have hK : 0 < kN V plain z n := by
-    unfold kN
-    rcases hp : V.tr.par n with _ | i
-    · exact h.reg.K0_pos
-    · exact hm.trans_le (hE.capital i ⟨n, hp⟩).1
   have hvI : cameIn V v n = vIn V plain v n := rfl
-  have hvp : vIn V plain v n ≠ 0 := by
-    unfold vIn
-    rcases hp : V.tr.par n with _ | i
-    · exact h.reg.K0_pos.ne'
-    · exact (hv0.trans_le (hE.worth i ⟨n, hp⟩).1).ne'
-  have hsum : ∑ j, ain (frameM V fun j => crraUtility (V.σ j)) j (a j) n = cameIn V v n := by
+  have hsum : ∑ j, ain (frameM V ut) j (a j) n = cameIn V v n := by
     unfold cameIn
     show ∑ j, (match V.tr.par n with
         | none => V.x0 j * V.P.K0
@@ -1192,18 +1203,18 @@ theorem goods_balance {Nd : Type*} [Fintype Nd] {V : VTree Nd I κ J} {lbar M ch
     rcases V.tr.par n with _ | i
     · show ∑ j, V.x0 j * V.P.K0 = V.P.K0
       rw [← sum_mul, h.x0_sum, one_mul]
-    · exact (hE.eq.clear i).symm
-  have h1 : ∑ j, cN (frameM V fun j => crraUtility (V.σ j)) (numsM V plain plain z v).1 (numsM V plain plain z v).2 j (a j) n
+    · exact (hcl i).symm
+  have h1 : ∑ j, cN (frameM V ut) (numsM V plain plain z v).1 (numsM V plain plain z v).2 j (a j) n
       = payN V plain plain z v n + wgN V plain z n - v n := by
     unfold cN
-    rw [sum_sub_distrib, sum_add_distrib, ← mul_sum, hsum, hE.eq.clear n]
+    rw [sum_sub_distrib, sum_add_distrib, ← mul_sum, hsum, hcl n]
     show payN V plain plain z v n / vIn V plain v n * cameIn V v n + ∑ j, V.lab j n * wgN V plain z n - _ = _
     rw [← sum_mul, V.keep.lab_sum h.ℓ_sum n, one_mul, hvI, div_mul_cancel₀ _ hvp]
   have h2 : oldN V plain plain z v n - v n = -(open Classical in if Inner V n then builtN V z n else 0) := by
     unfold oldN
     by_cases hn : Inner V n
     · simp only [ite_eq_left hn]
-      have hc := hE.eq.capital n hn
+      have hc := hin hn
       unfold nextK at hc
       unfold builtN
       by_cases h0 : V.kap n = 0
@@ -1213,7 +1224,7 @@ theorem goods_balance {Nd : Type*} [Fintype Nd] {V : VTree Nd I κ J} {lbar M ch
         rw [hc]
         unfold plain restN at this ⊢
         linarith
-    · simp only [ite_eq_right hn]; rw [hE.last n hn]; ring
+    · simp only [ite_eq_right hn]; rw [hlast hn]; ring
   have h3 := h.mreg.rn_eq hC hK
   have h4 := h.work_sum _ _ hC hK
   rw [h1, h4]
@@ -1221,18 +1232,42 @@ theorem goods_balance {Nd : Type*} [Fintype Nd] {V : VTree Nd I κ J} {lbar M ch
   rw [h3]
   linarith
 
+/-- **Where output goes (PROVED).** At every node all output is eaten, built into capital or compute, paid as levy or as compute's running cost, or
+is the households' own cost of work. Trade in old claims uses none. -/
+theorem goods_balance {Nd : Type*} [Fintype Nd] {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ} (h : VHypT V lbar M ch ψ)
+    {m0 v0 vt : ℝ} {z : Plan Nd} {v : Nd → ℝ} {a : I → Nd → ℝ} (hv0 : 0 < v0) (hE : MarketEq V m0 M v0 vt z v a) (n : Nd)
+    (hm : 0 < m0) :
+    ∑ j, cN (frameM V fun j => crraUtility (V.σ j)) (numsM V plain plain z v).1 (numsM V plain plain z v).2 j (a j) n
+      + (open Classical in if Inner V n then builtN V z n else 0) + iN V plain z n + V.lam n * yN V plain z n
+      + V.prod.uc * min (V.prod.D (kN V plain z n)) (cap V z n) + ∑ j, V.work j (cap V z n) (kN V plain z n) = yN V plain z n := by
+  refine goods_at h _ hE.eq.clear n ?_ ?_ (hE.cap_pos n) (hE.eq.capital n) (hE.last n)
+  · unfold vIn
+    rcases hp : V.tr.par n with _ | i
+    · exact h.reg.K0_pos.ne'
+    · exact (hv0.trans_le (hE.worth i ⟨n, hp⟩).1).ne'
+  · unfold kN
+    rcases hp : V.tr.par n with _ | i
+    · exact h.reg.K0_pos
+    · exact hm.trans_le (hE.capital i ⟨n, hp⟩).1
+
 universe w
 
+/-- **Numbers that serve every finite tree.** One band `[m0, M]` for capital, one band `[v0, vt]` for what all claims are worth, a floor `c` and a top `ch` for compute.
+On every finite tree that keeps the limits there is an equilibrium with a market for claims inside them. -/
+def MarketBands (D : VData I κ J) (lbar lq : ℝ) (k : ℕ) (m0 M v0 vt c ch : ℝ) : Prop :=
+  0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < v0 ∧ v0 ≤ vt ∧ 0 < c ∧ c ≤ capTot D.P ∧
+    ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (V : VTree Nd I κ J), V.toVData = D → lq ≤ V.lq →
+      V.cl = (fun _ => c) → TreeOK V.tr V.lam V.kap V.pr lbar k →
+      VHypT V lbar M ch (fun _ => m0) ∧ ∃ z v a, MarketEq V m0 M v0 vt z v a ∧ z ∈ ZBox V (max vt M) ch
+
 /-- **A market for claims on every finite tree, from primitives (PROVED).** Technology, patience, labour, the levy's bound, a least part `lq` of labour and a
-bound `k` on closures in a row give one band for capital and one for what claims are worth. They serve every finite tree, whatever its length, chances,
+bound `k` on closures in a row give one band for capital and one for what claims are worth (`MarketBands`). They serve every finite tree, whatever its length, chances,
 levies and closures. On each there is an equilibrium in which capital is never eaten, claims are traded at every node, and people vote on the split and on compute.
-A household without work has to be patient enough to live on its claims, as in the core with no last date. -/
+A household without work has to meet `β (1-δ)^(1-σ) < 1`, as in the core with no last date. It rules out very patient owners. The proof uses it to bound what an owner eats. It is
+not shown to be needed here. -/
 theorem claims_on_every_tree [Nonempty I] {D : VData I κ J} {lbar lq : ℝ} (b : VoteBase D lbar) (hlq : 0 < lq)
     (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) (k : ℕ) :
-    ∃ m0 M v0 vt c ch, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < v0 ∧ v0 ≤ vt ∧ 0 < c ∧
-      ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (V : VTree Nd I κ J), V.toVData = D → lq ≤ V.lq →
-        V.cl = (fun _ => c) → TreeOK V.tr V.lam V.kap V.pr lbar k →
-        VHypT V lbar M ch (fun _ => m0) ∧ ∃ z v a, MarketEq V m0 M v0 vt z v a := by
+    ∃ m0 M v0 vt c ch, MarketBands.{w} D lbar lq k m0 M v0 vt c ch := by
   have hd : 0 < 1 - D.P.δ := by linarith [b.δ_lt_one]
   have hs := pow_pos hd k
   have hd1 : 1 - D.P.δ ≤ 1 := by linarith [b.δ_pos]
@@ -1258,7 +1293,7 @@ theorem claims_on_every_tree [Nonempty I] {D : VData I κ J} {lbar lq : ℝ} (b 
     have h7 := mul_le_mul_of_nonneg_right (min_le_right q0 (capTot D.P / D.prod.D D.P.K0)) hD0.le
     rw [div_mul_cancel₀ _ hD0.ne'] at h7
     exact h6.trans h7
-  refine ⟨m0, M, v0, G (k + 1), c, max (capTot D.P) (D.prod.D M), hm, hmK, e.K0_le, e.v0_pos, e.v0_m.trans (e.G_ge _), hc0,
+  refine ⟨m0, M, v0, G (k + 1), c, max (capTot D.P) (D.prod.D M), hm, hmK, e.K0_le, e.v0_pos, e.v0_m.trans (e.G_ge _), hc0, hcT,
     fun Nd _ _ V hV hlV hcl t => ?_⟩
   subst hV
   have h : VHypT V lbar M (max (capTot V.P) (V.prod.D M)) (fun _ => m0) :=
@@ -1285,7 +1320,7 @@ theorem claims_on_every_tree [Nonempty I] {D : VData I κ J} {lbar lq : ℝ} (b 
       capital := fun n hn => (hr' n hn).2
       worth := fun n hn => ⟨(hr n hn).1.1, (hr n hn).1.2.trans (B.hi_le n)⟩
       last := fun n hn => last_zero h hv hn
-      cap_pos := fun n => cap_pos h hz n }⟩
+      cap_pos := fun n => cap_pos h hz n }, hz⟩
 
 end Final
 
