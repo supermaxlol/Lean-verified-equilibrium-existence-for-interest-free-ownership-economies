@@ -680,7 +680,7 @@ theorem price_supports [Nonempty S] [DecidableEq S] (hb : VoteBase W.toVData lba
       share_mem := hv.share_mem
       split_unbeaten := fun n τ hτ ⟨G, hG, hg⟩ => by
         rw [← hvw] at hG
-        refine split_no_move hS hfull hzB hband n τ hτ G hG fun i hi => hgain (fun m hm => ?_) (hg i hi)
+        refine split_no_move hv.pos hS hfull hzB hband n τ hτ G hG fun i hi => hgain (fun m hm => ?_) (hg i hi)
         unfold ySplit VInf.y
         rw [ite_eq_right fun e => by rw [e] at hm; omega]; ring
       invest_unbeaten := fun n θ hθ ⟨G, hG, hg⟩ => by

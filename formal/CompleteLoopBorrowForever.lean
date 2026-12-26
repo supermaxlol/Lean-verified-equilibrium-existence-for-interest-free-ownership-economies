@@ -698,13 +698,17 @@ theorem kFl_ge {lbar M ch m0 : ℝ} (_hfull : VHypT (W.full c) lbar M ch (fun _ 
   · exact le_rfl
 
 /-- **No decisive group is better off with another split (PROVED)**, when better off means that the
-change in income is worth something at the member's own marginal utility. -/
-theorem split_no_move {lbar M ch m0 : ℝ} (hs : SlopesF W c z a)
+change in income is worth something at positive weights `m`. -/
+theorem split_no_move_at {lbar M ch m0 : ℝ} {m : I → IHist S → ℝ} (hm : ∀ i k, 0 < m i k)
+    (hup : ∀ n G, 0 < W.lam n → VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n)) (W.rl n).quota G →
+      (∀ i ∈ G, 0 < W.lab i n - xN (W.full c) plain z a n i) → z n 2 = W.hi n)
+    (hdown : ∀ n G, 0 < W.lam n → VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n)) (W.rl n).quota G →
+      (∀ i ∈ G, W.lab i n - xN (W.full c) plain z a n i < 0) → z n 2 = W.lo n)
     (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hzB : z ∈ ZBox (W.full c) M ch)
     (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) :
     ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n), ∀ G : Finset I,
       VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n)) (W.rl n).quota G →
-      ¬ ∀ i ∈ G, 0 < dsum (n.1 + 1) (fun k => mu (W.full c) plain z a i k
+      ¬ ∀ i ∈ G, 0 < dsum (n.1 + 1) (fun k => m i k
         * (ySplit (W.full c) plain z a n τ i k - W.y c z i k)) := by
   classical
   intro n τ hτ G hG hgain
@@ -713,7 +717,7 @@ theorem split_no_move {lbar M ch m0 : ℝ} (hs : SlopesF W c z a)
   have hy : 0 < yN (W.full c) plain z n := by
     unfold yN; rw [hk]; exact yN_pos hfull hzB n
   suffices hall : ∀ i ∈ G, 0 < (τ - z n 2) * ((W.full c).lam n * yN (W.full c) plain z n
-      * dSplit (W.full c) plain z a n i) by
+      * (m i n * (W.lab i n - xN (W.full c) plain z a n i))) by
     have hne := decisive_nonempty (W.keep.quota hfull.quota n) (fun i => le_max_left _ _) hG
     have hl : 0 < (W.full c).lam n := by
       obtain ⟨i, hi⟩ := hne
@@ -721,15 +725,35 @@ theorem split_no_move {lbar M ch m0 : ℝ} (hs : SlopesF W c z a)
       have := hall i hi
       rw [← e] at this
       simp at this
-    exact ballot_of_slopes hne hτ (mul_nonneg hl.le hy.le) (hs.split_up n G hl hG)
-      (hs.split_down n G hl hG) hall
+    exact ballot_of_slopes hne hτ (mul_nonneg hl.le hy.le) 
+      (fun h => hup n G hl hG fun i hi => pos_of_mul_pos_right (h i hi) (hm i n).le)
+      (fun h => hdown n G hl hG fun i hi => neg_of_mul_neg_right (h i hi) (hm i n).le) hall
   intro i hi
   have hz0 : ∀ k, k ≠ n → ySplit (W.full c) plain z a n τ i k - W.y c z i k = 0 := fun k hkn => by
     unfold ySplit VInf.y; rw [ite_eq_right hkn]; ring
   have h1 := hgain i hi
   rw [dsum_one (n := n) (by omega) _ fun k hkn => by rw [hz0 k hkn, mul_zero]] at h1
   refine h1.trans_le (le_of_eq ?_)
-  unfold ySplit VInf.y dSplit; rw [ite_eq_left rfl]; ring
+  unfold ySplit VInf.y; rw [ite_eq_left rfl]
+  show _ = _ * (_ * (_ * ((W.full c).lab i n - _)))
+  ring
+
+/-- **No decisive group is better off with another split (PROVED)**, when better off means that the
+change in income is worth something at the member's own marginal utility. -/
+theorem split_no_move {lbar M ch m0 : ℝ} (hp : ∀ j n, 0 < cN (W.house c) (W.r c z) (W.y c z) j (a j) n)
+    (hs : SlopesF W c z a)
+    (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hzB : z ∈ ZBox (W.full c) M ch)
+    (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) :
+    ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n), ∀ G : Finset I,
+      VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n)) (W.rl n).quota G →
+      ¬ ∀ i ∈ G, 0 < dsum (n.1 + 1) (fun k => mu (W.full c) plain z a i k
+        * (ySplit (W.full c) plain z a n τ i k - W.y c z i k)) := by
+  have hmu : ∀ j k, 0 < mu (W.full c) plain z a j k := fun j k =>
+    mul_pos (mul_pos (pow_pos (hfull.reg.β_pos j) _) (hfull.pr_pos k)) (Real.rpow_pos_of_pos (hp j k) _)
+  exact split_no_move_at hmu
+    (fun n G hl hG h => hs.split_up n G hl hG fun i hi => mul_pos (hmu i n) (h i hi))
+    (fun n G hl hG h => hs.split_down n G hl hG fun i hi => mul_neg_of_pos_of_neg (hmu i n) (h i hi))
+    hfull hzB hband
 
 /-- **No split beats the one in force (PROVED)**, with loans and no last date. -/
 theorem split_unbeatenF {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a) (hs : SlopesF W c z a)
@@ -738,20 +762,31 @@ theorem split_unbeatenF {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a) (hs : Slop
     ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n), ¬ MovesF W sl c z a n (ySplit (W.full c) plain z a n τ) := by
   classical
   rintro n τ hτ ⟨G, hG, hgain⟩
-  refine split_no_move hs hfull hzB hband n τ hτ G hG fun i hi =>
+  refine split_no_move hA.pos hs hfull hzB hband n τ hτ G hG fun i hi =>
     gainF_pos hA hfull.σ_gt_one (fun j k => mul_pos (pow_pos (hfull.reg.β_pos j) _) (hfull.pr_pos k))
       hfull.kap_open (fun k hk => ?_) (hgain i hi)
   unfold ySplit VInf.y
   rw [ite_eq_right fun e => by rw [e] at hk; omega]; ring
 
+/-- What one more unit of investment is worth at the weights `m`. -/
+noncomputable def dInvAt (W : VInf S I κ J) (c : ℝ) (z : Plan (IHist S)) (a m : I → IHist S → ℝ) (n : IHist S) (j : I) : ℝ :=
+  -(m j n * xN (W.full c) plain z a n j)
+    + ∑ s, m j (ich n s) * mInc (W.full c) plain z a (ich n s) j / W.bc
+
 /-- **No decisive group is better off with another investment (PROVED)**, in the same sense. -/
-theorem invest_no_move [Nonempty S] {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a)
-    (hs : SlopesF W c z a) (hfull : VHypT (W.full c) lbar M ch (fun _ => m0))
+theorem invest_no_move_at [Nonempty S] {lbar M ch m0 : ℝ} {m : I → IHist S → ℝ} (hm : ∀ i k, 0 < m i k)
+    (hbuild : ∀ n, z n 1 = capOut (W.full c) plain z n)
+    (howe : ∀ j n, -bef (W.full c).tr sl j n ≤ ain (fr (W.full c)) j (a j) n)
+    (hup : ∀ n G, 0 < topN (W.full c) plain z n - baseN (W.full c) z n → VotingPower.Decisive ((W.rl n).weights
+      (vw (W.full c) plain z a n)) (W.rl n).quota G → (∀ i ∈ G, 0 < dInvAt W c z a m n i) → z n 3 = 1)
+    (hdown : ∀ n G, 0 < topN (W.full c) plain z n - baseN (W.full c) z n → VotingPower.Decisive ((W.rl n).weights
+      (vw (W.full c) plain z a n)) (W.rl n).quota G → (∀ i ∈ G, dInvAt W c z a m n i < 0) → z n 3 = 0)
+    (hfull : VHypT (W.full c) lbar M ch (fun _ => m0))
     (hl : LoanOK (W.full c) lbar M m0 4 (fun _ => m0) sl) (hm0 : 0 < m0) (hmK : m0 ≤ W.P.K0)
     (hzB : z ∈ ZBox (W.full c) M ch) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) :
     ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, ∀ G : Finset I,
       VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n)) (W.rl n).quota G →
-      ¬ ∀ i ∈ G, 0 < dsum (n.1 + 2) (fun k => mu (W.full c) plain z a i k
+      ¬ ∀ i ∈ G, 0 < dsum (n.1 + 2) (fun k => m i k
         * (yInv (W.full c) plain z a n θ i k - W.y c z i k)) := by
   classical
   intro n θ hθ G hG hgain
@@ -774,12 +809,12 @@ theorem invest_no_move [Nonempty S] {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a
   have hKp : ∀ m, 0 < kN (W.full c) plain z m := fun m => by rw [← hk]; exact kN_pos hfull z m
   have hJ0 : 0 ≤ topN (W.full c) plain z n - baseN (W.full c) z n := by
     rw [← hte]; exact sub_nonneg.mpr (base_le_top hfull hzB n)
-  have hcap : ∀ m, z m 1 = capOut (W.full c) ρ z m := fun m => by rw [hcpe]; exact hA.build m
+  have hcap : ∀ m, z m 1 = capOut (W.full c) ρ z m := fun m => by rw [hcpe]; exact hbuild m
   have hspn : ∀ t, spN (W.full c) plain z n t
       = baseN (W.full c) z n + t * (topN (W.full c) plain z n - baseN (W.full c) z n) := fun t => by
     unfold spN; exact ite_eq_left (hin n)
   suffices hall : ∀ i ∈ G, 0 < (θ - z n 3) * (max 0 (topN (W.full c) plain z n - baseN (W.full c) z n)
-      * W.dInv c plain z a n i) by
+      * dInvAt W c z a m n i) by
     have hne := decisive_nonempty (W.keep.quota hfull.quota n) (fun i => le_max_left _ _) hG
     have hJ : 0 < topN (W.full c) plain z n - baseN (W.full c) z n := by
       obtain ⟨i, hi⟩ := hne
@@ -787,8 +822,8 @@ theorem invest_no_move [Nonempty S] {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a
       have := hall i hi
       rw [← e] at this
       simp at this
-    exact ballot_of_slopes hne hθ (le_max_left _ _) (hs.invest_up n G hJ hG)
-      (hs.invest_down n G hJ hG) hall
+    exact ballot_of_slopes hne hθ (le_max_left _ _) (hup n G hJ hG)
+      (hdown n G hJ hG) hall
   intro i hi
   set g : IHist S → ℝ := fun k => yInv (W.full c) plain z a n θ i k - W.y c z i k with hgdef
   have hpar : ∀ k : IHist S, ipar k = some n → k.1 = n.1 + 1 := fun k e => (itree S).rank_par k n e
@@ -798,12 +833,12 @@ theorem invest_no_move [Nonempty S] {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a
     rw [ite_eq_right h1, ite_eq_right (show ¬ (W.full c).tr.par k = some n from h2)]
     ring
   have h1 := hgain i hi
-  change 0 < dsum (n.1 + 2) (fun k => mu (W.full c) plain z a i k * g k) at h1
+  change 0 < dsum (n.1 + 2) (fun k => m i k * g k) at h1
   rw [dsum_two (n := n) (by omega) _ fun k h1 h2 => by
     show _ * g k = 0
     rw [hzero k h1 h2, mul_zero]] at h1
-  change 0 < mu (W.full c) plain z a i n * g n
-    + ∑ s, mu (W.full c) plain z a i (ich n s) * g (ich n s) at h1
+  change 0 < m i n * g n
+    + ∑ s, m i (ich n s) * g (ich n s) at h1
   have hgn : g n = xN (W.full c) plain z a n i
       * (iN (W.full c) plain z n - spN (W.full c) plain z n θ) := by
     simp only [hgdef]
@@ -819,9 +854,7 @@ theorem invest_no_move [Nonempty S] {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a
         have := congrArg Sigma.fst e; simp [ich] at this),
       ite_eq_left (show (W.full c).tr.par (ich n s) = some n from ipar_ich n s)]
     ring
-  have hmu : ∀ m, 0 < mu (W.full c) plain z a i m := fun m =>
-    mul_pos (mul_pos (pow_pos (hfull.reg.β_pos i) _) (hfull.pr_pos m))
-      (Real.rpow_pos_of_pos (hA.pos i m) _)
+  have hmu : ∀ k, 0 < m i k := hm i
   set Jn := topN (W.full c) plain z n - baseN (W.full c) z n with hJn
   have hiN : iN (W.full c) plain z n - spN (W.full c) plain z n θ = (z n 3 - θ) * Jn := by
     unfold iN; rw [hspn, hspn]; ring
@@ -833,26 +866,38 @@ theorem invest_no_move [Nonempty S] {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a
     simp only [hgc, hct, sub_self, mul_zero, sum_const_zero, add_zero] at h1
     exact lt_irrefl _ h1
   · rw [max_eq_right hJ.le]
-    have hle : ∀ s, mu (W.full c) plain z a i (ich n s) * g (ich n s)
-        ≤ mu (W.full c) plain z a i (ich n s)
+    have hle : ∀ s, m i (ich n s) * g (ich n s)
+        ≤ m i (ich n s)
           * (mInc (W.full c) plain z a (ich n s) i * ((θ - z n 3) * Jn / W.bc)) := fun s => by
       refine mul_le_mul_of_nonneg_left ?_ (hmu _).le
       have := incL_le hfull hzB hl (by norm_num) hm0 (fun k => kFl_ge hfull hmK k) hcap
         (show (W.full c).tr.par (ich n s) = some n from ipar_ich n s) (by rw [hte]; exact hJ) hθ i
-        (oweF_le hA hfull i _)
+        (howe i _)
       rw [hcte, hince, hmie, hte] at this
       rw [hgc]; exact this
     have h2 := h1.trans_le (add_le_add le_rfl (sum_le_sum fun s _ => hle s))
     rw [hgn, hiN] at h2
     refine h2.trans_le (le_of_eq ?_)
-    unfold VInf.dInv
+    unfold dInvAt
     rw [mul_add, mul_add, mul_sum, mul_sum]
     congr 1
     · ring
     · refine sum_congr rfl fun s _ => ?_
-      show _ = _ * (Jn * (mu (W.full c) plain z a i (ich n s)
+      show _ = _ * (Jn * (m i (ich n s)
         * mInc (W.full c) plain z a (ich n s) i / W.bc))
       ring
+
+/-- **No decisive group is better off with another investment (PROVED)**, in the same sense. -/
+theorem invest_no_move [Nonempty S] {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a)
+    (hs : SlopesF W c z a) (hfull : VHypT (W.full c) lbar M ch (fun _ => m0))
+    (hl : LoanOK (W.full c) lbar M m0 4 (fun _ => m0) sl) (hm0 : 0 < m0) (hmK : m0 ≤ W.P.K0)
+    (hzB : z ∈ ZBox (W.full c) M ch) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) :
+    ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, ∀ G : Finset I,
+      VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n)) (W.rl n).quota G →
+      ¬ ∀ i ∈ G, 0 < dsum (n.1 + 2) (fun k => mu (W.full c) plain z a i k
+        * (yInv (W.full c) plain z a n θ i k - W.y c z i k)) :=
+  invest_no_move_at (fun j k => mul_pos (mul_pos (pow_pos (hfull.reg.β_pos j) _) (hfull.pr_pos k))
+      (Real.rpow_pos_of_pos (hA.pos j k) _)) hA.build (oweF_le hA hfull) hs.invest_up hs.invest_down hfull hl hm0 hmK hzB hband
 
 /-- **No investment share beats the one in force (PROVED)**, with loans and no last date. -/
 theorem invest_unbeatenF [Nonempty S] {lbar M ch m0 : ℝ} (hA : AllocF W sl c z a)
@@ -942,8 +987,10 @@ end CompleteLoopBorrowForever
 #print axioms CompleteLoopBorrowForever.gainF_pos
 #print axioms CompleteLoopBorrowForever.oweF_le
 #print axioms CompleteLoopBorrowForever.kFl_ge
+#print axioms CompleteLoopBorrowForever.split_no_move_at
 #print axioms CompleteLoopBorrowForever.split_no_move
 #print axioms CompleteLoopBorrowForever.split_unbeatenF
+#print axioms CompleteLoopBorrowForever.invest_no_move_at
 #print axioms CompleteLoopBorrowForever.invest_no_move
 #print axioms CompleteLoopBorrowForever.invest_unbeatenF
 #print axioms CompleteLoopBorrowForever.small_limit_data
