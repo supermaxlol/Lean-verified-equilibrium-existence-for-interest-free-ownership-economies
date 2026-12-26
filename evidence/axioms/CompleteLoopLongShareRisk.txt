@@ -2,6 +2,7 @@
 'CompleteLoopLongShareRisk.step_save' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopLongShareRisk.dsum_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopLongShareRisk.aft_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopLongShareRisk.compare_meals' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopLongShareRisk.compare_after' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopLongShareRisk.eat_now' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopLongShareRisk.save_more' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1072,8 +1072,9 @@ section Range
 
 variable [Fintype Nd] [DecidableEq Nd]
 
-/-- **Capital stays in one band when loans are small (PROVED).** -/
-theorem votesL_range {V : VTree Nd I κ J} {lbar q g m M ch : ℝ} {k : ℕ} {s : I → Nd → ℝ}
+/-- **Capital stays in one band when payments pass between households (PROVED).** As `votesL_range`, with one more
+part `pay` in incomes. What one gets another gives. At a shut node it takes at most the part `x` of pay. -/
+theorem votesL_range_pay {V : VTree Nd I κ J} {lbar q g m M ch : ℝ} {k : ℕ} {s : I → Nd → ℝ}
     (b : Base V.toVData lbar) (hq : 0 < q) (hq1 : q ≤ 1) (hg : 0 < g) (hg1 : 2 * g ≤ 1 - V.P.δ)
     (e : FamEdges (half (full V.toVData)) (V.prod.α - V.thi * lbar) (V.prod.ω - (1 - V.tlo) * lbar)
       ((q * g ^ k) ^ V.prod.g) (g ^ k) m M)
@@ -1087,7 +1088,14 @@ theorem votesL_range {V : VTree Nd I κ J} {lbar q g m M ch : ℝ} {k : ℕ} {s 
     (hs2 : ∀ n, 2 * ∑ j, s j n ≤ V.prod.top (m * g ^ k))
     (hs3 : ∀ j n i, s j n ≤ V.lab j i * V.prod.top (m * g ^ k))
     {z : Plan Nd} {a : I → Nd → ℝ} {MM : ℝ} (hz : z ∈ ZBox V MM ch)
-    (hv : HeldL V s (hold (fun _ => m * g ^ k) M) z a) :
+    (hclear : ∀ n, z n 0 = max 0 (∑ j, a j n)) {pay : I → Nd → ℝ} (hp0 : ∀ n, ∑ j, pay j n = 0) {x : ℝ}
+    (hx : 2 * x ≤ 1)
+    (hp1 : ∀ j n, V.kap n = 0 → -pay j n ≤ x * (nums V (hold (fun _ => m * g ^ k) M) z).2 j n)
+    (hp2 : ∀ j n c, V.kap n = 0 → V.tr.par c = some n →
+      s j c + pay j c ≤ (1 - 2 * x) * (V.lab j n * V.prod.top (m * g ^ k)))
+    (hbest : ∀ j, BestN (fr V) (V.σ j) (nums V (hold (fun _ => m * g ^ k) M) z).1
+      (lift V.tr s (nums V (hold (fun _ => m * g ^ k) M) z).1
+        fun j n => (nums V (hold (fun _ => m * g ^ k) M) z).2 j n + pay j n) j fun n => a j n + s j n) :
     ∀ n, Inner V n → m * g ^ k ≤ ∑ j, a j n ∧ ∑ j, a j n ≤ M := by
   intro n hn
   have p := full_prim b
@@ -1110,7 +1118,7 @@ theorem votesL_range {V : VTree Nd I κ J} {lbar q g m M ch : ℝ} {k : ℕ} {s 
     · show max V.P.K0 (min V.P.K0 M) = V.P.K0
       rw [min_eq_left h.K0_le, max_self]
     · show max (m * g ^ k) (min (∑ j, a j i) M) = max (m * g ^ k) (min (z i 0) M)
-      rw [hv.clear]
+      rw [hclear]
       rcases le_total 0 (∑ j, a j i) with h0 | h0
       · rw [max_eq_right h0]
       · rw [max_eq_left h0, max_eq_left ((min_le_left _ _).trans (h0.trans hθ.le)),
@@ -1199,12 +1207,36 @@ theorem votesL_range {V : VTree Nd I κ J} {lbar q g m M ch : ℝ} {k : ℕ} {s 
         linarith [hs1 n, hψ n, sum_nonneg fun j (_ : j ∈ univ) => l.nonneg j n]
       work := fun j n c _ _ => (hs3 j c n).trans
         (mul_le_mul_of_nonneg_left (hfy n) (lab_nonneg h j n)) }
-  have h4 := loan_range (E := full V.toVData) (x0 := V.x0) (pr := V.pr)
+  have h4 := loan_range_pay (E := full V.toVData) (x0 := V.x0) (pr := V.pr)
     (p := fun j n => a j n + s j n) p ha hw hη hs hs1'
     b.δ_lt_one e hf (fun _ => hθ) hψ h.x0_sum h.kap_open h.pr_pos hsum
-    ⟨lab_nonneg h, V.keep.lab_sum h.ℓ_sum, V.keep.lab_shut⟩ l hsm (by rw [hSa]; exact hF) hv.best n hn
+    ⟨lab_nonneg h, V.keep.lab_sum h.ℓ_sum, V.keep.lab_shut⟩ l hsm hp0 (by linarith) hp1
+    (fun j n c h1 h2 => (hp2 j n c h1 h2).trans (mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_left (hfy n) (lab_nonneg h j n)) (by linarith)))
+    (by rw [hSa]; exact hF) hbest n hn
   simp only [add_sub_cancel_right] at h4
   exact ⟨(hψ n).trans h4.1, h4.2⟩
+
+/-- **Capital stays in one band when loans are small (PROVED).** -/
+theorem votesL_range {V : VTree Nd I κ J} {lbar q g m M ch : ℝ} {k : ℕ} {s : I → Nd → ℝ}
+    (b : Base V.toVData lbar) (hq : 0 < q) (hq1 : q ≤ 1) (hg : 0 < g) (hg1 : 2 * g ≤ 1 - V.P.δ)
+    (e : FamEdges (half (full V.toVData)) (V.prod.α - V.thi * lbar) (V.prod.ω - (1 - V.tlo) * lbar)
+      ((q * g ^ k) ^ V.prod.g) (g ^ k) m M)
+    (hmK : m ≤ V.P.K0) (h : VHypT V lbar M ch (fun _ => m * g ^ k))
+    (hrow : ∀ n, row V.tr V.kap n ≤ k)
+    (hsum : ∀ n, (∃ c, V.tr.par c = some n) →
+      ∑ c ∈ univ.filter (fun c => V.tr.par c = some n), V.pr c = V.pr n)
+    (hroot : q * V.prod.D (m * g ^ k) ≤ capTot V.P)
+    (hcl : ∀ n, q * V.prod.D (m * g ^ k) ≤ V.cl n)
+    (l : Lims V.tr V.kap V.P.δ s) (hs1 : ∀ n, 2 * ∑ j, s j n ≤ m * g ^ k)
+    (hs2 : ∀ n, 2 * ∑ j, s j n ≤ V.prod.top (m * g ^ k))
+    (hs3 : ∀ j n i, s j n ≤ V.lab j i * V.prod.top (m * g ^ k))
+    {z : Plan Nd} {a : I → Nd → ℝ} {MM : ℝ} (hz : z ∈ ZBox V MM ch)
+    (hv : HeldL V s (hold (fun _ => m * g ^ k) M) z a) :
+    ∀ n, Inner V n → m * g ^ k ≤ ∑ j, a j n ∧ ∑ j, a j n ≤ M :=
+  votesL_range_pay b hq hq1 hg hg1 e hmK h hrow hsum hroot hcl l hs1 hs2 hs3 hz hv.clear (pay := fun _ _ => 0)
+    (x := 0) (fun _ => sum_const_zero) (by norm_num) (fun _ _ _ => by simp)
+    (fun j n c _ _ => by simpa using hs3 j c n) (by simp only [add_zero]; exact hv.best)
 
 end Range
 
@@ -1218,21 +1250,17 @@ structure SmallLoans (V : VTree Nd I κ J) (ε : ℝ) (s : I → Nd → ℝ) : P
   last : ∀ j n, ¬ Inner V n → s j n = 0
   small : ∀ j n, s j n ≤ ε * (V.lq * V.ℓ j)
 
-/-- **An equilibrium with loans on every finite tree, from primitives (PROVED).** Technology,
-patience, labour, the bound on the levy and a bound `k` on closures in a row give one floor
-and one top for capital, one floor for capacity and one `ε > 0`. They serve every finite tree
-and all limits up to `ε` times a household's labour. Returns stay below `R`. What a household
-has from work after the return on its old limit is at least `wl` for each unit of labour. -/
-theorem loans_on_every_tree [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : VoteBase D lbar)
-    (k : ℕ) :
-    ∃ m0 M c ch ε R wl, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < c ∧ 0 < ε ∧ 0 < wl ∧
-      ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (V : VTree Nd I κ J), V.toVData = D →
-        V.cl = (fun _ => c) → TreeOK V.tr V.lam V.kap V.pr lbar k →
-        VHypT V lbar M ch (fun _ => m0) ∧ ∀ s, SmallLoans V ε s →
-          LoanOK V lbar M m0 4 (fun _ => m0) s ∧ ∃ z a, VoteEqL V s plain z a ∧ SlopesL V plain z a ∧
-            (∀ n, Inner V n → m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∃ MM, z ∈ ZBox V MM ch) ∧
-            ∀ n, (1 - V.P.δ ≤ (nums V plain z).1 n ∧ (nums V plain z).1 n ≤ R) ∧
-              ∀ j, V.lq * V.ℓ j * wl ≤ lift V.tr s (nums V plain z).1 (nums V plain z).2 j n := by
+/-- **One band for every finite tree (PROVED).** Technology, patience, the bound on the levy and a bound `k` on
+closures in a row give the edges `m` and `M`, a part `q` of capacity and its floor `c`. They serve every finite
+tree. -/
+theorem band_data [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : VoteBase D lbar) (k : ℕ) :
+    ∃ q m M c ch : ℝ, 0 < q ∧ q ≤ 1 ∧ 0 < m ∧ m ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧
+      FamEdges (half (full D)) (D.prod.α - D.thi * lbar) (D.prod.ω - (1 - D.tlo) * lbar)
+        ((q * ((1 - D.P.δ) / 2) ^ k) ^ D.prod.g) (((1 - D.P.δ) / 2) ^ k) m M ∧
+      0 < c ∧ c ≤ capTot D.P ∧ c = q * D.prod.D (m * ((1 - D.P.δ) / 2) ^ k) ∧
+      ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (V : VTree Nd I κ J), V.toVData = D → V.cl = (fun _ => c) →
+        TreeOK V.tr V.lam V.kap V.pr lbar k →
+        VHypT V lbar M ch (fun _ => m * ((1 - D.P.δ) / 2) ^ k) := by
   have hd : 0 < 1 - D.P.δ := by linarith [b.δ_lt_one]
   set g := (1 - D.P.δ) / 2 with hgd
   have hg : 0 < g := by rw [hgd]; linarith
@@ -1273,6 +1301,38 @@ theorem loans_on_every_tree [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : Vo
     have h7 := mul_le_mul_of_nonneg_right (min_le_right q0 (capTot D.P / D.prod.D D.P.K0)) hD0.le
     rw [div_mul_cancel₀ _ hD0.ne'] at h7
     exact h6.trans h7
+  refine ⟨q, m, M, c, max (capTot D.P) (D.prod.D M), hq0, hq1, h3, h4, h5, e, hc0, hcT, rfl,
+    fun Nd _ _ V hV hcl t => ?_⟩
+  subst hV
+  exact hyp_of_base b t hcl hm hmK h5 hc0 hcT (le_max_left _ _) (le_max_right _ _) hcD hrent
+
+/-- **An equilibrium with loans on every finite tree, from primitives (PROVED).** Technology,
+patience, labour, the bound on the levy and a bound `k` on closures in a row give one floor
+and one top for capital, one floor for capacity and one `ε > 0`. They serve every finite tree
+and all limits up to `ε` times a household's labour. Returns stay below `R`. What a household
+has from work after the return on its old limit is at least `wl` for each unit of labour. -/
+theorem loans_on_every_tree [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : VoteBase D lbar)
+    (k : ℕ) :
+    ∃ m0 M c ch ε R wl, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < c ∧ 0 < ε ∧ 0 < wl ∧
+      ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (V : VTree Nd I κ J), V.toVData = D →
+        V.cl = (fun _ => c) → TreeOK V.tr V.lam V.kap V.pr lbar k →
+        VHypT V lbar M ch (fun _ => m0) ∧ ∀ s, SmallLoans V ε s →
+          LoanOK V lbar M m0 4 (fun _ => m0) s ∧ ∃ z a, VoteEqL V s plain z a ∧ SlopesL V plain z a ∧
+            (∀ n, Inner V n → m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∃ MM, z ∈ ZBox V MM ch) ∧
+            ∀ n, (1 - V.P.δ ≤ (nums V plain z).1 n ∧ (nums V plain z).1 n ≤ R) ∧
+              ∀ j, V.lq * V.ℓ j * wl ≤ lift V.tr s (nums V plain z).1 (nums V plain z).2 j n := by
+  obtain ⟨q, m, M, c, ch, hq0, hq1, h3, h4, h5, e, hc0, hcT, hcq, hyp⟩ := band_data.{w} b k
+  have hd : 0 < 1 - D.P.δ := by linarith [b.δ_lt_one]
+  set g := (1 - D.P.δ) / 2 with hgd
+  have hg : 0 < g := by rw [hgd]; linarith
+  have hg1 : g ≤ 1 := by rw [hgd]; linarith [b.δ_pos]
+  have hs := pow_pos hg k
+  have hs1 : g ^ k ≤ 1 := pow_le_one₀ hg.le hg1
+  have hK0 := b.reg.K0_pos
+  have hw : 0 < D.prod.ω - (1 - D.tlo) * lbar := by linarith [b.wage_ok]
+  set m0 := m * g ^ k with hm0
+  have hm : 0 < m0 := mul_pos h3 hs
+  have hmK : m0 ≤ D.P.K0 := (mul_le_of_le_one_right h3.le hs1).trans h4
   have hT := CompleteLoopVoteTreeRange.top_pos' b.mreg hm
   set Rb := (D.prod.α + D.prod.γ) * D.prod.top M / m0 + 1 with hRb
   have hRb0 : 0 < Rb := by
@@ -1294,11 +1354,10 @@ theorem loans_on_every_tree [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : Vo
     have h6 : ε ≤ F / (4 * Rb) := min_le_right _ _
     rw [le_div_iff₀ (by positivity)] at h6
     linarith
-  refine ⟨m0, M, c, max (capTot D.P) (D.prod.D M), ε, Rb, F / 2, hm, hmK, h5, hc0, hε0, half_pos hF,
+  refine ⟨m0, M, c, ch, ε, Rb, F / 2, hm, hmK, h5, hc0, hε0, half_pos hF,
     fun Nd _ _ V hV hcl t => ?_⟩
   subst hV
-  have h : VHypT V lbar M (max (capTot V.P) (V.prod.D M)) (fun _ => m0) :=
-    hyp_of_base b t hcl hm hmK h5 hc0 hcT (le_max_left _ _) (le_max_right _ _) hcD hrent
+  have h : VHypT V lbar M ch (fun _ => m0) := hyp Nd V rfl hcl t
   refine ⟨h, fun s sl => ?_⟩
   have hlq := V.keep.lq_pos
   have hsl : ∀ j n i, s j n ≤ ε * V.lab j i := fun j n i =>
@@ -1333,7 +1392,7 @@ theorem loans_on_every_tree [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : Vo
         linarith }
   obtain ⟨MM, z, a, hz, hv⟩ := heldL_exists h hl hm hkF
   have hrg := votesL_range (V := V) b.toBase hq0 hq1 hg (by rw [hgd]; linarith) e h4 h t.rows
-    t.pr_sum hcT (fun n => by rw [hcl]) sl.lims (fun n => by linarith [hss n])
+    t.pr_sum (hcq ▸ hcT) (fun n => by rw [hcl]; exact hcq.ge) sl.lims (fun n => by linarith [hss n])
     (fun n => by linarith [hss n]) (fun j n i => (hsl j n i).trans (by
       have := mul_le_mul_of_nonneg_right (show ε ≤ V.prod.top m0 by linarith) (lab_nonneg h j i)
       linarith)) hz hv
@@ -1448,7 +1507,9 @@ end CompleteLoopBorrowTree
 #print axioms CompleteLoopBorrowTree.heldL_exists
 #print axioms CompleteLoopBorrowTree.voteEqL_hold_iff
 #print axioms CompleteLoopBorrowTree.fast_floor
+#print axioms CompleteLoopBorrowTree.votesL_range_pay
 #print axioms CompleteLoopBorrowTree.votesL_range
+#print axioms CompleteLoopBorrowTree.band_data
 #print axioms CompleteLoopBorrowTree.loans_on_every_tree
 #print axioms CompleteLoopBorrowTree.last_empty
 #print axioms CompleteLoopBorrowTree.last_date_NEGATIVE
