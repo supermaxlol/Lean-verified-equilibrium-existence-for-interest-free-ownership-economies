@@ -1103,6 +1103,82 @@ theorem claims_patient_NEGATIVE :
     exact h1.trans (dsum_mono hfnonneg (by omega : t + 1 ≤ N))
   linarith [hterm, hdsum, hNbound]
 
+/-! ## How far above one a claim can be forced -/
+
+section DearAbove
+universe u
+variable {S : Type u} [Fintype S] {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+  {W : VInf S I κ J} {c : ℝ} {z : Plan (IHist S)} {v : IHist S → ℝ} {a : I → IHist S → ℝ}
+
+/-- **A claim costs more than any named level, when little enough is wanted
+at that level (PROVED).** This is `CoreClaimsPrice.dear_when_shut` with the
+level `1` replaced by any `t > 0`: at a node with financing shut, if what
+everybody would want to eat while a claim costs `t` or less is less than
+what there is to eat, the price is above `t`. The case `t = 1` is
+`dear_when_shut`. Leak accounting is the same as there: no new quantity is
+received, the bound is on the price only, and eating is paid by the goods
+balance `Stands.eaten`. The condition is enough, not needed, and no
+example at a level above one is claimed here. -/
+theorem dear_above [Nonempty S] {lbar m0 M v0 vt ch t : ℝ} {k : ℕ}
+    (E : Stands W lbar k m0 M v0 vt c ch z v a) {n : IHist S} (hshut : W.kap n = 0)
+    (ht : 0 < t)
+    {R Y' : ℝ} (hR0 : 0 < R) (hR : ∀ s, R ≤ (W.prod.α - z (ich n s) 2 * W.lam (ich n s)) * yN (W.full c) plain z (ich n s) / z n 0)
+    (hY : ∀ s, yN (W.full c) plain z (ich n s) ≤ Y')
+    (hsmall : ∑ j, Y' / (W.P.β j * (R / t)) ^ (1 / W.σ j) < (W.prod.α + W.prod.ω - W.lam n) * yN (W.full c) plain z n) :
+    t < price z v n := by
+  have hz : 0 < z n 0 := E.m0_pos.trans_le (E.band n).1
+  by_contra hle
+  push Not at hle
+  have hvz : v n ≤ t * z n 0 := by
+    have h := (div_le_iff₀ hz).mp hle
+    linarith [h]
+  have hvn : 0 < v n := E.v0_pos.trans_le (E.bandV n).1
+  have hσ := E.hyp.σ_gt_one
+  have hβ := E.hyp.reg.β_pos
+  have hY0 : 0 < Y' := (E.yN_pos _).trans_le (hY (Classical.arbitrary S))
+  have hRt : 0 < R / t := div_pos hR0 ht
+  have hr : ∀ s, R / t ≤ rM W c z v (ich n s) := fun s => by
+    have e1 : vIn (W.full c) plain v (ich n s) = v n := by
+      unfold vIn; rw [show (W.full c).tr.par (ich n s) = some n from ipar_ich n s]; rfl
+    show R / t ≤ payN (W.full c) plain plain z v (ich n s) / vIn (W.full c) plain v (ich n s)
+    rw [e1]
+    have h3 : (W.prod.α - z (ich n s) 2 * W.lam (ich n s)) * yN (W.full c) plain z (ich n s) ≤ payN (W.full c) plain plain z v (ich n s) := by
+      have h1 : 0 ≤ oldN (W.full c) plain plain z v (ich n s) := by
+        unfold oldN
+        rw [ite_eq_left (inner_full _)]
+        have h2 : 0 ≤ plain (ich n s) (v (ich n s)) := E.v0_pos.le.trans (E.bandV _).1
+        split_ifs
+        · exact h2
+        · exact le_min h2 (mul_nonneg (sub_nonneg.2 E.hyp.reg.δ_le_one) (E.kN_pos _).le)
+      have h2 := (E.invest (ich n s)).2
+      unfold payN
+      change _ ≤ (W.prod.α - z (ich n s) 2 * W.lam (ich n s)) * _ + _ + _
+      linarith
+    have h4 : 0 < (W.prod.α - z (ich n s) 2 * W.lam (ich n s)) * yN (W.full c) plain z (ich n s) :=
+      mul_pos (split_pos E.hyp E.box (ich n s)).2.2.1 (E.yN_pos _)
+    have h5 : R / t ≤ ((W.prod.α - z (ich n s) 2 * W.lam (ich n s)) * yN (W.full c) plain z (ich n s)) / (t * z n 0) := by
+      rw [div_le_div_iff ht (mul_pos ht hz)]
+      have h6 := (div_le_iff₀ hz).mp (hR s)
+      nlinarith [h6, ht, hz, hR0]
+    exact h5.trans (div_le_div₀ h4.le h3 hvn hvz)
+  have hwant : ∀ j, cN (houseM W c) (rM W c z v) (yM W c z v) j (a j) n ≤ Y' / (W.P.β j * (R / t)) ^ (1 / W.σ j) := fun j => by
+    have hσ0 : 0 < W.σ j := one_pos.trans (hσ j)
+    refine le_of_rpow_neg hσ0 (E.eq.pos j n) hY0 (mul_pos (hβ j) hRt) ?_
+    have h1 := save_le E.eq.toAllocF hσ hβ j n
+    refine le_of_mul_le_mul_left (le_trans ?_ h1) (E.ok.pr_pos n)
+    have e : W.pr n * (W.P.β j * (R / t) * Y' ^ (-W.σ j)) = ∑ s, W.P.β j * W.pr (ich n s) * (Y' ^ (-W.σ j) * (R / t)) := by
+      rw [← sum_mul, ← mul_sum, E.ok.pr_sum n]; ring
+    rw [e]
+    refine sum_le_sum fun s _ => mul_le_mul_of_nonneg_left ?_ (mul_pos (hβ j) (E.ok.pr_pos _)).le
+    exact mul_le_mul (Real.rpow_le_rpow_of_nonpos (E.eq.pos j _) ((E.eats_le j _).trans (hY s)) (neg_nonpos.mpr hσ0.le)) (hr s) hRt.le
+      (Real.rpow_pos_of_pos (E.eq.pos j _) _).le
+  have h1 := sum_le_sum fun j (_ : j ∈ univ) => hwant j
+  rw [E.eaten n, (price_ruleF E.eq.toAllocF E.m0_pos E.v0_pos (fun n => (E.band n).1) (fun n => (E.bandV n).1) n).2.2.2 hshut] at h1
+  linarith [(E.invest n).2]
+
+end DearAbove
+
+
 end CoreClaimsPatient
 
 #print axioms CoreClaimsPatient.wearP_regular
@@ -1114,3 +1190,5 @@ end CoreClaimsPatient
 #print axioms CoreClaimsPatient.wear_decay
 #print axioms CoreClaimsPatient.wear_finite
 #print axioms CoreClaimsPatient.claims_patient_NEGATIVE
+
+#print axioms CoreClaimsPatient.dear_above
