@@ -145,6 +145,12 @@ This file does the following.
   bracket. They do not yet meet overall: finding the allocation, price,
   clearing, terminal and blocker data from primitives alone remains
   OPEN below.
+- `support_conditions_of_best` and `owe_support_necessary`: the worth
+  and bracket conditions together are necessary at an open node, and
+  where somebody owes the lender and borrower both meet them, with the
+  positive limit, open financing and due at most pay of
+  `owe_necessary`. The repeated-shocks witness meets both conditions at
+  every node (`support_conditions_sharp_witness`).
 - `fixed_differing_return_witness`: yearly numbers on the `Bool` tree in which the
   return on claims differs between the two shocks and somebody still owes at a fixed
   interest. The levy is `0` after the good shock at the second date, `1/50` after the
@@ -243,6 +249,10 @@ This file does the following.
   meets the bracket condition through its tight-child half, so that half
   cannot be strengthened to equality. Arithmetic boundary, not an
   economy.
+- `bracket_le_drop_open_NEGATIVE`: drop only that financing is open in
+  `bracket_le_of_best`. At a closed node with claims exactly at the cap
+  a strictly positive bracket is not ruled out by the slope, since
+  carrying more claims is blocked. Arithmetic boundary, not an economy.
 - `worth_eq_drop_not_at_limit_NEGATIVE`: drop only that the household is
   off its borrower limit in `worth_eq_of_best_of_not_at_limit`. A loan
   at the limit with worth strictly below the price then meets the worth
@@ -5559,15 +5569,14 @@ theorem ain_claimsPerturb (j : I) (n m : IHist S) (δ t : ℝ) :
     ain (W.house c) j (claimsPerturb (a j) n δ t) m
       = ain (W.house c) j (a j) m
         + (if ipar m = some n then δ * t else 0) := by
+  classical
   unfold ain
   rw [show (W.house c).tr.par m = (itree S).par m from rfl]
   rcases hp : (itree S).par m with _ | p
   · simp [show ipar m = none from hp]
   · by_cases hpn : p = n
     · rw [hpn] at hp
-      simp only [claimsPerturb, if_pos rfl, show ipar m = some n from hp,
-        if_true]
-      ring
+      simp [claimsPerturb, show ipar m = some n from hp]
     · have hpar : ipar m ≠ some n := fun e =>
         hpn (Option.some.inj (hp.symm.trans e))
       simp [claimsPerturb, hpn, hpar]
@@ -5782,23 +5791,23 @@ theorem bracket_le_of_best {lbar : ℝ} {k : ℕ}
     refine ⟨?_, fun hκm => ?_⟩
     · by_cases hm : m = n
       · rw [hm]
-        simp only [claimsPerturb, if_pos rfl]
+        simp [claimsPerturb]
         have h1 := (h.limits j n).1
         linarith
-      · simp only [claimsPerturb, if_neg hm]
+      · simp only [claimsPerturb, ite_eq_right hm]
         exact (h.limits j m).1
     · by_cases hm : m = n
       · rw [hm] at hκm
         exact absurd hκm hkap
       · have hlim_m := (h.limits j m).2 hκm
-        simp only [claimsPerturb, if_neg hm]
+        simp only [claimsPerturb, ite_eq_right hm]
         rw [ain_claimsPerturb]
         by_cases hpar : ipar m = some n
-        · simp only [hpar, if_true, one_mul]
+        · simp only [hpar, ↓reduceIte, one_mul]
           rw [mul_add]
           have h2 := mul_nonneg hdep ht0.le
           linarith
-        · simp only [hpar, if_false, add_zero]
+        · simp only [hpar, ↓reduceIte, add_zero]
           exact hlim_m
   have hslope := bracket_slope_nonpos_of_best hb ho h (δ := 1) hlim
   simpa using hslope
@@ -5824,7 +5833,7 @@ theorem bracket_eq_of_best_of_slack {lbar : ℝ} {k : ℕ}
         ∨ a j (ich n u) ≤ (1 - W.P.δ) * (a j n - t) := by
     refine eventually_all.mpr fun u => ?_
     rcases hslack u with hk | hlt
-    · exact eventually_of_forall fun _ => Or.inl hk
+    · exact Filter.Eventually.of_forall fun _ => Or.inl hk
     · have htend : Tendsto (fun t : ℝ => (1 - W.P.δ) * (a j n - t))
           (𝓝 0) (𝓝 ((1 - W.P.δ) * a j n)) := by
         have g := ((tendsto_const_nhds (x := a j n)).sub
@@ -5840,19 +5849,19 @@ theorem bracket_eq_of_best_of_slack {lbar : ℝ} {k : ℕ}
     refine ⟨?_, fun hκm => ?_⟩
     · by_cases hm : m = n
       · rw [hm]
-        simp only [claimsPerturb, if_pos rfl]
+        simp [claimsPerturb]
         linarith [ht.2]
-      · simp only [claimsPerturb, if_neg hm]
+      · simp only [claimsPerturb, ite_eq_right hm]
         exact (h.limits j m).1
     · by_cases hm : m = n
       · rw [hm] at hκm
         exact absurd hκm hkap
       · have hlim_m := (h.limits j m).2 hκm
-        simp only [claimsPerturb, if_neg hm]
+        simp only [claimsPerturb, ite_eq_right hm]
         rw [ain_claimsPerturb]
         by_cases hpar : ipar m = some n
         · obtain ⟨u, rfl⟩ := ich_of_par hpar
-          simp only [ipar_ich, if_true]
+          simp only [ipar_ich, ↓reduceIte]
           rcases hchild u with hk | hle
           · exact absurd hκm hk
           · have hain_eq : ain (W.house c) j (a j) (ich n u) = a j n := by
@@ -5862,7 +5871,7 @@ theorem bracket_eq_of_best_of_slack {lbar : ℝ} {k : ℕ}
             have hdep_eq : (W.house c).dep = W.P.δ := rfl
             rw [hdep_eq]
             linarith
-        · simp only [hpar, if_false, add_zero]
+        · simp only [hpar, ↓reduceIte, add_zero]
           exact hlim_m
   have hslope := bracket_slope_nonpos_of_best hb ho h (δ := -1) hlim
   have hle := bracket_le_of_best hb ho h hkap
@@ -5897,9 +5906,7 @@ theorem bracket_condition_of_best {lbar : ℝ} {k : ℕ}
     · exact Or.inl (bracket_eq_of_best_of_slack hb ho h hkap ha_pos hslack)
     · push Not at hslack
       obtain ⟨u, hu⟩ := hslack
-      exact Or.inr (Or.inr ⟨u, by
-        by_contra hk
-        exact hu (Or.inl hk), fun hlt => hu (Or.inr hlt)⟩)
+      exact Or.inr (Or.inr ⟨u, hu.1, not_lt.mpr hu.2⟩)
 
 /-- **The Euler hypothesis of support, derived from best plans
 (PROVED).** Where at every open node every household either carries no
@@ -5918,7 +5925,8 @@ theorem euler_condition_of_best_of_slack {lbar : ℝ} {k : ℕ}
           ∨ a j (ich n u) < (1 - W.P.δ) * a j n)
     {j : I} {n : IHist S} (hkap : W.kap n ≠ 0) {b : ℝ} (hb0 : 0 ≤ b) :
     bracketX W c q z a d j n * (b - a j n) ≤ 0 := by
-  have hle := bracket_le_of_best hb ho h hkap
+  have hle : bracketX W c q z a d j n ≤ 0 :=
+    bracket_le_of_best hb ho h hkap
   rcases hslack j n hkap with ha | hch
   · rw [ha, sub_zero]
     exact mul_nonpos_of_nonpos_of_nonneg hle hb0
@@ -5975,6 +5983,112 @@ theorem bracket_condition_sharp_witness :
       (owe_necessary hVote.toAllocX hd1).2.2.1
     exact ⟨hd0, hd1, fun j =>
       bracket_condition_of_best hb ho hVote.toAllocX hkap⟩
+
+/-- **Worth and bracket conditions together are necessary (PROVED).** At
+an open node, in any allocation with fixed loans, every household meets
+the worth condition of `trade_supports_alloc` (`worth_condition_of_best`)
+and the bracket condition of `trade_supports_quiet_of_euler_varying`
+(`bracket_condition_of_best`), both derived from `AllocX.best` and
+neither given. These are the two marginal conditions of the support
+theorems. What remains given on the sufficient side, and OPEN to find
+from primitives alone, is the allocation itself with safety, clearing,
+the terminal terms and the blocker conditions. -/
+theorem support_conditions_of_best {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : AllocX W s c q z a d) {j : I} {n : IHist S}
+    (hkap : W.kap n ≠ 0) :
+    ((worthX W c q z a d j n ≤ q n ∧ q n * d j n = -s j n)
+        ∨ worthX W c q z a d j n = q n)
+      ∧ bracketX W c q z a d j n ≤ 0
+      ∧ (bracketX W c q z a d j n = 0 ∨ a j n = 0
+        ∨ ∃ u : S, W.kap (ich n u) = 0
+            ∧ ¬ a j (ich n u) < (1 - W.P.δ) * a j n) :=
+  ⟨worth_condition_of_best hb ho h hkap,
+    bracket_condition_of_best hb ho h hkap⟩
+
+/-- **Exact necessary conditions for somebody to owe, with worths and
+brackets (PROVED).** `owe_worth_necessary` together with
+`bracket_condition_of_best` for the borrower and for the lender it
+names: where `j` owes, another household lends there, values a safe
+unit at exactly the price when its limit is nonnegative, and meets the
+bracket condition there; `j` values a safe unit at no more than the
+price, meets the bracket condition there, its limit there is positive,
+financing is open there, and what is due is at most the pay of `j` at
+every shock. The goods lent and borrowed CANCEL at the node and the due
+is PAID by that pay, as in `owe_necessary`. These conditions are
+necessary, not sufficient: an allocation meeting them together with
+clearing, the terminal terms and the blocker conditions, found from
+primitives alone, remains OPEN. -/
+theorem owe_support_necessary {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : AllocX W s c q z a d) {j : I} {n : IHist S} (hj : d j n < 0)
+    (hs : ∀ i, 0 ≤ s i n) :
+    (∃ i, i ≠ j ∧ 0 < d i n ∧ worthX W c q z a d i n = q n
+        ∧ bracketX W c q z a d i n ≤ 0
+        ∧ (bracketX W c q z a d i n = 0 ∨ a i n = 0
+          ∨ ∃ u : S, W.kap (ich n u) = 0
+              ∧ ¬ a i (ich n u) < (1 - W.P.δ) * a i n))
+      ∧ worthX W c q z a d j n ≤ q n
+      ∧ bracketX W c q z a d j n ≤ 0
+      ∧ (bracketX W c q z a d j n = 0 ∨ a j n = 0
+        ∨ ∃ u : S, W.kap (ich n u) = 0
+            ∧ ¬ a j (ich n u) < (1 - W.P.δ) * a j n)
+      ∧ 0 < s j n ∧ W.kap n ≠ 0
+      ∧ ∀ t, -d j n ≤ W.y c z j (ich n t) := by
+  obtain ⟨⟨i, hi, hid, hlend⟩, hborrow, hsj, hkap, hdue⟩ :=
+    owe_worth_necessary hb ho h hj hs
+  exact ⟨⟨i, hi, hid, hlend, bracket_condition_of_best hb ho h hkap⟩,
+    hborrow, bracket_condition_of_best hb ho h hkap, hsj, hkap, hdue⟩
+
+/-- **NEGATIVE: at a closed node the bracket need not be at most zero
+(PROVED).** Drop only that financing is open at the node in
+`bracket_le_of_best`. Numbers with financing shut, a positive claims
+holding exactly at its closed-node cap, and a strictly positive bracket
+then exist: carrying more claims is blocked by the cap, so the slope
+that gave the sign cannot be run. This is the arithmetic boundary of
+the implication, not an economy; whether a closed node with a positive
+bracket occurs in an allocation where somebody owes elsewhere remains
+OPEN. -/
+theorem bracket_le_drop_open_NEGATIVE :
+    ∃ (br a ain dep kap : ℝ), kap = 0 ∧ 0 < a ∧ 0 ≤ dep ∧ dep ≤ 1
+      ∧ a = (1 - dep) * ain ∧ 0 < br :=
+  ⟨1, 1, 1, 0, 0, by norm_num⟩
+
+/-- **Worth and bracket conditions together in the repeated-shocks
+witness (PROVED).** Patience differs, the lender lends and the worker
+owes at every node, and at every node both households meet the worth
+and bracket conditions of `support_conditions_of_best`. So the joint
+necessary conditions are not vacuous, and they are met where the return
+differs by shock at every date. Finding such an allocation from
+primitives alone, outside tuned economies, remains OPEN. -/
+theorem support_conditions_sharp_witness :
+    ∃ (K q c : ℝ) (z : Plan (IHist Bool)) (a d s : Fin 2 → IHist Bool → ℝ),
+      VoteEqX (repW K q) s c (fun _ => diffQ) z a d
+        ∧ (repW K q).P.β 0 ≠ (repW K q).P.β 1
+        ∧ ∀ n, 0 < d 0 n ∧ d 1 n < 0
+          ∧ ∀ j, ((worthX (repW K q) c (fun _ => diffQ) z a d j n ≤ diffQ
+                ∧ diffQ * d j n = -s j n)
+              ∨ worthX (repW K q) c (fun _ => diffQ) z a d j n = diffQ)
+            ∧ bracketX (repW K q) c (fun _ => diffQ) z a d j n ≤ 0
+            ∧ (bracketX (repW K q) c (fun _ => diffQ) z a d j n = 0
+              ∨ a j n = 0
+              ∨ ∃ u : Bool, (repW K q).kap (ich n u) = 0
+                  ∧ ¬ a j (ich n u) < (1 - (repW K q).P.δ) * a j n) := by
+  obtain ⟨K, q, c, _Y, _X, z, a, d, s, -, -, hX, -, hb, ho, hβ0, hβ1, hVote,
+    hd, -, -, -, -, -, -, -, -⟩ := fixed_repeated_shocks_witness
+  refine ⟨K, q, c, z, a, d, s, hVote, ?_, fun n => ?_⟩
+  · rw [hβ0, hβ1]
+    norm_num [diffQ]
+  · have hd0 : 0 < d 0 n := by
+      rw [(hd n).2]
+      exact hX
+    have hd1 : d 1 n < 0 := by
+      rw [(hd n).1]
+      linarith
+    have hkap : (repW K q).kap n ≠ 0 :=
+      (owe_necessary hVote.toAllocX hd1).2.2.1
+    exact ⟨hd0, hd1, fun j =>
+      support_conditions_of_best hb ho hVote.toAllocX hkap⟩
 
 end GeneralExistence
 
@@ -6047,4 +6161,8 @@ end GeneralExistence
 #print axioms CompleteLoopFixedLoanShocks.euler_condition_of_best_of_slack
 #print axioms CompleteLoopFixedLoanShocks.bracket_eq_drop_slack_NEGATIVE
 #print axioms CompleteLoopFixedLoanShocks.bracket_condition_sharp_witness
+#print axioms CompleteLoopFixedLoanShocks.support_conditions_of_best
+#print axioms CompleteLoopFixedLoanShocks.owe_support_necessary
+#print axioms CompleteLoopFixedLoanShocks.bracket_le_drop_open_NEGATIVE
+#print axioms CompleteLoopFixedLoanShocks.support_conditions_sharp_witness
 end CompleteLoopFixedLoanShocks
