@@ -123,7 +123,11 @@ second outcome with differing savers.
   for by its pay, the top by the band; nothing is left unpaid. The
   capital agreement at `T` is exactly the one start `one_path`
   needs. No agreement before `T`, and none about what is eaten at
-  `T` itself, is claimed.
+  `T` itself, is claimed. With capital at `T` only ordered, not
+  equal, `tail_ordered` shows the two tails cannot cross: capital,
+  the more patient's claims and, after `T`, what the more patient
+  eats stay ordered that way, by `next_le` and `eat_le` on the same
+  two sides. Ordering is proved; agreement is not.
 
 ## NEGATIVE
 
@@ -1176,6 +1180,88 @@ theorem tail_one_outcome [W.Plain] (G : Givens W lbar k m0 M cT e)
     rw [hain, hain', hout _ (by omega), hout' _ (by omega), hr,
       VInf.Plain.y, VInf.Plain.y, hw]
 
+/-- **Two outcomes that stay out cannot cross (PROVED).** As
+`tail_one_outcome`, but capital at date `T` is only ordered, not
+equal. Then capital and the more patient's claims stay ordered
+that way at every date from `T` on, and what the more patient eats
+stays ordered at every later date. This is
+`CoreOneWhenUnlike.next_le` and `CoreOneWhenUnlike.eat_le` read on
+the two sole-saver tails (`tail_side`, `tail_gap`), stepped date by
+date. Whether capital at `T` must agree is still not shown, and by
+`sole_holder_capital_not_pinned_NEGATIVE` it does not follow from
+the margin equations, the sole saver's budget and holding all the
+claims alone. Two outcomes themselves are neither given nor ruled
+out. -/
+theorem tail_ordered [W.Plain] (G : Givens W lbar k m0 M cT e)
+    (hk : ∀ n, W.kap n = 1)
+    {i j : I} (h2 : ∀ m, m = i ∨ m = j)
+    (hβ : W.P.β j < W.P.β i) (hℓi : 0 < W.ℓ i)
+    (h : Pair W c z a z' a' m0 M cT) {T : ℕ}
+    (hout : ∀ t, T ≤ t → a j (at' t) = 0)
+    (hout' : ∀ t, T ≤ t → a' j (at' t) = 0)
+    (hcap : z (at' T) 0 ≤ z' (at' T) 0) :
+    (∀ t, T ≤ t → z (at' t) 0 ≤ z' (at' t) 0)
+      ∧ (∀ t, T ≤ t → a i (at' t) ≤ a' i (at' t))
+      ∧ ∀ t, T < t →
+        eatN W c z a i (at' t) ≤ eatN W c z' a' i (at' t) := by
+  have hij : i ≠ j := fun he => by
+    rw [he] at hβ
+    exact lt_irrefl _ hβ
+  have sole : ∀ t, T ≤ t → a i (at' t) = z (at' t) 0 := fun t ht =>
+    (two_person_out_holds_all h.one h2 hij (hout t ht)).1
+  have sole' : ∀ t, T ≤ t → a' i (at' t) = z' (at' t) 0 := fun t ht =>
+    (two_person_out_holds_all h.two h2 hij (hout' t ht)).1
+  obtain ⟨f1, p1, q1⟩ := tail_side G h.one hk h2 hij hℓi hout
+  obtain ⟨f2, p2, q2⟩ := tail_side G h.two hk h2 hij hℓi hout'
+  obtain ⟨-, -, hf⟩ := G.top_ret
+  have hside := q1 _ (min_le_left _ _)
+  have hside' := q2 _ (min_le_right _ _)
+  have hgap := tail_gap G h h2 hij hout hout'
+  have hgap' := tail_gap G h.swap h2 hij hout' hout
+  have hA : ∀ s, z (at' (T + s)) 0 ≤ z' (at' (T + s)) 0 →
+      ain (W.house c) i (a i) (at' (s + T + 1))
+        ≤ ain (W.house c) i (a' i) (at' (s + T + 1)) := by
+    intro s hs
+    have hd : s + T + 1 = (T + s) + 1 := by omega
+    rw [hd, CompleteLoopLongShare.ain_succ,
+      CompleteLoopLongShare.ain_succ, sole _ (by omega),
+      sole' _ (by omega)]
+    exact hs
+  have hz : ∀ s, z (at' (T + s)) 0 ≤ z' (at' (T + s)) 0 := by
+    intro s
+    induction s with
+    | zero => simpa using hcap
+    | succ s ih =>
+      have hB : a i (at' (s + T + 1)) ≤ a' i (at' (s + T + 1)) :=
+        next_le (n := at' s) (row := fun _ => 0) (shut := fun _ => False)
+          (p := fun _ => 1)
+          (by linarith [G.base.σ_gt_one i]) (G.base.reg.β_pos i)
+          (by linarith [G.base.δ_lt_one]) (by linarith [G.base.δ_pos])
+          hf (lt_min p1 p2) (fun _ => le_rfl) (fun _ _ hs => hs.elim)
+          (fun _ => one_pos) hside hside' hgap hgap' (hA s ih)
+      rw [sole _ (by omega), sole' _ (by omega)] at hB
+      have hd : T + (s + 1) = s + T + 1 := by omega
+      rw [hd]
+      exact hB
+  have heat : ∀ s, eatN W c z a i (at' (s + T + 1))
+      ≤ eatN W c z' a' i (at' (s + T + 1)) := fun s =>
+    eat_le (n := at' s) (row := fun _ => 0) (shut := fun _ => False)
+      (p := fun _ => 1)
+      (by linarith [G.base.σ_gt_one i]) (G.base.reg.β_pos i)
+      (by linarith [G.base.δ_lt_one]) (by linarith [G.base.δ_pos])
+      hf (lt_min p1 p2) (fun _ => le_rfl) (fun _ _ hs => hs.elim)
+      (fun _ => one_pos) hside hside' hgap (hA s (hz s))
+  refine ⟨fun t ht => ?_, fun t ht => ?_, fun t ht => ?_⟩
+  · obtain ⟨s, rfl⟩ : ∃ s, t = T + s := ⟨t - T, by omega⟩
+    exact hz s
+  · rw [sole t ht, sole' t ht]
+    obtain ⟨s, rfl⟩ : ∃ s, t = T + s := ⟨t - T, by omega⟩
+    exact hz s
+  · obtain ⟨s, rfl⟩ : ∃ s, t = T + 1 + s := ⟨t - (T + 1), by omega⟩
+    have hd : T + 1 + s = s + T + 1 := by omega
+    rw [hd]
+    exact heat s
+
 /-- **Holding all the claims does not pin how many there are, at the
 margin level (NEGATIVE, for the margin equations).** Two sole
 holders with one patience `8 / 9`, one curvature `2` and one return
@@ -1237,4 +1323,5 @@ end CoreWhoRunsOut
 #print axioms CoreWhoRunsOut.tail_side
 #print axioms CoreWhoRunsOut.tail_gap
 #print axioms CoreWhoRunsOut.tail_one_outcome
+#print axioms CoreWhoRunsOut.tail_ordered
 #print axioms CoreWhoRunsOut.sole_holder_capital_not_pinned_NEGATIVE
