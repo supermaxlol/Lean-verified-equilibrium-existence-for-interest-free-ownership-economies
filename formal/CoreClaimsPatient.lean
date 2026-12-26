@@ -1109,3 +1109,8 @@ end CoreClaimsPatient
 #print axioms CoreClaimsPatient.wearD_base
 #print axioms CoreClaimsPatient.wearW_ok
 #print axioms CoreClaimsPatient.wear_fails
+#print axioms CoreClaimsPatient.wear_numbers
+#print axioms CoreClaimsPatient.v_ge_one
+#print axioms CoreClaimsPatient.wear_decay
+#print axioms CoreClaimsPatient.wear_finite
+#print axioms CoreClaimsPatient.claims_patient_NEGATIVE
