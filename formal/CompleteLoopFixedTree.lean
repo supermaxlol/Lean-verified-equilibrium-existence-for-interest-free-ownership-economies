@@ -22,6 +22,8 @@ the next date is at most `D j n`. Loans add up to zero at every node, at a price
   meet in between.
 - `loans_range`: capital stays in the band of the core. What one gets from loans another gives, so goods
   are as in the core.
+- `fixed_on_every_tree`: from primitives, one band and one `ε > 0` serve every finite tree and all limits up to `ε` times a
+  household's labour.
 
 ## Limits
 
@@ -35,8 +37,9 @@ namespace CompleteLoopFixedTree
 open Finset Filter Topology
 open DatedJointExistence EndogenousLoopClosure CompleteLoopProduction CompleteLoopTree
   CompleteLoopVoteTreeHouse CompleteLoopVoteMarket CompleteLoopVoteEconomy CompleteLoopVoteTree
-  CompleteLoopVoteBallot CompleteLoopRationed CrraGeneralSigma
-open CompleteLoopTreeRange (flat Btop_nonneg floorAt)
+  CompleteLoopVoteBallot CompleteLoopRationed CrraGeneralSigma CompleteLoopVoteTreeRange
+open CompleteLoopTreeRange (flat Btop_nonneg)
+open CompleteLoopNodeRange (FamEdges row)
 open CompleteLoopBorrowFloor CompleteLoopBorrowTree CompleteLoopFixedHouse
 
 variable {Nd I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
@@ -273,7 +276,246 @@ theorem fixed_point_loans [Nonempty Nd] (h : VHypT V lbar M ch ψ) (hℓ : ∀ j
     rw [h0, h1] at this
     linarith [this.1, this.2]
 
+/-! ## Capital stays in the band -/
+
+omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
+/-- Only the household's own income matters for its best plan. -/
+theorem bestN_congr {T : TreeEcon Nd I} {σ : ℝ} {r : Nd → ℝ} {y y' : I → Nd → ℝ} {j : I} {p : Nd → ℝ}
+    (h : BestN T σ r y j p) (hy : ∀ n, y j n = y' j n) : BestN T σ r y' j p := by
+  have e : ∀ b, cN T r y' j b = cN T r y j b := fun b => by funext n; unfold cN; rw [hy]
+  unfold BestN uN at h ⊢
+  simp only [e]
+  exact h
+
+/-- **Capital stays in the band of the core (PROVED)** when loans are small. What one gets from a loan another
+gives, so all goods conditions are those of the core. -/
+theorem loans_range [DecidableEq Nd] {q g m : ℝ} {k : ℕ} {D : I → Nd → ℝ} {U : Nd → ℝ} {kp : ℝ} {N : ℕ}
+    (b : Base V.toVData lbar) (hq : 0 < q) (hq1 : q ≤ 1) (hg : 0 < g) (hg1 : 2 * g ≤ 1 - V.P.δ)
+    (e : FamEdges (half (full V.toVData)) (V.prod.α - V.thi * lbar) (V.prod.ω - (1 - V.tlo) * lbar)
+      ((q * g ^ k) ^ V.prod.g) (g ^ k) m M)
+    (hmK : m ≤ V.P.K0) (h : VHypT V lbar M ch (fun _ => m * g ^ k))
+    (hrow : ∀ n, row V.tr V.kap n ≤ k)
+    (hsum : ∀ n, (∃ c, V.tr.par c = some n) →
+      ∑ c ∈ univ.filter (fun c => V.tr.par c = some n), V.pr c = V.pr n)
+    (hroot : q * V.prod.D (m * g ^ k) ≤ capTot V.P)
+    (hcl : ∀ n, q * V.prod.D (m * g ^ k) ≤ V.cl n)
+    (hshut : ∀ n, V.kap n = 0 → U n = 0 ∧ ∀ j, D j n = 0)
+    (hD : ∀ j n, 0 ≤ D j n)
+    (hdue : ∀ j n i, 2 * (D j n / (1 - V.P.δ)) ≤ V.lab j i * V.prod.top (m * g ^ k))
+    {z : Plan Nd} {p : Nd → ℝ} {a d : I → Nd → ℝ} {MM : ℝ} (hz : z ∈ ZBox V MM ch)
+    (hpay : ∀ j n, 4 * bef V.tr D j n ≤ (nums V (hold (fun _ => m * g ^ k) M) z).2 j n)
+    (hv : FixT V (hold (fun _ => m * g ^ k) M) z p a d D U kp N) :
+    ∀ n, Inner V n → m * g ^ k ≤ z n 0 ∧ z n 0 ≤ M := by
+  have hd : 0 < 1 - V.P.δ := by linarith [b.δ_lt_one]
+  have hT := top_pos' b.mreg (mul_pos e.m_pos (pow_pos hg k))
+  have hbf0 : ∀ j n, V.kap n = 0 → d j n = 0 := fun j n hn => by
+    obtain ⟨h1, h2⟩ := hshut n hn
+    have := (hv.best j).2.1 n
+    rw [h1, h2] at this
+    linarith [this.1, this.2]
+  have hbefle : ∀ j n, -bef V.tr d j n ≤ bef V.tr D j n := fun j n => by
+    unfold bef
+    rcases V.tr.par n with _ | i
+    · simp
+    · linarith [((hv.best j).2.1 i).1]
+  intro n hn
+  rw [hv.clear]
+  refine votesL_range_pay b hq hq1 hg hg1 e hmK h hrow hsum hroot hcl (s := fun _ _ => 0)
+    ⟨fun _ _ => le_rfl, fun j n _ _ => ?_⟩ (fun n => ?_) (fun n => ?_) (fun j n i => ?_) hz (fun n => ?_)
+    (pay := fun j n => bef V.tr d j n - p n * d j n) (x := 1 / 4) (fun n => ?_) (by norm_num) (fun j n h0 => ?_)
+    (fun j n c h0 hc => ?_) (fun j => ?_) n hn
+  · unfold bef; rcases V.tr.par n with _ | i <;> simp
+  · simpa using (mul_pos e.m_pos (pow_pos hg k)).le
+  · simpa using hT.le
+  · exact mul_nonneg (lab_nonneg h j i) hT.le
+  · rw [hv.clear]
+    exact (max_eq_right (sum_nonneg fun j _ => ((hv.best j).1 n).1)).symm
+  · rw [sum_sub_distrib, ← mul_sum, hv.loans, mul_zero, sub_zero]
+    unfold bef
+    rcases V.tr.par n with _ | i
+    · exact sum_const_zero
+    · exact hv.loans i
+  · have h1 := hbefle j n
+    have h2 := hpay j n
+    simp only [hbf0 j n h0, mul_zero, sub_zero]
+    linarith
+  · have h1 : bef V.tr d j c = 0 := by rw [bef_child hc]; exact hbf0 j n h0
+    have h2 := hdue j c n
+    have h3 : -(p c * d j c) ≤ D j c / (1 - V.P.δ) := by
+      have g1 := ((hv.best j).2.1 c).1
+      have g3 : -D j c ≤ d j c := g1
+      have g4 := mul_le_mul_of_nonneg_left (show -d j c ≤ D j c by linarith) (hv.price c).1
+      have g5 := mul_le_mul_of_nonneg_right (hv.price c).2 (hD j c)
+      rw [one_div_mul_eq_div] at g5
+      linarith
+    rw [h1]
+    linarith
+  · have h1 := claims_best (hv.best j)
+    rw [lift_zero]
+    simp only [add_zero]
+    exact bestN_congr h1 fun n => by
+      show (nums V _ z).2 j n + bef V.tr d j n - p n * d j n = _
+      ring
+
+/-- **When capital stays in the band, the reading changes nothing (PROVED).** -/
+theorem fixT_plain {z : Plan Nd} {q : Nd → ℝ} {a d D : I → Nd → ℝ} {U : Nd → ℝ} {kp : ℝ} {N : ℕ}
+    (hr : ∀ n, Inner V n → ψ n ≤ z n 0 ∧ z n 0 ≤ M) (hv : FixT V (hold ψ M) z q a d D U kp N) :
+    FixT V plain z q a d D U kp N := by
+  have hk := kN_plain (V := V) hr
+  have hs := spN_plain (V := V) hr
+  have hi : iN V (hold ψ M) z = iN V plain z := by funext n; unfold iN; rw [hs]
+  have hn : nums V (hold ψ M) z = nums V plain z := CompleteLoopVoteTreeBounds.nums_plain (V := V) hr
+  have hc : capOut V (hold ψ M) z = capOut V plain z := by funext n; unfold capOut; rw [hi]
+  have hx : xN V (hold ψ M) z a = xN V plain z a := by funext n j; unfold xN; rw [hk]
+  have hw : vw V (hold ψ M) z a = vw V plain z a := by funext n j; unfold vw; rw [hx]
+  have hmp : CompleteLoopVoteTree.mpc V (hold ψ M) z = CompleteLoopVoteTree.mpc V plain z := by
+    funext k; unfold CompleteLoopVoteTree.mpc; rw [hk]
+  have hmi : mInc V (hold ψ M) z a = mInc V plain z a := by funext k j; unfold mInc; rw [hx, hmp]
+  have hcF : cF V (hold ψ M) z q a d = cF V plain z q a d := by funext j n; unfold cF; rw [hn]
+  have hdI : ∀ m, dIm V (hold ψ M) z a m = dIm V plain z a m := fun m => by
+    funext n j; unfold dIm; rw [hx, hmi]
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := hv
+  rw [hn] at h1
+  rw [hc] at h5
+  rw [hw, hx] at h6
+  rw [hw, hcF, hdI] at h7
+  exact ⟨h1, h2, h3, h4, h5, h6, h7⟩
+
+/-! ## From primitives -/
+
+/-- **What the limits on loans have to meet.** What `j` may owe is at most `ε` times its least labour. No loan is
+made while financing is shut, and none at a last date. -/
+structure SmallDue (V : VTree Nd I κ J) (ε : ℝ) (D : I → Nd → ℝ) (U : Nd → ℝ) : Prop where
+  nonneg : ∀ j n, 0 ≤ D j n
+  top : ∀ n, 0 ≤ U n
+  small : ∀ j n, D j n ≤ ε * (V.lq * V.ℓ j)
+  shut : ∀ n, (V.kap n = 0 ∨ ¬ Inner V n) → U n = 0 ∧ ∀ j, D j n = 0
+
+end CompleteLoopFixedTree
+
+namespace CompleteLoopFixedTree
+
+open Finset Filter Topology
+open DatedJointExistence EndogenousLoopClosure CompleteLoopProduction CompleteLoopTree
+  CompleteLoopVoteTreeHouse CompleteLoopVoteMarket CompleteLoopVoteEconomy CompleteLoopVoteTree
+  CompleteLoopVoteBallot CompleteLoopRationed CrraGeneralSigma CompleteLoopVoteTreeRange
+open CompleteLoopBorrowFloor CompleteLoopBorrowTree CompleteLoopFixedHouse
+
+universe w
+
+variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+
+/-- **Loans with a fixed payment on every finite tree, from primitives (PROVED).** One band for capital and one
+`ε > 0` serve every finite tree and all limits up to `ε` times a household's labour. They also serve every
+dislike `kp` of loans, every smoothing `N` and every small part `e` of labour that is shared alike. Returns and
+pay have bounds that name no tree. -/
+theorem fixed_on_every_tree [Nonempty I] {D0 : VData I κ J} {lbar : ℝ} (b : VoteBase D0 lbar) (k : ℕ) :
+    ∃ m0 M c ch ε R wl, 0 < m0 ∧ m0 ≤ D0.P.K0 ∧ D0.P.K0 ≤ M ∧ 0 < c ∧ 0 < ε ∧ 0 < wl ∧ 4 * ε ≤ wl ∧
+      ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] [Nonempty Nd] (V : VTree Nd I κ J), V.toVData = D0 →
+        V.cl = (fun _ => c) → TreeOK V.tr V.lam V.kap V.pr lbar k →
+        VHypT V lbar M ch (fun _ => m0) ∧ ∀ D U, SmallDue V ε D U → ∀ kp, 0 < kp → ∀ (N : ℕ) (e : ℝ)
+          (h0 : 0 < e) (h1 : e ≤ 1 / 2), ∃ z q a d, FixT (mix V e h0 h1) plain z q a d D U kp N ∧
+            (∀ n, Inner V n → m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (∃ MM, z ∈ ZBox V MM ch) ∧
+            ∀ n, (1 - V.P.δ ≤ (nums (mix V e h0 h1) plain z).1 n ∧ (nums (mix V e h0 h1) plain z).1 n ≤ R) ∧
+              ∀ j, V.lq * V.ℓ j * wl ≤ (nums (mix V e h0 h1) plain z).2 j n := by
+  obtain ⟨q, m, M, c, ch, hq0, hq1, h3, h4, h5, ed, hc0, hcT, hcq, hyp⟩ := band_data.{w} b k
+  have hd : 0 < 1 - D0.P.δ := by linarith [b.δ_lt_one]
+  set g := (1 - D0.P.δ) / 2 with hgd
+  have hg : 0 < g := by rw [hgd]; linarith
+  have hg1 : g ≤ 1 := by rw [hgd]; linarith [b.δ_pos]
+  have hs := pow_pos hg k
+  have hw : 0 < D0.prod.ω - (1 - D0.tlo) * lbar := by linarith [b.wage_ok]
+  set m0 := m * g ^ k with hm0
+  have hm : 0 < m0 := mul_pos h3 hs
+  have hmK : m0 ≤ D0.P.K0 := (mul_le_of_le_one_right h3.le (pow_le_one₀ hg.le hg1)).trans h4
+  have hT := top_pos' b.mreg hm
+  set F := (D0.prod.ω - (1 - D0.tlo) * lbar) * D0.prod.Y c m0 with hFd
+  have hF : 0 < F := mul_pos hw (b.mreg.Y_pos hc0 hm)
+  set ε := min (F / 8) ((1 - D0.P.δ) * D0.prod.top m0 / 4) with hε
+  have hε0 : 0 < ε := lt_min (by positivity) (by positivity)
+  have hε1 : ε ≤ F / 8 := min_le_left _ _
+  have hε2 : ε ≤ (1 - D0.P.δ) * D0.prod.top m0 / 4 := min_le_right _ _
+  refine ⟨m0, M, c, ch, ε, (D0.prod.α + D0.prod.γ) * D0.prod.top M / m0 + 1, F / 2, hm, hmK, h5, hc0, hε0,
+    half_pos hF, by linarith, fun Nd _ _ _ V hV hcl t => ?_⟩
+  subst hV
+  have h : VHypT V lbar M ch (fun _ => m0) := hyp Nd V rfl hcl t
+  refine ⟨h, fun D U sd kp hkp N e h0 h1 => ?_⟩
+  obtain ⟨h', hℓ'⟩ := mix_hyp h h0 h1
+  set V' := mix V e h0 h1 with hV'
+  have hlq := V.keep.lq_pos
+  have hkF : ∀ n, m0 ≤ kFl V' (fun _ => m0) n := fun n => by
+    unfold kFl
+    rcases V'.tr.par n with _ | i
+    · exact hmK
+    · exact le_rfl
+  have hcF : ∀ n, c ≤ cFl V' n := fun n => by
+    unfold cFl
+    rcases V'.tr.par n with _ | i
+    · exact hcT
+    · exact (congrFun hcl i).ge
+  have hlab : ∀ j n, V.lq * V.ℓ j / 2 ≤ V'.lab j n := fun j n => by
+    show _ ≤ (1 - e) * V.lab j n + e / Fintype.card I
+    have g1 := mul_le_mul_of_nonneg_right (show 1 / 2 ≤ 1 - e by linarith) (lab_nonneg h j n)
+    have g2 := V.keep.lab_low j n
+    have g3 : 0 ≤ e / Fintype.card I := by positivity
+    linarith
+  have hy : ∀ {z MM}, z ∈ ZBox V' MM ch → ∀ j n,
+      V.lq * V.ℓ j * (F / 2) ≤ (nums V' (hold (fun _ => m0) M) z).2 j n := fun hz j n => by
+    have g1 : F ≤ (V.prod.ω - (1 - V.tlo) * lbar) * V.prod.Y (cFl V' n) (kFl V' (fun _ => m0) n) :=
+      mul_le_mul_of_nonneg_left (b.mreg.Y_mono hc0 (hcF n) hm (hkF n)) hw.le
+    have g2 := g1.trans (wage_low h' hz n)
+    have g3 := mul_le_mul (hlab j n) g2 hF.le (lab_nonneg h' j n)
+    calc _ = V.lq * V.ℓ j / 2 * F := by ring
+      _ ≤ _ := g3
+  have hℓ0 : ∀ j, 0 ≤ V.lq * V.ℓ j := fun j => mul_nonneg hlq.le (b.ℓ_nonneg j)
+  obtain ⟨MM, z, p, a, d, hz, hv⟩ := fixed_point_loans h' hℓ' b.δ_lt_one hm hkF sd.nonneg sd.top
+    (fun n => by
+      by_cases hk : V.kap n = 0
+      · exact Or.inr (sd.shut n (Or.inl hk))
+      · exact Or.inl hk) hkp N
+  have b' : Base V'.toVData lbar :=
+    { b.toBase with
+      ℓ_nonneg := h'.ℓ_nonneg
+      ℓ_sum := h'.ℓ_sum }
+  have ed' : CompleteLoopNodeRange.FamEdges (half (full V'.toVData)) (V'.prod.α - V'.thi * lbar)
+      (V'.prod.ω - (1 - V'.tlo) * lbar) ((q * g ^ k) ^ V'.prod.g) (g ^ k) m M :=
+    { m_pos := ed.m_pos
+      m_le := ed.m_le
+      le_M := ed.le_M
+      top := ed.top
+      drift := ed.drift
+      hold_own := ed.hold_own
+      hold_wage := ed.hold_wage }
+  have hr := loans_range (V := V') b' hq0 hq1 hg (by rw [hgd]; show _ ≤ 1 - V.P.δ; linarith) ed' h4 h' t.rows
+    t.pr_sum (hcq ▸ hcT) (fun n => hcq.ge.trans (congrFun hcl n).ge)
+    (fun n hn => sd.shut n (Or.inl hn)) sd.nonneg
+    (fun j n i => by
+      have g1 := mul_le_mul_of_nonneg_right hε2 (hℓ0 j)
+      have g2 := mul_le_mul_of_nonneg_right (hlab j i) hT.le
+      have g3 : D j n / (1 - V.P.δ) ≤ V.prod.top m0 / 4 * (V.lq * V.ℓ j) := by
+        rw [div_le_iff₀ hd]
+        linarith [sd.small j n]
+      show 2 * (D j n / (1 - V.P.δ)) ≤ V'.lab j i * V.prod.top m0
+      linarith)
+    hz (fun j n => by
+      have g1 : bef V.tr D j n ≤ ε * (V.lq * V.ℓ j) := by
+        unfold bef
+        rcases V.tr.par n with _ | i
+        · exact mul_nonneg hε0.le (hℓ0 j)
+        · exact sd.small j i
+      have g2 := mul_le_mul_of_nonneg_right hε1 (hℓ0 j)
+      have g3 := hy hz j n
+      show 4 * bef V.tr D j n ≤ _
+      linarith) hv
+  refine ⟨z, p, a, d, fixT_plain hr hv, hr, ⟨MM, hz⟩, fun n => ?_⟩
+  rw [← CompleteLoopVoteTreeBounds.nums_plain (V := V') hr]
+  exact ⟨ret_mem h' hz hm hkF n, fun j => hy hz j n⟩
+
 end CompleteLoopFixedTree
 
 #print axioms CompleteLoopFixedTree.price_clears
 #print axioms CompleteLoopFixedTree.fixed_point_loans
+#print axioms CompleteLoopFixedTree.bestN_congr
+#print axioms CompleteLoopFixedTree.loans_range
+#print axioms CompleteLoopFixedTree.fixT_plain
+#print axioms CompleteLoopFixedTree.fixed_on_every_tree
