@@ -130,24 +130,34 @@ theorem ratio_step (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
   have hβj : 0 < W.P.β j := b.reg.β_pos j
   have hR : W.r c z (ich n ()) ≠ 0 := by
     intro hR
-    rw [hR, mul_zero] at ei
+    rw [hR, mul_zero, zero_mul] at ei
     exact (Real.rpow_pos_of_pos (hci n) _).ne' ei
-  -- the two margin equations, divided
-  have hdiv : (eatN W c z a i n / eatN W c z a j n) ^ (-W.σ i)
-      = (W.P.β i / W.P.β j)
-        * (eatN W c z a i (ich n ()) / eatN W c z a j (ich n ())) ^ (-W.σ i) := by
-    rw [Real.div_rpow (hci n).le (hcj n).le,
-      Real.div_rpow (hci (ich n ())).le (hcj (ich n ())).le, ei, ej]
-    field_simp
-    ring
-  have hpos : 0 < (eatN W c z a i n / eatN W c z a j n) ^ W.σ i :=
-    Real.rpow_pos_of_pos (div_pos (hci n) (hcj n)) _
-  have hpos' : 0 < (eatN W c z a i (ich n ()) / eatN W c z a j (ich n ())) ^ W.σ i :=
-    Real.rpow_pos_of_pos (div_pos (hci (ich n ())) (hcj (ich n ()))) _
-  rw [Real.rpow_neg (div_pos (hci n) (hcj n)).le,
-    Real.rpow_neg (div_pos (hci (ich n ())) (hcj (ich n ()))) .le] at hdiv
-  field_simp at hdiv ⊢
-  linarith [hdiv, mul_pos hpos hpos']
+  -- one margin equation, read forwards
+  have key : ∀ {A B β : ℝ}, 0 < β →
+      A⁻¹ = β * W.r c z (ich n ()) * B⁻¹ → B = β * W.r c z (ich n ()) * A := by
+    intro A B β hβ h1
+    have h2 : B⁻¹ = A⁻¹ / (β * W.r c z (ich n ())) := by
+      rw [eq_div_iff (mul_ne_zero hβ.ne' hR), h1]
+      ring
+    calc B = (B⁻¹)⁻¹ := (inv_inv B).symm
+      _ = (A⁻¹ / (β * W.r c z (ich n ())))⁻¹ := congrArg Inv.inv h2
+      _ = (β * W.r c z (ich n ())) / A⁻¹ := inv_div _ _
+      _ = β * W.r c z (ich n ()) * A := div_inv_eq_mul _ _
+  have gi : eatN W c z a i (ich n ()) ^ W.σ i
+      = W.P.β i * W.r c z (ich n ()) * eatN W c z a i n ^ W.σ i := by
+    refine key hβi ?_
+    rwa [Real.rpow_neg (hci n).le, Real.rpow_neg (hci (ich n ())).le] at ei
+  have gj : eatN W c z a j (ich n ()) ^ W.σ i
+      = W.P.β j * W.r c z (ich n ()) * eatN W c z a j n ^ W.σ i := by
+    refine key hβj ?_
+    rwa [Real.rpow_neg (hcj n).le, Real.rpow_neg (hcj (ich n ())).le] at ej
+  rw [Real.div_rpow (hci (ich n ())).le (hcj (ich n ())).le,
+    Real.div_rpow (hci n).le (hcj n).le, gi, gj, div_mul_div_comm,
+    div_eq_div_iff
+      (mul_ne_zero (mul_ne_zero hβj.ne' hR)
+        (Real.rpow_pos_of_pos (hcj n) (W.σ i)).ne')
+      (mul_ne_zero hβj.ne' (Real.rpow_pos_of_pos (hcj n) (W.σ i)).ne')]
+  ring
 
 /-- **Two holders of unlike patience cannot both hold for good (PROVED)**,
 when the less patient eats at least `fl` at every date and the more patient
@@ -163,9 +173,7 @@ theorem no_two_holders (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
   set ρ : IHist Unit → ℝ := fun n => eatN W c z a i n / eatN W c z a j n with hρ
   have hρpos : ∀ n, 0 < ρ n := fun n => div_pos (h.pos i n) (h.pos j n)
   have hρtop : ∀ n, ρ n ≤ top / fl := fun n =>
-    div_le_div₀ (htop n) (hflj n) hfl (h.pos i n).le
-  have htop0 : 0 < top / fl :=
-    (hρpos ⟨0, fun _ => ()⟩).trans_le (hρtop ⟨0, fun _ => ()⟩)
+    div_le_div₀ ((h.pos i n).le.trans (htop n)) (htop n) hfl (hflj n)
   -- the ratio after `t` dates, from any start
   have iter : ∀ (t : ℕ) (n : IHist Unit), ∃ m,
       ρ m ^ W.σ i = (W.P.β i / W.P.β j) ^ t * ρ n ^ W.σ i := by
@@ -224,8 +232,9 @@ theorem somebody_runs_out [W.Plain] (G : Givens W lbar k m0 M cT e)
   have hain : ∀ n, ain (W.house c) i (a i) n ≤ M := by
     intro n
     have h1 : ain (W.house c) i (a i) n ≤ ∑ t, ain (W.house c) t (a t) n :=
-      single_le_sum (fun t _ => CoreReads.ain_nonneg G.base
-        (fun m => (h.votes.limits t m).1) n) (mem_univ i)
+      single_le_sum (f := fun t => ain (W.house c) t (a t) n)
+        (fun t _ => CoreReads.ain_nonneg G.base
+          (fun m => (h.votes.limits t m).1) n) (mem_univ i)
     rw [CoreReads.ain_sum G.base h.votes.clear n] at h1
     exact h1.trans (G.K_in h n).2
   exact no_two_holders G.base G.ok h.votes hk hσ hβ hi hj hfl hflj
@@ -243,12 +252,13 @@ theorem proportion_forces_equal_patience (b : VoteBase W.toVData lbar)
   have hσ0 : 0 < W.σ i := by linarith [b.σ_gt_one i]
   have hθ : 0 < θ := by
     have h1 := hprop ⟨0, fun _ => ()⟩
-    have h2 := h.pos i ⟨0, fun _ => ()⟩
-    have h3 := h.pos j ⟨0, fun _ => ()⟩
-    nlinarith
+    have h2 : 0 < eatN W c z a i ⟨0, fun _ => ()⟩ := h.pos i ⟨0, fun _ => ()⟩
+    have h3 : 0 < eatN W c z a j ⟨0, fun _ => ()⟩ := h.pos j ⟨0, fun _ => ()⟩
+    rw [h1] at h2
+    exact pos_of_mul_pos_left h2 h3.le
   have hratio : ∀ n, eatN W c z a i n / eatN W c z a j n = θ := fun n => by
     rw [hprop n]
-    exact mul_div_cancel_right₀ θ (h.pos j n).ne'
+    exact mul_div_cancel_right₀ θ (show 0 < eatN W c z a j n from h.pos j n).ne'
   have h1 := ratio_step b ho h hk hσ hi hj ⟨0, fun _ => ()⟩
   rw [hratio, hratio] at h1
   have h2 : (0:ℝ) < θ ^ W.σ i := Real.rpow_pos_of_pos hθ _
@@ -277,11 +287,12 @@ theorem drift_witness :
     fun M => ?_⟩
   · norm_num
   · have hx : (0:ℝ) < (5 / 6) ^ t := pow_pos (by norm_num) t
+    show ((5 / 6 : ℝ) ^ t) ^ (-(2:ℝ))
+      = 2 / 3 * (25 / 24) * ((5 / 6 : ℝ) ^ (t + 1)) ^ (-(2:ℝ))
     rw [pow_succ, show (-(2:ℝ)) = -((2 : ℕ) : ℝ) by norm_num,
       Real.rpow_neg hx.le, Real.rpow_natCast,
       Real.rpow_neg (mul_pos hx (by norm_num : (0:ℝ) < 5 / 6)).le, Real.rpow_natCast]
-    field_simp
-    ring
+    field_simp [hx.ne'] <;> ring
   · obtain ⟨t, ht⟩ := pow_unbounded_of_one_lt M (by norm_num : (1:ℝ) < 6 / 5)
     refine ⟨t, ?_⟩
     have e : (6 / 5 : ℝ) ^ t = 1 / (5 / 6) ^ t := by

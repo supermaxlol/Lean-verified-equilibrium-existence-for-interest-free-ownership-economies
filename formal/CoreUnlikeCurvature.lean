@@ -132,7 +132,7 @@ theorem weighted_step (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
   have hβj : 0 < W.P.β j := b.reg.β_pos j
   have hR : W.r c z (ich n ()) ≠ 0 := by
     intro hR
-    rw [hR, mul_zero] at ei
+    rw [hR, mul_zero, zero_mul] at ei
     exact (Real.rpow_pos_of_pos (hci n) _).ne' ei
   -- one margin equation, read forwards: what is eaten next, to the
   -- power of the curvature, is patience times return times what is
@@ -197,9 +197,12 @@ theorem no_two_holders_unlike_curvature (b : VoteBase W.toVData lbar)
   obtain ⟨m, hm⟩ := iter t ⟨0, fun _ => ()⟩
   have h1 : eatN W c z a i m ^ W.σ i / eatN W c z a j m ^ W.σ j
       ≤ top ^ W.σ i / fl ^ W.σ j :=
-    div_le_div₀ (Real.rpow_le_rpow (h.pos i m).le (htop m) hσi0.le)
+    div_le_div₀
+      ((Real.rpow_pos_of_pos (h.pos i m) _).le.trans
+        (Real.rpow_le_rpow (h.pos i m).le (htop m) hσi0.le))
+      (Real.rpow_le_rpow (h.pos i m).le (htop m) hσi0.le)
+      (Real.rpow_pos_of_pos hfl _)
       (Real.rpow_le_rpow hfl.le (hflj m) hσj0.le)
-      (Real.rpow_pos_of_pos hfl _) (Real.rpow_pos_of_pos (h.pos i m) _).le
   have h2 : 0 < eatN W c z a i ⟨0, fun _ => ()⟩ ^ W.σ i
       / eatN W c z a j ⟨0, fun _ => ()⟩ ^ W.σ j :=
     div_pos (Real.rpow_pos_of_pos (h.pos i _) _) (Real.rpow_pos_of_pos (h.pos j _) _)
@@ -248,8 +251,9 @@ theorem somebody_runs_out_unlike_curvature [W.Plain]
   have hain : ∀ n, ain (W.house c) i (a i) n ≤ M := by
     intro n
     have h1 : ain (W.house c) i (a i) n ≤ ∑ t, ain (W.house c) t (a t) n :=
-      single_le_sum (fun t _ => CoreReads.ain_nonneg G.base
-        (fun m => (h.votes.limits t m).1) n) (mem_univ i)
+      single_le_sum (f := fun t => ain (W.house c) t (a t) n)
+        (fun t _ => CoreReads.ain_nonneg G.base
+          (fun m => (h.votes.limits t m).1) n) (mem_univ i)
     rw [CoreReads.ain_sum G.base h.votes.clear n] at h1
     exact h1.trans (G.K_in h n).2
   exact no_two_holders_unlike_curvature G.base G.ok h.votes hk hβ hi hj hfl hflj
@@ -289,11 +293,12 @@ theorem drift_witness_unlike_curvature :
     fun t => ?_, fun M => ?_⟩
   · norm_num
   · have hx : (0:ℝ) < (5 / 6) ^ t := pow_pos (by norm_num) t
+    show ((5 / 6 : ℝ) ^ t) ^ (-(3:ℝ))
+      = 5 / 9 * (25 / 24) * ((5 / 6 : ℝ) ^ (t + 1)) ^ (-(3:ℝ))
     rw [pow_succ, show (-(3:ℝ)) = -((3 : ℕ) : ℝ) by norm_num,
       Real.rpow_neg hx.le, Real.rpow_natCast,
       Real.rpow_neg (mul_pos hx (by norm_num : (0:ℝ) < 5 / 6)).le, Real.rpow_natCast]
-    field_simp
-    ring
+    field_simp [hx.ne'] <;> ring
   · obtain ⟨t, ht⟩ := pow_unbounded_of_one_lt M (by norm_num : (1:ℝ) < 6 / 5)
     refine ⟨t, ?_⟩
     have e : (6 / 5 : ℝ) ^ t = 1 / (5 / 6) ^ t := by
