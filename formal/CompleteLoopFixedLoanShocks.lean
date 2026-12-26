@@ -58,7 +58,15 @@ This file does the following.
   little would raise the blocker's income (`split_below_NEGATIVE`) and the
   blocker alone would gain (`split_gainX`). `split_at_upper_of_blocker` is
   the same statement the other way, for a blocker whose labour part is
-  above its claims part.
+  above its claims part. `trade_supports_moving_of_blocker_set` needs no
+  single blocker: every decisive coalition meets a named set `B` and
+  every member of `B` has weighted income change never positive in the
+  limit under each ballot. `weighted_nonpos_of_pointwise` and
+  `split_weighted_nonpos_of_rising` give that sign when a ballot never
+  raises the household's income at any node, in particular a rising
+  split for a claims-heavy household. With a decisive blocker on each
+  side the ballot has one value only
+  (`split_ballot_singleton_of_two_blockers_NEGATIVE`).
 - `fixed_differing_return_witness`: yearly numbers on the `Bool` tree in which the
   return on claims differs between the two shocks and somebody still owes at a fixed
   interest. The levy is `0` after the good shock at the second date, `1/50` after the
@@ -199,8 +207,9 @@ This file does the following.
   ballot moves incomes from the lender to the worker. Still OPEN: a ballot
   that can move both ways from an interior split with no decisive blocker
   (with one, the split in force is at its bound, by
-  `split_at_lower_of_blocker`), a ballot under which the blocker's weighted
-  income rises, an investment ballot that moves incomes
+  `split_at_lower_of_blocker`; with one on each side the ballot is a
+  single value), a ballot under which every member of every decisive
+  coalition has weighted income rising, an investment ballot that moves incomes
   in the witness (there is compute to spare there), and finding the
   allocation, blocker and sign from primitives alone. In the
   differing-return witness the split ballot is still the single value a half
@@ -1187,6 +1196,177 @@ theorem split_at_upper_of_blocker {lbar : ℝ} {k : ℕ}
       rw [Finset.mem_singleton] at hi
       rw [hi]
       exact hgain⟩
+
+/-- **A ballot that never raises a household's income weighs to no more
+than nothing (PROVED).** The marginal utility weights at the meals in
+force are positive, so if the new income of `j0` is no higher at any
+node, every term of the weighted sum in `no_gainX_of_weighted_nonpos`
+is nonpositive and the whole sum is. This is a sufficient condition,
+not a necessary one: a ballot that raises income at one node and lowers
+it by more, weighed, at others also meets the weighted condition, and
+is not covered here. -/
+theorem weighted_nonpos_of_pointwise [Nonempty S] [DecidableEq S]
+    {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    {j0 : I}
+    (hpos : ∀ n, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j0 (a j0) n)
+    {y' : I → IHist S → ℝ}
+    (hy' : ∀ m, y' j0 m ≤ W.y c z j0 m) :
+    ∀ ε > 0, ∀ᶠ N in atTop,
+      dsum N (fun m => muX W c q z a d j0 m * (y' j0 m - W.y c z j0 m)) ≤ ε := by
+  have hmu : ∀ m, 0 < muX W c q z a d j0 m := fun m =>
+    mul_pos (mul_pos (pow_pos (hb.reg.β_pos j0) _) (ho.pr_pos m))
+      (Real.rpow_pos_of_pos (hpos m) _)
+  intro ε hε
+  refine Filter.Eventually.of_forall fun N => ?_
+  refine le_trans (dsum_mono' (g := fun _ => 0) (fun m =>
+    mul_nonpos_of_nonneg_of_nonpos (hmu m).le (sub_nonpos.mpr (hy' m))) N) ?_
+  simp [dsum, hε.le]
+
+/-- **A rising split ballot weighs to no more than nothing for a
+claims-heavy household (PROVED).** If the ballot split `τ` is at or
+above the split in force and `j0`'s part of labour at `n` is at or
+below its part of the claims brought in, the ballot does not raise
+`j0`'s income at `n` (`ySplit_sub`) and moves no income at any other
+node (`ySplit_sub_of_ne`), so the weighted condition of
+`no_gainX_of_weighted_nonpos` holds by `weighted_nonpos_of_pointwise`.
+In `fixed_repeated_shocks_witness` this is the lender at every node:
+it holds all the claims and its labour part is below one. A falling
+split, or a household whose labour part is above its claims part, has
+the opposite sign and is not covered; `split_below_NEGATIVE` is that
+boundary. -/
+theorem split_weighted_nonpos_of_rising [Nonempty S] [DecidableEq S]
+    {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    {j0 : I} {n : IHist S} {τ : ℝ}
+    (hpos : ∀ m, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j0 (a j0) m)
+    (hτ : z n 2 ≤ τ)
+    (hlam : 0 ≤ (W.full c).lam n)
+    (hyN : 0 ≤ yN (W.full c) plain z n)
+    (hlab : (W.full c).lab j0 n ≤ xN (W.full c) plain z a n j0) :
+    ∀ ε > 0, ∀ᶠ N in atTop,
+      dsum N (fun m => muX W c q z a d j0 m
+        * (ySplit (W.full c) plain z a n τ j0 m - W.y c z j0 m)) ≤ ε := by
+  refine weighted_nonpos_of_pointwise hb ho hpos fun m => ?_
+  by_cases hm : m = n
+  · subst hm
+    have h := ySplit_sub (W := W) (c := c) (z := z) (a := a) j0 n τ
+    have hnonpos : (τ - z n 2) * ((W.full c).lam n * yN (W.full c) plain z n)
+        * ((W.full c).lab j0 n - xN (W.full c) plain z a n j0) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos
+        (mul_nonneg (sub_nonneg.mpr hτ) (mul_nonneg hlam hyN))
+        (sub_nonpos.mpr hlab)
+    linarith
+  · have h := ySplit_sub_of_ne (W := W) (c := c) (z := z) (a := a)
+      (j := j0) (n := n) (m := m) (τ := τ) hm
+    linarith
+
+/-- **A traded allocation with ballots that move incomes is a vote
+equilibrium, when a set of households blocks and none of them gains
+(PROVED).** The same hypotheses as
+`trade_supports_moving_of_euler_varying`, except that no single
+household need be in every decisive coalition. In its place: every
+decisive coalition, at every node, meets the named set `B`, and for
+every household in `B` the weighted change in its income under each
+split and investment ballot adds up to no more than any positive
+amount at all large depths. Then no decisive coalition gains, because
+it contains a member of `B` and that member does not gain, by
+`no_gainX_of_weighted_nonpos`. The single-blocker theorem is the case
+`B = {j0}`. What is not proved is that such an allocation, blocking
+set and signs exist from primitives alone, or anything about a ballot
+under which every member of every decisive coalition has weighted
+income rising. Both remain OPEN. -/
+theorem trade_supports_moving_of_blocker_set [Nonempty S] [DecidableEq S]
+    {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (hq : ∀ n, 0 < q n) (hsafe : Safe W s c q z) (hsafeD : SafeD W s c q z d)
+    (hlim : ∀ j, Limits (W.house c) j (a j)) (hloans : ∀ j, LoanPlan W s q d j)
+    (hpos : ∀ j n, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n)
+    (hyD : ∀ j n, 0 ≤ yF q d (W.y c z) j n)
+    (hr0 : ∀ n, 0 ≤ W.r c z n)
+    (heuler : ∀ j n (b : ℝ), 0 ≤ b →
+      ((∑ t, muX W c q z a d j (ich n t) * W.r c z (ich n t)) - muX W c q z a d j n)
+        * (b - a j n) ≤ 0)
+    (hterm : ∀ j, Tendsto (fun N => dat N fun n => muX W c q z a d j n * a j n)
+      atTop (𝓝 0))
+    (hQ : ∀ j, ∃ Q, Tendsto (fun N => dsum N fun n => (W.house c).π j n
+      * cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n ^ (1 - W.σ j))
+      atTop (𝓝 Q))
+    (hworth : ∀ j n, W.kap n ≠ 0 →
+      (worthX W c q z a d j n ≤ q n ∧ q n * d j n = -s j n)
+        ∨ worthX W c q z a d j n = q n)
+    (hclear : ∀ n, z n 0 = ∑ j, a j n) (hloans_clear : ∀ n, ∑ j, d j n = 0)
+    (hbuild : ∀ n, z n 1 = capOut (W.full c) plain z n)
+    (hsplit : ∀ n, z n 2 ∈ Set.Icc (W.lo n) (W.hi n))
+    (hshare : ∀ n, z n 3 ∈ Set.Icc (0 : ℝ) 1)
+    {B : Finset I}
+    (hblock : ∀ n (G : Finset I),
+      VotingPower.Decisive ((W.rl n).weights (xN (W.full c) plain z a n))
+        (W.rl n).quota G → ∃ j ∈ B, j ∈ G)
+    (hsplit_weighted : ∀ j ∈ B, ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n),
+      ∀ ε > 0, ∀ᶠ N in atTop, dsum N (fun m => muX W c q z a d j m
+        * (ySplit (W.full c) plain z a n τ j m - W.y c z j m)) ≤ ε)
+    (hinv_weighted : ∀ j ∈ B, ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, ∀ ε > 0,
+      ∀ᶠ N in atTop, dsum N (fun m => muX W c q z a d j m
+        * (yInv (W.full c) plain z a n θ j m - W.y c z j m)) ≤ ε) :
+    VoteEqX W s c q z a d := by
+  have hbest0 : ∀ j (b : IHist S → ℝ), Limits (W.house c) j b →
+      (∀ n, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j b n) → ∀ ε > 0,
+      ∀ᶠ N in atTop, valN (W.at c z (yF q d (W.y c z))) 0 j b N
+        ≤ valN (W.at c z (yF q d (W.y c z))) 0 j (a j) N + ε := by
+    intro j b hbl hbp ε hε
+    have hbest := claims_best_of_euler_varying (W := W) (s := fun _ _ => 0)
+      (c := c) (z := z) (a := a) (y' := yF q d (W.y c z)) hb ho hpos
+      (fun j n b hbnd => heuler j n b (by simpa using hbnd))
+      (fun j => by simpa only [Pi.zero_apply, add_zero, muY_yF] using hterm j)
+      j b (by simpa using hbl) hbp ε hε
+    exact hbest
+  have hAlloc := trade_supports_alloc hb ho hq hsafe hsafeD hlim hloans hpos hyD
+    hr0 hbest0 hQ hworth hclear hloans_clear hbuild hsplit hshare
+  refine
+    { toAllocX := hAlloc
+      split_unbeaten := fun n τ hτ hmove => ?_
+      invest_unbeaten := fun n θ hθ hmove => ?_ }
+  · obtain ⟨G, hG, hg⟩ := hmove
+    obtain ⟨j, hjB, hjG⟩ := hblock n G hG
+    exact no_gainX_of_weighted_nonpos hb ho hq hsafeD (hlim j) (hloans j)
+      (hpos j) (hyD j) hr0 (hbest0 j) (hQ j) (hworth j)
+      (hsplit_weighted j hjB n τ hτ) (hg j hjG)
+  · obtain ⟨G, hG, hg⟩ := hmove
+    obtain ⟨j, hjB, hjG⟩ := hblock n G hG
+    exact no_gainX_of_weighted_nonpos hb ho hq hsafeD (hlim j) (hloans j)
+      (hpos j) (hyD j) hr0 (hbest0 j) (hQ j) (hworth j)
+      (hinv_weighted j hjB n θ hθ) (hg j hjG)
+
+/-- **NEGATIVE: two opposing decisive blockers leave the split ballot
+one value (PROVED).** Drop only that at most one side can block alone.
+If the singleton `{j1}` is decisive at `n` and `j1`'s labour part is
+below its claims part, `split_at_lower_of_blocker` holds the split in
+force at the lower bound. If the singleton `{j2}` is also decisive
+and `j2`'s labour part is above its claims part,
+`split_at_upper_of_blocker` holds it at the upper bound. So in any
+vote equilibrium with fixed loans the ballot at `n` is the single
+value `W.lo n = W.hi n`: a split ballot that really moves both ways
+cannot have a decisive blocker on each side. No economy with both
+singletons decisive is exhibited here, and none is claimed; this is
+the exact boundary of the blocker argument, not an existence result.
+A ballot moving both ways with no decisive singleton on either side
+remains OPEN. -/
+theorem split_ballot_singleton_of_two_blockers_NEGATIVE {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (h : VoteEqX W s c q z a d) {j1 j2 : I} {n : IHist S}
+    (hdec1 : VotingPower.Decisive
+      ((W.rl n).weights (xN (W.full c) plain z a n)) (W.rl n).quota {j1})
+    (hdec2 : VotingPower.Decisive
+      ((W.rl n).weights (xN (W.full c) plain z a n)) (W.rl n).quota {j2})
+    (hlam : 0 < (W.full c).lam n)
+    (hyN : 0 < yN (W.full c) plain z n)
+    (hlab1 : (W.full c).lab j1 n < xN (W.full c) plain z a n j1)
+    (hlab2 : xN (W.full c) plain z a n j2 < (W.full c).lab j2 n) :
+    W.lo n = W.hi n ∧ z n 2 = W.lo n := by
+  have hlower := split_at_lower_of_blocker hb ho h hdec1 hlam hyN hlab1
+  have hupper := split_at_upper_of_blocker hb ho h hdec2 hlam hyN hlab2
+  exact ⟨by rw [← hlower, hupper], hlower⟩
 
 end MovingBallots
 
@@ -4191,6 +4371,10 @@ end Repeated
 #print axioms CompleteLoopFixedLoanShocks.split_gainX
 #print axioms CompleteLoopFixedLoanShocks.split_at_lower_of_blocker
 #print axioms CompleteLoopFixedLoanShocks.split_at_upper_of_blocker
+#print axioms CompleteLoopFixedLoanShocks.weighted_nonpos_of_pointwise
+#print axioms CompleteLoopFixedLoanShocks.split_weighted_nonpos_of_rising
+#print axioms CompleteLoopFixedLoanShocks.trade_supports_moving_of_blocker_set
+#print axioms CompleteLoopFixedLoanShocks.split_ballot_singleton_of_two_blockers_NEGATIVE
 #print axioms CompleteLoopFixedLoanShocks.diff_facts
 #print axioms CompleteLoopFixedLoanShocks.fixed_differing_return_witness
 #print axioms CompleteLoopFixedLoanShocks.lastShock_ich
