@@ -425,7 +425,6 @@ theorem claims_best_of_euler [Nonempty S] {lbar : ℝ} {k : ℕ} {R : ℝ}
         = dsum M (fun n => muC W c z a j n * diff n)
           + dat M (fun n => muC W c z a j n * diff n) := by
       rw [dsum_eq, dsum_eq, sum_range_succ]
-      rfl
     have e4 : dsum M (fun n => (R * (∑ t, muC W c z a j (ich n t))
           - muC W c z a j n) * diff n)
         = R * dsum M (fun n => (∑ t, muC W c z a j (ich n t)) * diff n)
@@ -433,7 +432,7 @@ theorem claims_best_of_euler [Nonempty S] {lbar : ℝ} {k : ℕ} {R : ℝ}
       rw [show (fun n => (R * (∑ t, muC W c z a j (ich n t)) - muC W c z a j n) * diff n)
           = fun n => R * ((∑ t, muC W c z a j (ich n t)) * diff n)
             - muC W c z a j n * diff n from funext fun n => by ring, hsub, hmul]
-    linarith [e1, e2, e3, e4]
+    linear_combination e1 + R * e2 - e3 - e4
   have hbracket : dsum M (fun n => (R * (∑ t, muC W c z a j (ich n t))
       - muC W c z a j n) * diff n) ≤ 0 := by
     unfold dsum
@@ -604,7 +603,9 @@ theorem shock_facts {K q : ℝ} (hK : 0 < K) (hq : 0 < q)
   have ern : ∀ n, rnN ((shockW K q).full q) plain z n = 0 := fun n => by
     unfold rnN
     rw [eK, eC]
-    have hC : 0 < capTot (shockP K q) := capTot_pos hb.reg
+    have hC : 0 < capTot (shockP K q) := by
+      rw [show capTot (shockP K q) = q from hcq]
+      exact hq
     show (shockW K q).prod.rn (capTot (shockP K q)) K = 0
     refine le_antisymm (not_lt.1 fun h' => ?_) (hb.mreg.rn_nonneg hC hK)
     exact absurd ((hb.mreg.rn_pos_iff hC hK).1 h') (not_lt.2 hD')
@@ -737,11 +738,11 @@ theorem debt_level {K w : ℝ} (hK : 0 ≤ K) (hw : 0 < w) :
       have h8 : (B ^ 2 - u ^ 2) ^ 2 ≠ 0 := pow_ne_zero 2 h4
       have hsum : (1 / 2 : ℝ) * (1 / (B + u) ^ 2 + 1 / (B - u) ^ 2)
           = (B ^ 2 + u ^ 2) / (B ^ 2 - u ^ 2) ^ 2 := by
-        rw [eq_div_iff h8]
-        field_simp
+        rw [div_add_div _ _ h6 h5, mul_div_assoc,
+          div_eq_div_iff (mul_ne_zero h6 h5) h8]
         ring
-      rw [hsum, eq_div_iff (mul_ne_zero h8 h7)]
-      field_simp
+      rw [hsum, div_sub_div _ _ h8 h7]
+      congr 1
       ring
     rw [hid]
     refine div_neg_of_neg_of_pos ?_ (mul_pos
@@ -756,9 +757,12 @@ theorem debt_level {K w : ℝ} (hK : 0 ≤ K) (hw : 0 < w) :
       rw [hpoly]
       have hBpos : 0 < B := by linarith
       have hbound : 28273 * B ^ 2 * w ^ 2 / 576000000 ≤ B ^ 3 * w / 960 := by
-        have h1 : 0 ≤ (2 * B - w) * (B ^ 2 * w) :=
-          mul_nonneg (by linarith) (mul_nonneg (sq_nonneg B) hw.le)
-        nlinarith [h1]
+        rw [div_le_iff₀ (by norm_num : (0:ℝ) < 576000000)]
+        have h1 : B ^ 2 * w * w ≤ B ^ 2 * w * (2 * B) :=
+          mul_le_mul_of_nonneg_left (by linarith : w ≤ 2 * B)
+            (mul_nonneg (sq_nonneg B) hw.le)
+        have h2 : 0 ≤ B ^ 3 * w := by positivity
+        linarith [h1, h2]
       have hmain : 0 < B ^ 3 * w / 960 := by positivity
       have hrest : 0 < B * w ^ 3 / 30000000 + 8591 * w ^ 4 / 36000000000000 := by
         positivity
@@ -1057,9 +1061,8 @@ theorem fixed_shocks_witness :
             ring
           have eR : 1 / (491 * w / 1000) ^ 2 = (1000 / 491) ^ 2 / w ^ 2 := by
             field_simp
-            ring
-          rw [eL, eR, div_le_div_right (by positivity : (0:ℝ) < w ^ 2)]
-          linarith [hnum]
+          rw [eL, eR]
+          gcongr
         linarith [h1, h2, h3, hscale]
     · rw [hsum_child j n hn]
       rcases (show j = 0 ∨ j = 1 from by fin_cases j <;> simp) with rfl | rfl
