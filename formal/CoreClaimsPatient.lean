@@ -672,10 +672,10 @@ theorem v_ge_one (hA : AllocF wearW c z v a) (hc : c ≤ 81) {n : IHist Bool}
   have hcbad2 : cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) (ich n true)
         ^ (-(2 : ℝ))
       = (cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) (ich n true) ^ 2)⁻¹ := by
-    rw [Real.rpow_neg hcbad0.le]
+    rw [Real.rpow_neg hcbad0.le, Real.rpow_two]
   have hc02 : cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) n ^ (-(2 : ℝ))
       = (cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) n ^ 2)⁻¹ := by
-    rw [Real.rpow_neg (hA.pos 0 n).le]
+    rw [Real.rpow_neg (hA.pos 0 n).le, Real.rpow_two]
   rw [hcbad2, hc02] at hbad
   have hL : (69 : ℝ) / 1000
       ≤ 9 / 10 * (wearW.pr n / 4)
@@ -687,8 +687,8 @@ theorem v_ge_one (hA : AllocF wearW c z v a) (hc : c ≤ 81) {n : IHist Bool}
       rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 69 / 1000)]
       nlinarith [hrbad]
     have h2 : (cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) (ich n true) ^ 2)⁻¹
-        ≥ (36 / 100 : ℝ) ^ 2 ⁻¹ :=
-      inv_anti₀ (by positivity) (pow_le_pow_left₀ hcbad0.le hcbad 2)
+        ≥ ((36 / 100 : ℝ) ^ 2)⁻¹ :=
+      inv_anti₀ (pow_pos hcbad0 2) (pow_le_pow_left₀ hcbad0.le hcbad 2)
     nlinarith [h1, h2, hpr, hrbad, hcbad0,
       inv_pos.mpr (pow_pos hcbad0 2)]
   have hR : wearW.pr n
@@ -698,7 +698,6 @@ theorem v_ge_one (hA : AllocF wearW c z v a) (hc : c ≤ 81) {n : IHist Bool}
     rw [inv_le_iff_one_le_mul₀ (pow_pos (hA.pos 0 n) 2)]
     nlinarith [hc0, hA.pos 0 n]
   have hbad' := (div_le_div_of_nonneg_right hbad hpr.le)
-  rw [mul_div_assoc] at hbad'
   linarith [hL, hR, hbad']
 
 /-- Capital and the worth of claims stay at least one along the dates with
@@ -1013,6 +1012,7 @@ theorem claims_patient_NEGATIVE :
         have h4 : computeAt wearP 1 = outY wearP 1 := by linarith [h2]
         rw [h3, h4]
         exact outY_wear_le_nine one_pos (by norm_num)
+      have h5 : wearD.prod.D 1 = wearW.prod.D 1 := rfl
       linarith
     have hcl : (wearW.full c).cl (again false 0) = c := rfl
     have hbc : (wearW.full c).bc = 100 := rfl
@@ -1030,8 +1030,8 @@ theorem claims_patient_NEGATIVE :
     intro n
     rw [hfdef]
     refine mul_nonneg ?_ (Real.rpow_nonneg (hA.pos 1 n).le _)
-    show 0 ≤ wearW.P.β 1 ^ n.1 * wearW.pr n
-    positivity
+    show 0 ≤ (9 / 10 : ℝ) ^ n.1 * wearW.pr n
+    exact mul_nonneg (by positivity) (wearW_ok.pr_pos n).le
   have hterm : B + 1 ≤ f (again false t) := by
     have hπ : (houseM wearW c).π 1 (again false t) = (27 / 40) ^ t := by
       show wearW.P.β 1 ^ (again false t).1 * wearW.pr (again false t) = (27 / 40) ^ t
@@ -1077,7 +1077,7 @@ theorem claims_patient_NEGATIVE :
         inv_anti₀ hcpos hcdecay
       have h3 : (27 / 40 : ℝ) ^ t * (10 * (27 / 100) ^ t)⁻¹ * 10 = (5 / 2) ^ t := by
         field_simp
-        rw [← div_pow]
+        rw [← mul_pow]
         norm_num
       nlinarith [h2, h3, pow_pos (show (0 : ℝ) < 27 / 40 by norm_num) t,
         inv_pos.mpr (mul_pos (by norm_num : (0 : ℝ) < 10)
@@ -1100,7 +1100,6 @@ theorem claims_patient_NEGATIVE :
         exact h5 _ t (hgen t)
       · exact Finset.sum_nonneg fun g _ => hfnonneg ⟨s, g⟩
     exact h1.trans (dsum_mono hfnonneg (by omega : t + 1 ≤ N))
-  rw [← hfdef] at hNbound
   linarith [hterm, hdsum, hNbound]
 
 end CoreClaimsPatient
