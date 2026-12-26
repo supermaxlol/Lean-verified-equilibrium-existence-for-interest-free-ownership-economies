@@ -281,4 +281,360 @@ theorem loan_bound (htr : E.tr = itree S) (hσ : 1 < σ) (hπ : ∀ n, 0 < E.π 
 
 end House
 
+/-! ## Equilibria with fixed loans -/
+
+section Economy
+
+variable {S : Type u} {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+
+section Defs
+
+variable [Fintype S] (W : VInf S I κ J) (s : I → IHist S → ℝ) (c : ℝ) (q : IHist S → ℝ)
+  (z : Plan (IHist S)) (a d : I → IHist S → ℝ)
+
+/-- **What `j` may lend and owe.** It borrows at most `s j n` goods now. No loan is made while
+financing is shut. -/
+def LoanPlan (e : I → IHist S → ℝ) (j : I) : Prop :=
+  ∀ n, -s j n ≤ q n * e j n ∧ (W.kap n = 0 → e j n = 0)
+
+/-- **`j` gains, when plans may lend and owe at a fixed payment.** Off the subtree below `n` its
+claims and loans stay as they are. -/
+def GainsX (j : I) (n : IHist S) (y' : I → IHist S → ℝ) : Prop :=
+  ∃ (b : IHist S → ℝ) (e : I → IHist S → ℝ), Limits (W.house c) j b ∧ LoanPlan W s q e j ∧
+    (∀ k, ¬ Below (itree S) n k → b k = a j k ∧ e j k = d j k) ∧
+    (∀ k, 0 < cN (W.house c) (W.r c z) (yF q e y') j b k) ∧
+    ∃ η > 0, ∃ᶠ N in atTop, valN (W.at c z (yF q d (W.y c z))) 0 j (a j) N + η
+      ≤ valN (W.at c z (yF q e y')) 0 j b N
+
+/-- A decisive coalition, by the claims its members hold, whose members all gain. A loan gives
+no vote. -/
+def MovesX (n : IHist S) (y' : I → IHist S → ℝ) : Prop :=
+  ∃ G : Finset I, VotingPower.Decisive ((W.rl n).weights (xN (W.full c) plain z a n)) (W.rl n).quota G ∧
+    ∀ i ∈ G, GainsX W s c q z a d i n y'
+
+/-- **Loans are safe.** The most that `j` can owe is at most its pay at every next node. So every
+plan within the limits can be paid out of pay alone, at every shock and with financing shut. -/
+def Safe : Prop := ∀ j n t, s j n / q n ≤ W.y c z j (ich n t)
+
+/-- **The node laws and best plans with fixed loans.** Claims add up to capital, as in the core.
+Loans add up to zero. All loans are safe. -/
+structure AllocX : Prop where
+  price : ∀ n, 0 < q n
+  safe : Safe W s c q z
+  limits : ∀ j, Limits (W.house c) j (a j)
+  loans : ∀ j, LoanPlan W s q d j
+  pos : ∀ j n, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n
+  best : ∀ j (b : IHist S → ℝ) (e : I → IHist S → ℝ), Limits (W.house c) j b → LoanPlan W s q e j →
+    (∀ n, 0 < cN (W.house c) (W.r c z) (yF q e (W.y c z)) j b n) → ∀ ε > 0, ∀ᶠ N in atTop,
+      valN (W.at c z (yF q e (W.y c z))) 0 j b N
+        ≤ valN (W.at c z (yF q d (W.y c z))) 0 j (a j) N + ε
+  clear : ∀ n, z n 0 = ∑ j, a j n
+  loans_clear : ∀ n, ∑ j, d j n = 0
+  build : ∀ n, z n 1 = capOut (W.full c) plain z n
+  split_mem : ∀ n, z n 2 ∈ Set.Icc (W.lo n) (W.hi n)
+  share_mem : ∀ n, z n 3 ∈ Set.Icc (0 : ℝ) 1
+
+/-- **A vote equilibrium with fixed loans and no last date.** -/
+structure VoteEqX : Prop extends AllocX W s c q z a d where
+  split_unbeaten : ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n),
+    ¬ MovesX W s c q z a d n (ySplit (W.full c) plain z a n τ)
+  invest_unbeaten : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1,
+    ¬ MovesX W s c q z a d n (yInv (W.full c) plain z a n θ)
+
+/-- What a safe unit at the next date is worth to `j` at `n`, in goods now, at the plan in force. -/
+noncomputable def worth (j : I) (n : IHist S) : ℝ :=
+  (∑ t, mu (W.full c) plain z a j (ich n t)) / mu (W.full c) plain z a j n
+
+end Defs
+
+variable [Fintype S] {W : VInf S I κ J} {s : I → IHist S → ℝ} {c : ℝ} {q : IHist S → ℝ}
+  {z : Plan (IHist S)} {a d : I → IHist S → ℝ}
+
+omit [Fintype S] [Fintype I] [DecidableEq I] in
+theorem yF_none (q : IHist S → ℝ) (y : I → IHist S → ℝ) : yF q (fun _ _ => 0) y = y := by
+  funext j n
+  unfold yF bef
+  rcases (itree S).par n with _ | m <;> simp
+
+/-- **Goods add up as in the core (PROVED).** What households eat is what claims bring, pay, and
+no capital carried on. Loans add no term, since what one gets another gives at the same node. -/
+theorem goods_same (h : ∀ n, ∑ j, d j n = 0) (hx : ∑ j, W.x0 j = 1) (hc : ∀ n, z n 0 = ∑ j, a j n)
+    (n : IHist S) :
+    ∑ j, cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n
+      = W.r c z n * kN (W.full c) plain z n + ∑ j, W.y c z j n - z n 0 := by
+  have h1 : ∑ j, ain (W.house c) j (a j) n = kN (W.full c) plain z n := by
+    unfold ain kN
+    rw [show (W.house c).tr.par n = (itree S).par n from rfl,
+      show (W.full c).tr.par n = (itree S).par n from rfl]
+    rcases (itree S).par n with _ | m
+    · show ∑ j, W.x0 j * W.P.K0 = W.P.K0
+      rw [← sum_mul, hx, one_mul]
+    · exact (hc m).symm
+  have h2 : ∑ j, bef (itree S) d j n = 0 := by
+    unfold bef
+    rcases (itree S).par n with _ | m
+    · exact sum_const_zero
+    · exact h m
+  unfold cN yF
+  rw [sum_sub_distrib, sum_add_distrib, ← mul_sum, h1, sum_sub_distrib, sum_add_distrib, h2, ← mul_sum,
+    h n, hc n]
+  ring
+
+/-- With the limit zero nobody lends either, since loans add up to zero. -/
+theorem limit_zero (h : AllocX W (fun _ _ => 0) c q z a d) (j : I) (n : IHist S) : d j n = 0 := by
+  have h1 : ∀ i ∈ univ, 0 ≤ d i n := fun i _ => by
+    have := (h.loans i n).1
+    rw [neg_zero] at this
+    exact nonneg_of_mul_nonneg_right this (h.price n)
+  exact (sum_eq_zero_iff_of_nonneg h1).1 (h.loans_clear n) j (mem_univ j)
+
+/-- **With the limit zero it is the core (PROVED).** Every equilibrium with fixed loans at the limit
+zero is one of the core, and nobody lends. -/
+theorem zero_is_core_fixed (h : VoteEqX W (fun _ _ => 0) c q z a d) : W.VoteEq c z a := by
+  have hd : d = fun _ _ => 0 := by funext j n; exact limit_zero h.toAllocX j n
+  subst hd
+  have hl : ∀ j, LoanPlan W (fun _ _ => 0) q (fun _ _ => 0) j := fun j n => ⟨by simp, fun _ => rfl⟩
+  have hm : ∀ n y', W.Moves c z a n y' → MovesX W (fun _ _ => 0) c q z a (fun _ _ => 0) n y' := by
+    rintro n y' ⟨G, hG, hg⟩
+    refine ⟨G, hG, fun i hi => ?_⟩
+    obtain ⟨b, h1, h2, h3, h4⟩ := hg i hi
+    exact ⟨b, fun _ _ => 0, h1, hl i, fun k hk => ⟨h2 k hk, rfl⟩, by rwa [yF_none],
+      by rw [yF_none, yF_none]; exact h4⟩
+  have hb := h.best
+  have hp := h.pos
+  simp only [yF_none] at hb hp
+  exact
+    { limits := h.limits
+      pos := hp
+      best := fun j b h1 h2 => by
+        have := hb j b (fun _ _ => 0) h1 (hl j)
+        rw [yF_none] at this
+        exact this h2
+      clear := h.clear
+      build := h.build
+      split_mem := h.split_mem
+      share_mem := h.share_mem
+      split_unbeaten := fun n τ hτ h1 => h.split_unbeaten n τ hτ (hm _ _ h1)
+      invest_unbeaten := fun n τ hτ h1 => h.invest_unbeaten n τ hτ (hm _ _ h1) }
+
+/-! ## A price at which nobody trades -/
+
+section Price
+
+variable {lbar M ch m0 : ℝ} {k : ℕ}
+
+/-- What a best plan of the core still has to come goes to zero. -/
+theorem worth_sum [Nonempty S] (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k)
+    (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hzB : z ∈ ZBox (W.full c) M ch)
+    (hm0 : 0 < m0) (hmK : m0 ≤ W.P.K0) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) (hA : W.Alloc c z a) (j : I)
+    (hj : 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) :
+    ∃ Q, Tendsto (fun N => dsum N fun n => (W.house c).π j n
+      * cN (W.house c) (W.r c z) (W.y c z) j (a j) n ^ (1 - W.σ j)) atTop (𝓝 Q) := by
+  have hσ := hb.σ_gt_one j
+  have hs1 : 0 < W.σ j - 1 := by linarith
+  have hπ : ∀ n, 0 < (W.house c).π j n := fun n => mul_pos (pow_pos (hb.reg.β_pos j) _) (h.pr_pos n)
+  obtain ⟨wl, hwl, hwX⟩ := wage_floor hfull
+  have hnp := (nums_hold_plain (V := W.full c) (ψ := fun _ => m0) (M := M) (z := z) fun n _ => hband n).1
+  have hy : ∀ n, W.lq * W.ℓ j * wl ≤ W.y c z j n := fun n => by
+    have h1 := wage_low hfull hzB n
+    have h2 : (W.full c).lab j n * wgN (W.full c) (hold (fun _ => m0) M) z n = W.y c z j n := by
+      show (nums (W.full c) (hold (fun _ => m0) M) z).2 j n = _
+      rw [hnp]; rfl
+    rw [← h2]
+    refine mul_le_mul (W.keep.lab_low j n) ?_ hwl.le (lab_nonneg hfull j n)
+    have h3 := hwX n
+    linarith [hwl]
+  have hr : ∀ n, 1 - W.P.δ ≤ W.r c z n := fun n => by
+    have h1 := (ret_mem hfull hzB hm0 (fun n => kFl_ge hfull hmK n) n).1
+    rw [hnp] at h1; exact h1
+  have hlq := W.keep.lq_pos
+  obtain ⟨pl, low, Q', hp1, hp2, hp3, hp4⟩ := safe_plan hb h c (yl := W.lq * W.ℓ j * wl)
+    (fun e => mul_pos (mul_pos hlq e) hwl) (mul_nonneg (mul_nonneg hlq.le (hb.ℓ_nonneg j)) hwl.le) hj
+  have hcl : ∀ n, low n ≤ cN (W.house c) (W.r c z) (W.y c z) j pl n := fun n =>
+    hp3 n _ _ (hr n) (hy n)
+  have hw0 : ∀ n, 0 ≤ (W.house c).π j n * cN (W.house c) (W.r c z) (W.y c z) j (a j) n ^ (1 - W.σ j) :=
+    fun n => mul_nonneg (hπ n).le (Real.rpow_nonneg (hA.pos j n).le _)
+  refine CompleteLoopTreeRangeInfinite.dsum_tendsto hw0 (B := Q' + (W.σ j - 1)) fun N => ?_
+  obtain ⟨N', h1, h2⟩ := ((hA.best j pl hp1 (fun n => (hp2 n).trans_le (hcl n)) 1 one_pos).and
+    (eventually_ge_atTop N)).exists
+  refine (dsum_mono hw0 h2).trans ?_
+  have e : ∀ (p : IHist S → ℝ), (∀ n, 0 < cN (W.house c) (W.r c z) (W.y c z) j p n) →
+      valN (W.at c z (W.y c z)) 0 j p N' = dsum N' (fun n => 1 / (W.σ j - 1) * (W.house c).π j n)
+        - 1 / (W.σ j - 1) * dsum N' (fun n => (W.house c).π j n
+          * cN (W.house c) (W.r c z) (W.y c z) j p n ^ (1 - W.σ j)) := fun p hp => by
+    rw [← dsum_cmul (S := S), ← dsum_sub]
+    refine dsum_congr fun n _ => ?_
+    refine (congrArg _ (crraE_eq (hp n))).trans ?_
+    unfold crraUtility
+    rw [← neg_div_neg_eq, neg_sub, neg_sub]
+    show (W.house c).π j n * _ = _
+    ring
+  rw [e pl fun n => (hp2 n).trans_le (hcl n), e (a j) (hA.pos j)] at h1
+  have h3 : dsum N' (fun n => (W.house c).π j n
+      * cN (W.house c) (W.r c z) (W.y c z) j pl n ^ (1 - W.σ j)) ≤ Q' := by
+    refine (dsum_mono' (fun n => mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow_of_nonpos (hp2 n) (hcl n) (by linarith)) (hπ n).le) N').trans
+      (dsum_le_lim (fun n => mul_nonneg (hπ n).le (Real.rpow_nonneg (hp2 n).le _)) hp4 N')
+  have h4 : 1 / (W.σ j - 1) * (dsum N' (fun n => (W.house c).π j n
+      * cN (W.house c) (W.r c z) (W.y c z) j (a j) n ^ (1 - W.σ j))) ≤ 1 / (W.σ j - 1) * (dsum N'
+      (fun n => (W.house c).π j n * cN (W.house c) (W.r c z) (W.y c z) j pl n ^ (1 - W.σ j))
+        + (W.σ j - 1)) := by
+    have : 1 / (W.σ j - 1) * (W.σ j - 1) = 1 := by field_simp
+    rw [mul_add, this]; linarith
+  have h5 := le_of_mul_le_mul_left h4 (one_div_pos.mpr hs1)
+  linarith
+
+/-- **A price for a fixed loan in an equilibrium of the core (PROVED).** Take a vote equilibrium of the
+core, with shocks and closures. Where financing is open let the price of a safe unit be at least
+what it is worth to each household, and just that for who may owe. Let loans be safe. Then the
+same decisions, claims and votes are an equilibrium with fixed loans, and nobody lends. -/
+theorem price_supports [Nonempty S] [DecidableEq S] (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k)
+    (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1)
+    (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hzB : z ∈ ZBox (W.full c) M ch)
+    (hm0 : 0 < m0) (hmK : m0 ≤ W.P.K0) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) (hv : W.VoteEq c z a)
+    (hs0 : ∀ j n, 0 ≤ s j n) (hq : ∀ n, 0 < q n) (hsafe : Safe W s c q z)
+    (hw : ∀ j n, W.kap n ≠ 0 → worth W c z a j n ≤ q n ∧ (s j n = 0 ∨ worth W c z a j n = q n)) :
+    VoteEqX W s c q z a (fun _ _ => 0) := by
+  classical
+  have hπ : ∀ j n, 0 < (W.house c).π j n := fun j n =>
+    mul_pos (pow_pos (hb.reg.β_pos j) _) (h.pr_pos n)
+  have hmu : ∀ j n, 0 < mu (W.full c) plain z a j n := fun j n =>
+    mul_pos (hπ j n) (Real.rpow_pos_of_pos (hv.pos j n) _)
+  have hnp := (nums_hold_plain (V := W.full c) (ψ := fun _ => m0) (M := M) (z := z) fun n _ => hband n).1
+  have hd : 0 ≤ 1 - W.P.δ := sub_nonneg.mpr hb.reg.δ_le_one
+  have hr0 : ∀ n, 0 ≤ W.r c z n := fun n => by
+    have h1 := (ret_mem hfull hzB hm0 (fun n => kFl_ge hfull hmK n) n).1
+    rw [hnp] at h1; exact hd.trans h1
+  have hy0 : ∀ j n, 0 ≤ W.y c z j n := fun j n => by
+    have h1 := mul_nonneg (lab_nonneg hfull j n) ((low_pos hfull n).le.trans (wage_low hfull hzB n))
+    have h2 : (W.full c).lab j n * wgN (W.full c) (hold (fun _ => m0) M) z n = W.y c z j n := by
+      show (nums (W.full c) (hold (fun _ => m0) M) z).2 j n = _
+      rw [hnp]; rfl
+    rwa [h2] at h1
+  have hval : ∀ (y' : I → IHist S → ℝ) j (p : IHist S → ℝ),
+      (∀ n, 0 < cN (W.house c) (W.r c z) y' j p n) → ∀ N, valN (W.at c z y') 0 j p N
+        = dsum N fun n => (W.house c).π j n * crraUtility (W.σ j) (cN (W.house c) (W.r c z) y' j p n) :=
+    fun y' j p hp N => dsum_congr fun n _ => congrArg _ (crraE_eq (hp n))
+  -- what a rival with loans can add
+  have key : ∀ j (b : IHist S → ℝ) (e y' : I → IHist S → ℝ), Limits (W.house c) j b →
+      LoanPlan W s q e j → (∀ n, 0 < cN (W.house c) (W.r c z) (yF q e y') j b n) → ∀ ε > 0,
+      ∀ᶠ N in atTop, valN (W.at c z (yF q e y')) 0 j b N ≤ valN (W.at c z (W.y c z)) 0 j (a j) N + ε
+        + dsum N fun n => mu (W.full c) plain z a j n * (y' j n - W.y c z j n) := by
+    intro j b e y' hbl hel hpc ε hε
+    obtain ⟨Q, hQ⟩ := worth_sum hb h hfull hzB hm0 hmK hband hv.toAlloc j (hj j)
+    have ht := (hQ.const_sub Q).eventually (gt_mem_nhds (show Q - Q < ε by linarith))
+    filter_upwards [ht] with N hN
+    rw [hval _ j b hpc, hval _ j (a j) (hv.pos j)]
+    have := loan_bound (E := W.house c) (j := j) (σ := W.σ j) (y := W.y c z) (y' := y') (d := e) (q := q)
+      rfl (hb.σ_gt_one j) (hπ j) (mul_nonneg (hb.x0_nonneg j) hb.reg.K0_pos.le) hd hr0 (hy0 j)
+      (hv.limits j) (hv.pos j) (fun b hbl hbp ε hε => by
+        filter_upwards [hv.best j b hbl hbp ε hε] with N hN
+        rwa [hval _ j b hbp, hval _ j (a j) (hv.pos j)] at hN) hQ hbl (fun n => by
+        by_cases hk : W.kap n = 0
+        · rw [(hel n).2 hk, mul_zero]
+        · obtain ⟨g1, g2⟩ := hw j n hk
+          have g3 : (∑ t, mu (W.full c) plain z a j (ich n t)) = worth W c z a j n
+              * mu (W.full c) plain z a j n := by
+            unfold worth; rw [div_mul_cancel₀ _ (hmu j n).ne']
+          show ((∑ t, mu (W.full c) plain z a j (ich n t)) - q n * mu (W.full c) plain z a j n) * e j n ≤ 0
+          rw [g3, ← sub_mul]
+          rcases le_or_gt 0 (e j n) with h1 | h1
+          · exact mul_nonpos_of_nonpos_of_nonneg
+              (mul_nonpos_of_nonpos_of_nonneg (by linarith) (hmu j n).le) h1
+          · rcases g2 with g2 | g2
+            · have := (hel n).1
+              rw [g2, neg_zero] at this
+              exact absurd (nonneg_of_mul_nonneg_right this (hq n)) (not_le.mpr h1)
+            · rw [g2, sub_self, zero_mul, zero_mul]) (fun n => by
+        unfold bef
+        rcases hn : (itree S).par n with _ | m
+        · simpa using hy0 j n
+        · obtain ⟨t, rfl⟩ := ich_of_par hn
+          refine le_trans ?_ (hsafe j m t)
+          rw [le_div_iff₀ (hq m)]
+          have := (hel m).1
+          show -e j m * q m ≤ s j m
+          linarith) hpc N
+    have e1 : dsum N (fun n => (W.house c).π j n
+        * cN (W.house c) (W.r c z) (W.y c z) j (a j) n ^ (-W.σ j) * (y' j n - W.y c z j n))
+      = dsum N fun n => mu (W.full c) plain z a j n * (y' j n - W.y c z j n) := rfl
+    rw [e1] at this
+    linarith
+  have hcore := (zero_is_core_inf hb.reg.K0_pos hb.x0_nonneg fun n => by
+    unfold kN
+    rcases (W.full c).tr.par n with _ | m
+    · exact hb.reg.K0_pos
+    · exact hm0.trans_le (hband m).1).mpr hv
+  have hS := slopesF_of_votes hcore.toAllocF hfull hzB hband hcore.split_unbeaten hcore.invest_unbeaten
+  have hvw : vw (W.full c) plain z a = xN (W.full c) plain z a := by
+    funext n j
+    refine max_eq_right (div_nonneg ?_ ?_)
+    · unfold ain
+      rcases (frame (W.full c) fun j => crraUtility ((W.full c).σ j)).tr.par n with _ | m
+      · exact mul_nonneg (hb.x0_nonneg j) hb.reg.K0_pos.le
+      · exact (hv.limits j m).1
+    · unfold kN
+      rcases (W.full c).tr.par n with _ | m
+      · exact hb.reg.K0_pos.le
+      · exact hm0.le.trans (hband m).1
+  -- a gain is worth something at the member's own marginal utility
+  have hgain : ∀ {i n y' N0}, (∀ m : IHist S, N0 ≤ m.1 → y' i m = W.y c z i m) →
+      GainsX W s c q z a (fun _ _ => 0) i n y' →
+      0 < dsum N0 fun m => mu (W.full c) plain z a i m * (y' i m - W.y c z i m) := by
+    intro i n y' N0 h0 hg
+    obtain ⟨b, e, h1, h2, -, h3, η, hη, h4⟩ := hg
+    obtain ⟨N, ⟨g1, g2⟩, g3⟩ := ((h4.and_eventually (key i b e y' h1 h2 h3 (η / 2) (half_pos hη))).and_eventually
+      (eventually_ge_atTop N0)).exists
+    rw [yF_none] at g1
+    rw [dsum_split g3] at g2
+    have : dIco N0 N (fun m => mu (W.full c) plain z a i m * (y' i m - W.y c z i m)) = 0 := by
+      unfold dIco
+      refine sum_eq_zero fun t ht => sum_eq_zero fun v _ => ?_
+      show _ * (y' i ⟨t, v⟩ - _) = 0
+      rw [h0 ⟨t, v⟩ (mem_Ico.1 ht).1, sub_self, mul_zero]
+    linarith
+  have hl0 : LoanOK (W.full c) lbar M m0 4 (fun _ => m0) fun _ _ => 0 :=
+    { nonneg := fun _ _ => le_rfl
+      carry := fun j n => by
+        have : bef (W.full c).tr (fun _ _ => (0 : ℝ)) j n = 0 := by
+          unfold bef; rcases (W.full c).tr.par n with _ | m <;> rfl
+        rw [this, mul_zero, mul_zero]
+        exact mul_nonneg (lab_nonneg hfull j n) (low_pos hfull n).le }
+  exact
+    { price := hq
+      safe := hsafe
+      limits := hv.limits
+      loans := fun j n => ⟨by rw [mul_zero]; linarith [hs0 j n], fun _ => rfl⟩
+      pos := by rw [yF_none]; exact hv.pos
+      best := fun j b e h1 h2 h3 ε hε => by
+        rw [yF_none]
+        filter_upwards [key j b e (W.y c z) h1 h2 h3 ε hε] with N hN
+        simp only [sub_self, mul_zero] at hN
+        have : dsum N (fun _ : IHist S => (0 : ℝ)) = 0 := by unfold dsum; simp
+        linarith
+      clear := hv.clear
+      loans_clear := fun n => sum_const_zero
+      build := hv.build
+      split_mem := hv.split_mem
+      share_mem := hv.share_mem
+      split_unbeaten := fun n τ hτ ⟨G, hG, hg⟩ => by
+        rw [← hvw] at hG
+        refine split_no_move hS hfull hzB hband n τ hτ G hG fun i hi => hgain (fun m hm => ?_) (hg i hi)
+        unfold ySplit VInf.y
+        rw [ite_eq_right fun e => by rw [e] at hm; omega]; ring
+      invest_unbeaten := fun n θ hθ ⟨G, hG, hg⟩ => by
+        rw [← hvw] at hG
+        refine invest_no_move hcore.toAllocF hS hfull hl0 hm0 hmK hzB hband n θ hθ G hG fun i hi =>
+          hgain (fun m hm => ?_) (hg i hi)
+        unfold yInv VInf.y
+        rw [ite_eq_right fun e => by rw [e] at hm; omega,
+          ite_eq_right (show ¬ (W.full c).tr.par m = some n from fun e => by
+            have : m.1 = n.1 + 1 := (itree S).rank_par m n e
+            omega)]
+        ring }
+
+end Price
+
+end Economy
+
 end CompleteLoopFixedLoan
