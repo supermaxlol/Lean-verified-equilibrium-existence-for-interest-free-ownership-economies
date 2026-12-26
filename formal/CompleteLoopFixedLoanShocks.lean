@@ -1899,6 +1899,7 @@ and `Y/100` below it after the bad shock, paid for by its pay there. This is a
 vote equilibrium with no last date. The votes are quiet. Existence in general
 from differing patience alone remains OPEN, as does a return that differs at
 every date. -/
+set_option maxHeartbeats 1600000 in
 theorem fixed_differing_return_witness :
     ∃ (K q c Y X0 X1 : ℝ) (z : Plan (IHist Bool)) (a d s : Fin 2 → IHist Bool → ℝ),
       0 < K ∧ 0 < Y ∧ 0 < X0 ∧ X0 < X1 ∧
