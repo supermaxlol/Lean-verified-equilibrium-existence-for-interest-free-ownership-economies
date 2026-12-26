@@ -4806,7 +4806,7 @@ no goods are created by the pair. -/
 theorem exists_lender_of_owe (h : AllocX W s c q z a d) {j : I} {n : IHist S}
     (hj : d j n < 0) : ∃ i, i ≠ j ∧ 0 < d i n := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have herase : ∑ i ∈ Finset.univ.erase j, d i n ≤ 0 :=
     Finset.sum_nonpos fun i hi =>
       hcon i (Finset.ne_of_mem_erase hi)
@@ -5050,6 +5050,7 @@ theorem worth_dispersion_sharp_witness :
     · rw [(hd n).2]; exact hX
     · rw [(hd n).1]; linarith
 
+open Classical in
 /-- **One household lends a little more, or owes a little more, at one node.**
 `loanPerturb d j n δ t` is the loan plan `d` with the loan of `j` at `n`
 moved by `δ * t`, and no other loan moved. At the node the household pays
@@ -5058,7 +5059,6 @@ goods, whichever shock comes. That is the safe unit of `worthX`, bought or
 sold in a small amount. The goods are PAID at the node and received at the
 child that occurs; no goods are created by the perturbation, which is a
 rival plan of one household at the given price, not a new allocation. -/
-open Classical in
 noncomputable def loanPerturb (d : I → IHist S → ℝ) (j : I) (n : IHist S)
     (δ t : ℝ) : I → IHist S → ℝ :=
   fun i m => if i = j ∧ m = n then d j n + δ * t else d i m
@@ -5106,15 +5106,16 @@ theorem worth_slope_nonpos_of_best {lbar : ℝ} {k : ℕ}
       rcases hp : (itree S).par m with _ | p
       · simp [show ipar m = none from hp]
       · by_cases hpn : p = n
-        · subst hpn
-          simp [loanPerturb, hp, show ipar m = some n from hp]
+        · rw [hpn] at hp
+          rw [hp]
+          simp [loanPerturb, show ipar m = some n from hp]
         · have hpar : ipar m ≠ some n := fun e =>
             hpn (Option.some.inj (hp.symm.trans e))
-          simp [loanPerturb, hp, hpn, hpar]
+          simp [loanPerturb, hpn, hpar]
     unfold cN yF
     rw [he, hbef]
     by_cases hm : m = n
-    · subst hm
+    · rw [hm]
       simp [hparn]
       ring
     · by_cases hpar : ipar m = some n <;> simp [hm, hpar] <;> ring
@@ -5157,18 +5158,17 @@ theorem worth_slope_nonpos_of_best {lbar : ℝ} {k : ℕ}
     have hnode_ev : ∀ᶠ t in 𝓝[>] (0 : ℝ),
         0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n
           - q n * (δ * t) :=
-      (htend_node.eventually (gt_mem_nhds (h.pos j n))).filter_mono
+      (htend_node.eventually (Ioi_mem_nhds (h.pos j n))).filter_mono
         nhdsWithin_le_nhds
     have hchild_ev : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ u : S,
         0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n u)
           + δ * t :=
       eventually_all.mpr fun u =>
-        ((htend_child u).eventually (gt_mem_nhds (h.pos j (ich n u)))).filter_mono
+        ((htend_child u).eventually (Ioi_mem_nhds (h.pos j (ich n u)))).filter_mono
           nhdsWithin_le_nhds
     filter_upwards [hnode_ev, hchild_ev] with t ht htc m
     by_cases hm : m = n
-    · subst hm
-      rw [hmeal_node t]
+    · rw [hm, hmeal_node t]
       exact ht
     · by_cases hpar : ipar m = some n
       · obtain ⟨u, rfl⟩ := ich_of_par hpar
@@ -5288,21 +5288,21 @@ theorem worth_le_of_best {lbar : ℝ} {k : ℕ}
     intro m
     refine ⟨?_, fun hk => ?_⟩
     · by_cases hm : m = n
-      · subst hm
+      · rw [hm]
         have hlim := (h.loans j n).1
         have hqt : 0 ≤ q n * t := mul_nonneg (h.price n).le ht.le
-        simp only [loanPerturb]
-        rw [if_pos ⟨rfl, rfl⟩, mul_add]
+        rw [show loanPerturb d j n 1 t j n = d j n + 1 * t from by
+          simp [loanPerturb], mul_add]
         simp
         linarith
       · simp only [loanPerturb]
-        rw [if_neg (fun hcon => hm hcon.2)]
+        rw [ite_eq_right (fun hcon => hm hcon.2)]
         exact (h.loans j m).1
     · by_cases hm : m = n
-      · subst hm
+      · rw [hm] at hk
         exact absurd hk hkap
       · simp only [loanPerturb]
-        rw [if_neg (fun hcon => hm hcon.2)]
+        rw [ite_eq_right (fun hcon => hm hcon.2)]
         exact (h.loans j m).2 hk
   have hslope := worth_slope_nonpos_of_best hb ho h (δ := 1) (B := 1)
     one_pos hloan
@@ -5328,22 +5328,22 @@ theorem worth_eq_of_best_of_not_at_limit {lbar : ℝ} {k : ℕ}
     intro m
     refine ⟨?_, fun hk => ?_⟩
     · by_cases hm : m = n
-      · subst hm
+      · rw [hm]
         have hqt : q n * t < q n * d j n + s j n := by
           rw [lt_div_iff₀ (h.price n)] at htB
           linarith
-        simp only [loanPerturb]
-        rw [if_pos ⟨rfl, rfl⟩, mul_add]
+        rw [show loanPerturb d j n (-1) t j n = d j n + -1 * t from by
+          simp [loanPerturb], mul_add]
         simp
         linarith
       · simp only [loanPerturb]
-        rw [if_neg (fun hcon => hm hcon.2)]
+        rw [ite_eq_right (fun hcon => hm hcon.2)]
         exact (h.loans j m).1
     · by_cases hm : m = n
-      · subst hm
+      · rw [hm] at hk
         exact absurd hk hkap
       · simp only [loanPerturb]
-        rw [if_neg (fun hcon => hm hcon.2)]
+        rw [ite_eq_right (fun hcon => hm hcon.2)]
         exact (h.loans j m).2 hk
   have hslope := worth_slope_nonpos_of_best hb ho h (δ := -1)
     (B := (q n * d j n + s j n) / q n) hB hloan
@@ -5383,7 +5383,7 @@ Finding such an allocation from primitives alone remains OPEN. -/
 theorem worth_dispersion_of_alloc {lbar : ℝ} {k : ℕ}
     (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (h : AllocX W s c q z a d) {n : IHist S} (hkap : W.kap n ≠ 0)
-    {i j : I} (hi : 0 < d i n) (hj : d j n < 0) (hsi : 0 ≤ s i n) :
+    {i j : I} (hi : 0 < d i n) (_hj : d j n < 0) (hsi : 0 ≤ s i n) :
     worthX W c q z a d i n = q n ∧ worthX W c q z a d j n ≤ q n
       ∧ worthX W c q z a d j n ≤ worthX W c q z a d i n := by
   have hlend : worthX W c q z a d i n = q n :=
@@ -5409,7 +5409,6 @@ theorem price_eq_sup_worth_of_lend [Nonempty I] {lbar : ℝ} {k : ℕ}
     {i : I} (hi : 0 < d i n) (hsi : 0 ≤ s i n) :
     q n = Finset.univ.sup' Finset.univ_nonempty
       (fun j => worthX W c q z a d j n) := by
-  haveI : Nonempty I := ⟨i⟩
   have hlend : worthX W c q z a d i n = q n :=
     worth_eq_of_best_of_not_at_limit hb ho h hkap (by
       have hprod : 0 < q n * d i n := mul_pos (h.price n) hi
@@ -5419,7 +5418,7 @@ theorem price_eq_sup_worth_of_lend [Nonempty I] {lbar : ℝ} {k : ℕ}
       (Finset.mem_univ i)
     rw [hlend] at hle
     exact hle
-  · exact Finset.sup'_le Finset.univ Finset.univ_nonempty
+  · exact Finset.sup'_le Finset.univ_nonempty
       (fun j _ => worth_le_of_best hb ho h hkap)
 
 /-- **Exact necessary conditions for somebody to owe, with worths (PROVED).**
@@ -5493,7 +5492,7 @@ theorem price_eq_sup_worth_sharp_witness :
         (Finset.mem_univ 0)
       rw [hw0 n] at hle
       exact hle
-    · exact Finset.sup'_le Finset.univ Finset.univ_nonempty
+    · exact Finset.sup'_le Finset.univ_nonempty
         (fun j _ => worth_le_of_best hb ho hVote.toAllocX hkap)
 
 end GeneralExistence
