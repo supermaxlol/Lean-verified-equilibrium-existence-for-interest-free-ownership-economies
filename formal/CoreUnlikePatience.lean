@@ -263,9 +263,10 @@ theorem proportion_forces_equal_patience (b : VoteBase W.toVData lbar)
   rw [hratio, hratio] at h1
   have h2 : (0:ℝ) < θ ^ W.σ i := Real.rpow_pos_of_pos hθ _
   have h3 : W.P.β i / W.P.β j = 1 := by
-    have := mul_left_cancel₀ h2.ne' (a := θ ^ W.σ i)
-    rw [mul_one] at this
-    exact this (by rw [h1]; ring)
+    have h4 : θ ^ W.σ i * (W.P.β i / W.P.β j) = θ ^ W.σ i * 1 := by
+      rw [mul_one, ← h1]
+      ring
+    exact mul_left_cancel₀ h2.ne' h4
   exact (div_eq_one_iff_eq (b.reg.β_pos j).ne').1 h3
 
 /-- **The floor cannot be dropped (NEGATIVE, for the margin equations).**
@@ -292,7 +293,8 @@ theorem drift_witness :
     rw [pow_succ, show (-(2:ℝ)) = -((2 : ℕ) : ℝ) by norm_num,
       Real.rpow_neg hx.le, Real.rpow_natCast,
       Real.rpow_neg (mul_pos hx (by norm_num : (0:ℝ) < 5 / 6)).le, Real.rpow_natCast]
-    field_simp [hx.ne'] <;> ring
+    field_simp [hx.ne']
+    ring
   · obtain ⟨t, ht⟩ := pow_unbounded_of_one_lt M (by norm_num : (1:ℝ) < 6 / 5)
     refine ⟨t, ?_⟩
     have e : (6 / 5 : ℝ) ^ t = 1 / (5 / 6) ^ t := by
