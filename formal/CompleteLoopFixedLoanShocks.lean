@@ -1380,6 +1380,7 @@ theorem split_ballot_singleton_of_two_blockers_NEGATIVE {lbar : ℝ} {k : ℕ}
   exact ⟨by rw [← hlower, hupper], hlower⟩
 
 omit [Fintype S] in
+open Classical in
 /-- **What an investment ballot does to income, exactly (PROVED).** At the
 ballot node the owners of claims pay for the change in investment: income
 moves by the household's part of the claims brought in times the fall in
@@ -1405,7 +1406,7 @@ children (PROVED).** -/
 theorem yInv_sub_eq_zero {j : I} {n k : IHist S} {θ : ℝ}
     (hk : k ≠ n) (hpar : (W.full c).tr.par k ≠ some n) :
     yInv (W.full c) plain z a n θ j k - W.y c z j k = 0 := by
-  rw [yInv_sub, if_neg hk, if_neg hpar, add_zero]
+  rw [yInv_sub, ite_eq_right hk, ite_eq_right hpar, add_zero]
 
 omit [Fintype S] in
 /-- **At its own node an investment ballot moves income by the claims part
@@ -1419,8 +1420,9 @@ theorem yInv_sub_at_node (j : I) (n : IHist S) (θ : ℝ) :
     intro h
     have hr : n.1 = n.1 + 1 := (W.full c).tr.rank_par n n h
     omega
-  rw [yInv_sub, if_pos rfl, if_neg hpar, add_zero]
+  rw [yInv_sub, ite_eq_left rfl, ite_eq_right hpar, add_zero]
 
+omit [Fintype S] in
 /-- **NEGATIVE: below the investment share in force, a claims holder gains
 income at the ballot node (PROVED).** Drop only that the ballot does not
 go below the share in force. If investment can still rise at `n`
@@ -1442,7 +1444,7 @@ theorem inv_below_NEGATIVE [Nonempty S] {j : I} {n : IHist S} {θ : ℝ}
   have hdiff : 0 < yInv (W.full c) plain z a n θ j n - W.y c z j n := by
     rw [yInv_sub_at_node]
     unfold iN spN
-    rw [if_pos (inner_full n), if_pos (inner_full n)]
+    rw [ite_eq_left (inner_full n), ite_eq_left (inner_full n)]
     have heq : xN (W.full c) plain z a n j
           * ((baseN (W.full c) z n
               + z n 3 * (topN (W.full c) plain z n - baseN (W.full c) z n))
