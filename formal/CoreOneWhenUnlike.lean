@@ -637,6 +637,15 @@ theorem Pair.more_made (G : Givens W lbar k m0 M cT e) (h : Pair W c z a z' a' m
     rw [← h.split, e1, e3]
     exact mul_le_mul_of_nonneg_left h1 (pos_of_mul_pos_left c2 hY.le).le
 
+/-- The same capital pays the same. -/
+theorem Pair.same_nums (G : Givens W lbar k m0 M cT e) (h : Pair W c z a z' a' m0 M cT) {n : IHist S}
+    (hK : kN (W.full c) plain z n = kN (W.full c) plain z' n) :
+    W.r c z n = W.r c z' n ∧ wgN (W.full c) plain z n = wgN (W.full c) plain z' n := by
+  obtain ⟨j1, k1⟩ := h.more_made G hK.le
+  obtain ⟨j2, k2⟩ := h.swap.more_made G hK.ge
+  rw [hK] at j1 j2
+  exact ⟨mul_right_cancel₀ (h.two.links n).owned.1.ne' (by linarith), le_antisymm k1 k2⟩
+
 omit [Nonempty S] in
 /-- One top on what one person eats. -/
 theorem Givens.eat_top [W.Plain] (G : Givens W lbar k m0 M cT e) (h : Out W c z a m0 M cT) (j : I) (n : IHist S)
@@ -747,16 +756,403 @@ theorem one_outcome_savers [W.Plain] {P : I → Prop} (hP : Savers W.toVData P) 
     rw [d1, d2] at this
     exact mul_left_cancel₀ hx.ne' this
   refine ⟨funext fun j => funext fun n => by rw [b1, b2, hz], hz, fun j n => ?_⟩
-  have k1 := (h.more_made G (hKs n).le).2
-  have k2 := (h.swap.more_made G (hKs n).ge).2
-  have k3 : W.r c z n = W.r c z' n := by
-    have j1 := (h.more_made G (hKs n).le).1
-    have j2 := (h.swap.more_made G (hKs n).ge).1
-    rw [hKs n] at j1 j2
-    exact mul_right_cancel₀ (h.two.links n).owned.1.ne' (by linarith)
+  obtain ⟨k3, k4⟩ := h.same_nums G (hKs n)
   show W.r c z n * ain (W.house c) j (a j) n + W.y c z j n - a j n = W.r c z' n * ain (W.house c) j (a' j) n + W.y c z' j n - a' j n
-  rw [d1, d2, b1, b2, hz, hKs, k3, VInf.Plain.y, VInf.Plain.y, le_antisymm k1 k2]
+  rw [d1, d2, b1, b2, hz, hKs, k3, VInf.Plain.y, VInf.Plain.y, k4]
+
+/-! ### A floor under what a saver eats -/
+
+omit [Nonempty S] in
+/-- **A floor from any other plan (PROVED).** If from `n` on another plan costs at most `X` in the units of `x ^ (1 - σ)`, the plan in force eats
+at `n` at least what `X` allows. -/
+theorem floor_by_plan (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (h : W.VoteEq c z a) {j : I} {n : IHist S}
+    {p : IHist S → ℝ} (hl : Limits (W.house c) j p) (hp : ∀ m, 0 < cN (W.house c) (W.r c z) (W.y c z) j p m)
+    (hout : ∀ m, ¬ Below (itree S) n m → cN (W.house c) (W.r c z) (W.y c z) j p m = eatN W c z a j m) {X : ℝ}
+    (hX : ∀ N, CompleteLoopAmendForever.subsum n N (fun m => odds W j m * cN (W.house c) (W.r c z) (W.y c z) j p m ^ (1 - W.σ j))
+      ≤ odds W j n * X) : eatN W c z a j n ^ (1 - W.σ j) ≤ X := by
+  classical
+  set σ := W.σ j with hσd
+  have hs : 0 < σ - 1 := by linarith [b.σ_gt_one j]
+  have hπ : ∀ m, 0 < odds W j m := fun m => mul_pos (pow_pos (b.reg.β_pos j) _) (ho.pr_pos m)
+  set ca := eatN W c z a j with hca
+  have hcap : ∀ m, 0 < ca m := h.pos j
+  set cp := cN (W.house c) (W.r c z) (W.y c z) j p with hcp
+  have hcr : ∀ x, (σ - 1) * crraUtility σ x = 1 - x ^ (1 - σ) := fun x => by
+    unfold crraUtility
+    rw [← neg_div_neg_eq, neg_sub, neg_sub, mul_div_cancel₀ _ hs.ne']
+  have hval : ∀ q, (∀ m, 0 < cN (W.house c) (W.r c z) (W.y c z) j q m) → ∀ N,
+      valN (W.at c z (W.y c z)) 0 j q N = dsum N fun m => odds W j m
+        * crraUtility σ (cN (W.house c) (W.r c z) (W.y c z) j q m) := fun q hq N => dsum_congr fun m _ => by
+    show odds W j m * crraE σ (cN (W.house c) (W.r c z) (W.y c z) j q m) = _
+    rw [crraE_eq (hq m)]
+  refine le_of_forall_pos_le_add fun ε hε => ?_
+  obtain ⟨N, h1, h2⟩ := ((h.best j p hl hp (ε * odds W j n / (σ - 1))
+    (div_pos (mul_pos hε (hπ n)) hs)).and (eventually_gt_atTop n.1)).exists
+  rw [hval p hp, hval (a j) hcap] at h1
+  have h1 : dsum N (fun m => odds W j m * crraUtility σ (cp m))
+      ≤ dsum N (fun m => odds W j m * crraUtility σ (ca m)) + ε * odds W j n / (σ - 1) := h1
+  have h3 : dsum N (fun m => if m = n then odds W j n * ca n ^ (1 - σ) else 0)
+      ≤ dsum N (fun m => if Below (itree S) n m then odds W j m * cp m ^ (1 - σ) else 0)
+        + (σ - 1) * (dsum N (fun m => odds W j m * crraUtility σ (cp m)) - dsum N fun m => odds W j m * crraUtility σ (ca m)) := by
+    have e : (σ - 1) * (dsum N (fun m => odds W j m * crraUtility σ (cp m)) - dsum N fun m => odds W j m * crraUtility σ (ca m))
+        = dsum N fun m => odds W j m * (ca m ^ (1 - σ) - cp m ^ (1 - σ)) := by
+      unfold dsum
+      rw [← sum_sub_distrib, mul_sum]
+      refine sum_congr rfl fun t _ => ?_
+      rw [← sum_sub_distrib, mul_sum]
+      refine sum_congr rfl fun v _ => ?_
+      have e1 := hcr (cp ⟨t, v⟩)
+      have e2 := hcr (ca ⟨t, v⟩)
+      calc _ = odds W j ⟨t, v⟩ * ((σ - 1) * crraUtility σ (cp ⟨t, v⟩) - (σ - 1) * crraUtility σ (ca ⟨t, v⟩)) := by ring
+        _ = _ := by rw [e1, e2]; ring
+    rw [e]
+    unfold dsum
+    rw [← sum_add_distrib]
+    refine sum_le_sum fun t _ => ?_
+    rw [← sum_add_distrib]
+    refine sum_le_sum fun v _ => ?_
+    set m : IHist S := ⟨t, v⟩
+    dsimp only
+    have h6 := mul_pos (hπ m) (Real.rpow_pos_of_pos (hcap m) (1 - σ))
+    by_cases hb : Below (itree S) n m
+    · rw [ite_eq_left hb]
+      split_ifs with hmn
+      · rw [← hmn]; linarith
+      · linarith
+    · have hmn : m ≠ n := fun h => hb (h ▸ .refl)
+      rw [ite_eq_right hb, ite_eq_right hmn, hout m hb]; simp [hca]
+  have e : dsum N (fun m => if m = n then odds W j n * ca n ^ (1 - σ) else 0) = odds W j n * ca n ^ (1 - σ) := by
+    rw [dsum_at h2 _ fun m hm => ite_eq_right hm, ite_eq_left rfl]
+  rw [e] at h3
+  have h4 := hX N
+  unfold CompleteLoopAmendForever.subsum at h4
+  have h5 : (σ - 1) * (dsum N (fun m => odds W j m * crraUtility σ (cp m)) - dsum N fun m => odds W j m * crraUtility σ (ca m))
+      ≤ ε * odds W j n := by
+    have h10 : dsum N (fun m => odds W j m * crraUtility σ (cp m)) - dsum N (fun m => odds W j m * crraUtility σ (ca m))
+        ≤ ε * odds W j n / (σ - 1) := by linarith [h1]
+    have h11 := mul_le_mul_of_nonneg_left h10 hs.le
+    rwa [mul_div_cancel₀ _ hs.ne'] at h11
+  refine le_of_mul_le_mul_left ?_ (hπ n)
+  linarith
+
+omit [Fintype S] [Nonempty S] in
+theorem below_up {n m i : IHist S} (h : Below (itree S) n m) (hne : m ≠ n) (hi : ipar m = some i) : Below (itree S) n i := by
+  cases h with
+  | refl => exact absurd rfl hne
+  | step h1 h2 => rw [show ipar m = some _ from h2] at hi; cases hi; exact h1
+
+omit [Nonempty S] in
+/-- **An owner who never works eats at least a fixed part of what it holds (PROVED)**, in every outcome, when `β (1 - δ) ^ (1 - σ) < 1`. Otherwise it
+would do better to eat a small part of its claims at each date, whatever comes, closures included. -/
+theorem owner_floor [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) {j : I}
+    (hj : W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) : ∃ g > 0, ∀ {z : Plan (IHist S)} {a : I → IHist S → ℝ}, W.VoteEq c z a →
+      (∀ n, 1 - W.P.δ ≤ W.r c z n) → (∀ n, 0 ≤ W.y c z j n) → (∀ n, 0 < ain (W.house c) j (a j) n) → ∀ n,
+      g * ain (W.house c) j (a j) n ≤ eatN W c z a j n := by
+  classical
+  set σ := W.σ j with hσd
+  set β := W.P.β j with hβd
+  set d := 1 - W.P.δ with hdd
+  have hσ1 : 1 < σ := b.σ_gt_one j
+  have hβ : 0 < β := b.reg.β_pos j
+  have hd : 0 < d := by linarith [b.δ_lt_one]
+  -- a part small enough
+  obtain ⟨s, hs0, hsd, hθ⟩ : ∃ s, 0 < s ∧ s < d ∧ β * s ^ (1 - σ) < 1 := by
+    have hc : ContinuousAt (fun s : ℝ => β * s ^ (1 - σ)) d :=
+      continuousAt_const.mul (Real.continuousAt_rpow_const _ _ (Or.inl hd.ne'))
+    have h1 : ∀ᶠ s in 𝓝[<] d, β * s ^ (1 - σ) < 1 := nhdsWithin_le_nhds (hc.eventually_lt_const hj)
+    obtain ⟨s, h2, h3, h4⟩ := (h1.and ((eventually_gt_nhds hd).filter_mono nhdsWithin_le_nhds |>.and self_mem_nhdsWithin)).exists
+    exact ⟨s, h3, h4, h2⟩
+  set θ := β * s ^ (1 - σ) with hθd
+  have hθ0 : 0 < θ := mul_pos hβ (Real.rpow_pos_of_pos hs0 _)
+  have h1θ : 0 < 1 - θ := by linarith
+  refine ⟨(d - s) * (1 - θ) ^ (1 / (σ - 1)), mul_pos (by linarith) (Real.rpow_pos_of_pos h1θ _), fun {z a} h hr hy hx n => ?_⟩
+  set A := ain (W.house c) j (a j) n with hA
+  have hA0 : 0 < A := hx n
+  set p : IHist S → ℝ := fun m => if Below (itree S) n m then s ^ (m.1 - n.1 + 1) * A else a j m with hp
+  have hrank : ∀ {m}, Below (itree S) n m → n.1 ≤ m.1 := fun {m} hm =>
+    (CompleteLoopAmendForever.below_rank hm).elim (fun e => by rw [e]) le_of_lt
+  have hin : ∀ {m}, Below (itree S) n m → ain (W.house c) j p m = s ^ (m.1 - n.1) * A := fun {m} hm => by
+    by_cases hne : m = n
+    · subst hne
+      rw [Nat.sub_self, pow_zero, one_mul, hA]
+      unfold ain
+      rcases h0 : ipar m with _ | i
+      · rw [show (W.house c).tr.par m = none from h0]
+      · rw [show (W.house c).tr.par m = some i from h0]
+        refine ite_eq_right fun hb => ?_
+        have h1 := hrank hb
+        have h2 : m.1 = i.1 + 1 := (itree S).rank_par _ _ h0
+        omega
+    · rcases h0 : ipar m with _ | i
+      · exfalso
+        cases hm with
+        | refl => exact hne rfl
+        | step h1 h2 => rw [show ipar m = some _ from h2] at h0; cases h0
+      · have h1 := below_up hm hne h0
+        have h2 : m.1 = i.1 + 1 := (itree S).rank_par _ _ h0
+        unfold ain
+        rw [show (W.house c).tr.par m = some i from h0]
+        show (if Below (itree S) n i then _ else _) = _
+        rw [ite_eq_left h1, h2, Nat.succ_sub (hrank h1)]
+  have hout : ∀ {m}, ¬ Below (itree S) n m → ain (W.house c) j p m = ain (W.house c) j (a j) m := fun {m} hb => by
+    unfold ain
+    rcases hm : (W.house c).tr.par m with _ | i
+    · rfl
+    · exact ite_eq_right fun hi => hb (hi.step hm)
+  have hcin : ∀ {m}, Below (itree S) n m → s ^ (m.1 - n.1) * ((d - s) * A) ≤ cN (W.house c) (W.r c z) (W.y c z) j p m := fun {m} hm => by
+    have e : p m = s ^ (m.1 - n.1 + 1) * A := ite_eq_left hm
+    show _ ≤ W.r c z m * ain (W.house c) j p m + W.y c z j m - p m
+    rw [e, hin hm, pow_succ]
+    have := mul_le_mul_of_nonneg_right (hr m) (mul_pos (pow_pos hs0 (m.1 - n.1)) hA0).le
+    linarith [hy m]
+  have hpos : ∀ m : IHist S, 0 < s ^ (m.1 - n.1) * ((d - s) * A) := fun m => mul_pos (pow_pos hs0 _) (mul_pos (by linarith) hA0)
+  have hcout : ∀ m, ¬ Below (itree S) n m → cN (W.house c) (W.r c z) (W.y c z) j p m = eatN W c z a j m := fun m hb => by
+    show W.r c z m * ain (W.house c) j p m + W.y c z j m - p m = W.r c z m * ain (W.house c) j (a j) m + W.y c z j m - a j m
+    rw [hout hb, show p m = a j m from ite_eq_right hb]
+  have key := floor_by_plan b ho h (j := j) (n := n) (p := p) (X := ((d - s) * A) ^ (1 - σ) / (1 - θ))
+    (fun m => by
+      by_cases hb : Below (itree S) n m
+      · rw [show p m = s ^ (m.1 - n.1 + 1) * A from ite_eq_left hb, hin hb]
+        refine ⟨(mul_pos (pow_pos hs0 _) hA0).le, fun _ => ?_⟩
+        rw [pow_succ]
+        have := mul_le_mul_of_nonneg_right hsd.le (mul_pos (pow_pos hs0 (m.1 - n.1)) hA0).le
+        show _ ≤ d * _
+        linarith
+      · rw [show p m = a j m from ite_eq_right hb, hout hb]; exact h.limits j m)
+    (fun m => by
+      by_cases hb : Below (itree S) n m
+      · exact (hpos m).trans_le (hcin hb)
+      · rw [hcout m hb]; exact h.pos j m) hcout
+    (fun N => by
+      have h1 := subsum_sharp (chance_of ho) hθ n N
+      have h2 : 0 ≤ θ ^ max N n.1 * W.pr n / (1 - θ) := div_nonneg (mul_nonneg (pow_nonneg hθ0.le _) (ho.pr_pos n).le) h1θ.le
+      set L := ((d - s) * A) ^ (1 - σ) with hL
+      have hL0 : 0 < L := Real.rpow_pos_of_pos (mul_pos (by linarith) hA0) _
+      set t := s ^ (1 - σ) with ht
+      have ht0 : 0 < t := Real.rpow_pos_of_pos hs0 _
+      have et : ∀ i : ℕ, θ ^ i = β ^ i * t ^ i := fun i => mul_pow _ _ _
+      have h3 : CompleteLoopAmendForever.subsum n N (fun m => odds W j m * cN (W.house c) (W.r c z) (W.y c z) j p m ^ (1 - σ))
+          ≤ L / t ^ n.1 * CompleteLoopAmendForever.subsum n N fun m => θ ^ m.1 * W.pr m := by
+        unfold CompleteLoopAmendForever.subsum
+        rw [← dsum_cmul]
+        refine dsum_mono' (fun m => ?_) N
+        by_cases hb : Below (itree S) n m
+        · rw [ite_eq_left hb, ite_eq_left hb]
+          have h4 := Real.rpow_le_rpow_of_nonpos (hpos m) (hcin hb) (by linarith : 1 - σ ≤ 0)
+          have h5 : (s ^ (m.1 - n.1) * ((d - s) * A)) ^ (1 - σ) = t ^ m.1 / t ^ n.1 * L := by
+            rw [Real.mul_rpow (pow_nonneg hs0.le _) (mul_pos (by linarith) hA0).le, ← Real.rpow_natCast, ← Real.rpow_mul hs0.le,
+              mul_comm ((m.1 - n.1 : ℕ) : ℝ), Real.rpow_mul hs0.le, Real.rpow_natCast, ← ht, pow_sub₀ _ ht0.ne' (hrank hb),
+              ← div_eq_mul_inv]
+          rw [h5] at h4
+          have h6 := mul_le_mul_of_nonneg_left h4 (mul_pos (pow_pos hβ m.1) (ho.pr_pos m)).le
+          refine h6.trans (le_of_eq ?_)
+          dsimp only
+          rw [et]; ring
+        · rw [ite_eq_right hb, ite_eq_right hb, mul_zero]
+      refine h3.trans ((mul_le_mul_of_nonneg_left (show _ ≤ θ ^ n.1 * W.pr n / (1 - θ) by linarith)
+        (div_pos hL0 (pow_pos ht0 _)).le).trans (le_of_eq ?_))
+      unfold odds
+      have := (pow_pos ht0 n.1).ne'
+      rw [et]
+      field_simp
+      exact mul_comm _ _)
+  by_contra hlt
+  push Not at hlt
+  have h5 := Real.rpow_lt_rpow_of_neg (h.pos j n) hlt (by linarith : 1 - σ < 0)
+  have e1 : (d - s) * (1 - θ) ^ (1 / (σ - 1)) * A = ((d - s) * A) * (1 - θ) ^ (1 / (σ - 1)) := by ring
+  rw [e1, Real.mul_rpow (mul_pos (by linarith) hA0).le (Real.rpow_nonneg h1θ.le _), ← Real.rpow_mul h1θ.le,
+    show 1 / (σ - 1) * (1 - σ) = -1 by have : σ - 1 ≠ 0 := by linarith
+                                       field_simp; ring, Real.rpow_neg_one, ← div_eq_mul_inv] at h5
+  exact absurd key (not_le.2 h5)
+
+omit [Nonempty S] in
+/-- **One floor for a saver (PROVED)**, in every outcome in the band. -/
+theorem saver_floor [W.Plain] {P : I → Prop} (hP : Savers W.toVData P) (G : Givens W lbar k m0 M cT e) {i : I} (hi : P i)
+    (hs : 0 < W.ℓ i ∨ W.P.β i * (1 - W.P.δ) ^ (1 - W.σ i) < 1) (h : Out W c z a m0 M cT)
+    (hidle : ∀ j, ¬ P j → ∀ n, a j n = 0) : ∃ fl > 0, ∀ n, fl ≤ eatN W c z a i n := by
+  have hr : ∀ n, 1 - W.P.δ ≤ W.r c z n := fun n => CompleteLoopGroupExit.return_left G.base (h.links n)
+  rcases hs with hs | hs
+  · obtain ⟨yl, hyl, hyl'⟩ := CompleteLoopAmendForever.income_floor G.base G.ok G.m0_pos G.cT_pos
+      h.votes.split_mem (fun n => (h.band n).1) h.cap i hs (c := c)
+    exact ⟨_, mul_pos hyl (Real.rpow_pos_of_pos (by linarith [G.base.β_lt_one i] : 0 < 1 - W.P.β i) (1 / (W.σ i - 1))),
+      even_floor G.base G.ok h.votes (fun n => (by linarith [G.base.δ_lt_one] : (0 : ℝ) ≤ 1 - W.P.δ).trans (hr n)) hyl hyl'⟩
+  · obtain ⟨g, hg, hg'⟩ := owner_floor G.base G.ok hs
+    have hx := hP.own i hi
+    have d := bring_all hP G.base G.ok h.votes hidle i
+    refine ⟨g * (W.x0 i * m0), mul_pos hg (mul_pos hx G.m0_pos), fun n => ?_⟩
+    refine le_trans ?_ (hg' h.votes hr (fun n => ?_) (fun n => ?_) n)
+    · rw [d]; exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (G.K_in h n).1 hx.le) hg.le
+    · rw [VInf.Plain.y]; exact mul_nonneg (G.base.ℓ_nonneg i) (h.links n).covers.2.le
+    · rw [d]; exact mul_pos hx (h.links n).owned.1
+
+/-- **Owners and impatient workers have one outcome (PROVED).** The conditions are on the givens. The savers start with all claims, in proportion among
+themselves. Everybody else works, starts with nothing, and is too impatient to save: patience, times the highest return in the band, times
+(highest pay over lowest pay) to the power of their own curvature, is below one. Workers may differ from the owners and from each other in patience, curvature and
+labour. Shocks are real and financing may shut. Then two outcomes in the band, with the same split and the same path of compute, have
+the same claims, the same capital, and the same eaten by everybody, at every node. -/
+theorem one_outcome_owners_workers [W.Plain] {P : I → Prop} (hP : Savers W.toVData P) (G : Givens W lbar k m0 M cT e)
+    (hs : ∀ i, P i → 0 < W.ℓ i ∨ W.P.β i * (1 - W.P.δ) ^ (1 - W.σ i) < 1)
+    (hw : ∀ j, ¬ P j → W.P.β j * ((W.prod.α + W.prod.γ) * W.prod.top M / m0 + 1)
+      * (W.prod.ω * W.prod.top M / ((W.prod.ω - (1 - W.tlo) * lbar) * W.prod.Y cT m0)) ^ W.σ j < 1)
+    (h : Pair W c z a z' a' m0 M cT) :
+    a = a' ∧ (∀ n, z n 0 = z' n 0) ∧ (∀ j n, eatN W c z a j n = eatN W c z' a' j n) ∧ ∀ j, ¬ P j → ∀ n, a j n = 0 := by
+  have hi : ∀ j, ¬ P j → ∀ n, a j n = 0 := fun j hj => G.workers_never_save h.one (hP.rest j hj) (hw j hj)
+  have hi' : ∀ j, ¬ P j → ∀ n, a' j n = 0 := fun j hj => G.workers_never_save h.two (hP.rest j hj) (hw j hj)
+  obtain ⟨i, hPi⟩ : ∃ i, P i := by
+    by_contra hno
+    push Not at hno
+    have := G.base.x0_sum
+    rw [sum_eq_zero fun j _ => hP.rest j (hno j)] at this
+    exact zero_ne_one this
+  obtain ⟨f1, p1, q1⟩ := saver_floor hP G hPi (hs i hPi) h.one hi
+  obtain ⟨f2, p2, q2⟩ := saver_floor hP G hPi (hs i hPi) h.two hi'
+  obtain ⟨r1, r2, r3⟩ := one_outcome_savers hP G h hi hi' hPi (lt_min p1 p2) (fun n => (min_le_left _ _).trans (q1 n))
+    fun n => (min_le_right _ _).trans (q2 n)
+  exact ⟨r1, r2, r3, hi⟩
 
 end Economy
+
+/-! ## Any division of claims and labour, in a certain future -/
+
+section Certain
+
+variable {W : VInf Unit I κ J} {lbar c m0 M cT e : ℝ} {k : ℕ} {z z' : Plan (IHist Unit)} {a a' : I → IHist Unit → ℝ}
+
+/-- What everybody eats together. -/
+theorem together [W.Plain] (G : Givens W lbar k m0 M cT e) (h : Out W c z a m0 M cT) (n : IHist Unit) :
+    ∑ j, eatN W c z a j n = W.r c z n * kN (W.full c) plain z n + wgN (W.full c) plain z n - z n 0 := by
+  have h1 : ∑ j, ain (W.house c) j (a j) n = kN (W.full c) plain z n := CoreReads.ain_sum G.base h.votes.clear n
+  have h2 : ∀ j, eatN W c z a j n = W.r c z n * ain (W.house c) j (a j) n + W.ℓ j * wgN (W.full c) plain z n - a j n := fun j => by
+    rw [← VInf.Plain.y]; rfl
+  simp only [h2]
+  rw [sum_sub_distrib, sum_add_distrib, ← mul_sum, ← sum_mul, h1, G.base.ℓ_sum, one_mul, ← h.votes.clear]
+
+/-- **When nobody runs out of claims, everybody together saves like one person (PROVED).** -/
+theorem side_of_all [W.Plain] (G : Givens W lbar k m0 M cT e) (h : Out W c z a m0 M cT) (hk : ∀ n, W.kap n = 1)
+    (hβ : ∀ i j, W.P.β i = W.P.β j) (hσ : ∀ i j, W.σ i = W.σ j) (ha : ∀ j n, 0 < a j n) (i : I) :
+    ∃ fl > 0, ∀ f, f ≤ fl → Side (W.σ i) (W.P.β i) f (((W.prod.α + W.prod.γ) * W.prod.top M / m0 + 1) * M + W.prod.ω * W.prod.top M)
+      (1 - W.P.δ) 0 (fun _ => 0) (fun _ => False) W.pr (kN (W.full c) plain z) (fun n => z n 0) (fun n => ∑ j, eatN W c z a j n)
+      (fun _ => 1) (fun n => W.r c z n - (1 - W.P.δ)) := by
+  have hr : ∀ n, 1 - W.P.δ ≤ W.r c z n := fun n => CompleteLoopGroupExit.return_left G.base (h.links n)
+  obtain ⟨w, hw⟩ : ∃ j, 0 < W.ℓ j := by
+    by_contra hno
+    push Not at hno
+    have h1 := G.base.ℓ_sum
+    have h2 := sum_nonpos fun j (_ : j ∈ univ) => hno j
+    linarith
+  obtain ⟨yl, hyl, hyl'⟩ := CompleteLoopAmendForever.income_floor G.base G.ok G.m0_pos G.cT_pos
+    h.votes.split_mem (fun n => (h.band n).1) h.cap w hw (c := c)
+  have hfl := even_floor G.base G.ok h.votes (fun n => (by linarith [G.base.δ_lt_one] : (0 : ℝ) ≤ 1 - W.P.δ).trans (hr n)) hyl hyl'
+  refine ⟨_, mul_pos hyl (Real.rpow_pos_of_pos (by linarith [G.base.β_lt_one w] : 0 < 1 - W.P.β w) (1 / (W.σ w - 1))), fun f hf => ?_⟩
+  have su : ∀ f : Unit → ℝ, ∑ s, f s = f () := fun f => Fintype.sum_unique f
+  have hσ0 : 0 < W.σ i := by linarith [G.base.σ_gt_one i]
+  have hcp : ∀ j n, 0 < eatN W c z a j n := fun j n => h.votes.pos j n
+  -- each person's marginal condition, and so one growth for all
+  have eu : ∀ j n, eatN W c z a j n ^ (-W.σ i)
+      = W.P.β i * W.r c z (ich n ()) * eatN W c z a j (ich n ()) ^ (-W.σ i) := fun j n => by
+    have h0 : ∀ m, claimPrice W c z a k j m = 1 := fun m =>
+      (claim_fix G.ok j m).2 fun hF => zero_ne_one (hF.1.symm.trans (hk m))
+    have h1 := wt_mean G.ok h.votes j (claimPrice W c z a k j) n
+    rw [← (price_is_mean G.base G.ok h.votes (ha j) n).1, h0] at h1
+    unfold wt paysAt at h1
+    rw [su, h0, hβ j i, hσ j i,
+      show (ich n ()).1 = n.1 + 1 from rfl, pow_succ] at h1
+    have hp := G.ok.pr_sum n
+    rw [su] at hp
+    rw [hp] at h1
+    refine mul_left_cancel₀ (mul_pos (pow_pos (G.base.reg.β_pos i) n.1) (G.ok.pr_pos n)).ne' ?_
+    linarith
+  have hR : ∀ n, 0 < W.P.β i * W.r c z n := fun n =>
+    mul_pos (G.base.reg.β_pos i) ((by linarith [G.base.δ_lt_one] : (0 : ℝ) < 1 - W.P.δ).trans_le (hr n))
+  have gr : ∀ j n, eatN W c z a j (ich n ()) = (W.P.β i * W.r c z (ich n ())) ^ (1 / W.σ i) * eatN W c z a j n := fun j n => by
+    have h1 : (eatN W c z a j n ^ (-W.σ i)) ^ (-(1 / W.σ i)) = (W.P.β i * W.r c z (ich n ()) * eatN W c z a j (ich n ()) ^ (-W.σ i)) ^ (-(1 / W.σ i)) :=
+      congrArg (fun x : ℝ => x ^ (-(1 / W.σ i))) (eu j n)
+    have e1 : -W.σ i * -(1 / W.σ i) = 1 := by field_simp
+    rw [Real.mul_rpow (hR _).le (Real.rpow_nonneg (hcp _ _).le _), ← Real.rpow_mul (hcp _ _).le, ← Real.rpow_mul (hcp _ _).le,
+      e1, Real.rpow_one, Real.rpow_one, Real.rpow_neg (hR _).le] at h1
+    rw [h1, ← mul_assoc, mul_inv_cancel₀ (Real.rpow_pos_of_pos (hR _) _).ne', one_mul]
+  have hT : ∀ n, 0 < ∑ j, eatN W c z a j n := fun n => sum_pos (fun j _ => hcp j n) ⟨i, mem_univ i⟩
+  exact
+    { next := fun n s => by rw [kN_ich]
+      eat := fun n => by
+        refine ⟨hf.trans ((hfl n).trans (single_le_sum (f := fun j => eatN W c z a j n) (fun j _ => (hcp j n).le) (mem_univ w))), ?_⟩
+        rw [together G h n]
+        have h2 := G.ret_le h n
+        have h3 := (G.wage_in h n).2
+        have h4 := G.m0_pos.trans_le (h.band n).1
+        have h5 := mul_le_mul h2.2 (G.K_in h n).2 (h.links n).owned.1.le G.top_ret.2.1.le
+        linarith
+      price := fun _ => le_rfl
+      pay := G.pay_pos h
+      euler := fun n => by
+        rw [su]
+        have hp := G.ok.pr_sum n
+        rw [su] at hp
+        have h1 : ∑ j, eatN W c z a j (ich n ()) = (W.P.β i * W.r c z (ich n ())) ^ (1 / W.σ i) * ∑ j, eatN W c z a j n := by
+          rw [mul_sum]; exact sum_congr rfl fun j _ => gr j n
+        have e1 : 1 / W.σ i * -W.σ i = -1 := by field_simp
+        rw [hp, h1, Real.mul_rpow (Real.rpow_nonneg (hR _).le _) (hT n).le, ← Real.rpow_mul (hR _).le, e1, Real.rpow_neg_one]
+        have := (hR (ich n ())).ne'
+        have hb := (G.base.reg.β_pos i).ne'
+        have hrr : W.r c z (ich n ()) ≠ 0 := fun h0 => this (by rw [h0, mul_zero])
+        field_simp
+        ring
+      full := fun n hn => absurd rfl hn
+      keep := fun n hn => hn.elim }
+
+/-- **One outcome among those in which nobody runs out of claims (PROVED).** A certain future with financing open. Everybody has one patience and one curvature. Claims
+and labour are divided in any way. Take two outcomes in the band, with the same split and the same path of compute, and **in both** let everybody hold
+some claims at every date. Then they are the same. An outcome in which somebody reaches zero is not ruled out here. -/
+theorem one_outcome_any_division [W.Plain] (G : Givens W lbar k m0 M cT e) (hk : ∀ n, W.kap n = 1)
+    (hβ : ∀ i j, W.P.β i = W.P.β j) (hσ : ∀ i j, W.σ i = W.σ j) (h : Pair W c z a z' a' m0 M cT)
+    (ha : ∀ j n, 0 < a j n) (ha' : ∀ j n, 0 < a' j n) :
+    a = a' ∧ (∀ n, z n 0 = z' n 0) ∧ ∀ j n, eatN W c z a j n = eatN W c z' a' j n := by
+  obtain ⟨i⟩ : Nonempty I := by
+    by_contra hno
+    have := not_nonempty_iff.1 hno
+    have h1 := G.base.ℓ_sum
+    rw [Fintype.sum_empty] at h1
+    exact zero_ne_one h1
+  obtain ⟨-, -, hf⟩ := G.top_ret
+  obtain ⟨f1, p1, q1⟩ := side_of_all G h.one hk hβ hσ ha i
+  obtain ⟨f2, p2, q2⟩ := side_of_all G h.two hk hβ hσ ha' i
+  have gap : ∀ {z z' : Plan (IHist Unit)} {a a' : I → IHist Unit → ℝ}, Pair W c z a z' a' m0 M cT →
+      Gap (fall W lbar m0 M cT e) (1 - W.P.δ) (kN (W.full c) plain z) (fun n => z n 0) (fun n => ∑ j, eatN W c z a j n)
+        (fun n => W.r c z n - (1 - W.P.δ)) (kN (W.full c) plain z') (fun n => z' n 0) (fun n => ∑ j, eatN W c z' a' j n)
+        (fun n => W.r c z' n - (1 - W.P.δ)) := fun {z z' a a'} h => by
+    have hd0 : 0 < 1 - W.P.δ := by linarith [G.base.δ_lt_one]
+    refine ⟨fun n hK => ?_, fun n hK => ?_⟩
+    · obtain ⟨k1, k2⟩ := h.more_made G hK
+      rw [together G h.one, together G h.two]
+      linarith
+    · have k1 := h.ret_falls G hK
+      have k2 := mul_nonneg (mul_nonneg hf.le (sub_nonneg.2 hK)) hd0.le
+      constructor
+      · linarith
+      · simp only [sub_add_cancel]; exact k1
+  have key := one_path (by linarith [G.base.σ_gt_one i]) (G.base.reg.β_pos i) (by linarith [G.base.δ_lt_one])
+    (by linarith [G.base.δ_pos]) hf (lt_min p1 p2) (fun _ => le_rfl) (fun _ _ hs => hs.elim) G.ok.pr_pos
+    (q1 _ (min_le_left _ _)) (q2 _ (min_le_right _ _)) (gap h) (gap h.swap)
+    (fun n hn => by rw [CoreReads.kN_root hn, CoreReads.kN_root hn])
+  have hz : ∀ n, z n 0 = z' n 0 := fun n => (key n).2.1
+  have hr : W.r c z' = W.r c z := funext fun n => ((h.same_nums G (key n).1).1).symm
+  have hy : W.y c z' = W.y c z := funext fun j => funext fun n => by
+    rw [VInf.Plain.y, VInf.Plain.y, (h.same_nums G (key n).1).2]
+  have hv := h.two.votes
+  have haa : a = a' := funext fun j => by
+    have h1 := G.base.σ_gt_one j
+    have p2 := hv.pos j
+    have p3 := hv.best j
+    unfold VInf.at at p3
+    rw [hr, hy] at p2 p3
+    exact CompleteLoopPlanUnique.plan_unique (E := W.house c) (σ := W.σ j) (by linarith) (by linarith) (j := j)
+      (r := W.r c z) (y := W.y c z) rfl
+      (fun n => mul_pos (pow_pos (G.base.reg.β_pos j) _) (G.ok.pr_pos n)) (h.one.votes.limits j) (hv.limits j)
+      (h.one.votes.pos j) p2 (h.one.votes.best j) p3
+  refine ⟨haa, hz, fun j n => ?_⟩
+  unfold eatN
+  rw [hr, hy, haa]
+
+end Certain
 
 end CoreOneWhenUnlike
