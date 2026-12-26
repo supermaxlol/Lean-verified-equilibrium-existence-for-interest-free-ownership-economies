@@ -1214,8 +1214,8 @@ theorem tail_ordered [W.Plain] (G : Givens W lbar k m0 M cT e)
   obtain ⟨f1, p1, q1⟩ := tail_side G h.one hk h2 hij hℓi hout
   obtain ⟨f2, p2, q2⟩ := tail_side G h.two hk h2 hij hℓi hout'
   obtain ⟨-, -, hf⟩ := G.top_ret
-  have hside := q1 _ (min_le_left _ _)
-  have hside' := q2 _ (min_le_right _ _)
+  have hside := q1 (min f1 f2) (min_le_left _ _)
+  have hside' := q2 (min f1 f2) (min_le_right _ _)
   have hgap := tail_gap G h h2 hij hout hout'
   have hgap' := tail_gap G h.swap h2 hij hout' hout
   have hA : ∀ s, z (at' (T + s)) 0 ≤ z' (at' (T + s)) 0 →
