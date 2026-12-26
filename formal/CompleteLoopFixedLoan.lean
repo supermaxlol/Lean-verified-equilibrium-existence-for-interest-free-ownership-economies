@@ -633,7 +633,278 @@ theorem price_supports [Nonempty S] [DecidableEq S] (hb : VoteBase W.toVData lba
             omega)]
         ring }
 
+/-- Pay for work is above one floor per unit of labour, at every node. -/
+theorem pay_low (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hzB : z ∈ ZBox (W.full c) M ch)
+    (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) : ∃ wl, 0 < wl ∧ ∀ j n, W.lq * W.ℓ j * wl ≤ W.y c z j n := by
+  obtain ⟨wl, hwl, hwX⟩ := wage_floor hfull
+  have hnp := (nums_hold_plain (V := W.full c) (ψ := fun _ => m0) (M := M) (z := z) fun n _ => hband n).1
+  refine ⟨wl, hwl, fun j n => ?_⟩
+  have h1 := wage_low hfull hzB n
+  have h2 : (W.full c).lab j n * wgN (W.full c) (hold (fun _ => m0) M) z n = W.y c z j n := by
+    show (nums (W.full c) (hold (fun _ => m0) M) z).2 j n = _
+    rw [hnp]; rfl
+  rw [← h2]
+  refine mul_le_mul (W.keep.lab_low j n) ?_ hwl.le (lab_nonneg hfull j n)
+  have h3 := hwX n
+  linarith [hwl]
+
+theorem worth_pos [Nonempty S] (hb : VoteBase W.toVData lbar) (h : InfOK W lbar k)
+    (hpos : ∀ j n, 0 < cN (W.house c) (W.r c z) (W.y c z) j (a j) n) (j : I) (n : IHist S) :
+    0 < worth W c z a j n := by
+  have hmu : ∀ n, 0 < mu (W.full c) plain z a j n := fun n =>
+    mul_pos (mul_pos (pow_pos (hb.reg.β_pos j) _) (h.pr_pos n)) (Real.rpow_pos_of_pos (hpos j n) _)
+  exact div_pos (sum_pos (fun t _ => hmu _) univ_nonempty) (hmu n)
+
 end Price
+
+/-- **Every equilibrium of the core has a fixed interest at which nobody lends (PROVED).** The price of
+a safe unit is what it is worth to the household that values it most. At that price, with nobody
+allowed to owe, the equilibrium stays one when people may also lend. The band comes from the data
+alone, and every economy has an equilibrium in it. -/
+theorem priced_core [Nonempty I] {D : VData I κ J} {lbar : ℝ} (hb : VoteBase D lbar) (k : ℕ)
+    (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) :
+    ∃ m0 M cT ch, 0 < m0 ∧ 0 < cT ∧
+      ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J), W.toVData = D →
+      InfOK W lbar k → (∃ z a, W.VoteEq cT z a ∧ InBand m0 M cT ch z) ∧
+        ∀ z a, W.VoteEq cT z a → InBand m0 M cT ch z → ∃ q : IHist S → ℝ,
+          (∀ j n, worth W cT z a j n ≤ q n) ∧ (∀ n, ∃ j, worth W cT z a j n = q n) ∧
+          VoteEqX W (fun _ _ => 0) cT q z a (fun _ _ => 0) := by
+  obtain ⟨m0, M, cT, ch, ε, h1, h2, h3, h4, h5, H⟩ := small_limit_data.{u} hb k hj
+  refine ⟨m0, M, cT, ch, h1, h4, fun S _ _ _ W hW h => ?_⟩
+  obtain ⟨hfull, H2⟩ := H S W hW h
+  subst hW
+  refine ⟨?_, fun z a hv hin => ?_⟩
+  · obtain ⟨-, z, a, hv, hband, hzB⟩ := H2 (fun _ _ => 0)
+      { lims := ⟨fun _ _ => le_rfl, fun j n _ _ => by
+          have : bef (itree S) (fun _ _ => (0 : ℝ)) j n = 0 := by
+            unfold bef; rcases (itree S).par n with _ | m <;> rfl
+          rw [this, mul_zero]⟩
+        small := fun j _ => mul_nonneg h5.le (mul_nonneg W.keep.lq_pos.le (hb.ℓ_nonneg j)) }
+    refine ⟨z, a, (zero_is_core_inf hb.reg.K0_pos hb.x0_nonneg fun n => ?_).mp hv, fun n =>
+      ⟨hband n, (hzB n).2.1⟩⟩
+    unfold kN
+    rcases (W.full cT).tr.par n with _ | m
+    · exact hb.reg.K0_pos
+    · exact h1.trans_le (hband m).1
+  have hzB : z ∈ ZBox (W.full cT) M ch := fun n =>
+    ⟨⟨h1.le.trans (hin n).1.1, (hin n).1.2⟩, (hin n).2, hv.split_mem n, hv.share_mem n⟩
+  obtain ⟨wl, hwl, hy⟩ := pay_low hfull hzB fun n => (hin n).1
+  have hle : ∀ j n, worth W cT z a j n ≤ univ.sup' univ_nonempty fun j => worth W cT z a j n :=
+    fun j n => le_sup' (fun j => worth W cT z a j n) (mem_univ j)
+  refine ⟨fun n => univ.sup' univ_nonempty fun j => worth W cT z a j n, hle, fun n => ?_, ?_⟩
+  · obtain ⟨j, -, hj⟩ := exists_mem_eq_sup' (univ_nonempty (α := I)) fun j => worth W cT z a j n
+    exact ⟨j, hj.symm⟩
+  · refine price_supports hb h hj hfull hzB h1 h2 (fun n => (hin n).1) hv (fun _ _ => le_rfl)
+      (fun n => (worth_pos hb h hv.pos (Classical.arbitrary I) n).trans_le (hle _ n)) (fun j n t => ?_)
+      fun j n _ => ⟨hle j n, Or.inl rfl⟩
+    rw [zero_div]
+    exact (mul_nonneg (mul_nonneg W.keep.lq_pos.le (hb.ℓ_nonneg j)) hwl.le).trans (hy j _)
+
+/-- **People alike in proportion never use a fixed loan (PROVED).** They have the same patience and
+curvature, and each starts with the same part of claims as of labour. With real shocks, closures
+and votes there is an equilibrium of the core in which a safe unit is worth the same to all.
+At that price it stays an equilibrium for all limits at which loans are safe. Nobody lends,
+though anybody could. There are such limits above zero for everybody. -/
+theorem alike_no_loans [DecidableEq S] [Nonempty S] [Nonempty I] [W.Plain] {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (hP : CompleteLoopOneOutcome.InProportion W.toVData) :
+    ∃ (c : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ) (q : IHist S → ℝ), 0 < c ∧ W.VoteEq c z a ∧
+      (∀ n, 0 < q n) ∧ (∀ j n, worth W c z a j n = q n) ∧
+      (∃ s : I → IHist S → ℝ, (∀ j n, 0 < s j n) ∧ Safe W s c q z) ∧
+      ∀ s : I → IHist S → ℝ, (∀ j n, 0 ≤ s j n) → Safe W s c q z →
+        VoteEqX W s c q z a (fun _ _ => 0) := by
+  have hℓ : ∀ j, 0 < W.ℓ j := fun j => (hb.able j).elim id fun h => lt_of_lt_of_eq h (hP.own j)
+  obtain ⟨m0, M, cT, ch, ε, h1, h2, h3, h4, h5, H⟩ := small_limit_data.{u} hb k fun j => Or.inl (hℓ j)
+  obtain ⟨hfull, H2⟩ := H S W rfl ho
+  obtain ⟨-, z, a, hvF, hband, hzB⟩ := H2 (fun _ _ => 0)
+    { lims := ⟨fun _ _ => le_rfl, fun j n _ _ => by
+        have : bef (itree S) (fun _ _ => (0 : ℝ)) j n = 0 := by
+          unfold bef; rcases (itree S).par n with _ | m <;> rfl
+        rw [this, mul_zero]⟩
+      small := fun j _ => mul_nonneg h5.le (mul_nonneg W.keep.lq_pos.le (hb.ℓ_nonneg j)) }
+  have hv : W.VoteEq cT z a := (zero_is_core_inf hb.reg.K0_pos hb.x0_nonneg fun n => by
+    unfold kN
+    rcases (W.full cT).tr.par n with _ | m
+    · exact hb.reg.K0_pos
+    · exact h1.trans_le (hband m).1).mp hvF
+  have ha : ∀ j n, a j n = W.ℓ j * z n 0 := fun j n => by
+    obtain ⟨t⟩ := ‹Nonempty S›
+    have h4 := CompleteLoopOneOutcome.alike_share hb ho hP hv (ich n t) j
+    have h5 : ain (W.house cT) j (a j) (ich n t) = a j n := by
+      unfold ain; rw [show (W.house cT).tr.par (ich n t) = some n from ipar_ich n t]
+    have h6 : kN (W.full cT) plain z (ich n t) = z n 0 := by
+      unfold kN; rw [show (W.full cT).tr.par (ich n t) = some n from ipar_ich n t]; rfl
+    rwa [h5, h6] at h4
+  -- each eats its part of what all eat
+  set C : IHist S → ℝ := fun n => W.r cT z n * kN (W.full cT) plain z n + wgN (W.full cT) plain z n - z n 0
+    with hC
+  have hc : ∀ j n, cN (W.house cT) (W.r cT z) (W.y cT z) j (a j) n = W.ℓ j * C n := fun j n => by
+    unfold cN
+    rw [CompleteLoopOneOutcome.alike_share hb ho hP hv n j, VInf.Plain.y, ha]
+    simp only [hC]; ring
+  have hCp : ∀ n, 0 < C n := fun n => by
+    have := hv.pos (Classical.arbitrary I) n
+    rw [hc] at this
+    exact (mul_pos_iff_of_pos_left (hℓ _)).mp this
+  have hmu : ∀ j n, mu (W.full cT) plain z a j n = W.ℓ j ^ (-W.σ j)
+      * (W.P.β j ^ (itree S).rank n * W.pr n * C n ^ (-W.σ j)) := fun j n => by
+    have e : mu (W.full cT) plain z a j n = W.P.β j ^ (itree S).rank n * W.pr n
+        * cN (W.house cT) (W.r cT z) (W.y cT z) j (a j) n ^ (-W.σ j) := rfl
+    rw [e, hc, Real.mul_rpow (hℓ j).le (hCp n).le]; ring
+  have hwo : ∀ i j n, worth W cT z a i n = worth W cT z a j n := fun i j n => by
+    have g : ∀ i, worth W cT z a i n
+        = (∑ t, W.P.β i ^ (itree S).rank (ich n t) * W.pr (ich n t) * C (ich n t) ^ (-W.σ i))
+          / (W.P.β i ^ (itree S).rank n * W.pr n * C n ^ (-W.σ i)) := fun i => by
+      unfold worth
+      simp only [hmu]
+      rw [← mul_sum, mul_div_mul_left _ _ (Real.rpow_pos_of_pos (hℓ i) _).ne']
+    rw [g, g, hP.β i j, hP.σ i j]
+  obtain ⟨wl, hwl, hy⟩ := pay_low hfull hzB hband
+  set j0 := Classical.arbitrary I
+  have hq : ∀ n, 0 < worth W cT z a j0 n := worth_pos hb ho hv.pos j0
+  refine ⟨cT, z, a, fun n => worth W cT z a j0 n, h4, hv, hq, fun j n => hwo j j0 n,
+    ⟨fun j n => worth W cT z a j0 n * (W.lq * W.ℓ j * wl), fun j n =>
+      mul_pos (hq n) (mul_pos (mul_pos W.keep.lq_pos (hℓ j)) hwl), fun j n t => ?_⟩, fun s hs hsafe =>
+    price_supports hb ho (fun j => Or.inl (hℓ j)) hfull hzB h1 h2 hband hv hs hq hsafe
+      fun j n _ => ⟨(hwo j j0 n).le, Or.inr (hwo j j0 n)⟩⟩
+  rw [mul_div_cancel_left₀ _ (hq n).ne']
+  exact hy j _
+
+/-! ## Without shocks it is the loan in claims -/
+
+section Known
+
+variable {rr : IHist S → ℝ} {p : I → IHist S → ℝ}
+
+/-- What is owed in claims, all together, as a part of all that is held. -/
+noncomputable def lentPart (p : I → IHist S → ℝ) (n : IHist S) : ℝ :=
+  (∑ j, max 0 (-p j n)) / ∑ j, max 0 (p j n)
+
+/-- The claims that `j` holds when loans are fixed. Lenders put one equal part into loans. -/
+noncomputable def keepClaims (p : I → IHist S → ℝ) (j : I) (n : IHist S) : ℝ :=
+  (1 - lentPart p n) * max 0 (p j n)
+
+omit [DecidableEq I] [Fintype S] in
+/-- When the return of the next date is known, claims and fixed loans at `1 / q` equal to it feed a
+household alike. -/
+theorem eats_same (E : TreeEcon (IHist S) I) (htr : E.tr = itree S) {r : IHist S → ℝ}
+    (hr : ∀ n t, r (ich n t) = rr n) (h0 : ∀ n, 0 < rr n) (y : I → IHist S → ℝ) (b : IHist S → ℝ)
+    (e : I → IHist S → ℝ) (j : I) (n : IHist S) :
+    cN E r (yF (fun n => 1 / rr n) e y) j b n = cN E r y j (fun n => b n + 1 / rr n * e j n) n := by
+  unfold cN yF ain bef
+  rw [htr]
+  rcases hn : (itree S).par n with _ | m
+  · ring
+  · obtain ⟨t, rfl⟩ := ich_of_par hn
+    simp only
+    rw [hr m t]
+    have := (h0 m).ne'
+    field_simp
+    ring
+
+/-- **A loan in claims, written as a fixed loan (PROVED).** Take an allocation with loans in claims, with
+financing open, where the return of the next date is known one date ahead. Let the interest be
+that return, so `1 / q` equals it. Then the same decisions, the same meals and the same sums
+borrowed are an allocation with fixed loans. Claims are held by lenders only, and they add up to
+capital. Loans add up to zero. -/
+theorem claims_to_fixed (hA : AllocF W s c z p) (hs1 : ∀ j n, 0 ≤ s j n) (ho : ∀ n, W.kap n = 1) (hz : ∀ n, 0 < z n 0)
+    (hr : ∀ n t, W.r c z (ich n t) = rr n) (h0 : ∀ n, 0 < rr n)
+    (hsafe : Safe W s c (fun n => 1 / rr n) z) :
+    AllocX W s c (fun n => 1 / rr n) z (keepClaims p)
+      (fun j n => rr n * (p j n - keepClaims p j n)) := by
+  have hq : ∀ n, 0 < 1 / rr n := fun n => one_div_pos.mpr (h0 n)
+  have hk1 : ∀ n, W.kap n ≠ 0 := fun n => by rw [ho n]; exact one_ne_zero
+  have hpm : ∀ j n, p j n = max 0 (p j n) - max 0 (-p j n) := fun j n => by
+    rcases le_total 0 (p j n) with h | h
+    · rw [max_eq_right h, max_eq_left (by linarith)]; ring
+    · rw [max_eq_left h, max_eq_right (by linarith)]; ring
+  have hsum : ∀ n, z n 0 = ∑ j, max 0 (p j n) - ∑ j, max 0 (-p j n) := fun n => by
+    rw [hA.clear n, ← sum_sub_distrib]; exact sum_congr rfl fun j _ => hpm j n
+  have hL : ∀ n, 0 ≤ ∑ j, max 0 (-p j n) := fun n => sum_nonneg fun j _ => le_max_left _ _
+  have hH : ∀ n, 0 < ∑ j, max 0 (p j n) := fun n => by linarith [hz n, hsum n, hL n]
+  have hpart : ∀ n, 0 ≤ lentPart p n ∧ lentPart p n ≤ 1 := fun n =>
+    ⟨div_nonneg (hL n) (hH n).le, (div_le_one (hH n)).2 (by linarith [hz n, hsum n])⟩
+  have hke : ∀ n, ∑ j, keepClaims p j n = z n 0 := fun n => by
+    unfold keepClaims
+    rw [← mul_sum, sub_mul, one_mul]
+    unfold lentPart
+    rw [div_mul_cancel₀ _ (hH n).ne', hsum n]
+  have hk0 : ∀ j n, 0 ≤ keepClaims p j n := fun j n =>
+    mul_nonneg (sub_nonneg.mpr (hpart n).2) (le_max_left _ _)
+  have hkle : ∀ j n, keepClaims p j n ≤ max 0 (p j n) := fun j n =>
+    mul_le_of_le_one_left (le_max_left _ _) (by linarith [(hpart n).1])
+  have hloan : ∀ j n, 1 / rr n * (rr n * (p j n - keepClaims p j n)) = p j n - keepClaims p j n :=
+    fun j n => by have := (h0 n).ne'; field_simp
+  have hs0 : ∀ j n, -s j n ≤ p j n := fun j n => by linarith [(hA.limits j n).1]
+  have hback : ∀ (j : I) (n : IHist S), cN (W.house c) (W.r c z)
+      (yF (fun n => 1 / rr n) (fun j n => rr n * (p j n - keepClaims p j n)) (W.y c z)) j (keepClaims p j) n
+      = cN (W.house c) (W.r c z) (W.y c z) j (p j) n := fun j n => by
+    rw [eats_same (W.house c) rfl hr h0]
+    congr 1
+    funext m
+    rw [hloan]; ring
+  have hval : ∀ (y1 y2 : I → IHist S → ℝ) j (b1 b2 : IHist S → ℝ),
+      (∀ n, cN (W.house c) (W.r c z) y1 j b1 n = cN (W.house c) (W.r c z) y2 j b2 n) → ∀ N,
+      valN (W.at c z y1) 0 j b1 N = valN (W.at c z y2) 0 j b2 N := fun y1 y2 j b1 b2 h N =>
+    dsum_congr fun n _ => by
+      show _ * _ = _ * _
+      rw [at_eq, cN_eq, at_eq, cN_eq, h n]; rfl
+  exact
+    { price := hq
+      safe := hsafe
+      limits := fun j n => ⟨hk0 j n, fun h => absurd h (hk1 n)⟩
+      loans := fun j n => ⟨by
+        simp only [hloan]
+        rcases le_total 0 (p j n) with h | h
+        · have := hkle j n
+          rw [max_eq_right h] at this
+          linarith [hs1 j n]
+        · have : keepClaims p j n = 0 := by unfold keepClaims; rw [max_eq_left h, mul_zero]
+          rw [this]; linarith [hs0 j n], fun h => absurd h (hk1 n)⟩
+      pos := fun j n => by rw [hback]; exact hA.pos j n
+      best := fun j b e hbl hel hbp ε hε => by
+        have hc := fun n => eats_same (W.house c) rfl hr h0 (W.y c z) b e j n
+        filter_upwards [hA.best j (fun n => b n + 1 / rr n * e j n)
+          (fun n => ⟨by have := (hel n).1; have := (hbl n).1; simp only at *; linarith,
+            fun h => absurd h (hk1 n)⟩) (fun n => by rw [← hc]; exact hbp n) ε hε] with N hN
+        rw [hval _ _ j _ _ hc, hval _ _ j _ _ (hback j)]
+        exact hN
+      clear := fun n => (hke n).symm
+      loans_clear := fun n => by
+        rw [← mul_sum, sum_sub_distrib, hke, hA.clear n, sub_self, mul_zero]
+      build := hA.build
+      split_mem := hA.split_mem
+      share_mem := hA.share_mem }
+
+end Known
+
+/-- **Votes where nothing is at stake (PROVED).** When no ballot moves anybody's income, an allocation
+with fixed loans is a vote equilibrium, for every voting rule. -/
+theorem quiet_votes {lbar : ℝ} (hb : VoteBase W.toVData lbar) (hz : ∀ n, 0 < z n 0)
+    (h : AllocX W s c q z a d)
+    (h1 : ∀ n, ∀ τ ∈ Set.Icc (W.lo n) (W.hi n), ySplit (W.full c) plain z a n τ = W.y c z)
+    (h2 : ∀ n, ∀ θ ∈ Set.Icc (0 : ℝ) 1, yInv (W.full c) plain z a n θ = W.y c z) :
+    VoteEqX W s c q z a d := by
+  have hx : ∀ n j, 0 ≤ xN (W.full c) plain z a n j := fun n j => by
+    refine div_nonneg ?_ ?_
+    · unfold ain
+      rcases (frame (W.full c) fun j => crraUtility ((W.full c).σ j)).tr.par n with _ | m
+      · exact mul_nonneg (hb.x0_nonneg j) hb.reg.K0_pos.le
+      · exact (h.limits j m).1
+    · unfold kN
+      rcases (W.full c).tr.par n with _ | m
+      · exact hb.reg.K0_pos.le
+      · exact (hz m).le
+  have hstay : ∀ n, ¬ MovesX W s c q z a d n (W.y c z) := by
+    rintro n ⟨G, hG, hg⟩
+    obtain ⟨i, hi⟩ := decisive_nonempty (W.keep.quota hb.quota n) (fun i => hx n i) hG
+    obtain ⟨b, e, g1, g2, -, g3, η, hη, g4⟩ := hg i hi
+    obtain ⟨N, k1, k2⟩ := (g4.and_eventually (h.best i b e g1 g2 g3 (η / 2) (half_pos hη))).exists
+    linarith
+  exact
+    { toAllocX := h
+      split_unbeaten := fun n τ hτ => by rw [h1 n τ hτ]; exact hstay n
+      invest_unbeaten := fun n θ hθ => by rw [h2 n θ hθ]; exact hstay n }
 
 end Economy
 
