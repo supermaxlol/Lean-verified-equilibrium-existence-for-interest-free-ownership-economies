@@ -898,7 +898,7 @@ theorem tail_side [W.Plain] (G : Givens W lbar k m0 M cT e)
           (fun m => (h.votes.limits t m).1) n) (mem_univ i)
     rw [CoreReads.ain_sum G.base h.votes.clear n] at h1
     exact h1.trans (G.K_in h n).2
-  refine ⟨_, mul_pos hylow
+  refine ⟨ylow * (1 - W.P.β i) ^ (1 / (W.σ i - 1)), mul_pos hylow
     (Real.rpow_pos_of_pos (by linarith [G.base.β_lt_one i]) _),
     fun f hf => ?_⟩
   refine
@@ -978,7 +978,7 @@ theorem tail_gap [W.Plain] (G : Givens W lbar k m0 M cT e)
         = z (at' (n.1 + T)) 0 := by
       show kN (W.full c) plain z (at' ((n.1 + T) + 1)) = _
       rw [← CompleteLoopLongShare.at_succ]
-      exact kN_ich W c z (at' (n.1 + T)) ()
+      exact CoreForgetsStart.kN_ich W c z (at' (n.1 + T)) ()
     rw [e1, e2]
   have hAeq' : ∀ n : IHist Unit, ain (W.house c) i (a' i) (at' (n.1 + T + 1))
       = kN (W.full c) plain z' (at' (n.1 + T + 1)) := by
@@ -991,7 +991,7 @@ theorem tail_gap [W.Plain] (G : Givens W lbar k m0 M cT e)
         = z' (at' (n.1 + T)) 0 := by
       show kN (W.full c) plain z' (at' ((n.1 + T) + 1)) = _
       rw [← CompleteLoopLongShare.at_succ]
-      exact kN_ich W c z' (at' (n.1 + T)) ()
+      exact CoreForgetsStart.kN_ich W c z' (at' (n.1 + T)) ()
     rw [e1, e2]
   obtain ⟨-, -, hf⟩ := G.top_ret
   refine ⟨fun n hA => ?_, fun n hA => ?_⟩
@@ -1150,23 +1150,23 @@ theorem tail_one_outcome [W.Plain] (G : Givens W lbar k m0 M cT e)
         = kN (W.full c) plain z' (at' (T + 1 + s)) := by
       have e1 : kN (W.full c) plain z (at' (T + 1 + s))
           = z (at' (T + s)) 0 := by
-        show kN (W.full c) plain z (at' ((T + s) + 1)) = _
-        rw [← CompleteLoopLongShare.at_succ]
-        exact kN_ich W c z (at' (T + s)) ()
+        rw [show T + 1 + s = (T + s) + 1 by omega,
+          ← CompleteLoopLongShare.at_succ]
+        exact CoreForgetsStart.kN_ich W c z (at' (T + s)) ()
       have e2 : kN (W.full c) plain z' (at' (T + 1 + s))
           = z' (at' (T + s)) 0 := by
-        show kN (W.full c) plain z' (at' ((T + s) + 1)) = _
-        rw [← CompleteLoopLongShare.at_succ]
-        exact kN_ich W c z' (at' (T + s)) ()
+        rw [show T + 1 + s = (T + s) + 1 by omega,
+          ← CompleteLoopLongShare.at_succ]
+        exact CoreForgetsStart.kN_ich W c z' (at' (T + s)) ()
       rw [e1, e2]
       exact hz _ (by omega)
     obtain ⟨hr, hw⟩ := h.same_nums G hK
     have hain : ain (W.house c) j (a j) (at' (T + 1 + s)) = 0 := by
-      show ain (W.house c) j (a j) (at' ((T + s) + 1)) = 0
-      rw [CompleteLoopLongShare.ain_succ, hout _ (by omega)]
+      rw [show T + 1 + s = (T + s) + 1 by omega,
+        CompleteLoopLongShare.ain_succ, hout _ (by omega)]
     have hain' : ain (W.house c) j (a' j) (at' (T + 1 + s)) = 0 := by
-      show ain (W.house c) j (a' j) (at' ((T + s) + 1)) = 0
-      rw [CompleteLoopLongShare.ain_succ, hout' _ (by omega)]
+      rw [show T + 1 + s = (T + s) + 1 by omega,
+        CompleteLoopLongShare.ain_succ, hout' _ (by omega)]
     show W.r c z (at' (T + 1 + s))
           * ain (W.house c) j (a j) (at' (T + 1 + s))
           + W.y c z j (at' (T + 1 + s)) - a j (at' (T + 1 + s))
