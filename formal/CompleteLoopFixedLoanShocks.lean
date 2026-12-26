@@ -2284,7 +2284,7 @@ theorem fixed_differing_return_witness :
     intro n _ hn
     rw [hmv_def]
     dsimp only
-    rw [ite_eq_right hn]
+    rw [ite_eq_right hn, ite_eq_right (by decide : (1 : Fin 2) ≠ 0)]
   have hmv_worker_root_child : ∀ n t, n.1 = 0 →
       mv 1 (ich n t) = if t then Mval + Y / 100 else Mval - Y / 100 := by
     intro n t hn
@@ -2300,7 +2300,7 @@ theorem fixed_differing_return_witness :
       unfold diffLam
       rw [ite_eq_left h1, good_ich, ite_eq_left hn]
     rw [hlam]
-    cases t <;> simp <;> ring
+    cases t <;> simp only [Bool.false_eq_true, ite_false, ite_true] <;> ring
   have hr_nonneg : ∀ n, 0 ≤ (diffW K q).r q z n := by
     intro n
     rw [er, hYK]
