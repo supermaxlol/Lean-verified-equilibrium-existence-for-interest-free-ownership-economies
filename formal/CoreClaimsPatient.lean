@@ -1976,6 +1976,199 @@ theorem return_floor_boundary_witness :
 
 end ReturnFloor
 
+/-! ## The reinvestment floor above what wear leaves, exactly
+
+Status: PARTIAL. The method is settled exactly, on both sides of what
+wear leaves. Existence is not settled.
+
+The section above settles every return floor `C q^t` with
+`0 < q ≤ 1-δ`. A plan that reinvests the dividend would keep a floor
+with `q > 1-δ`. This section settles those floors too, by composing
+`return_floor_bounded_iff` with the exact rate threshold
+`β^(1/(σ-1))` (`floor_rate_threshold_iff`,
+`reinvest_floor_bounded_iff`):
+
+1. **Boundary.** At `β (1-δ)^(1-σ) = 1` the threshold is exactly what
+   wear leaves (`boundary_threshold_eq`), so a return floor has
+   bounded discounted need if and only if `1-δ < q`
+   (`boundary_floor_bounded_iff`). Any excess over what wear leaves,
+   however small, bounds the floor. No excess, or less, does not.
+   The worked example is patience `1/2`, curvature two, wear one
+   half: the floor at `3/4` is bounded and the floor at `1/2` is not
+   (`boundary_reinvest_witness`).
+2. **All owners patient.** If `1 ≤ β (1-δ)^(1-σ)` the threshold is at
+   least what wear leaves (`all_patient_threshold_ge`), and for every
+   household the floor is bounded if and only if `q` is above that
+   household's own threshold `β j ^ (1/(σ j - 1))`
+   (`all_patient_floor_bounded_iff`). The excess over what wear
+   leaves that the method needs is therefore named exactly:
+   more than `β j ^ (1/(σ j - 1)) - (1-δ)`, for each household.
+
+Leak accounting: no quantity is received anywhere in this section.
+PAID: nothing. `C q^t` is a hypothetical floor, not eating paid by
+output, claims or a wage. If such a floor were used inside an
+equilibrium, the excess `q - (1-δ)` over what wear leaves would have
+to be paid by the dividend on the claims brought in, and that
+payment is not proved to be there. CANCELS: nothing; the chances
+`pp` add to one at each date by `IChance`, which is the only
+cancellation used. NOWHERE: none, because no equilibrium receipt is
+claimed. The discounted need of the floor is arithmetic about that
+floor.
+
+Limits, OPEN: whether an equilibrium exists at the boundary, with a
+return above what wear leaves paid by the dividend at every node,
+remains OPEN and is not claimed here. Whether a price of one at
+every node can last when every owner is patient, which would need
+that excess paid from a large first capital spread thinly over time,
+also remains OPEN and is not claimed here. What is proved is only
+the exact rate such a plan would have to beat, household by
+household. The cheap threshold explicit above stands as proved:
+`cheap_above_threshold`, first capital at least `223^5`, selling
+rate `361/400`. -/
+
+section ReinvestFloor
+
+/-- **The exact rate a return floor must beat (PROVED).** For
+`β > 0`, `σ > 1` and `q > 0`, `β q^(1-σ) < 1` if and only if
+`β^(1/(σ-1)) < q`. Below the boundary this threshold is below what
+wear leaves, which is `sell_rate_exists_iff`. At and beyond the
+boundary it is at or above what wear leaves, below. -/
+theorem floor_rate_threshold_iff {β σ q : ℝ} (hβ : 0 < β) (hσ : 1 < σ)
+    (hq : 0 < q) :
+    β * q ^ (1 - σ) < 1 ↔ β ^ (1 / (σ - 1)) < q := by
+  have hs : (0 : ℝ) < σ - 1 := by linarith
+  have ht : 0 < β ^ (1 / (σ - 1)) := Real.rpow_pos_of_pos hβ _
+  have hpow : (β ^ (1 / (σ - 1))) ^ (1 - σ) = β⁻¹ := by
+    rw [← Real.rpow_mul hβ.le,
+      show 1 / (σ - 1) * (1 - σ) = -1 by field_simp; ring,
+      Real.rpow_neg_one]
+  constructor
+  · intro h
+    by_contra hle
+    push Not at hle
+    have h1 : (β ^ (1 / (σ - 1))) ^ (1 - σ) ≤ q ^ (1 - σ) :=
+      Real.rpow_le_rpow_of_nonpos hq hle (by linarith)
+    rw [hpow] at h1
+    have h2 : β * β⁻¹ ≤ β * q ^ (1 - σ) :=
+      mul_le_mul_of_nonneg_left h1 hβ.le
+    rw [mul_inv_cancel₀ hβ.ne'] at h2
+    linarith
+  · intro h
+    have h1 : q ^ (1 - σ) < (β ^ (1 / (σ - 1))) ^ (1 - σ) :=
+      Real.rpow_lt_rpow_of_neg ht h (by linarith)
+    rw [hpow] at h1
+    have h2 : β * q ^ (1 - σ) < β * β⁻¹ :=
+      mul_lt_mul_of_pos_left h1 hβ
+    rw [mul_inv_cancel₀ hβ.ne'] at h2
+    exact h2
+
+/-- **A return floor is bounded exactly above the threshold
+(PROVED).** Composing `return_floor_bounded_iff` with
+`floor_rate_threshold_iff`: the floor `C q^t` has bounded discounted
+need if and only if `β^(1/(σ-1)) < q`, for every `q > 0`, below, at
+or above what wear leaves. -/
+theorem reinvest_floor_bounded_iff {S : Type*} [Fintype S]
+    {kap pp : IHist S → ℝ} (H : IChance kap pp 1) {β σ C q : ℝ}
+    (hβ : 0 < β) (hσ : 1 < σ) (hC : 0 < C) (hq : 0 < q) :
+    (∃ Q, ∀ N, dsum N (fun n => β ^ (itree S).rank n * pp n
+        * (C * q ^ (itree S).rank n) ^ (1 - σ)) ≤ Q)
+      ↔ β ^ (1 / (σ - 1)) < q :=
+  (return_floor_bounded_iff H hβ hC hq).trans
+    (floor_rate_threshold_iff hβ hσ hq)
+
+/-- **At the boundary the threshold is what wear leaves (PROVED).**
+If `β (1-δ)^(1-σ) = 1` then `β^(1/(σ-1)) = 1-δ`. -/
+theorem boundary_threshold_eq {β σ δ : ℝ} (hβ : 0 < β) (hσ : 1 < σ)
+    (hδ : δ < 1) (hbd : β * (1 - δ) ^ (1 - σ) = 1) :
+    β ^ (1 / (σ - 1)) = 1 - δ := by
+  have hs : (0 : ℝ) < 1 - δ := by linarith
+  have hβeq : β = (1 - δ) ^ (σ - 1) := by
+    have h1 : β = ((1 - δ) ^ (1 - σ))⁻¹ := by
+      rw [← hbd]
+      field_simp
+    rw [h1, ← Real.rpow_neg hs.le]
+    congr 1
+    ring
+  rw [hβeq, ← Real.rpow_mul hs.le,
+    show (σ - 1) * (1 / (σ - 1)) = 1 by field_simp,
+    Real.rpow_one]
+
+/-- **At the boundary a floor is bounded exactly above what wear
+leaves (PROVED).** The `q ≤ 1-δ` side is
+`boundary_return_floor_NEGATIVE`; the `q > 1-δ` side is new here.
+Any excess over what wear leaves, however small, bounds the floor.
+Whether the dividend pays that excess in an equilibrium at the
+boundary is OPEN and is not claimed here. -/
+theorem boundary_floor_bounded_iff {S : Type*} [Fintype S]
+    {kap pp : IHist S → ℝ} (H : IChance kap pp 1) {β σ δ C q : ℝ}
+    (hβ : 0 < β) (hσ : 1 < σ) (hδ : δ < 1)
+    (hbd : β * (1 - δ) ^ (1 - σ) = 1) (hC : 0 < C) (hq : 0 < q) :
+    (∃ Q, ∀ N, dsum N (fun n => β ^ (itree S).rank n * pp n
+        * (C * q ^ (itree S).rank n) ^ (1 - σ)) ≤ Q)
+      ↔ 1 - δ < q := by
+  rw [reinvest_floor_bounded_iff H hβ hσ hC hq,
+    boundary_threshold_eq hβ hσ hδ hbd]
+
+/-- **For a patient owner the threshold is at least what wear leaves
+(PROVED).** If `1 ≤ β (1-δ)^(1-σ)` then `1-δ ≤ β^(1/(σ-1))`, so
+the excess over what wear leaves that a bounded floor needs is at
+least `β^(1/(σ-1)) - (1-δ)`, named exactly. -/
+theorem all_patient_threshold_ge {β σ δ : ℝ} (hβ : 0 < β) (hσ : 1 < σ)
+    (hδ : δ < 1) (hpat : 1 ≤ β * (1 - δ) ^ (1 - σ)) :
+    1 - δ ≤ β ^ (1 / (σ - 1)) := by
+  by_contra hlt
+  push Not at hlt
+  have h1 : β * (1 - δ) ^ (1 - σ) < 1 :=
+    (floor_rate_threshold_iff hβ hσ (by linarith)).mpr hlt
+  linarith
+
+/-- **When every owner is patient, each floor is bounded exactly
+above that household's threshold (PROVED).** For each household `j`
+the floor `C q^t` at that household's patience and curvature has
+bounded discounted need if and only if `β j ^ (1/(σ j - 1)) < q`,
+and that threshold is at least what wear leaves. Whether a price of
+one at every node can then last, paying the excess from the
+dividend, is OPEN and is not claimed here. -/
+theorem all_patient_floor_bounded_iff {S I : Type*} [Fintype S]
+    {kap pp : IHist S → ℝ} (H : IChance kap pp 1) {β σ : I → ℝ}
+    {δ C q : ℝ} (hβ : ∀ j, 0 < β j) (hσ : ∀ j, 1 < σ j) (hδ : δ < 1)
+    (hall : ∀ j, 1 ≤ β j * (1 - δ) ^ (1 - σ j)) (hC : 0 < C)
+    (hq : 0 < q) (j : I) :
+    ((∃ Q, ∀ N, dsum N (fun n => β j ^ (itree S).rank n * pp n
+        * (C * q ^ (itree S).rank n) ^ (1 - σ j)) ≤ Q)
+      ↔ β j ^ (1 / (σ j - 1)) < q)
+      ∧ 1 - δ ≤ β j ^ (1 / (σ j - 1)) :=
+  ⟨reinvest_floor_bounded_iff H (hβ j) (hσ j) hC hq,
+    all_patient_threshold_ge (hβ j) (hσ j) hδ (hall j)⟩
+
+/-- **Worked example at the boundary, both sides (PROVED,
+non-vacuity).** Patience `1/2`, curvature two and wear one half meet
+the boundary exactly. On the chances of `wearW`, the return floor
+that keeps three quarters at each date, above the one half wear
+leaves, has bounded discounted need, and the floor that keeps
+exactly one half does not, by `boundary_floor_bounded_iff`. -/
+theorem boundary_reinvest_witness :
+    ∃ (kap pp : IHist Bool → ℝ), IChance kap pp 1
+      ∧ (1 / 2 : ℝ) * (1 - 1 / 2) ^ (1 - 2 : ℝ) = 1
+      ∧ (∃ Q, ∀ N, dsum N (fun n => (1 / 2 : ℝ) ^ (itree Bool).rank n
+          * pp n * (1 * (3 / 4 : ℝ) ^ (itree Bool).rank n) ^ (1 - 2 : ℝ))
+          ≤ Q)
+      ∧ ¬ ∃ Q, ∀ N, dsum N (fun n => (1 / 2 : ℝ) ^ (itree Bool).rank n
+          * pp n * (1 * (1 / 2 : ℝ) ^ (itree Bool).rank n) ^ (1 - 2 : ℝ))
+          ≤ Q := by
+  have hbd : (1 / 2 : ℝ) * (1 - 1 / 2) ^ (1 - 2 : ℝ) = 1 := by
+    rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one]
+    norm_num
+  refine ⟨wearW.kap, wearW.pr, chance_of wearW_ok, hbd, ?_, ?_⟩
+  · exact (boundary_floor_bounded_iff (chance_of wearW_ok) (by norm_num)
+      (by norm_num) (by norm_num) hbd (by norm_num) (by norm_num)).mpr
+      (by norm_num)
+  · rw [boundary_floor_bounded_iff (chance_of wearW_ok) (by norm_num)
+      (by norm_num) (by norm_num) hbd (by norm_num) (by norm_num)]
+    norm_num
+
+end ReinvestFloor
+
 end CoreClaimsPatient
 
 #print axioms CoreClaimsPatient.wearP_regular
@@ -2010,3 +2203,11 @@ end CoreClaimsPatient
 #print axioms CoreClaimsPatient.all_patient_return_floor_NEGATIVE
 #print axioms CoreClaimsPatient.selling_floor_bounded_iff
 #print axioms CoreClaimsPatient.return_floor_boundary_witness
+
+#print axioms CoreClaimsPatient.floor_rate_threshold_iff
+#print axioms CoreClaimsPatient.reinvest_floor_bounded_iff
+#print axioms CoreClaimsPatient.boundary_threshold_eq
+#print axioms CoreClaimsPatient.boundary_floor_bounded_iff
+#print axioms CoreClaimsPatient.all_patient_threshold_ge
+#print axioms CoreClaimsPatient.all_patient_floor_bounded_iff
+#print axioms CoreClaimsPatient.boundary_reinvest_witness
