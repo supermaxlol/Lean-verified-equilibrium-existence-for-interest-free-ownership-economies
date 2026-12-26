@@ -147,7 +147,11 @@ theorem fixed_cost_dichotomy (hA : 0 < A) (hα : 0 < α) (hω : 0 < ω) (hγ : 0
     rw [div_lt_iff₀ hpos] at ht
     have ht' : (t : ℝ) ≤ ((max t 1 : ℕ) : ℝ) := by
       exact_mod_cast le_max_left t 1
-    nlinarith [mul_le_mul_of_nonneg_right ht' hpos.le]
+    have hle := mul_le_mul_of_nonneg_right ht' hpos.le
+    have heq : ((max t 1 : ℕ) : ℝ) * (p - 1) * make A α ω γ K L C
+        = ((max t 1 : ℕ) : ℝ) * ((p - 1) * make A α ω γ K L C) := by ring
+    rw [heq]
+    linarith
 
 /-- **NEGATIVE: free scale.** At any price above unit cost, dropping the cap
 makes profit without bound, so no best plan exists. -/
@@ -244,13 +248,10 @@ theorem capped_accounts_balance (hA : 0 < A) (hα : 0 < α) (hω : 0 < ω) (hγ 
     have hC0 : C ≠ 0 := hC.ne'
     have e1 : α * make A α ω γ K L C / K * (T * K) = T * (α * make A α ω γ K L C) := by
       field_simp
-      ring
     have e2 : ω * make A α ω γ K L C / L * (T * L) = T * (ω * make A α ω γ K L C) := by
       field_simp
-      ring
     have e3 : γ * make A α ω γ K L C / C * (T * C) = T * (γ * make A α ω γ K L C) := by
       field_simp
-      ring
     unfold inputsPaid costs
     rw [e1, e2, e3]
     have e : T * (α * make A α ω γ K L C) + T * (ω * make A α ω γ K L C)
