@@ -1,0 +1,5 @@
+'CoreClaimsTree.heldM_exists_workers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreClaimsTree.heldM_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreClaimsTree.voteEqM_of_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreClaimsTree.zH_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreClaimsTree.numsM_low' depends on axioms: [propext, Classical.choice, Quot.sound]

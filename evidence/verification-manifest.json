@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2073,
-  "audited_endpoints": 22552,
+  "module_count": 2078,
+  "audited_endpoints": 22580,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -45629,7 +45629,7 @@
       "stage": "CORE",
       "title": "What a claim on one sector's stock is worth against a claim on another's",
       "source": "formal/CorePartPrices.lean",
-      "source_sha256": "d4a5cb93c95f8d9de75bcd2b8d7e60f9642f7b3b94b4a775dbc3df4737d2daaf",
+      "source_sha256": "1c02bf73415156c24d2edc3d58869a919bf649b3beb36cee80d9d427a692cc73",
       "audit_log": "evidence/axioms/CorePartPrices.txt",
       "audit_log_sha256": "22ec227a9acba7cf814b32fc35b49e5c59dd59289998583d24afeaed75bcefd3",
       "audited_declarations": [
@@ -45913,7 +45913,7 @@
       "stage": "CORE",
       "title": "The price of an old claim where nothing new can be built",
       "source": "formal/CorePriceWhenShut.lean",
-      "source_sha256": "d6fa40c32ec88710bfbc5672126ebc7b887036b8eb3153b530c558430858464a",
+      "source_sha256": "8635a31bbc7e77461fc74c69be0e86a721dd4c0dd51945473b93205479efe9bb",
       "audit_log": "evidence/axioms/CorePriceWhenShut.txt",
       "audit_log_sha256": "845824120d557301cda2dbe1be4b5cf8e97d9d88e4a457eb3086035a7964be23",
       "audited_declarations": [
@@ -45959,7 +45959,7 @@
       "stage": "CORE",
       "title": "Groups that plan together",
       "source": "formal/CoreGroupsPlan.lean",
-      "source_sha256": "baef83dc860b950555a8a175385eefaede1bd6eb4cb3dcc5817b845b49bc04ac",
+      "source_sha256": "8f2bb8d8ce6498f2292c4f27f00842329ba2abef832338a8491b4f14c40e22fb",
       "audit_log": "evidence/axioms/CoreGroupsPlan.txt",
       "audit_log_sha256": "81e1c4699edc8896a70e2ef2b356c413856dcc951fd3af7086437e47d777fb46",
       "audited_declarations": [
@@ -46270,6 +46270,84 @@
         "CompleteLoopFixedLoan.default_example",
         "CompleteLoopFixedLoan.differ_NEGATIVE",
         "CompleteLoopFixedLoan.stakes_differ_NEGATIVE"
+      ]
+    },
+    "CoreClaimsTree": {
+      "stage": "CORE",
+      "title": "A market for claims when capital can't be turned back into goods: finite trees, under a reading",
+      "source": "formal/CoreClaimsTree.lean",
+      "source_sha256": "174571c9390dc76a9e4acc89cd715bc7d5681e70a4ad493989df83a9992d8bd6",
+      "audit_log": "evidence/axioms/CoreClaimsTree.txt",
+      "audit_log_sha256": "4faecb83af4d7ccb0d545bf8a2720023ef77b520a8a4c14cfc8099abfc986520",
+      "audited_declarations": [
+        "CoreClaimsTree.heldM_exists_workers",
+        "CoreClaimsTree.heldM_exists",
+        "CoreClaimsTree.voteEqM_of_slopes",
+        "CoreClaimsTree.zH_maps",
+        "CoreClaimsTree.numsM_low"
+      ]
+    },
+    "CoreClaimsBand": {
+      "stage": "CORE",
+      "title": "A market for claims: prices stay in a band on every finite tree",
+      "source": "formal/CoreClaimsBand.lean",
+      "source_sha256": "2f0f3944576e71eebf25d6a0a875ed7d31e489f076e9798a9a65c70945be6395",
+      "audit_log": "evidence/axioms/CoreClaimsBand.txt",
+      "audit_log_sha256": "e10012de5e717391a5da9af8b750f5fb9456f0a6f4d3327ed42bd9c90e04d5b4",
+      "audited_declarations": [
+        "CoreClaimsBand.eats_fl",
+        "CoreClaimsBand.claims_range",
+        "CoreClaimsBand.last_zero",
+        "CoreClaimsBand.price_rule",
+        "CoreClaimsBand.goods_balance",
+        "CoreClaimsBand.claims_on_every_tree"
+      ]
+    },
+    "CoreClaimsCatch": {
+      "stage": "CORE",
+      "title": "Best plans on cuts converge, when the safe plan differs by cut",
+      "source": "formal/CoreClaimsCatch.lean",
+      "source_sha256": "a3b18deaf3baed472b44250ed5e81c2e51af77e7b2e3815715748672176c9455",
+      "audit_log": "evidence/axioms/CoreClaimsCatch.txt",
+      "audit_log_sha256": "d06cc16a2a4f2722f232ad5dcc6aaa30b5948fdcdd43d9fbb96a4e3f1116e856",
+      "audited_declarations": [
+        "CoreClaimsCatch.catch_moving"
+      ]
+    },
+    "CoreClaimsForever": {
+      "stage": "CORE",
+      "title": "A market for claims with no last date",
+      "source": "formal/CoreClaimsForever.lean",
+      "source_sha256": "a0664547cab9bd91701c3b5c57761d1272ccb461f50e1e579c838d1b88afa2a9",
+      "audit_log": "evidence/axioms/CoreClaimsForever.txt",
+      "audit_log_sha256": "7d6c27be51fbe67dd94cfda79c307f49e104ecd65b5bbccd655b6c3976aca95c",
+      "audited_declarations": [
+        "CoreClaimsForever.not_trade",
+        "CoreClaimsForever.market_limit",
+        "CoreClaimsForever.split_unbeatenF",
+        "CoreClaimsForever.invest_unbeatenF",
+        "CoreClaimsForever.claims_market",
+        "CoreClaimsForever.price_ruleF",
+        "CoreClaimsForever.goodsF"
+      ]
+    },
+    "CoreClaimsPrice": {
+      "stage": "CORE",
+      "title": "When a claim costs more than new capital, and when less",
+      "source": "formal/CoreClaimsPrice.lean",
+      "source_sha256": "f2a115bf6b2326fabf6eb2ca04b589380e336745fdf1b1b16ccb7378aafd4615",
+      "audit_log": "evidence/axioms/CoreClaimsPrice.txt",
+      "audit_log_sha256": "0d4214b6ebe60014d2ce7ff3f7d04e638a3c7eaf742ea0fba1139ebc93163455",
+      "audited_declarations": [
+        "CoreClaimsPrice.save_le",
+        "CoreClaimsPrice.save_eq",
+        "CoreClaimsPrice.stands_exist",
+        "CoreClaimsPrice.dear_when_shut",
+        "CoreClaimsPrice.price_one_NEGATIVE",
+        "CoreClaimsPrice.price_below_one",
+        "CoreClaimsPrice.core_is_one",
+        "CoreClaimsPrice.dear_witness",
+        "CoreClaimsPrice.cheap_witness"
       ]
     }
   },

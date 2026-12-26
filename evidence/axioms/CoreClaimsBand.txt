@@ -1,0 +1,6 @@
+'CoreClaimsBand.eats_fl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreClaimsBand.claims_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreClaimsBand.last_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreClaimsBand.price_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreClaimsBand.goods_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreClaimsBand.claims_on_every_tree' depends on axioms: [propext, Classical.choice, Quot.sound]

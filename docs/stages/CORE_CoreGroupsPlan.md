@@ -33,8 +33,8 @@ at most `k` times in a row, unless a line below says otherwise.
 - `unlike_gain_NEGATIVE`: people alike in proportion are needed for the first result. A certain future, and two people of one curvature and unlike patience.
   After every date there is a later one at which the less patient one holds no claims, and both are ahead for good if the other passes goods to it there
   and gets more back at the next date. Together they eat what they eat in the core.
-  That is a loan between the two. So where people differ in patience, something is lost when nobody may owe. How much of it small loans
-  in claims would take up: **OPEN**.
+  That is a loan between the two. So where people differ in patience, something is lost when nobody may owe. Small
+  loans in claims exist in every economy of the core (`CompleteLoopBorrowForever.small_limit_loop`). How much of the loss they take up: **OPEN**.
 
 ## Limits
 
