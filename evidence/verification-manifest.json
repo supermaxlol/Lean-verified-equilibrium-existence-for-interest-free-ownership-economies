@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2061,
-  "audited_endpoints": 22369,
+  "module_count": 2066,
+  "audited_endpoints": 22445,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -45317,7 +45317,7 @@
       "stage": "CORE",
       "title": "The size of the levy on the ballot, where the levy moves hours",
       "source": "formal/CompleteLoopAmendSizeHours.lean",
-      "source_sha256": "f8204d111619447063f4d97e263e07aabd78841ba2975c46c4a7e856b8f63b12",
+      "source_sha256": "087e3a0d2ad4f15d5bc0aa5ddd195a09e686821a94f72527c2b0adab242002f5",
       "audit_log": "evidence/axioms/CompleteLoopAmendSizeHours.txt",
       "audit_log_sha256": "bcfb1c6c91d2d8e607a7bef9cc940f9bda470c63a9313a90d614caca9afb20c2",
       "audited_declarations": [
@@ -45350,7 +45350,7 @@
       "stage": "CORE",
       "title": "An equal grant out of claims' income, when people foresee it",
       "source": "formal/CompleteLoopGrant.lean",
-      "source_sha256": "95f0c2096f877a264f4d9929d1456d6f175dfa680fd00e05fec167b00356a7b1",
+      "source_sha256": "605d6b7722e6ef00eb0ff440019aecc1fd7ed5df2fa82e41d8c9439608500951",
       "audit_log": "evidence/axioms/CompleteLoopGrant.txt",
       "audit_log_sha256": "4e5da8f48c712ab23c786162c2c2f227b0fea30780c5138859bb6bbb4684fb15",
       "audited_declarations": [
@@ -45927,7 +45927,7 @@
       "stage": "CORE",
       "title": "A limit on loans, with the core as limit zero",
       "source": "formal/CompleteLoopBorrowLimit.lean",
-      "source_sha256": "848ff65840a6311eb29c2ee530cad6200c7611c3cd6822ba8aa04d26ae0d413f",
+      "source_sha256": "96e30a69bd365f631c53fac3bae0399af85dd1c07f5bf682a472981ea67f4474",
       "audit_log": "evidence/axioms/CompleteLoopBorrowLimit.txt",
       "audit_log_sha256": "95b96f28f678d3e8ba36198aa88c20cfab720acc7460de8902c800ff9a0323b5",
       "audited_declarations": [
@@ -45954,7 +45954,7 @@
       "stage": "CORE",
       "title": "An equilibrium in which somebody borrows",
       "source": "formal/CompleteLoopLoansUsed.lean",
-      "source_sha256": "8ee7c0abfaa1955e9ece0f90ee176e4e7040e65bc509d68e8cc97ed38cda54df",
+      "source_sha256": "93c7dcf40596b983deb0bcd22390ab4aae430e697aeb30026869c984194813a2",
       "audit_log": "evidence/axioms/CompleteLoopLoansUsed.txt",
       "audit_log_sha256": "f92b750e14b49105c2fad84c7817d868cf448688f8f255ec4deed1cf392c1d7a",
       "audited_declarations": [
@@ -45967,6 +45967,132 @@
         "CompleteLoopLoansUsed.lateW_base",
         "CompleteLoopLoansUsed.loans_witness",
         "CompleteLoopLoansUsed.limit_zero_NEGATIVE"
+      ]
+    },
+    "CompleteLoopBorrowFloor": {
+      "stage": "CORE",
+      "title": "Capital keeps a floor when households may owe a little",
+      "source": "formal/CompleteLoopBorrowFloor.lean",
+      "source_sha256": "fae5797a8cb7f43f13b99d4f4c75e05e604b21458a6277a64bf5851f6657aec5",
+      "audit_log": "evidence/axioms/CompleteLoopBorrowFloor.txt",
+      "audit_log_sha256": "701d8b91b8521e06aea080f558d163c812449deaad37725dfccd401929d9eeda",
+      "audited_declarations": [
+        "CompleteLoopBorrowFloor.bef_child",
+        "CompleteLoopBorrowFloor.Lims.bef_nonneg",
+        "CompleteLoopBorrowFloor.xIn_sum",
+        "CompleteLoopBorrowFloor.eat_eq",
+        "CompleteLoopBorrowFloor.xIn_child",
+        "CompleteLoopBorrowFloor.loan_step",
+        "CompleteLoopBorrowFloor.half_prim",
+        "CompleteLoopBorrowFloor.want_half",
+        "CompleteLoopBorrowFloor.loan_range"
+      ]
+    },
+    "CompleteLoopBorrowTree": {
+      "stage": "CORE",
+      "title": "An equilibrium with loans on every finite tree",
+      "source": "formal/CompleteLoopBorrowTree.lean",
+      "source_sha256": "fa9278e4e31382f74d65f65f026f9ad65f456bd173bb827eec385d360e68f481",
+      "audit_log": "evidence/axioms/CompleteLoopBorrowTree.txt",
+      "audit_log_sha256": "11f0b07ea0e6846450a6f311e8c05ddac34cb29c1ebcddadc92529053059500a",
+      "audited_declarations": [
+        "CompleteLoopBorrowTree.lift_zero",
+        "CompleteLoopBorrowTree.zero_is_core",
+        "CompleteLoopBorrowTree.ain_lift",
+        "CompleteLoopBorrowTree.cN_lift",
+        "CompleteLoopBorrowTree.cN_liftV",
+        "CompleteLoopBorrowTree.LoanOK.bef_nonneg",
+        "CompleteLoopBorrowTree.low_pos",
+        "CompleteLoopBorrowTree.wage_low",
+        "CompleteLoopBorrowTree.ret_mem",
+        "CompleteLoopBorrowTree.lift_low",
+        "CompleteLoopBorrowTree.numsL_mem",
+        "CompleteLoopBorrowTree.coef_nonneg",
+        "CompleteLoopBorrowTree.incL_le",
+        "CompleteLoopBorrowTree.eats_pos",
+        "CompleteLoopBorrowTree.gainsL_pos",
+        "CompleteLoopBorrowTree.splitL_gain",
+        "CompleteLoopBorrowTree.muL_pos",
+        "CompleteLoopBorrowTree.owe_le",
+        "CompleteLoopBorrowTree.investL_gain",
+        "CompleteLoopBorrowTree.votesL_of_slopes",
+        "CompleteLoopBorrowTree.house_lift",
+        "CompleteLoopBorrowTree.heldL_workers",
+        "CompleteLoopBorrowTree.mix_loan",
+        "CompleteLoopBorrowTree.mixL_floor",
+        "CompleteLoopBorrowTree.heldL_exists",
+        "CompleteLoopBorrowTree.voteEqL_hold_iff",
+        "CompleteLoopBorrowTree.fast_floor",
+        "CompleteLoopBorrowTree.votesL_range",
+        "CompleteLoopBorrowTree.loans_on_every_tree",
+        "CompleteLoopBorrowTree.last_empty",
+        "CompleteLoopBorrowTree.last_date_NEGATIVE"
+      ]
+    },
+    "CompleteLoopBorrowForever": {
+      "stage": "CORE",
+      "title": "Loans in the core with no last date",
+      "source": "formal/CompleteLoopBorrowForever.lean",
+      "source_sha256": "07704d63c73c316586a167b438554f96c29a06366ba313caaf8761c77d3b8af7",
+      "audit_log": "evidence/axioms/CompleteLoopBorrowForever.txt",
+      "audit_log_sha256": "506e266558fd107268db853ea7faff2ab16f0d911d1f422f88d74ae1ff537bc4",
+      "audited_declarations": [
+        "CompleteLoopBorrowForever.zero_is_core_inf",
+        "CompleteLoopBorrowForever.cutS_in",
+        "CompleteLoopBorrowForever.bef_cut",
+        "CompleteLoopBorrowForever.cut_small",
+        "CompleteLoopBorrowForever.cutN_emb",
+        "CompleteLoopBorrowForever.emb_cutN",
+        "CompleteLoopBorrowForever.slopes_tend",
+        "CompleteLoopBorrowForever.slopesF_of_limit",
+        "CompleteLoopBorrowForever.loans_limit",
+        "CompleteLoopBorrowForever.gainF_pos",
+        "CompleteLoopBorrowForever.oweF_le",
+        "CompleteLoopBorrowForever.kFl_ge",
+        "CompleteLoopBorrowForever.split_unbeatenF",
+        "CompleteLoopBorrowForever.invest_unbeatenF",
+        "CompleteLoopBorrowForever.small_limit_data",
+        "CompleteLoopBorrowForever.small_limit_loop"
+      ]
+    },
+    "CompleteLoopBorrowSmall": {
+      "stage": "CORE",
+      "title": "Small loans in the core, and somebody uses them",
+      "source": "formal/CompleteLoopBorrowSmall.lean",
+      "source_sha256": "23ef8cfa0844fe8bb7e2def40ee821b6f458bab9bee9c80ca95c884ab6528d61",
+      "audit_log": "evidence/axioms/CompleteLoopBorrowSmall.txt",
+      "audit_log_sha256": "17fb1f1d9deaa69bc1d440cff144c15036a8565d48324cef9ab523fb274646dd",
+      "audited_declarations": [
+        "CompleteLoopBorrowSmall.open_same",
+        "CompleteLoopBorrowSmall.fixed_limit_loop",
+        "CompleteLoopBorrowSmall.small_limits_used",
+        "CompleteLoopBorrowSmall.large_limit_NEGATIVE"
+      ]
+    },
+    "CompleteLoopBorrowZero": {
+      "stage": "CORE",
+      "title": "Small limits on loans lead back to the core as they go to zero",
+      "source": "formal/CompleteLoopBorrowZero.lean",
+      "source_sha256": "7c295643fd137fe40510843cf318f7151566e66bbb0835b4c06c754a10b22306",
+      "audit_log": "evidence/axioms/CompleteLoopBorrowZero.txt",
+      "audit_log_sha256": "24baac73e95f7193f78a24fa0c55778f54db1010db8396160f7c3396efc8a4b2",
+      "audited_declarations": [
+        "CompleteLoopBorrowZero.le_dsum",
+        "CompleteLoopBorrowZero.catch_closed",
+        "CompleteLoopBorrowZero.gain_keep",
+        "CompleteLoopBorrowZero.crra_lt",
+        "CompleteLoopBorrowZero.cN_income",
+        "CompleteLoopBorrowZero.split_gain",
+        "CompleteLoopBorrowZero.invest_gain",
+        "CompleteLoopBorrowZero.slopesF_of_votes",
+        "CompleteLoopBorrowZero.bef_tend",
+        "CompleteLoopBorrowZero.wage_floor",
+        "CompleteLoopBorrowZero.loans_closed",
+        "CompleteLoopBorrowZero.small_shrink",
+        "CompleteLoopBorrowZero.small_limits_closed",
+        "CompleteLoopBorrowZero.back_to_core",
+        "CompleteLoopBorrowZero.zero_witness",
+        "CompleteLoopBorrowZero.fixed_limit_NEGATIVE"
       ]
     }
   },
