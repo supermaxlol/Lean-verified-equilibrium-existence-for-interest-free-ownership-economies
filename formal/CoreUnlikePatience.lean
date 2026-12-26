@@ -264,8 +264,7 @@ theorem proportion_forces_equal_patience (b : VoteBase W.toVData lbar)
   have h2 : (0:ℝ) < θ ^ W.σ i := Real.rpow_pos_of_pos hθ _
   have h3 : W.P.β i / W.P.β j = 1 := by
     have h4 : θ ^ W.σ i * (W.P.β i / W.P.β j) = θ ^ W.σ i * 1 := by
-      rw [mul_one, ← h1]
-      ring
+      rw [mul_one, mul_comm (θ ^ W.σ i) (W.P.β i / W.P.β j), ← h1]
     exact mul_left_cancel₀ h2.ne' h4
   exact (div_eq_one_iff_eq (b.reg.β_pos j).ne').1 h3
 
