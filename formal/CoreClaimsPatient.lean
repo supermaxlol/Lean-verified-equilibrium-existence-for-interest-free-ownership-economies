@@ -217,10 +217,13 @@ theorem outY_wear_ge_four {K : ℝ} (hK : 1 / 10 ≤ K) : 4 ≤ outY wearP K := 
   rw [outY_wear_eq hK0]
   have h1 : (1 / 2 : ℝ) ≤ K ^ (1 / 99 : ℝ) := by
     refine le_trans ?_ (Real.rpow_le_rpow (by norm_num) hK (by norm_num))
-    rw [← Real.rpow_le_rpow_iff (z := 99) (by positivity) (by norm_num) (by norm_num),
-      ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 1 / 10)]
-    norm_num
-    positivity
+    have hpow : (1 / 2 : ℝ) ^ 99 ≤ 1 / 10 := by norm_num
+    calc (1 / 2 : ℝ) = ((1 / 2 : ℝ) ^ 99) ^ ((99 : ℝ)⁻¹) := by
+          rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]
+          norm_num
+      _ ≤ (1 / 10 : ℝ) ^ ((99 : ℝ)⁻¹) :=
+          Real.rpow_le_rpow (by positivity) hpow (by positivity)
+      _ = (1 / 10 : ℝ) ^ (1 / 99 : ℝ) := by norm_num
   nlinarith [T1_range.1, Real.rpow_pos_of_pos hK0 (1 / 99 : ℝ)]
 
 section Alloc
@@ -627,6 +630,7 @@ theorem v_ge_one (hA : AllocF wearW c z v a) (hc : c ≤ 81) {n : IHist Bool}
         unfold rM numsM vIn
         dsimp only
         rw [show (wearW.full c).tr.par (ich n true) = some n from ipar_ich n true]
+        rfl
       rw [hr, div_mul_eq_mul_div, div_le_iff₀ hv0]
       nlinarith [hpayb_le, ha0, pay_pos hA (ich n true), hv0, hv1,
         (hA.limits 0 n).1]
@@ -640,6 +644,7 @@ theorem v_ge_one (hA : AllocF wearW c z v a) (hc : c ≤ 81) {n : IHist Bool}
       unfold rM numsM vIn
       dsimp only
       rw [show (wearW.full c).tr.par (ich n true) = some n from ipar_ich n true]
+      rfl
     rw [hr, lt_div_iff₀ hv0]
     nlinarith [hpayb_ge, hv1, pay_pos hA (ich n true)]
   -- the worker's slope at buying more claims
@@ -667,18 +672,16 @@ theorem v_ge_one (hA : AllocF wearW c z v a) (hc : c ≤ 81) {n : IHist Bool}
   have hcbad2 : cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) (ich n true)
         ^ (-(2 : ℝ))
       = (cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) (ich n true) ^ 2)⁻¹ := by
-    rw [Real.rpow_neg hcbad0.le, Real.rpow_natCast]
-    norm_num
+    rw [Real.rpow_neg hcbad0.le]
   have hc02 : cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) n ^ (-(2 : ℝ))
       = (cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) n ^ 2)⁻¹ := by
-    rw [Real.rpow_neg (hA.pos 0 n).le, Real.rpow_natCast]
-    norm_num
+    rw [Real.rpow_neg (hA.pos 0 n).le]
   rw [hcbad2, hc02] at hbad
   have hL : (69 : ℝ) / 1000
       ≤ 9 / 10 * (wearW.pr n / 4)
         * ((cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 0 (a 0) (ich n true) ^ 2)⁻¹
           * rM wearW c z v (ich n true)) / wearW.pr n := by
-    rw [div_le_iff₀ hpr]
+    rw [le_div_iff₀ hpr]
     have h1 : (36 / 100 : ℝ) ^ 2
         ≤ 9 / 10 * (1 / 4) * rM wearW c z v (ich n true) / (69 / 1000) := by
       rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 69 / 1000)]
@@ -745,6 +748,7 @@ theorem wear_decay (hA : AllocF wearW c z v a) (hc : c ≤ 81) (t : ℕ) :
     have hpay : payN (wearW.full c) plain plain z v (again false 0) ≤ 19 / 100 := by
       rw [hN.payeq, hK1]
       have h1 : min (v (again false 0)) (1 / 10 * (1 : ℝ)) ≤ 1 / 10 * 1 := min_le_right _ _
+      rw [hK1] at hY9
       linarith
     have hwage : yM wearW c z v 0 (again false 0) ≤ 882 / 100 := by
       rw [hN.wage0]
@@ -783,6 +787,7 @@ theorem wear_decay (hA : AllocF wearW c z v a) (hc : c ≤ 81) (t : ℕ) :
         unfold rM numsM vIn
         dsimp only
         rw [show (wearW.full c).tr.par (ich n false) = some n from ipar_ich n false]
+        rfl
       rw [hr, div_le_iff₀ (v_pos hA n)]
       rw [hNb.payeq]
       have h1 : min (v (ich n false)) (1 / 10 * wearK c z (ich n false))
@@ -985,7 +990,8 @@ theorem claims_patient_NEGATIVE :
         show kFl (wearW.full c) (fun _ => m0) (again false 0) ≤ 1
         unfold kFl
         rw [hroot]
-        show (1 : ℝ) ≤ 1)
+        show (1 : ℝ) ≤ 1
+        exact le_rfl)
       (by
         have h1 := hhyp.K0_le
         show (1 : ℝ) ≤ M
@@ -993,7 +999,7 @@ theorem claims_patient_NEGATIVE :
     have hrn : wearW.prod.rn 81 1 ≤ 0 := by
       show wearD.prod.rn 81 1 ≤ 0
       have hnn := wearD_base.mreg.rn_nonneg (show (0 : ℝ) < 81 by norm_num) one_pos
-      refine le_antisymm ?_ hnn
+      refine (le_antisymm ?_ hnn).le
       by_contra hlt
       push Not at hlt
       have h1 := (wearD_base.mreg.rn_pos_iff (show (0 : ℝ) < 81 by norm_num) one_pos).mp hlt
@@ -1019,7 +1025,7 @@ theorem claims_patient_NEGATIVE :
   obtain ⟨t, ht⟩ := pow_unbounded_of_one_lt (10 * (B + 1)) (show (1 : ℝ) < 5 / 2 by norm_num)
   obtain ⟨N, hNbound, hNt⟩ := (hB.and (eventually_gt_atTop t)).exists
   set f : IHist Bool → ℝ := fun n => (houseM wearW c).π 1 n
-    * cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 1 (a 1) n ^ (1 - 2) with hfdef
+    * cN (houseM wearW c) (rM wearW c z v) (yM wearW c z v) 1 (a 1) n ^ ((1 : ℝ) - 2) with hfdef
   have hfnonneg : ∀ n, 0 ≤ f n := by
     intro n
     rw [hfdef]
@@ -1039,15 +1045,18 @@ theorem claims_patient_NEGATIVE :
       have hpr : wearW.pr (again false t) = (3 / 4) ^ t := by
         show histProb cutP (ihl (again false t)) = (3 / 4) ^ t
         rw [ihl_again]
-        induction t with
-        | zero => rfl
-        | succ t ih =>
-          show histProb cutP (false :: List.replicate t false) = (3 / 4) ^ (t + 1)
-          show cutP (List.replicate t false) false
-              * histProb cutP (List.replicate t false) = (3 / 4) ^ (t + 1)
-          rw [ih]
-          norm_num [cutP, pow_succ]
-          ring
+        have hgen : ∀ t : ℕ, histProb cutP (List.replicate t false) = (3 / 4) ^ t :=
+          fun t => by
+            induction t with
+            | zero => rfl
+            | succ t ih =>
+              show histProb cutP (false :: List.replicate t false) = (3 / 4) ^ (t + 1)
+              show cutP (List.replicate t false) false
+                  * histProb cutP (List.replicate t false) = (3 / 4) ^ (t + 1)
+              rw [ih]
+              norm_num [cutP, pow_succ]
+              ring
+        exact hgen t
       rw [hβ, hrank, hpr, ← mul_pow]
       norm_num
     have hcdecay := (wear_decay hA hc81 t).2
@@ -1080,17 +1089,18 @@ theorem claims_patient_NEGATIVE :
       refine le_trans ?_ (single_le_sum (fun s _ => ?_) (mem_range.mpr (Nat.lt_succ_self t)))
       · show f (again false t) ≤ dat t f
         unfold dat
-        obtain ⟨s, g⟩ := again false t
-        have hs : s = t := by
-          have hgen : ∀ t : ℕ, (again false t).1 = t := fun t => by
-            induction t with
-            | zero => rfl
-            | succ t ih => show (again false t).1 + 1 = t + 1; rw [ih]
-          exact hgen t
-        subst hs
-        exact single_le_sum (fun g _ => hfnonneg ⟨s, g⟩) (mem_univ g)
+        have hgen : ∀ t : ℕ, (again false t).1 = t := fun t => by
+          induction t with
+          | zero => rfl
+          | succ t ih => show (again false t).1 + 1 = t + 1; rw [ih]
+        have h5 : ∀ (m : IHist Bool) (t : ℕ), m.1 = t
+            → f m ≤ ∑ g : Fin t → Bool, f ⟨t, g⟩ := by
+          rintro ⟨s, g⟩ t rfl
+          exact single_le_sum (fun g _ => hfnonneg ⟨s, g⟩) (mem_univ g)
+        exact h5 _ t (hgen t)
       · exact Finset.sum_nonneg fun g _ => hfnonneg ⟨s, g⟩
     exact h1.trans (dsum_mono hfnonneg (by omega : t + 1 ≤ N))
+  rw [← hfdef] at hNbound
   linarith [hterm, hdsum, hNbound]
 
 end CoreClaimsPatient
