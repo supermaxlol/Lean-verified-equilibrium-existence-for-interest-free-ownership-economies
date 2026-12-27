@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,088 modules and 22,806 audited declarations.
+2,089 modules and 22,826 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -142,7 +142,7 @@ last date. One of them joins named stocks, growth and families. The rest stand a
   split of the levy, with the same bounds for every draw.
 
 **Which starts last, what counts as good backing, and one link to two other repositories (after v2.37, on main, not yet in a
-release).** Fifteen files read from the core. A sixteenth is a word for word copy from
+release).** Sixteen files read from the core. A seventeenth is a word for word copy from
 the formula repository, and 138 of the audited declarations on main are its own, small examples among them.
 
 - **Which starts can last** (`CoreStartsThatLast.lasts_iff`): an exact test on the first claims, capital, compute capacity, money and costs. From a
@@ -173,6 +173,10 @@ the formula repository, and 138 of the audited declarations on main are its own,
   (`CoreClaimsPrice.save_eq`). It costs more than one where little capital meets shut financing (`dear_when_shut`), with an owner and a worker at yearly numbers and a very poor start. It
   can't cost one everywhere when first capital is large and some owner is not too patient (`price_one_NEGATIVE`). When financing is always open, a price of one everywhere
   gives the core back (`core_is_one`). By how much prices leave one, one outcome, and votes that count their effect on prices are **OPEN**.
+- **Compute paid for from more than its own rent** (`CoreInvestMore.room_loop`): in the core new compute is paid from the rent it earns. Now a part of what
+  claims earn, below one, may be added. There is still an equilibrium with votes and no last date. `old_cap_test` says exactly when an old equilibrium stays one.
+  `rent_only_NEGATIVE` is a yearly example in which the old limit holds a majority of workers back. `no_limit_NEGATIVE` has two dates: if a majority may charge
+  the owners any amount, there may be no equilibrium. Who sets the part is **OPEN**.
 - **One outcome when compute is short and financing is shut** (`CoreShortAndShut.one_outcome_short_shut`): people in proportion, one split of the levy and one
   path of compute. Compute may be short and financing may shut, a bounded number of times in a row. Two outcomes in one band of capital are then the
   same. In the yearly example short and shut meet at the first node only. The vote need not settle the path of compute (next point).
@@ -335,7 +339,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,088 Lean modules and 22,806 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,089 Lean modules and 22,826 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -393,7 +397,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,088 Lean modules and 22,806 audited
+- **Every step is machine-checked.** Main has 2,089 Lean modules and 22,826 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
