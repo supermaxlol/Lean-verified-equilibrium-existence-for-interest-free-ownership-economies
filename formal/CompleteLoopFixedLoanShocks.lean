@@ -90,6 +90,30 @@ This file does the following.
   composes the finite sign with the blocking set. Finding the
   allocation, blocking set and signs from primitives alone remains
   OPEN below.
+- `inv_gain_of_pos` and `moves_of_invGain_pos`: the positive-gain side
+  of a two-sided investment ballot, in exact form. `invGain` is the
+  finite utility change keeping the claims and loans in force: the node
+  term of `yInv_sub_at_node` and the child terms of `yInv_sub`, in
+  utility, nowhere else (`yInv_sub_eq_zero`). If it is positive and the
+  meals keeping the plan under the ballot are positive, the household
+  gains (`gain_keepX`), so a decisive coalition whose members all have
+  positive `invGain` carries the ballot. Read the other way, in a vote
+  equilibrium some member of every decisive coalition has `invGain` at
+  most zero at every ballot (`exists_invGain_nonpos_of_decisive`), and a
+  decisive blocker has it at most zero on both sides of the share in
+  force (`invGain_nonpos_of_blocker`); the boundary is attained at the
+  share in force (`invGain_self`). Concavity bounds the exact gain by
+  the weighted sum, `invGain ≤ invWeighted`
+  (`invGain_le_invWeighted`, by
+  `CrraGeneralSigma.crra_supergradient_general`), so a positive exact
+  gain needs a positive weighted sum
+  (`pos_invWeighted_of_invGain_pos`) and a nonpositive weighted sum
+  blocks every rival plan as well as the plan in force. The weighted
+  sign is not the exact boundary for a gain: a positive weighted sum
+  with a negative exact gain exists in numbers
+  (`invWeighted_pos_not_gain_NEGATIVE`). What remains OPEN is a gain
+  with a rival plan where `invGain` is at most zero, and finding the
+  allocation, coalition and signs from primitives alone.
 - `owe_necessary` and `lend_necessary`: exact necessary conditions for
   somebody to owe or lend in any allocation with fixed loans, with no
   tuned numbers. Where a household owes, another household lends at the
@@ -225,6 +249,13 @@ This file does the following.
   is the finite sum itself (`inv_weighted_eq`). The finite sign is the
   exact boundary of the weighted argument for a two-sided investment
   ballot. It does not by itself show a gain.
+- `invWeighted_pos_not_gain_NEGATIVE`: drop only that the exact finite
+  gain `invGain` is positive, and keep the weighted sum positive.
+  Numbers at curvature `2` with income changes `3/5` at the node and
+  `-1/2` at a child then have a positive weighted sum and a negative
+  exact utility change, so the weighted sign alone does not show a gain
+  keeping the plan in force, and the gap in
+  `invGain_le_invWeighted` is real. Arithmetic boundary, not an economy.
 - `differing_patience_no_owe_NEGATIVE`: drop only that the borrower
   limit is somewhere positive. With the limit zero everywhere nobody
   owes (`limit_zero_no_trade`), however much patience differs. Differing
@@ -319,7 +350,12 @@ This file does the following.
   against the capacity not carried to the children. `invWeighted` only
   weighs those two dated changes at marginal utility; it creates no
   goods. A child income gain with no investment paid for at the node is
-  NOWHERE in this file.
+  NOWHERE in this file. `invGain` weighs the same two dated changes in
+  exact utility and creates no goods either: the meal at the node moves
+  by the investment not made there, PAID by the claims holders, and the
+  meals at the children move by the capacity not carried out, PAID by
+  that same investment. A utility gain with no income change at the
+  node or its children is NOWHERE in this file.
 - A payment that insured the worker against a return that differs by shock, with no
   levy, wage or labour difference paying for it, is NOWHERE in this file.
 - In `owe_necessary` nothing is received from nowhere. The goods a
@@ -388,11 +424,17 @@ This file does the following.
   allocation, blocker and sign from primitives alone. For investment the
   sign itself is no longer the open part: it is the finite sign of
   `invWeighted`, exact on both sides of the share in force
-  (`inv_weighted_eq`, `inv_weighted_pos_NEGATIVE`). What remains open is
+  (`inv_weighted_eq`, `inv_weighted_pos_NEGATIVE`), and the exact gain
+  keeping the plan in force is the finite utility sum `invGain`: a
+  decisive coalition whose members all have positive `invGain` carries
+  the ballot (`moves_of_invGain_pos`), some member of every decisive
+  coalition has `invGain` at most zero in equilibrium
+  (`exists_invGain_nonpos_of_decisive`), and `invGain ≤ invWeighted`
+  with a real gap (`invGain_le_invWeighted`,
+  `invWeighted_pos_not_gain_NEGATIVE`). What remains open is
   an economy, found from primitives, in which that sign is nonpositive
-  for a blocking set at every ballot while somebody owes, and a ballot
-  under which every member of every decisive coalition has a positive
-  finite sum and really gains. In the
+  for a blocking set at every ballot while somebody owes, and a gain
+  with a rival plan where `invGain` is at most zero. In the
   differing-return witness the split ballot is still the single value a half
   at every node.
 - Repeated shocks are shown only in the tuned economy of
@@ -1767,9 +1809,12 @@ ballot: at every large depth the weighted sum is the finite sum itself
 (`inv_weighted_eq`), so it is not below half of itself. Together with
 `inv_weighted_nonpos_of_finite` the sign of the finite sum is the exact
 boundary of the weighted argument for an investment ballot, on both
-sides of the share in force. It does not by itself show a gain: a gain
-also needs a rival plan, and that step remains OPEN where every member
-of every decisive coalition has a positive finite sum. -/
+sides of the share in force. It does not by itself show a gain: the
+exact gain keeping the plan in force is `invGain` below
+(`inv_gain_of_pos`), a positive weighted sum is necessary for it
+(`pos_invWeighted_of_invGain_pos`) and not sufficient
+(`invWeighted_pos_not_gain_NEGATIVE`), and a gain with a rival plan
+where `invGain` is at most zero remains OPEN. -/
 theorem inv_weighted_pos_NEGATIVE {j : I} {n : IHist S} {θ : ℝ}
     (hfin : 0 < invWeighted (W := W) (c := c) (q := q) (z := z) (a := a)
       (d := d) j n θ) :
@@ -1793,9 +1838,11 @@ ways from the share in force: below it, a claims holder in the blocking
 set gains income at the ballot node (`inv_below_NEGATIVE`), and is
 blocked exactly when its children outweigh that gain, weighed. This is
 still a support theorem, not existence: finding the allocation, the
-blocking set and the signs from primitives alone remains OPEN, as does
-a ballot under which every member of every decisive coalition has a
-positive finite sum (`inv_weighted_pos_NEGATIVE` is that boundary). -/
+blocking set and the signs from primitives alone remains OPEN. A
+decisive coalition whose members all have positive exact finite gain
+`invGain` carries the ballot (`moves_of_invGain_pos` below); a positive
+weighted sum alone does not show that gain
+(`invWeighted_pos_not_gain_NEGATIVE`). -/
 theorem trade_supports_moving_of_inv_finite_blocker_set [Nonempty S]
     [DecidableEq S] {lbar : ℝ} {k : ℕ}
     (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
@@ -6104,6 +6151,358 @@ theorem support_conditions_sharp_witness :
 
 end GeneralExistence
 
+/-! ## Two-sided investment ballots: the exact finite gain -/
+
+section InvGain
+
+variable {S : Type u} {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+variable [Fintype S] {W : VInf S I κ J} {s : I → IHist S → ℝ} {c : ℝ}
+  {q : IHist S → ℝ} {z : Plan (IHist S)} {a d : I → IHist S → ℝ}
+
+/-- The exact gain, keeping the claims and loans in force, from an
+investment ballot: the utility change at the ballot node, where income
+moves by `yInv_sub_at_node`, plus the utility changes at its children,
+where income moves by the child term of `yInv_sub`. Income moves nowhere
+else (`yInv_sub_eq_zero`), so this finite sum is the whole gain of keeping
+the plan in force, on both sides of the share in force. It is not the
+weighted sum `invWeighted`: that weighs the same income changes at
+marginal utility, and `invGain_le_invWeighted` says the exact gain is at
+most the weighted sum. -/
+noncomputable def invGain (j : I) (n : IHist S) (θ : ℝ) : ℝ :=
+  (W.house c).π j n
+      * (crraUtility (W.σ j)
+          (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n
+            + xN (W.full c) plain z a n j
+              * (iN (W.full c) plain z n - spN (W.full c) plain z n θ))
+        - crraUtility (W.σ j)
+          (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n))
+    + ∑ t, (W.house c).π j (ich n t)
+        * (crraUtility (W.σ j)
+            (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n t)
+              + (incN (W.full c) plain z a j (ich n t)
+                  (capTh (W.full c) plain z n θ)
+                - incN (W.full c) plain z a j (ich n t)
+                  (capTh (W.full c) plain z n (z n 3))))
+          - crraUtility (W.σ j)
+            (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) (ich n t)))
+
+/-- **The finite gain is zero at the share in force (PROVED).** The
+boundary in `inv_gain_of_pos` and `invGain_nonpos_of_blocker` is
+attained: at `θ = z n 3` investment does not move, capacity carried out
+does not move, and `invGain` is zero, as `invWeighted` is
+(`invWeighted_self`). -/
+theorem invGain_self (j : I) (n : IHist S) :
+    invGain (W := W) (c := c) (q := q) (z := z) (a := a) (d := d)
+        j n (z n 3) = 0 := by
+  simp [invGain, iN]
+
+/-- **A positive finite gain is a gain (PROVED).** If `invGain j n θ`
+is positive and the meals eaten keeping the claims and loans in force
+under the ballot are positive, then `j` gains from the investment ballot
+`θ` at `n`, keeping its plan in force. The ballot may go below the share
+in force, so the node income may rise (`inv_below_NEGATIVE`) while the
+children fall: what decides the gain of the plan in force is the exact
+finite utility sum, by `gain_keepX` and the locality
+`yInv_sub_eq_zero`. A household with `invGain` at most zero may still
+gain with a rival plan; that case is not decided here and remains OPEN
+where it is the only route to a gain. -/
+theorem inv_gain_of_pos (h : AllocX W s c q z a d) {j : I} {n : IHist S}
+    {θ : ℝ}
+    (hp : ∀ k, 0 < cN (W.house c) (W.r c z)
+      (yF q d (yInv (W.full c) plain z a n θ)) j (a j) k)
+    (hgain : 0 < invGain (W := W) (c := c) (q := q) (z := z) (a := a)
+      (d := d) j n θ) :
+    GainsX W s c q z a d j n (yInv (W.full c) plain z a n θ) := by
+  have hmeal : ∀ k,
+      cN (W.house c) (W.r c z)
+          (yF q d (yInv (W.full c) plain z a n θ)) j (a j) k
+        = cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) k
+          + (yInv (W.full c) plain z a n θ j k - W.y c z j k) := fun k => by
+    unfold cN yF
+    ring
+  have hchild : ∀ t, yInv (W.full c) plain z a n θ j (ich n t)
+        - W.y c z j (ich n t)
+      = incN (W.full c) plain z a j (ich n t)
+          (capTh (W.full c) plain z n θ)
+        - incN (W.full c) plain z a j (ich n t)
+          (capTh (W.full c) plain z n (z n 3)) := fun t => by
+    have hne : ich n t ≠ n := fun e => by
+      have h1 := congrArg Sigma.fst e
+      simp [ich] at h1
+    rw [yInv_sub, ite_eq_right hne,
+      ite_eq_left (show (W.full c).tr.par (ich n t) = some n from
+        ipar_ich n t), zero_add]
+  refine gain_keepX h (N0 := n.1 + 2) (fun k hk => ?_) hp ?_
+  · have hk1 : k ≠ n := fun e => by rw [e] at hk; omega
+    have hk2 : (W.full c).tr.par k ≠ some n := fun hpar => by
+      have hr := (W.full c).tr.rank_par k n hpar
+      omega
+    have h0 := yInv_sub_eq_zero (W := W) (c := c) (z := z) (a := a)
+      (j := j) (n := n) (k := k) (θ := θ) hk1 hk2
+    linarith
+  · have hdiff : dsum (n.1 + 2)
+        (fun k => (W.house c).π j k
+            * crraUtility (W.σ j)
+              (cN (W.house c) (W.r c z)
+                (yF q d (yInv (W.full c) plain z a n θ)) j (a j) k)
+          - (W.house c).π j k
+            * crraUtility (W.σ j)
+              (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) k))
+      = invGain (W := W) (c := c) (q := q) (z := z) (a := a) (d := d)
+          j n θ := by
+      rw [dsum_two (by omega : n.1 + 1 < n.1 + 2) _ (fun k hk hpar => ?_)]
+      · unfold invGain
+        congr 1
+        · rw [hmeal n, yInv_sub_at_node]
+          ring
+        · refine Finset.sum_congr rfl fun t _ => ?_
+          rw [hmeal (ich n t), hchild t]
+          ring
+      · have hy : yInv (W.full c) plain z a n θ j k = W.y c z j k := by
+          have h0 := yInv_sub_eq_zero (W := W) (c := c) (z := z) (a := a)
+            (j := j) (n := n) (k := k) (θ := θ) hk hpar
+          linarith
+        have hc : cN (W.house c) (W.r c z)
+              (yF q d (yInv (W.full c) plain z a n θ)) j (a j) k
+            = cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) k := by
+          rw [hmeal k, hy, sub_self, add_zero]
+        rw [hc, sub_self]
+    have hpos : 0 < dsum (n.1 + 2)
+          (fun k => (W.house c).π j k
+            * crraUtility (W.σ j)
+              (cN (W.house c) (W.r c z)
+                (yF q d (yInv (W.full c) plain z a n θ)) j (a j) k))
+        - dsum (n.1 + 2)
+          (fun k => (W.house c).π j k
+            * crraUtility (W.σ j)
+              (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) k)) := by
+      rw [← dsum_sub, hdiff]
+      exact hgain
+    linarith
+
+/-- **A decisive coalition with positive finite gains carries the
+investment ballot (PROVED).** If every member of a decisive coalition
+has positive `invGain` at `θ` and eats positive meals keeping its plan
+under the ballot, every member gains (`inv_gain_of_pos`), so the ballot
+moves. This is the positive-gain side of a two-sided investment ballot
+in exact form: the finite utility sum, not the weighted sum, is what a
+gain keeping the plan in force turns on. Finding such a coalition and
+ballot from primitives alone remains OPEN. -/
+theorem moves_of_invGain_pos (h : AllocX W s c q z a d) {n : IHist S}
+    {θ : ℝ} {G : Finset I}
+    (hG : VotingPower.Decisive
+      ((W.rl n).weights (xN (W.full c) plain z a n)) (W.rl n).quota G)
+    (hp : ∀ j ∈ G, ∀ k, 0 < cN (W.house c) (W.r c z)
+      (yF q d (yInv (W.full c) plain z a n θ)) j (a j) k)
+    (hgain : ∀ j ∈ G, 0 < invGain (W := W) (c := c) (q := q) (z := z)
+      (a := a) (d := d) j n θ) :
+    MovesX W s c q z a d n (yInv (W.full c) plain z a n θ) :=
+  ⟨G, hG, fun j hj => inv_gain_of_pos h (hp j hj) (hgain j hj)⟩
+
+/-- **In a vote equilibrium some member of every decisive coalition has
+nonpositive finite gain (PROVED).** The same statement read the other
+way, by `moves_of_invGain_pos` against `VoteEqX.invest_unbeaten`: at
+every investment ballot, some member of every decisive coalition has
+`invGain` at most zero, provided its meals keeping its plan under the
+ballot are positive. So the share in force maximises the finite utility
+sum of at least one member of every decisive coalition, along the
+ballot, keeping plans in force. It does not say that member cannot gain
+with a rival plan, and it does not find the allocation, coalition or
+signs from primitives alone: both remain OPEN. -/
+theorem exists_invGain_nonpos_of_decisive (h : VoteEqX W s c q z a d)
+    {n : IHist S} {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) {G : Finset I}
+    (hG : VotingPower.Decisive
+      ((W.rl n).weights (xN (W.full c) plain z a n)) (W.rl n).quota G)
+    (hp : ∀ j ∈ G, ∀ k, 0 < cN (W.house c) (W.r c z)
+      (yF q d (yInv (W.full c) plain z a n θ)) j (a j) k) :
+    ∃ j ∈ G, invGain (W := W) (c := c) (q := q) (z := z) (a := a)
+      (d := d) j n θ ≤ 0 := by
+  by_contra hcon
+  push Not at hcon
+  exact h.invest_unbeaten n θ hθ
+    (moves_of_invGain_pos h.toAllocX hG hp fun j hj =>
+      lt_of_not_ge (hcon j hj))
+
+/-- **With a decisive blocker, the finite gain is nonpositive at every
+investment ballot (PROVED).** The singleton case of
+`exists_invGain_nonpos_of_decisive`: a household decisive alone has
+`invGain` at most zero at every share `θ`, on both sides of the share in
+force, provided its meals keeping its plan under the ballot are
+positive. Below the share in force its income at the node rises
+(`inv_below_NEGATIVE`); what holds it is the children outweighing the
+node in exact utility, not only weighed at marginal utility. -/
+theorem invGain_nonpos_of_blocker (h : VoteEqX W s c q z a d)
+    {j0 : I} {n : IHist S} {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1)
+    (hdec : VotingPower.Decisive
+      ((W.rl n).weights (xN (W.full c) plain z a n)) (W.rl n).quota {j0})
+    (hp : ∀ k, 0 < cN (W.house c) (W.r c z)
+      (yF q d (yInv (W.full c) plain z a n θ)) j0 (a j0) k) :
+    invGain (W := W) (c := c) (q := q) (z := z) (a := a) (d := d)
+        j0 n θ ≤ 0 := by
+  obtain ⟨j, hj, hle⟩ := exists_invGain_nonpos_of_decisive h hθ hdec
+    (fun j hj => by
+      rw [Finset.mem_singleton] at hj
+      rw [hj]
+      exact hp)
+  rw [Finset.mem_singleton] at hj
+  rw [hj] at hle
+  exact hle
+
+/-- **The exact finite gain is at most the weighted sum (PROVED).**
+Utility is concave: at each node and child,
+`CrraGeneralSigma.crra_supergradient_general` bounds the utility change
+by marginal utility times the income change. Summing the node term of
+`yInv_sub_at_node` and the child terms of `yInv_sub` gives
+`invGain ≤ invWeighted`. So a nonpositive weighted sum blocks the gain
+keeping the plan in force as well as every rival plan
+(`inv_weighted_nonpos_of_finite`), and a positive exact gain needs a
+positive weighted sum (`pos_invWeighted_of_invGain_pos`). The converse
+fails: `invWeighted_pos_not_gain_NEGATIVE` is numbers with a positive
+weighted sum and a negative exact gain, so the weighted sign alone does
+not show a gain. -/
+theorem invGain_le_invWeighted [Nonempty S] [DecidableEq S]
+    {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    {j : I} {n : IHist S} {θ : ℝ}
+    (hpos : ∀ m, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m)
+    (hp : ∀ m, 0 < cN (W.house c) (W.r c z)
+      (yF q d (yInv (W.full c) plain z a n θ)) j (a j) m) :
+    invGain (W := W) (c := c) (q := q) (z := z) (a := a) (d := d) j n θ
+      ≤ invWeighted (W := W) (c := c) (q := q) (z := z) (a := a) (d := d)
+          j n θ := by
+  have hπ : ∀ m, 0 < (W.house c).π j m := fun m =>
+    mul_pos (pow_pos (hb.reg.β_pos j) _) (ho.pr_pos m)
+  have hmeal : ∀ m,
+      cN (W.house c) (W.r c z)
+          (yF q d (yInv (W.full c) plain z a n θ)) j (a j) m
+        = cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m
+          + (yInv (W.full c) plain z a n θ j m - W.y c z j m) := fun m => by
+    unfold cN yF
+    ring
+  have hterm : ∀ (m : IHist S) (Δ : ℝ),
+      cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m + Δ
+        = cN (W.house c) (W.r c z)
+          (yF q d (yInv (W.full c) plain z a n θ)) j (a j) m →
+      (W.house c).π j m
+          * (crraUtility (W.σ j)
+              (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m + Δ)
+            - crraUtility (W.σ j)
+              (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m))
+        ≤ muX W c q z a d j m * Δ := by
+    intro m Δ hΔ
+    have hsg := (crra_supergradient_general
+      (by linarith [hb.σ_gt_one j] : (0 : ℝ) < W.σ j)
+      (hb.σ_gt_one j).ne' (hpos m)).2
+      (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m + Δ)
+      (by rw [hΔ]; exact hp m)
+    have h2 := mul_le_mul_of_nonneg_left hsg (hπ m).le
+    have heq : muX W c q z a d j m * Δ
+        = (W.house c).π j m
+          * (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m
+              ^ (-W.σ j) * Δ) := by
+      unfold muX
+      ring
+    rw [heq]
+    have h3 : (W.house c).π j m
+          * (crraUtility (W.σ j)
+              (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m)
+            + cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m
+                ^ (-W.σ j)
+              * (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m + Δ
+                - cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m))
+        = (W.house c).π j m
+            * crraUtility (W.σ j)
+              (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m)
+          + (W.house c).π j m
+            * (cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m
+                ^ (-W.σ j) * Δ) := by
+      ring
+    rw [h3] at h2
+    linarith
+  have hnode : cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) n
+        + xN (W.full c) plain z a n j
+          * (iN (W.full c) plain z n - spN (W.full c) plain z n θ)
+      = cN (W.house c) (W.r c z)
+          (yF q d (yInv (W.full c) plain z a n θ)) j (a j) n := by
+    rw [hmeal n, yInv_sub_at_node]
+  have hchild : ∀ t, cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j)
+        (ich n t)
+        + (incN (W.full c) plain z a j (ich n t)
+            (capTh (W.full c) plain z n θ)
+          - incN (W.full c) plain z a j (ich n t)
+            (capTh (W.full c) plain z n (z n 3)))
+      = cN (W.house c) (W.r c z)
+          (yF q d (yInv (W.full c) plain z a n θ)) j (a j) (ich n t) := by
+    intro t
+    have hne : ich n t ≠ n := fun e => by
+      have h1 := congrArg Sigma.fst e
+      simp [ich] at h1
+    have hΔ : yInv (W.full c) plain z a n θ j (ich n t)
+          - W.y c z j (ich n t)
+        = incN (W.full c) plain z a j (ich n t)
+            (capTh (W.full c) plain z n θ)
+          - incN (W.full c) plain z a j (ich n t)
+            (capTh (W.full c) plain z n (z n 3)) := by
+      rw [yInv_sub, ite_eq_right hne,
+        ite_eq_left (show (W.full c).tr.par (ich n t) = some n from
+          ipar_ich n t), zero_add]
+    rw [hmeal (ich n t), hΔ]
+  unfold invGain invWeighted
+  exact add_le_add (hterm n _ hnode)
+    (Finset.sum_le_sum fun t _ => hterm (ich n t) _ (hchild t))
+
+/-- **A positive exact gain needs a positive weighted sum (PROVED).**
+`invGain_le_invWeighted` read the other way. So the positive finite sum
+of `inv_weighted_pos_NEGATIVE` is necessary for a gain keeping the plan
+in force, and by `invWeighted_pos_not_gain_NEGATIVE` it is not
+sufficient: the exact boundary for that gain is `invGain`, and a gain
+with a rival plan where `invGain` is at most zero remains OPEN. -/
+theorem pos_invWeighted_of_invGain_pos [Nonempty S] [DecidableEq S]
+    {lbar : ℝ} {k : ℕ}
+    (hb : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    {j : I} {n : IHist S} {θ : ℝ}
+    (hpos : ∀ m, 0 < cN (W.house c) (W.r c z) (yF q d (W.y c z)) j (a j) m)
+    (hp : ∀ m, 0 < cN (W.house c) (W.r c z)
+      (yF q d (yInv (W.full c) plain z a n θ)) j (a j) m)
+    (hgain : 0 < invGain (W := W) (c := c) (q := q) (z := z) (a := a)
+      (d := d) j n θ) :
+    0 < invWeighted (W := W) (c := c) (q := q) (z := z) (a := a) (d := d)
+        j n θ :=
+  hgain.trans_le (invGain_le_invWeighted hb ho hpos hp)
+
+/-- **NEGATIVE: a positive weighted sum is not a gain (PROVED).** Drop
+only that the exact finite gain is positive, and keep the weighted sum
+positive. Numbers then exist, at curvature `2` and meals `1` and `1`,
+with income changes `3/5` at the node and `-1/2` at a child, meals
+staying positive, the weighted sum `3/5 - 1/2` positive and the exact
+utility change `3/8 - 1` negative. So `inv_weighted_pos_NEGATIVE` does
+not by itself show a gain keeping the plan in force, and the gap
+between `invGain` and `invWeighted` in `invGain_le_invWeighted` is
+real. This is the arithmetic boundary of the two finite sums, not an
+economy: whether such numbers occur at a ballot in an allocation where
+somebody owes remains OPEN. -/
+theorem invWeighted_pos_not_gain_NEGATIVE :
+    ∃ (σ c0 c1 Δ0 Δ1 : ℝ), 1 < σ ∧ 0 < c0 ∧ 0 < c0 + Δ0
+      ∧ 0 < c1 ∧ 0 < c1 + Δ1
+      ∧ 0 < c0 ^ (-σ) * Δ0 + c1 ^ (-σ) * Δ1
+      ∧ (crraUtility σ (c0 + Δ0) - crraUtility σ c0)
+          + (crraUtility σ (c1 + Δ1) - crraUtility σ c1) < 0 := by
+  have hu : ∀ x : ℝ, crraUtility 2 x = 1 - x⁻¹ := fun x => by
+    unfold crraUtility
+    rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one]
+    ring
+  refine ⟨2, 1, 1, 3 / 5, -1 / 2, by norm_num [hu, Real.one_rpow]⟩
+
+end InvGain
+
+#print axioms CompleteLoopFixedLoanShocks.invGain_self
+#print axioms CompleteLoopFixedLoanShocks.inv_gain_of_pos
+#print axioms CompleteLoopFixedLoanShocks.moves_of_invGain_pos
+#print axioms CompleteLoopFixedLoanShocks.exists_invGain_nonpos_of_decisive
+#print axioms CompleteLoopFixedLoanShocks.invGain_nonpos_of_blocker
+#print axioms CompleteLoopFixedLoanShocks.invGain_le_invWeighted
+#print axioms CompleteLoopFixedLoanShocks.pos_invWeighted_of_invGain_pos
+#print axioms CompleteLoopFixedLoanShocks.invWeighted_pos_not_gain_NEGATIVE
 #print axioms CompleteLoopFixedLoanShocks.trade_supports_alloc
 #print axioms CompleteLoopFixedLoanShocks.trade_supports_quiet
 #print axioms CompleteLoopFixedLoanShocks.worthX_zero
