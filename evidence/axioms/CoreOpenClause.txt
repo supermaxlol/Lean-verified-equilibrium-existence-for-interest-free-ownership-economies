@@ -1,0 +1,7 @@
+'CoreOpenClause.clause_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreOpenClause.claims_clause_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreOpenClause.no_neutral_clause_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreOpenClause.clause_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreOpenClause.worker_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreOpenClause.heads_clause_opens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreOpenClause.heads_clause_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
