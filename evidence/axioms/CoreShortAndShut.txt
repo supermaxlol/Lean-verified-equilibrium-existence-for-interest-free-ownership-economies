@@ -1,0 +1,3 @@
+'CoreShortAndShut.one_outcome_short_shut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreShortAndShut.shutW_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreShortAndShut.short_and_shut_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
