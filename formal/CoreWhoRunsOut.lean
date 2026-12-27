@@ -1853,28 +1853,28 @@ theorem impatient_out_stays_out [W.Plain] (G : Givens W lbar k m0 M cT e)
         CompleteLoopLongShare.ain_zero]
     | succ s =>
       rw [CompleteLoopLongShare.ain_succ,
-        CompleteLoopLongShare.ain_succ, hg_at s, if_pos (by omega)]
+        CompleteLoopLongShare.ain_succ, hg_at s, ite_eq_left (by omega)]
   have hain_g_gt : ∀ t, T < t → ain (W.house c) j g (at' t) = 0 := by
     intro t ht
     obtain ⟨s, rfl⟩ : ∃ s, t = s + 1 := ⟨t - 1, by omega⟩
     rw [CompleteLoopLongShare.ain_succ, hg_at s]
     by_cases hs : s = T
     · subst hs
-      rw [if_pos le_rfl]
+      rw [ite_eq_left le_rfl]
       exact houtT
-    · rw [if_neg (by omega)]
+    · rw [ite_eq_right (by omega)]
   -- so the splice eats what the household eats up to `T`, and
   -- its pay after `T`
   have hcNg_le : ∀ t, t ≤ T →
       cN (W.house c) (W.r c z) (W.y c z) j g (at' t)
         = cN (W.house c) (W.r c z) (W.y c z) j (a j) (at' t) := by
     intro t ht
-    rw [hcN, hcN, hain_g_le t ht, hg_at t, if_pos ht]
+    rw [hcN, hcN, hain_g_le t ht, hg_at t, ite_eq_left ht]
   have hcNg_gt : ∀ t, T < t →
       cN (W.house c) (W.r c z) (W.y c z) j g (at' t)
         = W.y c z j (at' t) := by
     intro t ht
-    rw [hcN, hain_g_gt t ht, hg_at t, if_neg (not_le.2 ht)]
+    rw [hcN, hain_g_gt t ht, hg_at t, ite_eq_right (not_le.2 ht)]
     ring
   have hdiff : ∀ t,
       cN (W.house c) (W.r c z) (W.y c z) j (a j) (at' t)
@@ -1892,16 +1892,16 @@ theorem impatient_out_stays_out [W.Plain] (G : Givens W lbar k m0 M cT e)
         rw [CompleteLoopLongShare.ain_succ,
           CompleteLoopLongShare.ain_succ, hinn_succ, hg_at s, hf_at s]
         by_cases hs : s ≤ T
-        · rw [if_pos hs, if_neg (not_lt.2 hs)]
+        · rw [ite_eq_left hs, ite_eq_right (not_lt.2 hs)]
           ring
-        · rw [if_neg hs, if_pos (not_le.1 hs)]
+        · rw [ite_eq_right hs, ite_eq_left (not_le.1 hs)]
           ring
     have hag : a j (at' t) - g (at' t) = f (at' t) := by
       rw [hg_at t, hf_at t]
       by_cases ht : t ≤ T
-      · rw [if_pos ht, if_neg (not_lt.2 ht)]
+      · rw [ite_eq_left ht, ite_eq_right (not_lt.2 ht)]
         ring
-      · rw [if_neg ht, if_pos (not_le.1 ht)]
+      · rw [ite_eq_right ht, ite_eq_left (not_le.1 ht)]
         ring
     rw [hcN, hcN]
     have e : (W.r c z (at' t) * ain (W.house c) j (a j) (at' t)
@@ -1916,26 +1916,26 @@ theorem impatient_out_stays_out [W.Plain] (G : Givens W lbar k m0 M cT e)
   have hzero_le : ∀ t, t ≤ T →
       W.r c z (at' t) * inn f (at' t) - f (at' t) = 0 := by
     intro t ht
-    rw [hf_at t, if_neg (not_lt.2 ht)]
+    rw [hf_at t, ite_eq_right (not_lt.2 ht)]
     cases t with
     | zero => rw [hinn0]; ring
     | succ s =>
-      rw [hinn_succ, hf_at s, if_neg (by omega : ¬ T < s)]
+      rw [hinn_succ, hf_at s, ite_eq_right (by omega : ¬ T < s)]
       ring
   -- the splice keeps the limits and eats a positive amount, so
   -- the household's best plan is compared against it
   have hl : Limits (W.house c) j g := by
     intro n
     rw [CompleteLoopLongShare.at_eq n]
-    rcases le_or_lt n.1 T with ht | ht
-    · rw [hg_at n.1, if_pos ht, hain_g_le n.1 ht]
+    rcases le_or_gt n.1 T with ht | ht
+    · rw [hg_at n.1, ite_eq_left ht, hain_g_le n.1 ht]
       exact h.votes.limits j _
-    · rw [hg_at n.1, if_neg (not_le.2 ht), hain_g_gt n.1 ht]
+    · rw [hg_at n.1, ite_eq_right (not_le.2 ht), hain_g_gt n.1 ht]
       exact ⟨le_rfl, fun _ => by simp⟩
   have hgpos : ∀ n, 0 < cN (W.house c) (W.r c z) (W.y c z) j g n := by
     intro n
     rw [CompleteLoopLongShare.at_eq n]
-    rcases le_or_lt n.1 T with ht | ht
+    rcases le_or_gt n.1 T with ht | ht
     · rw [hcNg_le n.1 ht]
       exact h.votes.pos j _
     · rw [hcNg_gt n.1 ht]
@@ -1991,7 +1991,7 @@ theorem impatient_out_stays_out [W.Plain] (G : Givens W lbar k m0 M cT e)
             - cN (W.house c) (W.r c z) (W.y c z) j g n)
           ≤ W.y c z j n ^ (-W.σ j)
             * (W.r c z n * inn f n - f n) := by
-        rcases le_or_lt n.1 T with ht | ht
+        rcases le_or_gt n.1 T with ht | ht
         · have e1 := hcNg_le n.1 ht
           rw [← CompleteLoopLongShare.at_eq n] at e1
           have e2 := hzero_le n.1 ht
@@ -2009,7 +2009,7 @@ theorem impatient_out_stays_out [W.Plain] (G : Givens W lbar k m0 M cT e)
       rw [mul_add] at h3
       refine h3.trans ?_
       exact add_le_add_left
-        (h4.trans (le_of_eq (by ring))) _
+        (h4.trans_eq (by ring)) _
     rw [hval (a j) (h.votes.pos j), hval g hgpos]
     linarith
   intro t htT
@@ -2031,7 +2031,7 @@ theorem impatient_out_stays_out [W.Plain] (G : Givens W lbar k m0 M cT e)
         (f := fun s => odds W j (at' s) * f (at' s))
         (fun s _ => mul_nonneg (hπ _).le (hf_nonneg _))
         (mem_range.2 (by omega : t < S))
-      rw [hf_at t, if_pos htT] at hle
+      rw [hf_at t, ite_eq_left htT] at hle
       have hd : dsum S (fun n => odds W j n * f n)
           = ∑ s ∈ range S, odds W j (at' s) * f (at' s) :=
         CompleteLoopLongShare.dsum_line S _
