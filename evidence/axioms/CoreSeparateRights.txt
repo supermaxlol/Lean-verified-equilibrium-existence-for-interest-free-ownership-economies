@@ -4,6 +4,7 @@
 'CoreSeparateRights.owes_first' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoreSeparateRights.votes_only' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoreSeparateRights.sale_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreSeparateRights.sale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoreSeparateRights.keeps_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoreSeparateRights.sale_used_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoreSeparateRights.halfD_base' depends on axioms: [propext, Classical.choice, Quot.sound]
