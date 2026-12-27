@@ -2434,9 +2434,9 @@ theorem band_capital_comeback_NEGATIVE :
       exact absurd ht0 (lt_irrefl 0)
   · intro t
     by_cases ht : Even t
-    · simp only [ht, ite_true, ite_false]
+    · simp only [if_neg (hodd t ht)]
       norm_num
-    · simp only [ht, ite_true, ite_false]
+    · simp only [if_pos (heven t ht)]
       norm_num
   · intro t
     by_cases ht : Even t
@@ -2446,10 +2446,10 @@ theorem band_capital_comeback_NEGATIVE :
       norm_num
   · intro t ht
     simp only [ht, hodd t ht, ite_true, ite_false]
-    exact trivial
+    exact ⟨trivial, trivial⟩
   · intro t ht
     simp only [ht, heven t ht, ite_true, ite_false]
-    exact trivial
+    exact ⟨trivial, trivial⟩
   · intro T
     refine ⟨2 * T + 1, by omega, ?_, ?_, ?_, ?_⟩
     · have ht : ¬ Even (2 * T + 1) := by
