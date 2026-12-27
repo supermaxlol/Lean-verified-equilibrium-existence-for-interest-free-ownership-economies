@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2084,
-  "audited_endpoints": 22705,
+  "module_count": 2085,
+  "audited_endpoints": 22708,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -44499,7 +44499,7 @@
       "stage": "LOOP",
       "title": "One outcome or many, when people differ and when compute is short",
       "source": "formal/CompleteLoopOutcomes.lean",
-      "source_sha256": "854edab4599c04229f4967c56f1d6297f3b02f73424915d514e4cb6d2440f49d",
+      "source_sha256": "4d99792f8555cec9c2f4194dd1287c2d1119fa4b51bef9f1f5e11440ae1c73fe",
       "audit_log": "evidence/axioms/CompleteLoopOutcomes.txt",
       "audit_log_sha256": "3937ff7364a1dd5eaec1d60cc6d436d80db7ed8e7a7a1549497e6b5298ce1206",
       "audited_declarations": [
@@ -46533,6 +46533,19 @@
         "CompleteLoopFixedUsed.luckW_ok",
         "CompleteLoopFixedUsed.owes_witness",
         "CompleteLoopFixedUsed.no_limit_NEGATIVE"
+      ]
+    },
+    "CoreShortAndShut": {
+      "stage": "CORE",
+      "title": "One outcome when compute is short and financing is shut",
+      "source": "formal/CoreShortAndShut.lean",
+      "source_sha256": "e026cffa70ebc4ae7079ee77abd82fa0336524c9bb5c31db85e4e9a4950a8d52",
+      "audit_log": "evidence/axioms/CoreShortAndShut.txt",
+      "audit_log_sha256": "fd67f2be0ff5b6d7e44b4cd63ad3c3112e1d69fb00ea7c12fe5b52d88c62504b",
+      "audited_declarations": [
+        "CoreShortAndShut.one_outcome_short_shut",
+        "CoreShortAndShut.shutW_ok",
+        "CoreShortAndShut.short_and_shut_witness"
       ]
     }
   },

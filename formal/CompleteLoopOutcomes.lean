@@ -95,6 +95,8 @@ settles the split: each one on the ballot lasts once it is there.
   move it, is **OPEN**.
 - `same_compute_same_outcome` needs financing open at every node. After a failed repair a
   household may want to save more than it can, and this proof does not cover that.
+  `CoreForgetsStart.one_outcome_with_closures` does, with the same split, the same path of
+  compute and people in proportion. `CoreShortAndShut` has an example with short compute.
 - It compares outcomes inside one band. The existence theorem gives an outcome in a band. It
   does not say that every outcome is in one.
 - In `even_vote_many` those who work are of one patience and one curvature, with first
