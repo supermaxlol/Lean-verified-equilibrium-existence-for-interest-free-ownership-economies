@@ -2017,7 +2017,7 @@ theorem impatient_out_stays_out [W.Plain] (G : Givens W lbar k m0 M cT e)
             * (W.r c z n * inn f n - f n) := by
         convert h4 using 1
         ring
-      exact add_le_add_left h5 _
+      exact add_le_add le_rfl h5
     rw [hval (a j) (h.votes.pos j), hval g hgpos]
     linarith
   intro t htT
