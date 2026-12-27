@@ -352,6 +352,7 @@ theorem no_rent (h : Setting W lbar k c z a m0 M cT) (hp : Plenty W c z) (n : IH
     le_antisymm (not_lt.1 fun h' => absurd (hl.compute.2.1 h') (not_lt.2 (hp n))) hl.compute.1
   have h2 := hl.capacity.1
   have h3 := hl.capacity.2.1
+  rw [topUpN_zero _ _ _ h.rent_only, add_zero] at h3
   linarith
 
 omit [W.Plain] [Nonempty S] in
@@ -999,7 +1000,7 @@ theorem groups_witness : ∃ q : ℝ, 0 < q ∧
   refine ⟨q, hq0, ?_, fun τ hτ hne => ?_, ?_⟩
   · obtain ⟨b, ho⟩ := twinRisk_ok hq0
     obtain ⟨m0, z, a, h1, -, h3, h4, h5, h6⟩ := band_split (W := twinRisk q) (Kb := Kb) (k := 1) b ho
-      (fun j => Or.inl (hℓ j)) ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩ rfl hY0 hKb0 hKb hD
+      (fun j => Or.inl (hℓ j)) ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩ rfl rfl hY0 hKb0 hKb hD
       (τ := 33 / 95) ⟨le_rfl, le_rfl⟩
     exact ⟨m0, Kb, _, z, a, h3, ⟨_, cut_shuts q⟩, fun n => ⟨h5 n, heven⟩,
       fun G i0 p o e hG hp => group_not_all_ahead h3 hG i0 hp,
@@ -1021,7 +1022,7 @@ theorem groups_witness : ∃ q : ℝ, 0 < q ∧
           show ∑ _s : Bool, (1 / 2 : ℝ) ^ (n.1 + 1) = (1 / 2) ^ n.1
           rw [Fintype.sum_bool, pow_succ]; ring }
     obtain ⟨m0, z, a, h1, -, h3, h4, h5, h6⟩ := band_split (W := coinW q) (Kb := Kb) (k := 0) b ho
-      (fun j => Or.inl (hℓ j)) ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩ rfl hY0 hKb0 hKb hD hτ
+      (fun j => Or.inl (hℓ j)) ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩ rfl rfl hY0 hKb0 hKb hD hτ
     have eev : evenSplit (coinW q) = 33 / 95 := heven
     refine ⟨m0, Kb, _, z, a, h3, h5, fun n0 => ?_⟩
     have hroom : ∀ s, (coinW q).prod.D (z n0 0) < cap ((coinW q).full (capTot (coinW q).P)) z (ich n0 s) := fun s => by

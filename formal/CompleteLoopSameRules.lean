@@ -103,6 +103,8 @@ def permData (D : VData I κ J) (σ : Equiv.Perm I) : VData I κ J where
   tlo := D.tlo
   thi := D.thi
   rule := D.rule
+  topUp := D.topUp
+  topUp_ok := D.topUp_ok
 
 /-! ## One set of numbers for every household -/
 
@@ -255,6 +257,7 @@ theorem nodeLinks_perm {z : Plan Nd} {a : I → Nd → ℝ} {n : Nd}
   saving := fun j => h.saving (σ j)
   carried := h.carried.trans (Equiv.sum_comp σ fun j => a j n).symm
   capacity := h.capacity
+  pays := h.pays
   goods := by
     have g := h.goods
     rw [← eats_sum (σ := σ)] at g

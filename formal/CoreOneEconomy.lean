@@ -569,6 +569,7 @@ theorem grown_ok : GrowOK (grown twoN ownD (51 / 50) 1 fun _ => 1) where
   heads := by norm_num [grown]
   weight := fun _ => by norm_num [grown]
   up := by norm_num [grown]
+  rent_only := rfl
   patient := fun j => by
     have h1 : (51 / 50 : ℝ) ^ (1 - ownD.σ j) ≤ 1 :=
       Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (by linarith [ownD_base.σ_gt_one j])
