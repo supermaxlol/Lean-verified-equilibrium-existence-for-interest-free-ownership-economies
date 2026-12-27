@@ -132,6 +132,34 @@ second outcome with differing savers.
   households doing some of the work, either the less patient comes
   back again and again in at least one outcome, or it stays out in
   both and the tails are ordered one way from then on.
+- `tail_capital_close`, `tail_agree_or_gap_positive_close` and
+  `pair_comeback_or_close`: the capital agreement is narrowed to
+  its exact remaining shape. With the less patient out from date
+  `T` on in both outcomes, the capital gap is arbitrarily small
+  at dates that never stop coming: for every positive size and
+  every date there is a later date at which the two capitals
+  differ by less than that size. For if the gap stayed at least
+  that size, the outcome with more capital would pay a return
+  lower by the factor `1 + fall * size` at every date
+  (`Pair.ret_falls`, the return tied to capital in the band,
+  paid for by the same split and the same path of compute), the
+  sole holder's margin equation would cut what it eats, against
+  what the other sole holder eats, by that factor at every date
+  (`holder_return_eq`; the patience cancels), and that eating
+  ratio would fall below one, against the ordering
+  `tail_ordered` proves. No quantity is received from nowhere:
+  the return gap is paid for by `Pair.ret_falls`, the eating
+  order by `tail_ordered`, the sole holding by
+  `two_person_out_holds_all` against the band. So two stays-out
+  outcomes either agree exactly from some date on, capital,
+  claims and eating, by `tail_one_outcome` read from a date the
+  capitals meet, or their capital gap is positive at every date
+  from `T` on and still arbitrarily small at dates that never
+  stop coming. That second shape is the whole of what is left
+  of the capital agreement. With both households doing some of
+  the work, a pair is therefore: comeback again and again in at
+  least one outcome, or stays out in both with capital
+  arbitrarily close again and again.
 
 ## NEGATIVE
 
@@ -179,6 +207,19 @@ second outcome with differing savers.
   return falls with capital, and those links are what a proof
   dropping the agreement must use. Paths meeting the equations,
   not outcomes, and no two outcomes are claimed from them.
+- `gap_close_not_exact_NEGATIVE`: arbitrarily close does not
+  upgrade to exactly meeting from the eating-ratio step alone.
+  An eating ratio `1 + 1 / (t + 1)`, always at least one, cut at
+  every date by the factor `1 + gap` with
+  `gap = 1 / ((t + 1) * (t + 3))`, positive at every date and
+  arbitrarily small at late dates, never zero. So the step
+  `tail_capital_close` iterates, with the ordering, is met by a
+  gap that never closes; exact agreement needs more than that
+  step, or the meeting itself. These are numbers meeting the
+  step, not an outcome of the core, and no two outcomes are
+  claimed from them. Dropping the return falling with capital
+  instead is `sole_holder_capital_not_pinned_NEGATIVE` above:
+  there the gap does not even get close.
 
 ## Limits
 
@@ -215,13 +256,20 @@ second outcome with differing savers.
   that, again and again, is the exact point left. With stays out in
   both outcomes, one outcome from that date on is now proved at
   the price of capital agreeing when the staying out starts, and
-  the more patient doing some of the work (`tail_one_outcome`).
-  Whether that capital must agree, with the pay and the return tied
-  to capital in the band, is OPEN; by
-  `sole_holder_capital_not_pinned_NEGATIVE` it does not follow from
-  the margin equations, the budget and holding everything alone.
-  The comeback shape, and two outcomes in it, are likewise OPEN.
-  No example of two outcomes is known here, and none is claimed.
+  the more patient doing some of the work (`tail_one_outcome`),
+  and the capitals are now proved arbitrarily close at dates
+  that never stop coming (`tail_capital_close`), by the return
+  falling with capital. Whether that capital must ever agree
+  exactly is OPEN, narrowed by
+  `tail_agree_or_gap_positive_close` to one shape: a gap
+  positive at every date and arbitrarily small again and again.
+  By `gap_close_not_exact_NEGATIVE` that shape meets the
+  eating-ratio step and the ordering, and by
+  `sole_holder_capital_not_pinned_NEGATIVE` exact agreement does
+  not follow from the margin equations, the budget and holding
+  everything alone. The comeback shape, and two outcomes in it,
+  are likewise OPEN. No example of two outcomes is known here,
+  and none is claimed.
 -/
 
 namespace CoreWhoRunsOut
@@ -1355,6 +1403,347 @@ theorem sole_holder_capital_not_pinned_NEGATIVE :
     fun t => by norm_num, fun t => by norm_num,
     by norm_num, by norm_num, by norm_num⟩
 
+/-- **Two outcomes that stay out have capital arbitrarily close
+again and again (PROVED).** As `tail_ordered`: a certain future
+with financing open, two households of unlike patience, curvatures
+anything, the more patient doing some of the work, two outcomes in
+one band with the same split and the same path of compute, the
+less patient out from date `T` on in both. No capital agreement
+is assumed. Then for every positive size and every date there is
+a later date at which the two capitals differ by less than that
+size. For if the gap stayed at least that size, the outcome with
+more capital would pay a return lower by the factor
+`1 + fall * size` at every date, by `Pair.ret_falls`, the return
+tied to capital in the band; the sole holder's margin equation,
+`holder_return_eq`, would cut what it eats against what the
+other sole holder eats by that factor at every date, the
+patience cancelling; and that eating ratio, to the curvature,
+would fall below one, against the ordering `tail_ordered`
+proves. The return gap is paid for by `Pair.ret_falls`, the
+eating order by `tail_ordered`, the sole holding by
+`two_person_out_holds_all` against the band; nothing is received
+from nowhere, and the size is only the test the gap is measured
+against. Exact agreement is not claimed: see
+`tail_agree_or_gap_positive_close` for the shape that is left,
+and `gap_close_not_exact_NEGATIVE` for why this step alone does
+not close it. Two outcomes themselves are neither given nor
+ruled out. -/
+theorem tail_capital_close [W.Plain] (G : Givens W lbar k m0 M cT e)
+    (hk : ∀ n, W.kap n = 1)
+    {i j : I} (h2 : ∀ m, m = i ∨ m = j)
+    (hβ : W.P.β j < W.P.β i) (hℓi : 0 < W.ℓ i)
+    (h : Pair W c z a z' a' m0 M cT) {T : ℕ}
+    (hout : ∀ t, T ≤ t → a j (at' t) = 0)
+    (hout' : ∀ t, T ≤ t → a' j (at' t) = 0) :
+    ∀ ε > 0, ∀ T₀, ∃ t, T₀ ≤ t
+      ∧ |z (at' t) 0 - z' (at' t) 0| < ε := by
+  have hij : i ≠ j := fun he => by
+    rw [he] at hβ
+    exact lt_irrefl _ hβ
+  -- one ordering direction: capital in the second outcome stays
+  -- above capital in the first, and the gap gets below any size
+  have key : ∀ {z z' : Plan (IHist Unit)}
+      {a a' : I → IHist Unit → ℝ},
+      Pair W c z a z' a' m0 M cT →
+      (∀ t, T ≤ t → a j (at' t) = 0) →
+      (∀ t, T ≤ t → a' j (at' t) = 0) →
+      z (at' T) 0 ≤ z' (at' T) 0 →
+      ∀ ε > 0, ∀ T₀, ∃ t, T₀ ≤ t
+        ∧ z' (at' t) 0 - z (at' t) 0 < ε
+        ∧ 0 ≤ z' (at' t) 0 - z (at' t) 0 := by
+    intro z z' a a' h hout hout' hcap ε hε T₀
+    by_contra hno
+    obtain ⟨hzord, -, heatord⟩ :=
+      tail_ordered G hk h2 hβ hℓi h hout hout' hcap
+    obtain ⟨-, -, hf⟩ := G.top_ret
+    have hfe : 0 < 1 + fall W lbar m0 M cT e * ε := by
+      have h1 : 0 < fall W lbar m0 M cT e * ε := mul_pos hf hε
+      linarith
+    have hS1 : T + 1 ≤ max (T + 1) T₀ := le_max_left _ _
+    have hS2 : T₀ ≤ max (T + 1) T₀ := le_max_right _ _
+    -- the gap staying at least the size, from the start date on
+    have hgap : ∀ t, max (T + 1) T₀ ≤ t →
+        ε ≤ z' (at' t) 0 - z (at' t) 0 := by
+      intro t ht
+      have h0 : 0 ≤ z' (at' t) 0 - z (at' t) 0 :=
+        sub_nonneg.2 (hzord t (by omega))
+      by_contra hlt
+      push Not at hlt
+      exact hno ⟨t, le_trans hS2 ht, hlt, h0⟩
+    -- what the sole holder eats in the second outcome, to its
+    -- curvature, over the same in the first: at least one, by the
+    -- ordering, and cut by the return factor at every date
+    set X : ℕ → ℝ := fun t =>
+      eatN W c z' a' i (at' t) ^ W.σ i
+        / eatN W c z a i (at' t) ^ W.σ i with hX
+    have hci : ∀ m, 0 < eatN W c z a i m := h.one.votes.pos i
+    have hci' : ∀ m, 0 < eatN W c z' a' i m := h.two.votes.pos i
+    have hσ : 0 < W.σ i := by linarith [G.base.σ_gt_one i]
+    have hXge : ∀ t, max (T + 1) T₀ ≤ t → 1 ≤ X t := by
+      intro t ht
+      rw [hX]
+      show 1 ≤ eatN W c z' a' i (at' t) ^ W.σ i
+        / eatN W c z a i (at' t) ^ W.σ i
+      rw [one_le_div (Real.rpow_pos_of_pos (hci _) _)]
+      exact Real.rpow_le_rpow (hci _).le
+        (heatord t (by omega)) hσ.le
+    have hstep : ∀ t, max (T + 1) T₀ ≤ t →
+        X (t + 1) ≤ X t / (1 + fall W lbar m0 M cT e * ε) := by
+      intro t ht
+      have htT : T ≤ t := by omega
+      have ha : 0 < a i (at' t) := by
+        rw [(two_person_out_holds_all h.one h2 hij
+          (hout t htT)).1]
+        exact G.m0_pos.trans_le (h.one.band _).1
+      have ha' : 0 < a' i (at' t) := by
+        rw [(two_person_out_holds_all h.two h2 hij
+          (hout' t htT)).1]
+        exact G.m0_pos.trans_le (h.two.band _).1
+      have he := holder_return_eq G.base G.ok h.one.votes hk ha
+      have he' := holder_return_eq G.base G.ok h.two.votes hk ha'
+      have hkN : kN (W.full c) plain z (at' (t + 1))
+          = z (at' t) 0 := by
+        rw [← CompleteLoopLongShare.at_succ]
+        exact CoreForgetsStart.kN_ich W c z (at' t) ()
+      have hkN' : kN (W.full c) plain z' (at' (t + 1))
+          = z' (at' t) 0 := by
+        rw [← CompleteLoopLongShare.at_succ]
+        exact CoreForgetsStart.kN_ich W c z' (at' t) ()
+      have hK : kN (W.full c) plain z (at' (t + 1))
+          ≤ kN (W.full c) plain z' (at' (t + 1)) := by
+        rw [hkN, hkN']
+        exact hzord t htT
+      have hret := h.ret_falls G hK
+      rw [hkN, hkN'] at hret
+      have hβi : 0 < W.P.β i := G.base.reg.β_pos i
+      have hrpos : 0 < W.r c z (at' (t + 1)) := by
+        have h1 : 0 < W.P.β i * W.r c z (at' (t + 1)) := by
+          rw [he]
+          exact Real.rpow_pos_of_pos
+            (div_pos (hci _) (hci _)) _
+        exact pos_of_mul_pos_left h1 hβi.le
+      have hr'pos : 0 < W.r c z' (at' (t + 1)) := by
+        have h1 : 0 < W.P.β i * W.r c z' (at' (t + 1)) := by
+          rw [he']
+          exact Real.rpow_pos_of_pos
+            (div_pos (hci' _) (hci' _)) _
+        exact pos_of_mul_pos_left h1 hβi.le
+      have hfactor : (1 + fall W lbar m0 M cT e * ε)
+          * W.r c z' (at' (t + 1)) ≤ W.r c z (at' (t + 1)) := by
+        refine le_trans ?_ hret
+        refine mul_le_mul_of_nonneg_right ?_ hr'pos.le
+        have h1 := mul_le_mul_of_nonneg_left (hgap t ht) hf.le
+        linarith
+      have e1 : eatN W c z' a' i (at' (t + 1)) ^ W.σ i
+          = W.P.β i * W.r c z' (at' (t + 1))
+            * eatN W c z' a' i (at' t) ^ W.σ i := by
+        rw [Real.div_rpow (hci' _).le (hci' _).le,
+          eq_div_iff (Real.rpow_pos_of_pos (hci' _) _).ne'] at he'
+        linarith
+      have e0 : eatN W c z a i (at' (t + 1)) ^ W.σ i
+          = W.P.β i * W.r c z (at' (t + 1))
+            * eatN W c z a i (at' t) ^ W.σ i := by
+        rw [Real.div_rpow (hci _).le (hci _).le,
+          eq_div_iff (Real.rpow_pos_of_pos (hci _) _).ne'] at he
+        linarith
+      rw [hX]
+      show eatN W c z' a' i (at' (t + 1)) ^ W.σ i
+          / eatN W c z a i (at' (t + 1)) ^ W.σ i
+        ≤ (eatN W c z' a' i (at' t) ^ W.σ i
+            / eatN W c z a i (at' t) ^ W.σ i)
+          / (1 + fall W lbar m0 M cT e * ε)
+      rw [e1, e0, div_div, div_le_div_iff₀
+        (mul_pos (mul_pos hβi hrpos)
+          (Real.rpow_pos_of_pos (hci _) _))
+        (mul_pos (Real.rpow_pos_of_pos (hci _) _) hfe)]
+      have h1 := mul_le_mul_of_nonneg_left hfactor
+        (mul_nonneg hβi.le (mul_nonneg
+          (Real.rpow_nonneg (hci' _).le _)
+          (Real.rpow_nonneg (hci _).le _)))
+      nlinarith
+    have hiter : ∀ n, X (max (T + 1) T₀ + n)
+        ≤ X (max (T + 1) T₀)
+          / (1 + fall W lbar m0 M cT e * ε) ^ n := by
+      intro n
+      induction n with
+      | zero => simp
+      | succ n ih =>
+        have hd : max (T + 1) T₀ + (n + 1)
+            = (max (T + 1) T₀ + n) + 1 := by omega
+        rw [hd]
+        refine (hstep _ (by omega)).trans ?_
+        rw [pow_succ, ← div_div]
+        exact div_le_div_of_nonneg_right ih hfe.le
+    obtain ⟨n, hn⟩ : ∃ n, X (max (T + 1) T₀)
+        / (1 + fall W lbar m0 M cT e * ε) ^ n < 1 := by
+      have hq0 : (0 : ℝ) < (1 + fall W lbar m0 M cT e * ε)⁻¹ :=
+        inv_pos.2 hfe
+      have hq1 : (1 + fall W lbar m0 M cT e * ε)⁻¹ < 1 :=
+        inv_lt_one_of_one_lt₀ (by
+          have h1 : 0 < fall W lbar m0 M cT e * ε :=
+            mul_pos hf hε
+          linarith)
+      have h1 : Tendsto (fun n : ℕ => X (max (T + 1) T₀)
+          * ((1 + fall W lbar m0 M cT e * ε)⁻¹) ^ n)
+          atTop (𝓝 0) := by
+        simpa using
+          (tendsto_pow_atTop_nhds_zero_of_lt_one hq0.le hq1).const_mul
+            (X (max (T + 1) T₀))
+      obtain ⟨n, hn⟩ := (h1.eventually_lt_const one_pos).exists
+      refine ⟨n, ?_⟩
+      rw [div_eq_mul_inv, inv_pow]
+      exact hn
+    have h2 := (hXge _ (by omega : max (T + 1) T₀
+      ≤ max (T + 1) T₀ + n)).trans (hiter n)
+    linarith
+  intro ε hε T₀
+  rcases le_total (z (at' T) 0) (z' (at' T) 0) with hcap | hcap
+  · obtain ⟨t, ht, hlt, h0⟩ := key h hout hout' hcap ε hε T₀
+    refine ⟨t, ht, ?_⟩
+    rw [abs_of_nonpos (by linarith)]
+    linarith
+  · obtain ⟨t, ht, hlt, h0⟩ :=
+      key h.swap hout' hout hcap ε hε T₀
+    refine ⟨t, ht, ?_⟩
+    rw [abs_of_nonneg (by linarith)]
+    exact hlt
+
+/-- **Stays out in both: exact agreement from some date, or a gap
+positive always and arbitrarily small again and again (PROVED).**
+As `tail_capital_close`. Either the capitals meet at some date
+from `T` on, and then capital, both households' claims and, after
+that date, what each eats agree from then on, by
+`tail_one_outcome` read from the meeting date; or the capitals
+differ at every date from `T` on, and still differ by less than
+any given size at dates that never stop coming, by
+`tail_capital_close`. The second shape is the exact obstruction
+left for the capital agreement: nothing weaker is left open, and
+by `gap_close_not_exact_NEGATIVE` the eating-ratio step and the
+ordering alone do not rule it out. Which shape occurs is OPEN.
+Two outcomes themselves are neither given nor ruled out. -/
+theorem tail_agree_or_gap_positive_close [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (hk : ∀ n, W.kap n = 1)
+    {i j : I} (h2 : ∀ m, m = i ∨ m = j)
+    (hβ : W.P.β j < W.P.β i) (hℓi : 0 < W.ℓ i)
+    (h : Pair W c z a z' a' m0 M cT) {T : ℕ}
+    (hout : ∀ t, T ≤ t → a j (at' t) = 0)
+    (hout' : ∀ t, T ≤ t → a' j (at' t) = 0) :
+    (∃ S, T ≤ S
+      ∧ (∀ t, S ≤ t → z (at' t) 0 = z' (at' t) 0)
+      ∧ (∀ t, S ≤ t → a i (at' t) = a' i (at' t))
+      ∧ (∀ t, S ≤ t → a j (at' t) = a' j (at' t))
+      ∧ ∀ t, S < t →
+        eatN W c z a i (at' t) = eatN W c z' a' i (at' t)
+        ∧ eatN W c z a j (at' t) = eatN W c z' a' j (at' t))
+    ∨ ((∀ t, T ≤ t → z (at' t) 0 ≠ z' (at' t) 0)
+      ∧ ∀ ε > 0, ∀ T₀, ∃ t, T₀ ≤ t
+        ∧ |z (at' t) 0 - z' (at' t) 0| < ε) := by
+  by_cases hmeet : ∃ S, T ≤ S ∧ z (at' S) 0 = z' (at' S) 0
+  · obtain ⟨S, hS, heq⟩ := hmeet
+    obtain ⟨h1, h2', h3, h4⟩ := tail_one_outcome G hk h2 hβ hℓi h
+      (fun t ht => hout t (le_trans hS ht))
+      (fun t ht => hout' t (le_trans hS ht)) heq
+    exact Or.inl ⟨S, hS, h1, h2', h3, h4⟩
+  · refine Or.inr ⟨fun t ht heq => hmeet ⟨t, ht, heq⟩,
+      tail_capital_close G hk h2 hβ hℓi h hout hout'⟩
+
+/-- **Two outcomes: comeback in at least one, or stays out in both
+with capital arbitrarily close again and again (PROVED).** Two
+households of unlike patience, both doing some of the work, two
+outcomes in one band with the same split and the same path of
+compute, financing open. Either the less patient comes back
+again and again in at least one outcome, or it stays out in both
+from some date on and the two capitals differ by less than any
+given size at dates that never stop coming. This is
+`pair_comeback_or_ordered` with `tail_capital_close` read on the
+stays-out shape. It does not rule two outcomes out: the comeback
+shape in an outcome, and exact capital agreement in the
+stays-out shape, narrowed to
+`tail_agree_or_gap_positive_close`, are both still open. Two
+outcomes themselves are neither given nor ruled out. -/
+theorem pair_comeback_or_close [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (hk : ∀ n, W.kap n = 1)
+    {i j : I} (h2 : ∀ m, m = i ∨ m = j)
+    (hβ : W.P.β j < W.P.β i) (hℓi : 0 < W.ℓ i) (hℓj : 0 < W.ℓ j)
+    (h : Pair W c z a z' a' m0 M cT) :
+    ((∀ T, ∃ t, T ≤ t ∧ 0 < a j (at' t))
+      ∨ (∀ T, ∃ t, T ≤ t ∧ 0 < a' j (at' t)))
+    ∨ ∃ T, (∀ t, T ≤ t → a j (at' t) = 0)
+      ∧ (∀ t, T ≤ t → a' j (at' t) = 0)
+      ∧ ∀ ε > 0, ∀ T₀, ∃ t, T₀ ≤ t
+        ∧ |z (at' t) 0 - z' (at' t) 0| < ε := by
+  rcases pair_comeback_or_ordered G hk h2 hβ hℓi hℓj h with
+    hback | ⟨T, hout, hout', -⟩
+  · exact Or.inl hback
+  · exact Or.inr ⟨T, hout, hout',
+      tail_capital_close G hk h2 hβ hℓi h hout hout'⟩
+
+/-- **Arbitrarily close does not upgrade to exactly meeting, from
+the eating-ratio step alone (NEGATIVE, for that step).** Numbers
+meeting the step `tail_capital_close` iterates: an eating ratio
+`1 + 1 / (t + 1)`, at least one at every date, cut at every date
+by the factor `1 + gap` where `gap = 1 / ((t + 1) * (t + 3))` is
+positive at every date, arbitrarily small at late dates, and
+never zero. So the step, with the ordering, is met by a gap that
+never closes: exact capital agreement needs more than that step,
+or the meeting itself. Dropping the return falling with capital
+instead, the gap need not even get close:
+`sole_holder_capital_not_pinned_NEGATIVE`. These are numbers
+meeting the step, not an outcome of the core, and no two outcomes
+are claimed from them. -/
+theorem gap_close_not_exact_NEGATIVE :
+    ∃ ρ gap : ℕ → ℝ,
+      (∀ t, 1 ≤ ρ t) ∧ (∀ t, 0 < gap t) ∧ (∀ t, gap t ≠ 0) ∧
+      (∀ ε > 0, ∃ t, gap t < ε) ∧
+      ∀ t, ρ (t + 1) ^ 2 ≤ ρ t ^ 2 / (1 + gap t) := by
+  refine ⟨fun t => 1 + 1 / ((t : ℝ) + 1),
+    fun t => 1 / (((t : ℝ) + 1) * ((t : ℝ) + 3)),
+    fun t => by
+      have h1 : (0 : ℝ) < 1 / ((t : ℝ) + 1) := by positivity
+      linarith,
+    fun t => by positivity,
+    fun t => ne_of_gt (by positivity),
+    ?_, ?_⟩
+  · intro ε hε
+    obtain ⟨t, ht⟩ := exists_nat_gt (1 / ε + 1)
+    refine ⟨t, ?_⟩
+    have ht1 : (1 : ℝ) < t := by
+      have h1 : (0 : ℝ) < 1 / ε := by positivity
+      have h2 : (1 : ℝ) < 1 / ε + 1 := by linarith
+      exact h2.trans ht
+    have h3 : (1 : ℝ) / (((t : ℝ) + 1) * ((t : ℝ) + 3))
+        < 1 / (t : ℝ) := by
+      refine one_div_lt_one_div_of_lt (by linarith) ?_
+      have h4 : (0 : ℝ) ≤ t := by positivity
+      nlinarith
+    refine h3.trans ?_
+    rw [div_lt_iff₀ (by linarith : (0 : ℝ) < t)]
+    have h4 : (1 : ℝ) / ε < t := by linarith
+    rw [div_lt_iff₀ hε] at h4
+    linarith
+  · intro t
+    have ht : (0 : ℝ) ≤ t := by positivity
+    have hgap : (0 : ℝ) < 1 / ((t + 1) * (t + 3)) := by
+      positivity
+    have heq : (1 + 1 / ((t : ℝ) + 1))
+        = (1 + 1 / (((t : ℝ) + 1) * ((t : ℝ) + 3)))
+          * (1 + 1 / ((t : ℝ) + 1 + 1)) := by
+      field_simp
+      ring
+    have hρ : (0 : ℝ) < 1 + 1 / ((t : ℝ) + 1 + 1) := by
+      positivity
+    show (1 + 1 / (((t + 1 : ℕ) : ℝ) + 1)) ^ 2
+      ≤ (1 + 1 / ((t : ℝ) + 1)) ^ 2
+        / (1 + 1 / (((t : ℝ) + 1) * ((t : ℝ) + 3)))
+    push_cast
+    rw [heq, div_le_iff₀ (by linarith : (0 : ℝ)
+      < 1 + 1 / (((t : ℝ) + 1) * ((t : ℝ) + 3)))]
+    have h1 : (1 : ℝ) ≤ 1 + 1 / (((t : ℝ) + 1) * ((t : ℝ) + 3)) := by
+      linarith
+    nlinarith [sq_nonneg (1 + 1 / ((t : ℝ) + 1 + 1)),
+      mul_le_mul_of_nonneg_left h1
+        (sq_nonneg (1 + 1 / ((t : ℝ) + 1 + 1)))]
+
 end CoreWhoRunsOut
 
 #print axioms CoreWhoRunsOut.weighted_step_le
@@ -1379,3 +1768,7 @@ end CoreWhoRunsOut
 #print axioms CoreWhoRunsOut.tail_ordered
 #print axioms CoreWhoRunsOut.pair_comeback_or_ordered
 #print axioms CoreWhoRunsOut.sole_holder_capital_not_pinned_NEGATIVE
+#print axioms CoreWhoRunsOut.tail_capital_close
+#print axioms CoreWhoRunsOut.tail_agree_or_gap_positive_close
+#print axioms CoreWhoRunsOut.pair_comeback_or_close
+#print axioms CoreWhoRunsOut.gap_close_not_exact_NEGATIVE
