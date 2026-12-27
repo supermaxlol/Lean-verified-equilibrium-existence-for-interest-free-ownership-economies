@@ -1,0 +1,6 @@
+'CompleteLoopFixedTree.price_clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopFixedTree.fixed_point_loans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopFixedTree.bestN_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopFixedTree.loans_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopFixedTree.fixT_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopFixedTree.fixed_on_every_tree' depends on axioms: [propext, Classical.choice, Quot.sound]

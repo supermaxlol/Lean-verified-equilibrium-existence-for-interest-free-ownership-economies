@@ -132,7 +132,7 @@ theorem loan_step (hP : Regular E.P) (hx1 : ∑ j, x0 j = 1)
     (hbest : ∀ j, BestN (houses E x0 tr kap pr) (E.σ j) r (lift tr s r y) j (p j))
     {k Rl W : ℝ} (hRl : 0 < Rl)
     (hret : ∑ j, (p j n - s j n) < k → ∀ c, tr.par c = some n → Rl ≤ r c)
-    (hy0 : ∑ j, (p j n - s j n) < k → ∀ c, tr.par c = some n → ∀ j, 0 ≤ y j c)
+    (hy0 : ∑ j, (p j n - s j n) < k → ∀ c, tr.par c = some n → 0 ≤ ∑ j, y j c)
     (hgoods : ∑ j, (p j n - s j n) < k → ∀ c, tr.par c = some n →
       r c * (∑ j, (p j n - s j n) + ∑ j, s j n) + ∑ j, y j c + ∑ j, s j c ≤ W)
     (hopen : kap n = 1 → k + ∑ j, W / (E.P.β j * Rl) ^ (1 / E.σ j)
@@ -226,7 +226,7 @@ theorem loan_step (hP : Regular E.P) (hx1 : ∑ j, x0 j = 1)
         linarith
       have e5 : r c * Sp ≤ (E.P.β j * Rl) ^ (1 / E.σ j) * e := by
         have h6 := hgoods hlt c hc
-        have h7 : 0 ≤ ∑ i, y i c := sum_nonneg fun i _ => hy0 hlt c hc i
+        have h7 : 0 ≤ ∑ i, y i c := hy0 hlt c hc
         have h8 : 0 ≤ ∑ i, s i c := sum_nonneg fun i _ => l.nonneg i c
         have h9 := mul_le_mul_of_nonneg_left hSpS (hrc c hc)
         linarith [h4 j]
@@ -346,10 +346,10 @@ structure SmallLims (E : Econ I κ J) (tr : CompleteLoopTree.Tree Nd) (kap : Nd 
   /-- after a shut node nobody may owe more than its part of labour can carry -/
   work : ∀ j n c, kap n = 0 → tr.par c = some n → s j c ≤ lb j n * fY E (ψ n)
 
-/-- **The range of capital when households may owe (PROVED).** As
-`CompleteLoopNodeRange.node_range`, with limits on loans. The edges are those for the
-economy `half E`, and don't mention the limits. -/
-theorem loan_range {lbar a0 w0 η ζ m M : ℝ} (q : Prim E lbar) (ha : 0 < a0) (hw : 0 < w0)
+/-- **The range of capital when payments pass between households (PROVED).** As `loan_range`, with one
+more part `g` in incomes. What one gets another gives, at the same node. At a shut node it takes at most the
+part `x` of a household's pay. -/
+theorem loan_range_pay {lbar a0 w0 η ζ m M : ℝ} (q : Prim E lbar) (ha : 0 < a0) (hw : 0 < w0)
     (hη : 0 < η) (hζ : 0 < ζ) (hζ1 : ζ ≤ 1)
     (hδ1 : E.P.δ < 1) (e : FamEdges (half E) a0 w0 η ζ m M) {ψ : Nd → ℝ}
     (f : FamFloor E tr kap ζ m ψ)
@@ -360,11 +360,15 @@ theorem loan_range {lbar a0 w0 η ζ m M : ℝ} (q : Prim E lbar) (ha : 0 < a0) 
       ∑ k ∈ univ.filter (fun k => tr.par k = some n), pr k = pr n)
     {o : Nd → ℝ} {lb : I → Nd → ℝ} (hlb : LabOK lb tr kap)
     (l : Lims tr kap E.P.δ s) (sm : SmallLims E tr kap s lb θ ψ)
+    {g : I → Nd → ℝ} (hg0 : ∀ n, ∑ j, g j n = 0) {x : ℝ} (hx : x ≤ 1)
+    (hg1 : ∀ j n, kap n = 0 → -g j n ≤ x * y j n)
+    (hg2 : ∀ j n c, kap n = 0 → tr.par c = some n → s j c + g j c ≤ (1 - 2 * x) * (lb j n * fY E (ψ n)))
     (F : FamNums E tr a0 w0 η m M θ ψ (fun n => ∑ j, (p j n - s j n)) o r y lb)
-    (hbest : ∀ j, BestN (houses E x0 tr kap pr) (E.σ j) r (lift tr s r y) j (p j)) :
+    (hbest : ∀ j, BestN (houses E x0 tr kap pr) (E.σ j) r (lift tr s r fun j n => y j n + g j n) j (p j)) :
     ∀ n, (∃ k, tr.par k = some n) → ψ n ≤ ∑ j, (p j n - s j n) ∧ ∑ j, (p j n - s j n) ≤ M := by
   set S : Nd → ℝ := fun n => ∑ j, (p j n - s j n) with hS
   have hd : 0 < 1 - E.P.δ := by linarith
+  have hyg : ∀ n, ∑ j, (y j n + g j n) = ∑ j, y j n := fun n => by rw [sum_add_distrib, hg0, add_zero]
   have hlo : ∀ n, 0 < floorAt E tr ψ n := fun n => by
     unfold floorAt
     rcases tr.par n with _ | k
@@ -420,7 +424,7 @@ theorem loan_range {lbar a0 w0 η ζ m M : ℝ} (q : Prim E lbar) (ha : 0 < a0) 
         linarith
       have hf0 : 0 < fY E (ψ n) := add_pos hYk (mul_pos hd hk0)
       refine loan_step (W := 2 * fY E (ψ n)) (e := a0 * o n) q.reg hx1 q.σ_pos q.σ_ne_one l hκ hp
-        (hsum n hch) hch hbest hRl (fun hlt c hc => ?_) (fun hlt c hc j => ?_) (fun hlt c hc => ?_)
+        (hsum n hch) hch hbest hRl (fun hlt c hc => ?_) (fun hlt c hc => ?_) (fun hlt c hc => ?_)
         (fun hop => ?_) fun hcl => ?_
       · obtain ⟨h3, h4, h5, -⟩ := hrd hlt c hc
         have h6 := hrK c
@@ -430,7 +434,8 @@ theorem loan_range {lbar a0 w0 η ζ m M : ℝ} (q : Prim E lbar) (ha : 0 < a0) 
         have e1 : ∀ x : ℝ, a0 * (η * E.Y x) / x = a0 * η * (E.Y x / x) := fun x => by ring
         rw [e1] at h8 ⊢
         linarith [F.ret c]
-      · exact (mul_nonneg (hlb.nonneg j c) (mul_pos hw (ho c)).le).trans (F.wage j c)
+      · rw [hyg]
+        exact sum_nonneg fun j _ => (mul_nonneg (hlb.nonneg j c) (mul_pos hw (ho c)).le).trans (F.wage j c)
       · obtain ⟨h3, h4, h5, h10⟩ := hrd hlt c hc
         have h6 := F.goods c
         have hr0 := hd.le.trans (hR0 c)
@@ -441,6 +446,7 @@ theorem loan_range {lbar a0 w0 η ζ m M : ℝ} (q : Prim E lbar) (ha : 0 < a0) 
         have h12 := sm.goods n c hc
         have h13 : 0 ≤ ∑ j, y j c := sum_nonneg fun j _ =>
           (mul_nonneg (hlb.nonneg j c) (mul_pos hw (ho c)).le).trans (F.wage j c)
+        rw [hyg]
         show r c * (S n + _) + _ + _ ≤ _
         unfold fY at h6 h12 ⊢
         linarith
@@ -452,6 +458,7 @@ theorem loan_range {lbar a0 w0 η ζ m M : ℝ} (q : Prim E lbar) (ha : 0 < a0) 
         rw [sum_congr rfl fun j _ => want_half q j hRl] at h3
         have h8 : ψ n + ∑ j, 2 * fY E (ψ n) / (E.P.β j * (a0 * (η * E.Y (ψ n)) / ψ n + (1 - E.P.δ)))
           ^ (1 / E.σ j) ≤ (a0 + w0) * (η * E.Y (ζ * ψ n)) + (1 - E.P.δ) * (ζ * ψ n) := h3
+        rw [hyg]
         show _ ≤ r n * capAt E tr S n + _
         linarith
       · have h3 := f.cls n hcl
@@ -479,8 +486,12 @@ theorem loan_range {lbar a0 w0 η ζ m M : ℝ} (q : Prim E lbar) (ha : 0 < a0) 
             (show 0 ≤ fY E (readK E tr θ M S c) from
               (add_pos (q.Y_pos (hrK c)) (mul_pos hd (hrK c))).le)
           have h13 := mul_le_mul_of_nonneg_left h7 (hlb.nonneg j n)
-          linarith [F.pay j c, sm.work j n c hcl hc]
+          have h14 := mul_le_mul_of_nonneg_left (hg1 j n hcl) (hB j).le
+          have h15 := mul_le_mul_of_nonneg_left (h10.trans (le_of_eq_of_le (by ring) h11)) (sub_nonneg.mpr hx)
+          have h16 := hg2 j n c hcl hc
+          linarith [F.pay j c]
     · have h3 : S n ≤ r n * capAt E tr S n + ∑ j, y j n := by
+        rw [← hyg]
         have h4 := xIn_sum (E := E) (p := p) (s := s) (kap := kap) (pr := pr) (tr := tr) hx1 n
         rw [show capAt E tr S n = _ from h4.symm, mul_sum, ← sum_add_distrib]
         refine sum_le_sum fun j _ => ?_
@@ -499,6 +510,27 @@ theorem loan_range {lbar a0 w0 η ζ m M : ℝ} (q : Prim E lbar) (ha : 0 < a0) 
       unfold capAt floorAt; rw [hn]; exact h1
   exact fun n hn => step n hn (band n).1 (band n).2
 
+/-- **The range of capital when households may owe (PROVED).** As
+`CompleteLoopNodeRange.node_range`, with limits on loans. The edges are those for the
+economy `half E`, and don't mention the limits. -/
+theorem loan_range {lbar a0 w0 η ζ m M : ℝ} (q : Prim E lbar) (ha : 0 < a0) (hw : 0 < w0)
+    (hη : 0 < η) (hζ : 0 < ζ) (hζ1 : ζ ≤ 1)
+    (hδ1 : E.P.δ < 1) (e : FamEdges (half E) a0 w0 η ζ m M) {ψ : Nd → ℝ}
+    (f : FamFloor E tr kap ζ m ψ)
+    {θ : Nd → ℝ} (hθ : ∀ n, 0 < θ n) (hθψ : ∀ n, θ n ≤ ψ n)
+    (hx1 : ∑ j, x0 j = 1)
+    (hκ : ∀ n, kap n = 0 ∨ kap n = 1) (hp : ∀ n, 0 < pr n)
+    (hsum : ∀ n, (∃ k, tr.par k = some n) →
+      ∑ k ∈ univ.filter (fun k => tr.par k = some n), pr k = pr n)
+    {o : Nd → ℝ} {lb : I → Nd → ℝ} (hlb : LabOK lb tr kap)
+    (l : Lims tr kap E.P.δ s) (sm : SmallLims E tr kap s lb θ ψ)
+    (F : FamNums E tr a0 w0 η m M θ ψ (fun n => ∑ j, (p j n - s j n)) o r y lb)
+    (hbest : ∀ j, BestN (houses E x0 tr kap pr) (E.σ j) r (lift tr s r y) j (p j)) :
+    ∀ n, (∃ k, tr.par k = some n) → ψ n ≤ ∑ j, (p j n - s j n) ∧ ∑ j, (p j n - s j n) ≤ M :=
+  loan_range_pay q ha hw hη hζ hζ1 hδ1 e f hθ hθψ hx1 hκ hp hsum hlb l sm (g := fun _ _ => 0) (x := 0)
+    (fun _ => sum_const_zero) zero_le_one (fun _ _ _ => by simp)
+    (fun j n c h1 h2 => by simpa using sm.work j n c h1 h2) F (by simpa using hbest)
+
 end CompleteLoopBorrowFloor
 
 #print axioms CompleteLoopBorrowFloor.bef_child
@@ -509,4 +541,5 @@ end CompleteLoopBorrowFloor
 #print axioms CompleteLoopBorrowFloor.loan_step
 #print axioms CompleteLoopBorrowFloor.half_prim
 #print axioms CompleteLoopBorrowFloor.want_half
+#print axioms CompleteLoopBorrowFloor.loan_range_pay
 #print axioms CompleteLoopBorrowFloor.loan_range
