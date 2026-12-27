@@ -2008,8 +2008,16 @@ theorem impatient_out_stays_out [W.Plain] (G : Givens W lbar k m0 M cT e)
       have h4 := mul_le_mul_of_nonneg_left hcoef (hπ n).le
       rw [mul_add] at h3
       refine h3.trans ?_
-      exact add_le_add_left
-        (h4.trans_eq (by ring)) _
+      have h5 : odds W j n
+            * (cN (W.house c) (W.r c z) (W.y c z) j g n
+                ^ (-W.σ j)
+              * (cN (W.house c) (W.r c z) (W.y c z) j (a j) n
+                - cN (W.house c) (W.r c z) (W.y c z) j g n))
+          ≤ odds W j n * W.y c z j n ^ (-W.σ j)
+            * (W.r c z n * inn f n - f n) := by
+        convert h4 using 1
+        ring
+      exact add_le_add_left h5 _
     rw [hval (a j) (h.votes.pos j), hval g hgpos]
     linarith
   intro t htT
