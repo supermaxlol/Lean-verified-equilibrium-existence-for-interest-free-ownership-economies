@@ -2078,14 +2078,13 @@ theorem reinvest_floor_bounded_iff {S : Type*} [Fintype S]
 
 /-- **At the boundary the threshold is what wear leaves (PROVED).**
 If `β (1-δ)^(1-σ) = 1` then `β^(1/(σ-1)) = 1-δ`. -/
-theorem boundary_threshold_eq {β σ δ : ℝ} (hβ : 0 < β) (hσ : 1 < σ)
+theorem boundary_threshold_eq {β σ δ : ℝ} (_hβ : 0 < β) (hσ : 1 < σ)
     (hδ : δ < 1) (hbd : β * (1 - δ) ^ (1 - σ) = 1) :
     β ^ (1 / (σ - 1)) = 1 - δ := by
   have hs : (0 : ℝ) < 1 - δ := by linarith
   have hβeq : β = (1 - δ) ^ (σ - 1) := by
-    have h1 : β = ((1 - δ) ^ (1 - σ))⁻¹ := by
-      rw [← hbd]
-      field_simp
+    have h1 : β = ((1 - δ) ^ (1 - σ))⁻¹ :=
+      eq_inv_of_mul_eq_one_left hbd
     rw [h1, ← Real.rpow_neg hs.le]
     congr 1
     ring
