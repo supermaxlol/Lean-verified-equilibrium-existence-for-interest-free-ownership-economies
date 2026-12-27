@@ -275,7 +275,7 @@ theorem several_outcomes [DecidableEq S] [Nonempty S] [Nonempty I] {W : VInf S I
       split_unbeaten := fun n t _ => ?_
       invest_unbeaten := hv.invest_unbeaten }, hs, fun n => (h3 n).1, fun n => (h4 n).1,
     fun n => ⟨(hl n).owned, (hl n).room, (hl n).dues, (hl n).covers, (hl n).compute, (hl n).income,
-      (hl n).saving, (hl n).carried, (hl n).capacity, (hl n).goods⟩, M, ch, hfull⟩
+      (hl n).saving, (hl n).carried, (hl n).capacity, (hl n).pays, (hl n).goods⟩, M, ch, hfull⟩
   -- no split moves what anybody owes, so nobody gains
   refine same_incomes (W := W) (c := c) b ho (hK n) (fun j => ?_) hv.best fun i => ?_
   · have e : ain (W.house c) j (a j) n = W.ℓ j * kN (W.full c) plain z n := hsh n j
@@ -423,13 +423,14 @@ omit [Fintype S] in
 wears out. -/
 theorem plenty_flat (b : VoteBase W.toVData lbar) {z : Plan (IHist S)} (hp : Plenty W c z)
     (hK : ∀ n, 0 < kN (W.full c) plain z n) (hC : ∀ n, 0 < cap (W.full c) z n)
-    (hf : ∀ n, baseN (W.full c) z n ≤ topN (W.full c) plain z n)
+    (hf : ∀ n, baseN (W.full c) z n ≤ topN (W.full c) plain z n) (hu : W.topUp = 0)
     (n : IHist S) : rnN (W.full c) plain z n = 0 ∧ iN (W.full c) plain z n = 0 := by
   have h1 : rnN (W.full c) plain z n = 0 := by
     refine le_antisymm (not_lt.1 fun h => ?_) (b.mreg.rn_nonneg (hC n) (hK n))
     exact absurd ((b.mreg.rn_pos_iff (hC n) (hK n)).1 h) (not_lt.2 (hp n))
   refine ⟨h1, ?_⟩
-  have h2 : topN (W.full c) plain z n ≤ 0 := (min_le_left _ _).trans h1.le
+  have h2 : topN (W.full c) plain z n ≤ 0 :=
+    (min_le_left _ _).trans (by rw [topUpN_zero _ _ _ hu, add_zero]; exact h1.le)
   have h3 : 0 ≤ baseN (W.full c) z n := mul_nonneg b.bc_pos.le (le_max_left _ _)
   have h4 : baseN (W.full c) z n = 0 := le_antisymm ((hf n).trans h2) h3
   have h5 : topN (W.full c) plain z n = 0 := le_antisymm h2 (h4 ▸ hf n)
@@ -439,13 +440,14 @@ theorem plenty_flat (b : VoteBase W.toVData lbar) {z : Plan (IHist S)} (hp : Ple
   · rfl
 
 /-- An outcome whose stocks are positive and whose rent can keep the floor. The
-existence theorem gives these. -/
+existence theorem gives these. Only the rent pays for compute here. -/
 structure Good (W : VInf S I κ J) (c : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ) : Prop where
   votes : W.VoteEq c z a
   K_pos : ∀ n, 0 < kN (W.full c) plain z n
   C_pos : ∀ n, 0 < cap (W.full c) z n
   floor : ∀ n, baseN (W.full c) z n ≤ topN (W.full c) plain z n
   plenty : Plenty W c z
+  rent_only : W.topUp = 0
 
 /-- **At the prices of one outcome, the claims of another buy at least what they buy
 there (PROVED).** -/
@@ -457,8 +459,8 @@ theorem buys_more [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) 
     cN (W.house c) (W.r c z') (W.y c z') j (a' j) n ≤ cN (W.house c) (W.r c z) (W.y c z) j (a' j) n := by
   obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
   set W : VInf S I κ J := { D with lam := lam, kap := kap, pr := pr }
-  obtain ⟨r1, i1⟩ := plenty_flat b h.plenty h.K_pos h.C_pos h.floor n
-  obtain ⟨r2, i2⟩ := plenty_flat b h'.plenty h'.K_pos h'.C_pos h'.floor n
+  obtain ⟨r1, i1⟩ := plenty_flat b h.plenty h.K_pos h.C_pos h.floor h.rent_only n
+  obtain ⟨r2, i2⟩ := plenty_flat b h'.plenty h'.K_pos h'.C_pos h'.floor h'.rent_only n
   have hK := h.K_pos n
   have hK' := h'.K_pos n
   have hsum : 0 < W.prod.α + W.prod.ω := add_pos b.mreg.α_pos b.mreg.ω_pos
@@ -531,7 +533,7 @@ theorem one_outcome [W.Plain] [Nonempty S] (b : VoteBase W.toVData lbar) (ho : I
   -- capacity only wears out, so it is the same
   have hbuild : ∀ {z : Plan (IHist S)} {a : I → IHist S → ℝ}, Good W c z a → ∀ n,
       z n 1 = (1 - W.dc) * cap (W.full c) z n := fun {z a} h n => by
-    have hi := (plenty_flat b h.plenty h.K_pos h.C_pos h.floor n).2
+    have hi := (plenty_flat b h.plenty h.K_pos h.C_pos h.floor h.rent_only n).2
     have := h.votes.build n
     unfold capOut at this
     split_ifs at this with hin
@@ -632,8 +634,8 @@ theorem one_outcome [W.Plain] [Nonempty S] (b : VoteBase W.toVData lbar) (ho : I
   have hall : ∀ n, (∀ j, a j n = a' j n) ∧ kN (W.full c) plain z n = kN (W.full c) plain z' n := by
     have step : ∀ n, kN (W.full c) plain z n = kN (W.full c) plain z' n → ∀ j, a j n = a' j n := by
       intro n hKn j
-      obtain ⟨r1, i1⟩ := plenty_flat b h.plenty h.K_pos h.C_pos h.floor n
-      obtain ⟨r2, i2⟩ := plenty_flat b h'.plenty h'.K_pos h'.C_pos h'.floor n
+      obtain ⟨r1, i1⟩ := plenty_flat b h.plenty h.K_pos h.C_pos h.floor h.rent_only n
+      obtain ⟨r2, i2⟩ := plenty_flat b h'.plenty h'.K_pos h'.C_pos h'.floor h'.rent_only n
       have hr : W.r c z n = W.r c z' n := by
         show capI (W.full c) plain z n / _ = capI (W.full c) plain z' n / _
         unfold capI yN
@@ -670,7 +672,7 @@ made without capital, and let the first capacity cover the demand at a level `Kb
 of capital that nobody can pass. Then every vote equilibrium has positive capital
 and capacity, and never less compute than is asked for. -/
 theorem good_of_vote [Nonempty S] {W : VInf S I κ J} [W.Plain] {c lbar Kb : ℝ} {k : ℕ}
-    (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hdc : W.dc = 0)
+    (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hu : W.topUp = 0) (hdc : W.dc = 0)
     (hY0 : ∀ C, W.prod.Y C 0 = 0) (hKb : W.P.K0 ≤ Kb) (htop : W.prod.top Kb ≤ W.P.δ * Kb)
     (hD : W.prod.D Kb ≤ capTot W.P) (hc : c ≤ capTot W.P) {z : Plan (IHist S)}
     {a : I → IHist S → ℝ} (h : W.VoteEq c z a) : Good W c z a := by
@@ -686,7 +688,7 @@ theorem good_of_vote [Nonempty S] {W : VInf S I κ J} [W.Plain] {c lbar Kb : ℝ
     unfold baseN
     rw [hdV, hclV, max_eq_left (by linarith), mul_zero]
   have htopN : ∀ n, 0 < kN V plain z n → 0 < cap V z n → 0 ≤ topN V plain z n := fun n h1 h2 =>
-    le_min (b.mreg.rn_nonneg h2 h1) (mul_nonneg b.bc_pos.le (le_max_left _ _))
+    le_min (by rw [topUpN_zero _ _ _ hu, add_zero]; exact b.mreg.rn_nonneg h2 h1) (mul_nonneg b.bc_pos.le (le_max_left _ _))
   have hinv : ∀ n, 0 < kN V plain z n → capTot W.P ≤ cap V z n → 0 ≤ iN V plain z n := fun n h1 h2 => by
     have e : iN V plain z n = baseN V z n + z n 3 * (topN V plain z n - baseN V z n) :=
       ite_eq_left (inner_full n)
@@ -761,7 +763,7 @@ theorem good_of_vote [Nonempty S] {W : VInf S I κ J} [W.Plain] {c lbar Kb : ℝ
         have g5 : 0 ≤ iN V plain z m / V.bc := div_nonneg hi b.bc_pos.le
         rw [e1, e2, hdV]; linarith
   refine ⟨h, fun n => (hall n).1, fun n => hC0.trans_le (hall n).2.2, fun n => ?_, fun n =>
-    (b.mreg.D_mono (hall n).1 (hall n).2.1).trans (hD.trans (hall n).2.2)⟩
+    (b.mreg.D_mono (hall n).1 (hall n).2.1).trans (hD.trans (hall n).2.2), hu⟩
   rw [hbase n (hall n).2.2]
   exact htopN n (hall n).1 (hC0.trans_le (hall n).2.2)
 
@@ -864,7 +866,7 @@ theorem capacity_stays [Nonempty S] {W : VInf S I κ J} {c lbar : ℝ} (b : Vote
     have e : cap (W.full c) z n = z m 1 := by unfold cap; rw [hn']
     have e2 : z m 1 = (1 - W.dc) * cap (W.full c) z m + iN (W.full c) plain z m / W.bc :=
       (h.votes.build m).trans (ite_eq_left (inner_full m))
-    rw [e, e2, (plenty_flat b h.plenty h.K_pos h.C_pos h.floor m).2, hdc, ih]; ring
+    rw [e, e2, (plenty_flat b h.plenty h.K_pos h.C_pos h.floor h.rent_only m).2, hdc, ih]; ring
 
 /-- **Every split on the ballot, at one floor on capacity (PROVED).** Households are in proportion,
 capacity does not wear out, and the first capacity covers the demand at a level of
@@ -875,7 +877,7 @@ that is given. -/
 theorem every_split_one_floor [DecidableEq S] [Nonempty S] [Nonempty I] {W : VInf S I κ J} [W.Plain]
     {lbar Kb c : ℝ} {k : ℕ} (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) (hA : InProportion W.toVData)
-    (hdc : W.dc = 0) (hY0 : ∀ C, W.prod.Y C 0 = 0) (hKb : W.P.K0 ≤ Kb)
+    (hu : W.topUp = 0) (hdc : W.dc = 0) (hY0 : ∀ C, W.prod.Y C 0 = 0) (hKb : W.P.K0 ≤ Kb)
     (htop : W.prod.top Kb ≤ W.P.δ * Kb) (hD : W.prod.D Kb ≤ capTot W.P) (hc : c ≤ capTot W.P)
     {τ : ℝ} (hτ : τ ∈ Set.Icc W.tlo W.thi) :
     ∃ (z : Plan (IHist S)) (a : I → IHist S → ℝ), Good W c z a ∧ ∀ n, z n 2 = τ := by
@@ -885,15 +887,15 @@ theorem every_split_one_floor [DecidableEq S] [Nonempty S] [Nonempty I] {W : VIn
   have hc1 : c1 ≤ capTot W.P := (floor_low (W := hold1 W τ) (hold1_base b hτ)
     ⟨ho.lam_nonneg, ho.lam_le, ho.open_or, ho.rows, ho.pr_pos, ho.pr_root, ho.pr_sum⟩ hKb htop hD h1 h3
     (fun n => ⟨(hl n).owned, (hl n).room, (hl n).dues, (hl n).covers, (hl n).compute, (hl n).income,
-      (hl n).saving, (hl n).carried, (hl n).capacity, (hl n).goods⟩) hfull)
-  have hg := good_of_vote b ho hdc hY0 hKb htop hD hc1 hv
+      (hl n).saving, (hl n).carried, (hl n).capacity, (hl n).pays, (hl n).goods⟩) hfull)
+  have hg := good_of_vote b ho hu hdc hY0 hKb htop hD hc1 hv
   have hcap : ∀ n, cap (W.full c1) z n = capTot W.P := fun n => capacity_stays b hdc hg n
   have hz : ∀ c', c' ≤ capTot W.P → ∀ n, baseN (W.full c') z n = 0 := fun c' h n => by
     have e : cap (W.full c') z n = capTot W.P := hcap n
     unfold baseN
     rw [e, show (W.full c').dc = 0 from hdc, show (W.full c').cl n = c' from rfl,
       max_eq_left (by linarith), mul_zero]
-  exact ⟨z, a, good_of_vote b ho hdc hY0 hKb htop hD hc
+  exact ⟨z, a, good_of_vote b ho hu hdc hY0 hKb htop hD hc
     (floor_free (fun n => by rw [hz c1 hc1, hz c hc]) hv), hs⟩
 
 end One
@@ -1065,9 +1067,9 @@ theorem many_witness : ∃ q : ℝ, 0 < q ∧
   have hY0 : ∀ C, (twinLine q).prod.Y C 0 = 0 := fun C => nothing_without_capital (twinP_regular hq0) C
   have hD : (twinLine q).prod.D Kb ≤ capTot (twinLine q).P := by rw [hcq]; exact le_rfl
   have hg : ∀ {z a}, (twinLine q).VoteEq q z a → Good (twinLine q) q z a := fun h =>
-    good_of_vote b ho rfl hY0 hKb0 hKb hD hcq.ge h
+    good_of_vote b ho rfl rfl hY0 hKb0 hKb hD hcq.ge h
   refine ⟨q, hq0, fun τ hτ => ?_, fun τ τ' z z' a a' hne h h' hs hs' => ?_⟩
-  · obtain ⟨z, a, h1, h2⟩ := every_split_one_floor b ho hj hA rfl hY0 hKb0 hKb hD hcq.ge hτ
+  · obtain ⟨z, a, h1, h2⟩ := every_split_one_floor b ho hj hA rfl rfl hY0 hKb0 hKb hD hcq.ge hτ
     exact ⟨z, a, h1.votes, h2⟩
   · have e : ∀ {z a}, (twinLine q).VoteEq q z a → ∀ n, z n 1 = q := fun {z a} h n => by
       have h1 : cap ((twinLine q).full q) z (ich n ()) = capTot (twinLine q).P := capacity_stays b rfl (hg h) (ich n ())
@@ -1139,7 +1141,7 @@ theorem one_witness : ∃ (q c : ℝ) (z : Plan (IHist Bool)) (a : Fin 2 → IHi
     (fun n => (links_of_vote (W := twinRisk q) b ho.lam_nonneg ho.lam_le hv h1 h2 h3
       (fun n => (h4 n).1) hfull hzB n).1) hfull
   have hg : ∀ {z' a'}, (twinRisk q).VoteEq c z' a' → Good (twinRisk q) c z' a' := fun h =>
-    good_of_vote b ho rfl (fun C => nothing_without_capital (twinP_regular hq0) C) hKb0 hKb
+    good_of_vote b ho rfl rfl (fun C => nothing_without_capital (twinP_regular hq0) C) hKb0 hKb
       hD hc h
   have eα : (twinRisk q).prod.α = 33 / 100 := by
     show (twinP q).α = _; norm_num [twinP, scarceP, ordP]

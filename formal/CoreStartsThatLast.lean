@@ -554,7 +554,7 @@ variable {cT : ℝ} {z : Plan (IHist St)} {a : I → IHist St → ℝ}
 
 /-- **The equilibrium is a path of the system (PROVED).** At every node the decisions keep the limits,
 and the next state is the system's step. -/
-theorem node_step [Fintype St] (hf : ∀ h x, f h x ≤ L)
+theorem node_step [Fintype St] (hu : D.topUp = 0) (hf : ∀ h x, f h x ≤ L)
     (hv : (fromStart e x0 y f P D u).VoteEq cT z a) (n : IHist St)
     (hl : NodeLinks ((fromStart e x0 y f P D u).full cT) z a n) :
     Fair D u (stateAtN ((fromStart e x0 y f P D u).full cT) e x0 y f z a n)
@@ -567,7 +567,7 @@ theorem node_step [Fintype St] (hf : ∀ h x, f h x ≤ L)
   have hst : stock (stateAtN V e x0 y f z a n) = kN V plain z n := hl.owned.2
   have hfair : Fair D u (stateAtN V e x0 y f z a n) (choiceAtN V e x0 y f hf z a n) :=
     { split_mem := hv.split_mem n
-      invest_mem := by rw [hst]; exact ⟨hl.capacity.1, hl.capacity.2.1⟩
+      invest_mem := by rw [hst]; exact ⟨hl.capacity.1, hl.capacity.2.1.trans_eq (by rw [topUpN_zero _ _ _ hu, add_zero]; rfl)⟩
       save_nonneg := fun j => (hl.saving j).1
       eat_pos := fun j => by
         have h1 := (hl.saving j).2
@@ -587,7 +587,7 @@ theorem node_step [Fintype St] (hf : ∀ h x, f h x ≤ L)
   · exact propext ⟨fun _ => trivial, fun _ => ⟨trivial, hfair⟩⟩
 
 /-- **The equilibrium stays in the kernel (PROVED).** -/
-theorem nodes_in_kern [Fintype St] (hf : ∀ h x, f h x ≤ L) (hy : SameCharter x0 y)
+theorem nodes_in_kern [Fintype St] (hu : D.topUp = 0) (hf : ∀ h x, f h x ≤ L) (hy : SameCharter x0 y)
     (b : VoteBase D (L * u)) (hv : (fromStart e x0 y f P D u).VoteEq cT z a)
     (hl : ∀ n, NodeLinks ((fromStart e x0 y f P D u).full cT) z a n) {m0 : ℝ}
     (h3 : ∀ n, m0 ≤ z n 0) (h4 : ∀ n, cT ≤ z n 1) (n : IHist St) :
@@ -616,7 +616,7 @@ theorem nodes_in_kern [Fintype St] (hf : ∀ h x, f h x ≤ L) (hy : SameCharter
       · exact min_le_right _ _
       · exact (min_le_left _ _).trans (h4 _)
   · rintro _ ⟨n, rfl⟩
-    exact ⟨choiceAtN V e x0 y f hf z a n, fun s _ => ⟨ich n s, ((node_step hf hv n (hl n)).2 s).symm⟩⟩
+    exact ⟨choiceAtN V e x0 y f hf z a n, fun s _ => ⟨ich n s, ((node_step hu hf hv n (hl n)).2 s).symm⟩⟩
 
 end Tree
 
@@ -630,7 +630,7 @@ enough (`hj`). There is a vote equilibrium with no last date from `s`, its state
 every node its state is in the kernel at one floor above zero. -/
 theorem loop_runs_in_kernel [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty I]
     {P : List St → St → ℝ} (b : VoteBase D (L * u))
-    (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) (hu : 0 ≤ u)
+    (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) (ht : D.topUp = 0) (hu : 0 ≤ u)
     (hx0 : InstitutionalViability x0) (hP : ∀ h s, 0 < P h s) (hP1 : ∀ h, ∑ s, P h s = 1)
     {s : LoopState I} (h : CanLast D e x0 L s) {f : LevyRule St} (hf : ∀ g x, f g x ≤ L) {k : ℕ}
     (hrow : ∀ n, row (itree St) (fromStart e x0 s.inst f P (atStart D s) u).kap n ≤ k) :
@@ -646,9 +646,9 @@ theorem loop_runs_in_kernel [Fintype St] [DecidableEq St] [Nonempty St] [Nonempt
   obtain ⟨b', hc⟩ := atStart_base b h
   obtain ⟨m0, M, cT, ch, z, a, h1, h2, hv, h3, h4, h5⟩ := repair_first (P := P) (e := e) b' hj hu hx0
     h.charter hP hP1 (fun n => mul_le_mul_of_nonneg_right (Nat.cast_le.2 (hf _ _)) hu) hrow
-  have hk := fun n => nodes_in_kern (D := atStart D s) hf h.charter b' hv
+  have hk := fun n => nodes_in_kern (D := atStart D s) ht hf h.charter b' hv
     (fun n => (h5 n).links) (fun n => (h3 n).1) (fun n => (h4 n).1) n
-  have hs := fun n => (node_step hf hv n (h5 n).links).2
+  have hs := fun n => (node_step (D := atStart D s) ht hf hv n (h5 n).links).2
   unfold loopSys at hk
   rw [next_start] at hk hs
   refine ⟨_, cT, z, a, ?_, h2, hv, ?_, fun n => ⟨hk n, hs n⟩⟩
@@ -661,9 +661,9 @@ theorem loop_runs_in_kernel [Fintype St] [DecidableEq St] [Nonempty St] [Nonempt
       exact div_mul_cancel₀ _ h.stock_pos.ne'
     · exact propext ⟨fun _ => h.kept, fun _ => trivial⟩
 
-/-- The same people, less patient. The system doesn't read patience. -/
+/-- The same people, less patient, with only the rent paying for compute. The system reads neither. -/
 noncomputable def hasty (D : VData I κ J) : VData I κ J :=
-  { D with P := { D.P with β := fun j => min (D.P.β j) (1 / (2 * (1 - D.P.δ) ^ (1 - D.σ j))) } }
+  { D with P := { D.P with β := fun j => min (D.P.β j) (1 / (2 * (1 - D.P.δ) ^ (1 - D.σ j))) }, topUp := 0, topUp_ok := ⟨le_rfl, one_pos⟩ }
 
 theorem hasty_base (b : VoteBase D (L * u)) : VoteBase (hasty D) (L * u) ∧
     ∀ j, (hasty D).P.β j * (1 - (hasty D).P.δ) ^ (1 - (hasty D).σ j) < 1 := by
@@ -686,7 +686,7 @@ theorem kern_of_canLast [Fintype St] [Nonempty St] [Nonempty I] (b : VoteBase D 
   obtain ⟨b', hj⟩ := hasty_base b
   have hc : (0 : ℝ) < Fintype.card St := by exact_mod_cast Fintype.card_pos
   obtain ⟨m, cT, z, a, h1, -, -, h2, h3⟩ := loop_runs_in_kernel (D := hasty D) (s := s)
-    (P := fun _ _ => 1 / (Fintype.card St : ℝ)) (k := T + 1) b' (fun j => .inr (hj j)) hu hx0
+    (P := fun _ _ => 1 / (Fintype.card St : ℝ)) (k := T + 1) b' (fun j => .inr (hj j)) rfl hu hx0
     (fun _ _ => by positivity) (fun _ => by simp) ⟨h.kept, h.charter, h.claims_nonneg, h.stock_pos,
       h.room_pos, h.means, h.order⟩ hf
     (row_early fun n hn => ite_eq_left (hT _ (by rw [ihl_length]; exact hn)))

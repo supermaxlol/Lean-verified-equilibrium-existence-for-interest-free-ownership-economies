@@ -303,19 +303,20 @@ technology, patience, the levy bound `lbar`, a part `q` and a bound `k` on
 closures in a row. -/
 theorem votes_edges [Nonempty I] {D : VData I κ J} {lbar q : ℝ} (b : Base D lbar) (hq : 0 < q)
     (hq1 : q ≤ 1) (k : ℕ) :
-    ∃ m1 M, FamEdges (full D) (D.prod.α - D.thi * lbar) (D.prod.ω - (1 - D.tlo) * lbar)
+    ∃ m1 M, FamEdges (full D) ((1 - D.topUp) * (D.prod.α - D.thi * lbar)) (D.prod.ω - (1 - D.tlo) * lbar)
       ((q * (1 - D.P.δ) ^ k) ^ D.prod.g) ((1 - D.P.δ) ^ k) m1 M ∧ m1 ≤ D.P.K0 := by
   have p := full_prim b
   have hd : 0 < 1 - D.P.δ := by linarith [b.δ_lt_one]
   have hd1 : 1 - D.P.δ ≤ 1 := by linarith [b.δ_pos]
   have hs := pow_pos hd k
   have hs1 : (1 - D.P.δ) ^ k ≤ 1 := pow_le_one₀ hd.le hd1
-  have ha : 0 < D.prod.α - D.thi * lbar := by linarith [b.cap_ok]
+  have ha' : 0 < D.prod.α - D.thi * lbar := by linarith [b.cap_ok]
+  have ha : 0 < (1 - D.topUp) * (D.prod.α - D.thi * lbar) := mul_pos (sub_pos.2 D.topUp_ok.2) ha'
   have hw : 0 < D.prod.ω - (1 - D.tlo) * lbar := by linarith [b.wage_ok]
-  have haw : D.prod.α - D.thi * lbar + (D.prod.ω - (1 - D.tlo) * lbar) < 1 := by
+  have haw : (1 - D.topUp) * (D.prod.α - D.thi * lbar) + (D.prod.ω - (1 - D.tlo) * lbar) < 1 := by
     have h1 := mul_nonneg (b.tlo_nonneg.trans b.tlo_le) b.lbar_nonneg
     have h2 := mul_nonneg (sub_nonneg.mpr (b.tlo_le.trans b.thi_le_one)) b.lbar_nonneg
-    linarith [b.mreg.shares, b.mreg.γ_pos]
+    linarith [b.mreg.shares, b.mreg.γ_pos, mul_nonneg D.topUp_ok.1 ha'.le]
   have hqs := mul_pos hq hs
   exact fam_edges_exist p ha hw haw (Real.rpow_pos_of_pos hqs D.prod.g)
     (Real.rpow_le_one hqs.le ((mul_le_of_le_one_left hs.le hq1).trans hs1)
@@ -329,7 +330,7 @@ one pair serves every ballot inside it. -/
 theorem ballot_range_from {V : VTree Nd I κ J} {lbar q m1 M ch m lo hi : ℝ} {k : ℕ}
     (b : Base V.toVData lbar) (hlo : lo ≤ V.tlo) (hhi : V.thi ≤ hi) (hha : hi * lbar < V.prod.α)
     (hwa : (1 - lo) * lbar < V.prod.ω) (hq : 0 < q) (hq1 : q ≤ 1)
-    (e : FamEdges (full V.toVData) (V.prod.α - hi * lbar) (V.prod.ω - (1 - lo) * lbar)
+    (e : FamEdges (full V.toVData) ((1 - V.topUp) * (V.prod.α - hi * lbar)) (V.prod.ω - (1 - lo) * lbar)
       ((q * (1 - V.P.δ) ^ k) ^ V.prod.g) ((1 - V.P.δ) ^ k) m1 M)
     (hm : 0 < m) (hmm : m ≤ m1) (h : VHypT V lbar M ch (fun _ => m * (1 - V.P.δ) ^ k))
     (h0 : ∀ n, V.tr.par n = none → m ≤ V.P.K0 ∨ V.kap n = 1 ∧ (1 - V.P.δ) ^ k * m ≤ V.P.K0)
@@ -345,7 +346,8 @@ theorem ballot_range_from {V : VTree Nd I κ J} {lbar q m1 M ch m lo hi : ℝ} {
   have hd1 : 1 - V.P.δ ≤ 1 := by linarith [b.δ_pos]
   have hs := pow_pos hd k
   have hs1 : (1 - V.P.δ) ^ k ≤ 1 := pow_le_one₀ hd.le hd1
-  have ha : 0 < V.prod.α - hi * lbar := by linarith
+  have ha' : 0 < V.prod.α - hi * lbar := by linarith
+  have ha : 0 < (1 - V.topUp) * (V.prod.α - hi * lbar) := mul_pos (sub_pos.2 V.topUp_ok.2) ha'
   have hw : 0 < V.prod.ω - (1 - lo) * lbar := by linarith
   have hhl := mul_le_mul_of_nonneg_right hhi b.lbar_nonneg
   have hll := mul_le_mul_of_nonneg_right (sub_le_sub_left hlo 1) b.lbar_nonneg
@@ -360,7 +362,7 @@ theorem ballot_range_from {V : VTree Nd I κ J} {lbar q m1 M ch m lo hi : ℝ} {
     rcases V.tr.par n with _ | i
     · exact hroot
     · exact (hcl i).trans (hz i).2.1.1
-  have hF : FamOn (full V.toVData) V.x0 V.tr V.kap V.pr (V.prod.α - hi * lbar)
+  have hF : FamOn (full V.toVData) V.x0 V.tr V.kap V.pr ((1 - V.topUp) * (V.prod.α - hi * lbar))
       (V.prod.ω - (1 - lo) * lbar) ((q * (1 - V.P.δ) ^ k) ^ V.prod.g) m M
       (fun _ => m * (1 - V.P.δ) ^ k) (fun n => m * (1 - V.P.δ) ^ row V.tr V.kap n)
       (yN V (hold (fun _ => m * (1 - V.P.δ) ^ k) M) z)
@@ -382,9 +384,9 @@ theorem ballot_range_from {V : VTree Nd I κ J} {lbar q m1 M ch m lo hi : ℝ} {
           ret := fun n => by
             rw [hread]
             have hK := kN_pos h z n
-            have h5 := mul_le_mul_of_nonneg_right (show V.prod.α - hi * lbar ≤ V.prod.α - z n 2 * V.lam n by
-              linarith [(split_pos h hz n).1]) (yN_pos h hz n).le
-            have h6 := (spN_bounds h hz n (hz n).2.2.2).2.1
+            have h5 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (show V.prod.α - hi * lbar ≤ V.prod.α - V.thi * lbar by
+              linarith) (sub_nonneg.2 V.topUp_ok.2.le)) (yN_pos h hz n).le
+            have h6 := pay_low h hz n (hz n).2.2.2
             show _ + (1 - V.P.δ) ≤ capI V _ z n / kN V _ z n
             rw [le_div_iff₀ hK, add_mul, div_mul_cancel₀ _ hK.ne']
             unfold CompleteLoopVoteTree.capI iN
@@ -433,7 +435,7 @@ Capital read above that floor and capacity above the part `q` of the demand at
 it never leave the band. -/
 theorem votes_range_from {V : VTree Nd I κ J} {lbar q m1 M ch m : ℝ} {k : ℕ}
     (b : Base V.toVData lbar) (hq : 0 < q) (hq1 : q ≤ 1)
-    (e : FamEdges (full V.toVData) (V.prod.α - V.thi * lbar) (V.prod.ω - (1 - V.tlo) * lbar)
+    (e : FamEdges (full V.toVData) ((1 - V.topUp) * (V.prod.α - V.thi * lbar)) (V.prod.ω - (1 - V.tlo) * lbar)
       ((q * (1 - V.P.δ) ^ k) ^ V.prod.g) ((1 - V.P.δ) ^ k) m1 M)
     (hm : 0 < m) (hmm : m ≤ m1) (h : VHypT V lbar M ch (fun _ => m * (1 - V.P.δ) ^ k))
     (h0 : ∀ n, V.tr.par n = none → m ≤ V.P.K0 ∨ V.kap n = 1 ∧ (1 - V.P.δ) ^ k * m ≤ V.P.K0)
@@ -724,7 +726,7 @@ theorem votes_from_every_start [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b :
   rw [← hV] at b' hcap
   have hP : V.P.δ = D.P.δ ∧ V.P.K0 = K ∧ V.prod = D.prod ∧ V.bc = D.bc ∧ V.dc = D.dc := by
     rw [hV]; exact ⟨rfl, rfl, rfl, rfl, rfl⟩
-  have e' : FamEdges (full V.toVData) (V.prod.α - V.thi * lbar) (V.prod.ω - (1 - V.tlo) * lbar)
+  have e' : FamEdges (full V.toVData) ((1 - V.topUp) * (V.prod.α - V.thi * lbar)) (V.prod.ω - (1 - V.tlo) * lbar)
       ((q * (1 - V.P.δ) ^ k) ^ V.prod.g) ((1 - V.P.δ) ^ k) m M := by
     rw [hV]
     exact ⟨e.m_pos, e.m_le, hKM, e.top, e.drift, e.hold_own, e.hold_wage⟩

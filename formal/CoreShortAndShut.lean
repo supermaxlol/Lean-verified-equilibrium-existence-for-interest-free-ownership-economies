@@ -102,7 +102,7 @@ theorem short_and_shut_witness : ∃ (c m0 M cT : ℝ) (z : Plan (IHist Bool)) (
       band := fun n => ⟨(min_le_left _ _).trans (h3 n).1, by
         have h5 := (hl (ich n true)).2
         rwa [kN_ich] at h5⟩
-      cap := fun n => (min_le_left _ _).trans (h4 n).1 }
+      cap := fun n => (min_le_left _ _).trans (h4 n).1, rent_only := rfl }
   have hreg : Regular (twinP (1 / 4)) := twinP_regular (by norm_num)
   have eα : (twinP (1 / 4)).α = 33 / 100 := by norm_num [twinP, scarceP, ordP]
   have eγ : (twinP (1 / 4)).γ = 1 / 20 := by norm_num [twinP, scarceP, ordP]

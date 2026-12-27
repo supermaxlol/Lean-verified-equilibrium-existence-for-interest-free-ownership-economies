@@ -525,8 +525,8 @@ theorem lean_part [Nonempty S] (hprod : W.prod = fixedL W.P) (hwork : ∀ j C K,
   have hd : 0 < 1 - W.P.δ := by linarith [b0.δ_lt_one]
   set y0 := W.prod.Y (min cT (capTot W.P)) (min m0 W.P.K0)
   have hy0 : 0 < y0 := b0.mreg.Y_pos hc' hm'
-  set g0 := (W.prod.α - W.thi * lbar) + (W.prod.ω - (1 - W.tlo) * lbar)
-  have hg0 : 0 < g0 := add_pos (sub_pos.2 b0.cap_ok) (sub_pos.2 b0.wage_ok)
+  set g0 := (1 - W.topUp) * (W.prod.α - W.thi * lbar) + (W.prod.ω - (1 - W.tlo) * lbar)
+  have hg0 : 0 < g0 := add_pos (mul_pos (sub_pos.2 W.topUp_ok.2) (sub_pos.2 b0.cap_ok)) (sub_pos.2 b0.wage_ok)
   set X := max 0 ((1 - W.P.δ) * max M W.P.K0)
   have hX : 0 ≤ X := le_max_left _ _
   have hWX : 0 < g0 * y0 + X := add_pos_of_pos_of_nonneg (mul_pos hg0 hy0) hX
@@ -560,16 +560,19 @@ theorem lean_part [Nonempty S] (hprod : W.prod = fixedL W.P) (hwork : ∀ j C K,
     have h1 : E + z n 0 + iN (W.full cT) plain z n + W.lam n * yN (W.full cT) plain z n
         + W.prod.uc * min (W.prod.D (kN (W.full cT) plain z n)) (cap (W.full cT) z n)
         = yN (W.full cT) plain z n + (1 - W.P.δ) * kN (W.full cT) plain z n := h.goods
-    have h2 := h.capacity.2.1
+    have h2 : (1 - W.topUp) * (W.prod.α - W.thi * lbar) * yN (W.full cT) plain z n
+        ≤ (W.prod.α - z n 2 * W.lam n) * yN (W.full cT) plain z n + (rnN (W.full cT) plain z n - iN (W.full cT) plain z n) :=
+      h.keeps b0 (hl n).2 (hl n).1 (hz2 n).2 (hy0.le.trans hY)
     have t1 : z n 2 * W.lam n ≤ W.thi * lbar := mul_le_mul (hz2 n).2 (hl n).2 (hl n).1
       ((b0.tlo_nonneg.trans (hz2 n).1).trans (hz2 n).2)
     have t2 : (1 - z n 2) * W.lam n ≤ (1 - W.tlo) * lbar :=
       mul_le_mul (by linarith [(hz2 n).1]) (hl n).2 (hl n).1 (by linarith [b0.tlo_le, b0.thi_le_one])
-    have h3 : g0 ≤ W.prod.α + W.prod.ω - W.lam n := by simp only [g0]; linarith
-    have h4 : g0 * y0 ≤ (W.prod.α + W.prod.ω - W.lam n) * yN (W.full cT) plain z n :=
-      mul_le_mul h3 hY hy0.le (hg0.le.trans h3)
-    have h5 : W.prod.α + W.prod.ω = 1 - W.prod.γ := by linarith
-    rw [h5] at h4
+    have h3 := mul_le_mul_of_nonneg_right (show W.prod.ω - (1 - W.tlo) * lbar ≤ W.prod.ω - (1 - z n 2) * W.lam n by linarith) (hy0.le.trans hY)
+    have h4 : g0 * y0 ≤ g0 * yN (W.full cT) plain z n := mul_le_mul_of_nonneg_left hY hg0.le
+    have h5 : W.prod.α = 1 - W.prod.γ - W.prod.ω := by linarith
+    simp only [g0] at h4
+    have h6 := mul_comm W.prod.α (yN (W.full cT) plain z n)
+    have h7 : W.prod.α * yN (W.full cT) plain z n = (1 - W.prod.γ - W.prod.ω) * yN (W.full cT) plain z n := by rw [← h5]
     simp only [Q]
     linarith
   have hQ : Q ≤ X := by
