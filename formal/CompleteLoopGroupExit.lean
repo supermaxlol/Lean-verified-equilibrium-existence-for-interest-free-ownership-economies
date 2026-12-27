@@ -227,14 +227,12 @@ theorem return_left {W : VInf S I κ J} {lbar cT : ℝ} (b : VoteBase W.toVData 
     1 - W.P.δ ≤ W.r cT z n := by
   show _ ≤ capI (W.full cT) plain z n / kN (W.full cT) plain z n
   rw [le_div_iff₀ h.owned.1]
-  have h1 := mul_pos h.covers.1 (b.mreg.Y_pos h.room h.owned.1)
-  have h2 := h.capacity.2.1
   have e : capI (W.full cT) plain z n = (W.prod.α - z n 2 * W.lam n) * W.prod.Y (cap (W.full cT) z n)
       (kN (W.full cT) plain z n) + (rnN (W.full cT) plain z n - iN (W.full cT) plain z n)
       + (1 - W.P.δ) * kN (W.full cT) plain z n := rfl
   rw [e]
   have h1' : 0 < (W.prod.α - z n 2 * W.lam n) * W.prod.Y (cap (W.full cT) z n)
-      (kN (W.full cT) plain z n) := h1
+      (kN (W.full cT) plain z n) + (rnN (W.full cT) plain z n - iN (W.full cT) plain z n) := h.pays
   linarith
 
 /-- **One floor under every rule, with no last date (PROVED).** The band and the

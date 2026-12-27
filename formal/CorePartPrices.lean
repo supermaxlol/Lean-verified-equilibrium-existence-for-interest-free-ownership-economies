@@ -196,14 +196,12 @@ theorem Setting.ret_pos [Nonempty G] (h : Setting N W lbar c z a x L m0 M cT) (n
   have h2 : 1 - W.P.δ < (nums (W.full c) plain z).1 n := by
     show _ < capI (W.full c) plain z n / kN (W.full c) plain z n
     rw [lt_div_iff₀ hK]
-    have h3 := mul_pos hn.covers.1 (h.base.mreg.Y_pos hn.room hK)
-    have h4 := hn.capacity.2.1
     have e : capI (W.full c) plain z n = (W.prod.α - z n 2 * W.lam n) * W.prod.Y (CompleteLoopVoteTree.cap (W.full c) z n)
         (kN (W.full c) plain z n) + (rnN (W.full c) plain z n - iN (W.full c) plain z n)
         + (1 - W.P.δ) * kN (W.full c) plain z n := rfl
     rw [e]
     have h3' : 0 < (W.prod.α - z n 2 * W.lam n) * W.prod.Y (CompleteLoopVoteTree.cap (W.full c) z n)
-        (kN (W.full c) plain z n) := h3
+        (kN (W.full c) plain z n) + (rnN (W.full c) plain z n - iN (W.full c) plain z n) := hn.pays
     linarith
   have hd : 0 < 1 - W.P.δ := by linarith [h.base.δ_lt_one]
   have h5 : z n 2 * loss (W.full c) z (x n) n g / stock N (W.full c) z n g ≤ 1 - W.P.δ := by

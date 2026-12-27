@@ -291,7 +291,7 @@ theorem bestN_congr {T : TreeEcon Nd I} {σ : ℝ} {r : Nd → ℝ} {y y' : I �
 gives, so all goods conditions are those of the core. -/
 theorem loans_range [DecidableEq Nd] {q g m : ℝ} {k : ℕ} {D : I → Nd → ℝ} {U : Nd → ℝ} {kp : ℝ} {N : ℕ}
     (b : Base V.toVData lbar) (hq : 0 < q) (hq1 : q ≤ 1) (hg : 0 < g) (hg1 : 2 * g ≤ 1 - V.P.δ)
-    (e : FamEdges (half (full V.toVData)) (V.prod.α - V.thi * lbar) (V.prod.ω - (1 - V.tlo) * lbar)
+    (e : FamEdges (half (full V.toVData)) ((1 - V.topUp) * (V.prod.α - V.thi * lbar)) (V.prod.ω - (1 - V.tlo) * lbar)
       ((q * g ^ k) ^ V.prod.g) (g ^ k) m M)
     (hmK : m ≤ V.P.K0) (h : VHypT V lbar M ch (fun _ => m * g ^ k))
     (hrow : ∀ n, row V.tr V.kap n ≤ k)
@@ -477,7 +477,7 @@ theorem fixed_on_every_tree [Nonempty I] {D0 : VData I κ J} {lbar : ℝ} (b : V
     { b.toBase with
       ℓ_nonneg := h'.ℓ_nonneg
       ℓ_sum := h'.ℓ_sum }
-  have ed' : CompleteLoopNodeRange.FamEdges (half (full V'.toVData)) (V'.prod.α - V'.thi * lbar)
+  have ed' : CompleteLoopNodeRange.FamEdges (half (full V'.toVData)) ((1 - V'.topUp) * (V'.prod.α - V'.thi * lbar))
       (V'.prod.ω - (1 - V'.tlo) * lbar) ((q * g ^ k) ^ V'.prod.g) (g ^ k) m M :=
     { m_pos := ed.m_pos
       m_le := ed.m_le

@@ -640,7 +640,7 @@ theorem ret_gap {e : ℝ} (he0 : 0 ≤ e) (he : Falls W.prod e)
   set d := (W.prod.α + W.prod.γ - W.thi * lbar) * e - W.prod.γ with hd
   have hd0 : 0 < d := by linarith
   have g1 := return_falls H he (t := z n 2 * W.lam n) (i := iN (W.full c) plain z n) hC hK0 hK
-    (by linarith [h.one.base.cap_ok]) (h.one.links n).capacity.2.1
+    (by linarith [h.one.base.cap_ok]) ((h.one.links n).capacity.2.1.trans_eq (by rw [topUpN_zero _ _ _ h.one.rent_only, add_zero]; rfl))
   have r1 : W.r c z n = _ := ret_eq h.one n
   have r2 : (atStart W K').r c z' n = ((W.prod.α - z n 2 * W.lam n) * W.prod.Y (cap (W.full c) z n)
       (kN ((atStart W K').full c) plain z' n) + (W.prod.rn (cap (W.full c) z n)
@@ -1150,8 +1150,8 @@ theorem split_remembered_NEGATIVE {lo τ τ' : ℝ} (h : Setting W lbar k c z a 
     have hK' := (h'.links n).owned.1
     have hKb := K_band h hb1 hb2 n
     have hKb' := K_band h' hb1 hb2 n
-    obtain ⟨r1, i1⟩ := plenty_flat h.base hg.plenty hg.K_pos hg.C_pos hg.floor n
-    obtain ⟨r2, i2⟩ := plenty_flat h.base hg'.plenty hg'.K_pos hg'.C_pos hg'.floor n
+    obtain ⟨r1, i1⟩ := plenty_flat h.base hg.plenty hg.K_pos hg.C_pos hg.floor hg.rent_only n
+    obtain ⟨r2, i2⟩ := plenty_flat h.base hg'.plenty hg'.K_pos hg'.C_pos hg'.floor hg'.rent_only n
     rw [ret_eq h n, ret_eq h' n, r1, i1, r2, i2, hs, hs']
     have eY' : yN (W.full c) plain z' n = W.prod.Y (cap (W.full c) z n) (kN (W.full c) plain z' n) := by
       rw [hcap]; rfl
@@ -1292,7 +1292,7 @@ stays what it was at the start. -/
 theorem band_split [DecidableEq S] [Nonempty S] [Nonempty I] {W : VInf S I κ J} [W.Plain] {lbar Kb : ℝ} {k : ℕ}
     (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) (hA : InProportion W.toVData)
-    (hdc : W.dc = 0) (hY0 : ∀ C, W.prod.Y C 0 = 0) (hKb : W.P.K0 ≤ Kb) (htop : W.prod.top Kb ≤ W.P.δ * Kb)
+    (hu : W.topUp = 0) (hdc : W.dc = 0) (hY0 : ∀ C, W.prod.Y C 0 = 0) (hKb : W.P.K0 ≤ Kb) (htop : W.prod.top Kb ≤ W.P.δ * Kb)
     (hD : W.prod.D Kb ≤ capTot W.P) {τ : ℝ} (hτ : τ ∈ Set.Icc W.tlo W.thi) :
     ∃ (m0 : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ), 0 < m0 ∧ m0 ≤ W.P.K0 ∧
       Setting W lbar k (capTot W.P) z a m0 Kb (capTot W.P) ∧ Good W (capTot W.P) z a ∧ (∀ n, z n 2 = τ) ∧
@@ -1303,15 +1303,15 @@ theorem band_split [DecidableEq S] [Nonempty S] [Nonempty I] {W : VInf S I κ J}
   have hc1 : c1 ≤ capTot W.P := (floor_low (W := hold1 W τ) (hold1_base b hτ)
     ⟨ho.lam_nonneg, ho.lam_le, ho.open_or, ho.rows, ho.pr_pos, ho.pr_root, ho.pr_sum⟩ hKb htop hD h1 h3
     (fun n => ⟨(hl n).owned, (hl n).room, (hl n).dues, (hl n).covers, (hl n).compute, (hl n).income,
-      (hl n).saving, (hl n).carried, (hl n).capacity, (hl n).goods⟩) hfull)
-  have hg := good_of_vote b ho hdc hY0 hKb htop hD hc1 hv
+      (hl n).saving, (hl n).carried, (hl n).capacity, (hl n).pays, (hl n).goods⟩) hfull)
+  have hg := good_of_vote b ho hu hdc hY0 hKb htop hD hc1 hv
   have hcap : ∀ n, cap (W.full c1) z n = capTot W.P := fun n => capacity_stays b hdc hg n
   have hz : ∀ c', c' ≤ capTot W.P → ∀ n, baseN (W.full c') z n = 0 := fun c' h n => by
     have e : cap (W.full c') z n = capTot W.P := hcap n
     unfold baseN
     rw [e, show (W.full c').dc = 0 from hdc, show (W.full c').cl n = c' from rfl,
       max_eq_left (by linarith), mul_zero]
-  have hg' : Good W (capTot W.P) z a := good_of_vote b ho hdc hY0 hKb htop hD le_rfl
+  have hg' : Good W (capTot W.P) z a := good_of_vote b ho hu hdc hY0 hKb htop hD le_rfl
     (floor_free (fun n => by rw [hz c1 hc1, hz _ le_rfl]) hv)
   have hl' := fun n => links_of_good b ho hg' n
   obtain ⟨s⟩ := id ‹Nonempty S›
@@ -1348,7 +1348,8 @@ theorem band_split [DecidableEq S] [Nonempty S] [Nonempty I] {W : VInf S I κ J}
     { base := b, ok := ho, alike := hA, votes := hg'.votes, links := hl'
       m0_pos := lt_min h1 b.reg.K0_pos, cT_pos := capTot_pos b.reg
       band := fun n => ⟨(min_le_left _ _).trans (h3 n), hup n (hK n)⟩
-      cap := fun n => (hz1 n).ge }, hg', hs, hz1⟩
+      cap := fun n => (hz1 n).ge
+      rent_only := hu }, hg', hs, hz1⟩
 
 /-- A lower floor serves too. -/
 theorem lower {W : VInf S I κ J} {lbar c m0 m1 M cT : ℝ} {k : ℕ} {z : Plan (IHist S)} {a : I → IHist S → ℝ}
@@ -1361,14 +1362,14 @@ one from each, with that split, in one band. Compute is never short in either, s
 theorem two_starts [DecidableEq S] [Nonempty S] [Nonempty I] {W : VInf S I κ J} [W.Plain] {lbar Kb K' : ℝ} {k : ℕ}
     (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) (hA : InProportion W.toVData)
-    (hdc : W.dc = 0) (hY0 : ∀ C, W.prod.Y C 0 = 0) (hKb : W.P.K0 ≤ Kb) (hK' : 0 < K') (hKb' : K' ≤ Kb)
+    (hu : W.topUp = 0) (hdc : W.dc = 0) (hY0 : ∀ C, W.prod.Y C 0 = 0) (hKb : W.P.K0 ≤ Kb) (hK' : 0 < K') (hKb' : K' ≤ Kb)
     (htop : W.prod.top Kb ≤ W.P.δ * Kb) (hD : W.prod.D Kb ≤ capTot W.P) {τ : ℝ} (hτ : τ ∈ Set.Icc W.tlo W.thi) :
     ∃ (m0 : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ) (z' : Plan (IHist S)) (a' : I → IHist S → ℝ),
       Two W K' lbar k (capTot W.P) z a z' a' m0 Kb (capTot W.P) ∧ Plenty W (capTot W.P) z ∧
       Plenty (atStart W K') (capTot W.P) z' ∧ ∀ n, z n 1 = capTot W.P ∧ z' n 1 = capTot W.P := by
-  obtain ⟨m0, z, a, h1, h2, h3, h4, h5, h6⟩ := band_split b ho hj hA hdc hY0 hKb htop hD hτ
+  obtain ⟨m0, z, a, h1, h2, h3, h4, h5, h6⟩ := band_split b ho hj hA hu hdc hY0 hKb htop hD hτ
   obtain ⟨m1, z', a', k1, k2, k3, k4, k5, k6⟩ := band_split (W := atStart W K') (base_at b hK')
-    ⟨ho.lam_nonneg, ho.lam_le, ho.open_or, ho.rows, ho.pr_pos, ho.pr_root, ho.pr_sum⟩ hj ⟨hA.β, hA.σ, hA.own⟩ hdc hY0
+    ⟨ho.lam_nonneg, ho.lam_le, ho.open_or, ho.rows, ho.pr_pos, ho.pr_root, ho.pr_sum⟩ hj ⟨hA.β, hA.σ, hA.own⟩ hu hdc hY0
     hKb' htop hD hτ
   have hm := lt_min h1 k1
   exact ⟨min m0 m1, z, a, z', a', ⟨lower h3 hm (min_le_left _ _), lower k3 hm (min_le_right _ _),
@@ -1444,7 +1445,7 @@ theorem starts_witness : ∃ q : ℝ, 0 < q ∧
   · obtain ⟨b, ho⟩ := twinRisk_ok hq0
     obtain ⟨m0, z, a, z', a', h1, -, -, h2⟩ := two_starts (W := atStart (twinRisk q) 32) (K' := 64) (Kb := Kb) (k := 1)
       (base_at b h32) ⟨ho.lam_nonneg, ho.lam_le, ho.open_or, ho.rows, ho.pr_pos, ho.pr_root, ho.pr_sum⟩
-      (fun j => Or.inl (hℓ j)) ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩ rfl hY0 hKb32 h64 hKb64 hKb hD
+      (fun j => Or.inl (hℓ j)) ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩ rfl rfl hY0 hKb32 h64 hKb64 hKb hD
       (τ := 33 / 95) ⟨le_rfl, le_rfl⟩
     exact ⟨m0, Kb, _, z, a, z', a', h1, h2, fun n =>
       (order_kept h1 (by show (32 : ℝ) ≤ 64; norm_num) f0 f1 (f2 (33 / 95) (by norm_num)) n).1⟩
@@ -1465,7 +1466,7 @@ theorem starts_witness : ∃ q : ℝ, 0 < q ∧
           rw [Fintype.sum_bool, pow_succ]; ring }
     obtain ⟨m0, z, a, z', a', h1, -, -, h2⟩ := two_starts (W := atStart (coinW q) 32) (K' := 64) (Kb := Kb) (k := 0)
       (base_at b h32) ho
-      (fun j => Or.inl (hℓ j)) ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩ rfl hY0 hKb32 h64 hKb64 hKb hD
+      (fun j => Or.inl (hℓ j)) ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩ rfl rfl hY0 hKb32 h64 hKb64 hKb hD
       (τ := 0) ⟨le_rfl, zero_le_one⟩
     obtain ⟨ω, w1, w2, w3, -, w5⟩ := gaps_add_up h1 (by show (32 : ℝ) ≤ 64; norm_num) (fun _ => rfl) f0 f1 (f2 1 le_rfl) 0
     exact ⟨m0, Kb, _, z, a, z', a', h1, h2, _, ω, w1, w3, w2, w5⟩
@@ -1481,15 +1482,15 @@ theorem starts_witness : ∃ q : ℝ, 0 < q ∧
         pr_sum := fun _ => by simp [twinLine] }
   · obtain ⟨m0, z, a, z', a', h1, -, -, h2⟩ := two_starts (W := atStart (twinLine q) 32) (K' := 64) (Kb := Kb) (k := 0)
       (base_at b h32) ⟨ho.lam_nonneg, ho.lam_le, ho.open_or, ho.rows, ho.pr_pos, ho.pr_root, ho.pr_sum⟩
-      (fun j => Or.inl (hℓ j)) ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩ rfl hY0 hKb32 h64 hKb64 hKb hD
+      (fun j => Or.inl (hℓ j)) ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩ rfl rfl hY0 hKb32 h64 hKb64 hKb hD
       (τ := 0) ⟨le_rfl, zero_le_one⟩
     exact ⟨m0, Kb, _, z, a, z', a', h1, h2, start_forgotten h1 (by show (32 : ℝ) ≤ 64; norm_num) (fun _ => rfl) f0 f1
       (f2 1 le_rfl)⟩
   · have hA : InProportion (twinLine q).toVData := ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩
     have hKq : (twinLine q).P.K0 ≤ Kb := hKb0
-    obtain ⟨m0, z, a, h1, h2, h3, h4, h5, h6⟩ := band_split (W := twinLine q) (k := 0) b ho (fun j => Or.inl (hℓ j)) hA rfl hY0
+    obtain ⟨m0, z, a, h1, h2, h3, h4, h5, h6⟩ := band_split (W := twinLine q) (k := 0) b ho (fun j => Or.inl (hℓ j)) hA rfl rfl hY0
       hKq hKb hD (τ := 0) ⟨le_rfl, zero_le_one⟩
-    obtain ⟨m1, z', a', k1, k2, k3, k4, k5, k6⟩ := band_split (W := twinLine q) (k := 0) b ho (fun j => Or.inl (hℓ j)) hA rfl hY0
+    obtain ⟨m1, z', a', k1, k2, k3, k4, k5, k6⟩ := band_split (W := twinLine q) (k := 0) b ho (fun j => Or.inl (hℓ j)) hA rfl rfl hY0
       hKq hKb hD (τ := 1) ⟨zero_le_one, le_rfl⟩
     have hm := lt_min h1 k1
     obtain ⟨g1, g2⟩ := split_remembered_NEGATIVE (lo := 1 / 100) (lower h3 hm (min_le_left _ _)) (lower k3 hm (min_le_right _ _))

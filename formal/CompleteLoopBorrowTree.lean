@@ -210,8 +210,7 @@ theorem ret_mem (hmm : 0 < mm) (hm : ∀ n, mm ≤ kFl V ψ n) (n : Nd) :
   · have hK := kN_pos h z n
     show _ ≤ capI V (hold ψ M) z n / kN V (hold ψ M) z n
     rw [le_div_iff₀ hK]
-    have h2 := mul_pos (split_pos h hz n).2.2.1 (yN_pos h hz n)
-    have h3 := (spN_bounds h hz n (hz n).2.2.2).2.1
+    have h2 := pay_pos h hz n (hz n).2.2.2
     unfold capI iN
     linarith
   · -- the bound does not use the least income
@@ -1076,7 +1075,7 @@ variable [Fintype Nd] [DecidableEq Nd]
 part `pay` in incomes. What one gets another gives. At a shut node it takes at most the part `x` of pay. -/
 theorem votesL_range_pay {V : VTree Nd I κ J} {lbar q g m M ch : ℝ} {k : ℕ} {s : I → Nd → ℝ}
     (b : Base V.toVData lbar) (hq : 0 < q) (hq1 : q ≤ 1) (hg : 0 < g) (hg1 : 2 * g ≤ 1 - V.P.δ)
-    (e : FamEdges (half (full V.toVData)) (V.prod.α - V.thi * lbar) (V.prod.ω - (1 - V.tlo) * lbar)
+    (e : FamEdges (half (full V.toVData)) ((1 - V.topUp) * (V.prod.α - V.thi * lbar)) (V.prod.ω - (1 - V.tlo) * lbar)
       ((q * g ^ k) ^ V.prod.g) (g ^ k) m M)
     (hmK : m ≤ V.P.K0) (h : VHypT V lbar M ch (fun _ => m * g ^ k))
     (hrow : ∀ n, row V.tr V.kap n ≤ k)
@@ -1104,7 +1103,7 @@ theorem votesL_range_pay {V : VTree Nd I κ J} {lbar q g m M ch : ℝ} {k : ℕ}
   have hgo : g ≤ 1 := by linarith [b.δ_pos]
   have hs := pow_pos hg k
   have hs1' : g ^ k ≤ 1 := pow_le_one₀ hg.le hgo
-  have ha : 0 < V.prod.α - V.thi * lbar := by linarith [b.cap_ok]
+  have ha : 0 < (1 - V.topUp) * (V.prod.α - V.thi * lbar) := mul_pos (sub_pos.2 V.topUp_ok.2) (sub_pos.2 b.cap_ok)
   have hw : 0 < V.prod.ω - (1 - V.tlo) * lbar := by linarith [b.wage_ok]
   have hη := Real.rpow_pos_of_pos (mul_pos hq hs) V.prod.g
   have hm := e.m_pos
@@ -1138,7 +1137,7 @@ theorem votesL_range_pay {V : VTree Nd I κ J} {lbar q g m M ch : ℝ} {k : ℕ}
     have h2 := mul_nonneg hd.le (hθ.le.trans (hψ n))
     show _ ≤ V.prod.top _ + (1 - V.P.δ) * _
     linarith
-  have hF : FamNums (full V.toVData) V.tr (V.prod.α - V.thi * lbar)
+  have hF : FamNums (full V.toVData) V.tr ((1 - V.topUp) * (V.prod.α - V.thi * lbar))
       (V.prod.ω - (1 - V.tlo) * lbar) ((q * g ^ k) ^ V.prod.g) m M
       (fun _ => m * g ^ k) (fun n => m * g ^ row V.tr V.kap n) (fun n => ∑ j, a j n)
       (yN V (hold (fun _ => m * g ^ k) M) z)
@@ -1150,8 +1149,7 @@ theorem votesL_range_pay {V : VTree Nd I κ J} {lbar q g m M ch : ℝ} {k : ℕ}
       ret := fun n => by
         rw [hread]
         have hK := kN_pos h z n
-        have h5 := mul_le_mul_of_nonneg_right (split_pos h hz n).1 (yN_pos h hz n).le
-        have h6 := (spN_bounds h hz n (hz n).2.2.2).2.1
+        have h6 := pay_low h hz n (hz n).2.2.2
         show _ + (1 - V.P.δ) ≤ capI V _ z n / kN V _ z n
         rw [le_div_iff₀ hK, add_mul, div_mul_cancel₀ _ hK.ne']
         unfold CompleteLoopVoteTree.capI iN
@@ -1220,7 +1218,7 @@ theorem votesL_range_pay {V : VTree Nd I κ J} {lbar q g m M ch : ℝ} {k : ℕ}
 /-- **Capital stays in one band when loans are small (PROVED).** -/
 theorem votesL_range {V : VTree Nd I κ J} {lbar q g m M ch : ℝ} {k : ℕ} {s : I → Nd → ℝ}
     (b : Base V.toVData lbar) (hq : 0 < q) (hq1 : q ≤ 1) (hg : 0 < g) (hg1 : 2 * g ≤ 1 - V.P.δ)
-    (e : FamEdges (half (full V.toVData)) (V.prod.α - V.thi * lbar) (V.prod.ω - (1 - V.tlo) * lbar)
+    (e : FamEdges (half (full V.toVData)) ((1 - V.topUp) * (V.prod.α - V.thi * lbar)) (V.prod.ω - (1 - V.tlo) * lbar)
       ((q * g ^ k) ^ V.prod.g) (g ^ k) m M)
     (hmK : m ≤ V.P.K0) (h : VHypT V lbar M ch (fun _ => m * g ^ k))
     (hrow : ∀ n, row V.tr V.kap n ≤ k)
@@ -1255,7 +1253,7 @@ closures in a row give the edges `m` and `M`, a part `q` of capacity and its flo
 tree. -/
 theorem band_data [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : VoteBase D lbar) (k : ℕ) :
     ∃ q m M c ch : ℝ, 0 < q ∧ q ≤ 1 ∧ 0 < m ∧ m ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧
-      FamEdges (half (full D)) (D.prod.α - D.thi * lbar) (D.prod.ω - (1 - D.tlo) * lbar)
+      FamEdges (half (full D)) ((1 - D.topUp) * (D.prod.α - D.thi * lbar)) (D.prod.ω - (1 - D.tlo) * lbar)
         ((q * ((1 - D.P.δ) / 2) ^ k) ^ D.prod.g) (((1 - D.P.δ) / 2) ^ k) m M ∧
       0 < c ∧ c ≤ capTot D.P ∧ c = q * D.prod.D (m * ((1 - D.P.δ) / 2) ^ k) ∧
       ∀ (Nd : Type w) [Fintype Nd] [DecidableEq Nd] (V : VTree Nd I κ J), V.toVData = D → V.cl = (fun _ => c) →
@@ -1274,12 +1272,13 @@ theorem band_data [Nonempty I] {D : VData I κ J} {lbar : ℝ} (b : VoteBase D l
   set q := min q0 (capTot D.P / D.prod.D D.P.K0) with hqd
   have hq0 : 0 < q := lt_min h1 (div_pos hct hD0)
   have hq1 : q ≤ 1 := (min_le_left _ _).trans h2
-  have ha : 0 < D.prod.α - D.thi * lbar := by linarith [b.cap_ok]
+  have ha' : 0 < D.prod.α - D.thi * lbar := by linarith [b.cap_ok]
+  have ha : 0 < (1 - D.topUp) * (D.prod.α - D.thi * lbar) := mul_pos (sub_pos.2 D.topUp_ok.2) ha'
   have hw : 0 < D.prod.ω - (1 - D.tlo) * lbar := by linarith [b.wage_ok]
-  have haw : D.prod.α - D.thi * lbar + (D.prod.ω - (1 - D.tlo) * lbar) < 1 := by
+  have haw : (1 - D.topUp) * (D.prod.α - D.thi * lbar) + (D.prod.ω - (1 - D.tlo) * lbar) < 1 := by
     have h1 := mul_nonneg (b.tlo_nonneg.trans b.tlo_le) b.lbar_nonneg
     have h2 := mul_nonneg (sub_nonneg.mpr (b.tlo_le.trans b.thi_le_one)) b.lbar_nonneg
-    linarith [b.mreg.shares, b.mreg.γ_pos]
+    linarith [b.mreg.shares, b.mreg.γ_pos, mul_nonneg D.topUp_ok.1 ha'.le]
   have hqs := mul_pos hq0 hs
   obtain ⟨m, M, e, h4⟩ := fam_edges_exist (half_prim (full_prim b.toBase)) ha hw haw
     (Real.rpow_pos_of_pos hqs D.prod.g)
