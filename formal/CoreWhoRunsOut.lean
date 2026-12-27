@@ -187,6 +187,29 @@ second outcome with differing savers.
   margin level (`stays_out_NEGATIVE`); an outcome-level example
   without it is still open.
 
+- `come_back_often_return_bound`: the comeback shape as a sequence
+  condition. If the less patient holds claims at dates that never
+  stop coming, then comeback dates also never stop coming: after
+  every date there is a date at which it holds nothing, holds
+  claims at the next date, eats below its pay at that next date,
+  and its patience times the return into that next date is at most
+  its eating ratio there to its curvature, by
+  `come_back_eats_below_pay` at the first holding date after an
+  out date, which exists by
+  `less_patient_runs_out_unlike_curvature`. So a comeback again
+  and again needs the return held down against the eating ratio
+  again and again, at the outcome's own comeback dates. This is
+  necessary, not sufficient: whether capital in the band can keep
+  meeting it, and whether meeting it gives a comeback outcome,
+  are OPEN. The pay and return are the outcome's own; nothing is
+  received from nowhere.
+- `impatient_condition_witness`: the impatience condition can
+  hold as a condition on its own quantities: patience `1 / 2`,
+  return top `9 / 8`, lowest pay `10`, highest pay `11`, curvature
+  `2`, and `1 / 2 * (9 / 8) * (11 / 10) ^ 2 < 1`. These are
+  numbers meeting the condition, not an outcome of the core and
+  not a `Givens` economy; no outcome meeting it is claimed.
+
 ## NEGATIVE
 
 - `stays_out_NEGATIVE`: infinitely often cannot be upgraded to stays
@@ -249,9 +272,14 @@ second outcome with differing savers.
 
 ## Limits
 
-- The less patient runs out again and again. It is not shown that it
-  stays out in an outcome, and by `stays_out_NEGATIVE` that cannot
-  follow from the margin equations and bounds alone.
+- The less patient runs out again and again. Under the impatience
+  condition of `impatient_out_stays_out`, once it is out at one date
+  it stays out from then on. Without that condition it is not shown
+  that it stays out in an outcome, and by `stays_out_NEGATIVE` that
+  cannot follow from the margin equations and bounds alone. A
+  comeback again and again must meet the return bound of
+  `come_back_often_return_bound` at comeback dates that never stop
+  coming; whether capital in the band can keep meeting it is OPEN.
 - That an outcome in the band exists at all, with unlike patience, is
   not shown here, as in `CoreUnlikeCurvature`. The counterexample
   paths show the margin hypotheses are not empty; they are not an
@@ -2124,6 +2152,77 @@ theorem pair_impatient_agree_or_gap_close [W.Plain]
     (impatient_out_stays_out G h.one hℓj hβcond houtT)
     (impatient_out_stays_out G h.two hℓj hβcond houtT')
 
+/-- **Coming back again and again needs the return held down again
+and again (PROVED).** Two households of unlike patience, curvatures
+anything, the less patient doing some of the work, an outcome in
+the band, and the less patient holding claims at dates that never
+stop coming. Then comeback dates never stop coming either: after
+every date `T` there is a date `t` at which it holds nothing,
+holds claims at `t + 1`, eats less than its pay at `t + 1`, and
+its patience times the return into `t + 1` is at most what it eats
+at `t + 1` over what it ate at `t`, to its curvature. The out date
+is `less_patient_runs_out_unlike_curvature`; the comeback date is
+the first date from then on at which it holds claims at the next
+date, so it holds nothing at that date itself; the two bounds are
+`come_back_eats_below_pay`. This is the exact sequence condition a
+comeback shape must meet, at the outcome's own dates, with the
+outcome's own pay and return: nothing is assumed and nothing is
+received from nowhere. It is necessary, not sufficient. Whether
+capital in the band can keep holding the return down this way,
+again and again, and whether a comeback outcome exists without
+the impatience condition, remain OPEN. -/
+theorem come_back_often_return_bound [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (h : Out W c z a m0 M cT)
+    (hk : ∀ n, W.kap n = 1) {i j : I} (hβ : W.P.β j < W.P.β i)
+    (hℓj : 0 < W.ℓ j)
+    (hback : ∀ T, ∃ t, T ≤ t ∧ 0 < a j (at' t)) (T : ℕ) :
+    ∃ t, T ≤ t ∧ a j (at' t) = 0 ∧ 0 < a j (at' (t + 1))
+      ∧ eatN W c z a j (at' (t + 1)) < W.y c z j (at' (t + 1))
+      ∧ W.P.β j * W.r c z (at' (t + 1))
+        ≤ (eatN W c z a j (at' (t + 1)) / eatN W c z a j (at' t)) ^ W.σ j := by
+  classical
+  obtain ⟨s, hsT, hs0⟩ :=
+    less_patient_runs_out_unlike_curvature G h hk hβ hℓj T
+  obtain ⟨u, hu, hu0⟩ := hback (s + 1)
+  obtain ⟨v, rfl⟩ : ∃ v, u = v + 1 := ⟨u - 1, by omega⟩
+  have hex : ∃ t, s ≤ t ∧ 0 < a j (at' (t + 1)) := ⟨v, by omega, hu0⟩
+  set t := Nat.find hex with ht_def
+  obtain ⟨hts, ht1⟩ := Nat.find_spec hex
+  have ht0 : a j (at' t) = 0 := by
+    rcases eq_or_lt_of_le hts with rfl | hst
+    · exact hs0
+    · have hmin := Nat.find_min' hex (m := t - 1)
+      have hnot : ¬ (s ≤ t - 1 ∧ 0 < a j (at' (t - 1 + 1))) := by
+        intro hcon
+        exact absurd (hmin hcon) (by omega)
+      have hle : a j (at' t) ≤ 0 := by
+        by_contra hpos
+        push Not at hpos
+        exact hnot ⟨by omega, by rwa [show t - 1 + 1 = t by omega]⟩
+      exact le_antisymm hle (h.votes.limits j _).1
+  obtain ⟨heats, hbound⟩ :=
+    come_back_eats_below_pay G.base G.ok h.votes hk ht0 ht1
+  exact ⟨t, hsT.trans hts, ht0, ht1, heats, hbound⟩
+
+/-- **The impatience condition is not empty (witness).** Patience
+`1 / 2`, return top `9 / 8`, lowest pay `10`, highest pay `11` and
+curvature `2` meet the condition of `impatient_out_stays_out` as a
+condition on those quantities: patience times the return top times
+(highest pay over lowest pay) to the curvature is below one. These
+are numbers meeting the condition, not an outcome of the core and
+not a `Givens` economy; no outcome meeting it is claimed here. -/
+theorem impatient_condition_witness :
+    ∃ β R lo hi σ : ℝ, 0 < β ∧ β < 1 ∧ 1 < R ∧ 0 < lo ∧ lo < hi
+      ∧ 1 < σ ∧ β * R * (hi / lo) ^ σ < 1 := by
+  refine ⟨1 / 2, 9 / 8, 10, 11, 2, by norm_num, by norm_num,
+    by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
+  have hpow : ((11 : ℝ) / 10) ^ (2 : ℝ) = 121 / 100 := by
+    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+    norm_num
+  rw [hpow]
+  norm_num
+
+
 end CoreWhoRunsOut
 
 #print axioms CoreWhoRunsOut.weighted_step_le
@@ -2155,3 +2254,5 @@ end CoreWhoRunsOut
 #print axioms CoreWhoRunsOut.impatient_out_stays_out
 #print axioms CoreWhoRunsOut.pair_impatient_tail_one_outcome
 #print axioms CoreWhoRunsOut.pair_impatient_agree_or_gap_close
+#print axioms CoreWhoRunsOut.come_back_often_return_bound
+#print axioms CoreWhoRunsOut.impatient_condition_witness
