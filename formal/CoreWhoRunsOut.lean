@@ -2399,14 +2399,14 @@ theorem band_capital_comeback_NEGATIVE :
     fun _ => 13 / 3,
     8 / 9, 25 / 32, 2,
     by norm_num, by norm_num, by norm_num, by norm_num,
-    fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
-    fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
+    fun t => by by_cases ht : Even t <;> (simp [ht]; norm_num),
+    fun t => by by_cases ht : Even t <;> (simp [ht]; norm_num),
     fun _ => rfl,
     fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
     fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
     fun _ => rfl,
     fun t => by by_cases ht : Even t <;> simp [ht],
-    fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
+    fun t => by by_cases ht : Even t <;> (simp [ht]; norm_num),
     fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro t
@@ -2434,9 +2434,9 @@ theorem band_capital_comeback_NEGATIVE :
       exact absurd ht0 (lt_irrefl 0)
   · intro t
     by_cases ht : Even t
-    · simp only [if_neg (hodd t ht)]
+    · simp only [ite_eq_right (hodd t ht)]
       norm_num
-    · simp only [if_pos (heven t ht)]
+    · simp only [ite_eq_left (heven t ht)]
       norm_num
   · intro t
     by_cases ht : Even t
