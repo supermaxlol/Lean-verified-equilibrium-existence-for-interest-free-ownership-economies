@@ -1586,8 +1586,8 @@ theorem tail_capital_close [W.Plain] (G : Givens W lbar k m0 M cT e)
         (mul_pos (Real.rpow_pos_of_pos (hci _) _) hfe)]
       have h1 := mul_le_mul_of_nonneg_left hfactor
         (mul_nonneg hβi.le (mul_nonneg
-          (Real.rpow_nonneg (hci' _).le _)
-          (Real.rpow_nonneg (hci _).le _)))
+          (Real.rpow_nonneg (hci' (at' t)).le (W.σ i))
+          (Real.rpow_nonneg (hci (at' t)).le (W.σ i))))
       nlinarith
     have hiter : ∀ n, X (max (T + 1) T₀ + n)
         ≤ X (max (T + 1) T₀)
@@ -2003,7 +2003,7 @@ theorem impatient_out_stays_out [W.Plain] (G : Givens W lbar k m0 M cT e)
           rw [← CompleteLoopLongShare.at_eq n] at e1
           have e2 := hdiff n.1
           rw [← CompleteLoopLongShare.at_eq n] at e2
-          rw [e1, ← e2]
+          rw [← e2, e1]
       have h3 := mul_le_mul_of_nonneg_left hsg (hπ n).le
       have h4 := mul_le_mul_of_nonneg_left hcoef (hπ n).le
       rw [mul_add] at h3
