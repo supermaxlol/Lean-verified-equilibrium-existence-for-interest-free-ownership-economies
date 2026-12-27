@@ -225,7 +225,7 @@ section Numbers
 variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
 
 /-- The least part of output that is left to capital. -/
-def aLow (D : VData I κ J) (lbar : ℝ) : ℝ := D.prod.α - D.thi * lbar
+def aLow (D : VData I κ J) (lbar : ℝ) : ℝ := (1 - D.topUp) * (D.prod.α - D.thi * lbar)
 /-- The least part of output that is left to labour. -/
 def wLow (D : VData I κ J) (lbar : ℝ) : ℝ := D.prod.ω - (1 - D.tlo) * lbar
 
@@ -256,7 +256,7 @@ structure Edges (D : VData I κ J) (lbar lq q : ℝ) (k : ℕ) (m M y1 fl v0 : �
     < (aLow D lbar + wLow D lbar) * y1
 
 theorem aLow_pos {D : VData I κ J} {lbar : ℝ} (b : Base D lbar) : 0 < aLow D lbar := by
-  unfold aLow; linarith [b.cap_ok]
+  exact mul_pos (sub_pos.2 D.topUp_ok.2) (sub_pos.2 b.cap_ok)
 
 theorem wLow_pos {D : VData I κ J} {lbar : ℝ} (b : Base D lbar) : 0 < wLow D lbar := by
   unfold wLow; linarith [b.wage_ok]
@@ -409,10 +409,7 @@ include h
 omit [Fintype Nd] in
 theorem flow_ge {z : Plan Nd} (hz : z ∈ ZBox V MM ch) (n : Nd) :
     aLow V.toVData lbar * yN V (hold ψ M) z n ≤ flowN V (hold ψ M) z n := by
-  have h1 := mul_le_mul_of_nonneg_right (split_pos h hz n).1 (yN_pos h hz n).le
-  have h2 := (spN_bounds h hz n (hz n).2.2.2).2.1
-  unfold flowN iN aLow
-  linarith
+  exact pay_low h hz n (hz n).2.2.2
 
 omit [Fintype Nd] in
 theorem wage_ge {z : Plan Nd} (hz : z ∈ ZBox V MM ch) (n : Nd) :

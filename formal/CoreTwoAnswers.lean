@@ -275,7 +275,7 @@ theorem base0 : baseN V2 (z2 k c θ) 0 = 0 := by
 
 /-- **The whole rent can be spent on compute**, when the next date asks for that much. So a share of one means the whole rent. -/
 theorem top0 (hk : 0 < k) (h : 3 * gu * (13 / 12) ^ 2 ≤ gA * k) : topN V2 plain (z2 k c θ) 0 = gr := by
-  unfold topN; rw [rn0, at0.2]
+  unfold topN; rw [topUpN_zero _ _ _ rfl, add_zero, rn0, at0.2]
   refine min_eq_left ?_
   have h1 := asked (c := 13 / 12) hk (by norm_num) h
   show gr ≤ gb * max 0 ((fixedL P2).D (k ^ 3) - (1 - 1603 / 1728) * (12 / 5 : ℝ) ^ 3)

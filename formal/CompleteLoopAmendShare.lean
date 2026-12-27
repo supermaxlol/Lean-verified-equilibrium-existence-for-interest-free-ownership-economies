@@ -517,6 +517,7 @@ theorem slow_sign (hq : 1 / 2 ≤ r.quota) (hcont : ∀ j, Continuous fun x => r
   set r0 := rnN V plain z 0 with hr0
   set r1 := rnN V plain z 1 with hr1
   obtain ⟨i1, i2, i3⟩ := h0.capacity
+  rw [topUpN_zero _ _ _ rfl, add_zero] at i2
   have r0le : r0 ≤ 1 / 20 * Y0 := by
     have := rn_le b.mreg h0.room h0.owned.1
     rw [← y0, ← hγ]; exact this

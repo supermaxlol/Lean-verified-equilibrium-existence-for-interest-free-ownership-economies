@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 2086,
-  "audited_endpoints": 22747,
+  "audited_endpoints": 22748,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43038,9 +43038,9 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTree",
       "source": "formal/CompleteLoopVoteTree.lean",
-      "source_sha256": "73ac0f7df3ab8bceb82445145e105deecc253911a6639b7e2045f21adb8b680a",
+      "source_sha256": "e91fcd6e82c5eda46f5912ce62e9f19ca0bf7d392ceabf5531497c089c2d5ce5",
       "audit_log": "evidence/axioms/CompleteLoopVoteTree.txt",
-      "audit_log_sha256": "e0e2065c9324584ad2805a6fddfea84db4d7c7051da230d79768f67abbcb7dca",
+      "audit_log_sha256": "c868452eb565082ce45033a5dfc51c23c7798e9b789e0596f54843b21bf5c48a",
       "audited_declarations": [
         "CompleteLoopVoteTree.M_pos",
         "CompleteLoopVoteTree.hold_mem",
@@ -43059,6 +43059,7 @@
         "CompleteLoopVoteTree.base_le_rent",
         "CompleteLoopVoteTree.base_le_top",
         "CompleteLoopVoteTree.spN_bounds",
+        "CompleteLoopVoteTree.pay_low",
         "CompleteLoopVoteTree.capOut_mem",
         "CompleteLoopVoteTree.capTh_dem",
         "CompleteLoopVoteTree.top_pos",
@@ -43152,7 +43153,7 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTreeChain",
       "source": "formal/CompleteLoopVoteTreeChain.lean",
-      "source_sha256": "da4cbe3ce20975259381241b455ef2481e84bf8a8fd620af3dab4c9d4690865f",
+      "source_sha256": "250defe124be82b1a746050bef3c19e678136e0eacb643b7d2f899ab5cbdd245",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeChain.txt",
       "audit_log_sha256": "9dbcb2d558fd6d70094f43361a99fec91cb77a9f0688425933e5cec7989b0ba3",
       "audited_declarations": [
@@ -43179,7 +43180,7 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTreeRange",
       "source": "formal/CompleteLoopVoteTreeRange.lean",
-      "source_sha256": "ca9972c7b98a45eaf95f77326f9a9041a65ed019a5517947be63b9c4c6b0cca3",
+      "source_sha256": "2bf4959255a0e489225f126cabe702b60fcfee181f376712c46dfc138a1b8a7b",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeRange.txt",
       "audit_log_sha256": "c6054030288c434599cf44c4784c92dd8d38c3cee8e032858848ef32261e126a",
       "audited_declarations": [
@@ -43214,7 +43215,7 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTreeWitness",
       "source": "formal/CompleteLoopVoteTreeWitness.lean",
-      "source_sha256": "b52a1fb6b8e4e90657f3c3e595b0e43e2ca820646a6c8020168400aa42dd1ece",
+      "source_sha256": "48a4510250ebdf9a389dadef913e445d83ed785e0bb59002c487c5c5ed80ddac",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeWitness.txt",
       "audit_log_sha256": "5750b2ec0be153c0e3b6cb214208cf9273faf61e22e4e862707381326379774e",
       "audited_declarations": [
@@ -43248,7 +43249,7 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTreeBounds",
       "source": "formal/CompleteLoopVoteTreeBounds.lean",
-      "source_sha256": "05898fba4a9db87532b3a14594e9f071cf271d77fc3fe87a8d3de639dc691a6c",
+      "source_sha256": "e2299a9403be8e4eed594244229ff4389afe07dc1cb9e3c540107fa9627e8700",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeBounds.txt",
       "audit_log_sha256": "e0b30bcb4b75a152ce99a38057d631ebd2a066d388f610bb0fcee68c92f80d8c",
       "audited_declarations": [
@@ -43270,7 +43271,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TREE_CUT",
       "source": "formal/CompleteLoopVoteTreeCut.lean",
-      "source_sha256": "24a0ff5629813ae8cf9f4c25403d72b5426ed450f6f23a8a7c85ecaa5ca427fd",
+      "source_sha256": "965d20f6be1724f2bd6108ca539ee46d7aa39740badf401faba0f285eb42bf01",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeCut.txt",
       "audit_log_sha256": "3c4d914fe2c65c79f0795d8720d291574841c63b11ad66e9cbdc58027a21ca75",
       "audited_declarations": [
@@ -43461,7 +43462,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_NODE",
       "source": "formal/CompleteLoopVoteNode.lean",
-      "source_sha256": "e1a832ba1688f801a934c3e7bd5db0999fc4b841d0a38db92c27e901d63c58dc",
+      "source_sha256": "34d68de428620c241064b053b43723d38493eca7beae3cd05022b7e013014333",
       "audit_log": "evidence/axioms/CompleteLoopVoteNode.txt",
       "audit_log_sha256": "e8a6df3c16e9edeb7f79a7891663ef260543e787f52f4a5e1b5cc5aa9941a0b7",
       "audited_declarations": [
@@ -43742,7 +43743,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_AMEND_FOREVER",
       "source": "formal/CompleteLoopAmendForever.lean",
-      "source_sha256": "02a7a7401d18afc583562b067a560e1a5b5b6f46aec071725b9419fdbe5ffb9c",
+      "source_sha256": "9e55fa357113a449025dfe43c65da234dc72b618c80bfd9fc1a01497972d442f",
       "audit_log": "evidence/axioms/CompleteLoopAmendForever.txt",
       "audit_log_sha256": "7568518852e6e43268e141c0ec77cd0136c50a3ffe00d23f792c44c39a1f2418",
       "audited_declarations": [
@@ -43800,7 +43801,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_AMEND_SHARE",
       "source": "formal/CompleteLoopAmendShare.lean",
-      "source_sha256": "b92f63d4413cc0999e0f3646ffaf13125fedacf2b76ebe21bc2aec074201d88c",
+      "source_sha256": "51b0a1d8efebfcb1b2c1761749ead584cd93a86299c05f77849a1b58f81968d3",
       "audit_log": "evidence/axioms/CompleteLoopAmendShare.txt",
       "audit_log_sha256": "ae5b0500b7b6e3f0674e82d484472159a64be019cc8b8158635d41324b9d6fba",
       "audited_declarations": [
@@ -44184,7 +44185,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_GROUP_EXIT",
       "source": "formal/CompleteLoopGroupExit.lean",
-      "source_sha256": "125f4668d7e54d627431d73f064b34c94adbf5ca12d30376ffe940ce6ba3d2df",
+      "source_sha256": "b4cd7288c3ac3b417030a9c37e6cba79a5dd42ade22075413462123d7abd45d6",
       "audit_log": "evidence/axioms/CompleteLoopGroupExit.txt",
       "audit_log_sha256": "027ae826e850e29fdadfd0fcce6fd346bbfb55ddbc6d3c896e3ea0f418d55a0a",
       "audited_declarations": [
@@ -44212,7 +44213,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_ONE_OUTCOME",
       "source": "formal/CompleteLoopOneOutcome.lean",
-      "source_sha256": "02ce64863e8a2ffebdeb2738f0ced9726bee0609ac576061347d3adbac0bd454",
+      "source_sha256": "68e39cfa8a96a5b6709f1ed4720366176f87ff71a050c1e4a3c0cbbd0db74531",
       "audit_log": "evidence/axioms/CompleteLoopOneOutcome.txt",
       "audit_log_sha256": "24032e51efa66412164dc3da13ea1f16d7ee776ddaaaf0bf188e4d5fe32436fe",
       "audited_declarations": [
@@ -44250,7 +44251,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_PATIENT_OWNER",
       "source": "formal/CompleteLoopPatientOwner.lean",
-      "source_sha256": "38a390e88199676005e29b8d9380ff9e789073c916a6ec6d9ca902c7e7ad09f3",
+      "source_sha256": "c0ee9ff0e8ce64c6e040386283e8208476fc80e0cf6889d0b620d614b328ed9c",
       "audit_log": "evidence/axioms/CompleteLoopPatientOwner.txt",
       "audit_log_sha256": "a133036e2aa32d421312e3070f17f81631a31c54779955c26ed45c5c3db9fb33",
       "audited_declarations": [
@@ -44281,7 +44282,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_EXIT_INFINITE",
       "source": "formal/CompleteLoopExitInfinite.lean",
-      "source_sha256": "28cee8261500ea952affaaff884154dea50a34fb1c7b584586896563e47a660d",
+      "source_sha256": "f5844dd88d1ccdc8f36ffb094217e84b34e97e51a0bbd51cdc81e97200e6a663",
       "audit_log": "evidence/axioms/CompleteLoopExitInfinite.txt",
       "audit_log_sha256": "f3a36f2f39b284f076710d535cccde8fd2205ae7c40864341cfd7ac043d497f8",
       "audited_declarations": [
@@ -44296,7 +44297,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_SAME_RULES",
       "source": "formal/CompleteLoopSameRules.lean",
-      "source_sha256": "ca7cf93e03bf7442ae6f22309f4501872115bbc91124618de9bc113527d09fb2",
+      "source_sha256": "b07a4e72f95ec40dea08898bce8416ecc01c7fd08d0a3e031235b3af300d0435",
       "audit_log": "evidence/axioms/CompleteLoopSameRules.txt",
       "audit_log_sha256": "be6dd78f89b869f74d3034b8d34e01956941df470c76d079a73c510d5eedc52e",
       "audited_declarations": [
@@ -44474,7 +44475,7 @@
       "stage": "LOOP",
       "title": "The share of a household that works, in the long run",
       "source": "formal/CompleteLoopLongShareWorkers.lean",
-      "source_sha256": "556b7268ac3dfca656971b7946bc47849ba98cf90aedfd0b3c4afebe5378d9f2",
+      "source_sha256": "cf9c349b42433ea140bbb236734d88384c3b53fab64753d367e093fe9234252b",
       "audit_log": "evidence/axioms/CompleteLoopLongShareWorkers.txt",
       "audit_log_sha256": "5a54d9394047cdb084b8add2cc92b62b1b5758cea3a671dbb22078812b054c5b",
       "audited_declarations": [
@@ -44499,7 +44500,7 @@
       "stage": "LOOP",
       "title": "One outcome or many, when people differ and when compute is short",
       "source": "formal/CompleteLoopOutcomes.lean",
-      "source_sha256": "76d24cfe1f974ce9e1176483edea9bb641adfd70561aafa55ad4aa94c231711e",
+      "source_sha256": "53a74c42efd56bc7886c23300a9114c2748d5ad9ee9d42302473c957013d0ec1",
       "audit_log": "evidence/axioms/CompleteLoopOutcomes.txt",
       "audit_log_sha256": "3937ff7364a1dd5eaec1d60cc6d436d80db7ed8e7a7a1549497e6b5298ce1206",
       "audited_declarations": [
@@ -44579,7 +44580,7 @@
       "stage": "OLDER",
       "title": "The complete core at its edges: a pair of outcomes, floors, interest, crowds and a stock",
       "source": "formal/CoreAtTheEdges.lean",
-      "source_sha256": "8a5e5370034b40bd3a165cd5770003a77e8702636bc2f1c5d30d88b791e4ac01",
+      "source_sha256": "f53c394422f5e5bf5e7fe98de055f5c898a1f494a960d1803b2619bb251e636e",
       "audit_log": "evidence/axioms/CoreAtTheEdges.txt",
       "audit_log_sha256": "ec0620fa4b1a35209cba6302a3b887782ec2b0938a8d3b6d7a784cdbccff2ba6",
       "audited_declarations": [
@@ -45090,7 +45091,7 @@
       "stage": "CORE",
       "title": "The core with steady growth and no last date",
       "source": "formal/CoreGrowth.lean",
-      "source_sha256": "81885cfbc2c0b1d345415d1b34c04224363e19f0164bff9b8e551e4cbfd54081",
+      "source_sha256": "00f9405af56c39de29fc78e0d8b880e93d54095bca56832a8604cd6fac0457ff",
       "audit_log": "evidence/axioms/CoreGrowth.txt",
       "audit_log_sha256": "0ebaedf3263ee06ea5ed6e439443dba24ab96961a1af9da3cb4e27b768bea278",
       "audited_declarations": [
@@ -45109,7 +45110,7 @@
       "stage": "CORE",
       "title": "The core with goods that differ and households that want different baskets",
       "source": "formal/CoreGoods.lean",
-      "source_sha256": "172e8262c134f35911c6c0d6c19b1ada3d9999a6459b438914bdfb4c7a667eb7",
+      "source_sha256": "6bb76d13275456513f2d18528ce04c48f7485dfe0fde1fa90b1852a5a016cf44",
       "audit_log": "evidence/axioms/CoreGoods.txt",
       "audit_log_sha256": "9badde8d87f515f3c9453f5142225cade2dacb8b4d5d9b10aba4b65e6cfb64a8",
       "audited_declarations": [
@@ -45179,7 +45180,7 @@
       "stage": "CORE",
       "title": "One economy: named stocks, steady growth, and people born and dying in families",
       "source": "formal/CoreOneEconomy.lean",
-      "source_sha256": "f1950b2f657a3f1b8c6cc7021649c6ab6088a747243921f62b473d0b185baf5b",
+      "source_sha256": "40fb4b84c4d6b3da444532741b7b13864b4783ecfa21df3fc8ff4d7ed0049c42",
       "audit_log": "evidence/axioms/CoreOneEconomy.txt",
       "audit_log_sha256": "249a75ad0dea6ec0d4ed2d9bfdb93f04316a2c7a3d903e1a19455033024dc777",
       "audited_declarations": [
@@ -45229,7 +45230,7 @@
       "stage": "CORE",
       "title": "People who join the economy with nothing",
       "source": "formal/CoreNewcomers.lean",
-      "source_sha256": "f5b65ecdbc43c046bb0473e9d62889d2e00f44da6103aa85c2935caf7ceae2ad",
+      "source_sha256": "8e298a9fa425616790474b22dc110b5378cb46d69258f5553437bc6cf1ad10ff",
       "audit_log": "evidence/axioms/CoreNewcomers.txt",
       "audit_log_sha256": "1a441fffaa5c7471e600d08fa8ed67d48637abbbe9500ea38ceb4d8577dd7c91",
       "audited_declarations": [
@@ -45446,7 +45447,7 @@
       "stage": "CORE",
       "title": "Debts that are too large, and the same start as ownership",
       "source": "formal/CompleteLoopDebtOverhang.lean",
-      "source_sha256": "b1e8d7cb629ecf4d812dc8e8e3cd3e17c517324d712022ba935c115d31cd3bdd",
+      "source_sha256": "fff803451ec7d25fc2d26b74083a3e5a00ba832a029579ffe99a7174b36eb7a2",
       "audit_log": "evidence/axioms/CompleteLoopDebtOverhang.txt",
       "audit_log_sha256": "eb0f6db9155c6ddcc6e9dc6a4a469530aa07ba6423d4a4e5a39f7bfbeb6d47da",
       "audited_declarations": [
@@ -45630,7 +45631,7 @@
       "stage": "CORE",
       "title": "What a claim on one sector's stock is worth against a claim on another's",
       "source": "formal/CorePartPrices.lean",
-      "source_sha256": "1c02bf73415156c24d2edc3d58869a919bf649b3beb36cee80d9d427a692cc73",
+      "source_sha256": "2e54cf88d1fff2aaa800623b4ee739fd4d1e2f7ad4e164033d27ff2020367e63",
       "audit_log": "evidence/axioms/CorePartPrices.txt",
       "audit_log_sha256": "22ec227a9acba7cf814b32fc35b49e5c59dd59289998583d24afeaed75bcefd3",
       "audited_declarations": [
@@ -45799,7 +45800,7 @@
       "stage": "CORE",
       "title": "Which starts let the loop go on for ever",
       "source": "formal/CoreStartsThatLast.lean",
-      "source_sha256": "7a3458e5d4deea6784270a67a9fcd6acf5498341c090cf5d3c25b12333c7d92d",
+      "source_sha256": "333a2eb988da16a63277506ea9f191b35ca2f4c536ec88832afba4ac62fad3ea",
       "audit_log": "evidence/axioms/CoreStartsThatLast.txt",
       "audit_log_sha256": "c6651bc636ee8b55621e62e3a96b23e8de93a48379a5648e63a37762c3237724",
       "audited_declarations": [
@@ -45837,7 +45838,7 @@
       "stage": "CORE",
       "title": "One link between the core, the viability library and the formula",
       "source": "formal/CoreThreeRepos.lean",
-      "source_sha256": "9f395abe870a0f30a44a025f94bdc467fbbd6321797d10c1d4ce1cbf7f067471",
+      "source_sha256": "62db7cafbf77a9c327c08d282047e8230905954da9171a3e7487b9de03fe4092",
       "audit_log": "evidence/axioms/CoreThreeRepos.txt",
       "audit_log_sha256": "9ddf8da4a84c3daf2eba47179a29232cebeb611c94f29e585c3b0d4334d23476",
       "audited_declarations": [
@@ -45886,7 +45887,7 @@
       "stage": "CORE",
       "title": "A rule that reads output can leave no equilibrium",
       "source": "formal/CoreSharpRule.lean",
-      "source_sha256": "0aed962e952123dd13c707ffb9e06463dcd1c28d488a7b5a1f144f777eed10ad",
+      "source_sha256": "09a553b67837c0e668d2f7e76285737fdd41f71343f7e18c026941da74262219",
       "audit_log": "evidence/axioms/CoreSharpRule.txt",
       "audit_log_sha256": "cbf1a3d4a5374abc7293abd1872ed0b8b0164645f4733ee779ac6f4d8c90425d",
       "audited_declarations": [
@@ -45914,7 +45915,7 @@
       "stage": "CORE",
       "title": "The price of an old claim where nothing new can be built",
       "source": "formal/CorePriceWhenShut.lean",
-      "source_sha256": "8635a31bbc7e77461fc74c69be0e86a721dd4c0dd51945473b93205479efe9bb",
+      "source_sha256": "5941c153abc8261793506ff4599ee76cca309c6d02c5474a30107789b813e683",
       "audit_log": "evidence/axioms/CorePriceWhenShut.txt",
       "audit_log_sha256": "845824120d557301cda2dbe1be4b5cf8e97d9d88e4a457eb3086035a7964be23",
       "audited_declarations": [
@@ -45934,7 +45935,7 @@
       "stage": "CORE",
       "title": "The economy forgets its first capital, when both starts have the same path of compute",
       "source": "formal/CoreForgetsStart.lean",
-      "source_sha256": "3b700b99cb4c86924bc71888388b3f1add059a20b70b641fad2f22d23cca0517",
+      "source_sha256": "c207d307c6b4e6ef29f6ded60912fd07d234631dd44ea3dee0a3536ca737cc2e",
       "audit_log": "evidence/axioms/CoreForgetsStart.txt",
       "audit_log_sha256": "d3547993ad6558eea3cdaf3d929339d4fd23a560368945e879ac755affa847ab",
       "audited_declarations": [
@@ -45960,7 +45961,7 @@
       "stage": "CORE",
       "title": "Groups that plan together",
       "source": "formal/CoreGroupsPlan.lean",
-      "source_sha256": "8f2bb8d8ce6498f2292c4f27f00842329ba2abef832338a8491b4f14c40e22fb",
+      "source_sha256": "efab79dc543341573b3c12ee1f266f352666d43b32c87012fc6bc21081523655",
       "audit_log": "evidence/axioms/CoreGroupsPlan.txt",
       "audit_log_sha256": "81e1c4699edc8896a70e2ef2b356c413856dcc951fd3af7086437e47d777fb46",
       "audited_declarations": [
@@ -46026,7 +46027,7 @@
       "stage": "CORE",
       "title": "An equilibrium in which somebody borrows",
       "source": "formal/CompleteLoopLoansUsed.lean",
-      "source_sha256": "93c7dcf40596b983deb0bcd22390ab4aae430e697aeb30026869c984194813a2",
+      "source_sha256": "29cd2c8a2ffe25d2633e23fea2f865a3841b62a6d0574ecba810d26760853f36",
       "audit_log": "evidence/axioms/CompleteLoopLoansUsed.txt",
       "audit_log_sha256": "f92b750e14b49105c2fad84c7817d868cf448688f8f255ec4deed1cf392c1d7a",
       "audited_declarations": [
@@ -46065,7 +46066,7 @@
       "stage": "CORE",
       "title": "An equilibrium with loans on every finite tree",
       "source": "formal/CompleteLoopBorrowTree.lean",
-      "source_sha256": "9fabad07dc4e17c5800e7c7378a7750de8ed54ccddf3230d2f4d5db23e80fd8e",
+      "source_sha256": "a8ccf927da90c3cb76943a21a8b287cb2e6f21152e855f2a9355c18ff09e7979",
       "audit_log": "evidence/axioms/CompleteLoopBorrowTree.txt",
       "audit_log_sha256": "8f81f686440d9e0c44b11216f386881f149c527e14b6d7bcafc2f3e3ab862a3e",
       "audited_declarations": [
@@ -46283,7 +46284,7 @@
       "stage": "CORE",
       "title": "A market for claims when capital can't be turned back into goods: finite trees, under a reading",
       "source": "formal/CoreClaimsTree.lean",
-      "source_sha256": "174571c9390dc76a9e4acc89cd715bc7d5681e70a4ad493989df83a9992d8bd6",
+      "source_sha256": "e8a0cb8a041f8078e4f8646bdf57385ecf0d648fc24560c675f46d76607d7d44",
       "audit_log": "evidence/axioms/CoreClaimsTree.txt",
       "audit_log_sha256": "4faecb83af4d7ccb0d545bf8a2720023ef77b520a8a4c14cfc8099abfc986520",
       "audited_declarations": [
@@ -46298,7 +46299,7 @@
       "stage": "CORE",
       "title": "A market for claims: prices stay in a band on every finite tree",
       "source": "formal/CoreClaimsBand.lean",
-      "source_sha256": "2f0f3944576e71eebf25d6a0a875ed7d31e489f076e9798a9a65c70945be6395",
+      "source_sha256": "c890c8014c39be5e1937397db8256d11d36399b8a948a1bc1fca547298e9e1c4",
       "audit_log": "evidence/axioms/CoreClaimsBand.txt",
       "audit_log_sha256": "e10012de5e717391a5da9af8b750f5fb9456f0a6f4d3327ed42bd9c90e04d5b4",
       "audited_declarations": [
@@ -46342,7 +46343,7 @@
       "stage": "CORE",
       "title": "When a claim costs more than new capital, and when less",
       "source": "formal/CoreClaimsPrice.lean",
-      "source_sha256": "f2a115bf6b2326fabf6eb2ca04b589380e336745fdf1b1b16ccb7378aafd4615",
+      "source_sha256": "5272b6cbefd656efe6f686f56e82077505f3645cf379c8c4f39b5c6620befa7a",
       "audit_log": "evidence/axioms/CoreClaimsPrice.txt",
       "audit_log_sha256": "0d4214b6ebe60014d2ce7ff3f7d04e638a3c7eaf742ea0fba1139ebc93163455",
       "audited_declarations": [
@@ -46361,7 +46362,7 @@
       "stage": "CORE",
       "title": "One outcome when people differ",
       "source": "formal/CoreOneWhenUnlike.lean",
-      "source_sha256": "8a0cc489b3fc8aaea499b71a5f8b3f0c2e9aaf1b189b06196a27d7495fa6d6ff",
+      "source_sha256": "3a3b3634ffc2af52f66dff16d1944d565fe9ca1fe00b76fe5203b3fa97db57c7",
       "audit_log": "evidence/axioms/CoreOneWhenUnlike.txt",
       "audit_log_sha256": "30b72f48497ccd45a7a1b601c151cc45e74609964cde83c31763b2a80ed68aa6",
       "audited_declarations": [
@@ -46459,7 +46460,7 @@
       "stage": "CORE",
       "title": "Loans with a fixed payment on a finite tree",
       "source": "formal/CompleteLoopFixedTree.lean",
-      "source_sha256": "5ed6a92787e4ac7fe05b4ae942915664739c6d22b0d59c983ec80529ca0433d3",
+      "source_sha256": "9504dd83e13831829f23e45818ce4325d2cc0ecf59fa65463262ee4d3b672598",
       "audit_log": "evidence/axioms/CompleteLoopFixedTree.txt",
       "audit_log_sha256": "2411144e6fb12e1c385530582a0a24d1040a1d7d775ef22c1f51dead502bcb3a",
       "audited_declarations": [
@@ -46539,7 +46540,7 @@
       "stage": "CORE",
       "title": "One outcome when compute is short and financing is shut",
       "source": "formal/CoreShortAndShut.lean",
-      "source_sha256": "9e0b3bf28128580f647557ac66b1cabb512e6141f3706b5ac466f6908bf464bb",
+      "source_sha256": "c91972a59872aa6479556fd76b7b704cf5232c203711a9f261b2dd5696e0e39a",
       "audit_log": "evidence/axioms/CoreShortAndShut.txt",
       "audit_log_sha256": "fd67f2be0ff5b6d7e44b4cd63ad3c3112e1d69fb00ea7c12fe5b52d88c62504b",
       "audited_declarations": [
@@ -46552,7 +46553,7 @@
       "stage": "CORE",
       "title": "The vote on new compute can end in two ways",
       "source": "formal/CoreTwoAnswers.lean",
-      "source_sha256": "1e532b9d0091927d4c5d4f30e9a483670ab0cde50d19d4fd171e5bdc5106452f",
+      "source_sha256": "0427b1bf0a6ab1b1e1eb44333725189347e8fe8062822c6b4a9985968678c099",
       "audit_log": "evidence/axioms/CoreTwoAnswers.txt",
       "audit_log_sha256": "54830aec9b96bdbeedd6e05d3818eac30d3052a9cf68333265926e63247d8cc1",
       "audited_declarations": [
