@@ -454,8 +454,8 @@ theorem firstWorth_le (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) {x : I
     refine single_le_sum (f := fun i => firstWorth W c z x i) (fun i _ => ?_) (mem_univ j)
     refine mul_nonneg ?_ (mul_nonneg (hx i) b.reg.K0_pos.le)
     refine div_nonneg ?_ hK.le
-    have h2 := mul_pos hl.covers.1 (b.mreg.Y_pos hl.room hK)
-    have h3 := hl.capacity.2.1
+    have h2 : 0 < (_ - z root 2 * _) * W.prod.Y (cap ((shared W x).full c) z root)
+      (kN ((shared W x).full c) plain z root) + (_ - _) := hl.pays
     have h4 := mul_nonneg (sub_nonneg.2 b.δ_lt_one.le) hK.le
     show 0 ≤ (_ - z root 2 * _) * W.prod.Y (cap ((shared W x).full c) z root)
       (kN ((shared W x).full c) plain z root) + (rnN _ plain z root - iN _ plain z root)

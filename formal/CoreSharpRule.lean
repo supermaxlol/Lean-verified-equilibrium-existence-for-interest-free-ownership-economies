@@ -216,7 +216,7 @@ theorem node_nums {n : Fin 3} (hc : c ≤ 128) (hK : 0 < kN (V g c) plain z n)
     rw [max_eq_left (by linarith [hC' hi]), mul_zero]
   have ht : topN (V g c) plain z n = 0 := by
     unfold topN
-    rw [hr]
+    rw [topUpN_zero _ _ _ rfl, add_zero, hr]
     exact min_eq_left (mul_nonneg (by norm_num [V, D]) (le_max_left _ _))
   have hi : iN (V g c) plain z n = 0 := by
     unfold iN spN

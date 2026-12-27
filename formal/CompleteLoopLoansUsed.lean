@@ -104,8 +104,10 @@ theorem rest_facts (b : VoteBase W.toVData lbar) (h : Rests W c l f) :
       max_eq_left (by linarith [h.floor]), mul_zero]
   have etop : ∀ n, topN (W.full c) plain z n = 0 := fun n => by
     unfold topN
-    rw [ern]
-    exact min_eq_left (mul_nonneg b.bc_pos.le (le_max_left _ _))
+    rw [ern, show (W.full c).dc = 0 from h.wear, sub_zero, one_mul, eC, max_eq_left (by
+      show W.prod.D K - C ≤ 0; linarith [h.plenty]), mul_zero]
+    exact min_eq_right (add_nonneg le_rfl (mul_nonneg W.topUp_ok.1 (mul_nonneg (le_max_left _ _)
+      (by unfold yN; rw [eC, eK]; exact (b.mreg.Y_pos hC hK).le))))
   have esp : ∀ n θ, spN (W.full c) plain z n θ = 0 := fun n θ => by
     unfold spN; rw [ebase, etop]; split_ifs <;> ring
   have ei : ∀ n, iN (W.full c) plain z n = 0 := fun n => esp n _

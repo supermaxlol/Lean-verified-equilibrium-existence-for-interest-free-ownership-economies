@@ -204,6 +204,8 @@ structure GrowOK (E : Grow I κ J) : Prop where
   up : 1 ≤ E.Γ * E.H
   /-- patience is below one once growth is taken into account -/
   patient : ∀ j, E.D.P.β j * E.w j * E.Γ ^ (1 - E.D.σ j) < 1
+  /-- only the rent pays for compute here -/
+  rent_only : E.D.topUp = 0
 
 /-- The growth factor of output. -/
 def Grow.G (E : Grow I κ J) : ℝ := E.Γ * E.H
@@ -549,6 +551,8 @@ theorem topL_eq (n : IHist S) :
   rw [RL_eq h hreg hW hK hC, CL_eq h hW (c := c), eD]
   have e : topN (W.full c) plain z n = min (rnN (W.full c) plain z n)
       (E.D.bc * max 0 (W.prod.D (z n 0) - (1 - (1 - (1 - E.D.dc) / E.G)) * cap (W.full c) z n)) := by
+    unfold topN
+    rw [topUpN_zero _ _ _ (show W.toVData.topUp = 0 by rw [hW]; exact h.rent_only), add_zero]
     show min _ (W.bc * max 0 (W.prod.D (z n 0) - (1 - W.dc) * _)) = _
     rw [show W.bc = W.toVData.bc from rfl, show W.dc = W.toVData.dc from rfl, hW]; rfl
   rw [e, mul_min_of_nonneg _ _ hs.le,
@@ -794,7 +798,7 @@ theorem grow_of_core [W.Plain] [DecidableEq J] {lbar : ℝ} (b : VoteBase E.D lb
     have h1 : 0 < (1 - W.dc) * cap (W.full c) z n := mul_pos (by linarith [hb.dc_lt_one]) (hC n)
     have h2 : 0 ≤ baseN (W.full c) z n := mul_nonneg hb.bc_pos.le (le_max_left _ _)
     have h3 : 0 ≤ topN (W.full c) plain z n :=
-      le_min (hb.mreg.rn_nonneg (hC n) (hK n)) (mul_nonneg hb.bc_pos.le (le_max_left _ _))
+      le_min (add_nonneg (hb.mreg.rn_nonneg (hC n) (hK n)) (mul_nonneg W.topUp_ok.1 (mul_nonneg (le_max_left _ _) (hb.mreg.Y_pos (hC n) (hK n)).le))) (mul_nonneg hb.bc_pos.le (le_max_left _ _))
     have h4 : 0 ≤ spN (W.full c) plain z n θ := by
       unfold spN
       split_ifs
@@ -955,6 +959,7 @@ theorem yearGrow_ok : GrowOK yearGrow where
   heads := by norm_num [yearGrow]
   weight := fun _ => by norm_num [yearGrow]
   up := by norm_num [yearGrow]
+  rent_only := rfl
   patient := fun j => by
     have h1 : (51 / 50 : ℝ) ^ (1 - yearD.σ j) ≤ 1 :=
       Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (by linarith [yearD_base.σ_gt_one j])

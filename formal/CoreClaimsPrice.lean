@@ -235,13 +235,21 @@ theorem Stands.kN_pos (n : IHist S) : 0 < kN (W.full c) plain z n := by
 theorem Stands.yN_pos (n : IHist S) : 0 < yN (W.full c) plain z n :=
   E.hyp.mreg.Y_pos (cap_pos E.hyp E.box n) (E.kN_pos n)
 
-theorem Stands.invest (n : IHist S) : 0 ≤ iN (W.full c) plain z n ∧ iN (W.full c) plain z n ≤ rnN (W.full c) plain z n := by
+/-- Whatever is built, claims get something out of output. -/
+theorem Stands.pays (n : IHist S) : 0 < (W.prod.α - z n 2 * W.lam n) * yN (W.full c) plain z n
+    + (rnN (W.full c) plain z n - iN (W.full c) plain z n) := by
+  have hr : ∀ n, Inner (W.full c) n → m0 ≤ z n 0 ∧ z n 0 ≤ M := fun n _ => E.band n
+  have h1 := pay_pos E.hyp E.box n (E.box n).2.2.2
+  rwa [spN_plain (V := W.full c) hr, show rnN (W.full c) (hold (fun _ => m0) M) z n = rnN (W.full c) plain z n by unfold rnN; rw [kN_plain (V := W.full c) hr],
+    show yN (W.full c) (hold (fun _ => m0) M) z n = yN (W.full c) plain z n by unfold yN; rw [kN_plain (V := W.full c) hr]] at h1
+
+theorem Stands.invest (n : IHist S) : 0 ≤ iN (W.full c) plain z n ∧ (W.topUp = 0 → iN (W.full c) plain z n ≤ rnN (W.full c) plain z n) := by
   have hr : ∀ n, Inner (W.full c) n → m0 ≤ z n 0 ∧ z n 0 ≤ M := fun n _ => E.band n
   have h1 := spN_bounds E.hyp E.box n (E.box n).2.2.2
   have h2 := spN_plain (V := W.full c) hr
   have h3 : rnN (W.full c) (hold (fun _ => m0) M) z n = rnN (W.full c) plain z n := by unfold rnN; rw [kN_plain (V := W.full c) hr]
   rw [h2, h3] at h1
-  exact ⟨h1.1, h1.2.1⟩
+  exact ⟨h1.1, fun h0 => by have h4 := h1.2.1; rwa [topUpN_zero _ _ _ h0, add_zero] at h4⟩
 
 /-- All that is eaten is output less what is built, the levy, compute and the cost of work. -/
 theorem Stands.eaten [Nonempty S] (n : IHist S) :
@@ -282,7 +290,7 @@ end Facts
 /-- **Old claims cost more than one where little capital meets shut financing (PROVED).** Take any equilibrium and any node with financing shut. Suppose a unit of what
 wear leaves there brings at least `R` at each next node, and output there is at most `Y'`. If what everybody would then want to eat is less than what there is to eat, a claim
 costs more than one. Nothing can be built, so the price has to rise until people are content with that. People may differ in any way. -/
-theorem dear_when_shut [Nonempty S] {lbar m0 M v0 vt ch : ℝ} {k : ℕ} (E : Stands W lbar k m0 M v0 vt c ch z v a) {n : IHist S} (hshut : W.kap n = 0)
+theorem dear_when_shut [Nonempty S] {lbar m0 M v0 vt ch : ℝ} {k : ℕ} (E : Stands W lbar k m0 M v0 vt c ch z v a) (htop : W.topUp = 0) {n : IHist S} (hshut : W.kap n = 0)
     {R Y' : ℝ} (hR0 : 0 < R) (hR : ∀ s, R ≤ (W.prod.α - z (ich n s) 2 * W.lam (ich n s)) * yN (W.full c) plain z (ich n s) / z n 0)
     (hY : ∀ s, yN (W.full c) plain z (ich n s) ≤ Y')
     (hsmall : ∑ j, Y' / (W.P.β j * R) ^ (1 / W.σ j) < (W.prod.α + W.prod.ω - W.lam n) * yN (W.full c) plain z n) :
@@ -307,7 +315,7 @@ theorem dear_when_shut [Nonempty S] {lbar m0 M v0 vt ch : ℝ} {k : ℕ} (E : St
       split_ifs
       · exact h2
       · exact le_min h2 (mul_nonneg (sub_nonneg.2 E.hyp.reg.δ_le_one) (E.kN_pos _).le)
-    have h2 := (E.invest (ich n s)).2
+    have h2 := (E.invest (ich n s)).2 htop
     have h3 : (W.prod.α - z (ich n s) 2 * W.lam (ich n s)) * yN (W.full c) plain z (ich n s) ≤ payN (W.full c) plain plain z v (ich n s) := by
       unfold payN
       change _ ≤ (W.prod.α - z (ich n s) 2 * W.lam (ich n s)) * _ + _ + _
@@ -328,7 +336,7 @@ theorem dear_when_shut [Nonempty S] {lbar m0 M v0 vt ch : ℝ} {k : ℕ} (E : St
       (Real.rpow_pos_of_pos (E.eq.pos j _) _).le
   have h1 := sum_le_sum fun j (_ : j ∈ univ) => hwant j
   rw [E.eaten n, (price_ruleF E.eq.toAllocF E.m0_pos E.v0_pos (fun n => (E.band n).1) (fun n => (E.bandV n).1) n).2.2.2 hshut] at h1
-  linarith [(E.invest n).2]
+  linarith [(E.invest n).2 htop]
 
 /-! ## A price below one -/
 
@@ -396,8 +404,8 @@ theorem price_one_NEGATIVE [Nonempty S] {μ : Mkt} (T : TopReg μ) {β σ δ x :
       · show _ ≤ v n; rw [hvz n, hc]
       · refine le_min ?_ le_rfl
         show _ ≤ v n; rw [hvz n, hc]; exact le_max_right _ _
-    have f4 := (E.invest n).2
-    have f5 := (mul_pos (split_pos E.hyp E.box n).2.2.1 (E.yN_pos n)).le
+    have f4 : 0 < ((W.full c).prod.α - z n 2 * (W.full c).lam n) * yN (W.full c) plain z n
+      + (rnN (W.full c) plain z n - iN (W.full c) plain z n) := E.pays n
     unfold payN
     linarith
   -- selling at a steady rate
@@ -692,7 +700,7 @@ theorem dear_witness : ∃ (m0 M v0 vt c ch : ℝ) (z : Plan (IHist Bool)) (v : 
   have hY2 : outY scarceP 1 ≤ outY scarceP (z first 0) / z first 0 := by
     have := outY_div_anti scarceP_regular hag hz0 (show z first 0 ≤ 1 by rw [hz1]; norm_num)
     rwa [div_one] at this
-  refine dear_when_shut E hshut (R := 93 / 25) (Y' := outY scarceP 1) (by norm_num) (fun s => ?_) (fun s => by rw [hYs]; exact hY1) ?_
+  refine dear_when_shut E rfl hshut (R := 93 / 25) (Y' := outY scarceP 1) (by norm_num) (fun s => ?_) (fun s => by rw [hYs]; exact hY1) ?_
   · have hl2 := ho.lam_le (ich first s)
     have hl0 := ho.lam_nonneg (ich first s)
     have hτ1 : z (ich first s) 2 ≤ 1 := ((mixW.full c).wide (n := ich first s) (E.eq.split_mem (ich first s))).2.trans hb.thi_le_one

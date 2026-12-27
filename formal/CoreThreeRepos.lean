@@ -230,7 +230,7 @@ every sequence of shocks its states are `S(t+1) = T(S(t), Γ(S(t)))`, with `Γ` 
 them is in the formula repo's kernel at one floor above zero. -/
 theorem core_is_the_formula [Fintype St] [DecidableEq St] [Nonempty St] [Nonempty I]
     {P : List St → St → ℝ} (b : VoteBase D (L * u))
-    (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) (hu : 0 ≤ u)
+    (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) (ht : D.topUp = 0) (hu : 0 ≤ u)
     (hx0 : InstitutionalViability x0) (hP : ∀ h s, 0 < P h s) (hP1 : ∀ h, ∑ s, P h s = 1)
     {s : LoopState I} (h : CanLast D e x0 L s) {f : LevyRule St} (hf : ∀ g x, f g x ≤ L) {k : ℕ}
     (hrow : ∀ n, row (itree St) (fromStart e x0 s.inst f P (atStart D s) u).kap n ≤ k) :
@@ -245,7 +245,7 @@ theorem core_is_the_formula [Fintype St] [DecidableEq St] [Nonempty St] [Nonempt
           (path (formulaOf D u e x0 (fun n _ => choiceAtN
               ((fromStart e x0 s.inst f P (atStart D s) u).full cT) e x0 s.inst f hf z a n) ω)
             (nodeAt ω 0, s) t).2 := by
-  obtain ⟨m, cT, z, a, h1, -, hv, h2, h3⟩ := loop_runs_in_kernel b hj hu hx0 hP hP1 h hf hrow
+  obtain ⟨m, cT, z, a, h1, -, hv, h2, h3⟩ := loop_runs_in_kernel b hj ht hu hx0 hP hP1 h hf hrow
   refine ⟨m, cT, z, a, h1, hv, fun ω t => ?_⟩
   have key : ∀ t, (path (formulaOf D u e x0 (fun n _ => choiceAtN
             ((fromStart e x0 s.inst f P (atStart D s) u).full cT) e x0 s.inst f hf z a n) ω)
