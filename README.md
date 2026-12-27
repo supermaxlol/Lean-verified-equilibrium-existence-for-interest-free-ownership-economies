@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,085 modules and 22,708 audited declarations.
+2,086 modules and 22,747 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -81,7 +81,7 @@ no last date, within the limits in the header of its file.
   When compute is short, one path of compute gives one outcome, if households start in proportion with one
   patience and curvature, the split is fixed there, and financing never closes. After v2.37 the same is
   proved when financing may close, also where compute is short (`CoreShortAndShut` below). Two things are **OPEN**:
-  whether the vote on new compute can end in two ways, and whether there is one outcome when people differ with
+  whether the vote on new compute can end in two ways with no last date (on two dates it can, in `CoreTwoAnswers` below), and whether there is one outcome when people differ with
   the split fixed (two cases are proved after v2.37, in `CoreOneWhenUnlike` below).
 - **A vote on the levy that changes hours, proved** (`CompleteLoopHoursVoteJoin`): with no last date, a vote
   on who pays the levy changes hours and output, and every use of output is named. Since v2.37,
@@ -142,7 +142,7 @@ last date. One of them joins named stocks, growth and families. The rest stand a
   split of the levy, with the same bounds for every draw.
 
 **Which starts last, what counts as good backing, and one link to two other repositories (after v2.37, on main, not yet in a
-release).** Fourteen files read from the core. A fifteenth is a word for word copy from
+release).** Fifteen files read from the core. A sixteenth is a word for word copy from
 the formula repository, and 138 of the audited declarations on main are its own, small examples among them.
 
 - **Which starts can last** (`CoreStartsThatLast.lasts_iff`): an exact test on the first claims, capital, compute capacity, money and costs. From a
@@ -175,7 +175,10 @@ the formula repository, and 138 of the audited declarations on main are its own,
   gives the core back (`core_is_one`). By how much prices leave one, one outcome, and votes that count their effect on prices are **OPEN**.
 - **One outcome when compute is short and financing is shut** (`CoreShortAndShut.one_outcome_short_shut`): people in proportion, one split of the levy and one
   path of compute. Compute may be short and financing may shut, a bounded number of times in a row. Two outcomes in one band of capital are then the
-  same. In the yearly example short and shut meet at the first node only. Whether the vote settles the path of compute is **OPEN**.
+  same. In the yearly example short and shut meet at the first node only. The vote need not settle the path of compute (next point).
+- **The vote on new compute can end in two ways** (`CoreTwoAnswers.two_answers_NEGATIVE`): one owner and two workers, two dates. The workers decide and the owner pays
+  for nearly all of it. In one outcome nothing is invested. In the other all the rent of compute is, and everybody eats less, at both dates. The numbers are not
+  yearly: the workers are very impatient. Whether it survives with no last date is **OPEN**.
 - **One outcome when people differ** (`CoreOneWhenUnlike.one_outcome_owners_workers`): owners in proportion among themselves, and workers who start with
   nothing and are impatient enough. With real risk, one split of the levy and one path of compute, there is at most one outcome in a band of capital,
   and the workers never save. How impatient has no formula, and in the example their patience may be far below any yearly number. `exactly_one` shows that it exists, for one owner who also works and compute that is never short.
@@ -327,7 +330,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,085 Lean modules and 22,708 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,086 Lean modules and 22,747 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -385,7 +388,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,085 Lean modules and 22,708 audited
+- **Every step is machine-checked.** Main has 2,086 Lean modules and 22,747 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
