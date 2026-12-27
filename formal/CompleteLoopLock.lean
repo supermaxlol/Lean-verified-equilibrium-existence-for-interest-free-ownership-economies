@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
 import CompleteLoopBorrowForever
+import CompleteLoopBorrowLimit
 import CompleteLoopGrant
+import CompleteLoopHoursNoRule
 
 /-!
 HEADER
@@ -884,5 +886,665 @@ theorem lock_loop [Nonempty I] {W : VInf S I κ J} {lbar ℓ0 g c M : ℝ} {k : 
 
 end Loop
 
+
+/-! ## What the lock gives: a floor under what everybody owns -/
+
+section Floor
+
+variable {S : Type u} [Fintype S] {W : VInf S I κ J} {lbar ℓ0 g c M : ℝ} {k : ℕ}
+  {z : Plan (IHist S)} {a : I → IHist S → ℝ}
+
+theorem lockEq_holds (h : LockEq W g c z a) (j : I) (n : IHist S) :
+    lock (itree S) W.kap W.P.δ g n ≤ a j n := ((held_limits.1 (h.limits j)) n).1
+
+/-- **Everybody owns for good (PROVED).** In any equilibrium with the lock, with financing open at the first date,
+every household holds at least `g (1-δ)^i` out of a node that comes `i` closures after an open one, and that over `M` of all
+claims. This is the limit itself divided by the most that capital can be. What is new is that an equilibrium
+with votes and no last date has this limit in it, foreseen by all (`lock_loop`). -/
+theorem owns_for_good (hδ : 0 < W.P.δ) (hδ1 : W.P.δ < 1) (hg : 0 ≤ g) (h : InfOK W lbar k)
+    (hopen : ∀ n, (itree S).par n = none → W.kap n = 1) (hv : LockEq W g c z a)
+    (hz : ∀ n, 0 < z n 0 ∧ z n 0 ≤ M) (j : I) (n : IHist S) :
+    (1 - W.P.δ) ^ row (itree S) W.kap n * g ≤ a j n ∧
+      (1 - W.P.δ) ^ row (itree S) W.kap n * g / M ≤ a j n / z n 0 := by
+  have h1 := (lock_ge (tr := itree S) hδ hδ1 hg h.open_or hopen n).trans (lockEq_holds hv j n)
+  have h2 : 0 ≤ (1 - W.P.δ) ^ row (itree S) W.kap n * g :=
+    mul_nonneg (pow_nonneg (by linarith) _) hg
+  exact ⟨h1, div_le_div₀ (h2.trans h1) h1 (hz n).1 (hz n).2⟩
+
+/-- **Where financing never closes (PROVED)** the floor rises to `(g / δ) / M`. It is the floor of
+`CompleteLoopGrant.lock_floor` with a lock that never ends. -/
+theorem owns_open (hδ : 0 < W.P.δ) (hδ1 : W.P.δ < 1) (hg : 0 ≤ g) (ho : ∀ n, W.kap n = 1)
+    (hv : LockEq W g c z a) (hz : ∀ n, 0 < z n 0 ∧ z n 0 ≤ M) (j : I) (n : IHist S) :
+    g * ((1 - (1 - W.P.δ) ^ (n.1 + 1)) / W.P.δ) / M ≤ a j n / z n 0 := by
+  have h1 := lockEq_holds hv j n
+  rw [lock_open hδ ho] at h1
+  have h2 : 0 ≤ g * ((1 - (1 - W.P.δ) ^ (n.1 + 1)) / W.P.δ) :=
+    mul_nonneg hg (div_nonneg (sub_nonneg.2 (pow_le_one₀ (by linarith) (by linarith))) hδ.le)
+  exact div_le_div₀ (h2.trans h1) h1 (hz n).1 (hz n).2
+
+/-- What people get at a node is at least what they get at the floors of compute and capital. -/
+theorem pay_ge (hfull : VHypT (W.full c) lbar M ch (fun _ => floorK W.toVData k g))
+    (f : LockFit W.toVData lbar ℓ0 k g c M) (hzB : z ∈ ZBox (W.full c) M ch)
+    (hband : ∀ n, floorK W.toVData k g ≤ z n 0 ∧ z n 0 ≤ M) (n : IHist S) :
+    (W.prod.ω - (1 - W.tlo) * lbar) * W.prod.Y c (floorK W.toVData k g) ≤ wgN (W.full c) plain z n := by
+  have hm0 : 0 < floorK W.toVData k g := hfull.ψ_pos n
+  have e : wgN (W.full c) (hold (fun _ => floorK W.toVData k g) M) z = wgN (W.full c) plain z := by
+    funext n; unfold wgN yN; rw [kN_plain (V := W.full c) fun n _ => hband n]
+  rw [← e]
+  refine (mul_le_mul_of_nonneg_left (hfull.mreg.Y_mono f.c_pos ?_ hm0 ?_)
+    (sub_pos.2 hfull.wage_ok).le).trans (wage_low hfull hzB n)
+  · unfold cFl
+    rcases (W.full c).tr.par n with _ | i
+    · exact f.c_le
+    · exact le_rfl
+  · unfold kFl
+    rcases (W.full c).tr.par n with _ | i
+    · exact f.floor_le
+    · exact le_rfl
+
+/-- Every household is paid at least twice what is locked at a date. -/
+theorem paid_twice (hfull : VHypT (W.full c) lbar M ch (fun _ => floorK W.toVData k g))
+    (hℓ : ∀ j, ℓ0 ≤ W.lq * W.ℓ j)
+    (f : LockFit W.toVData lbar ℓ0 k g c M) (hzB : z ∈ ZBox (W.full c) M ch)
+    (hband : ∀ n, floorK W.toVData k g ≤ z n 0 ∧ z n 0 ≤ M) (j : I) (n : IHist S) :
+    2 * g ≤ W.y c z j n := by
+  have h1 := pay_ge hfull f hzB hband n
+  have hm0 : 0 < floorK W.toVData k g := hfull.ψ_pos n
+  have h2 := mul_pos (sub_pos.2 hfull.wage_ok) (hfull.mreg.Y_pos f.c_pos hm0)
+  exact f.pay.trans (mul_le_mul ((hℓ j).trans (W.keep.lab_low j n)) h1 h2.le (lab_nonneg hfull j n))
+
+end Floor
+
+/-! ## The lock is a part of the grant -/
+
+section Grant
+
+open CompleteLoopGrant
+
+variable {S : Type u} [Fintype S] {D : VData I κ J} {W : VInf S I κ J} {lbar θ g c M ch : ℝ} {k : ℕ}
+  {z : Plan (IHist S)} {a : I → IHist S → ℝ}
+
+/-- The part of people's pay that a household gets from the grant alone. -/
+noncomputable def grantPart (D : VData I κ J) (θ : ℝ) : ℝ := θ / (Fintype.card I : ℝ) / (D.prod.ω + θ)
+
+theorem grantPart_pos [Nonempty I] (b : GrantBase D lbar θ) : 0 < grantPart D θ := by
+  have h1 : (0 : ℝ) < Fintype.card I := by exact_mod_cast Fintype.card_pos
+  exact div_pos (div_pos b.grant_pos h1) (by linarith [b.mreg.ω_pos, b.grant_pos])
+
+theorem grantPart_le (b : GrantBase D lbar θ) (j : I) : grantPart D θ ≤ (grantD D θ).ℓ j :=
+  div_le_div_of_nonneg_right (le_add_of_nonneg_left (mul_nonneg b.mreg.ω_pos.le (b.ℓ_nonneg j)))
+    (by linarith [b.mreg.ω_pos, b.grant_pos])
+
+/-- **The grant pays for the lock (PROVED).** At every node a household's grant, less the part of the levy that
+falls on it, is at least twice what is locked. So the lock is never an order to buy with wages. -/
+theorem grant_covers (hω : 0 < D.prod.ω + θ) (hW : W.toVData = grantD D θ)
+    (hfull : VHypT (W.full c) lbar M ch (fun _ => floorK W.toVData k g))
+    (f : LockFit W.toVData lbar (grantPart D θ) k g c M) (hzB : z ∈ ZBox (W.full c) M ch)
+    (hband : ∀ n, floorK W.toVData k g ≤ z n 0 ∧ z n 0 ≤ M) (n : IHist S) :
+    2 * g ≤ θ * yN (W.full c) plain z n / (Fintype.card I : ℝ)
+      - grantPart D θ * ((1 - z n 2) * W.lam n * yN (W.full c) plain z n) := by
+  refine (f.pay.trans (mul_le_mul_of_nonneg_left (pay_ge hfull f hzB hband n) f.ℓ0_pos.le)).trans
+    (le_of_eq ?_)
+  have e1 : (W.full c).prod.ω = D.prod.ω + θ := by
+    show W.toVData.prod.ω = _; rw [hW]; rfl
+  have e2 : grantPart D θ * (D.prod.ω + θ) = θ / (Fintype.card I : ℝ) := div_mul_cancel₀ _ hω.ne'
+  unfold wgN
+  rw [e1]
+  show grantPart D θ * ((D.prod.ω + θ - (1 - z n 2) * W.lam n) * _) = _
+  calc _ = grantPart D θ * (D.prod.ω + θ) * yN (W.full c) plain z n
+        - grantPart D θ * ((1 - z n 2) * W.lam n * yN (W.full c) plain z n) := by ring
+    _ = _ := by rw [e2]; ring
+
+/-- **A part of an equal grant that can't be sold (PROVED).** Every household gets an equal part of `θ` of output, and
+`g` of it at every open date is claims that can't be sold. Every small enough `g` fits every finite set of shocks
+with at most `k` closures in a row and financing open at the first date. There is a vote equilibrium with no
+last date that everybody foresees, the grant pays for the lock at every node, and nobody's part of
+all claims falls below `(1-δ)^k g / M`. A household may have neither work nor claims at the start. -/
+theorem locked_grant [Nonempty I] (b : GrantBase D lbar θ) (k : ℕ) :
+    ∃ M g1, 0 < M ∧ 0 < g1 ∧ ∀ g, 0 < g → g ≤ g1 → ∃ c, 0 < c ∧
+      ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J) [W.Plain],
+        W.toVData = grantD D θ → InfOK W lbar k → (∀ n, (itree S).par n = none → W.kap n = 1) →
+        ∃ (z : Plan (IHist S)) (a : I → IHist S → ℝ), LockEq W g c z a ∧
+          (∀ n, 0 < z n 0 ∧ z n 0 ≤ M) ∧
+          (∀ n, 2 * g ≤ θ * yN (W.full c) plain z n / (Fintype.card I : ℝ)
+            - grantPart D θ * ((1 - z n 2) * W.lam n * yN (W.full c) plain z n)) ∧
+          ∀ j n, (1 - D.P.δ) ^ k * g / M ≤ a j n / z n 0 := by
+  have hB := grant_base b
+  obtain ⟨M, g1, h1, H⟩ := lock_fits hB (grantPart_pos b) k
+  have hd : 0 < 1 - D.P.δ := by linarith [b.δ_lt_one]
+  have hMp : 0 < M := by
+    obtain ⟨c, f⟩ := H g1 h1 le_rfl
+    exact b.reg.K0_pos.trans_le f.K0_le
+  refine ⟨M, g1, hMp, h1, fun g hg hgg => ?_⟩
+  obtain ⟨c, f⟩ := H g hg hgg
+  refine ⟨c, f.c_pos, fun S _ _ _ W hP hW ho hopen => ?_⟩
+  have hB' : VoteBase W.toVData lbar := by rw [hW]; exact hB
+  have f' : LockFit W.toVData lbar (grantPart D θ) k g c M := by rw [hW]; exact f
+  have hℓ : ∀ j, grantPart D θ ≤ W.lq * W.ℓ j := fun j => by
+    rw [hP.lq, one_mul]
+    show _ ≤ W.toVData.ℓ j
+    rw [hW]; exact grantPart_le b j
+  have hδ : W.P.δ = D.P.δ := by show W.toVData.P.δ = _; rw [hW]; rfl
+  obtain ⟨ch, z, a, hv, hband, hzB, hfull⟩ := lock_loop hB' ho hopen hℓ f'
+  have hz : ∀ n, 0 < z n 0 ∧ z n 0 ≤ M := fun n => ⟨(hfull.ψ_pos n).trans_le (hband n).1, (hband n).2⟩
+  refine ⟨z, a, hv, hz, grant_covers (by linarith [b.mreg.ω_pos, b.grant_pos]) hW hfull f' hzB hband,
+    fun j n => ?_⟩
+  refine le_trans ?_ (owns_for_good hB'.δ_pos hB'.δ_lt_one hg.le ho hopen hv hz j n).2
+  rw [hδ]
+  exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
+    (pow_le_pow_of_le_one hd.le (by linarith [b.δ_pos]) (ho.rows n)) hg.le) hMp.le
+
+end Grant
+
+/-! ## At given returns a lock is never a gain -/
+
+section Cost
+
+variable {S : Type u} [Fintype S] {W : VInf S I κ J} {g c : ℝ} {r : IHist S → ℝ}
+  {y : I → IHist S → ℝ} {j : I} {p q : IHist S → ℝ}
+
+/-- **The lock never makes a household better off at given returns and incomes (PROVED).** `p` is a best plan
+without it. -/
+theorem lock_no_gain (hδ : 0 < W.P.δ) (hδ1 : W.P.δ < 1) (hg : 0 ≤ g) (hk : ∀ n, W.kap n = 0 ∨ W.kap n = 1)
+    (hbest : ∀ b, Limits (W.house c) j b → (∀ n, 0 < cN (W.house c) r y j b n) → ∀ ε > 0,
+      ∀ᶠ N in atTop, valN (atNum (W.house c) r y) 0 j b N ≤ valN (atNum (W.house c) r y) 0 j p N + ε)
+    (hq : Limits (W.house c) j fun n => q n + held W g j n) (hq0 : ∀ n, 0 < cN (W.house c) r y j q n)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ N in atTop, valN (atNum (W.house c) r y) 0 j q N ≤ valN (atNum (W.house c) r y) 0 j p N + ε :=
+  hbest q (fun n => ⟨(lock_mem (tr := itree S) hδ hδ1 hg hk n).1.trans ((held_limits.1 hq) n).1,
+    ((held_limits.1 hq) n).2⟩) hq0 ε hε
+
+/-- **It is a loss where the household would hold less (PROVED).** If the best plan without the lock holds less than
+what is locked at some node, then every plan with the lock is worse by one amount above zero, at
+the same returns and incomes. -/
+theorem lock_costs (hσ : 1 < W.σ j) (hπ : ∀ n, 0 < (W.house c).π j n) (hδ : 0 < W.P.δ) (hδ1 : W.P.δ < 1)
+    (hg : 0 ≤ g) (hk : ∀ n, W.kap n = 0 ∨ W.kap n = 1)
+    (hp : Limits (W.house c) j p) (hp0 : ∀ n, 0 < cN (W.house c) r y j p n)
+    (hbest : ∀ b, Limits (W.house c) j b → (∀ n, 0 < cN (W.house c) r y j b n) → ∀ ε > 0,
+      ∀ᶠ N in atTop, valN (atNum (W.house c) r y) 0 j b N ≤ valN (atNum (W.house c) r y) 0 j p N + ε)
+    (hq : Limits (W.house c) j fun n => q n + held W g j n) (hq0 : ∀ n, 0 < cN (W.house c) r y j q n)
+    (hless : ∃ n, p n < lock (itree S) W.kap W.P.δ g n) :
+    ∃ η > 0, ∀ᶠ N in atTop,
+      valN (atNum (W.house c) r y) 0 j q N + η ≤ valN (atNum (W.house c) r y) 0 j p N := by
+  classical
+  have hq' : Limits (W.house c) j q := fun n =>
+    ⟨(lock_mem (tr := itree S) hδ hδ1 hg hk n).1.trans ((held_limits.1 hq) n).1, ((held_limits.1 hq) n).2⟩
+  -- the two plans use different amounts at some node
+  obtain ⟨n0, hn0⟩ : ∃ n, cN (W.house c) r y j p n ≠ cN (W.house c) r y j q n := by
+    by_contra hno
+    push Not at hno
+    have hpq : ∀ n, p n = q n := by
+      refine Tree.induction (itree S) (fun n => p n = q n) (fun n hn => ?_) fun n i hn ih => ?_
+      · have h1 := hno n
+        have e : ain (W.house c) j p n = ain (W.house c) j q n := by
+          unfold ain; rw [show (W.house c).tr.par n = none from hn]
+        unfold cN at h1; rw [e] at h1; linarith
+      · have h1 := hno n
+        have e : ain (W.house c) j p n = ain (W.house c) j q n := by
+          unfold ain; rw [show (W.house c).tr.par n = some i from hn]; exact ih
+        unfold cN at h1; rw [e] at h1; linarith
+    obtain ⟨n, hn⟩ := hless
+    rw [hpq] at hn
+    exact absurd ((held_limits.1 hq) n).1 (not_le.2 hn)
+  set m := CompleteLoopBorrowLimit.mix (1 / 2) p q with hm
+  have hcm : ∀ n, cN (W.house c) r y j m n
+      = 1 / 2 * cN (W.house c) r y j p n + 1 / 2 * cN (W.house c) r y j q n := fun n => by
+    rw [hm]; unfold cN; rw [CompleteLoopBorrowLimit.ain_mix]; unfold CompleteLoopBorrowLimit.mix; ring
+  have hm0 : ∀ n, 0 < cN (W.house c) r y j m n := fun n => by rw [hcm]; linarith [hp0 n, hq0 n]
+  have hml : Limits (W.house c) j m := fun n => by
+    refine ⟨?_, fun h0 => ?_⟩
+    · rw [hm]; unfold CompleteLoopBorrowLimit.mix; linarith [(hp n).1, (hq' n).1]
+    · rw [hm, CompleteLoopBorrowLimit.ain_mix]; unfold CompleteLoopBorrowLimit.mix
+      linarith [(hp n).2 h0, (hq' n).2 h0]
+  have hs := CompleteLoopTreeRange.crra_sconc (zero_lt_one.trans hσ) hσ.ne'
+  set d := (W.house c).π j n0 * (crraUtility (W.σ j) (cN (W.house c) r y j m n0)
+    - (1 / 2 * crraUtility (W.σ j) (cN (W.house c) r y j p n0)
+      + 1 / 2 * crraUtility (W.σ j) (cN (W.house c) r y j q n0))) with hd
+  have hd0 : 0 < d := by
+    refine mul_pos (hπ n0) (sub_pos.2 ?_)
+    have h1 := hs.2 (hp0 n0) (hq0 n0) hn0 (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num : (0 : ℝ) < 1 / 2)
+      (by norm_num)
+    simp only [smul_eq_mul] at h1
+    rw [hcm]; exact h1
+  have hval : ∀ (b : IHist S → ℝ), (∀ n, 0 < cN (W.house c) r y j b n) → ∀ N,
+      valN (atNum (W.house c) r y) 0 j b N = dsum N fun n => (W.house c).π j n
+        * crraUtility (W.σ j) (cN (W.house c) r y j b n) := fun b hb N => dsum_congr fun n _ => by
+    show (W.house c).π j n * crraE (W.σ j) (cN (W.house c) r y j b n) = _
+    rw [crraE_eq (hb n)]
+  have hmid : ∀ N, n0.1 < N → 1 / 2 * valN (atNum (W.house c) r y) 0 j p N
+      + 1 / 2 * valN (atNum (W.house c) r y) 0 j q N + d ≤ valN (atNum (W.house c) r y) 0 j m N :=
+    fun N hN => by
+    have e1 : dsum N (fun n => if n = n0 then d else 0) = d := by
+      rw [dsum_one hN _ fun k hk => ite_eq_right hk, ite_eq_left rfl]
+    rw [hval p hp0, hval q hq0, hval m hm0, ← dsum_cmul, ← dsum_cmul,
+      ← CompleteLoopTreeGain.dsum_add]
+    nth_rw 1 [← e1]
+    rw [← CompleteLoopTreeGain.dsum_add]
+    refine dsum_mono' (fun n => ?_) N
+    by_cases hn : n = n0
+    · subst hn
+      rw [ite_eq_left rfl, hd]; linarith
+    · rw [ite_eq_right hn, add_zero]
+      have h1 := hs.concaveOn.2 (hp0 n) (hq0 n) (by norm_num : (0 : ℝ) ≤ 1 / 2)
+        (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
+      simp only [smul_eq_mul] at h1
+      rw [hcm]
+      have := mul_le_mul_of_nonneg_left h1 (hπ n).le
+      linarith
+  refine ⟨d, hd0, ?_⟩
+  filter_upwards [hbest m hml hm0 (d / 2) (half_pos hd0), eventually_gt_atTop n0.1] with N h1 h2
+  linarith [hmid N h2]
+
+end Cost
+
+/-! ## In a certain future the less patient come back to the lock again and again -/
+
+section Line
+
+open CompleteLoopLongShare CompleteLoopVoteNode CompleteLoopVoteTreeChain
+
+variable {W : VInf Unit I κ J} {lbar ℓ0 g c M ch : ℝ} {k : ℕ} {r : IHist Unit → ℝ}
+  {yi yj : I → IHist Unit → ℝ} {i j : I} {p q : IHist Unit → ℝ}
+
+/-- While a best plan carries something, a less patient household loses ground at every date. This is
+`CompleteLoopLongShareWorkers.loses_ground` for any two best plans at one path of returns. -/
+theorem plan_loses (hβi : 0 < W.P.β i) (hβj : 0 < W.P.β j) (hσ1 : 1 < W.σ j) (ho : InfOK W lbar k)
+    (hk : ∀ n, W.kap n = 1) (hp : BestP W c r yi i p) (hq : BestP W c r yj j q) (hσ : W.σ i = W.σ j)
+    {t : ℕ} (hi : 0 < p (at' t)) :
+    eatP W c r yi i p (t + 1) / eatP W c r yj j q (t + 1)
+      ≤ (W.P.β i / W.P.β j) ^ (1 / W.σ j) * (eatP W c r yi i p t / eatP W c r yj j q t) := by
+  have hs0 : 0 < W.σ j := by linarith
+  have hei : ∀ t, 0 < eatP W c r yi i p t := fun t => hp.pos _
+  have hej : ∀ t, 0 < eatP W c r yj j q t := fun t => hq.pos _
+  have hq' : 0 < W.P.β i / W.P.β j := div_pos hβi hβj
+  have hθ0 := Real.rpow_pos_of_pos hq' (1 / W.σ j)
+  have p1 := div_pos (hei (t + 1)) (hej (t + 1))
+  have p0 := div_pos (hei t) (hej t)
+  have e1 := plan_euler hβi (by rw [hσ]; exact hσ1) ho hk hp hi
+  have e2 := plan_euler_ge hβj hσ1 ho hk hq t
+  rw [hσ] at e1
+  rw [← Real.rpow_le_rpow_iff_of_neg (mul_pos hθ0 p0) p1 (by linarith : -W.σ j < 0),
+    Real.mul_rpow hθ0.le p0.le, ← Real.rpow_mul hq'.le,
+    show 1 / W.σ j * -W.σ j = -1 by field_simp, Real.rpow_neg_one, inv_div,
+    Real.div_rpow (hei t).le (hej t).le, Real.div_rpow (hei _).le (hej _).le]
+  have x1 := Real.rpow_pos_of_pos (hei (t + 1)) (-W.σ j)
+  have x2 := Real.rpow_pos_of_pos (hej (t + 1)) (-W.σ j)
+  have x3 := Real.rpow_pos_of_pos (hej t) (-W.σ j)
+  have x4 := Real.rpow_pos_of_pos (hei t) (-W.σ j)
+  have hr : 0 < r (at' (t + 1)) := by
+    rw [e1] at x4
+    exact pos_of_mul_pos_right (pos_of_mul_pos_left x4 x1.le) hβi.le
+  rw [e1, div_mul_div_comm, div_le_div_iff₀ (mul_pos hβi x3) x2]
+  have := mul_le_mul_of_nonneg_left e2 (mul_pos (mul_pos hβi hr) x1).le
+  nlinarith
+
+/-- **A best plan of the less patient carries nothing again and again (PROVED).** The incomes may be any that
+stay above `w > 0`. This is `CompleteLoopLongShareWorkers.runs_out` for plans. -/
+theorem plan_runs_out (hβi : 0 < W.P.β i) (hβj : 0 < W.P.β j) (hσ1 : 1 < W.σ j) (ho : InfOK W lbar k)
+    (hk : ∀ n, W.kap n = 1) (hF : 0 ≤ W.x0 i * W.P.K0) (hp : BestP W c r yi i p) (hq : BestP W c r yj j q)
+    (hσ : W.σ i = W.σ j) (hβ : W.P.β i < W.P.β j) (hr : ∀ n, 0 ≤ r n) {w B : ℝ} (hw0 : 0 < w)
+    (hw : ∀ n, w ≤ yi i n) (hB : ∀ t, eatP W c r yj j q t ≤ B) (T : ℕ) :
+    ∃ t, T ≤ t ∧ p (at' t) = 0 := by
+  by_contra hno
+  push Not at hno
+  have ha : ∀ t, T ≤ t → 0 < p (at' t) := fun t ht =>
+    lt_of_le_of_ne (hp.limits _).1 (hno t ht).symm
+  have hσi : 1 < W.σ i := (show 1 < W.σ i by rw [hσ]; exact hσ1)
+  have hne : W.σ i ≠ 1 := by linarith
+  have hei : ∀ t, 0 < eatP W c r yi i p t := fun t => hp.pos _
+  have hej : ∀ t, 0 < eatP W c r yj j q t := fun t => hq.pos _
+  have hq' : 0 < W.P.β i / W.P.β j := div_pos (hβi) (hβj)
+  set θ := (W.P.β i / W.P.β j) ^ (1 / W.σ j) with hθ
+  have hθ0 : 0 < θ := Real.rpow_pos_of_pos hq' _
+  have hθ1 : θ < 1 := Real.rpow_lt_one hq'.le ((div_lt_one (hβj)).2 hβ)
+    (by positivity)
+  set q0 := eatP W c r yi i p T / eatP W c r yj j q T with hq0
+  have hq0p : 0 < q0 := div_pos (hei T) (hej T)
+  have hMp : 0 < B := (hej 0).trans_le (hB 0)
+  -- consumption falls to nothing
+  have hrat : ∀ s, eatP W c r yi i p (T + s) / eatP W c r yj j q (T + s) ≤ q0 * θ ^ s := fun s => by
+    induction s with
+    | zero => rw [pow_zero, mul_one]; exact le_rfl
+    | succ s ih =>
+      refine (plan_loses hβi hβj hσ1 ho hk hp hq hσ (ha (T + s) (by omega))).trans ?_
+      rw [pow_succ]
+      have := mul_le_mul_of_nonneg_left ih hθ0.le
+      linarith
+  have hfall : ∀ s, eatP W c r yi i p (T + s) ≤ B * q0 * θ ^ s := fun s => by
+    have h1 := (div_le_iff₀ (hej (T + s))).1 (hrat s)
+    have h2 := mul_le_mul_of_nonneg_left (hB (T + s)) (mul_pos hq0p (pow_pos hθ0 s)).le
+    linarith
+  obtain ⟨s0, hs0⟩ : ∃ s0 : ℕ, B * q0 * θ ^ s0 < w := by
+    have h1 : Tendsto (fun s : ℕ => B * q0 * θ ^ s) atTop (𝓝 0) := by
+      simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hθ0.le hθ1).const_mul (B * q0)
+    exact (h1.eventually_lt_const hw0).exists
+  set T1 := T + s0 with hT1
+  have hlow : ∀ t, T1 ≤ t → eatP W c r yi i p t < w := fun t ht => by
+    obtain ⟨s, rfl⟩ := Nat.exists_eq_add_of_le (show T ≤ t by omega)
+    refine (hfall s).trans_lt (lt_of_le_of_lt ?_ hs0)
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hθ0.le hθ1.le (by omega))
+      (mul_pos hMp hq0p).le
+  -- so eating all income from then on is better
+  set pp : IHist Unit → ℝ := fun n => if n.1 < T1 then p n else 0 with hpp
+  have hp0 : ∀ n, 0 ≤ pp n := fun n => by
+    rw [hpp]; dsimp only; split_ifs
+    · exact (hp.limits n).1
+    · exact le_rfl
+  have hain0 : ∀ n, 0 ≤ ain (W.house c) i pp n := fun n => by
+    unfold ain
+    rcases (W.house c).tr.par n with _ | m
+    · exact hF
+    · exact hp0 m
+  have hbefore : ∀ t, t < T1 → cN (W.house c) r yi i pp (at' t) = eatP W c r yi i p t :=
+    fun t ht => by
+      unfold eatP cN
+      have e1 : pp (at' t) = p (at' t) := ite_eq_left ht
+      rcases t with _ | t
+      · rw [ain_zero, ain_zero, e1]
+      · have e2 : pp (at' t) = p (at' t) := ite_eq_left (show t < T1 by omega)
+        rw [ain_succ, ain_succ, e1, e2]
+  have hafter : ∀ t, T1 ≤ t → w ≤ cN (W.house c) r yi i pp (at' t) := fun t ht => by
+    unfold cN
+    have e1 : pp (at' t) = 0 := ite_eq_right (not_lt.2 ht)
+    rw [e1, sub_zero]
+    have := mul_nonneg (hr (at' t)) (hain0 (at' t))
+    linarith [hw (at' t)]
+  have hpos : ∀ n, 0 < cN (W.house c) r yi i pp n := fun n => by
+    rw [at_eq n]
+    by_cases ht : n.1 < T1
+    · rw [hbefore _ ht]; exact hei _
+    · exact hw0.trans_le (hafter _ (not_lt.1 ht))
+  have hlim : Limits (W.house c) i pp := fun n =>
+    ⟨hp0 n, fun h0 => absurd ((hk n).symm.trans h0) one_ne_zero⟩
+  have hmono : ∀ t, crraUtility (W.σ i) (eatP W c r yi i p t)
+      ≤ crraUtility (W.σ i) (cN (W.house c) r yi i pp (at' t)) := fun t => by
+    by_cases ht : t < T1
+    · rw [hbefore _ ht]
+    · exact CompleteLoopTreeRange.crra_mono (by linarith) hne (hei t)
+        ((hlow t (not_lt.1 ht)).le.trans (hafter t (not_lt.1 ht)))
+  have hstrict : crraUtility (W.σ i) (eatP W c r yi i p T1)
+      < crraUtility (W.σ i) (cN (W.house c) r yi i pp (at' T1)) := by
+    have h5 : eatP W c r yi i p T1 < cN (W.house c) r yi i pp (at' T1) :=
+      (hlow T1 le_rfl).trans_le (hafter T1 le_rfl)
+    obtain ⟨h6, h7⟩ := crra_supergradient_general (by linarith : 0 < W.σ i) hne (hpos (at' T1))
+    have h8 := h7 _ (hei T1)
+    have h9 := mul_pos h6 (sub_pos.2 h5)
+    linarith
+  set η := W.P.β i ^ T1 * (crraUtility (W.σ i) (cN (W.house c) r yi i pp (at' T1))
+    - crraUtility (W.σ i) (eatP W c r yi i p T1)) with hη
+  have hη0 : 0 < η := mul_pos (pow_pos (hβi) _) (sub_pos.2 hstrict)
+  obtain ⟨N, hN, hNT⟩ := ((hp.best pp hlim hpos (η / 2) (by linarith)).and
+    (eventually_gt_atTop T1)).exists
+  rw [CompleteLoopHoursNoRule.val_line ho hpos,
+    CompleteLoopHoursNoRule.val_line ho hp.pos] at hN
+  have hsum : η ≤ ∑ s ∈ range N, (W.P.β i ^ s
+        * crraUtility (W.σ i) (cN (W.house c) r yi i pp (at' s))
+      - W.P.β i ^ s * crraUtility (W.σ i) (cN (W.house c) r yi i p (at' s))) := by
+    refine le_trans (le_of_eq ?_) (single_le_sum (fun s _ => ?_) (mem_range.2 hNT))
+    · rw [hη, mul_sub]; rfl
+    · rw [← mul_sub]
+      exact mul_nonneg (pow_pos (hβi) _).le (sub_nonneg.2 (hmono s))
+  rw [sum_sub_distrib] at hsum
+  linarith
+
+/-- A household's plan with the lock, counted from what is locked, is a best plan at the incomes left after
+the lock. -/
+theorem lock_plan [W.Plain] {z : Plan (IHist Unit)} {a : I → IHist Unit → ℝ} (h : LockEq W g c z a) (j : I) :
+    BestP W c (W.r c z) (lift (itree Unit) (held W g) (W.r c z) (W.y c z)) j
+      (fun n => a j n + held W g j n) := by
+  have hcl : ∀ (b : IHist Unit → ℝ) n, cN (W.house c) (W.r c z)
+      (lift (itree Unit) (held W g) (W.r c z) (W.y c z)) j (fun n => b n + held W g j n) n
+      = cN (W.house c) (W.r c z) (W.y c z) j b n := fun b n =>
+    cN_lift (T := W.house c) (a := fun _ => b) j n
+  refine ⟨h.limits j, fun n => by rw [hcl]; exact h.pos j n, fun b hb hb0 ε hε => ?_⟩
+  have e : b = fun n => (b n - held W g j n) + held W g j n := by funext n; ring
+  have hv : ∀ (b : IHist Unit → ℝ) N, valN (atNum (W.house c) (W.r c z)
+      (lift (itree Unit) (held W g) (W.r c z) (W.y c z))) 0 j (fun n => b n + held W g j n) N
+      = valN (W.at c z (W.y c z)) 0 j b N := fun b N => dsum_congr fun n _ => by
+    show _ * crraE _ (cN (W.house c) (W.r c z)
+      (lift (itree Unit) (held W g) (W.r c z) (W.y c z)) j (fun n => b n + held W g j n) n) = _
+    rw [hcl]; rfl
+  rw [e]
+  simp only [hv]
+  refine h.best j _ (by rw [← e]; exact hb) (fun n => ?_) ε hε
+  rw [← hcl, ← e]; exact hb0 n
+
+theorem links_of_lock (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) {z : Plan (IHist Unit)}
+    {a : I → IHist Unit → ℝ} (hg : 0 ≤ g) (hv : LockEq W g c z a)
+    (hfull : VHypT (W.full c) lbar M ch (fun _ => floorK W.toVData k g))
+    (hzB : z ∈ ZBox (W.full c) M ch) (hband : ∀ n, floorK W.toVData k g ≤ z n 0 ∧ z n 0 ≤ M)
+    (n : IHist Unit) : NodeLinks (W.full c) z a n ∧ kN (W.full c) plain z n ≤ M := by
+  have hK : ∀ n, 0 < kN (W.full c) plain z n ∧ kN (W.full c) plain z n ≤ M := fun n => by
+    unfold kN
+    rcases (W.full c).tr.par n with _ | p
+    · exact ⟨b.reg.K0_pos, hfull.K0_le⟩
+    · exact ⟨(hfull.ψ_pos p).trans_le (hband p).1, (hband p).2⟩
+  have hf : ∀ n, Inner (W.full c) n → baseN (W.full c) z n ≤ topN (W.full c) plain z n :=
+    fun n hi => by
+      have := base_le_top hfull hzB n
+      rwa [topN_plain (V := W.full c) (ψ := fun _ => floorK W.toVData k g) (M := M)
+        (fun n _ => hband n) hi] at this
+  have hl : ∀ j, Limits (W.house c) j (a j) := fun j n =>
+    ⟨(lock_mem (tr := itree Unit) b.δ_pos b.δ_lt_one hg ho.open_or n).1.trans (lockEq_holds hv j n),
+      ((held_limits.1 (hv.limits j)) n).2⟩
+  exact ⟨node_links (V := W.full c) b ho.lam_nonneg ho.lam_le
+    ⟨hl, hv.pos, hv.clear, hv.build, hv.split_mem, hv.share_mem⟩ (fun n => (hK n).1)
+      (fun n => cap_pos hfull hzB n) hf n, (hK n).2⟩
+
+/-- **The less patient come back to the lock again and again (PROVED).** A certain future with financing always
+open. Two households have the same curvature and the first is less patient. After every date there is
+a later one at which the first holds exactly what is locked, and no claim more. -/
+theorem back_to_lock [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
+    {z : Plan (IHist Unit)} {a : I → IHist Unit → ℝ} (hv : LockEq W g c z a)
+    (hℓ : ∀ j, ℓ0 ≤ W.lq * W.ℓ j) (f : LockFit W.toVData lbar ℓ0 k g c M)
+    (hfull : VHypT (W.full c) lbar M ch (fun _ => floorK W.toVData k g))
+    (hzB : z ∈ ZBox (W.full c) M ch) (hband : ∀ n, floorK W.toVData k g ≤ z n 0 ∧ z n 0 ≤ M)
+    (hσ : W.σ i = W.σ j) (hβ : W.P.β i < W.P.β j) :
+    ∃ᶠ t in atTop, a i (at' t) = lock (itree Unit) W.kap W.P.δ g (at' t) := by
+  have hg := f.g_pos
+  have hl := links_of_lock b ho hg.le hv hfull hzB hband
+  have hret : ∀ n, 1 - W.P.δ ≤ W.r c z n := fun n =>
+    CompleteLoopGroupExit.return_left (W := W) b (hl n).1
+  have hd : 0 < 1 - W.P.δ := by linarith [b.δ_lt_one]
+  have hin := lockIn_nonneg (tr := itree Unit) b.δ_pos b.δ_lt_one hg.le ho.open_or
+  have hw : ∀ n, g ≤ lift (itree Unit) (held W g) (W.r c z) (W.y c z) i n := fun n => by
+    have h1 := paid_twice hfull hℓ f hzB hband i n
+    have h2 := lock_eq (tr := itree Unit) (kap := W.kap) (δ := W.P.δ) (g := g) n
+    rw [hk] at h2
+    have h3 := mul_le_mul_of_nonneg_right (hret n) (hin n)
+    unfold lift
+    rw [bef_held]; unfold held
+    linarith
+  rw [frequently_atTop]
+  intro T
+  obtain ⟨t, h1, h2⟩ := plan_runs_out (b.reg.β_pos i) (b.reg.β_pos j) (b.σ_gt_one j) ho hk
+    (mul_nonneg (b.x0_nonneg i) b.reg.K0_pos.le) (lock_plan hv i) (lock_plan hv j) hσ hβ
+    (fun n => hd.le.trans (hret n)) hg hw
+    (fun t => (le_of_eq (cN_lift (T := W.house c) (a := a) j (at' t))).trans
+      (CompleteLoopLongShareWorkers.eat_le b ho (fun n => ((hfull.ψ_pos n).trans_le (hband n).1).le)
+        (fun n => (hl n).1) (fun n => (hl n).2) j t)) T
+  refine ⟨t, h1, ?_⟩
+  unfold held at h2; linarith
+
+end Line
+
+/-! ## Yearly numbers -/
+
+section Witness
+
+open CompleteLoopGrant CompleteLoopLongShare CompleteLoopLongShareWorkers CompleteLoopOneOutcome
+open CompleteLoopTreeRangeWitness (scarceP)
+open CompleteLoopCapitalRange (ordP)
+
+theorem pair_bse (K : ℝ) : bse pairP K = 16 * K ^ (33 / 100 : ℝ) := by
+  show 16 * K ^ (33 / 100 : ℝ) * 1 ^ _ = _
+  rw [Real.one_rpow, mul_one]
+
+theorem pair_uc : uc pairP = 4 := by
+  norm_num [uc, JointComputeFactorChoice.unitCost, pairP, twinP, scarceP, ordP, witY]
+
+theorem pair_D (K : ℝ) : computeAt pairP K = (1 / 80 * bse pairP K) ^ (20 / 19 : ℝ) := by
+  have h1 : pairP.γ = 1 / 20 := by norm_num [pairP, twinP, scarceP, ordP]
+  show (pairP.γ * bse pairP K / uc pairP) ^ (1 / (1 - pairP.γ)) = _
+  rw [h1, pair_uc]
+  congr 1
+  · ring
+  · norm_num
+
+/-- At a capital of 4096 full output is no more than what wears out. -/
+theorem pair_top : outY pairP 4096 ≤ 2 / 25 * 4096 := by
+  have hB : bse pairP 4096 ≤ 256 := by
+    rw [pair_bse, show (4096 : ℝ) = 2 ^ (12 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
+    have : (2 : ℝ) ^ ((12 : ℝ) * (33 / 100)) ≤ 2 ^ (4 : ℝ) :=
+      Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
+    norm_num at this ⊢; linarith
+  have hB0 : 0 < bse pairP 4096 := bse_pos pairP_regular (by norm_num)
+  have h2 : (16 / 5 : ℝ) ≤ 2 ^ (7 / 4 : ℝ) := by
+    rw [← Real.rpow_le_rpow_iff (z := 4) (by norm_num) (by positivity) (by norm_num),
+      ← Real.rpow_mul (by norm_num)]
+    norm_num
+  have hC : computeAt pairP 4096 ≤ 4 := by
+    rw [pair_D]
+    calc _ ≤ ((2 : ℝ) ^ (7 / 4 : ℝ)) ^ (20 / 19 : ℝ) :=
+          Real.rpow_le_rpow (by positivity) (by linarith) (by norm_num)
+      _ = 2 ^ (35 / 19 : ℝ) := by rw [← Real.rpow_mul (by norm_num)]; norm_num
+      _ ≤ 2 ^ (2 : ℝ) := Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
+      _ = 4 := by norm_num
+  have hC0 : 0 < computeAt pairP 4096 := computeAt_pos pairP_regular (by norm_num)
+  have h3 : (4 : ℝ) ^ (1 / 20 : ℝ) ≤ 5 / 4 := by
+    rw [← Real.rpow_le_rpow_iff (z := 20) (by positivity) (by norm_num) (by norm_num),
+      ← Real.rpow_mul (by norm_num)]
+    norm_num
+  have h1 : pairP.γ = 1 / 20 := by norm_num [pairP, twinP, scarceP, ordP]
+  show bse pairP 4096 * computeAt pairP 4096 ^ pairP.γ ≤ _
+  rw [h1]
+  have h4 := (Real.rpow_le_rpow hC0.le hC (by norm_num : (0 : ℝ) ≤ 1 / 20)).trans h3
+  have h5 := mul_le_mul hB h4 (Real.rpow_nonneg hC0.le _) (by norm_num)
+  linarith
+
+/-- With capital of 1/128 and compute of 1/256 the economy makes at least 2, and wants more compute. -/
+theorem pair_low : 2 ≤ outC pairP (1 / 256) (1 / 128) ∧ 1 / 256 ≤ computeAt pairP (1 / 128) := by
+  have e1 : (1 / 128 : ℝ) = 2 ^ (-7 : ℝ) := by rw [Real.rpow_neg (by norm_num)]; norm_num
+  have e2 : (1 / 256 : ℝ) = 2 ^ (-8 : ℝ) := by rw [Real.rpow_neg (by norm_num)]; norm_num
+  have h1 : pairP.γ = 1 / 20 := by norm_num [pairP, twinP, scarceP, ordP]
+  have hB : bse pairP (1 / 128) = 2 ^ (169 / 100 : ℝ) := by
+    rw [pair_bse, e1, ← Real.rpow_mul (by norm_num), show (16 : ℝ) = 2 ^ (4 : ℝ) by norm_num,
+      ← Real.rpow_add (by norm_num)]
+    norm_num
+  have hY : 2 ≤ bse pairP (1 / 128) * (1 / 256) ^ pairP.γ := by
+    rw [hB, h1, e2, ← Real.rpow_mul (by norm_num), ← Real.rpow_add (by norm_num)]
+    calc (2 : ℝ) = 2 ^ (1 : ℝ) := (Real.rpow_one _).symm
+      _ ≤ _ := Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
+  have hB2 : 2 ≤ bse pairP (1 / 128) := by
+    rw [hB]
+    calc (2 : ℝ) = 2 ^ (1 : ℝ) := (Real.rpow_one _).symm
+      _ ≤ _ := Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
+  have hD : 1 / 256 ≤ computeAt pairP (1 / 128) := by
+    rw [pair_D, e2]
+    calc (2 : ℝ) ^ (-8 : ℝ) ≤ 2 ^ ((-6 : ℝ) * (20 / 19)) :=
+          Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
+      _ = (2 ^ (-6 : ℝ)) ^ (20 / 19 : ℝ) := Real.rpow_mul (by norm_num) _ _
+      _ ≤ _ := Real.rpow_le_rpow (by positivity) (by
+          rw [Real.rpow_neg (by norm_num)]; norm_num; linarith) (by norm_num)
+  refine ⟨le_min (hY.trans ?_) hY, hD⟩
+  exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (by norm_num) hD (by rw [h1]; norm_num)) (by linarith)
+
+/-- **A lock of 1/256 a year fits the yearly economy with a grant of 1% (PROVED).** Capital starts at 64. -/
+theorem idle_fit : LockFit (grantD idleD (1 / 100)) (1 / 50) (grantPart idleD (1 / 100)) 0 (1 / 256)
+    (1 / 256) 4096 := by
+  have hK0 : (grantD idleD (1 / 100)).P.K0 = 64 := by
+    norm_num [grantD, idleD, pairW, pairP, twinP, scarceP, ordP, witY]
+  have hω : idleD.prod.ω = 62 / 100 := by
+    norm_num [idleD, pairW, fixedL, pairP, twinP, scarceP, ordP]
+  have hω' : (grantD idleD (1 / 100)).prod.ω = 63 / 100 := by
+    show idleD.prod.ω + 1 / 100 = _; rw [hω]; norm_num
+  have hpart : grantPart idleD (1 / 100) = 1 / 126 := by
+    unfold grantPart; rw [hω]; simp; norm_num
+  have hfl : floorK (grantD idleD (1 / 100)) 0 (1 / 256) = 1 / 128 := by unfold floorK; simp; norm_num
+  obtain ⟨h1, h2⟩ := pair_low
+  exact
+    { g_pos := by norm_num
+      floor_le := by rw [hfl, hK0]; norm_num
+      K0_le := by rw [hK0]; norm_num
+      top_le := by
+        have e : (grantD idleD (1 / 100)).P.δ = 2 / 25 := by
+          norm_num [grantD, idleD, pairW, pairP, twinP, scarceP, ordP]
+        rw [e]; exact pair_top
+      c_pos := by norm_num
+      c_le := by
+        have e : capTot (grantD idleD (1 / 100)).P = 1 := by
+          show ∑ j : Fin 1, (1 : ℝ) = 1; simp
+        rw [e]; norm_num
+      c_dem := by rw [hfl]; exact h2
+      rent := fun C K hC hK => by
+        rw [hfl] at hK
+        have hC0 : 0 < C := lt_of_lt_of_le (by norm_num) hC
+        have hK1 : 0 < K := lt_of_lt_of_le (by norm_num) hK
+        show 100 * (1 / 256 - (1 - 1 / 5) * C) ≤ rentC pairP C K
+        rcases le_total (5 / 1024) C with h | h
+        · exact le_trans (by linarith) (rentC_nonneg pairP_regular
+            (by norm_num [pairP, twinP, scarceP, ordP]) hC0 hK1)
+        · have h3 := h1.trans (outC_mono pairP_regular (by norm_num) hC (by norm_num) hK)
+          have h4 : pairP.γ = 1 / 20 := by norm_num [pairP, twinP, scarceP, ordP]
+          have h5 := (min_le_right (computeAt pairP K) C).trans h
+          unfold rentC
+          rw [h4, pair_uc]
+          linarith
+      ℓ0_pos := by rw [hpart]; norm_num
+      pay := by
+        rw [hpart, hfl, hω']
+        have h3 : 2 ≤ (grantD idleD (1 / 100)).prod.Y (1 / 256) (1 / 128) := h1
+        have h4 : (grantD idleD (1 / 100)).tlo = 0 := rfl
+        rw [h4]
+        linarith }
+
+/-- **One economy, with the grant sold and with a part of it locked (PROVED).** Yearly numbers. The second
+household never works, holds half of all claims at the start and is less patient, `0.94` against
+`0.96`. Everybody gets half of a grant of 1% of output. Capital starts at 64.
+
+With the whole grant free to sell there is a vote equilibrium in which the second household holds no claims
+at dates that never stop coming.
+
+With claims worth 1/256 a year locked out of each grant there is a vote equilibrium in which nobody's part of
+all claims is below 1/100000 from the 23rd date on. The second household comes back to exactly what is
+locked at dates that never stop coming. The number is small. It is what this proof gives and not the
+best one. -/
+theorem lock_witness :
+    (∃ (c : ℝ) (z : Plan (IHist Unit)) (a : Fin 2 → IHist Unit → ℝ), idleW.VoteEq c z a ∧
+      (∀ n, 0 < z n 0) ∧ ∃ᶠ t in atTop, a 1 (at' t) / z (at' t) 0 = 0) ∧
+    ∃ (z : Plan (IHist Unit)) (a : Fin 2 → IHist Unit → ℝ), LockEq idleW (1 / 256) (1 / 256) z a ∧
+      (∀ n, 0 < z n 0 ∧ z n 0 ≤ 4096) ∧
+      (∀ j t, 22 ≤ t → 1 / 100000 ≤ a j (at' t) / z (at' t) 0) ∧
+      ∃ᶠ t in atTop, a 1 (at' t) = 1 / 256 * ((1 - (23 / 25) ^ (t + 1)) / (2 / 25)) := by
+  constructor
+  · obtain ⟨c, -, z, a, h1, -, -, -, -, h2, h3⟩ := grant_witness
+    exact ⟨c, z, a, h1, h2, h3⟩
+  have b : VoteBase idleW.toVData (1 / 50) := grant_base idleD_grant
+  have ho : InfOK idleW (1 / 50) 0 := line_ok rfl rfl rfl
+  have hk : ∀ n, idleW.kap n = 1 := fun _ => rfl
+  have hδ : idleW.P.δ = 2 / 25 := by
+    norm_num [idleW, grantD, idleD, pairW, pairP, twinP, scarceP, ordP]
+  have hℓ : ∀ j, grantPart idleD (1 / 100) ≤ idleW.lq * idleW.ℓ j := fun j => by
+    rw [show idleW.lq = 1 from rfl, one_mul]; exact grantPart_le idleD_grant j
+  obtain ⟨ch, z, a, hv, hband, hzB, hfull⟩ := lock_loop (W := idleW) b ho (fun _ _ => rfl) hℓ idle_fit
+  have hz : ∀ n, 0 < z n 0 ∧ z n 0 ≤ 4096 := fun n =>
+    ⟨(hfull.ψ_pos n).trans_le (hband n).1, (hband n).2⟩
+  refine ⟨z, a, hv, hz, fun j t ht => ?_, ?_⟩
+  · refine le_trans ?_ (owns_open b.δ_pos b.δ_lt_one (by norm_num) hk hv hz j (at' t))
+    have h1 : (1 - idleW.P.δ) ^ ((at' t).1 + 1) ≤ (23 / 25) ^ 23 := by
+      rw [hδ, show (1 : ℝ) - 2 / 25 = 23 / 25 by norm_num]
+      exact pow_le_pow_of_le_one (by norm_num) (by norm_num) (by show 23 ≤ t + 1; omega)
+    have h2 : ((23 : ℝ) / 25) ^ 23 ≤ 4 / 25 := by norm_num
+    have h3 := h1.trans h2
+    rw [hδ] at h3 ⊢
+    rw [le_div_iff₀ (by norm_num)]
+    linarith
+  · refine (back_to_lock (W := idleW) b ho hk hv hℓ idle_fit hfull hzB hband (i := 1) (j := 0) rfl
+      (by show pairP.β 1 < pairP.β 0; norm_num [pairP])).mono fun t ht => ?_
+    rw [ht, lock_open b.δ_pos hk, hδ]
+    show _ * ((1 - (1 - 2 / 25) ^ (t + 1)) / _) = _
+    norm_num
+
+end Witness
 
 end CompleteLoopLock
