@@ -51,5 +51,6 @@ bears its own stock's damage alone and nothing of the others' (`partRet`). Nobod
 - Financing is open at every node.
 - A price holds for one date ahead. At the start of the next date a unit of any stock is worth one unit of the
   good again, because capital moves freely. Where financing is shut a gain on a claim lasts
-  (`CorePriceWhenShut`). Capital that can't be turned back into goods is **OPEN**.
+  (`CorePriceWhenShut`). For parts of a claim, capital that can't be turned back into goods
+  is **OPEN**. For the whole claim see `CoreClaimsForever`.
 - Unlike wear with age stays **OPEN**. The damage is data, as in `CoreHits`.
