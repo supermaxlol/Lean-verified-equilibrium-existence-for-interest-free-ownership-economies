@@ -36,6 +36,8 @@ rule would bring.
 - People who gain are measured at the returns and the wages of the other path, given the capital in force. Capital under the other path is not
   solved for again. So this compares paths for one voter who takes prices as given, not whole new equilibria.
 - The levy's size and the range of the ballot are the same under every path.
+- A rule matters here **through the splits only**. Another voting rule would also change the vote on new compute. `withSplit` holds investment as in
+  force, so that effect is not counted. Where nothing can be invested, as in the town of `CoreFirstCharter`, there is no such effect.
 - Only owners who never work and workers who never save are covered. A worker who holds claims can sell them before the levy falls on them, and
   the test at one node does not settle that.
 -/
@@ -100,7 +102,7 @@ def PathMoves (n : IHist S) (t : IHist S → ℝ) : Prop :=
 def PathFrom (n : IHist S) (t : IHist S → ℝ) : Prop :=
   ∀ m, t m ∈ Set.Icc (W.lo m) (W.hi m) ∧ (¬ Below (itree S) n m → t m = z m 2)
 
-/-- **The rules keep themselves.** `W.rl` is the rule in force at each node. Another path of rules matters to people through the splits
+/-- **The rules keep themselves, through the splits only.** `W.rl` is the rule in force at each node. Another path of rules matters to people through the splits
 that they expect it to bring. At no node does a coalition that is decisive under the rule in force there gain from another path of rules after
 it, whatever splits people expect from that path. -/
 def KeepsItself : Prop := ∀ n t, PathFrom W z n t → ¬ PathMoves W c z a n t

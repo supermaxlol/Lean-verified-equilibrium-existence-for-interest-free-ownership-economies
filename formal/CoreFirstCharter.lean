@@ -20,8 +20,14 @@ voting rules at its start. People vote on who pays the levy at every node, and m
   technology for how much less patient a worker has to be than an owner.
 - `workers_idle_on`: they would not save under any other path of splits either.
 - `carried_is_worth`, `claim_worth`: what a claim is worth to somebody who carries one, and to a worker against an owner, closures included.
+- `nothing_to_invest`: in a town nothing can be invested in compute under any share, so a rule matters through the split alone.
 - `Town.outcome`: there is an outcome, from the core's existence theorem.
 - `first_charter_witness`: one owner and two workers at yearly numbers, except the workers' patience.
+
+## What it does not give
+
+The charter changes who bears the levy and what people eat. **It does not change who owns.** The workers own nothing under either charter, because they are impatient and not because
+of the rule. Nothing here says that a rule makes the rich richer.
 
 ## NEGATIVE
 
@@ -243,6 +249,17 @@ include T h
 
 theorem all_links (n : IHist S) : NodeLinks (W.full (capTot W.P)) z a n :=
   links_of_good T.base T.ok (good_of_vote T.base T.ok T.rent_only T.lasts T.needs T.start T.top T.plenty le_rfl h) n
+
+/-- **In a town nothing can be invested in compute, whatever share people vote for (PROVED).** Compute is plentiful, so there is no rent. -/
+theorem nothing_to_invest (n : IHist S) (θ : ℝ) : spN (W.full (capTot W.P)) plain z n θ = 0 := by
+  have g := good_of_vote T.base T.ok T.rent_only T.lasts T.needs T.start T.top T.plenty le_rfl h
+  have h1 := (plenty_flat T.base g.plenty g.K_pos g.C_pos g.floor T.rent_only n).1
+  have h2 : topN (W.full (capTot W.P)) plain z n ≤ 0 :=
+    (min_le_left _ _).trans (by rw [topUpN_zero _ _ _ T.rent_only, add_zero]; exact h1.le)
+  have h3 : baseN (W.full (capTot W.P)) z n = 0 := le_antisymm ((g.floor n).trans h2) (mul_nonneg T.base.bc_pos.le (le_max_left _ _))
+  have h4 : topN (W.full (capTot W.P)) plain z n = 0 := le_antisymm h2 (h3 ▸ g.floor n)
+  unfold spN
+  rw [h3, h4]; simp
 
 theorem K_top (n : IHist S) : kN (W.full (capTot W.P)) plain z n ≤ Kb := by
   obtain ⟨h1, -, -⟩ := CoreOneWhenUnlike.out_of_vote (m0 := 0) T.base T.ok T.rent_only T.lasts T.needs T.start T.top T.plenty h
@@ -840,7 +857,7 @@ than half of the heads. Give it one of two charters at the start.
 2. Under votes by heads there is an outcome. In every outcome the levy falls on claims as far as the ballot allows.
 
 In both, the voting rule keeps itself: at no node does a coalition that is decisive under it gain from another path of rules. And in both the workers
-own nothing at every node, so nothing in the town leads from one to the other. -/
+own nothing at every node, so ownership never moves the votes. -/
 theorem first_charter_decides [Nonempty S] [DecidableEq S] [DecidablePred P] (T : Town W P lbar k Kb)
     (hm : Fintype.card I < 2 * (univ.filter fun j => ¬ P j).card) :
     ((∃ z a, (charter W VotingRulesOnMenu.majorityRule).VoteEq (capTot W.P) z a) ∧
@@ -1082,6 +1099,7 @@ end CoreFirstCharter
 #print axioms CoreFirstCharter.Town.works
 #print axioms CoreFirstCharter.Town.factors
 #print axioms CoreFirstCharter.all_links
+#print axioms CoreFirstCharter.nothing_to_invest
 #print axioms CoreFirstCharter.K_top
 #print axioms CoreFirstCharter.C_is
 #print axioms CoreFirstCharter.out_pos
