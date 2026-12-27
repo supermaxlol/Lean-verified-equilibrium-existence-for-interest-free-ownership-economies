@@ -89,12 +89,14 @@ settles the split: each one on the ballot lasts once it is there.
 ## Limits
 
 - Whether the vote on new compute can have two answers, with the split fixed and compute
-  short, is **OPEN**. A voter on investment counts the next dates' incomes and not
+  short, is **OPEN** with no last date. On two dates it can (`CoreTwoAnswers`). A voter on investment counts the next dates' incomes and not
   the compute left after them, so the outcome is not the best plan of one owner.
 - Whether there is one outcome when people differ, the split is fixed and nobody can
   move it, is **OPEN**.
 - `same_compute_same_outcome` needs financing open at every node. After a failed repair a
   household may want to save more than it can, and this proof does not cover that.
+  `CoreForgetsStart.one_outcome_with_closures` does, with the same split, the same path of
+  compute and people in proportion. `CoreShortAndShut` has an example with short compute.
 - It compares outcomes inside one band. The existence theorem gives an outcome in a band. It
   does not say that every outcome is in one.
 - In `even_vote_many` those who work are of one patience and one curvature, with first
@@ -978,7 +980,7 @@ compute at every node. Then they have the same claims,
 the same capital and the same consumption at every node. The voted share of investment
 is left out: two shares can build the same compute. -/
 theorem same_compute_same_outcome [W.Plain] [Nonempty S] [Nonempty I] (b : VoteBase W.toVData lbar)
-    (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1) (hA : InProportion W.toVData) {e : ℝ}
+    (ho : InfOK W lbar k) (hu : W.topUp = 0) (hk : ∀ n, W.kap n = 1) (hA : InProportion W.toVData) {e : ℝ}
     (he0 : 0 ≤ e) (he : Falls W.prod e) (hbig : W.prod.γ < (W.prod.α + W.prod.γ - W.thi * lbar) * e)
     {m1 M c1 : ℝ} (hm1 : 0 < m1) (hc1 : 0 < c1) {z z' : Plan (IHist S)} {a a' : I → IHist S → ℝ}
     (h : Banded W c m1 M c1 z a) (h' : Banded W c m1 M c1 z' a') (hs : ∀ n, z n 2 = z' n 2)
@@ -1162,7 +1164,7 @@ theorem same_compute_same_outcome [W.Plain] [Nonempty S] [Nonempty I] (b : VoteB
         mul_le_mul (h.votes.split_mem m).2 (ho.lam_le m) (ho.lam_nonneg m)
           (b.tlo_nonneg.trans b.tlo_le)
       have g1 := return_falls b.mreg he (t := z m 2 * W.lam m) (i := iN (W.full c) plain z m)
-        (p2 m) (p1 m) hKm (by linarith [b.cap_ok]) (h.links m).capacity.2.1
+        (p2 m) (p1 m) hKm (by linarith [b.cap_ok]) ((h.links m).capacity.2.1.trans_eq (by rw [topUpN_zero _ _ _ hu, add_zero]; rfl))
       have r1 : W.r c z m = ((W.prod.α - z m 2 * W.lam m) * W.prod.Y (cap (W.full c) z m)
           (kN (W.full c) plain z m) + (W.prod.rn (cap (W.full c) z m) (kN (W.full c) plain z m)
           - iN (W.full c) plain z m)) / kN (W.full c) plain z m + (1 - W.P.δ) := by
@@ -1411,7 +1413,7 @@ theorem short_witness : ∃ (c m1 M c1 : ℝ) (z : Plan (IHist Bool)) (a : Fin 2
   · have e : ∀ m, sizesW.lam m = if (ihl m).head? = some true then (1 / 50 : ℝ) else 1 / 100 := fun _ => rfl
     rw [e, e, ihl_ich, ihl_ich]
     norm_num
-  · refine same_compute_same_outcome b ho (fun _ => rfl) ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩
+  · refine same_compute_same_outcome b ho rfl (fun _ => rfl) ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩
       (e := 1 - CompleteLoopJoins.theta (twinP (1 / 4))) ?_ (fixedL_falls hreg (by rw [eα, eγ]; norm_num))
       ?_ hm1 hc1 hB h' (fun n => ?_) hz
     · unfold CompleteLoopJoins.theta; rw [eα, eγ]; norm_num

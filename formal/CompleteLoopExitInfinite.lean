@@ -123,12 +123,10 @@ theorem exit_of_complete [Fintype St] {cT : ℝ} {z : Plan (IHist St)}
     have hY : 0 < yN V plain z n := b.mreg.Y_pos hch.room hch.owned.1
     have hcapI : 0 ≤ capI V plain z n := by
       unfold capI
-      have h1 := mul_pos hch.covers.1 hY
-      have h2 : 0 ≤ rnN V plain z n - iN V plain z n :=
-        sub_nonneg.mpr hch.capacity.2.1
+      have h1 := hch.pays
       have h3 : 0 ≤ (1 - V.P.δ) * kN V plain z n :=
         mul_nonneg (show 0 ≤ 1 - D.P.δ by linarith [b.δ_lt_one]) hch.owned.1.le
-      exact add_nonneg (add_nonneg h1.le h2) h3
+      exact add_nonneg h1.le h3
     show 0 ≤ capI V plain z n / kN V plain z n
     exact div_nonneg hcapI hch.owned.1.le
   have hy : ∀ n, 0 < D.ℓ j → 0 < W.y cT z j n := by

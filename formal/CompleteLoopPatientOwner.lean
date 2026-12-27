@@ -402,7 +402,7 @@ theorem pat_good (hc : c ≤ capTot patW.P) (h : patW.VoteEq c z a) : Good patW 
       Real.mul_rpow (by positivity) (by positivity), ← Real.rpow_mul (by norm_num),
       ← Real.rpow_mul (by norm_num)]
     norm_num
-  refine good_of_vote (Kb := 18) b patW_ok rfl (fun C => nothing_without_capital patP_regular C)
+  refine good_of_vote (Kb := 18) b patW_ok rfl rfl (fun C => nothing_without_capital patP_regular C)
     (by show (1 : ℝ) ≤ 18; norm_num) ht ?_ hc h
   rw [hcap]
   show computeAt patP 18 ≤ 81
@@ -421,7 +421,7 @@ theorem pat_numbers (h : Good patW c z a) (n : IHist Bool) :
   have hY : yN (patW.full c) plain z n = outY patP (kN (patW.full c) plain z n) :=
     le_antisymm (b.mreg.Y_le_top (h.C_pos n) hK)
       (((b.top.full hK)).trans (b.mreg.Y_mono (b.mreg.D_pos hK) (h.plenty n) hK le_rfl))
-  obtain ⟨h1, h2⟩ := plenty_flat b h.plenty h.K_pos h.C_pos h.floor n
+  obtain ⟨h1, h2⟩ := plenty_flat b h.plenty h.K_pos h.C_pos h.floor h.rent_only n
   have hτ : z n 2 = 0 := le_antisymm (h.votes.split_mem n).2 (h.votes.split_mem n).1
   refine ⟨?_, ?_, ?_⟩
   · show ((patP.α - z n 2 * _) * yN (patW.full c) plain z n + (rnN (patW.full c) plain z n

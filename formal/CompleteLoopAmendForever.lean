@@ -474,7 +474,7 @@ theorem cap_pos_inf [Nonempty S] (b : VoteBase W.toVData lbar) (hz : ∀ n, 0 < 
     rw [ite_eq_left (inner_full n)]
     have h1 : 0 ≤ baseN (W.full c) z n := mul_nonneg b.bc_pos.le (le_max_left _ _)
     have h2 : 0 ≤ topN (W.full c) plain z n :=
-      le_min (b.mreg.rn_nonneg hC (hK n)) (mul_nonneg b.bc_pos.le (le_max_left _ _))
+      le_min (add_nonneg (b.mreg.rn_nonneg hC (hK n)) (mul_nonneg W.topUp_ok.1 (mul_nonneg (le_max_left _ _) (b.mreg.Y_pos hC (hK n)).le))) (mul_nonneg b.bc_pos.le (le_max_left _ _))
     obtain ⟨h3, h4⟩ := hsh n
     nlinarith [mul_nonneg h3 h2, mul_nonneg (sub_nonneg.2 h4) h1]
   suffices h : 0 < cap (W.full c) z n from ⟨h, hi n h⟩

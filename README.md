@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,084 modules and 22,705 audited declarations.
+2,088 modules and 22,806 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -79,9 +79,10 @@ no last date, within the limits in the header of its file.
   carry the vote, one economy has an equilibrium for every split of the levy between claims and wages.
   People may differ, within the conditions of the core. In the second case those who work are of one kind.
   When compute is short, one path of compute gives one outcome, if households start in proportion with one
-  patience and curvature, the split is fixed there, and financing never closes. Three things are **OPEN**:
-  whether the vote on new compute can end in two ways, whether there is one outcome when people differ with
-  the split fixed (two cases are proved after v2.37, in `CoreOneWhenUnlike` below), and short compute where financing closes.
+  patience and curvature, the split is fixed there, and financing never closes. After v2.37 the same is
+  proved when financing may close, also where compute is short (`CoreShortAndShut` below). Two things are **OPEN**:
+  whether the vote on new compute can end in two ways with no last date (on two dates it can, in `CoreTwoAnswers` below), and whether there is one outcome when people differ with
+  the split fixed (two cases are proved after v2.37, in `CoreOneWhenUnlike` below).
 - **A vote on the levy that changes hours, proved** (`CompleteLoopHoursVoteJoin`): with no last date, a vote
   on who pays the levy changes hours and output, and every use of output is named. Since v2.37,
   owners who never work are covered too.
@@ -141,7 +142,7 @@ last date. One of them joins named stocks, growth and families. The rest stand a
   split of the levy, with the same bounds for every draw.
 
 **Which starts last, what counts as good backing, and one link to two other repositories (after v2.37, on main, not yet in a
-release).** Thirteen files read from the core. A fourteenth is a word for word copy from
+release).** Fifteen files read from the core. A sixteenth is a word for word copy from
 the formula repository, and 138 of the audited declarations on main are its own, small examples among them.
 
 - **Which starts can last** (`CoreStartsThatLast.lasts_iff`): an exact test on the first claims, capital, compute capacity, money and costs. From a
@@ -172,6 +173,12 @@ the formula repository, and 138 of the audited declarations on main are its own,
   (`CoreClaimsPrice.save_eq`). It costs more than one where little capital meets shut financing (`dear_when_shut`), with an owner and a worker at yearly numbers and a very poor start. It
   can't cost one everywhere when first capital is large and some owner is not too patient (`price_one_NEGATIVE`). When financing is always open, a price of one everywhere
   gives the core back (`core_is_one`). By how much prices leave one, one outcome, and votes that count their effect on prices are **OPEN**.
+- **One outcome when compute is short and financing is shut** (`CoreShortAndShut.one_outcome_short_shut`): people in proportion, one split of the levy and one
+  path of compute. Compute may be short and financing may shut, a bounded number of times in a row. Two outcomes in one band of capital are then the
+  same. In the yearly example short and shut meet at the first node only. The vote need not settle the path of compute (next point).
+- **The vote on new compute can end in two ways** (`CoreTwoAnswers.two_answers_NEGATIVE`): one owner and two workers, two dates. The workers decide and the owner pays
+  for nearly all of it. In one outcome nothing is invested. In the other all the rent of compute is, and everybody eats less, at both dates. The numbers are not
+  yearly: the workers are very impatient. Whether it survives with no last date is **OPEN**.
 - **One outcome when people differ** (`CoreOneWhenUnlike.one_outcome_owners_workers`): owners in proportion among themselves, and workers who start with
   nothing and are impatient enough. With real risk, one split of the levy and one path of compute, there is at most one outcome in a band of capital,
   and the workers never save. How impatient has no formula, and in the example their patience may be far below any yearly number. `exactly_one` shows that it exists, for one owner who also works and compute that is never short.
@@ -181,7 +188,7 @@ the formula repository, and 138 of the audited declarations on main are its own,
   carried by owners who never work, every promise that puts more than the least on claims is overturned as soon as they vote on it again.
   A later vote changes one date and takes later returns as given.
 
-**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Twenty-eight files
+**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Thirty files
 read from the core with no last date. Each has its limits in its header.
 
 - **The voting rule** (`CompleteLoopConstitution.charter_stands`): people make one choice, once, before the first
@@ -235,6 +242,11 @@ read from the core with no last date. Each has its limits in its header.
 - **Somebody owes, again and again** (`CompleteLoopFixedUsed.somebody_owes`): two households work, may both owe, and differ in patience. Then in every such equilibrium somebody owes within a
   number of dates after every history, while financing stays open. A yearly example has patience `0.96` and `0.94` and a levy that moves by chance (`owes_witness`). With limits at zero nobody owes
   (`no_limit_NEGATIVE`). When all have the same patience it is **OPEN**.
+- **The first charter decides who pays, for good** (`CoreFirstCharter.first_charter_decides`): people may vote on the voting rule again at every node. Take one town: owners who never work,
+  and workers who start with nothing and are much less patient. Under votes by claims the levy falls on work at every node, in every outcome. Under votes by heads it falls on claims, when workers are more
+  than half of the heads. Neither rule is ever voted out (`CoreRuleKeepsItself`). People, technology, shocks and first claims are the same. The charter changes who bears the levy and what people eat.
+  It does **not** change who owns: the workers own nothing under either, because they are impatient. When owners are most of the heads too, the charter decides nothing (`owners_most_heads_NEGATIVE`).
+  Voters take prices and capital as given. The workers' patience in the yearly example is some number above zero, and may be far below any yearly number. Workers who save and owners who work are **OPEN**.
 
 **Older parts (new in v2.37).** Twenty-five new files stand beside the older capstones and
 Stages 1785 to 2040. They read the older joint tuple, saving at the margin, firms, power and
@@ -323,7 +335,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,084 Lean modules and 22,705 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,088 Lean modules and 22,806 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -381,7 +393,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,084 Lean modules and 22,705 audited
+- **Every step is machine-checked.** Main has 2,088 Lean modules and 22,806 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).

@@ -15,6 +15,7 @@
 'CompleteLoopVoteTree.base_le_rent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTree.base_le_top' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTree.spN_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopVoteTree.pay_low' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTree.capOut_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTree.capTh_dem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CompleteLoopVoteTree.top_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

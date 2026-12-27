@@ -827,6 +827,8 @@ structure Setting (W : VInf S I κ J) (lbar : ℝ) (k : ℕ) (c : ℝ) (z : Plan
   cT_pos : 0 < cT
   band : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M
   cap : ∀ n, cT ≤ z n 1
+  /-- only the rent pays for compute here -/
+  rent_only : W.topUp = 0
 
 theorem Setting.ℓ_pos (h : Setting W lbar k c z a m0 M cT) (j : I) : 0 < W.ℓ j :=
   (h.base.able j).elim id fun h' => by rwa [h.alike.own j] at h'
@@ -917,6 +919,7 @@ theorem Setting.eat_range (h : Setting W lbar k c z a m0 M cT) (n : IHist S) :
   have e3 : wgN (W.full c) plain z n = (W.prod.ω - (1 - z n 2) * W.lam n) * yN (W.full c) plain z n := rfl
   have h1 := hn.capacity.1
   have h2 := hn.capacity.2.1
+  rw [topUpN_zero _ _ _ h.rent_only, add_zero] at h2
   have h3 : rnN (W.full c) plain z n ≤ W.prod.γ * yN (W.full c) plain z n := rn_le h.base.mreg hn.room hK
   have h4 := mul_le_mul_of_nonneg_right h.base.mreg.shares hY.le
   have h5 := mul_nonneg (h.ok.lam_nonneg n) hY.le
@@ -1091,7 +1094,7 @@ theorem shut_witness : ∃ (m0 M cT : ℝ) (z : Plan (IHist Bool)) (a : Fin 2 �
     (fun n => (hcap n).1) hfull hzB n).1
   have hset : Setting poorW (1 / 50) 2 cT z a m0 M cT :=
     { base := hb, ok := ho, votes := hv, links := hn, m0_pos := h1, cT_pos := h2, band := hband
-      cap := fun n => (hcap n).1, alike := ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩ }
+      cap := fun n => (hcap n).1, alike := ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩, rent_only := rfl }
   refine ⟨m0, M, cT, z, a, hset, poor_shut, fun j => dear_when_short hset j poor_shut fun s => ?_⟩
   obtain ⟨hD, hY⟩ := poor_out
   have hα : scarceP.α = 33 / 100 := by norm_num [scarceP, ordP]

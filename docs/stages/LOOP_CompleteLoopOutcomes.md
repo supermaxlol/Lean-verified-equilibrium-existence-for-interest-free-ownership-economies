@@ -82,12 +82,14 @@ settles the split: each one on the ballot lasts once it is there.
 ## Limits
 
 - Whether the vote on new compute can have two answers, with the split fixed and compute
-  short, is **OPEN**. A voter on investment counts the next dates' incomes and not
+  short, is **OPEN** with no last date. On two dates it can (`CoreTwoAnswers`). A voter on investment counts the next dates' incomes and not
   the compute left after them, so the outcome is not the best plan of one owner.
 - Whether there is one outcome when people differ, the split is fixed and nobody can
   move it, is **OPEN**.
 - `same_compute_same_outcome` needs financing open at every node. After a failed repair a
   household may want to save more than it can, and this proof does not cover that.
+  `CoreForgetsStart.one_outcome_with_closures` does, with the same split, the same path of
+  compute and people in proportion. `CoreShortAndShut` has an example with short compute.
 - It compares outcomes inside one band. The existence theorem gives an outcome in a band. It
   does not say that every outcome is in one.
 - In `even_vote_many` those who work are of one patience and one curvature, with first

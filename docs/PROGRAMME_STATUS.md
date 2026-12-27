@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,084 modules and 22,705 audited declarations. Capstones
+manifest holds 2,088 modules and 22,806 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -30,8 +30,9 @@ Added in v2.37:
 - One outcome or many (`CompleteLoopOutcomes`): when neither side carries the vote, one economy has an
   equilibrium for every split of the levy between claims and wages, though people differ. When compute
   is short, one path of compute gives one outcome, if households start in proportion and financing
-  never closes. **OPEN**: two answers in the vote on new compute, one outcome when people differ with
-  the split fixed (`CoreOneWhenUnlike` below has two cases), and nodes where financing closes.
+  never closes. **OPEN**: two answers in the vote on new compute with no last date (`CoreTwoAnswers` below has two on two dates), and one outcome when people differ with
+  the split fixed (`CoreOneWhenUnlike` below has two cases). Nodes where financing closes are covered after v2.37,
+  on the same path of compute (`CoreShortAndShut` below).
 - The rule on idle compute can't be dropped (`CompleteLoopHoursNoRule.no_rule_NEGATIVE`): one economy
   has an equilibrium with the rule (`rule_restores`). Without it there is none in which investment is paid
   from the rent and compute keeps its floor, and none at all when there is no floor. Whether that can happen
@@ -114,7 +115,7 @@ last date. One of them joins named stocks, growth and families. The rest stand a
 - **A lot on the split** (`CompleteLoopLot`): under unanimity, a draw made once before the first date can pick the
   split of the levy, with the same bounds for every draw.
 
-Which starts last, what counts as good backing, and one link to two other repositories, also after v2.37. Thirteen files read from the core. A fourteenth is a word for word copy from
+Which starts last, what counts as good backing, and one link to two other repositories, also after v2.37. Fifteen files read from the core. A sixteenth is a word for word copy from
 the formula repository, and 138 of the audited declarations on main are its own, small examples among them.
 
 - **Which starts can last** (`CoreStartsThatLast.lasts_iff`): an exact test on the first claims, capital, compute capacity, money and costs. From a
@@ -145,6 +146,12 @@ the formula repository, and 138 of the audited declarations on main are its own,
   (`CoreClaimsPrice.save_eq`). It costs more than one where little capital meets shut financing (`dear_when_shut`), with an owner and a worker at yearly numbers and a very poor start. It
   can't cost one everywhere when first capital is large and some owner is not too patient (`price_one_NEGATIVE`). When financing is always open, a price of one everywhere
   gives the core back (`core_is_one`). By how much prices leave one, one outcome, and votes that count their effect on prices are **OPEN**.
+- **One outcome when compute is short and financing is shut** (`CoreShortAndShut.one_outcome_short_shut`): people in proportion, one split of the levy and one
+  path of compute. Compute may be short and financing may shut, a bounded number of times in a row. Two outcomes in one band of capital are then the
+  same. In the yearly example short and shut meet at the first node only. The vote need not settle the path of compute (next point).
+- **The vote on new compute can end in two ways** (`CoreTwoAnswers.two_answers_NEGATIVE`): one owner and two workers, two dates. The workers decide and the owner pays
+  for nearly all of it. In one outcome nothing is invested. In the other all the rent of compute is, and everybody eats less, at both dates. The numbers are not
+  yearly: the workers are very impatient. Whether it survives with no last date is **OPEN**.
 - **One outcome when people differ** (`CoreOneWhenUnlike.one_outcome_owners_workers`): owners in proportion among themselves, and workers who start with
   nothing and are impatient enough. With real risk, one split of the levy and one path of compute, there is at most one outcome in a band of capital,
   and the workers never save. How impatient has no formula, and in the example their patience may be far below any yearly number. `exactly_one` shows that it exists, for one owner who also works and compute that is never short.
@@ -154,7 +161,7 @@ the formula repository, and 138 of the audited declarations on main are its own,
   carried by owners who never work, every promise that puts more than the least on claims is overturned as soon as they vote on it again.
   A later vote changes one date and takes later returns as given.
 
-Rules that people choose, and who ends up owning, also after v2.37. Twenty-eight files
+Rules that people choose, and who ends up owning, also after v2.37. Thirty files
 read from the core with no last date. Each has its limits in its header.
 
 - **The voting rule** (`CompleteLoopConstitution.charter_stands`): people make one choice, once, before the first
@@ -208,6 +215,11 @@ read from the core with no last date. Each has its limits in its header.
 - **Somebody owes, again and again** (`CompleteLoopFixedUsed.somebody_owes`): two households work, may both owe, and differ in patience. Then in every such equilibrium somebody owes within a
   number of dates after every history, while financing stays open. A yearly example has patience `0.96` and `0.94` and a levy that moves by chance (`owes_witness`). With limits at zero nobody owes
   (`no_limit_NEGATIVE`). When all have the same patience it is **OPEN**.
+- **The first charter decides who pays, for good** (`CoreFirstCharter.first_charter_decides`): people may vote on the voting rule again at every node. Take one town: owners who never work,
+  and workers who start with nothing and are much less patient. Under votes by claims the levy falls on work at every node, in every outcome. Under votes by heads it falls on claims, when workers are more
+  than half of the heads. Neither rule is ever voted out (`CoreRuleKeepsItself`). People, technology, shocks and first claims are the same. The charter changes who bears the levy and what people eat.
+  It does **not** change who owns: the workers own nothing under either, because they are impatient. When owners are most of the heads too, the charter decides nothing (`owners_most_heads_NEGATIVE`).
+  Voters take prices and capital as given. The workers' patience in the yearly example is some number above zero, and may be far below any yearly number. Workers who save and owners who work are **OPEN**.
 
 ## Where we stood before the core (stages up to 1784)
 
@@ -273,7 +285,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,084 Lean modules and 22,705 audited results, each resting
+- **Scale.** Main has 2,088 Lean modules and 22,806 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always

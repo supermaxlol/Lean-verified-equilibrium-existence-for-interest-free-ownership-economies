@@ -37,6 +37,12 @@ fixed hours that cost is zero, so labour is paid the whole remaining share. With
 hours each household chooses, and the sum follows from the cleared labour market (`hours_work`). The data field `work`
 is open, so any further use has to prove what its cost of work is.
 
+## Who pays for new compute
+
+The compute rent pays first. `topUp` in `VData` is a part of claims' other earnings that may be added, below one. It is
+zero unless an economy says otherwise, and then the rent alone pays, as before. Claims always get something out of
+output. The files with chosen hours leave it at zero.
+
 ## Gaps
 
 - **The levy counts as used up here.** `CompleteLoopVoteTight` follows it and names every use. Its `hours_votes_tight`

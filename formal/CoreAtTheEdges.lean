@@ -81,14 +81,14 @@ vote equilibria with no last date whose splits differ at every node. -/
 theorem true_pair {W : VInf S I κ J} [W.Plain] {lbar Kb c : ℝ} {k : ℕ} (b : VoteBase W.toVData lbar)
     (ho : InfOK W lbar k)
     (hj : ∀ j, 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) (hA : InProportion W.toVData)
-    (hdc : W.dc = 0) (hY0 : ∀ C, W.prod.Y C 0 = 0) (hKb : W.P.K0 ≤ Kb)
+    (hu : W.topUp = 0) (hdc : W.dc = 0) (hY0 : ∀ C, W.prod.Y C 0 = 0) (hKb : W.P.K0 ≤ Kb)
     (htop : W.prod.top Kb ≤ W.P.δ * Kb) (hD : W.prod.D Kb ≤ capTot W.P) (hc : c ≤ capTot W.P)
     (hroom : W.tlo < W.thi) :
     ∃ (z z' : Plan (IHist S)) (a a' : I → IHist S → ℝ), W.VoteEq c z a ∧ W.VoteEq c z' a' ∧
       ∀ n, z n 2 < z' n 2 := by
-  obtain ⟨z, a, h, e⟩ := every_split_one_floor b ho hj hA hdc hY0 hKb htop hD hc
+  obtain ⟨z, a, h, e⟩ := every_split_one_floor b ho hj hA hu hdc hY0 hKb htop hD hc
     (Set.left_mem_Icc.2 hroom.le)
-  obtain ⟨z', a', h', e'⟩ := every_split_one_floor b ho hj hA hdc hY0 hKb htop hD hc
+  obtain ⟨z', a', h', e'⟩ := every_split_one_floor b ho hj hA hu hdc hY0 hKb htop hD hc
     (Set.right_mem_Icc.2 hroom.le)
   exact ⟨z, z', a, a', h.votes, h'.votes, fun n => by rw [e, e']; exact hroom⟩
 
