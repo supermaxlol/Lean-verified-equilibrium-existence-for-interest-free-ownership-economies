@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,088 modules and 22,806 audited declarations.
+2,092 modules and 22,846 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -188,7 +188,7 @@ the formula repository, and 138 of the audited declarations on main are its own,
   carried by owners who never work, every promise that puts more than the least on claims is overturned as soon as they vote on it again.
   A later vote changes one date and takes later returns as given.
 
-**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Thirty files
+**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Thirty-four files
 read from the core with no last date. Each has its limits in its header.
 
 - **The voting rule** (`CompleteLoopConstitution.charter_stands`): people make one choice, once, before the first
@@ -246,7 +246,16 @@ read from the core with no last date. Each has its limits in its header.
   and workers who start with nothing and are much less patient. Under votes by claims the levy falls on work at every node, in every outcome. Under votes by heads it falls on claims, when workers are more
   than half of the heads. Neither rule is ever voted out (`CoreRuleKeepsItself`). People, technology, shocks and first claims are the same. The charter changes who bears the levy and what people eat.
   It does **not** change who owns: the workers own nothing under either, because they are impatient. When owners are most of the heads too, the charter decides nothing (`owners_most_heads_NEGATIVE`).
-  Voters take prices and capital as given. The workers' patience in the yearly example is some number above zero, and may be far below any yearly number. Workers who save and owners who work are **OPEN**.
+  Voters take prices and capital as given. The workers' patience in the yearly example is some number above zero, and may be far below any yearly number. Workers who save and owners who work are in the next entry.
+- **When everybody works and saves** (`CoreAboveStays.first_charter_working`, **PARTIAL**): two classes with one patience. The upper class starts with more claims for each unit of work, does at least half of the
+  work, and is less than half of the heads. In every outcome that keeps the accounts it holds more than its part of the work at every node, with shocks and shut financing. Votes by claims leave the levy on
+  work at every node. Votes by heads put it on claims. A yearly example has 60% of the work and 90% of the first claims in one household. These are votes on the split at each node. Whether the group also
+  keeps the voting *rule* is a stronger question, and with only a little more than its part of the work it does **not** (`CoreSellFirst.replan_NEGATIVE`): its members gain by selling some claims before the
+  levy falls on claims. How far above is enough is **OPEN**. The vote on new compute is not looked at, and how much each class owns under the two charters is not compared.
+- **A clause that wealth can't close** (`CoreOpenClause.clause_open`): a clause on changing the rule that counts heads, or anything else that claims don't move, stays open to every group above its quota. A
+  clause by claims is open to nobody but all together. No clause is open to two groups with no member in common (`no_neutral_clause_NEGATIVE`). That people obey the clause is assumed.
+- **A lock is not a law of rising concentration** (`CoreShareFormula.share_formula`): with one patience, no risk and claims for all, everybody's part of all claims moves away from or back to its part of the
+  work by one common factor. A larger owner who alone holds the rule for ever can leave the smaller one's part exactly where it was (`share_still_NEGATIVE`).
 
 **Older parts (new in v2.37).** Twenty-five new files stand beside the older capstones and
 Stages 1785 to 2040. They read the older joint tuple, saving at the margin, firms, power and
@@ -335,7 +344,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,088 Lean modules and 22,806 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,092 Lean modules and 22,846 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -393,7 +402,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,088 Lean modules and 22,806 audited
+- **Every step is machine-checked.** Main has 2,092 Lean modules and 22,846 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).

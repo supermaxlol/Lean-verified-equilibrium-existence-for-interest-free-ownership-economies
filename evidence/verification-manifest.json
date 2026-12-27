@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2088,
-  "audited_endpoints": 22806,
+  "module_count": 2092,
+  "audited_endpoints": 22846,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -46674,6 +46674,86 @@
         "CoreFirstCharter.three_lam",
         "CoreFirstCharter.first_charter_witness",
         "CoreFirstCharter.owners_most_heads_NEGATIVE"
+      ]
+    },
+    "CoreOpenClause": {
+      "stage": "CORE",
+      "title": "A clause that claims can't close",
+      "source": "formal/CoreOpenClause.lean",
+      "source_sha256": "2835382f3db815cc2a11774191f6556d580d02a571c242de6b8482140c31f9db",
+      "audit_log": "evidence/axioms/CoreOpenClause.txt",
+      "audit_log_sha256": "ced4ae87ea636f333217cb9662fa96596185db07f8d388178abf8143e7e841cd",
+      "audited_declarations": [
+        "CoreOpenClause.clause_open",
+        "CoreOpenClause.claims_clause_closes",
+        "CoreOpenClause.no_neutral_clause_NEGATIVE",
+        "CoreOpenClause.clause_stays",
+        "CoreOpenClause.worker_gains",
+        "CoreOpenClause.heads_clause_opens",
+        "CoreOpenClause.heads_clause_witness"
+      ]
+    },
+    "CoreSellFirst": {
+      "stage": "CORE",
+      "title": "Sell first, then tax claims",
+      "source": "formal/CoreSellFirst.lean",
+      "source_sha256": "a54488977de431c0552b6493082e0c33efa11f0b1b5e18f05c18b4b8c891ee4c",
+      "audit_log": "evidence/axioms/CoreSellFirst.txt",
+      "audit_log_sha256": "54afd1729b58f487288592aa7e05afd7eaf318cf4d14c278ec7b0f20ce378bec",
+      "audited_declarations": [
+        "CoreSellFirst.next_ne",
+        "CoreSellFirst.sums",
+        "CoreSellFirst.gains_by_selling",
+        "CoreSellFirst.replan_NEGATIVE"
+      ]
+    },
+    "CoreShareFormula": {
+      "stage": "CORE",
+      "title": "How a part of all claims moves",
+      "source": "formal/CoreShareFormula.lean",
+      "source_sha256": "5ffbfc1c0f921abaed792af14b197752862f4b6b5fe660fb70acf985c858cbe4",
+      "audit_log": "evidence/axioms/CoreShareFormula.txt",
+      "audit_log_sha256": "c1a462f680e3174a0e14420c7fc5e10e59856505e31b56228faf45ac60d84ce7",
+      "audited_declarations": [
+        "CoreShareFormula.price_ratio",
+        "CoreShareFormula.term_le",
+        "CoreShareFormula.worth_summable",
+        "CoreShareFormula.worth_facts",
+        "CoreShareFormula.bounded_zero",
+        "CoreShareFormula.grow_alike",
+        "CoreShareFormula.meals_fixed",
+        "CoreShareFormula.parts",
+        "CoreShareFormula.share_formula",
+        "CoreShareFormula.small_falls_iff",
+        "CoreShareFormula.share_still_NEGATIVE"
+      ]
+    },
+    "CoreAboveStays": {
+      "stage": "CORE",
+      "title": "Who is above stays above",
+      "source": "formal/CoreAboveStays.lean",
+      "source_sha256": "d09813e4306527ea2c3970e81656253b131c590dbbcec0c66f76d4bc7eea33a2",
+      "audit_log": "evidence/axioms/CoreAboveStays.txt",
+      "audit_log_sha256": "a24a7eda343192ec11d1c3b564867f43ed9dd14adcaed2440580b2f91e2e4d86",
+      "audited_declarations": [
+        "CoreAboveStays.closer_better",
+        "CoreAboveStays.mean_better",
+        "CoreAboveStays.per_work",
+        "CoreAboveStays.step_order",
+        "CoreAboveStays.order_kept",
+        "CoreAboveStays.more_limits",
+        "CoreAboveStays.left_is_worth",
+        "CoreAboveStays.step_strict",
+        "CoreAboveStays.classes_kept",
+        "CoreAboveStays.above_stays",
+        "CoreAboveStays.claims_vote",
+        "CoreAboveStays.heads_vote",
+        "CoreAboveStays.under",
+        "CoreAboveStays.kept_exists",
+        "CoreAboveStays.first_charter_working",
+        "CoreAboveStays.allD_base",
+        "CoreAboveStays.allD_classes",
+        "CoreAboveStays.all_work_witness"
       ]
     }
   },
