@@ -2399,14 +2399,14 @@ theorem band_capital_comeback_NEGATIVE :
     fun _ => 13 / 3,
     8 / 9, 25 / 32, 2,
     by norm_num, by norm_num, by norm_num, by norm_num,
-    fun t => by by_cases ht : Even t <;> (simp [ht]; norm_num),
-    fun t => by by_cases ht : Even t <;> (simp [ht]; norm_num),
+    fun t => by by_cases ht : Even t <;> simp [ht],
+    fun t => by by_cases ht : Even t <;> simp [ht],
     fun _ => rfl,
     fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
     fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
     fun _ => rfl,
     fun t => by by_cases ht : Even t <;> simp [ht],
-    fun t => by by_cases ht : Even t <;> (simp [ht]; norm_num),
+    fun t => by by_cases ht : Even t <;> simp [ht],
     fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro t
