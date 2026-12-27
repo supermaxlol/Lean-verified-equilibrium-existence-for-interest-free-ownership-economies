@@ -2321,7 +2321,7 @@ theorem come_back_often_pay_bound [W.Plain]
   have hσ : 0 < W.σ j := by linarith [G.base.σ_gt_one j]
   have hratio : eatN W c z a j (at' (t + 1)) / eatN W c z a j (at' t)
       < W.y c z j (at' (t + 1)) / W.y c z j (at' t) :=
-    ((div_lt_div_right (h.votes.pos j _)).2 heats).trans_le
+    (div_lt_div_of_pos_right heats (h.votes.pos j _)).trans_le
       (div_le_div_of_nonneg_left (hy _).le (hy _) hge)
   have hpow : (eatN W c z a j (at' (t + 1)) / eatN W c z a j (at' t)) ^ W.σ j
       < (W.y c z j (at' (t + 1)) / W.y c z j (at' t)) ^ W.σ j :=
@@ -2434,9 +2434,9 @@ theorem band_capital_comeback_NEGATIVE :
       exact absurd ht0 (lt_irrefl 0)
   · intro t
     by_cases ht : Even t
-    · simp only [ht, hodd t ht, ite_true, ite_false]
+    · simp only [ht, ite_true, ite_false]
       norm_num
-    · simp only [ht, heven t ht, ite_true, ite_false]
+    · simp only [ht, ite_true, ite_false]
       norm_num
   · intro t
     by_cases ht : Even t
@@ -2446,10 +2446,10 @@ theorem band_capital_comeback_NEGATIVE :
       norm_num
   · intro t ht
     simp only [ht, hodd t ht, ite_true, ite_false]
-    exact ⟨rfl, rfl⟩
+    exact trivial
   · intro t ht
     simp only [ht, heven t ht, ite_true, ite_false]
-    exact ⟨rfl, rfl⟩
+    exact trivial
   · intro T
     refine ⟨2 * T + 1, by omega, ?_, ?_, ?_, ?_⟩
     · have ht : ¬ Even (2 * T + 1) := by
