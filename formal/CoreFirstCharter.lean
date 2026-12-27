@@ -7,6 +7,43 @@ import CoreRuleKeepsItself
 
 /-!
 # The first charter decides
+
+Take one town: the same people, technology, shocks and first claims. Some own and never work. The others work and start with nothing. Give the town one of two
+voting rules at its start. People vote on who pays the levy at every node, and may vote on the voting rule again at every node.
+
+## PROVED
+
+- `first_charter_decides`, the main result. Under votes by claims the levy falls on work as far as the ballot allows, at every node, in every outcome. Under votes
+  by heads it falls on claims, when the workers are more than half of the heads. Each rule keeps itself (`CoreRuleKeepsItself.KeepsItself`). So one town has
+  two lasting orders, and the first voting rule alone selects between them. Real shocks, and cuts that shut financing.
+- `workers_idle`: in every outcome the workers never save. No floor under capital is assumed. `gapNeeded` is the condition: a formula in people and
+  technology for how much less patient a worker has to be than an owner.
+- `workers_idle_on`: they would not save under any other path of splits either.
+- `carried_is_worth`, `claim_worth`: what a claim is worth to somebody who carries one, and to a worker against an owner, closures included.
+- `Town.outcome`: there is an outcome, from the core's existence theorem.
+- `first_charter_witness`: one owner and two workers at yearly numbers, except the workers' patience.
+
+## NEGATIVE
+
+- `owners_most_heads_NEGATIVE`: when the owners are also more than half of the heads, both charters put the levy on work.
+
+## How
+
+At the first node where a worker saved, all claims would have come in with owners. So an owner eats well there against the worker. Later on the two can't get further
+apart than fixed bounds, because a person of this kind always eats a fixed part of what it has. The owner may take one more claim there, and the worker one less. The
+owner is so much more patient that both can't be content.
+
+## Limits
+
+- Workers have to be much less patient than owners. In the witness their patience is some number above zero, and it may be far below any yearly number. The
+  condition is enough, not needed.
+- Everybody has one curvature, and owners have one patience. Compute is plentiful and does not wear out.
+- Another path of rules is judged by voters who take prices as given, with capital as it is. See `CoreRuleKeepsItself`.
+- The levy's size and the ballot are the same under both charters. Who writes the first charter is not modelled.
+
+## OPEN
+
+- Workers who save, and owners who work. A small owner who works can gain from the other path by selling claims first.
 -/
 
 namespace CoreFirstCharter
@@ -137,6 +174,7 @@ than owners by the factor `gapNeeded`. -/
 structure Town (W : VInf S I κ J) (P : I → Prop) (lbar : ℝ) (k : ℕ) (Kb : ℝ) : Prop where
   base : VoteBase W.toVData lbar
   ok : InfOK W lbar k
+  rent_only : W.topUp = 0
   lasts : W.dc = 0
   needs : ∀ C, W.prod.Y C 0 = 0
   start : W.P.K0 ≤ Kb
@@ -204,10 +242,10 @@ variable [Nonempty S] [W.Plain] (T : Town W P lbar k Kb) (h : W.VoteEq (capTot W
 include T h
 
 theorem all_links (n : IHist S) : NodeLinks (W.full (capTot W.P)) z a n :=
-  links_of_good T.base T.ok (good_of_vote T.base T.ok T.lasts T.needs T.start T.top T.plenty le_rfl h) n
+  links_of_good T.base T.ok (good_of_vote T.base T.ok T.rent_only T.lasts T.needs T.start T.top T.plenty le_rfl h) n
 
 theorem K_top (n : IHist S) : kN (W.full (capTot W.P)) plain z n ≤ Kb := by
-  obtain ⟨h1, -, -⟩ := CoreOneWhenUnlike.out_of_vote (m0 := 0) T.base T.ok T.lasts T.needs T.start T.top T.plenty h
+  obtain ⟨h1, -, -⟩ := CoreOneWhenUnlike.out_of_vote (m0 := 0) T.base T.ok T.rent_only T.lasts T.needs T.start T.top T.plenty h
     fun n => by rw [h.clear n]; exact sum_nonneg fun j _ => (h.limits j n).1
   rcases hp : ipar n with _ | m
   · rw [CoreReads.kN_root hp]; exact T.start
@@ -215,7 +253,7 @@ theorem K_top (n : IHist S) : kN (W.full (capTot W.P)) plain z n ≤ Kb := by
     rw [CoreForgetsStart.kN_ich]; exact (h1.band m).2
 
 theorem C_is (n : IHist S) : CompleteLoopVoteTree.cap (W.full (capTot W.P)) z n = capTot W.P :=
-  capacity_stays T.base T.lasts (good_of_vote T.base T.ok T.lasts T.needs T.start T.top T.plenty le_rfl h) n
+  capacity_stays T.base T.lasts (good_of_vote T.base T.ok T.rent_only T.lasts T.needs T.start T.top T.plenty le_rfl h) n
 
 theorem out_pos (n : IHist S) : 0 < yN (W.full (capTot W.P)) plain z n :=
   T.base.mreg.Y_pos (all_links T h n).room (all_links T h n).owned.1
@@ -253,6 +291,7 @@ theorem ret_bounds (n : IHist S) :
   have g6 := mul_nonneg hlev0 hY.le
   have g7 := L.capacity.1
   have g8 := L.capacity.2.1
+  rw [topUpN_zero _ _ _ T.rent_only, add_zero] at g8
   unfold capLow allTop
   constructor <;> linarith
 
@@ -595,7 +634,7 @@ theorem ret_other {t : IHist S → ℝ} (ht : ∀ m, t m ∈ Set.Icc (W.lo m) (W
     unfold capLow; linarith [mul_nonneg (T.base.tlo_nonneg.trans T.base.tlo_le) T.base.lbar_nonneg]
   have hX : 0 ≤ (rnN (W.full (capTot W.P)) plain z n - iN (W.full (capTot W.P)) plain z n)
       + (1 - W.P.δ) * kN (W.full (capTot W.P)) plain z n :=
-    add_nonneg (sub_nonneg.2 L.capacity.2.1) (mul_nonneg (by linarith [T.base.δ_lt_one]) hK.le)
+    add_nonneg (sub_nonneg.2 (L.capacity.2.1.trans_eq (by rw [topUpN_zero _ _ _ T.rent_only, add_zero]))) (mul_nonneg (by linarith [T.base.δ_lt_one]) hK.le)
   rw [div_mul_eq_mul_div, le_div_iff₀ hc]
   refine le_of_mul_le_mul_right ?_ hK
   have g1 := mul_le_mul_of_nonneg_right h4 hX
@@ -711,7 +750,7 @@ theorem Town.under (T : Town W P lbar k Kb) {r : VotingRulesOnMenu.VotingRule I}
     (hc : ∀ j, Continuous fun x => r.weights x j) : Town (charter W r) P lbar k Kb :=
   { base := { T.base with quota := hq, weights_cont := hc }
     ok := ⟨T.ok.lam_nonneg, T.ok.lam_le, T.ok.open_or, T.ok.rows, T.ok.pr_pos, T.ok.pr_root, T.ok.pr_sum⟩
-    lasts := T.lasts, needs := T.needs, start := T.start, top := T.top, plenty := T.plenty
+    rent_only := T.rent_only, lasts := T.lasts, needs := T.needs, start := T.start, top := T.top, plenty := T.plenty
     owners := ⟨T.owners.β, T.owners.σ, T.owners.own, T.owners.ℓ, T.owners.rest⟩
     some_owner := T.some_owner, rest := T.rest, one_σ := T.one_σ, uses := T.uses, apart := T.apart }
 
@@ -727,7 +766,7 @@ theorem Town.outcome [Nonempty S] [DecidableEq S] [W.Plain] (T : Town W P lbar k
   have hc : c ≤ capTot W.P := floor_low T.base T.ok T.start T.top T.plenty h1 (fun n => (h3 n).1)
     (fun n => (CompleteLoopWitness.links_of_vote T.base T.ok.lam_nonneg T.ok.lam_le hv h1 h2 h3
       (fun n => (h4 n).1) hfull hzB n).1) hfull
-  have hg := good_of_vote T.base T.ok T.lasts T.needs T.start T.top T.plenty hc hv
+  have hg := good_of_vote T.base T.ok T.rent_only T.lasts T.needs T.start T.top T.plenty hc hv
   have hz : ∀ c', c' ≤ capTot W.P → ∀ n, baseN (W.full c') z n = 0 := fun c' h n => by
     have e : CompleteLoopVoteTree.cap (W.full c') z n = capTot W.P := capacity_stays T.base T.lasts hg n
     unfold baseN
@@ -739,10 +778,10 @@ section Charters
 variable [Nonempty S] [W.Plain] (T : Town W P lbar k Kb)
 include T
 
-open Classical in
 /-- **Votes by claims (PROVED).** In every outcome the owners decide at every node, the levy falls on work as far as the ballot allows, and the rule keeps itself. -/
 theorem by_claims (hr : W.rule = VotingRulesOnMenu.majorityRule) (h : W.VoteEq (capTot W.P) z a) :
     (∀ n, 0 < W.lam n → z n 2 = W.tlo) ∧ KeepsItself W (capTot W.P) z a := by
+  classical
   have hl := all_links T h
   obtain ⟨i, hi⟩ := T.some_owner
   have key := owners_keep T.base T.ok h hl (G := univ.filter P) (fun i hi n => by
@@ -765,10 +804,9 @@ theorem by_claims (hr : W.rule = VotingRulesOnMenu.majorityRule) (h : W.VoteEq (
   show 1 / 2 * ∑ j, xN (W.full (capTot W.P)) plain z a n j < ∑ j ∈ univ.filter P, xN (W.full (capTot W.P)) plain z a n j
   rw [h3]; linarith
 
-open Classical in
 /-- **Votes by heads (PROVED)**, when the workers are more than half. In every outcome they decide at every node, the levy falls on claims as far as the
 ballot allows, and the rule keeps itself. -/
-theorem by_heads (hr : W.rule = headsRule I) (hm : Fintype.card I < 2 * (univ.filter fun j => ¬ P j).card)
+theorem by_heads [DecidablePred P] (hr : W.rule = headsRule I) (hm : Fintype.card I < 2 * (univ.filter fun j => ¬ P j).card)
     (h : W.VoteEq (capTot W.P) z a) : (∀ n, 0 < W.lam n → z n 2 = W.thi) ∧ KeepsItself W (capTot W.P) z a := by
   have hl := all_links T h
   have key := workers_keep T.base T.ok h hl (G := univ.filter fun j => ¬ P j) (fun j hj => T.owners.rest j (mem_filter.1 hj).2)
@@ -781,9 +819,20 @@ theorem by_heads (hr : W.rule = headsRule I) (hm : Fintype.card I < 2 * (univ.fi
   have : (Fintype.card I : ℝ) < 2 * ((univ.filter fun j => ¬ P j).card : ℝ) := by exact_mod_cast hm
   linarith
 
+/-- **Votes by heads when the owners are more than half (PROVED).** Then this charter too puts the levy on work, and keeps itself. -/
+theorem by_heads_of_owners [DecidablePred P] (hr : W.rule = headsRule I) (hm : Fintype.card I < 2 * (univ.filter P).card)
+    (h : W.VoteEq (capTot W.P) z a) : (∀ n, 0 < W.lam n → z n 2 = W.tlo) ∧ KeepsItself W (capTot W.P) z a := by
+  have key := owners_keep T.base T.ok h (all_links T h) (G := univ.filter P) (fun i hi n => by
+    rw [VInf.Plain.lab]; exact T.rest i (mem_filter.1 hi).2) fun n => ?_
+  · rw [VInf.Plain.lo] at key; exact key
+  rw [VInf.Plain.rl, hr]
+  show 1 / 2 * ∑ _j : I, (1 : ℝ) < ∑ _j ∈ univ.filter P, (1 : ℝ)
+  rw [sum_const, sum_const, nsmul_eq_mul, nsmul_eq_mul, mul_one, mul_one, card_univ]
+  have : (Fintype.card I : ℝ) < 2 * ((univ.filter P).card : ℝ) := by exact_mod_cast hm
+  linarith
+
 end Charters
 
-open Classical in
 /-- **The first charter decides who pays, for good (PROVED).** Take one town: the same people, technology, shocks and first claims. The workers are more
 than half of the heads. Give it one of two charters at the start.
 
@@ -792,7 +841,7 @@ than half of the heads. Give it one of two charters at the start.
 
 In both, the voting rule keeps itself: at no node does a coalition that is decisive under it gain from another path of rules. And in both the workers
 own nothing at every node, so nothing in the town leads from one to the other. -/
-theorem first_charter_decides [Nonempty S] [DecidableEq S] (T : Town W P lbar k Kb)
+theorem first_charter_decides [Nonempty S] [DecidableEq S] [DecidablePred P] (T : Town W P lbar k Kb)
     (hm : Fintype.card I < 2 * (univ.filter fun j => ¬ P j).card) :
     ((∃ z a, (charter W VotingRulesOnMenu.majorityRule).VoteEq (capTot W.P) z a) ∧
       ∀ z a, (charter W VotingRulesOnMenu.majorityRule).VoteEq (capTot W.P) z a → (∀ n, 0 < W.lam n → z n 2 = W.tlo) ∧
@@ -808,4 +857,264 @@ theorem first_charter_decides [Nonempty S] [DecidableEq S] (T : Town W P lbar k 
   · obtain ⟨h1, h2⟩ := by_heads T2 rfl hm h
     exact ⟨h1, h2, fun j hj n => workers_idle T2 h hj n⟩
 
+/-! ## Yearly numbers -/
+
+section Witness
+
+open CompleteLoopTreeRangeWitness CompleteLoopCapitalRange CompleteLoopRepairInfinite CompleteLoopVoteTreeJoin CompleteLoopRepairTree
+  CompleteLoopVoteTight CompleteLoopRepairLedger InstitutionalAccessControl CompleteLoopRepairRisk
+
+/-- The yearly technology with three households: patience `0.94` where `o` says owner, and `b` elsewhere. Compute is `q`. -/
+noncomputable def threeP (o : Fin 3 → Bool) (q b : ℝ) : CanonicalPrimitives (Fin 3) (Fin 1) (Fin 1) where
+  β := fun j => if o j then 47 / 50 else b
+  A := scarceP.A
+  α := scarceP.α
+  γ := scarceP.γ
+  δ := scarceP.δ
+  lam := scarceP.lam
+  Lbar := scarceP.Lbar
+  K0 := scarceP.K0
+  x0 := fun _ => 1 / 3
+  q := scarceP.q
+  a := scarceP.a
+  cap := fun _ => q
+  retainedRate := scarceP.retainedRate
+  floorRate := scarceP.floorRate
+
+theorem threeP_regular {o : Fin 3 → Bool} {q b : ℝ} (hq : 0 < q) (hb : 0 < b) : Regular (threeP o q b) where
+  β_pos := fun i => by show (0 : ℝ) < if o i then 47 / 50 else b; split_ifs <;> [norm_num; exact hb]
+  A_pos := scarceP_regular.A_pos
+  α_pos := scarceP_regular.α_pos
+  α_lt_one := scarceP_regular.α_lt_one
+  δ_le_one := scarceP_regular.δ_le_one
+  K0_pos := scarceP_regular.K0_pos
+  x0_pos := fun _ => by norm_num [threeP]
+  x0_sum := by simp [threeP]
+  Lbar_pos := scarceP_regular.Lbar_pos
+  γ_pos := scarceP_regular.γ_pos
+  γ_lt_one := scarceP_regular.γ_lt_one
+  unitCost_pos := scarceP_regular.unitCost_pos
+  cap_nonneg := fun _ => hq.le
+  cap_pos := by simpa [threeP] using hq
+
+/-- Three households. Owners never work and hold equal parts of all claims, and workers hold nothing and do equal parts of the work. The curvature is
+`3/2`. The whole split of the levy is on the ballot. `m` is one over the number of owners, and `l` one over the number of workers. -/
+noncomputable def threeD (o : Fin 3 → Bool) (m l q b : ℝ) : VData (Fin 3) (Fin 1) (Fin 1) where
+  P := threeP o q b
+  x0 := fun j => if o j then m else 0
+  σ := fun _ => 3 / 2
+  ℓ := fun j => if o j then 0 else l
+  prod := fixedL (threeP o q b)
+  work := fun _ _ _ => 0
+  dc := 0
+  bc := 100
+  tlo := 0
+  thi := 1
+  rule := VotingRulesOnMenu.majorityRule
+
+/-- The three households with the canonical institution's tight levy, and real shocks after which a failed repair shuts financing. -/
+noncomputable def threeW (o : Fin 3 → Bool) (m l q b : ℝ) : VInf Bool (Fin 3) (Fin 1) (Fin 1) :=
+  onTree shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP (threeD o m l q b) (1 / 10000)
+
+instance (o : Fin 3 → Bool) (m l q b : ℝ) : (threeW o m l q b).Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem threeD_base {o : Fin 3 → Bool} {m l q b : ℝ} (hq : 0 < q) (hb : 0 < b) (hb1 : b < 1) (hm : 0 < m) (hl : 0 < l)
+    (hms : ∑ j, (if o j then m else 0) = 1) (hls : ∑ j, (if o j then 0 else l) = 1) : VoteBase (threeD o m l q b) (1 / 50) where
+  reg := threeP_regular hq hb
+  mreg := fixedL_reg (threeP_regular hq hb) (by norm_num [threeP, scarceP, ordP])
+  top := fixedL_top (threeP_regular hq hb) (by norm_num [threeP, scarceP, ordP])
+  β_lt_one := fun j => by show (if o j then 47 / 50 else b) < (1 : ℝ); split_ifs <;> [norm_num; exact hb1]
+  σ_gt_one := fun _ => by norm_num [threeD]
+  ℓ_nonneg := fun j => by show (0 : ℝ) ≤ if o j then 0 else l; split_ifs <;> [exact le_rfl; exact hl.le]
+  ℓ_sum := hls
+  δ_pos := by norm_num [threeD, threeP, scarceP, ordP]
+  δ_lt_one := by norm_num [threeD, threeP, scarceP, ordP]
+  lbar_nonneg := by norm_num
+  tlo_nonneg := le_rfl
+  tlo_le := by norm_num [threeD]
+  thi_le_one := le_rfl
+  cap_ok := by norm_num [threeD, fixedL, threeP, scarceP, ordP]
+  wage_ok := by norm_num [threeD, fixedL, threeP, scarceP, ordP]
+  x0_nonneg := fun j => by show (0 : ℝ) ≤ if o j then m else 0; split_ifs <;> [exact hm.le; exact le_rfl]
+  x0_sum := hms
+  able := fun j => by
+    show (0 : ℝ) < (if o j then 0 else l) ∨ (0 : ℝ) < if o j then m else 0
+    by_cases h : o j <;> simp [h, hm, hl]
+  work_nonneg := fun _ _ _ _ _ => le_rfl
+  work_sum := fun C K _ _ => by
+    show ∑ _j : Fin 3, (0 : ℝ) = (1 - (threeP o q b).α - (threeP o q b).γ - (1 - (threeP o q b).α - (threeP o q b).γ)) * _
+    simp
+  dc_nonneg := le_rfl
+  dc_lt_one := one_pos
+  bc_pos := by norm_num [threeD]
+  quota := le_rfl
+  weights_cont := fun j => continuous_apply j
+
+/-- **A yearly town (PROVED)**, for some patience of the workers above zero. It may be far below any yearly number. -/
+theorem three_town {o : Fin 3 → Bool} {m l : ℝ} (hm : 0 < m) (hl : 0 < l) (hms : ∑ j, (if o j then m else 0) = 1)
+    (hls : ∑ j, (if o j then 0 else l) = 1) :
+    ∃ q b Kb : ℝ, 0 < q ∧ 0 < b ∧ b < 1 ∧ Town (threeW o m l q b) (fun j => o j = true) (1 / 50) 1 Kb := by
+  obtain ⟨Kb, hKb, hKb0, hKbp⟩ := twin_level
+  set q := computeAt (twinP 1) Kb with hq
+  have hq0 : 0 < q := computeAt_pos (twinP_regular one_pos) hKbp
+  -- an owner and a worker
+  have hio : ∃ i, o i = true := by
+    by_contra hno
+    push Not at hno
+    rw [sum_eq_zero fun j _ => ite_eq_right (hno j)] at hms
+    exact zero_ne_one hms
+  -- the number that patience has to beat does not depend on the workers' patience
+  set X : ℝ := (threeP o q 1).α / capLow (threeD o m l q 1) (1 / 50)
+    * (allTop (threeD o m l q 1) Kb / ((1 - (47 / 50 * (1 - (threeP o q 1).δ) ^ (1 - (3 / 2 : ℝ))) ^ (1 / (3 / 2 : ℝ)))
+        * (l * payLow (threeD o m l q 1) (1 / 50)))) ^ (3 / 2 : ℝ)
+    * (l * (fixedL (threeP o q 1)).ω / ((1 - (47 / 50 * (1 - (threeP o q 1).δ) ^ (1 - (3 / 2 : ℝ))) ^ (1 / (3 / 2 : ℝ)))
+        * (m * capLow (threeD o m l q 1) (1 / 50)))) ^ (3 / 2 : ℝ) with hX
+  have hX' : ∀ b i j, o i = true → ¬ o j = true → gapNeeded (threeD o m l q b) (1 / 50) Kb i j = X := fun b i j hi hj => by
+    have e1 : (threeD o m l q b).P.β i = 47 / 50 := ite_eq_left hi
+    have e2 : (threeD o m l q b).ℓ j = l := ite_eq_right hj
+    have e3 : (threeD o m l q b).x0 i = m := ite_eq_left hi
+    unfold gapNeeded eatPart CompleteLoopDebtOverhang.thrift
+    rw [e1, e2, e3]
+    rfl
+  have hb0 : 0 < 1 / (2 * (|X| + 1)) := by positivity
+  have hb1 : 1 / (2 * (|X| + 1)) < 1 := by rw [div_lt_one (by positivity)]; linarith [abs_nonneg X]
+  set b := 1 / (2 * (|X| + 1)) with hb
+  have hbX : b * X < 47 / 50 := by
+    have h1 : b * X ≤ b * (|X| + 1) := mul_le_mul_of_nonneg_left (by linarith [le_abs_self X]) hb0.le
+    have h2 : b * (|X| + 1) = 1 / 2 := by rw [hb]; field_simp
+    linarith
+  have hcq : capTot (threeP o q b) = q := by show ∑ _j : Fin 1, q = q; simp
+  have ho := (twinRisk_ok hq0).2
+  exact ⟨q, b, Kb, hq0, hb0, hb1,
+    { base := threeD_base hq0 hb0 hb1 hm hl hms hls
+      ok := ⟨ho.lam_nonneg, ho.lam_le, ho.open_or, ho.rows, ho.pr_pos, ho.pr_root, ho.pr_sum⟩
+      rent_only := rfl
+      lasts := rfl
+      needs := fun C => CompleteLoopGroupExit.nothing_without_capital (threeP_regular hq0 hb0) C
+      start := hKb0
+      top := hKb
+      plenty := by show (fixedL (threeP o q b)).D Kb ≤ capTot (threeP o q b); rw [hcq]; exact le_rfl
+      owners :=
+        { β := fun i j hi hj => by
+            show (if o i then (47 / 50 : ℝ) else b) = if o j then 47 / 50 else b
+            rw [ite_eq_left hi, ite_eq_left hj]
+          σ := fun _ _ _ _ => rfl
+          own := fun j hj => by show (0 : ℝ) < if o j then m else 0; rw [ite_eq_left hj]; exact hm
+          ℓ := fun i j hi hj => by
+            show (if o i then 0 else l) * _ = (if o j then 0 else l) * _
+            rw [ite_eq_left hi, ite_eq_left hj, zero_mul, zero_mul]
+          rest := fun j hj => ite_eq_right hj }
+      some_owner := hio
+      rest := fun i hi => ite_eq_left hi
+      one_σ := fun _ _ => rfl
+      uses := fun i hi => by
+        have hd : (1 : ℝ) - (threeP o q b).δ = 23 / 25 := by norm_num [threeP, scarceP, ordP]
+        show (if o i then (47 / 50 : ℝ) else b) * (1 - (threeP o q b).δ) ^ (1 - (3 / 2 : ℝ)) < 1
+        rw [ite_eq_left hi, hd, show (1 : ℝ) - 3 / 2 = -(1 / 2) by norm_num]
+        have h1 : (23 / 25 : ℝ) ^ (-(1 / 2) : ℝ) < 50 / 47 := by
+          rw [Real.rpow_neg (by norm_num), ← Real.sqrt_eq_rpow, inv_lt_comm₀ (by positivity) (by norm_num)]
+          exact Real.lt_sqrt_of_sq_lt (by norm_num)
+        linarith
+      apart := fun i j hi hj => by
+        show (if o j then (47 / 50 : ℝ) else b) * gapNeeded (threeD o m l q b) (1 / 50) Kb i j < if o i then 47 / 50 else b
+        rw [hX' b i j hi hj, ite_eq_left hi, ite_eq_right hj]; exact hbX }⟩
+
+/-- There is a levy at every node. -/
+theorem three_lam (o : Fin 3 → Bool) (m l q b : ℝ) (n : IHist Bool) : 0 < (threeW o m l q b).lam n := by
+  show (0 : ℝ) < ((if _ then 2 * 100 else 100 : ℕ) : ℝ) * (1 / 10000)
+  split_ifs <;> norm_num
+
+/-- **Witness (PROVED, non-vacuity).** One owner who never works and two workers. Yearly numbers except the workers' patience, the tight levy, and real cuts that
+shut financing. The whole split is on the ballot. Votes by claims put the levy on work at every node, for good. Votes by heads put it on claims at every node, for
+good. -/
+theorem first_charter_witness : ∃ q b : ℝ, 0 < q ∧ 0 < b ∧ b < 1 ∧
+    ((∃ z a, (charter (threeW ![true, false, false] 1 (1 / 2) q b) VotingRulesOnMenu.majorityRule).VoteEq q z a) ∧
+      ∀ z a, (charter (threeW ![true, false, false] 1 (1 / 2) q b) VotingRulesOnMenu.majorityRule).VoteEq q z a → (∀ n, z n 2 = 0) ∧
+        KeepsItself (charter (threeW ![true, false, false] 1 (1 / 2) q b) VotingRulesOnMenu.majorityRule) q z a) ∧
+    ((∃ z a, (charter (threeW ![true, false, false] 1 (1 / 2) q b) (headsRule (Fin 3))).VoteEq q z a) ∧
+      ∀ z a, (charter (threeW ![true, false, false] 1 (1 / 2) q b) (headsRule (Fin 3))).VoteEq q z a → (∀ n, z n 2 = 1) ∧
+        KeepsItself (charter (threeW ![true, false, false] 1 (1 / 2) q b) (headsRule (Fin 3))) q z a) := by
+  obtain ⟨q, b, Kb, hq, hb, hb1, T⟩ := three_town (o := ![true, false, false]) (m := 1) (l := 1 / 2) one_pos (by norm_num)
+    (by simp only [Fin.sum_univ_three]; norm_num) (by norm_num [Fin.sum_univ_three])
+  have hcq : capTot (threeW ![true, false, false] 1 (1 / 2) q b).P = q := by show ∑ _j : Fin 1, q = q; simp
+  have hlam : ∀ n, 0 < (threeW ![true, false, false] 1 (1 / 2) q b).lam n := three_lam _ _ _ _ _
+  obtain ⟨⟨h1, h2⟩, ⟨h3, h4⟩⟩ := first_charter_decides T (by decide)
+  rw [hcq] at h1 h2 h3 h4
+  exact ⟨q, b, hq, hb, hb1, ⟨h1, fun z a h => ⟨fun n => (h2 z a h).1 n (hlam n), (h2 z a h).2.1⟩⟩,
+    ⟨h3, fun z a h => ⟨fun n => (h4 z a h).1 n (hlam n), (h4 z a h).2.1⟩⟩⟩
+
+/-- **The charter decides nothing when the owners are also more than half of the heads (NEGATIVE).** `first_charter_decides` asks that the workers be more than half.
+Two owners who never work and one worker, the same yearly numbers. Votes by claims and votes by heads both put the levy on work at every node, for good. -/
+theorem owners_most_heads_NEGATIVE : ∃ q b : ℝ, 0 < q ∧ 0 < b ∧ b < 1 ∧
+    ((∃ z a, (charter (threeW ![true, true, false] (1 / 2) 1 q b) VotingRulesOnMenu.majorityRule).VoteEq q z a) ∧
+      ∀ z a, (charter (threeW ![true, true, false] (1 / 2) 1 q b) VotingRulesOnMenu.majorityRule).VoteEq q z a → ∀ n, z n 2 = 0) ∧
+    ((∃ z a, (charter (threeW ![true, true, false] (1 / 2) 1 q b) (headsRule (Fin 3))).VoteEq q z a) ∧
+      ∀ z a, (charter (threeW ![true, true, false] (1 / 2) 1 q b) (headsRule (Fin 3))).VoteEq q z a → ∀ n, z n 2 = 0) := by
+  obtain ⟨q, b, Kb, hq, hb, hb1, T⟩ := three_town (o := ![true, true, false]) (m := 1 / 2) (l := 1) (by norm_num) one_pos
+    (by norm_num [Fin.sum_univ_three]) (by norm_num [Fin.sum_univ_three])
+  have hcq : capTot (threeW ![true, true, false] (1 / 2) 1 q b).P = q := by show ∑ _j : Fin 1, q = q; simp
+  have hlam : ∀ n, 0 < (threeW ![true, true, false] (1 / 2) 1 q b).lam n := three_lam _ _ _ _ _
+  have T1 := T.under (r := VotingRulesOnMenu.majorityRule) le_rfl fun j => continuous_apply j
+  have T2 := T.under (r := headsRule (Fin 3)) le_rfl fun _ => continuous_const
+  have o1 := T1.outcome
+  have o2 := T2.outcome
+  have p1 := fun z a h n => (by_claims (z := z) (a := a) T1 rfl h).1 n (hlam n)
+  have p2 := fun z a h n => (by_heads_of_owners (z := z) (a := a) T2 rfl (by decide) h).1 n (hlam n)
+  have e1 : capTot (charter (threeW ![true, true, false] (1 / 2) 1 q b) VotingRulesOnMenu.majorityRule).P = q := hcq
+  have e2 : capTot (charter (threeW ![true, true, false] (1 / 2) 1 q b) (headsRule (Fin 3))).P = q := hcq
+  rw [e1] at o1 p1
+  rw [e2] at o2 p2
+  exact ⟨q, b, hq, hb, hb1, ⟨o1, p1⟩, ⟨o2, p2⟩⟩
+
+end Witness
+
 end CoreFirstCharter
+
+#print axioms CoreFirstCharter.less_limits
+#print axioms CoreFirstCharter.carried_is_worth
+#print axioms CoreFirstCharter.worth_apart
+#print axioms CoreFirstCharter.Town.capLow_pos
+#print axioms CoreFirstCharter.Town.payLow_pos
+#print axioms CoreFirstCharter.Town.Kb_pos
+#print axioms CoreFirstCharter.Town.Y_pos
+#print axioms CoreFirstCharter.Town.allTop_pos
+#print axioms CoreFirstCharter.Town.eatPart_mem
+#print axioms CoreFirstCharter.Town.works
+#print axioms CoreFirstCharter.Town.factors
+#print axioms CoreFirstCharter.all_links
+#print axioms CoreFirstCharter.K_top
+#print axioms CoreFirstCharter.C_is
+#print axioms CoreFirstCharter.out_pos
+#print axioms CoreFirstCharter.K_per_Y
+#print axioms CoreFirstCharter.ret_bounds
+#print axioms CoreFirstCharter.ret_pos
+#print axioms CoreFirstCharter.carried_nonneg
+#print axioms CoreFirstCharter.owner_pay
+#print axioms CoreFirstCharter.owner_top
+#print axioms CoreFirstCharter.owner_carries
+#print axioms CoreFirstCharter.owner_low
+#print axioms CoreFirstCharter.less_patient
+#print axioms CoreFirstCharter.worker_low
+#print axioms CoreFirstCharter.pay_bounds
+#print axioms CoreFirstCharter.pay_same
+#print axioms CoreFirstCharter.ret_same
+#print axioms CoreFirstCharter.worker_worth
+#print axioms CoreFirstCharter.owner_worth
+#print axioms CoreFirstCharter.odds_by
+#print axioms CoreFirstCharter.worth_date
+#print axioms CoreFirstCharter.claim_worth
+#print axioms CoreFirstCharter.workers_idle
+#print axioms CoreFirstCharter.ret_other
+#print axioms CoreFirstCharter.workers_idle_on
+#print axioms CoreFirstCharter.Town.under
+#print axioms CoreFirstCharter.Town.outcome
+#print axioms CoreFirstCharter.by_claims
+#print axioms CoreFirstCharter.by_heads
+#print axioms CoreFirstCharter.by_heads_of_owners
+#print axioms CoreFirstCharter.first_charter_decides
+#print axioms CoreFirstCharter.threeP_regular
+#print axioms CoreFirstCharter.threeD_base
+#print axioms CoreFirstCharter.three_town
+#print axioms CoreFirstCharter.three_lam
+#print axioms CoreFirstCharter.first_charter_witness
+#print axioms CoreFirstCharter.owners_most_heads_NEGATIVE
