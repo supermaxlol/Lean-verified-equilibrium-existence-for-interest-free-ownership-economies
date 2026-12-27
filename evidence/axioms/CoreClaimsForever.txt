@@ -1,0 +1,7 @@
+'CoreClaimsForever.not_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreClaimsForever.market_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreClaimsForever.split_unbeatenF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreClaimsForever.invest_unbeatenF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreClaimsForever.claims_market' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreClaimsForever.price_ruleF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreClaimsForever.goodsF' depends on axioms: [propext, Classical.choice, Quot.sound]

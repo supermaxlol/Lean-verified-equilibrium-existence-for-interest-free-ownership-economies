@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,048 modules and 22,068 audited declarations.
+2,085 modules and 22,708 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -79,9 +79,10 @@ no last date, within the limits in the header of its file.
   carry the vote, one economy has an equilibrium for every split of the levy between claims and wages.
   People may differ, within the conditions of the core. In the second case those who work are of one kind.
   When compute is short, one path of compute gives one outcome, if households start in proportion with one
-  patience and curvature, the split is fixed there, and financing never closes. Three things are **OPEN**:
-  whether the vote on new compute can end in two ways, whether there is one outcome when people differ with
-  the split fixed, and short compute where financing closes.
+  patience and curvature, the split is fixed there, and financing never closes. After v2.37 the same is
+  proved when financing may close, also where compute is short (`CoreShortAndShut` below). Two things are **OPEN**:
+  whether the vote on new compute can end in two ways, and whether there is one outcome when people differ with
+  the split fixed (two cases are proved after v2.37, in `CoreOneWhenUnlike` below).
 - **A vote on the levy that changes hours, proved** (`CompleteLoopHoursVoteJoin`): with no last date, a vote
   on who pays the levy changes hours and output, and every use of output is named. Since v2.37,
   owners who never work are covered too.
@@ -94,9 +95,11 @@ no last date, within the limits in the header of its file.
   rule in which investment is paid from the rent and compute keeps its floor, and none at all when there is
   no floor. With the rule it has one. The owner who decides the vote switches between two splits, and what
   people save in expecting either one makes it pick the other. Its numbers are chosen to be exact and are
-  not yearly. Whether it can happen at yearly numbers is **OPEN**.
+  not yearly. Whether it can happen at yearly numbers is **OPEN**. Since v2.37
+  (`CoreIdleYearly`): it can't when compute is scarce at the start, loses a fifth a year and financing is
+  never shut. A start with too much compute, and years when financing is shut, stay **OPEN**.
 
-**After v2.37 (on main, not yet in a release).** Eleven files read more from the core's equilibrium with no
+**After v2.37 (on main, not yet in a release).** Twelve files read more from the core's equilibrium with no
 last date. One of them joins named stocks, growth and families. The rest stand alone.
 
 - **Named stocks of capital** (`CoreSectors.sector_loop`): sectors use each other's goods, each has its own
@@ -109,8 +112,15 @@ last date. One of them joins named stocks, growth and families. The rest stand a
   the others whole. It is mended the same date, out of that date's output, everybody who holds claims shares the
   cost, and the vote on the split says how much falls on work. Damage is a bounded part of output. A stock that
   is lost and not rebuilt, and holding one stock alone at its own price, stay **OPEN**.
-- **Growth** (`CoreGrowth.growing_loop`): skill and families grow at given steady rates, and capital passes
-  every bound. Growth too fast for people's patience breaks it.
+- **Firms that enter, leave and fail** (`CoreFirmLives.firm_loop`): each sector has many firms, and they come
+  and go. One equilibrium serves every history of firms with the same damage to the sectors, because returns to
+  scale are constant and all firms that are there use one best technique. A firm fails when a shock damages it
+  or when it loses its skill, and named people pay for the loss. That is not bankruptcy, since there is no debt.
+  With a fixed cost each firm makes a loss (`fixed_cost_NEGATIVE`). A least size limits how many firms fit
+  (`least_size_NEGATIVE`). A better technique kept to one firm lets its profit pass any bound (`better_firm_NEGATIVE`).
+- **Growth** (`CoreGrowth.growing_loop`): skill and families may grow at given steady rates. When either
+  does, capital passes every bound (`capital_passes`). Where growth is too fast for people's patience, what a plan is worth
+  no longer settles, so the existence proof doesn't work there (`too_fast_NEGATIVE`).
 - **Goods that differ** (`CoreGoods.goods_loop`): households may want different baskets.
 - **Births and deaths inside families** (`CoreFamilies.families_loop`): claims pass inside the family at death.
   With no heirs, once financing has been closed for one date fewer than a life lasts, nobody holds any claim
@@ -126,17 +136,67 @@ last date. One of them joins named stocks, growth and families. The rest stand a
 - **Labour, ballots and voting rules by place and date** (`CoreByPlace.by_place`): how much each household works, the
   limits of the ballot on the split and the voting rule may follow what has happened. The core's own files carry
   these data now. Nobody chooses them. Somebody who owns nothing and has no work at the first date can't be
-  in the economy at that date (`CoreByPlace.no_work_yet_NEGATIVE`), but can join later with work.
+  in the economy at that date (`CoreByPlace.no_work_yet_NEGATIVE`), but can join later with work
+  (`CoreNewcomers.births_loop`).
 - **A lot on the split** (`CompleteLoopLot`): under unanimity, a draw made once before the first date can pick the
   split of the levy, with the same bounds for every draw.
 
-**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Twelve files
+**Which starts last, what counts as good backing, and one link to two other repositories (after v2.37, on main, not yet in a
+release).** Fourteen files read from the core. A fifteenth is a word for word copy from
+the formula repository, and 138 of the audited declarations on main are its own, small examples among them.
+
+- **Which starts can last** (`CoreStartsThatLast.lasts_iff`): an exact test on the first claims, capital, compute capacity, money and costs. From a
+  start that passes, the loop can go on for ever whatever comes from a given list of shocks. From one that fails, nobody can rescue it (`no_rescue`). How
+  large the first capital is does not matter, as long as there is some. What decides is that everybody has work or claims, and that the levy can pay
+  the institution. From every start that passes there is also a vote equilibrium that lasts, when owners who never work are
+  impatient enough.
+- **One link between three repositories** (`CoreThreeRepos.three_agree`): the core, the viability library and the formula
+  `S(t+1) = T(S(t), Γ(S(t)))` agree on which starts last, and the core's vote equilibrium is such a path. The two kernels are not one by
+  definition (`kernels_differ_NEGATIVE`). Whether an equilibrium exists whose decisions read only the state of the loop is **OPEN**.
+- **A rule on what counts as good backing** (`CoreBackingRule.backing_iff`): the rule names the capital that new claims may be issued against, reads
+  what it loses, and is revised. With room for the losses, the loop lasts in a band above zero exactly when the dates in a row with nothing
+  recognised have a bound. A rule that strikes a kind off for good after one bad loss breaks it (`one_strike_NEGATIVE`). What a rule stops
+  financing it never sees again (`lock_out`). The losses are given, and the rule is not voted on.
+- **A rule that reads output can leave no equilibrium** (`CoreSharpRule.sharp_rule_NEGATIVE`): whoever expects to be shut out tomorrow saves more
+  today, so the rule is wrong either way. The example has three dates and starts far below a steady state. A low enough standard is safe. A gate that
+  opens in part or by chance is **OPEN**.
+- **Ownership as separate rights** (`CoreSeparateRights.rights_apart`): income, votes and who bears the levy may each come from a table of its own, and the loop
+  still lasts. So the existence proof doesn't need votes to follow claims. Two owners with the same claims owe unlike parts of the levy at the
+  first date, by who holds the votes (`votes_only`). The right to sell is used: a less patient owner sells in every such equilibrium with a certain future
+  (`sale_used_NEGATIVE`). Trade in votes is **OPEN**.
+- **Capital that starts in the wrong sectors** (`CoreWrongSectors.wrong_loop`): a wrong start costs a part of the first date's output, and from the second date on
+  every sector has its best stock, because the core turns capital back into goods one for one. People who hold unlike parts of the stocks, and
+  capital that can't be turned back, stay **OPEN**.
+- **A market for claims, when capital can't be turned back into goods** (`CoreClaimsForever.claims_market`): in the core a claim is always worth one unit where financing is
+  open, because old capital can be eaten. Here it only wears down and is added to, and old claims are traded at one price at every node, also where financing is
+  shut. An equilibrium exists with no last date, with shocks, votes and people who differ. Every use of output is named. What a claim costs is what it brings next
+  (`CoreClaimsPrice.save_eq`). It costs more than one where little capital meets shut financing (`dear_when_shut`), with an owner and a worker at yearly numbers and a very poor start. It
+  can't cost one everywhere when first capital is large and some owner is not too patient (`price_one_NEGATIVE`). When financing is always open, a price of one everywhere
+  gives the core back (`core_is_one`). By how much prices leave one, one outcome, and votes that count their effect on prices are **OPEN**.
+- **One outcome when compute is short and financing is shut** (`CoreShortAndShut.one_outcome_short_shut`): people in proportion, one split of the levy and one
+  path of compute. Compute may be short and financing may shut, a bounded number of times in a row. Two outcomes in one band of capital are then the
+  same. In the yearly example short and shut meet at the first node only. Whether the vote settles the path of compute is **OPEN**.
+- **One outcome when people differ** (`CoreOneWhenUnlike.one_outcome_owners_workers`): owners in proportion among themselves, and workers who start with
+  nothing and are impatient enough. With real risk, one split of the levy and one path of compute, there is at most one outcome in a band of capital,
+  and the workers never save. How impatient has no formula, and in the example their patience may be far below any yearly number. `exactly_one` shows that it exists, for one owner who also works and compute that is never short.
+  In a certain future the same holds for any division of claims, among the outcomes in which everybody holds claims at every date
+  (`one_outcome_any_division`). Whether people who differ can have two outcomes is **OPEN**.
+- **A plan that later voters open again** (`CoreBrokenPromise.promise_broken_NEGATIVE`): people vote once on a promise about who will bear the levy. When the vote is
+  carried by owners who never work, every promise that puts more than the least on claims is overturned as soon as they vote on it again.
+  A later vote changes one date and takes later returns as given.
+
+**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Twenty-eight files
 read from the core with no last date. Each has its limits in its header.
 
 - **The voting rule** (`CompleteLoopConstitution.charter_stands`): people make one choice, once, before the first
   date, from a finite list of `m` rules. If the first vote needs at least `1 - 1/m` to carry, some rule on the list is beaten by
-  no other. That bound on votes is Greenberg's and Nakamura's (1979). Changing the rule at a later
-  date is **not covered**.
+  no other. That bound on votes is Greenberg's and Nakamura's (1979). A vote held again
+  at a later date is **not covered**.
+- **A change that comes later** (`CompleteLoopRulePath.one_change_stands`): people vote once, in advance, on a dated change of the voting rule or the
+  ballot, and everybody foresees it. Both plans have an outcome and every household's worth is a finite number. The plan is kept: nobody can reopen the
+  vote. If people vote at each date instead, the choices can go round in a circle for some given worths. Whether the core itself brings such worths is **OPEN**.
+- **Sharing the risk of wages** (`CompleteLoopPool`): households pool a part of their wages, and vote once on how much. It moves parts of one wage
+  bill, so a fall in all wages can't be pooled away. Whether each would join by choice is **OPEN**.
 - **The levy, the reserve and hours** (`CompleteLoopHoursVoteLasting`, `CompleteLoopAmendSizeHours`,
   `CompleteLoopConstitutionHours`): the vote on the levy moves hours, also with jumps in cost that last, and the
   size of the levy and the reserve can be voted on. Voters who look at one date only always cut the reserve.
@@ -160,6 +220,25 @@ read from the core with no last date. Each has its limits in its header.
   incomes and rules are the core's own. Lenders lose what is written off. **PARTIAL**: the parts
   of wages are set low enough that nobody can overpay on any history, so a loan that could be paid over time may still be partly written off. To
   pay until the debt is gone and then stop is **OPEN**, and so are chosen hours. That interest stops is a rule from outside.
+  After the last payment an economy starts that meets the core's conditions and has an equilibrium with no last date (`CompleteLoopPathVote.new_start`).
+- **A vote on the way out of debt** (`CompleteLoopPathVote.path_votes`): people choose once between paths that differ in what is pledged and how long wages
+  are paid. With two paths one half is enough. One lender with most of the claims can decide alone.
+- **A limit on loans** (`CompleteLoopBorrowLimit`): the core is the case of limit zero. Who owes, owes claims, so the lender shares good and bad years. If no household ever holds fewer than
+  a fixed number of claims, the core's equilibrium stays one for every limit. Loans don't help a household that never works and owns nothing, when returns keep growing.
+- **Somebody borrows** (`CompleteLoopLoansUsed`): an equilibrium with no last date in which a worker owes at every date, in closed form, for a class of economies with no shocks.
+- **Small loans in every economy of the core** (`CompleteLoopBorrowForever.small_limit_loop`): when each limit is a small enough part of what a household
+  can earn, there is an equilibrium with no last date, with shocks and votes. How small depends on the economy and is not computed. While financing is shut the limits wear down as
+  capital does. A loan is a loan of claims and not one with a fixed interest. Limits that are not small are **OPEN**.
+- **Back to the core** (`CompleteLoopBorrowZero.back_to_core`): as small limits go to zero, equilibria with loans in one band have a part that converges, date by date
+  and history by history, to an equilibrium in which nobody may owe.
+- **Loans with a fixed interest, as a comparison** (`CompleteLoopFixedLoan`): the core has none. In every equilibrium of the core in its band there is an interest at which nobody
+  wants to lend, when nobody may owe (`priced_core`). People alike in proportion don't use such a loan even when they may. Without shocks it is the same as a loan in claims at the
+  return on capital, so somebody can owe at a fixed interest (`fixed_witness`, about 4% a year). Loans here are always safe, so nothing is missed.
+- **The same with real shocks, votes and no last date** (`CompleteLoopFixedForever.fixed_small_limits`): when each limit on what is due is a small enough part of what a household can earn, there
+  is an equilibrium with a price for the loans after every history. How small is not computed.
+- **Somebody owes, again and again** (`CompleteLoopFixedUsed.somebody_owes`): two households work, may both owe, and differ in patience. Then in every such equilibrium somebody owes within a
+  number of dates after every history, while financing stays open. A yearly example has patience `0.96` and `0.94` and a levy that moves by chance (`owes_witness`). With limits at zero nobody owes
+  (`no_limit_NEGATIVE`). When all have the same patience it is **OPEN**.
 
 **Older parts (new in v2.37).** Twenty-five new files stand beside the older capstones and
 Stages 1785 to 2040. They read the older joint tuple, saving at the margin, firms, power and
@@ -173,7 +252,7 @@ What has been proved, from the ground up:
 
 1. **Markets clear with no interest rate, in an exchange economy.** In a two-date exchange economy
    with supplied payoffs, a competitive equilibrium exists with positive prices, binding budgets and
-   exact clearing (`CRRAOwnershipLimit.nonnegative_initial_ownership_equilibrium`). Time value comes
+   exact clearing (`OwnershipLimit.nonnegative_initial_ownership_equilibrium`). Time value comes
    from patience, not from a lending rate. Related results cover many households and incomplete
    markets in one period (Stage 386). The first welfare theorem is proved. For the second, the
    library proves only a nonzero separating price (`SecondWelfareWrapper`), with no sign and no
@@ -248,7 +327,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,048 Lean modules and 22,068 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,085 Lean modules and 22,708 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -306,7 +385,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,048 Lean modules and 22,068 audited
+- **Every step is machine-checked.** Main has 2,085 Lean modules and 22,708 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
@@ -806,10 +885,11 @@ Stages 858–866 are Lean 4.35 ports of Apache-2.0 `PaperLib` engines (The Paper
 statements and limits are in [`docs/stages/`](docs/stages/) (`858_*.md` to `870_*.md`); release notes:
 [`docs/RELEASE_NOTES_2026-12-08_v2.20.md`](docs/RELEASE_NOTES_2026-12-08_v2.20.md).
 
-- **Certified computation and convergence engines (858–859).** Radii-polynomial certification of exact
-  equilibrium prices in `ℝⁿ` with error bounds and local uniqueness (`certified_equilibrium_ball_of_radiiPoly`),
-  and Boyd–Wong nonlinear contractions plus global monotone/cooperative box convergence
-  (`existsUnique_fixedPt_and_tendsto_of_monotoneOn_Icc`) applied to forward ownership dynamics.
+- **Certified computation and convergence engines (858–859).** Bounds that certify a zero of a given map, with its
+  error and local uniqueness (`certified_equilibrium_ball_of_radiiPoly`). It is a price equilibrium when the map is
+  an excess demand. A continuous monotone map of a box into itself with one fixed point leads there from every start
+  (`existsUnique_fixedPt_and_tendsto_of_monotoneOn_Icc`). That there is only one is assumed. Stage 859 also has
+  Boyd–Wong contractions.
 - **Fund competition and undiscounted reserve control (860–861).** Topkis monotonicity, extremal Nash
   equilibria and exact potential games for competing funds, with simultaneous/alternating best-response
   convergence; and span-semigroup average-reward control extending Stage 850 to `β = 1` under a
@@ -1495,42 +1575,25 @@ The original `GEOverlap.lean` is the Stage-1 fixed-point core and warm-up file, 
   demand varies continuously with prices.
 - **Budget lower-hemicontinuity**; **unique maximizer from strict concavity**.
 
-**The equilibria** (each built end-to-end on the machinery above)
-- **Utility-maximizing households** (`optimizing_economy_equilibrium`): a strictly
-  concave utility induces unique, continuous, budget-feasible demand, and a clearing
-  price exists at which the optimal allocation satisfies every market.
-- **General preferences** (`general_preferences_equilibrium`): the same, for **any**
-  continuous strictly-concave utility, not just the quadratic case.
-- **Interest-free asset market** (`interest_free_asset_market_equilibrium`): a
-  competitive equilibrium for an overlapping-payoff asset market with **no risk-free
-  asset**: state-contingent (equity/partnership-like) claims, not fixed-interest debt.
-- **Incomplete markets / Radner** (`incomplete_markets_equilibrium_exists`): existence
-  witnessed with strictly incomplete asset span (one asset, two states); the payoff
-  needs full *column* rank, never spanning.
-- **Multi-period / intertemporal** (`intertemporal_equilibrium_exists`): an
-  Arrow–Debreu date-event equilibrium exists over a finite horizon. The equilibrium
-  **date-event prices are the discount factors**: time value of money arises as an
-  *endogenous shadow price*, with no interest rate, bond, or risk-free asset in the
-  primitives.
-- **Positive time value from impatience** (`positive_time_value_from_impatience`):
-  a one-agent, two-date log-utility economy whose unique competitive equilibrium has
-  **discount factor exactly `β ∈ (0,1)`**: future consumption is strictly discounted,
-  and the discount factor is the equilibrium price ratio `p₁/p₀ = β`, with no interest rate.
-- **Non-uniqueness** (`equilibrium_not_unique`): an explicit continuous excess demand
-  satisfying Walras' law exactly that clears at **two distinct prices**: the
-  economically-relevant content of Sonnenschein–Mantel–Debreu, witnessed with a
-  non-degenerate (non-autarky) excess demand.
-- **Sequential (Radner) trading** (`radner_implements_arrow_debreu`): with Arrow
-  securities, the sequential asset-trading budget set *equals* the Arrow–Debreu
-  date-event budget set, so the intertemporal equilibrium is implementable by
-  one-period asset trading, with no complete date-0 contingent market.
-- **Production** (`production_equilibrium_exists`): adding constant-returns
-  (zero-profit) firms, a clearing price still exists and consumer excess demand is met
-  by production in every market.
+**Small checks with one consumer.** These are warm-up results. None has many households, and some say less than their names do.
+- **One consumer** (`optimizing_economy_equilibrium`): with quadratic utility and a cap on each good, some price has a best affordable
+  bundle that uses no more of any good than there is.
+- **Any strictly concave utility** (`general_preferences_equilibrium`): the same for one consumer with any continuous, strictly concave utility.
+- **One holder of assets** (`interest_free_asset_market_equilibrium`): the same for claims when no claim is a mix of others. A claim
+  without risk isn't ruled out.
+- **One asset, two states** (`incomplete_markets_equilibrium_exists`): a price and a holding that meet the budget. The statement doesn't say
+  that the holding is best. Incomplete markets with many households are Stage 386.
+- **Several dates** (`intertemporal_equilibrium_exists`): prices by date and event, and a plan that meets the budget and uses no more than there
+  is. The statement doesn't say that the plan is best.
+- **Impatience** (`positive_time_value_from_impatience`): with log utility, and a price `β` below one for the later good, eating one unit at
+  each date is best. The price is given, and nothing is said about other prices.
+- **Two clearing prices** (`equilibrium_not_unique`): some continuous excess demand obeys Walras' law and clears at two prices. It is not
+  built from households.
+- **Trading date by date** (`radner_implements_arrow_debreu`): with one claim for each state, both ways of trading allow the same bundles.
+- **Production** (`production_equilibrium_exists`): for given demand and supply functions that are continuous and balance in value, some
+  price has demand at most supply in every market. Firms and households are not derived there.
 
-The construction uses **no numeraire interest rate**. The classical objection
-that valuation, discounting, and equilibrium require an interest-rate benchmark
-does not hold for this class.
+None of these uses an interest rate. They are too small to settle whether prices need one in general.
 
 ## Scope and research frontier
 

@@ -1,0 +1,4 @@
+'CompleteLoopBorrowSmall.open_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopBorrowSmall.fixed_limit_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopBorrowSmall.small_limits_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteLoopBorrowSmall.large_limit_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

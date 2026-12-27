@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,048 modules and 22,068 audited declarations. Capstones
+manifest holds 2,085 modules and 22,708 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -30,12 +30,13 @@ Added in v2.37:
 - One outcome or many (`CompleteLoopOutcomes`): when neither side carries the vote, one economy has an
   equilibrium for every split of the levy between claims and wages, though people differ. When compute
   is short, one path of compute gives one outcome, if households start in proportion and financing
-  never closes. **OPEN**: two answers in the vote on new compute, one outcome when people differ with
-  the split fixed, and nodes where financing closes.
+  never closes. **OPEN**: two answers in the vote on new compute, and one outcome when people differ with
+  the split fixed (`CoreOneWhenUnlike` below has two cases). Nodes where financing closes are covered after v2.37,
+  on the same path of compute (`CoreShortAndShut` below).
 - The rule on idle compute can't be dropped (`CompleteLoopHoursNoRule.no_rule_NEGATIVE`): one economy
-  has an equilibrium with the rule. Without it there is none in which investment is paid from the rent
-  and compute keeps its floor, and none at all when there is no floor. Whether that can happen at
-  yearly numbers is **OPEN**.
+  has an equilibrium with the rule (`rule_restores`). Without it there is none in which investment is paid
+  from the rent and compute keeps its floor, and none at all when there is no floor. Whether that can happen
+  at yearly numbers is **OPEN**.
 - The older parts: 25 files beside the older capstones and Stages 1785 to 2040, each with a note
   `docs/stages/OLDER_*.md`. `CoreJointTuple`, `CoreMargins`, `CoreFirms` and `CoreAtTheEdges` read the
   older capstones' objects from the core. The rest answer gaps of single stages, in full or in part, by
@@ -43,7 +44,7 @@ Added in v2.37:
   `docs/OLDER_GAPS.csv` lists all 411 gaps: 69 settled, 179 in part with what is missing, 11 joined by later
   stages, and 152 that need data, law or a judgement.
 
-Added after v2.37, on main and not yet in a release. Eleven files read more from the core's equilibrium with no
+Added after v2.37, on main and not yet in a release. Twelve files read more from the core's equilibrium with no
 last date. One of them joins named stocks, growth and families. The rest stand alone.
 
 - **Named stocks of capital** (`CoreSectors.sector_loop`): sectors use each other's goods, each has its own
@@ -55,9 +56,45 @@ last date. One of them joins named stocks, growth and families. The rest stand a
 - **A shock that damages one stock** (`CoreHits.hit_loop`): a shock may damage one stock of capital and leave
   the others whole. It is mended the same date, out of that date's output, everybody who holds claims shares the
   cost, and the vote on the split says how much falls on work. Damage is a bounded part of output. A stock that
-  is lost and not rebuilt, and holding one stock alone at its own price, stay **OPEN**.
-- **Growth** (`CoreGrowth.growing_loop`): skill and families grow at given steady rates, and capital passes
-  every bound. Growth too fast for people's patience breaks it.
+  is lost and not rebuilt stays **OPEN**.
+- **What a claim on one sector's stock is worth** (`CorePartPrices.parts_best`): if the holders of a stock bear
+  their own stock's damage alone, claims on the stocks need unlike prices. For people alike in proportion there is
+  one price for each, the parts of a claim on the whole cost one unit together, the stock that is hit less is
+  dearer, and nobody gains by holding the parts unlike. One unit for every part is not a price
+  (`one_price_NEGATIVE`). Nobody trades in the end. Trade between people who differ stays **OPEN**.
+- **What an old claim costs where nothing new can be built** (`CorePriceWhenShut.market`): where financing is shut, goods
+  can't be turned into claims. If old claims may be traded there, one costs one unit or more. It costs more where people
+  would hold more than wear leaves them, and a price above one tomorrow is part of the price today. For people alike in
+  proportion there is one price, and nobody trades in the end. At a price of one everybody wants more
+  (`one_when_shut_NEGATIVE`). A price below one needs capital that can't be turned back into goods. The market for claims below has it.
+- **The economy forgets its first capital, and not its rule** (`CoreForgetsStart`): take two copies of one economy that
+  differ in first capital only, with people alike in proportion, one split and one path of compute. The one that starts
+  richer stays at least as rich and eats at least as much at every node, through shocks and closures (`order_kept`). In a
+  certain future with financing open both gaps go to zero (`start_forgotten`). With real risk the gaps of all dates add up
+  to at most a named number under the odds at which claims are priced (`gaps_add_up`). Under the true chances this is
+  **OPEN**. Two unlike splits keep capital apart for good, by at least a named amount (`split_remembered_NEGATIVE`). And with
+  one start there is one outcome, now also when financing may shut (`one_outcome_with_closures`).
+- **Groups that plan together** (`CoreGroupsPlan`): people alike in proportion, real risk and closures. A group may pool all it has and
+  lend, give and insure among its members. At the market's numbers no such plan puts every member ahead (`group_no_gain`). Everybody
+  together counts what saving does to output, the levy and pay. If the levy's split is `α / (α + ω)`, so that claims and wages bear the same
+  part of their income, no joint plan of saving puts everybody ahead (`all_no_gain`). At any other split one does (`all_gain_NEGATIVE`), and the
+  ballot does not find the even split, since nobody's income moves with it (`split_ballot_flat`). This is about saving only: a plan that told
+  firms how much compute to use would do better, because the levy is taken before compute is paid (`less_compute_NEGATIVE`).
+  Two people of unlike patience do gain by passing goods between them (`unlike_gain_NEGATIVE`). A group that plans its votes
+  over many dates, or that moves prices, is **OPEN**.
+- **Firms that enter, leave and fail** (`CoreFirmLives.firm_loop`): each sector has many firms, and they come
+  and go. One equilibrium serves every history of firms with the same damage to the sectors, because returns to
+  scale are constant and all firms that are there use one best technique. A firm fails when a shock damages it
+  or when it loses its skill, and named people pay for the loss. That is not bankruptcy, since there is no debt.
+  With a fixed cost each firm makes a loss (`fixed_cost_NEGATIVE`). A least size limits how many firms fit
+  (`least_size_NEGATIVE`). A better technique kept to one firm lets its profit pass any bound (`better_firm_NEGATIVE`).
+- **The rule on idle compute at yearly numbers** (`CoreIdleYearly.split_votes_slow_wear`): when compute is
+  scarce at the start, loses a fifth a year and financing is never shut, the vote that moves hours has an
+  equilibrium with no last date and no rule on the use of compute. The older condition needed about a third a
+  year. A start with too much compute, and years when financing is shut, stay **OPEN**.
+- **Growth** (`CoreGrowth.growing_loop`): skill and families may grow at given steady rates. When either
+  does, capital passes every bound (`capital_passes`). Where growth is too fast for people's patience, what a plan is worth
+  no longer settles, so the existence proof doesn't work there (`too_fast_NEGATIVE`).
 - **Goods that differ** (`CoreGoods.goods_loop`): households may want different baskets.
 - **Births and deaths inside families** (`CoreFamilies.families_loop`): claims pass inside the family at death.
   With no heirs, once financing has been closed for one date fewer than a life lasts, nobody holds any claim
@@ -73,17 +110,66 @@ last date. One of them joins named stocks, growth and families. The rest stand a
 - **Labour, ballots and voting rules by place and date** (`CoreByPlace.by_place`): how much each household works, the
   limits of the ballot on the split and the voting rule may follow what has happened. The core's own files carry
   these data now. Nobody chooses them. Somebody who owns nothing and has no work at the first date can't be
-  in the economy at that date (`CoreByPlace.no_work_yet_NEGATIVE`), but can join later with work.
+  in the economy at that date (`CoreByPlace.no_work_yet_NEGATIVE`), but can join later with work
+  (`CoreNewcomers.births_loop`).
 - **A lot on the split** (`CompleteLoopLot`): under unanimity, a draw made once before the first date can pick the
   split of the levy, with the same bounds for every draw.
 
-Rules that people choose, and who ends up owning, also after v2.37. Twelve files
+Which starts last, what counts as good backing, and one link to two other repositories, also after v2.37. Fourteen files read from the core. A fifteenth is a word for word copy from
+the formula repository, and 138 of the audited declarations on main are its own, small examples among them.
+
+- **Which starts can last** (`CoreStartsThatLast.lasts_iff`): an exact test on the first claims, capital, compute capacity, money and costs. From a
+  start that passes, the loop can go on for ever whatever comes from a given list of shocks. From one that fails, nobody can rescue it (`no_rescue`). How
+  large the first capital is does not matter, as long as there is some. What decides is that everybody has work or claims, and that the levy can pay
+  the institution. From every start that passes there is also a vote equilibrium that lasts, when owners who never work are
+  impatient enough.
+- **One link between three repositories** (`CoreThreeRepos.three_agree`): the core, the viability library and the formula
+  `S(t+1) = T(S(t), Γ(S(t)))` agree on which starts last, and the core's vote equilibrium is such a path. The two kernels are not one by
+  definition (`kernels_differ_NEGATIVE`). Whether an equilibrium exists whose decisions read only the state of the loop is **OPEN**.
+- **A rule on what counts as good backing** (`CoreBackingRule.backing_iff`): the rule names the capital that new claims may be issued against, reads
+  what it loses, and is revised. With room for the losses, the loop lasts in a band above zero exactly when the dates in a row with nothing
+  recognised have a bound. A rule that strikes a kind off for good after one bad loss breaks it (`one_strike_NEGATIVE`). What a rule stops
+  financing it never sees again (`lock_out`). The losses are given, and the rule is not voted on.
+- **A rule that reads output can leave no equilibrium** (`CoreSharpRule.sharp_rule_NEGATIVE`): whoever expects to be shut out tomorrow saves more
+  today, so the rule is wrong either way. The example has three dates and starts far below a steady state. A low enough standard is safe. A gate that
+  opens in part or by chance is **OPEN**.
+- **Ownership as separate rights** (`CoreSeparateRights.rights_apart`): income, votes and who bears the levy may each come from a table of its own, and the loop
+  still lasts. So the existence proof doesn't need votes to follow claims. Two owners with the same claims owe unlike parts of the levy at the
+  first date, by who holds the votes (`votes_only`). The right to sell is used: a less patient owner sells in every such equilibrium with a certain future
+  (`sale_used_NEGATIVE`). Trade in votes is **OPEN**.
+- **Capital that starts in the wrong sectors** (`CoreWrongSectors.wrong_loop`): a wrong start costs a part of the first date's output, and from the second date on
+  every sector has its best stock, because the core turns capital back into goods one for one. People who hold unlike parts of the stocks, and
+  capital that can't be turned back, stay **OPEN**.
+- **A market for claims, when capital can't be turned back into goods** (`CoreClaimsForever.claims_market`): in the core a claim is always worth one unit where financing is
+  open, because old capital can be eaten. Here it only wears down and is added to, and old claims are traded at one price at every node, also where financing is
+  shut. An equilibrium exists with no last date, with shocks, votes and people who differ. Every use of output is named. What a claim costs is what it brings next
+  (`CoreClaimsPrice.save_eq`). It costs more than one where little capital meets shut financing (`dear_when_shut`), with an owner and a worker at yearly numbers and a very poor start. It
+  can't cost one everywhere when first capital is large and some owner is not too patient (`price_one_NEGATIVE`). When financing is always open, a price of one everywhere
+  gives the core back (`core_is_one`). By how much prices leave one, one outcome, and votes that count their effect on prices are **OPEN**.
+- **One outcome when compute is short and financing is shut** (`CoreShortAndShut.one_outcome_short_shut`): people in proportion, one split of the levy and one
+  path of compute. Compute may be short and financing may shut, a bounded number of times in a row. Two outcomes in one band of capital are then the
+  same. In the yearly example short and shut meet at the first node only. Whether the vote settles the path of compute is **OPEN**.
+- **One outcome when people differ** (`CoreOneWhenUnlike.one_outcome_owners_workers`): owners in proportion among themselves, and workers who start with
+  nothing and are impatient enough. With real risk, one split of the levy and one path of compute, there is at most one outcome in a band of capital,
+  and the workers never save. How impatient has no formula, and in the example their patience may be far below any yearly number. `exactly_one` shows that it exists, for one owner who also works and compute that is never short.
+  In a certain future the same holds for any division of claims, among the outcomes in which everybody holds claims at every date
+  (`one_outcome_any_division`). Whether people who differ can have two outcomes is **OPEN**.
+- **A plan that later voters open again** (`CoreBrokenPromise.promise_broken_NEGATIVE`): people vote once on a promise about who will bear the levy. When the vote is
+  carried by owners who never work, every promise that puts more than the least on claims is overturned as soon as they vote on it again.
+  A later vote changes one date and takes later returns as given.
+
+Rules that people choose, and who ends up owning, also after v2.37. Twenty-eight files
 read from the core with no last date. Each has its limits in its header.
 
 - **The voting rule** (`CompleteLoopConstitution.charter_stands`): people make one choice, once, before the first
   date, from a finite list of `m` rules. If the first vote needs at least `1 - 1/m` to carry, some rule on the list is beaten by
-  no other. That bound on votes is Greenberg's and Nakamura's (1979). Changing the rule at a later
-  date is **not covered**.
+  no other. That bound on votes is Greenberg's and Nakamura's (1979). A vote held again
+  at a later date is **not covered**.
+- **A change that comes later** (`CompleteLoopRulePath.one_change_stands`): people vote once, in advance, on a dated change of the voting rule or the
+  ballot, and everybody foresees it. Both plans have an outcome and every household's worth is a finite number. The plan is kept: nobody can reopen the
+  vote. If people vote at each date instead, the choices can go round in a circle for some given worths. Whether the core itself brings such worths is **OPEN**.
+- **Sharing the risk of wages** (`CompleteLoopPool`): households pool a part of their wages, and vote once on how much. It moves parts of one wage
+  bill, so a fall in all wages can't be pooled away. Whether each would join by choice is **OPEN**.
 - **The levy, the reserve and hours** (`CompleteLoopHoursVoteLasting`, `CompleteLoopAmendSizeHours`,
   `CompleteLoopConstitutionHours`): the vote on the levy moves hours, also with jumps in cost that last, and the
   size of the levy and the reserve can be voted on. Voters who look at one date only always cut the reserve.
@@ -107,6 +193,25 @@ read from the core with no last date. Each has its limits in its header.
   incomes and rules are the core's own. Lenders lose what is written off. **PARTIAL**: the parts
   of wages are set low enough that nobody can overpay on any history, so a loan that could be paid over time may still be partly written off. To
   pay until the debt is gone and then stop is **OPEN**, and so are chosen hours. That interest stops is a rule from outside.
+  After the last payment an economy starts that meets the core's conditions and has an equilibrium with no last date (`CompleteLoopPathVote.new_start`).
+- **A vote on the way out of debt** (`CompleteLoopPathVote.path_votes`): people choose once between paths that differ in what is pledged and how long wages
+  are paid. With two paths one half is enough. One lender with most of the claims can decide alone.
+- **A limit on loans** (`CompleteLoopBorrowLimit`): the core is the case of limit zero. Who owes, owes claims, so the lender shares good and bad years. If no household ever holds fewer than
+  a fixed number of claims, the core's equilibrium stays one for every limit. Loans don't help a household that never works and owns nothing, when returns keep growing.
+- **Somebody borrows** (`CompleteLoopLoansUsed`): an equilibrium with no last date in which a worker owes at every date, in closed form, for a class of economies with no shocks.
+- **Small loans in every economy of the core** (`CompleteLoopBorrowForever.small_limit_loop`): when each limit is a small enough part of what a household
+  can earn, there is an equilibrium with no last date, with shocks and votes. How small depends on the economy and is not computed. While financing is shut the limits wear down as
+  capital does. A loan is a loan of claims and not one with a fixed interest. Limits that are not small are **OPEN**.
+- **Back to the core** (`CompleteLoopBorrowZero.back_to_core`): as small limits go to zero, equilibria with loans in one band have a part that converges, date by date
+  and history by history, to an equilibrium in which nobody may owe.
+- **Loans with a fixed interest, as a comparison** (`CompleteLoopFixedLoan`): the core has none. In every equilibrium of the core in its band there is an interest at which nobody
+  wants to lend, when nobody may owe (`priced_core`). People alike in proportion don't use such a loan even when they may. Without shocks it is the same as a loan in claims at the
+  return on capital, so somebody can owe at a fixed interest (`fixed_witness`, about 4% a year). Loans here are always safe, so nothing is missed.
+- **The same with real shocks, votes and no last date** (`CompleteLoopFixedForever.fixed_small_limits`): when each limit on what is due is a small enough part of what a household can earn, there
+  is an equilibrium with a price for the loans after every history. How small is not computed.
+- **Somebody owes, again and again** (`CompleteLoopFixedUsed.somebody_owes`): two households work, may both owe, and differ in patience. Then in every such equilibrium somebody owes within a
+  number of dates after every history, while financing stays open. A yearly example has patience `0.96` and `0.94` and a levy that moves by chance (`owes_witness`). With limits at zero nobody owes
+  (`no_limit_NEGATIVE`). When all have the same patience it is **OPEN**.
 
 ## Where we stood before the core (stages up to 1784)
 
@@ -172,7 +277,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,048 Lean modules and 22,068 audited results, each resting
+- **Scale.** Main has 2,085 Lean modules and 22,708 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always

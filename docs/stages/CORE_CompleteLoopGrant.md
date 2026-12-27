@@ -43,8 +43,8 @@ is added to output, and the goods balance names the same uses.
 ## What this says
 
 A grant puts a floor under what people use. It puts one under what they own only when the
-thing granted can't be sold. `right_floor` and `grant_eaten_NEGATIVE` hold in the same
-equilibrium: the goods and the plans are the same, and the right to sell is the difference.
+thing granted can't be sold. `right_floor` is arithmetic on the income of one node.
+`grant_eaten_NEGATIVE` is about an equilibrium. No theorem here puts the two in the same one.
 
 ## Limits
 

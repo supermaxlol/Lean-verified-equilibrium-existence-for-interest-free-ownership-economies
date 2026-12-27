@@ -20,9 +20,10 @@ they are. This is how `hours_loop` reads a vote on the split.
   when no size on the menu is smaller. It is enough that the holders of claims can carry
   a vote together. Nobody needs labour.
 - `size_hours_equilibrium`: from primitives, the loop with no last date in which people vote
-  on who pays, on investment and on the size of the levy, and hours move with each. The
-  tight levy stands, and the sizes that beat it are exactly those that shut
-  financing after a quiet date.
+  on who pays and on investment, and hours move with each. At each node every smaller size
+  beats the levy in force, and no other size does. Those smaller sizes are exactly the ones
+  that shut financing after a quiet date. So the tight levy stands only on a ballot that
+  leaves them out.
 - `size_hours_witness`: yearly numbers. At the first date the sizes that win are those below
   100 units, 1% of output.
 

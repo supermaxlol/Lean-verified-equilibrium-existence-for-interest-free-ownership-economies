@@ -1,0 +1,8 @@
+'CoreBrokenPromise.gain_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBrokenPromise.idle_owns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBrokenPromise.open_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBrokenPromise.promised_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBrokenPromise.promise_broken_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBrokenPromise.idleV_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBrokenPromise.twoSplits_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBrokenPromise.promise_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
