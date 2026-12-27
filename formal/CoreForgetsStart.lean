@@ -50,7 +50,8 @@ So in the long run the total does not depend on where it started. The rule and t
 ## Limits, each OPEN
 
 - Real risk under the true chances. The pricing odds and the true chances can disagree on what happens for sure.
-- One outcome when people differ.
+- One outcome when people differ: `CoreOneWhenUnlike` proves two cases, owners with impatient workers, and a certain future in which nobody
+  runs out of claims. The rest is open.
 - Two answers to the vote on new compute, and two paths of compute from two starts.
 - The long-run part of a less patient household that works, with real risk.
 - `gaps_add_up` and `start_forgotten` with closures. The order holds there, and the sum is not shown.
