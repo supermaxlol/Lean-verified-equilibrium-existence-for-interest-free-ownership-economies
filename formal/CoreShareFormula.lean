@@ -30,6 +30,7 @@ So a lock on the rule is not a law of rising concentration. What the lock does i
 ## Limits
 
 - Everybody holds claims at every date **by hypothesis**. When somebody runs out of claims the formula does not apply.
+- The setting is `Givens`: nothing from claims' earnings goes to compute (`topUp` is zero), the return falls fast enough with capital (`falls`, `fast`), and capital starts and stays in a band.
 - No risk, no closures, one patience and one curvature. When patience differs, claims go to the most patient (`CompleteLoopLongShare`), whatever the rule.
 - `h` comes out of the outcome. How a rule moves `h` is **OPEN** here. `CompleteLoopAmendShare.vote_decides_share` has an example on two dates.
 -/
@@ -182,6 +183,7 @@ theorem grow_alike (i j : I) (n : IHist Unit) : eatN W c z a j (ich n ()) * eatN
   have h2 := congrArg (fun x : ℝ => x ^ (-W.σ i)⁻¹) key
   rwa [Real.rpow_rpow_inv (mul_pos (hcp _ _) (hcp _ _)).le (by linarith), Real.rpow_rpow_inv (mul_pos (hcp _ _) (hcp _ _)).le (by linarith)] at h2
 
+omit [W.Plain] in
 /-- **Everybody eats a fixed part of all meals (PROVED).** -/
 theorem meals_fixed (j : I) (t : ℕ) : eatN W c z a j (at' t) / ∑ i, eatN W c z a i (at' t) = eatN W c z a j (at' 0) / ∑ i, eatN W c z a i (at' 0) := by
   have hcp : ∀ j n, 0 < eatN W c z a j n := fun j n => h.votes.pos j n

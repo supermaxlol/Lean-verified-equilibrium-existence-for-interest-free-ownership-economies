@@ -23,7 +23,8 @@ goes. Here the clause is written apart from the rule.
 ## NEGATIVE
 
 - `no_neutral_clause_NEGATIVE`: no clause is open for two groups that have no member in common. When the weights don't move, whoever is decisive once is decisive for ever.
-  So where two groups always disagree, every clause locks one of them out, or the first rule stays for ever.
+  So where two groups always disagree, at each division of claims at most one of the two can carry a change.
+  If the weights don't move with claims, it is the same one for ever.
 
 ## Limits
 
