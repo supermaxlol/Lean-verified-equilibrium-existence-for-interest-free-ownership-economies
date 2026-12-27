@@ -2190,7 +2190,7 @@ theorem come_back_often_return_bound [W.Plain]
   obtain ⟨hts, ht1⟩ := Nat.find_spec hex
   have ht0 : a j (at' t) = 0 := by
     rcases eq_or_lt_of_le hts with hst | hst
-    · rw [← hst]; exact hs0
+    · exact hst ▸ hs0
     · have hmin := Nat.find_min' hex (m := t - 1)
       have hnot : ¬ (s ≤ t - 1 ∧ 0 < a j (at' (t - 1 + 1))) := by
         intro hcon
