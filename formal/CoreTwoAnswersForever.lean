@@ -45,6 +45,7 @@ them in it.
 - **The outcomes differ in the first vote only.** After it the workers hold no claims, and the vote goes one way. Whether a vote can go two ways again and again is **OPEN**.
 - What people eat is not compared. On two dates everybody eats less where the rent is spent (`CoreTwoAnswers`).
 - Voters take capital and returns as given, as everywhere in the core (`yInv`).
+- Compute doesn't wear out, and everybody works.
 - No levy and no risk. The split of the levy is fixed, since it says nothing.
 - `Town.more` asks that more capital makes more at the first level of compute. `MktReg` alone does not say so.
 -/
@@ -958,12 +959,14 @@ claims each, the economy has two vote equilibria, with one vote for each person 
 - in the first, nothing is spent on new compute at the first date;
 - in the second, the whole rent of compute is, and **less capital is carried to the second date**.
 
+`c` is the floor on compute that `VoteEq` takes. It is the same in both outcomes and no higher than the first compute, so it forces no spending.
+
 In both the three workers never save, and from the second date on they vote for all of the rent to go to compute, up to what the next date asks for.
 
 The order of the choices is `b0`, then `ξ`, then `U`. `U` may depend on `ξ`, and `ξ` on `b`. `b0` is some number above zero, and it can be far below any yearly number.
 No size is given for `U`, for `ξ` or for the gap in capital. What people eat is not compared. The two outcomes differ in the first vote, and later votes are the same. -/
 theorem two_answers_for_ever_NEGATIVE (T : Town D e) : ∃ b0, 0 < b0 ∧ b0 < 1 ∧ ∀ b, 0 < b → b ≤ b0 → ∃ ξ > 0, ∃ U : ℝ, ∀ u, U ≤ u →
-    0 < u ∧ 2 * (ξ / u) < 1 ∧ ∃ (c : ℝ) (z z' : Plan (IHist Unit)) (a a' : Fin 4 → IHist Unit → ℝ), 0 < c ∧
+    0 < u ∧ 2 * (ξ / u) < 1 ∧ ∃ (c : ℝ) (z z' : Plan (IHist Unit)) (a a' : Fin 4 → IHist Unit → ℝ), 0 < c ∧ c ≤ capTot D.P ∧
       (ecoW D b u (ξ / u)).VoteEq c z a ∧ (ecoW D b u (ξ / u)).VoteEq c z' a' ∧
       inv (ecoW D b u (ξ / u)) c z 0 = 0 ∧ inv (ecoW D b u (ξ / u)) c z' 0 = D.prod.rn (capTot D.P) D.P.K0 ∧ 0 < D.prod.rn (capTot D.P) D.P.K0 ∧
       capK (ecoW D b u (ξ / u)) c z' 1 < capK (ecoW D b u (ξ / u)) c z 1 ∧
@@ -1113,7 +1116,7 @@ theorem two_answers_for_ever_NEGATIVE (T : Town D e) : ∃ b0, 0 < b0 ∧ b0 < 1
     have d7 := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos hy
       (show y0 ≤ (lineW D b u (ξ / u) (some 3)).r cT z' (at' 0) * (ξ / u * D.P.K0) + y0 by linarith) hσ) hξ0.le
     linarith
-  refine ⟨hu, by linarith, cT, z, z', a, a', r.cT_pos,
+  refine ⟨hu, by linarith, cT, z, z', a, a', r.cT_pos, r.cT_le,
     votes_of_line r (Or.inl ⟨sA 1 (Or.inl rfl), sA 2 (Or.inr rfl)⟩) (Or.inr e1),
     votes_of_line r' (Or.inr e2) (Or.inl ⟨sB 1 (Or.inl rfl), sB 2 (Or.inr rfl)⟩), I0, I1,
     (H.rn_pos_iff hC hK0).2 T.short, ?_, fun t => ⟨T.later_all hb hb1 hu hx hx2 r n3 t, T.later_all hb hb1 hu hx hx2 r' n6 t⟩,
@@ -1235,8 +1238,8 @@ theorem town_yearly : Town townD (1 - CompleteLoopJoins.theta townP) := by
             _ ≤ _ := Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
         linarith }
 
-/-- **Two outcomes at yearly numbers, with no last date (PROVED).** The technology and the owner's patience are yearly. The workers' patience is some number `b`
-above zero, and it can be far below any yearly number. The cost of compute is some number `u`, and it can be far above the core's usual one. -/
+/-- **Two outcomes with the yearly technology and a yearly owner, with no last date (PROVED, non-vacuity).** The technology, the owner's patience and the curvatures are yearly. The rest is not: the workers'
+patience is some number `b` above zero, which can be far below any yearly number, and the cost of compute is some number `u`, which can be far above the core's usual one. -/
 theorem two_answers_yearly_witness : ∃ b ξ u : ℝ, 0 < b ∧ b < 1 ∧ 0 < ξ ∧ 0 < u ∧ 2 * (ξ / u) < 1 ∧
     ∃ (c : ℝ) (z z' : Plan (IHist Unit)) (a a' : Fin 4 → IHist Unit → ℝ), 0 < c ∧
       (ecoW townD b u (ξ / u)).VoteEq c z a ∧ (ecoW townD b u (ξ / u)).VoteEq c z' a' ∧
@@ -1244,7 +1247,7 @@ theorem two_answers_yearly_witness : ∃ b ξ u : ℝ, 0 < b ∧ b < 1 ∧ 0 < �
       capK (ecoW townD b u (ξ / u)) c z' 1 < capK (ecoW townD b u (ξ / u)) c z 1 := by
   obtain ⟨b, h1, h2, h3⟩ := two_answers_for_ever_NEGATIVE town_yearly
   obtain ⟨ξ, h4, U, h5⟩ := h3 b h1 le_rfl
-  obtain ⟨h6, h7, c, z, z', a, a', h8, h9, h10, h11, h12, h13, h14, -, -⟩ := h5 U le_rfl
+  obtain ⟨h6, h7, c, z, z', a, a', h8, -, h9, h10, h11, h12, h13, h14, -, -⟩ := h5 U le_rfl
   exact ⟨b, ξ, U, h1, h2, h4, h6, h7, c, z, z', a, a', h8, h9, h10, h11, h12 ▸ h13, h14⟩
 
 end Example

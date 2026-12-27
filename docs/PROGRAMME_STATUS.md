@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,086 modules and 22,748 audited declarations. Capstones
+manifest holds 2,088 modules and 22,824 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -30,8 +30,8 @@ Added in v2.37:
 - One outcome or many (`CompleteLoopOutcomes`): when neither side carries the vote, one economy has an
   equilibrium for every split of the levy between claims and wages, though people differ. When compute
   is short, one path of compute gives one outcome, if households start in proportion and financing
-  never closes. **OPEN**: two answers in the vote on new compute with no last date (`CoreTwoAnswers` below has two on two dates), and one outcome when people differ with
-  the split fixed (`CoreOneWhenUnlike` below has two cases). Nodes where financing closes are covered after v2.37,
+  never closes. The vote on that path can have two answers, with no last date too (`CoreTwoAnswersForever` below). **OPEN**: when it has only one, and one outcome when people
+  differ, with the split and the path of compute the same (`CoreOneWhenUnlike` below has two cases). Nodes where financing closes are covered after v2.37,
   on the same path of compute (`CoreShortAndShut` below).
 - The rule on idle compute can't be dropped (`CompleteLoopHoursNoRule.no_rule_NEGATIVE`): one economy
   has an equilibrium with the rule (`rule_restores`). Without it there is none in which investment is paid
@@ -115,7 +115,7 @@ last date. One of them joins named stocks, growth and families. The rest stand a
 - **A lot on the split** (`CompleteLoopLot`): under unanimity, a draw made once before the first date can pick the
   split of the levy, with the same bounds for every draw.
 
-Which starts last, what counts as good backing, and one link to two other repositories, also after v2.37. Fifteen files read from the core. A sixteenth is a word for word copy from
+Which starts last, what counts as good backing, and one link to two other repositories, also after v2.37. Seventeen files read from the core. One more is a word for word copy from
 the formula repository, and 138 of the audited declarations on main are its own, small examples among them.
 
 - **Which starts can last** (`CoreStartsThatLast.lasts_iff`): an exact test on the first claims, capital, compute capacity, money and costs. From a
@@ -151,7 +151,11 @@ the formula repository, and 138 of the audited declarations on main are its own,
   same. In the yearly example short and shut meet at the first node only. The vote need not settle the path of compute (next point).
 - **The vote on new compute can end in two ways** (`CoreTwoAnswers.two_answers_NEGATIVE`): one owner and two workers, two dates. The workers decide and the owner pays
   for nearly all of it. In one outcome nothing is invested. In the other all the rent of compute is, and everybody eats less, at both dates. The numbers are not
-  yearly: the workers are very impatient. Whether it survives with no last date is **OPEN**.
+  yearly: the workers are very impatient.
+- **So it can with no last date** (`CoreTwoAnswersForever.two_answers_for_ever_NEGATIVE`): four people with one vote each. In one outcome nothing is spent on new compute at the
+  first date. In the other all the rent of compute is, and less capital is carried on. It holds when new compute is dear enough and the workers' first claims are small in
+  proportion, and the core's yearly technology with a yearly owner meets the givens. The workers' patience is some number above zero, not a yearly one. The outcomes differ in the first vote only.
+  What people eat is not compared.
 - **One outcome when people differ** (`CoreOneWhenUnlike.one_outcome_owners_workers`): owners in proportion among themselves, and workers who start with
   nothing and are impatient enough. With real risk, one split of the levy and one path of compute, there is at most one outcome in a band of capital,
   and the workers never save. How impatient has no formula, and in the example their patience may be far below any yearly number. `exactly_one` shows that it exists, for one owner who also works and compute that is never short.
@@ -280,7 +284,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,086 Lean modules and 22,748 audited results, each resting
+- **Scale.** Main has 2,088 Lean modules and 22,824 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
