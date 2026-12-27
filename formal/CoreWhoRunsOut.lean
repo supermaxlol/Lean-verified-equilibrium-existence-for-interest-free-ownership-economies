@@ -203,6 +203,17 @@ second outcome with differing savers.
   meeting it, and whether meeting it gives a comeback outcome,
   are OPEN. The pay and return are the outcome's own; nothing is
   received from nowhere.
+- `come_back_often_pay_bound`: the comeback bound read on pay. At
+  the comeback dates of `come_back_often_return_bound`, patience
+  times the return into the comeback date is below the pay ratio
+  there to the less patient's curvature: at the out date it eats at
+  least its pay (return and claims coming in not negative, nothing
+  carried out; `Givens.ret_le`, `CoreReads.ain_nonneg`), and at the
+  comeback date it eats below its pay. So a comeback at a return at
+  least one over its patience needs its pay to rise into the
+  comeback date, again and again. Necessary, not sufficient;
+  whether capital in the band can keep doing that is OPEN, for the
+  reason in `band_capital_comeback_NEGATIVE` below.
 - `impatient_condition_witness`: the impatience condition can
   hold as a condition on its own quantities: patience `1 / 2`,
   return top `9 / 8`, lowest pay `10`, highest pay `11`, curvature
@@ -230,6 +241,22 @@ second outcome with differing savers.
   link from capital to the return are all absent. That absence is the
   point: a stays-out proof in an outcome must use one of those, and
   the alternating return is what such a proof has to rule out.
+- `band_capital_comeback_NEGATIVE`: band capital does not by itself
+  rule the comeback bound out. The paths of `stays_out_NEGATIVE`
+  with the accounts filled in: the more patient holds `3` always,
+  the less patient `1 / 3` at even dates and nothing at odd dates,
+  capital the sum, in the band from `3` to `10 / 3`, clearing at
+  every date, both budgets at every date after the first, both
+  margin conditions, pay and return positive and bounded, and the
+  comeback bound met at every odd date. The low return into a
+  comeback date follows low capital and the high return follows
+  high capital, the opposite way from `Pair.ret_falls`, and the
+  more patient's pay moves the opposite way from
+  `Pair.more_made`. Those compare two outcomes at one date with the
+  same split and compute path, not two dates of one outcome. The
+  cross-date link from capital to return and pay, through
+  `all_ret` and `Falls`, is the exact missing step; paths meeting
+  the equations, not an outcome.
 - Dropping unlike patience, or the floor, or the top, breaks the who
   theorem the ways already shown: `equal_patience_witness_unlike_curvature`,
   `drift_witness_unlike_curvature` and the proportion counterexamples
@@ -278,8 +305,14 @@ second outcome with differing savers.
   that it stays out in an outcome, and by `stays_out_NEGATIVE` that
   cannot follow from the margin equations and bounds alone. A
   comeback again and again must meet the return bound of
-  `come_back_often_return_bound` at comeback dates that never stop
-  coming; whether capital in the band can keep meeting it is OPEN.
+  `come_back_often_return_bound` and the pay bound of
+  `come_back_often_pay_bound` at comeback dates that never stop
+  coming. Band capital with clearing, both budgets and both
+  margins can meet the bound again and again
+  (`band_capital_comeback_NEGATIVE`), with the return moving the
+  wrong way against capital; whether capital in the band, tied to
+  the return and the pay by production across dates, can keep
+  meeting it in an outcome is OPEN.
 - That an outcome in the band exists at all, with unlike patience, is
   not shown here, as in `CoreUnlikeCurvature`. The counterexample
   paths show the margin hypotheses are not empty; they are not an
@@ -308,8 +341,19 @@ second outcome with differing savers.
   `impatient_out_stays_out` the shape is decided once it is out
   at one date: it stays out. Without that condition it is not. By `come_back_eats_below_pay` a comeback
   needs the return into the comeback date held down against the
-  eating ratio there; whether capital in the band can keep doing
-  that, again and again, is the exact point left. With stays out in
+  eating ratio there, and by `come_back_often_pay_bound` against
+  the pay ratio there. Whether capital in the band can keep doing
+  that, again and again, is the exact point left, and it is now
+  narrowed to one step: `band_capital_comeback_NEGATIVE` meets the
+  bound again and again with capital in a band, clearing, both
+  budgets and both margins, so deciding it needs the cross-date
+  link from capital to the return and the pay through production
+  (`all_ret`, `Falls`), which `Pair.ret_falls` and
+  `Pair.more_made` give only between two outcomes at one date with
+  the same split and compute path. A construction must instead
+  keep capital high at the out dates, so the return into the
+  comeback date is low and the pay there is high, again and again,
+  inside one outcome. With stays out in
   both outcomes, one outcome from that date on is now proved at
   the price of capital agreeing when the staying out starts, and
   the more patient doing some of the work (`tail_one_outcome`),
@@ -2222,6 +2266,212 @@ theorem impatient_condition_witness :
   rw [hpow]
   norm_num
 
+/-- **Coming back again and again needs the pay to jump against the
+return, again and again (PROVED).** The comeback dates of
+`come_back_often_return_bound`, with the eating ratio replaced by the
+pay ratio. At the out date `t` the less patient carries nothing out,
+so what it eats there is at least its pay there: the return on the
+claims coming in is not negative (`Givens.ret_le`, with
+`VoteBase.δ_lt_one`), the claims coming in are not negative
+(`CoreReads.ain_nonneg`), and nothing is taken off for claims carried
+out. At the comeback date `t + 1` it eats below its pay there, by
+`come_back_often_return_bound`. So the eating ratio there is below
+the pay ratio there, and its patience times the return into `t + 1`
+is below the pay ratio to its curvature. In particular, at a comeback
+date where the return is at least one over its patience, its pay
+must rise into the comeback date. The pay is the outcome's own, paid
+for by the wage in the band (`Givens.wage_in`, `Givens.pay_bounds`,
+labour share positive); the return is the outcome's own; nothing is
+received from nowhere. This is necessary, not sufficient. Whether
+capital in the band, tied to the return and the pay by production,
+can keep making the pay jump this way, again and again, is OPEN:
+`band_capital_comeback_NEGATIVE` shows the band, clearing, both
+budgets and both margin conditions together do not rule it out, so a
+proof either way must use the link from capital to the return and
+the pay across dates, which no theorem here yet gives. -/
+theorem come_back_often_pay_bound [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (h : Out W c z a m0 M cT)
+    (hk : ∀ n, W.kap n = 1) {i j : I} (hβ : W.P.β j < W.P.β i)
+    (hℓj : 0 < W.ℓ j)
+    (hback : ∀ T, ∃ t, T ≤ t ∧ 0 < a j (at' t)) (T : ℕ) :
+    ∃ t, T ≤ t ∧ a j (at' t) = 0 ∧ 0 < a j (at' (t + 1))
+      ∧ eatN W c z a j (at' (t + 1)) < W.y c z j (at' (t + 1))
+      ∧ W.P.β j * W.r c z (at' (t + 1))
+        ≤ (eatN W c z a j (at' (t + 1)) / eatN W c z a j (at' t)) ^ W.σ j
+      ∧ W.P.β j * W.r c z (at' (t + 1))
+        < (W.y c z j (at' (t + 1)) / W.y c z j (at' t)) ^ W.σ j := by
+  obtain ⟨t, htT, ht0, ht1, heats, hbound⟩ :=
+    come_back_often_return_bound G h hk hβ hℓj hback T
+  have hy : ∀ n, 0 < W.y c z j n := by
+    intro n
+    rw [VInf.Plain.y]
+    exact mul_pos hℓj (G.pay_bounds.1.trans_le (G.wage_in h n).1)
+  have hr : 0 ≤ W.r c z (at' t) := by
+    have h1 := (G.ret_le h (at' t)).1
+    linarith [G.base.δ_lt_one]
+  have hain : 0 ≤ ain (W.house c) j (a j) (at' t) :=
+    CoreReads.ain_nonneg G.base (fun m => (h.votes.limits j m).1) _
+  have hge : W.y c z j (at' t) ≤ eatN W c z a j (at' t) := by
+    show W.y c z j (at' t)
+      ≤ W.r c z (at' t) * ain (W.house c) j (a j) (at' t)
+        + W.y c z j (at' t) - a j (at' t)
+    rw [ht0]
+    have := mul_nonneg hr hain
+    linarith
+  have hσ : 0 < W.σ j := by linarith [G.base.σ_gt_one j]
+  have hratio : eatN W c z a j (at' (t + 1)) / eatN W c z a j (at' t)
+      < W.y c z j (at' (t + 1)) / W.y c z j (at' t) :=
+    ((div_lt_div_right (h.votes.pos j _)).2 heats).trans_le
+      (div_le_div_of_nonneg_left (hy _).le (hy _) hge)
+  have hpow : (eatN W c z a j (at' (t + 1)) / eatN W c z a j (at' t)) ^ W.σ j
+      < (W.y c z j (at' (t + 1)) / W.y c z j (at' t)) ^ W.σ j :=
+    Real.rpow_lt_rpow
+      (div_pos (h.votes.pos j _) (h.votes.pos j _)).le hratio hσ
+  exact ⟨t, htT, ht0, ht1, heats, hbound, hbound.trans_lt hpow⟩
+
+/-- **Band capital, clearing, both budgets and both margins do not
+rule out meeting the comeback bound again and again (NEGATIVE, for
+those conditions).** The paths of `stays_out_NEGATIVE`, with the
+missing accounts filled in at the sequence level. The more patient
+holds `3` at every date; the less patient holds `1 / 3` at even dates
+and nothing at odd dates; capital is the sum, `10 / 3` at even dates
+and `3` at odd dates, in the band from `3` to `10 / 3`, so clearing
+holds at every date. The more patient's pay is `525 / 128` at even
+dates and `1` at odd dates, the less patient's pay is fixed at
+`13 / 3`, both positive and bounded, and both budgets hold at every
+date after the first, at the alternating returns `81 / 128` and `2`.
+Both margin conditions hold as in `stays_out_NEGATIVE`, and at every
+odd date the less patient is out, holds claims at the next date,
+eats below its pay there, and meets the comeback return bound of
+`come_back_often_return_bound` there. So capital staying in a band,
+clearing, both budgets, both margins and bounded pay and return,
+together, can meet the bound again and again. What is still absent
+is the link from capital to the return and the pay: here the low
+return `81 / 128` into a comeback date follows the low capital `3`,
+and the high return `2` follows the high capital `10 / 3`, the
+opposite way from `Pair.ret_falls`, and the more patient's pay is
+high after low capital and low after high capital, the opposite way
+from `Pair.more_made`. Those two theorems compare two outcomes at
+one date with the same split and the same path of compute; they do
+not compare two dates of one outcome, where the split, the compute
+and the investment differ. That cross-date link, from `all_ret` and
+`Falls`, is the exact step still missing: whether it rules the
+comeback shape out, or an outcome in the band meets the bound again
+and again with capital high at the out dates, is OPEN. These are
+paths meeting the stated equations, not an outcome of the core, and
+no outcome is claimed from them. -/
+theorem band_capital_comeback_NEGATIVE :
+    ∃ ci cj ai aj K r yi yj : ℕ → ℝ, ∃ βi βj σ : ℝ,
+      0 < βj ∧ βj < βi ∧ βi < 1 ∧ 1 < σ ∧
+      (∀ t, 0 < r t ∧ r t ≤ 2) ∧
+      (∀ t, 0 < yi t ∧ yi t ≤ 525 / 128) ∧ (∀ t, yj t = 13 / 3) ∧
+      (∀ t, 3 ≤ ci t ∧ ci t ≤ 4) ∧ (∀ t, 4 ≤ cj t ∧ cj t ≤ 5) ∧
+      (∀ t, ai t = 3) ∧ (∀ t, 0 ≤ aj t) ∧
+      (∀ t, K t = ai t + aj t) ∧ (∀ t, 3 ≤ K t ∧ K t ≤ 10 / 3) ∧
+      (∀ t, ci t ^ (-σ) = βi * r (t + 1) * ci (t + 1) ^ (-σ)) ∧
+      (∀ t, βj * r (t + 1) * cj (t + 1) ^ (-σ) ≤ cj t ^ (-σ)) ∧
+      (∀ t, 0 < aj t → cj t ^ (-σ) = βj * r (t + 1) * cj (t + 1) ^ (-σ)) ∧
+      (∀ t, ci (t + 1) = yi (t + 1) + r (t + 1) * ai t - ai (t + 1)) ∧
+      (∀ t, cj (t + 1) = yj (t + 1) + r (t + 1) * aj t - aj (t + 1)) ∧
+      (∀ t, Even t → K t = 10 / 3 ∧ r (t + 1) = 2) ∧
+      (∀ t, ¬ Even t → K t = 3 ∧ r (t + 1) = 81 / 128) ∧
+      ∀ T, ∃ t, T ≤ t ∧ aj t = 0 ∧ 0 < aj (t + 1)
+        ∧ cj (t + 1) < yj (t + 1)
+        ∧ βj * r (t + 1) ≤ (cj (t + 1) / cj t) ^ σ := by
+  have he : ∀ x : ℝ, 0 < x → x ^ (-(2 : ℝ)) = 1 / (x * x) := fun x hx => by
+    rw [show (-(2 : ℝ)) = -((2 : ℕ) : ℝ) by norm_num,
+      Real.rpow_neg hx.le, Real.rpow_natCast, pow_two, one_div]
+  have hodd : ∀ t : ℕ, Even t → ¬ Even (t + 1) := by
+    intro t ht
+    rw [Nat.even_add_one]
+    exact not_not_intro ht
+  have heven : ∀ t : ℕ, ¬ Even t → Even (t + 1) := by
+    intro t ht
+    rw [Nat.even_add_one]
+    exact ht
+  refine ⟨fun t => if Even t then 3 else 4,
+    fun t => if Even t then 4 else 5,
+    fun _ => 3,
+    fun t => if Even t then 1 / 3 else 0,
+    fun t => if Even t then 10 / 3 else 3,
+    fun t => if Even t then 81 / 128 else 2,
+    fun t => if Even t then 525 / 128 else 1,
+    fun _ => 13 / 3,
+    8 / 9, 25 / 32, 2,
+    by norm_num, by norm_num, by norm_num, by norm_num,
+    fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
+    fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
+    fun _ => rfl,
+    fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
+    fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
+    fun _ => rfl,
+    fun t => by by_cases ht : Even t <;> simp [ht],
+    fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
+    fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
+    ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro t
+    by_cases ht : Even t
+    · simp only [ht, hodd t ht, ite_true, ite_false]
+      rw [he 3 (by norm_num), he 4 (by norm_num)]
+      norm_num
+    · simp only [ht, heven t ht, ite_true, ite_false]
+      rw [he 4 (by norm_num), he 3 (by norm_num)]
+      norm_num
+  · intro t
+    by_cases ht : Even t
+    · simp only [ht, hodd t ht, ite_true, ite_false]
+      rw [he 4 (by norm_num), he 5 (by norm_num)]
+      norm_num
+    · simp only [ht, heven t ht, ite_true, ite_false]
+      rw [he 5 (by norm_num), he 4 (by norm_num)]
+      norm_num
+  · intro t ht0
+    by_cases ht : Even t
+    · simp only [ht, hodd t ht, ite_true, ite_false]
+      rw [he 4 (by norm_num), he 5 (by norm_num)]
+      norm_num
+    · simp only [ht, ite_false] at ht0
+      exact absurd ht0 (lt_irrefl 0)
+  · intro t
+    by_cases ht : Even t
+    · simp only [ht, hodd t ht, ite_true, ite_false]
+      norm_num
+    · simp only [ht, heven t ht, ite_true, ite_false]
+      norm_num
+  · intro t
+    by_cases ht : Even t
+    · simp only [ht, hodd t ht, ite_true, ite_false]
+      norm_num
+    · simp only [ht, heven t ht, ite_true, ite_false]
+      norm_num
+  · intro t ht
+    simp only [ht, hodd t ht, ite_true, ite_false]
+    exact ⟨rfl, rfl⟩
+  · intro t ht
+    simp only [ht, heven t ht, ite_true, ite_false]
+    exact ⟨rfl, rfl⟩
+  · intro T
+    refine ⟨2 * T + 1, by omega, ?_, ?_, ?_, ?_⟩
+    · have ht : ¬ Even (2 * T + 1) := by
+        rintro ⟨k, hk⟩
+        omega
+      simp [ht]
+    · have ht : Even (2 * T + 1 + 1) := ⟨T + 1, by ring⟩
+      simp [ht]
+    · have ht : Even (2 * T + 1 + 1) := ⟨T + 1, by ring⟩
+      simp only [ht, ite_true]
+      norm_num
+    · have ht : ¬ Even (2 * T + 1) := by
+        rintro ⟨k, hk⟩
+        omega
+      have ht1 : Even (2 * T + 1 + 1) := ⟨T + 1, by ring⟩
+      simp only [ht, ht1, ite_true, ite_false]
+      have hpow : ((4 : ℝ) / 5) ^ (2 : ℝ) = 16 / 25 := by
+        rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+        norm_num
+      rw [hpow]
+      norm_num
+
 
 end CoreWhoRunsOut
 
@@ -2256,3 +2506,5 @@ end CoreWhoRunsOut
 #print axioms CoreWhoRunsOut.pair_impatient_agree_or_gap_close
 #print axioms CoreWhoRunsOut.come_back_often_return_bound
 #print axioms CoreWhoRunsOut.impatient_condition_witness
+#print axioms CoreWhoRunsOut.come_back_often_pay_bound
+#print axioms CoreWhoRunsOut.band_capital_comeback_NEGATIVE
