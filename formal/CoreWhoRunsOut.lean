@@ -161,6 +161,32 @@ second outcome with differing savers.
   least one outcome, or stays out in both with capital
   arbitrarily close again and again.
 
+- `impatient_out_stays_out`: too impatient to come back. In an
+  outcome in the band, a household doing some of the work whose
+  patience times the highest return in the band times (highest
+  pay over lowest pay) to its curvature is below one, and which
+  holds no claims at date `T`, holds none at any date from `T`
+  on. The rival plan is the splice, its own plan up to `T` and
+  nothing after, which eats what it eats up to `T` and its pay
+  after, no claims coming into `T + 1`; `carried_loss` prices
+  what it carries after `T` at the worth of pay, as in
+  `never_saves`, whose starting-claims condition the splice does
+  not need. Financing open and being the less patient are not
+  needed for this step. The band pays for the pay bounds and the
+  return top (`Givens.impatient`); pay alone pays for eating
+  after `T`. `pair_impatient_tail_one_outcome` and
+  `pair_impatient_agree_or_gap_close` join it to
+  `tail_one_outcome` and `tail_agree_or_gap_positive_close`:
+  with the less patient meeting the condition and out at `T` in
+  both outcomes, staying out is derived in both, and the tails
+  then agree exactly if capital agrees at `T`, or agree exactly
+  from a later meeting date or keep a positive capital gap
+  arbitrarily small again and again. Capital agreement is still
+  assumed in the first and undecided in the second, so both are
+  PARTIAL. Dropping the condition, coming back occurs at the
+  margin level (`stays_out_NEGATIVE`); an outcome-level example
+  without it is still open.
+
 ## NEGATIVE
 
 - `stays_out_NEGATIVE`: infinitely often cannot be upgraded to stays
@@ -250,7 +276,9 @@ second outcome with differing savers.
   at the margin level (`stays_out_witness`, `stays_out_NEGATIVE`),
   so deciding it needs the return tied to capital in the band, or
   the vote, or clearing beyond `somebody_holds`, none of which the
-  margin equations carry. By `come_back_eats_below_pay` a comeback
+  margin equations carry. Under the impatience condition of
+  `impatient_out_stays_out` the shape is decided once it is out
+  at one date: it stays out. Without that condition it is not. By `come_back_eats_below_pay` a comeback
   needs the return into the comeback date held down against the
   eating ratio there; whether capital in the band can keep doing
   that, again and again, is the exact point left. With stays out in
@@ -1744,6 +1772,351 @@ theorem gap_close_not_exact_NEGATIVE :
       mul_le_mul_of_nonneg_left h1
         (sq_nonneg (1 + 1 / ((t : ℝ) + 1 + 1)))]
 
+/-- **Too impatient to come back (PROVED).** A certain future, an
+outcome in the band, a household doing some of the work whose
+patience times the highest return in the band times (highest pay
+over lowest pay) to its curvature is below one. If it holds no
+claims at date `T`, it holds no claims at any date from `T` on.
+This is `CoreOneWhenUnlike.Givens.impatient` for the condition,
+then the spliced plan: the household's own plan up to `T`, nothing
+after. Before and at `T` the spliced plan eats what the household
+eats; after `T` it eats its pay, because no claims come into
+`T + 1` (it held none at `T`) and it carries none after. The
+difference between the two plans is what it carries after `T`, and
+`CoreOneWhenUnlike.carried_loss` prices that difference at the
+worth of pay, exactly as in `CoreOneWhenUnlike.never_saves`,
+except the rival plan is the splice and not never saving. That is
+why no starting claims are asked for: `never_saves` needs
+`W.x0 j = 0` because its rival eats pay from the first date, and
+out at `T` does not give that; the splice eats pay only after
+`T`, where out at `T` pays for it. Financing open is not needed
+for this step, and neither is being the less patient of two: the
+condition alone, against the band, keeps it out. The floor and
+top on pay and the top on the return are paid for by the band
+(`Givens.wage_in`, `Givens.ret_le`, through `Givens.impatient`);
+the eating after `T` is paid for by pay alone, no claims coming
+in. Nothing is received from nowhere. Dropping the condition,
+coming back occurs at the margin level (`stays_out_NEGATIVE`:
+patience `25 / 32`, returns up to `2`, fixed pay, so patience
+times the highest return is above one there, and it is out and
+back again and again); those are paths meeting the margin
+equations, not an outcome, and an outcome-level example without
+the condition is still open. The condition is not empty:
+`Givens.workers_never_save` is the same condition with no
+starting claims, where the household is out at every date. -/
+theorem impatient_out_stays_out [W.Plain] (G : Givens W lbar k m0 M cT e)
+    (h : Out W c z a m0 M cT) {j : I} (hℓj : 0 < W.ℓ j)
+    (hβ : W.P.β j * ((W.prod.α + W.prod.γ) * W.prod.top M / m0 + 1)
+      * (W.prod.ω * W.prod.top M
+        / ((W.prod.ω - (1 - W.tlo) * lbar) * W.prod.Y cT m0)) ^ W.σ j < 1)
+    {T : ℕ} (houtT : a j (at' T) = 0) :
+    ∀ t, T ≤ t → a j (at' t) = 0 := by
+  obtain ⟨hy, ε, hε, hh⟩ := Givens.impatient (c := c) (z := z)
+    G.base G.ok hℓj G.pay_bounds.1 G.pay_bounds.2 (fun n => by
+      rw [VInf.Plain.y]
+      exact ⟨mul_le_mul_of_nonneg_left (G.wage_in h n).1 hℓj.le,
+        mul_le_mul_of_nonneg_left (G.wage_in h n).2 hℓj.le⟩)
+    (G.ret_le h) hβ
+  -- the spliced plan `g`: the household's own plan up to `T`,
+  -- nothing after; `f` is what it carries after `T`
+  set g : IHist Unit → ℝ := fun n => if n.1 ≤ T then a j n else 0
+    with hg_def
+  set f : IHist Unit → ℝ := fun n => if T < n.1 then a j n else 0
+    with hf_def
+  have hg_at : ∀ t, g (at' t) = if t ≤ T then a j (at' t) else 0 :=
+    fun t => rfl
+  have hf_at : ∀ t, f (at' t) = if T < t then a j (at' t) else 0 :=
+    fun t => rfl
+  have hf_nonneg : ∀ n, 0 ≤ f n := fun n => by
+    show 0 ≤ if T < n.1 then a j n else 0
+    split_ifs
+    · exact (h.votes.limits j n).1
+    · exact le_rfl
+  have hcN : ∀ (q : IHist Unit → ℝ) t,
+      cN (W.house c) (W.r c z) (W.y c z) j q (at' t)
+        = W.r c z (at' t) * ain (W.house c) j q (at' t)
+          + W.y c z j (at' t) - q (at' t) := fun q t => rfl
+  have hinn0 : inn f (at' 0) = 0 := by
+    rw [show at' 0 = (⟨0, fun _ => ()⟩ : IHist Unit) from rfl]
+    unfold inn ipar
+    simp
+  have hinn_succ : ∀ s, inn f (at' (s + 1)) = f (at' s) := fun s => by
+    rw [← CompleteLoopLongShare.at_succ, inn_ich]
+  -- claims coming into the spliced plan: the household's own up
+  -- to `T`, none after, paid for by holding none at `T`
+  have hain_g_le : ∀ t, t ≤ T →
+      ain (W.house c) j g (at' t) = ain (W.house c) j (a j) (at' t) := by
+    intro t ht
+    cases t with
+    | zero =>
+      rw [CompleteLoopLongShare.ain_zero,
+        CompleteLoopLongShare.ain_zero]
+    | succ s =>
+      rw [CompleteLoopLongShare.ain_succ,
+        CompleteLoopLongShare.ain_succ, hg_at s, if_pos (by omega)]
+  have hain_g_gt : ∀ t, T < t → ain (W.house c) j g (at' t) = 0 := by
+    intro t ht
+    obtain ⟨s, rfl⟩ : ∃ s, t = s + 1 := ⟨t - 1, by omega⟩
+    rw [CompleteLoopLongShare.ain_succ, hg_at s]
+    by_cases hs : s = T
+    · subst hs
+      rw [if_pos le_rfl]
+      exact houtT
+    · rw [if_neg (by omega)]
+  -- so the splice eats what the household eats up to `T`, and
+  -- its pay after `T`
+  have hcNg_le : ∀ t, t ≤ T →
+      cN (W.house c) (W.r c z) (W.y c z) j g (at' t)
+        = cN (W.house c) (W.r c z) (W.y c z) j (a j) (at' t) := by
+    intro t ht
+    rw [hcN, hcN, hain_g_le t ht, hg_at t, if_pos ht]
+  have hcNg_gt : ∀ t, T < t →
+      cN (W.house c) (W.r c z) (W.y c z) j g (at' t)
+        = W.y c z j (at' t) := by
+    intro t ht
+    rw [hcN, hain_g_gt t ht, hg_at t, if_neg (not_le.2 ht)]
+    ring
+  have hdiff : ∀ t,
+      cN (W.house c) (W.r c z) (W.y c z) j (a j) (at' t)
+        - cN (W.house c) (W.r c z) (W.y c z) j g (at' t)
+        = W.r c z (at' t) * inn f (at' t) - f (at' t) := by
+    intro t
+    have hain_diff : ain (W.house c) j (a j) (at' t)
+        - ain (W.house c) j g (at' t) = inn f (at' t) := by
+      cases t with
+      | zero =>
+        rw [CompleteLoopLongShare.ain_zero,
+          CompleteLoopLongShare.ain_zero, hinn0]
+        ring
+      | succ s =>
+        rw [CompleteLoopLongShare.ain_succ,
+          CompleteLoopLongShare.ain_succ, hinn_succ, hg_at s, hf_at s]
+        by_cases hs : s ≤ T
+        · rw [if_pos hs, if_neg (not_lt.2 hs)]
+          ring
+        · rw [if_neg hs, if_pos (not_le.1 hs)]
+          ring
+    have hag : a j (at' t) - g (at' t) = f (at' t) := by
+      rw [hg_at t, hf_at t]
+      by_cases ht : t ≤ T
+      · rw [if_pos ht, if_neg (not_lt.2 ht)]
+        ring
+      · rw [if_neg ht, if_pos (not_le.1 ht)]
+        ring
+    rw [hcN, hcN]
+    have e : (W.r c z (at' t) * ain (W.house c) j (a j) (at' t)
+          + W.y c z j (at' t) - a j (at' t))
+        - (W.r c z (at' t) * ain (W.house c) j g (at' t)
+          + W.y c z j (at' t) - g (at' t))
+        = W.r c z (at' t)
+            * (ain (W.house c) j (a j) (at' t)
+              - ain (W.house c) j g (at' t))
+          - (a j (at' t) - g (at' t)) := by ring
+    rw [e, hain_diff, hag]
+  have hzero_le : ∀ t, t ≤ T →
+      W.r c z (at' t) * inn f (at' t) - f (at' t) = 0 := by
+    intro t ht
+    rw [hf_at t, if_neg (not_lt.2 ht)]
+    cases t with
+    | zero => rw [hinn0]; ring
+    | succ s =>
+      rw [hinn_succ, hf_at s, if_neg (by omega : ¬ T < s)]
+      ring
+  -- the splice keeps the limits and eats a positive amount, so
+  -- the household's best plan is compared against it
+  have hl : Limits (W.house c) j g := by
+    intro n
+    rw [CompleteLoopLongShare.at_eq n]
+    rcases le_or_lt n.1 T with ht | ht
+    · rw [hg_at n.1, if_pos ht, hain_g_le n.1 ht]
+      exact h.votes.limits j _
+    · rw [hg_at n.1, if_neg (not_le.2 ht), hain_g_gt n.1 ht]
+      exact ⟨le_rfl, fun _ => by simp⟩
+  have hgpos : ∀ n, 0 < cN (W.house c) (W.r c z) (W.y c z) j g n := by
+    intro n
+    rw [CompleteLoopLongShare.at_eq n]
+    rcases le_or_lt n.1 T with ht | ht
+    · rw [hcNg_le n.1 ht]
+      exact h.votes.pos j _
+    · rw [hcNg_gt n.1 ht]
+      exact hy _
+  have hσ : 0 < W.σ j := by linarith [G.base.σ_gt_one j]
+  have hσ1 : W.σ j ≠ 1 := by linarith [G.base.σ_gt_one j]
+  have hπ : ∀ n, 0 < odds W j n := fun n =>
+    mul_pos (pow_pos (G.base.reg.β_pos j) _) (G.ok.pr_pos n)
+  have hval : ∀ q, (∀ m, 0 < cN (W.house c) (W.r c z) (W.y c z) j q m)
+      → ∀ N, valN (W.at c z (W.y c z)) 0 j q N
+        = dsum N fun m => odds W j m
+          * crraUtility (W.σ j)
+            (cN (W.house c) (W.r c z) (W.y c z) j q m) :=
+    fun q hq N => dsum_congr fun m _ => by
+      show odds W j m * crraE (W.σ j)
+          (cN (W.house c) (W.r c z) (W.y c z) j q m) = _
+      rw [crraE_eq (hq m)]
+  -- carrying claims after `T` loses, by `carried_loss` at the
+  -- worth of pay, as in `saving_loses`
+  have hsave : ∀ N, valN (W.at c z (W.y c z)) 0 j (a j) (N + 1)
+      + ε * dsum N (fun n => odds W j n * f n)
+      ≤ valN (W.at c z (W.y c z)) 0 j g (N + 1) := by
+    intro N
+    have key := carried_loss
+      (g := fun n => odds W j n * W.y c z j n ^ (-W.σ j))
+      (R := W.r c z) (w := odds W j) hf_nonneg hh N
+    have h1 : 0 ≤ dat N fun n =>
+        odds W j n * W.y c z j n ^ (-W.σ j) * f n :=
+      sum_nonneg fun v _ => mul_nonneg
+        (mul_nonneg (hπ _).le (Real.rpow_nonneg (hy _).le _))
+        (hf_nonneg _)
+    have h2 : dsum (N + 1) (fun m => odds W j m
+          * crraUtility (W.σ j)
+            (cN (W.house c) (W.r c z) (W.y c z) j (a j) m))
+        ≤ dsum (N + 1) (fun m => odds W j m
+            * crraUtility (W.σ j)
+              (cN (W.house c) (W.r c z) (W.y c z) j g m))
+          + dsum (N + 1) (fun n => odds W j n
+              * W.y c z j n ^ (-W.σ j)
+              * (W.r c z n * inn f n - f n)) := by
+      unfold dsum
+      rw [← sum_add_distrib]
+      refine sum_le_sum fun t _ => ?_
+      rw [← sum_add_distrib]
+      refine sum_le_sum fun v _ => ?_
+      set n : IHist Unit := ⟨t, v⟩
+      dsimp only
+      have hsg := (crra_supergradient_general hσ hσ1 (hgpos n)).2
+        _ (h.votes.pos j n)
+      have hcoef : (cN (W.house c) (W.r c z) (W.y c z) j g n)
+            ^ (-W.σ j)
+          * (cN (W.house c) (W.r c z) (W.y c z) j (a j) n
+            - cN (W.house c) (W.r c z) (W.y c z) j g n)
+          ≤ W.y c z j n ^ (-W.σ j)
+            * (W.r c z n * inn f n - f n) := by
+        rcases le_or_lt n.1 T with ht | ht
+        · have e1 := hcNg_le n.1 ht
+          rw [← CompleteLoopLongShare.at_eq n] at e1
+          have e2 := hzero_le n.1 ht
+          rw [← CompleteLoopLongShare.at_eq n] at e2
+          rw [show cN (W.house c) (W.r c z) (W.y c z) j (a j) n
+              - cN (W.house c) (W.r c z) (W.y c z) j g n = 0 by
+            linarith [e1], mul_zero, e2, mul_zero]
+        · have e1 := hcNg_gt n.1 ht
+          rw [← CompleteLoopLongShare.at_eq n] at e1
+          have e2 := hdiff n.1
+          rw [← CompleteLoopLongShare.at_eq n] at e2
+          rw [e1, ← e2]
+      have h3 := mul_le_mul_of_nonneg_left hsg (hπ n).le
+      have h4 := mul_le_mul_of_nonneg_left hcoef (hπ n).le
+      rw [mul_add] at h3
+      refine h3.trans ?_
+      exact add_le_add_left
+        (h4.trans (le_of_eq (by ring))) _
+    rw [hval (a j) (h.votes.pos j), hval g hgpos]
+    linarith
+  intro t htT
+  rcases eq_or_lt_of_le htT with rfl | htT
+  · exact houtT
+  · by_contra hne
+    have ha : 0 < a j (at' t) :=
+      lt_of_le_of_ne (h.votes.limits j _).1 (Ne.symm hne)
+    have hg0 : 0 < ε * (odds W j (at' t) * a j (at' t)) := by
+      have := mul_pos hε (mul_pos (hπ _) ha)
+      linarith
+    obtain ⟨N, h1, h2⟩ := ((h.votes.best j g hl hgpos
+      (ε * (odds W j (at' t) * a j (at' t)) / 2)
+      (by linarith)).and (eventually_gt_atTop (t + 1))).exists
+    obtain ⟨S, rfl⟩ : ∃ S, N = S + 1 := ⟨N - 1, by omega⟩
+    have hdsum_ge : odds W j (at' t) * a j (at' t)
+        ≤ dsum S (fun n => odds W j n * f n) := by
+      have hle := single_le_sum
+        (f := fun s => odds W j (at' s) * f (at' s))
+        (fun s _ => mul_nonneg (hπ _).le (hf_nonneg _))
+        (mem_range.2 (by omega : t < S))
+      rw [hf_at t, if_pos htT] at hle
+      have hd : dsum S (fun n => odds W j n * f n)
+          = ∑ s ∈ range S, odds W j (at' s) * f (at' s) :=
+        CompleteLoopLongShare.dsum_line S _
+      rw [hd]
+      exact hle
+    have h3 := mul_le_mul_of_nonneg_left hdsum_ge hε.le
+    have h4 := hsave S
+    linarith
+
+/-- **Two outcomes, the impatient household out at one date in
+both, agree from then on if capital agrees at that date
+(PARTIAL).** Two households of unlike patience, both doing some
+of the work, financing open, two outcomes in one band with the
+same split and the same path of compute. The less patient meets
+the condition of `impatient_out_stays_out`, and holds no claims
+at date `T` in either outcome. Then it stays out from `T` on in
+both outcomes, derived and not assumed, and if the capital
+carried out of date `T` agrees in both, capital, both
+households' claims and, after `T`, what each eats agree from
+`T` on, by `tail_one_outcome`. The capital agreement at `T` is
+still assumed, not proved, so this is PARTIAL: two outcomes
+themselves are neither given nor ruled out, and the comeback
+shape without the condition, and exact capital agreement in the
+stays-out shape, remain open. No two outcomes are claimed from
+paths that only meet the margin equations. -/
+theorem pair_impatient_tail_one_outcome [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (hk : ∀ n, W.kap n = 1)
+    {i j : I} (h2 : ∀ m, m = i ∨ m = j)
+    (hβ : W.P.β j < W.P.β i) (hℓi : 0 < W.ℓ i) (hℓj : 0 < W.ℓ j)
+    (hβcond : W.P.β j
+      * ((W.prod.α + W.prod.γ) * W.prod.top M / m0 + 1)
+      * (W.prod.ω * W.prod.top M
+        / ((W.prod.ω - (1 - W.tlo) * lbar) * W.prod.Y cT m0))
+        ^ W.σ j < 1)
+    (h : Pair W c z a z' a' m0 M cT) {T : ℕ}
+    (houtT : a j (at' T) = 0) (houtT' : a' j (at' T) = 0)
+    (hcap : z (at' T) 0 = z' (at' T) 0) :
+    (∀ t, T ≤ t → z (at' t) 0 = z' (at' t) 0)
+      ∧ (∀ t, T ≤ t → a i (at' t) = a' i (at' t))
+      ∧ (∀ t, T ≤ t → a j (at' t) = a' j (at' t))
+      ∧ ∀ t, T < t →
+        eatN W c z a i (at' t) = eatN W c z' a' i (at' t)
+        ∧ eatN W c z a j (at' t) = eatN W c z' a' j (at' t) :=
+  tail_one_outcome G hk h2 hβ hℓi h
+    (impatient_out_stays_out G h.one hℓj hβcond houtT)
+    (impatient_out_stays_out G h.two hℓj hβcond houtT') hcap
+
+/-- **Two outcomes, the impatient household out at one date in
+both: exact agreement from some date on, or a positive capital
+gap arbitrarily small again and again (PARTIAL).** As
+`pair_impatient_tail_one_outcome`, but capital agreement at `T`
+is not assumed. Staying out from `T` on in both outcomes is
+derived by `impatient_out_stays_out`, and then
+`tail_agree_or_gap_positive_close` gives the two shapes: the
+capitals meet at some date from `T` on and the outcomes agree
+exactly from then on, or the capital gap is positive at every
+date from `T` on and arbitrarily small at dates that never stop
+coming. Which shape occurs is not decided, so this is PARTIAL:
+exact capital agreement, the comeback shape without the
+condition, and two outcomes themselves remain open. -/
+theorem pair_impatient_agree_or_gap_close [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (hk : ∀ n, W.kap n = 1)
+    {i j : I} (h2 : ∀ m, m = i ∨ m = j)
+    (hβ : W.P.β j < W.P.β i) (hℓi : 0 < W.ℓ i) (hℓj : 0 < W.ℓ j)
+    (hβcond : W.P.β j
+      * ((W.prod.α + W.prod.γ) * W.prod.top M / m0 + 1)
+      * (W.prod.ω * W.prod.top M
+        / ((W.prod.ω - (1 - W.tlo) * lbar) * W.prod.Y cT m0))
+        ^ W.σ j < 1)
+    (h : Pair W c z a z' a' m0 M cT) {T : ℕ}
+    (houtT : a j (at' T) = 0) (houtT' : a' j (at' T) = 0) :
+    (∃ S, T ≤ S
+      ∧ (∀ t, S ≤ t → z (at' t) 0 = z' (at' t) 0)
+      ∧ (∀ t, S ≤ t → a i (at' t) = a' i (at' t))
+      ∧ (∀ t, S ≤ t → a j (at' t) = a' j (at' t))
+      ∧ ∀ t, S < t →
+        eatN W c z a i (at' t) = eatN W c z' a' i (at' t)
+        ∧ eatN W c z a j (at' t) = eatN W c z' a' j (at' t))
+    ∨ ((∀ t, T ≤ t → z (at' t) 0 ≠ z' (at' t) 0)
+      ∧ ∀ ε > 0, ∀ T₀, ∃ t, T₀ ≤ t
+        ∧ |z (at' t) 0 - z' (at' t) 0| < ε) :=
+  tail_agree_or_gap_positive_close G hk h2 hβ hℓi h
+    (impatient_out_stays_out G h.one hℓj hβcond houtT)
+    (impatient_out_stays_out G h.two hℓj hβcond houtT')
+
 end CoreWhoRunsOut
 
 #print axioms CoreWhoRunsOut.weighted_step_le
@@ -1772,3 +2145,6 @@ end CoreWhoRunsOut
 #print axioms CoreWhoRunsOut.tail_agree_or_gap_positive_close
 #print axioms CoreWhoRunsOut.pair_comeback_or_close
 #print axioms CoreWhoRunsOut.gap_close_not_exact_NEGATIVE
+#print axioms CoreWhoRunsOut.impatient_out_stays_out
+#print axioms CoreWhoRunsOut.pair_impatient_tail_one_outcome
+#print axioms CoreWhoRunsOut.pair_impatient_agree_or_gap_close
