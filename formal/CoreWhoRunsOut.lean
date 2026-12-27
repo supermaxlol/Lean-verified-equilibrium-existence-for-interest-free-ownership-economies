@@ -2026,9 +2026,8 @@ theorem impatient_out_stays_out [W.Plain] (G : Givens W lbar k m0 M cT e)
   · by_contra hne
     have ha : 0 < a j (at' t) :=
       lt_of_le_of_ne (h.votes.limits j _).1 (Ne.symm hne)
-    have hg0 : 0 < ε * (odds W j (at' t) * a j (at' t)) := by
-      have := mul_pos hε (mul_pos (hπ _) ha)
-      linarith
+    have hg0 : 0 < ε * (odds W j (at' t) * a j (at' t)) :=
+      mul_pos hε (mul_pos (hπ (at' t)) ha)
     obtain ⟨N, h1, h2⟩ := ((h.votes.best j g hl hgpos
       (ε * (odds W j (at' t) * a j (at' t)) / 2)
       (by linarith)).and (eventually_gt_atTop (t + 1))).exists
