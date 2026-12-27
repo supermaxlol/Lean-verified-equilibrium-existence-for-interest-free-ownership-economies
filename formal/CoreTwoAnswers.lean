@@ -32,7 +32,7 @@ date is lower, and a worker who eats less values an addition to it more. So the 
 
 ## Limits
 
-- **Two dates.** Whether two outcomes survive with no last date is **OPEN**.
+- **Two dates.** `CoreTwoAnswersForever` has two outcomes with no last date, for other economies: compute is dear there, and what people eat is not compared.
 - The numbers are not yearly. The workers' patience is `0.035` and the owner's is `0.5`. Compute loses most of itself between the dates.
 - Voters take capital and returns as given, as everywhere in the core (`yInv`). A worker does not count what its vote does to the owner's saving.
 - The comparison is between two outcomes. It is not a proposal that anybody can vote on: at each outcome, no group that can carry a change gains from one.

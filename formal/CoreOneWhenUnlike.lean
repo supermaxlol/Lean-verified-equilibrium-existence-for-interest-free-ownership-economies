@@ -49,7 +49,7 @@ with the plan of never saving, over all dates at once (`carried_loss`), so nothi
 ## OPEN
 
 - Real risk where some people hold claims at some nodes and none at others, as patient workers do who save against bad years.
-- Whether people who differ can give two outcomes. No example is known here, and none is claimed.
+- Whether people who differ can give two outcomes **with the same path of compute**. No example is known here. When the vote settles the path they can (`CoreTwoAnswersForever`).
 -/
 
 namespace CoreOneWhenUnlike

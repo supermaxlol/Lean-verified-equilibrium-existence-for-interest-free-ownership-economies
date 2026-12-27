@@ -15,6 +15,6 @@ above some number above zero. This file shows that its conditions are met by an 
 ## Limits
 
 - Short and shut meet at the **first node only** in the witness. A later shut node with short compute is covered by the theorem, and not shown here.
-- The path of compute is the same by hypothesis. The vote on new compute need not settle it: on two dates it can end in two ways
-  (`CoreTwoAnswers`). With no last date that is **OPEN**.
+- The path of compute is the same by hypothesis. The vote on new compute need not settle it: it can end in two ways, on two dates
+  (`CoreTwoAnswers`) and with no last date (`CoreTwoAnswersForever`).
 - People are in proportion: one patience, one curvature, first claims in proportion to labour. `CoreOneWhenUnlike` has two cases in which they differ.
