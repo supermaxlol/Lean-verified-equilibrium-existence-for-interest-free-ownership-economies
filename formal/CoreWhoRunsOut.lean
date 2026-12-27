@@ -1521,13 +1521,13 @@ theorem tail_capital_close [W.Plain] (G : Givens W lbar k m0 M cT e)
           rw [he]
           exact Real.rpow_pos_of_pos
             (div_pos (hci _) (hci _)) _
-        exact pos_of_mul_pos_left h1 hβi.le
+        exact pos_of_mul_pos_right h1 hβi.le
       have hr'pos : 0 < W.r c z' (at' (t + 1)) := by
         have h1 : 0 < W.P.β i * W.r c z' (at' (t + 1)) := by
           rw [he']
           exact Real.rpow_pos_of_pos
             (div_pos (hci' _) (hci' _)) _
-        exact pos_of_mul_pos_left h1 hβi.le
+        exact pos_of_mul_pos_right h1 hβi.le
       have hfactor : (1 + fall W lbar m0 M cT e * ε)
           * W.r c z' (at' (t + 1)) ≤ W.r c z (at' (t + 1)) := by
         refine le_trans ?_ hret
@@ -1591,7 +1591,7 @@ theorem tail_capital_close [W.Plain] (G : Givens W lbar k m0 M cT e)
             (X (max (T + 1) T₀))
       obtain ⟨n, hn⟩ := (h1.eventually_lt_const one_pos).exists
       refine ⟨n, ?_⟩
-      rw [div_eq_mul_inv, inv_pow]
+      rw [div_eq_mul_inv, ← inv_pow]
       exact hn
     have h2 := (hXge _ (by omega : max (T + 1) T₀
       ≤ max (T + 1) T₀ + n)).trans (hiter n)
@@ -1736,7 +1736,7 @@ theorem gap_close_not_exact_NEGATIVE :
       ≤ (1 + 1 / ((t : ℝ) + 1)) ^ 2
         / (1 + 1 / (((t : ℝ) + 1) * ((t : ℝ) + 3)))
     push_cast
-    rw [heq, div_le_iff₀ (by linarith : (0 : ℝ)
+    rw [heq, le_div_iff₀ (by linarith : (0 : ℝ)
       < 1 + 1 / (((t : ℝ) + 1) * ((t : ℝ) + 3)))]
     have h1 : (1 : ℝ) ≤ 1 + 1 / (((t : ℝ) + 1) * ((t : ℝ) + 3)) := by
       linarith
