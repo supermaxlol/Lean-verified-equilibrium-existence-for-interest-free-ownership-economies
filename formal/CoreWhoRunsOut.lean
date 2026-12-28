@@ -3553,7 +3553,7 @@ shape, not an outcome: nothing here is paid for by an economy.
 PAID: nothing. CANCELS: nothing. NOWHERE: every field, until a
 caller derives it from an outcome, as `tail_side` derives `Side`
 for a sole saver. -/
-structure SideGe {S : Type*} (σ β fl top d : ℝ) (k : ℕ)
+structure SideGe {S : Type*} [Fintype S] (σ β fl top d : ℝ) (k : ℕ)
     (row : IHist S → ℕ) (shut : IHist S → Prop)
     (p A B C q r : IHist S → ℝ) : Prop where
   next : ∀ n s, A (ich n s) = B n
@@ -3575,7 +3575,7 @@ to pay in `eat_le_ge_le` below, and
 `euler_ge_only_NEGATIVE` shows that price cannot be dropped.
 PAID: nothing. CANCELS: nothing. NOWHERE: every field, until a
 caller derives it, for a holder from the margin equation. -/
-structure SideLe {S : Type*} (σ β fl top d : ℝ) (k : ℕ)
+structure SideLe {S : Type*} [Fintype S] (σ β fl top d : ℝ) (k : ℕ)
     (row : IHist S → ℕ) (shut : IHist S → Prop)
     (p A B C q r : IHist S → ℝ) : Prop where
   next : ∀ n s, A (ich n s) = B n
@@ -3590,7 +3590,7 @@ structure SideLe {S : Type*} (σ β fl top d : ℝ) (k : ℕ)
 
 /-- **A side is a `SideGe` (PROVED).** The equation gives the
 inequality. Composition, not a new margin claim. -/
-theorem sideGe_of_side {S : Type*} {σ β fl top d : ℝ} {kk : ℕ}
+theorem sideGe_of_side {S : Type*} [Fintype S] {σ β fl top d : ℝ} {kk : ℕ}
     {row : IHist S → ℕ} {shut : IHist S → Prop}
     {p A B C q r : IHist S → ℝ}
     (h : Side σ β fl top d kk row shut p A B C q r) :
@@ -3602,7 +3602,7 @@ theorem sideGe_of_side {S : Type*} {σ β fl top d : ℝ} {kk : ℕ}
 inequality the other way too. Composition, not a new margin
 claim: a non-holder does not give this, only a holder, through
 the equation, does. -/
-theorem sideLe_of_side {S : Type*} {σ β fl top d : ℝ} {kk : ℕ}
+theorem sideLe_of_side {S : Type*} [Fintype S] {σ β fl top d : ℝ} {kk : ℕ}
     {row : IHist S → ℕ} {shut : IHist S → Prop}
     {p A B C q r : IHist S → ℝ}
     (h : Side σ β fl top d kk row shut p A B C q r) :
@@ -3930,11 +3930,11 @@ theorem eat_le_ge_le_witness :
   · refine ⟨fun _ _ => rfl, fun _ => by norm_num,
       fun _ => by norm_num, fun _ => by norm_num, fun _ => ?_,
       fun _ h1 => by norm_num at h1, fun _ h1 => h1.elim⟩
-    simp [Fintype.sum_unit]
+    norm_num [Real.rpow_neg_one]
   · refine ⟨fun _ _ => rfl, fun _ => by norm_num,
       fun _ => by norm_num, fun _ => by norm_num, fun _ => ?_,
       fun _ h1 => by norm_num at h1, fun _ h1 => h1.elim⟩
-    simp [Fintype.sum_unit]
+    norm_num [Real.rpow_neg_one]
   · exact ⟨fun _ _ => by norm_num,
       fun _ _ => ⟨by norm_num, by norm_num⟩⟩
 
@@ -3980,17 +3980,16 @@ theorem euler_ge_only_NEGATIVE :
   · refine ⟨fun _ _ => rfl, fun _ => by norm_num,
       fun _ => by norm_num, fun _ => by norm_num, fun _ => ?_,
       fun _ h1 => by norm_num at h1, fun _ h1 => h1.elim⟩
-    simp [Fintype.sum_unit, Real.rpow_neg_one]
+    norm_num [Real.rpow_neg_one]
   · refine ⟨fun _ _ => rfl, fun _ => by norm_num,
       fun _ => by norm_num, fun _ => by norm_num, fun _ => ?_,
       fun _ h1 => by norm_num at h1, fun _ h1 => h1.elim⟩
-    simp [Fintype.sum_unit]
+    norm_num [Real.rpow_neg_one]
   · exact ⟨fun _ _ => by norm_num,
       fun _ _ => ⟨by norm_num, by norm_num⟩⟩
   · intro hle
     have h1 := hle.euler_le (at' 0)
-    simp [Fintype.sum_unit] at h1
-    norm_num at h1
+    norm_num [Real.rpow_neg_one] at h1
 
 /-- **Stays out in both: agree exactly, or a positive gap that
 is summable (PROVED).** The composition of
