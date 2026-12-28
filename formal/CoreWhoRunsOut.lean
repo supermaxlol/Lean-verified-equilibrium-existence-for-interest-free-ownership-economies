@@ -295,32 +295,73 @@ second outcome with differing savers.
   backward worth comparison inside `one_path` (`worth_le`,
   `next_le`) read in both orders from that root. Each
   household's own claims and eating agreeing is not claimed.
-- `eat_le_ge_le`, `worth_le_ge_le` and
+- `eat_le_ge_le`, `worth_le_ge_le`, `next_le_le_ge` and
   `carried_out_le_of_ge_le_both`: how far the bridge steps
   upgrade when the margin equation is weakened
-  asymmetrically. With the smaller side's equation weakened
-  to `euler_ge`, the inequality every household satisfies,
-  and the larger side's only to `euler_le`, which a holder
-  gives through its equation, whoever holds more eats more
-  (`eat_le_ge_le`) and values one more claim less
-  (`worth_le_ge_le`, reusing `eat_le_ge_le` by name; the
-  backward step reads the two inequalities in exactly that
-  direction). So eating and worth propagate from a
-  non-holder on the smaller side to a holder on the larger
-  side. Claims carried out do not: that order needs both
-  directions on both sides (`carried_out_le_of_ge_le_both`,
-  `next_le` read through `side_of_ge_le`), which in an
-  outcome only holding pays, so through a comeback it is
-  PARTIAL. The exact failing step of `next_le` under the
-  asymmetry is its last one, turning a crossed
-  carrying-out at the next dates into a crossed worth here,
-  which needs the smaller side's `euler_le` and the larger
-  side's `euler_ge`. PAID: the abstract `SideGe`, `SideLe`
-  and `Gap` fields are hypotheses a caller must pay, the
-  `euler_le` direction only through holding. CANCELS: the
-  patience and the weights in the one steps. NOWHERE: the
-  fields themselves; no outcome, and no two outcomes, are
-  claimed from these steps.
+  asymmetrically, by quadrant. Write a quadrant as
+  (smaller side, larger side). In the (Ge, Le) quadrant,
+  the smaller side weakened to `euler_ge`, the inequality
+  every household satisfies, and the larger side only to
+  `euler_le`, which a holder gives through its equation,
+  whoever holds more eats more (`eat_le_ge_le`) and values
+  one more claim less (`worth_le_ge_le`, reusing
+  `eat_le_ge_le` by name). So eating and worth propagate
+  from a non-holder on the smaller side to a holder on the
+  larger side. Claims carried out do not propagate in that
+  quadrant (`next_le_ge_le_NEGATIVE`), and adding either
+  missing direction alone still does not give them: with
+  the smaller side holding outright, (Side, Le), it fails
+  (`next_le_NEGATIVE_smaller_side`), and with the larger
+  side holding outright, (Ge, Side), it fails
+  (`next_le_NEGATIVE_larger_side`). In the pure opposite
+  quadrant (Le, Ge) claims carried out do propagate
+  (`next_le_le_ge`): a crossed carrying-out makes the
+  primed side the smaller one at the next dates, where
+  `eat_le_ge_le` and `worth_le_ge_le` read swapped, with
+  the reverse `Gap`, give the crossed next-date worth, and
+  the smaller side's `euler_le` with the larger side's
+  `euler_ge` turn that into a crossed worth here; the
+  `Gap`'s `more` field at this date, with the price case
+  `q' = 1` against `q' ≠ 1` (where `full` and `keep` bound
+  the carrying-out directly), contradicts the crossed
+  worth. So of the four margin directions, exactly two
+  are the price of the carried-out order, the smaller
+  side's `euler_le` and the larger side's `euler_ge`:
+  dropping either one is refuted in NEGATIVE below, even
+  with the other three present, and those two alone
+  suffice.
+  `carried_out_le_of_ge_le_both`, both directions on both
+  sides through `side_of_ge_le` and `next_le`, is a
+  sufficient price, not the exact one. The failing steps
+  of the original `next_le` proof in the (Ge, Le)
+  quadrant are two, not one, and both spend the same
+  missing pair: the eating and worth comparison at the
+  next dates, where the sides have crossed, and the final
+  conversion of crossed next-date worth into crossed
+  worth here. Only the worth comparison at this date is
+  available in that quadrant. PAID: the abstract
+  `SideGe`, `SideLe` and `Gap` fields are hypotheses a
+  caller must pay. For one household read in two outcomes
+  the common curvature and patience are that household's
+  own, its `euler_ge` is paid whether it holds or not,
+  and its `euler_le` only through holding; but that
+  household's `Gap` is unpaid outside the sole-saver
+  tail, where `tail_gap` pays it, because there its
+  claims are not the capital the return falls with and
+  its budget alone does not give `more`. For aggregate
+  eating no receiver pays a common curvature and patience
+  at all, in either quadrant, so aggregate `SideGe` and
+  `SideLe` at one `σ` and `β` are NOWHERE in an outcome,
+  as in `global_one_outcome_of_side`. CANCELS: the
+  patience and the weights in the one steps. NOWHERE:
+  the fields themselves, and the aggregate receiver; no
+  outcome, and no two outcomes, are claimed from these
+  steps, so the outcome claim through a comeback is
+  PARTIAL. The witnesses for the (Ge, Le) steps and for
+  both-directions are equal-sides constants and show only
+  that those hypotheses are not empty, with no strict
+  order; `next_le_le_ge_witness` is strict and pure,
+  neither missing direction holding there.
 
 ## NEGATIVE
 
@@ -445,12 +486,16 @@ second outcome with differing savers.
   itself and only the larger side's `euler_ge` is missing;
   with `1 / 2` against `5 / 6` then `3 / 2` the larger side
   meets the equation itself and only the smaller side's
-  `euler_le` is missing. So the price in
-  `carried_out_le_of_ge_le_both`, both directions on both
-  sides, is exact, and `next_le` and the carried-out step of
-  `one_path` do not upgrade to the asymmetry. Paths meeting
-  the stated fields, not an outcome, and no two outcomes are
-  claimed from them.
+  `euler_le` is missing. So each of those two directions,
+  the smaller side's `euler_le` and the larger side's
+  `euler_ge`, is indispensable even with the other three
+  present, and by `next_le_le_ge` those two alone suffice:
+  that pair, not both directions on both sides, is the
+  exact price of the carried-out order at this level, and
+  the (Ge, Le) quadrant that eating and worth upgrade to
+  is exactly the quadrant claims carried out do not.
+  Paths meeting the stated fields, not an outcome, and no
+  two outcomes are claimed from them.
 
 ## Limits
 
@@ -484,15 +529,25 @@ second outcome with differing savers.
   (`global_one_outcome_of_side`), and a side for one household
   globally would need it to hold at every date with its claims
   ordering capital, which sole holding gives only in the tail.
-  The asymmetric bridge stops at the same place from the other
-  side: eating and worth propagate from a non-holder on the
-  smaller side to a holder on the larger side
-  (`eat_le_ge_le`, `worth_le_ge_le`), but claims carried out
-  do not (`next_le_ge_le_NEGATIVE`, and either missing
-  direction alone added back still does not give it), so an
-  asymmetric `one_path` through a comeback, where either side
-  may not hold, is not available from these fields. The exact
-  failing step is the last step of `next_le`, named in
+  The asymmetric bridge splits by quadrant: eating and
+  worth propagate in the (Ge, Le) quadrant, from a
+  non-holder on the smaller side to a holder on the larger
+  side (`eat_le_ge_le`, `worth_le_ge_le`), and claims
+  carried out propagate in the pure opposite (Le, Ge)
+  quadrant (`next_le_le_ge`), but not in (Ge, Le)
+  (`next_le_ge_le_NEGATIVE`, and either missing direction
+  alone added back still does not give it). An asymmetric
+  `one_path` through a comeback is still not available
+  from these fields: it needs the carried-out order in
+  both orders and the eating order in both orders, which
+  between them spend all four directions, and in an
+  outcome the receiver is missing anyway, aggregate
+  `SideGe`/`SideLe` at a common curvature and patience
+  being NOWHERE and one household's `Gap` unpaid outside
+  the sole-saver tail. The failing steps of the original
+  `next_le` proof in the (Ge, Le) quadrant are the
+  next-date comparison and the final conversion, both
+  spending the missing pair, as named in
   `carried_out_le_of_ge_le_both`.
 - That an outcome in the band exists at all, with unlike patience, is
   not shown here, as in `CoreUnlikeCurvature`. The counterexample
@@ -557,17 +612,23 @@ second outcome with differing savers.
   are likewise OPEN. No example of two outcomes is known here,
   and none is claimed.
 - Whether the carried-out order, and with it an asymmetric
-  `one_path`, holds in an outcome through a comeback by some
-  step other than the last step of `next_le`. At the
-  `SideGe`/`SideLe`/`Gap` level it is false, with either
+  `one_path`, holds in an outcome through a comeback. At
+  the `SideGe`/`SideLe`/`Gap` level the quadrant question
+  is settled: the order is false in (Ge, Le), with either
   missing direction alone added back still false
-  (`next_le_ge_le_NEGATIVE` and the two variants), while
-  eating and worth do propagate that way (`eat_le_ge_le`,
-  `worth_le_ge_le`). So a proof in an outcome must use what
-  those fields do not carry: the return and the pay tied to
+  (`next_le_ge_le_NEGATIVE` and the two variants), and
+  true in the pure opposite (Le, Ge) quadrant
+  (`next_le_le_ge`), while eating and worth propagate in
+  (Ge, Le) (`eat_le_ge_le`, `worth_le_ge_le`). What is
+  OPEN is the receiver in an outcome: no aggregate side
+  at a common curvature and patience is paid, and one
+  household's `Gap` is unpaid outside the sole-saver
+  tail, so neither quadrant step is yet an outcome step
+  through a comeback. A proof there must use what those
+  fields do not carry: the return and the pay tied to
   capital across dates, clearing beyond the `Gap`, or the
-  vote. That is the same cross-date link the comeback shape
-  above is narrowed to, and it is OPEN.
+  vote. That is the same cross-date link the comeback
+  shape above is narrowed to, and it is OPEN.
 -/
 
 namespace CoreWhoRunsOut
@@ -4046,15 +4107,25 @@ read here on the `SideGe`/`SideLe`/`Gap` fields exactly as
 to `euler_ge` instead is false: `euler_ge_only_NEGATIVE`, where
 the smaller side even meets the equation. So ordering propagates
 from a non-holder on the smaller side to a holder on the larger
-side, and not the other way round. This is the eating order
-only: `next_le`, `worth_le` and `one_path` are not upgraded
-here, and whether they hold under this weakening is not claimed.
-PAID: the `Gap` fields and both margin inequalities are
-hypotheses of this abstract statement, paid by nobody here; a
-caller in an outcome must pay them as `tail_gap` and
-`tail_side` pay theirs. CANCELS: the patience and the weights
-`p` in the one step. NOWHERE: `SideGe`, `SideLe` and `Gap`
-themselves; no outcome, and no two outcomes, are claimed. -/
+side, and not the other way round. This theorem is the
+eating order only. The worth order under the same (Ge, Le)
+weakening is upgraded below, in `worth_le_ge_le`, reusing
+this theorem by name. The carried-out order is not: it is
+false in this quadrant (`next_le_ge_le_NEGATIVE`, and with
+either missing direction alone added back), and true in
+the pure opposite (Le, Ge) quadrant (`next_le_le_ge`).
+`one_path` is not upgraded by either quadrant alone, since
+it needs both orders in both directions. PAID: the `Gap`
+fields and both margin inequalities are hypotheses of this
+abstract statement, paid by nobody here; a caller in an
+outcome must pay them as `tail_gap` and `tail_side` pay
+theirs in the sole-saver tail. Outside that tail one
+household's `Gap` is unpaid, and aggregate `SideGe` and
+`SideLe` at a common curvature and patience have no
+receiver in an outcome at all. CANCELS: the patience and
+the weights `p` in the one step. NOWHERE: `SideGe`,
+`SideLe` and `Gap` themselves, and the aggregate receiver;
+no outcome, and no two outcomes, are claimed. -/
 theorem eat_le_ge_le {S : Type*} [Fintype S] [Nonempty S]
     {σ β fl top d κg : ℝ} {kk : ℕ}
     {row : IHist S → ℕ} {shut : IHist S → Prop}
@@ -4331,9 +4402,12 @@ top `2`, gap rate `1 / 100`, both sides the same constants:
 claims in and out `1`, eating `1`, price `1`, return beside wear
 `3 / 2`, meeting the margin equation, so `SideGe` on one side
 and `SideLe` on the other, with the `Gap` between them and the
-eating order. Numbers meeting the hypotheses, not an outcome of
-the core. PAID: nothing. CANCELS: nothing. NOWHERE: the
-constants are assumed, which is the point of a witness. -/
+eating order. The two sides are equal, so this witness is
+degenerate: it shows the hypotheses are not empty and no
+strict order, and neither direction is strict there. Numbers
+meeting the hypotheses, not an outcome of the core. PAID:
+nothing. CANCELS: nothing. NOWHERE: the constants are
+assumed, which is the point of a witness. -/
 theorem eat_le_ge_le_witness :
     ∃ A B C q r A' B' C' q' r' : IHist Unit → ℝ,
       SideGe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
@@ -4626,6 +4700,8 @@ theorem worth_le_ge_le {S : Type*} [Fintype S] [Nonempty S]
 through `worth_le_ge_le` by name: `SideGe` on the smaller
 side, `SideLe` on the larger, the `Gap` between them, claims
 coming in ordered, and the worth order at the first date.
+The two sides are equal, so this witness is degenerate in
+the same way: hypotheses not empty, no strict order.
 Numbers meeting the hypotheses, not an outcome of the core.
 PAID: nothing. CANCELS: nothing. NOWHERE: the constants are
 assumed, which is the point of a witness. -/
@@ -4721,27 +4797,36 @@ outcome claim).** `CoreOneWhenUnlike.next_le` read through
 `side_of_ge_le` by name: if each side meets both `euler_ge`
 and `euler_le`, and the `Gap` holds in both orders, then
 claims coming in ordered gives claims carried out ordered.
-That price is exact against the asymmetry of
-`eat_le_ge_le` and `worth_le_ge_le`: with only the smaller
-side's `euler_ge` and the larger side's `euler_le` the
+That price is sufficient, not exact. Against the (Ge, Le)
+asymmetry of `eat_le_ge_le` and `worth_le_ge_le` the
 carried-out order is false (`next_le_ge_le_NEGATIVE`), and
 adding back either missing direction alone still does not
 give it (`next_le_NEGATIVE_smaller_side`,
-`next_le_NEGATIVE_larger_side`). The exact failing step of
-`next_le` under the asymmetry is its last one: a crossed
-carrying-out makes the next dates' worth strictly crossed,
-and turning that into a crossed worth at this date needs
-the smaller side's `euler_le` and the larger side's
-`euler_ge`, the two directions the asymmetry does not give.
-In an outcome a non-holder pays only `euler_ge`, so through
-a comeback, where either side may not hold, this ordering
-is not available from these fields; that is why the outcome
-claim is PARTIAL. PAID: the `Gap` fields in both orders and
-all four margin inequalities are hypotheses, paid by
+`next_le_NEGATIVE_larger_side`); but the pure opposite
+(Le, Ge) quadrant gives it with two directions alone
+(`next_le_le_ge` below), so exactly the smaller side's
+`euler_le` and the larger side's `euler_ge` are the price,
+each indispensable even with the other three present.
+The failing steps of the original `next_le` proof in the
+(Ge, Le) quadrant are two, both spending that missing
+pair: first the eating and worth comparison at the next
+dates, where a crossed carrying-out has made the primed
+side the smaller one and the comparison needed there is
+the swapped one, and then the final conversion, turning
+crossed next-date worth into crossed worth at this date.
+Naming only the last step is incomplete. In an outcome a
+non-holder pays only `euler_ge`, so through a comeback,
+where either side may not hold, this ordering is not
+available from these fields; that is why the outcome
+claim is PARTIAL. PAID: the `Gap` fields in both orders
+and all four margin inequalities are hypotheses, paid by
 nobody here; a caller must pay both directions through
-holding, as `tail_side` does in the tail. CANCELS: the
-patience and the weights `p` inside `next_le`. NOWHERE:
-`SideGe`, `SideLe` and `Gap` themselves; no outcome, and
+holding, as `tail_side` does in the tail, and one
+household's `Gap` outside that tail, and any aggregate
+side at a common curvature and patience, are unpaid.
+CANCELS: the patience and the weights `p` inside
+`next_le`. NOWHERE: `SideGe`, `SideLe` and `Gap`
+themselves, and the aggregate receiver; no outcome, and
 no two outcomes, are claimed. -/
 theorem carried_out_le_of_ge_le_both {S : Type*} [Fintype S]
     [Nonempty S] {σ β fl top d κg : ℝ} {kk : ℕ}
@@ -4768,9 +4853,11 @@ empty (witness).** Both sides the same constants as
 price `1`, return beside wear `3 / 2`, meeting the margin
 equation, so both inequalities on both sides, the `Gap` in
 both orders, and claims coming in and carried out ordered.
-Numbers meeting the hypotheses, not an outcome of the
-core. PAID: nothing. CANCELS: nothing. NOWHERE: the
-constants are assumed, which is the point of a witness. -/
+The two sides are equal, so this witness is degenerate:
+hypotheses not empty, no strict order. Numbers meeting the
+hypotheses, not an outcome of the core. PAID: nothing.
+CANCELS: nothing. NOWHERE: the constants are assumed,
+which is the point of a witness. -/
 theorem carried_out_le_of_ge_le_both_witness :
     ∃ A B C q r A' B' C' q' r' : IHist Unit → ℝ,
       SideGe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
@@ -4808,6 +4895,207 @@ theorem carried_out_le_of_ge_le_both_witness :
       fun _ _ => ⟨by norm_num, by norm_num⟩⟩
   · exact ⟨fun _ _ => by norm_num,
       fun _ _ => ⟨by norm_num, by norm_num⟩⟩
+
+/-- **Whoever holds more carries more out, in the pure
+opposite quadrant (PROVED, PARTIAL as an outcome claim).**
+`CoreOneWhenUnlike.next_le` with the smaller side weakened
+only to `euler_le` and the larger side only to `euler_ge`,
+the (Le, Ge) quadrant opposite to `eat_le_ge_le` and
+`worth_le_ge_le`, and the `Gap` in both orders: claims
+coming in ordered gives claims carried out ordered. The
+proof is the original proof read where its steps actually
+spend directions. Suppose the carrying-out crossed. At
+the next dates the primed side is then the smaller one,
+so the eating and worth comparisons needed there are
+`eat_le_ge_le` and `worth_le_ge_le` read swapped, primed
+`SideGe` against unprimed `SideLe` with the reverse
+`Gap`, both reused by name; with the return strictly
+higher on the primed side there, by the reverse `Gap`'s
+`less` field, next-date worth is strictly crossed. The
+smaller side's `euler_le` and the larger side's
+`euler_ge` at this date turn that into worth strictly
+crossed here. That last comparison is not the worth
+order of `worth_le_ge_le` in the original order, which
+this quadrant does not give; it is contradicted instead
+by the `Gap`'s `more` field here, which with a crossed
+carrying-out forces the smaller side to eat strictly
+less, together with the price case: if `q' = 1` the
+larger side's worth here is below the smaller side's,
+and if `q' ≠ 1` then `full` on the larger side and
+`keep` on the smaller bound the carrying-out directly
+and the crossing was already impossible. Together with
+`next_le_NEGATIVE_smaller_side` and
+`next_le_NEGATIVE_larger_side`, which refute dropping
+either of these two directions even with the other three
+present, this makes the smaller side's `euler_le` and
+the larger side's `euler_ge` exactly the price of the
+carried-out order at the `SideGe`/`SideLe`/`Gap` level;
+both directions on both sides
+(`carried_out_le_of_ge_le_both`) is sufficient, not
+necessary, and the (Ge, Le) quadrant is false for this
+order (`next_le_ge_le_NEGATIVE`). PAID: the `Gap` fields
+in both orders and the two margin inequalities are
+hypotheses, paid by nobody here. A caller reading one
+household in two outcomes pays the common curvature and
+patience from that household, the larger side's
+`euler_ge` whether it holds or not, and the smaller
+side's `euler_le` only through holding there; that
+household's `Gap` is still unpaid outside the sole-saver
+tail, where `tail_gap` pays it, because outside the tail
+its claims are not the capital the return falls with.
+CANCELS: the patience and the weights `p` in the one
+steps, inside the reused comparisons. NOWHERE: `SideLe`,
+`SideGe` and `Gap` themselves, and any aggregate receiver
+at a common curvature and patience, which no household
+or aggregate in an outcome pays; no outcome, and no two
+outcomes, are claimed, which is why the outcome claim
+through a comeback is PARTIAL. The strict pure witness
+is `next_le_le_ge_witness`; the NEGATIVE for the opposite
+quadrant is `next_le_ge_le_NEGATIVE`. -/
+theorem next_le_le_ge {S : Type*} [Fintype S] [Nonempty S]
+    {σ β fl top d κg : ℝ} {kk : ℕ}
+    {row : IHist S → ℕ} {shut : IHist S → Prop}
+    {p A B C q r A' B' C' q' r' : IHist S → ℝ}
+    (hσ : 0 < σ) (hβ : 0 < β) (hd : 0 < d) (hd1 : d ≤ 1)
+    (hκ : 0 < κg) (hfl : 0 < fl) (hrow : ∀ n, row n ≤ kk)
+    (hrs : ∀ n s, shut (ich n s) → row (ich n s) = row n + 1)
+    (hp : ∀ n, 0 < p n)
+    (hle : SideLe σ β fl top d kk row shut p A B C q r)
+    (hge' : SideGe σ β fl top d kk row shut p A' B' C' q' r')
+    (g : Gap κg d A B C r A' B' C' r')
+    (g' : Gap κg d A' B' C' r' A B C r)
+    {n : IHist S} (hA : A n ≤ A' n) : B n ≤ B' n := by
+  by_contra hlt
+  push Not at hlt
+  -- at the next dates the primed side is the smaller one, so
+  -- the (Ge, Le) comparisons read swapped there
+  have hterm : ∀ s, C (ich n s) ^ (-σ)
+        * (r (ich n s) + d * q (ich n s))
+      < C' (ich n s) ^ (-σ)
+        * (r' (ich n s) + d * q' (ich n s)) := fun s => by
+    have k1 : A' (ich n s) < A (ich n s) := by
+      rw [hle.next, hge'.next]; exact hlt
+    have k2 : C' (ich n s) ≤ C (ich n s) :=
+      eat_le_ge_le hσ hβ hd hd1 hκ hfl hrow hrs hp
+        hge' hle g' k1.le
+    have k3 : C (ich n s) ^ (-σ) * q (ich n s)
+        ≤ C' (ich n s) ^ (-σ) * q' (ich n s) :=
+      worth_le_ge_le hσ hβ hd hd1 hκ hfl hrow hrs hp
+        hge' hle g' kk _ (Nat.le_add_left _ _) k1.le
+    have hC : 0 < C (ich n s) :=
+      hfl.trans_le (hle.eat _).1
+    have hC' : 0 < C' (ich n s) :=
+      hfl.trans_le (hge'.eat _).1
+    have k4 : r (ich n s) < r' (ich n s) := by
+      have k5 := (g'.less _ k1.le).1
+      have k6 := mul_pos (mul_pos hκ (sub_pos.2 k1))
+        (hle.pay (ich n s))
+      linarith
+    have k5 : C (ich n s) ^ (-σ) * r (ich n s)
+        < C' (ich n s) ^ (-σ) * r' (ich n s) :=
+      (mul_lt_mul_of_pos_left k4
+        (Real.rpow_pos_of_pos hC _)).trans_le
+        (mul_le_mul_of_nonneg_right
+          (Real.rpow_le_rpow_of_nonpos hC' k2 (by linarith))
+          (hge'.pay (ich n s)).le)
+    have k6 := mul_le_mul_of_nonneg_left k3 hd.le
+    linarith
+  have hsum : β * ∑ s, p (ich n s) * (C (ich n s) ^ (-σ)
+        * (r (ich n s) + d * q (ich n s)))
+      < β * ∑ s, p (ich n s) * (C' (ich n s) ^ (-σ)
+        * (r' (ich n s) + d * q' (ich n s))) :=
+    mul_lt_mul_of_pos_left
+      (sum_lt_sum_of_nonempty (univ_nonempty (α := S))
+        fun s _ => mul_lt_mul_of_pos_left (hterm s)
+          (hp (ich n s))) hβ
+  -- the two directions of this quadrant turn the crossed
+  -- next-date worth into crossed worth here
+  have hworth : C n ^ (-σ) * q n < C' n ^ (-σ) * q' n :=
+    lt_of_mul_lt_mul_left
+      ((hle.euler_le n).trans_lt
+        (hsum.trans_le (hge'.euler_ge n))) (hp n).le
+  by_cases hq' : q' n = 1
+  · -- the `Gap`'s `more` field forces the smaller side to
+    -- eat strictly less, so at price one its worth is more
+    have hmore := g.more n hA
+    have hdA : 0 ≤ d * (A' n - A n) :=
+      mul_nonneg hd.le (sub_nonneg.2 hA)
+    have hC : C n < C' n := by linarith
+    have hCpos : 0 < C n := hfl.trans_le (hle.eat n).1
+    have h1 : C' n ^ (-σ) < C n ^ (-σ) :=
+      Real.rpow_lt_rpow_of_neg hCpos hC (by linarith)
+    have h2 : C n ^ (-σ) ≤ C n ^ (-σ) * q n :=
+      le_mul_of_one_le_right
+        (Real.rpow_pos_of_pos hCpos _).le (hle.price n)
+    rw [hq', mul_one] at hworth
+    linarith
+  · -- at a price above one the larger side is shut and
+    -- carries out wear's share, and `keep` bounds the
+    -- smaller side's carrying-out by the same share
+    obtain ⟨hshut, hB'⟩ := hge'.full n hq'
+    have hB := hle.keep n hshut
+    have hdA : d * A n ≤ d * A' n :=
+      mul_le_mul_of_nonneg_left hA hd.le
+    linarith
+
+/-- **The pure opposite quadrant's hypotheses are not
+empty, strictly (witness).** One curvature `1`, patience
+`1 / 2`, wear leaving `1 / 2`, floor `1`, top `2`, gap
+rate `1 / 100`, price `1`, financing never shut. The
+smaller side is constant: claims in and out `1`, eating
+`1`, return beside wear `2`, so `euler_le` holds strictly
+and `euler_ge` fails; it is a `SideLe` and not a
+`SideGe`. The larger side is constant: claims in and out
+`2`, eating `3 / 2`, return beside wear `1`, so
+`euler_ge` holds strictly and `euler_le` fails; it is a
+`SideGe` and not a `SideLe`. Claims in, claims out and
+eating are all strictly ordered, and the forward `Gap`
+holds strictly in its `more` field; the reverse `Gap`
+holds because its fields are only asked where the larger
+side comes in with no more, which never happens at these
+constants. Unlike the equal-sides witnesses above, no
+side equals the other and neither missing direction
+holds, so this is the pure (Le, Ge) quadrant itself, not
+the margin equation in disguise. Numbers meeting the
+hypotheses, not an outcome of the core. PAID: nothing.
+CANCELS: nothing. NOWHERE: the constants are assumed,
+which is the point of a witness. -/
+theorem next_le_le_ge_witness :
+    ∃ A B C q r A' B' C' q' r' : IHist Unit → ℝ,
+      SideLe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A B C q r
+        ∧ SideGe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A' B' C' q' r'
+        ∧ Gap (S := Unit) (1 / 100) (1 / 2) A B C r A' B' C' r'
+        ∧ Gap (S := Unit) (1 / 100) (1 / 2) A' B' C' r' A B C r
+        ∧ A (at' 0) < A' (at' 0) ∧ B (at' 0) < B' (at' 0)
+        ∧ C (at' 0) < C' (at' 0)
+        ∧ ¬ SideGe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A B C q r
+        ∧ ¬ SideLe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A' B' C' q' r' := by
+  refine ⟨fun _ => 1, fun _ => 1, fun _ => 1, fun _ => 1,
+    fun _ => 2, fun _ => 2, fun _ => 2, fun _ => 3 / 2,
+    fun _ => 1, fun _ => 1, ?_, ?_, ?_, ?_,
+    by norm_num, by norm_num, by norm_num, ?_, ?_⟩
+  · refine ⟨fun _ _ => rfl, fun _ => by norm_num,
+      fun _ => by norm_num, fun _ => by norm_num, fun _ => ?_,
+      fun _ h1 => by norm_num at h1, fun _ h1 => h1.elim⟩
+    norm_num [Real.rpow_neg_one]
+  · refine ⟨fun _ _ => rfl, fun _ => by norm_num,
+      fun _ => by norm_num, fun _ => by norm_num, fun _ => ?_,
+      fun _ h1 => by norm_num at h1, fun _ h1 => h1.elim⟩
+    norm_num [Real.rpow_neg_one]
+  · exact ⟨fun _ _ => by norm_num,
+      fun _ _ => ⟨by norm_num, by norm_num⟩⟩
+  · exact ⟨fun _ hA => by norm_num at hA,
+      fun _ hA => by norm_num at hA⟩
+  · intro hge
+    have h1 := hge.euler_ge (at' 0)
+    norm_num [Real.rpow_neg_one] at h1
+  · intro hle
+    have h1 := hle.euler_le (at' 0)
+    norm_num [Real.rpow_neg_one] at h1
 
 /-- **The carried-out counterexample, at given returns
 (NEGATIVE family).** One curvature `1`, patience `1 / 2`,
@@ -4966,14 +5254,19 @@ both orders, claims coming in agree at the first date,
 eating and worth are ordered there, and claims carried
 out are not: `1` against `1 / 2`. So `next_le`, and with
 it the carried-out step of `one_path`, does not upgrade
-to the asymmetry that `eat_le_ge_le` and `worth_le_ge_le`
-do upgrade to. The failing step is the last step of
-`next_le`, named in `carried_out_le_of_ge_le_both`: the
-crossed carrying-out is already there at the second date,
-where the larger side comes in with `1 / 2` against `1`
-and its return `3 / 2` beats the smaller side's `1 / 2`,
-and only the two missing margin directions could turn
-that back into a crossed worth at the first date. Paths
+to the (Ge, Le) asymmetry that `eat_le_ge_le` and
+`worth_le_ge_le` do upgrade to; it does upgrade to the
+pure opposite (Le, Ge) quadrant (`next_le_le_ge`). The
+failing steps of the original `next_le` proof in this
+quadrant are two, both spending the same missing pair,
+as named in `carried_out_le_of_ge_le_both`: the eating
+and worth comparison at the next dates, where the sides
+have crossed, and the final conversion back to this
+date. Here the crossed carrying-out is already there at
+the second date, where the larger side comes in with
+`1 / 2` against `1` and its return `3 / 2` beats the
+smaller side's `1 / 2`, and only the two missing margin
+directions could run either of those steps. Paths
 meeting the stated fields, not an outcome of the core,
 and no two outcomes are claimed from them. PAID:
 nothing; the fields are met by the stated paths. CANCELS:
@@ -5130,12 +5423,19 @@ worth are ordered at the first date, and claims carried
 out are not. So the smaller side's `euler_le` is also a
 named hypothesis the carried-out order cannot drop, even
 with the larger side holding outright. Together with
-`next_le_NEGATIVE_smaller_side` this makes the price in
-`carried_out_le_of_ge_le_both` exact: both directions on
-both sides, no one of the four dropped. Paths meeting
-the stated fields, not an outcome of the core, and no two
-outcomes are claimed. PAID: nothing. CANCELS: nothing.
-NOWHERE: the returns, the eating and the claims are
+`next_le_NEGATIVE_smaller_side`, which shows the larger
+side's `euler_ge` cannot be dropped either, and with
+`next_le_le_ge`, which proves the order from those two
+directions alone, this makes exactly that pair the price
+of the carried-out order: the other two directions, the
+smaller side's `euler_ge` and the larger side's
+`euler_le`, can both be dropped together, and both
+directions on both sides in
+`carried_out_le_of_ge_le_both` is sufficient, not exact.
+Paths meeting the stated fields, not an outcome of the
+core, and no two outcomes are claimed. PAID: nothing.
+CANCELS: nothing. NOWHERE: the returns, the eating and
+the claims are
 assumed paths. -/
 theorem next_le_NEGATIVE_larger_side :
     ∃ A B C q r A' B' C' q' r' : IHist Unit → ℝ,
@@ -5280,6 +5580,8 @@ end CoreWhoRunsOut
 #print axioms CoreWhoRunsOut.side_of_ge_le
 #print axioms CoreWhoRunsOut.carried_out_le_of_ge_le_both
 #print axioms CoreWhoRunsOut.carried_out_le_of_ge_le_both_witness
+#print axioms CoreWhoRunsOut.next_le_le_ge
+#print axioms CoreWhoRunsOut.next_le_le_ge_witness
 #print axioms CoreWhoRunsOut.next_le_counterexample_of_returns
 #print axioms CoreWhoRunsOut.next_le_ge_le_NEGATIVE
 #print axioms CoreWhoRunsOut.next_le_NEGATIVE_smaller_side
