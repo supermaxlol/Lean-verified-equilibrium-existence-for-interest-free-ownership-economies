@@ -276,6 +276,25 @@ second outcome with differing savers.
   `fall * gap` each date and the falls telescope. The gap tends
   to zero along every late date, not only a subsequence. Still
   not finite agreement: `summable_gap_not_exact_NEGATIVE`.
+- `global_gap`: the gap half of the bridge, from the first date,
+  with no staying out asked. Read in aggregate, capital coming
+  in, capital carried out, everybody's eating added up and the
+  return beside wear, two outcomes in one band with the same
+  split and compute path are a `Gap` of `one_path` at every date,
+  comeback shape included: budgets added up (`CoreReads.ain_sum`,
+  `VInf.Plain.y`, clearing) with `Pair.more_made` pay for `more`,
+  and `Pair.ret_falls` pays for `less`. Every quantity is paid by
+  a named line; nothing is received from nowhere. The side half
+  is what is missing globally: aggregate eating has no one
+  patience or curvature. `global_one_outcome_of_side` is the
+  composition at that exact price, PARTIAL: if aggregate eating
+  in each outcome were one `Side` with one patience, curvature,
+  floor and top, then capital and aggregate eating agree at
+  every date, the common root being free (`CoreReads.kN_root`)
+  where the tail had to assume capital agreement, by the
+  backward worth comparison inside `one_path` (`worth_le`,
+  `next_le`) read in both orders from that root. Each
+  household's own claims and eating agreeing is not claimed.
 
 ## NEGATIVE
 
@@ -381,7 +400,15 @@ second outcome with differing savers.
   (`band_capital_comeback_NEGATIVE`), with the return moving the
   wrong way against capital; whether capital in the band, tied to
   the return and the pay by production across dates, can keep
-  meeting it in an outcome is OPEN.
+  meeting it in an outcome is OPEN. From the first date the gap
+  half of a global bridge is proved (`global_gap`) and the
+  common root is free, but the side half is not: aggregate
+  eating meeting one margin equation does not follow from the
+  households' own (`aggregate_euler_NEGATIVE`), so global
+  uniqueness by that bridge is PARTIAL at exactly that price
+  (`global_one_outcome_of_side`), and a side for one household
+  globally would need it to hold at every date with its claims
+  ordering capital, which sole holding gives only in the tail.
 - That an outcome in the band exists at all, with unlike patience, is
   not shown here, as in `CoreUnlikeCurvature`. The counterexample
   paths show the margin hypotheses are not empty; they are not an
@@ -3285,6 +3312,241 @@ theorem summable_gap_not_exact_NEGATIVE :
     summable_geometric_of_lt_one (by norm_num) (by norm_num),
     fun t => (pow_pos (by norm_num : (0 : ℝ) < 1 / 2) t).ne'⟩
 
+/-- **The gap between two outcomes, from the first date, with no
+staying out asked (PROVED).** Read the two outcomes in aggregate:
+capital coming in, capital carried out, what everybody eats added
+up, and the return beside the part wear leaves. That is a `Gap` of
+`CoreOneWhenUnlike.one_path` at every date, in whichever shape the
+less patient takes, comeback included. The `more` field is the two
+budgets added up: what everybody eats plus the capital carried out
+is the return times the capital coming in plus the wage, the claims
+coming in adding up to capital by `CoreReads.ain_sum`, the parts of
+the wage adding up to the wage by `VInf.Plain.y` and `G.base.ℓ_sum`,
+and the claims carried out adding up to capital by clearing. Then
+`Pair.more_made` pays for the return part and the wage part when
+capital coming in is ordered, the same split and the same path of
+compute being what those are paid by. The `less` field is
+`Pair.ret_falls` at the same ordered capital. Nothing is received
+from nowhere: every quantity is the outcome's own, and the only
+ordering asked is capital coming in at that date. What this does
+not give is a `Side`: aggregate eating has no one patience and no
+one curvature, and `aggregate_euler_NEGATIVE` below shows the two
+households' own margin equations do not add up to one. In the tail
+that missing side is the sole saver's (`tail_side`), which is why
+the tail bridge needs the staying out and this gap does not. -/
+theorem global_gap [W.Plain] (G : Givens W lbar k m0 M cT e)
+    (h : Pair W c z a z' a' m0 M cT) :
+    Gap (S := Unit) (fall W lbar m0 M cT e) (1 - W.P.δ)
+      (fun n => kN (W.full c) plain z (at' n.1))
+      (fun n => z (at' n.1) 0)
+      (fun n => ∑ m, eatN W c z a m (at' n.1))
+      (fun n => W.r c z (at' n.1) - (1 - W.P.δ))
+      (fun n => kN (W.full c) plain z' (at' n.1))
+      (fun n => z' (at' n.1) 0)
+      (fun n => ∑ m, eatN W c z' a' m (at' n.1))
+      (fun n => W.r c z' (at' n.1) - (1 - W.P.δ)) := by
+  have hsum : ∀ (z : Plan (IHist Unit)) (a : I → IHist Unit → ℝ),
+      Out W c z a m0 M cT → ∀ n : IHist Unit,
+      (∑ m, eatN W c z a m n) + z n 0
+        = W.r c z n * kN (W.full c) plain z n
+          + wgN (W.full c) plain z n := by
+    intro z a ho n
+    have he : ∀ m, eatN W c z a m n
+        = W.r c z n * ain (W.house c) m (a m) n
+          + W.ℓ m * wgN (W.full c) plain z n - a m n := by
+      intro m
+      show W.r c z n * ain (W.house c) m (a m) n + W.y c z m n
+          - a m n = _
+      rw [VInf.Plain.y]
+    rw [sum_congr rfl fun m _ => he m, sum_sub_distrib,
+      sum_add_distrib, ← mul_sum, ← sum_mul, G.base.ℓ_sum, one_mul,
+      CoreReads.ain_sum G.base ho.votes.clear n, ← ho.votes.clear n]
+    ring
+  obtain ⟨-, -, hf⟩ := G.top_ret
+  refine ⟨fun n hA => ?_, fun n hA => ?_⟩
+  · obtain ⟨k1, k2⟩ := h.more_made G hA
+    have e1 := hsum z a h.one (at' n.1)
+    have e2 := hsum z' a' h.two (at' n.1)
+    show z (at' n.1) 0 + (∑ m, eatN W c z a m (at' n.1))
+        + (1 - W.P.δ)
+          * (kN (W.full c) plain z' (at' n.1)
+            - kN (W.full c) plain z (at' n.1))
+      ≤ z' (at' n.1) 0 + (∑ m, eatN W c z' a' m (at' n.1))
+    linarith
+  · have k1 := h.ret_falls G hA
+    have hd0 : 0 < 1 - W.P.δ := by linarith [G.base.δ_lt_one]
+    have k2 := mul_nonneg (mul_nonneg hf.le (sub_nonneg.2 hA)) hd0.le
+    constructor
+    · show (1 + fall W lbar m0 M cT e
+            * (kN (W.full c) plain z' (at' n.1)
+              - kN (W.full c) plain z (at' n.1)))
+          * (W.r c z' (at' n.1) - (1 - W.P.δ))
+        ≤ W.r c z (at' n.1) - (1 - W.P.δ)
+      linarith
+    · show (1 + fall W lbar m0 M cT e
+            * (kN (W.full c) plain z' (at' n.1)
+              - kN (W.full c) plain z (at' n.1)))
+          * ((W.r c z' (at' n.1) - (1 - W.P.δ)) + (1 - W.P.δ))
+        ≤ (W.r c z (at' n.1) - (1 - W.P.δ)) + (1 - W.P.δ)
+      simp only [sub_add_cancel]
+      exact k1
+
+/-- **One outcome from the first date, at the price of one
+aggregate side (PARTIAL).** Two outcomes in one band, same split,
+same path of compute, no shape asked of the less patient. If what
+everybody eats added up, in each outcome, is one side of
+`CoreOneWhenUnlike.one_path` with one patience, one curvature, one
+floor and one top, price one and financing never shut, then capital
+coming in, capital carried out and aggregate eating agree at every
+date. The gap is not assumed: it is `global_gap`, read both ways.
+The common root is not assumed either: capital coming into the
+first date is the start's capital in both outcomes
+(`CoreReads.kN_root`), which is the one start `one_path` needs, and
+it is free here where the tail had to assume capital agreement at
+the date the staying out starts. The backward step is the one
+inside `one_path`: `worth_le` compares the worth of one more claim
+backwards from the eating order, and `next_le` turns a crossed
+carrying-out into a crossed worth at the next date against that
+comparison, so ordered capital coming in stays ordered carried
+out, and from a common root both orders give equality date by
+date. Exactly one hypothesis is doing the work that the economy
+has not paid for: the aggregate `Side`, above all its margin
+equation with one patience and one curvature for eating that is
+two households' eating added up. By
+`aggregate_euler_NEGATIVE` that equation does not follow from the
+two households' own margin equations, so this is PARTIAL, not
+uniqueness. The other fields of that side are not the obstacle in
+the same way: claims coming in next date are capital carried out
+here by `CoreForgetsStart.kN_ich`, the price is one and the shut
+fields are empty with financing open, and the return beside wear
+is positive by `Givens.pay_pos`; a uniform floor and top for
+aggregate eating and the aggregate margin equation are what is
+missing. Agreement of each household's own claims and eating is
+also not claimed: aggregate agreement does not split itself. -/
+theorem global_one_outcome_of_side [W.Plain]
+    (G : Givens W lbar k m0 M cT e)
+    (h : Pair W c z a z' a' m0 M cT)
+    {σ β fl top : ℝ} (hσ : 0 < σ) (hβ : 0 < β) (hfl : 0 < fl)
+    (hside : Side (S := Unit) σ β fl top (1 - W.P.δ) 0
+      (fun _ => 0) (fun _ => False) (fun _ => 1)
+      (fun n => kN (W.full c) plain z (at' n.1))
+      (fun n => z (at' n.1) 0)
+      (fun n => ∑ m, eatN W c z a m (at' n.1))
+      (fun _ => 1)
+      (fun n => W.r c z (at' n.1) - (1 - W.P.δ)))
+    (hside' : Side (S := Unit) σ β fl top (1 - W.P.δ) 0
+      (fun _ => 0) (fun _ => False) (fun _ => 1)
+      (fun n => kN (W.full c) plain z' (at' n.1))
+      (fun n => z' (at' n.1) 0)
+      (fun n => ∑ m, eatN W c z' a' m (at' n.1))
+      (fun _ => 1)
+      (fun n => W.r c z' (at' n.1) - (1 - W.P.δ))) :
+    ∀ t, kN (W.full c) plain z (at' t)
+        = kN (W.full c) plain z' (at' t)
+      ∧ z (at' t) 0 = z' (at' t) 0
+      ∧ (∑ m, eatN W c z a m (at' t))
+        = ∑ m, eatN W c z' a' m (at' t) := by
+  obtain ⟨-, -, hf⟩ := G.top_ret
+  have key := one_path (row := fun _ => 0) (shut := fun _ => False)
+    (p := fun _ => 1)
+    hσ hβ (by linarith [G.base.δ_lt_one])
+    (by linarith [G.base.δ_pos]) hf hfl (fun _ => le_rfl)
+    (fun _ _ hs => hs.elim) (fun _ => one_pos)
+    hside hside' (global_gap G h) (global_gap G h.swap)
+    (fun n hn => by
+      have hn0 : n.1 = 0 := by
+        by_contra hne
+        have hpar : ipar n = some (at' (n.1 - 1)) := by
+          conv_lhs => rw [CompleteLoopLongShare.at_eq n,
+            show n.1 = (n.1 - 1) + 1 by omega,
+            ← CompleteLoopLongShare.at_succ]
+          exact ipar_ich _ _
+        rw [hn] at hpar
+        cases hpar
+      show kN (W.full c) plain z (at' n.1)
+        = kN (W.full c) plain z' (at' n.1)
+      rw [hn0, CoreReads.kN_root (n := at' 0) rfl,
+        CoreReads.kN_root (n := at' 0) rfl])
+  intro t
+  exact key (at' t)
+
+/-- **Two margin equations do not add up to one (NEGATIVE, for the
+aggregate side).** One curvature `2`, one return `9 / 8`. The more
+patient, patience `8 / 9`, eats `3` at every date and meets its
+margin equation. The less patient, patience `2 / 9`, eats `4`,
+then `2`, then `1`, halving, and meets its margin equation at
+every date. What they eat added up is `7`, then `5`, then `4`, and
+there is no patience and no positive curvature at which that added
+up eating meets one margin equation at that return at every date:
+the first two dates would force `(25 : ℝ) ^ (-σ) = 28 ^ (-σ)` for
+that curvature, against the return being the same at both. So the
+aggregate `Side` in `global_one_outcome_of_side` is not a
+consequence of the households' own margin equations, however the
+patience and curvature are chosen; a global bridge must use more
+than those equations, as the tail bridge uses sole holding to give
+the side to one household. These are paths meeting the equations,
+not an outcome of the core, and no two outcomes are claimed from
+them. -/
+theorem aggregate_euler_NEGATIVE :
+    ∃ β₁ β₂ σ r : ℝ, ∃ c₁ c₂ : ℕ → ℝ,
+      0 < β₁ ∧ β₁ < 1 ∧ 0 < β₂ ∧ β₂ < 1 ∧ β₂ < β₁ ∧ 1 < σ
+      ∧ 0 < r
+      ∧ (∀ t, 0 < c₁ t) ∧ (∀ t, 0 < c₂ t)
+      ∧ (∀ t, c₁ t ^ (-σ) = β₁ * r * c₁ (t + 1) ^ (-σ))
+      ∧ (∀ t, c₂ t ^ (-σ) = β₂ * r * c₂ (t + 1) ^ (-σ))
+      ∧ ¬ ∃ β σ' : ℝ, 0 < β ∧ 0 < σ'
+          ∧ ∀ t, (c₁ t + c₂ t) ^ (-σ')
+            = β * r * (c₁ (t + 1) + c₂ (t + 1)) ^ (-σ') := by
+  have he : ∀ x : ℝ, 0 < x → x ^ (-(2 : ℝ)) = 1 / (x * x) :=
+    fun x hx => by
+      rw [show (-(2 : ℝ)) = -((2 : ℕ) : ℝ) by norm_num,
+        Real.rpow_neg hx.le, Real.rpow_natCast, pow_two, one_div]
+  refine ⟨8 / 9, 2 / 9, 2, 9 / 8, fun _ => 3,
+    fun t => 4 * (1 / 2) ^ t,
+    by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num, fun t => by norm_num,
+    fun t => mul_pos (by norm_num) (pow_pos (by norm_num) t),
+    fun t => by rw [he 3 (by norm_num)]; norm_num,
+    fun t => ?_, ?_⟩
+  · have hpos : (0 : ℝ) < 4 * (1 / 2) ^ t :=
+      mul_pos (by norm_num) (pow_pos (by norm_num) t)
+    have hpos' : (0 : ℝ) < 4 * (1 / 2) ^ (t + 1) :=
+      mul_pos (by norm_num) (pow_pos (by norm_num) _)
+    rw [he _ hpos, he _ hpos', pow_succ]
+    field_simp
+    ring
+  · rintro ⟨β, σ', hβ, hσ', hag⟩
+    have h0 := hag 0
+    have h1 := hag 1
+    norm_num at h0 h1
+    -- h0 : 7 ^ (-σ') = β * (9/8) * 5 ^ (-σ')
+    -- h1 : 5 ^ (-σ') = β * (9/8) * 4 ^ (-σ')
+    have hβr : (0 : ℝ) < β * (9 / 8) := mul_pos hβ (by norm_num)
+    have key : (25 : ℝ) ^ (-σ') = 28 ^ (-σ') := by
+      have e1 : ((5 : ℝ) ^ (-σ')) ^ 2
+          = (7 : ℝ) ^ (-σ') * (4 : ℝ) ^ (-σ') := by
+        rw [h0, h1]
+        field_simp
+        ring
+      have e2 : ((5 : ℝ) ^ (-σ')) ^ 2 = (25 : ℝ) ^ (-σ') := by
+        rw [← Real.rpow_natCast ((5 : ℝ) ^ (-σ')) 2,
+          ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 5)]
+        rw [show (-σ') * ((2 : ℕ) : ℝ) = (-σ') * 2 by norm_num,
+          mul_comm, Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 5),
+          show (5 : ℝ) ^ (2 : ℝ) = 25 by
+            rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num,
+              Real.rpow_natCast]; norm_num]
+      have e3 : (7 : ℝ) ^ (-σ') * (4 : ℝ) ^ (-σ')
+          = (28 : ℝ) ^ (-σ') := by
+        rw [← Real.mul_rpow (by norm_num) (by norm_num)]
+        norm_num
+      rw [← e2, e1, e3]
+    have hlt : (28 : ℝ) ^ (-σ') < 25 ^ (-σ') :=
+      Real.rpow_lt_rpow_of_neg (by norm_num) (by norm_num)
+        (by linarith)
+    rw [key] at hlt
+    exact lt_irrefl _ hlt
+
 end CoreWhoRunsOut
 
 #print axioms CoreWhoRunsOut.weighted_step_le
@@ -3330,3 +3592,6 @@ end CoreWhoRunsOut
 #print axioms CoreWhoRunsOut.come_back_capital_necessary
 #print axioms CoreWhoRunsOut.tail_gap_summable
 #print axioms CoreWhoRunsOut.summable_gap_not_exact_NEGATIVE
+#print axioms CoreWhoRunsOut.global_gap
+#print axioms CoreWhoRunsOut.global_one_outcome_of_side
+#print axioms CoreWhoRunsOut.aggregate_euler_NEGATIVE
