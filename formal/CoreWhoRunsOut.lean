@@ -3630,6 +3630,8 @@ theorem aggregate_euler_direction :
     have hx : (0 : ℝ) < (1 / 2) ^ t := pow_pos (by norm_num) t
     have hsucc : (1 / 2 : ℝ) ^ (t + 1) = (1 / 2) ^ t / 2 := by
       rw [pow_succ]; ring
+    show (2 / 9 : ℝ) * (9 / 8) * (3 + 4 * (1 / 2 : ℝ) ^ (t + 1))
+        ^ (-(2 : ℝ)) ≤ (3 + 4 * (1 / 2 : ℝ) ^ t) ^ (-(2 : ℝ))
     rw [he _ (by positivity), he _ (by positivity), hsucc]
     have hle : (3 + 4 * (1 / 2 : ℝ) ^ t) * (3 + 4 * (1 / 2 : ℝ) ^ t)
         ≤ 4 * ((3 + 4 * ((1 / 2 : ℝ) ^ t / 2))
@@ -3647,6 +3649,9 @@ theorem aggregate_euler_direction :
     have hx : (0 : ℝ) < (1 / 2) ^ t := pow_pos (by norm_num) t
     have hsucc : (1 / 2 : ℝ) ^ (t + 1) = (1 / 2) ^ t / 2 := by
       rw [pow_succ]; ring
+    show (3 + 4 * (1 / 2 : ℝ) ^ t) ^ (-(2 : ℝ))
+        ≤ (8 / 9 : ℝ) * (9 / 8) * (3 + 4 * (1 / 2 : ℝ) ^ (t + 1))
+          ^ (-(2 : ℝ))
     rw [he _ (by positivity), he _ (by positivity), hsucc]
     have hle : (3 + 4 * ((1 / 2 : ℝ) ^ t / 2))
           * (3 + 4 * ((1 / 2 : ℝ) ^ t / 2))
@@ -3655,11 +3660,8 @@ theorem aggregate_euler_direction :
     have hone := one_div_le_one_div_of_le
       (show (0 : ℝ) < (3 + 4 * ((1 / 2 : ℝ) ^ t / 2))
         * (3 + 4 * ((1 / 2 : ℝ) ^ t / 2)) by positivity) hle
-    have hne : (3 + 4 * ((1 / 2 : ℝ) ^ t / 2))
-        * (3 + 4 * ((1 / 2 : ℝ) ^ t / 2)) ≠ 0 := by positivity
     convert hone using 1
     field_simp
-    ring
   · -- the first date caps any patience meeting euler_ge throughout
     intro β hβ
     have h0 := hβ 0
