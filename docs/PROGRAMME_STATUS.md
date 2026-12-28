@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,099 modules and 23,065 audited declarations. Capstones
+manifest holds 2,100 modules and 23,079 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -170,7 +170,7 @@ the formula repository, and 138 of the audited declarations on main are its own,
   carried by owners who never work, every promise that puts more than the least on claims is overturned as soon as they vote on it again.
   A later vote changes one date and takes later returns as given.
 
-Rules that people choose, and who ends up owning, also after v2.37. Thirty-six files
+Rules that people choose, and who ends up owning, also after v2.37. Thirty-seven files
 read from the core with no last date. Each has its limits in its header.
 
 - **The voting rule** (`CompleteLoopConstitution.charter_stands`): people make one choice, once, before the first
@@ -249,6 +249,10 @@ read from the core with no last date. Each has its limits in its header.
   with the votes gains from giving up the rule. In a town that votes by heads the same holds with the levy on claims. People, technology, work and the parts of all claims are the same. The **amount** of capital is not: each town is
   where it rests, and there are no shocks. The majority eats less at rest under its own rule than in the other town. Voters take prices and capital as given, so they don't count this. In the economy of the entry above, 67% of all claims
   is enough in place of 70% (`two_thirds_keep`).
+- **What a locked rule costs** (`CoreLockCost`): the majority can keep a rule that leaves it with less (`heads_keep_costs_NEGATIVE`). In the town that votes by heads the majority eats 0.45% to 0.49% less at rest than in the town that votes by
+  claims, and the first household 0.94% to 0.97% less. The levy on claims lowers capital, and wages fall with it. When capital's part of output is below labour's, a household without claims ends with less than under a levy on work
+  (`rest_shifts_all`). That such a levy falls on wages in the long run is old (Chamley 1986, Judd 1985). One bound holds for every household between two rests (`rest_bound`), and at given prices on any path (`little_to_lose`). Both shrink
+  with the width of the ballot. A narrower ballot also makes a lock easier to hold (`narrow_range`). The way from one rest to the other is **OPEN**.
 - **A clause that wealth can't close** (`CoreOpenClause.clause_open`): a clause on changing the rule that counts heads, or anything else that claims don't move, stays open to every group above its quota. A
   clause by claims is open to nobody but all together. No clause is open to two groups with no member in common (`no_neutral_clause_NEGATIVE`). That people obey the clause is assumed.
 - **A lock is not a law of rising concentration** (`CoreShareFormula.share_formula`): with one patience, no risk and claims for all, everybody's part of all claims moves away from or back to its part of the
@@ -318,7 +322,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,099 Lean modules and 23,065 audited results, each resting
+- **Scale.** Main has 2,100 Lean modules and 23,079 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
