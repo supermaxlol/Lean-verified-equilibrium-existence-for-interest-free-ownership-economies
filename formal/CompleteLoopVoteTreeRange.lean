@@ -322,12 +322,9 @@ theorem votes_edges [Nonempty I] {D : VData I κ J} {lbar q : ℝ} (b : Base D l
     (Real.rpow_le_one hqs.le ((mul_le_of_le_one_left hs.le hq1).trans hs1)
       (b.mreg.γ_pos.le.trans b.mreg.γ_le_g)) hs hs1 b.δ_pos b.δ_lt_one b.top.zero b.top.inf
 
-/-- **The capital range for the votes, from any start (PROVED).** Edges found once
-serve every start. It may be as low as `m (1-δ)^k` when financing is open there.
-Capital read above that floor and capacity above the part `q` of the demand at
-it never leave the band. The edges may be those of a wider ballot, from `lo` to `hi`, so
-one pair serves every ballot inside it. -/
-theorem ballot_range_from {V : VTree Nd I κ J} {lbar q m1 M ch m lo hi : ℝ} {k : ℕ}
+/-- **The capital range, with a floor that starts again (PROVED).** As in `ballot_range_from`, and capital carried out of a
+node is at least `m (1-δ)^row`. So after one open date it is back at `m`, however low the start was. -/
+theorem ballot_range_rows {V : VTree Nd I κ J} {lbar q m1 M ch m lo hi : ℝ} {k : ℕ}
     (b : Base V.toVData lbar) (hlo : lo ≤ V.tlo) (hhi : V.thi ≤ hi) (hha : hi * lbar < V.prod.α)
     (hwa : (1 - lo) * lbar < V.prod.ω) (hq : 0 < q) (hq1 : q ≤ 1)
     (e : FamEdges (full V.toVData) ((1 - V.topUp) * (V.prod.α - hi * lbar)) (V.prod.ω - (1 - lo) * lbar)
@@ -339,7 +336,8 @@ theorem ballot_range_from {V : VTree Nd I κ J} {lbar q m1 M ch m lo hi : ℝ} {
       ∑ c ∈ univ.filter (fun c => V.tr.par c = some n), V.pr c = V.pr n)
     (hroot : q * V.prod.D (m * (1 - V.P.δ) ^ k) ≤ capTot V.P)
     (hcl : ∀ n, q * V.prod.D (m * (1 - V.P.δ) ^ k) ≤ V.cl n) :
-    RangeIn V (fun _ => m * (1 - V.P.δ) ^ k) M := by
+    ∀ z a, VoteEq V (hold (fun _ => m * (1 - V.P.δ) ^ k) M) z a → ∀ n, Inner V n →
+      m * (1 - V.P.δ) ^ row V.tr V.kap n ≤ z n 0 ∧ z n 0 ≤ M := by
   intro z a hv n hn
   have p := full_prim b
   have hd : 0 < 1 - V.P.δ := by linarith [b.δ_lt_one]
@@ -427,7 +425,30 @@ theorem ballot_range_from {V : VTree Nd I κ J} {lbar q m1 M ch m lo hi : ℝ} {
             linarith } }
   have h4 := family_range_from p ha hw hη b.δ_lt_one e hm hmm h0 hrow hF n hn
   rw [hv.clear n]
-  exact ⟨(hψ n).trans h4.1, h4.2⟩
+  exact h4
+
+/-- **The capital range for the votes, from any start (PROVED).** Edges found once
+serve every start. It may be as low as `m (1-δ)^k` when financing is open there.
+Capital read above that floor and capacity above the part `q` of the demand at
+it never leave the band. The edges may be those of a wider ballot, from `lo` to `hi`, so
+one pair serves every ballot inside it. -/
+theorem ballot_range_from {V : VTree Nd I κ J} {lbar q m1 M ch m lo hi : ℝ} {k : ℕ}
+    (b : Base V.toVData lbar) (hlo : lo ≤ V.tlo) (hhi : V.thi ≤ hi) (hha : hi * lbar < V.prod.α)
+    (hwa : (1 - lo) * lbar < V.prod.ω) (hq : 0 < q) (hq1 : q ≤ 1)
+    (e : FamEdges (full V.toVData) ((1 - V.topUp) * (V.prod.α - hi * lbar)) (V.prod.ω - (1 - lo) * lbar)
+      ((q * (1 - V.P.δ) ^ k) ^ V.prod.g) ((1 - V.P.δ) ^ k) m1 M)
+    (hm : 0 < m) (hmm : m ≤ m1) (h : VHypT V lbar M ch (fun _ => m * (1 - V.P.δ) ^ k))
+    (h0 : ∀ n, V.tr.par n = none → m ≤ V.P.K0 ∨ V.kap n = 1 ∧ (1 - V.P.δ) ^ k * m ≤ V.P.K0)
+    (hrow : ∀ n, row V.tr V.kap n ≤ k)
+    (hsum : ∀ n, (∃ c, V.tr.par c = some n) →
+      ∑ c ∈ univ.filter (fun c => V.tr.par c = some n), V.pr c = V.pr n)
+    (hroot : q * V.prod.D (m * (1 - V.P.δ) ^ k) ≤ capTot V.P)
+    (hcl : ∀ n, q * V.prod.D (m * (1 - V.P.δ) ^ k) ≤ V.cl n) :
+    RangeIn V (fun _ => m * (1 - V.P.δ) ^ k) M := by
+  intro z a hv n hn
+  have hd : 0 < 1 - V.P.δ := by linarith [b.δ_lt_one]
+  obtain ⟨h1, h2⟩ := ballot_range_rows b hlo hhi hha hwa hq hq1 e hm hmm h h0 hrow hsum hroot hcl z a hv n hn
+  exact ⟨(mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hd.le (by linarith [b.δ_pos]) (hrow n)) hm.le).trans h1, h2⟩
 
 /-- **The capital range for the votes, from any start (PROVED).** Edges found once
 serve every start. It may be as low as `m (1-δ)^k` when financing is open there.
