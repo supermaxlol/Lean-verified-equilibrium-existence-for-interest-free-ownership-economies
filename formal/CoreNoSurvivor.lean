@@ -72,27 +72,130 @@ theorem won_over [Nonempty S] (hA : AllocF W sl c z a) (hfull : VHypT (W.full c)
   have h7 : z n 2 ≤ W.hi n := (hzB n).2.2.1.2
   exact ⟨_, ⟨h4.le, by linarith [mul_neg_of_pos_of_neg h6 hs0]⟩, _, ⟨by linarith [(hzB n).2.2.2.1], h5.le⟩, {p, q}, hG, h3⟩
 
-/-- **Where the separate votes end with three such people (PROVED).** Two of them gain from more of the levy on claims and carry it to the top of the menu. One wants more compute and one less, so the third decides on it, and
-the choice is where one more unit is worth just its cost to that person, or at an end. -/
-theorem where_it_ends (hs : SlopesF W c z a) {n : IHist S} {p q r : I} (hA : AllocF W sl c z a) (hfull : VHypT (W.full c) lbar M ch (fun _ => m0))
-    (hpq : VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n)) (W.rl n).quota {p, q})
-    (hpr : VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n)) (W.rl n).quota {p, r})
-    (hqr : VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n)) (W.rl n).quota {q, r})
-    (hlam : 0 < W.lam n) (hJ : 0 < room W c z n) (h1 : 0 < lean W c z a n q) (h2 : 0 < lean W c z a n r)
-    (h3 : 0 < worth W c z a n q) (h4 : worth W c z a n r < 0) :
-    z n 2 = W.hi n ∧ (0 < worth W c z a n p → z n 3 = 1) ∧ (worth W c z a n p < 0 → z n 3 = 0) := by
-  have hm := fun i => mu_pos' hA hfull i n
-  have e2 : ∀ i, W.dInv c plain z a n i = mu (W.full c) plain z a i n * worth W c z a n i := fun i => by
-    unfold worth; rw [mul_div_cancel₀ _ (hm i).ne']
-  refine ⟨hs.split_up n _ hlam hqr fun i hi => ?_, fun h => hs.invest_up n _ hJ hpq fun i hi => ?_, fun h => hs.invest_down n _ hJ hpr fun i hi => ?_⟩
-  · rcases mem_insert.1 hi with rfl | hi
-    · exact mul_pos (hm _) h1
-    · rw [mem_singleton.1 hi]; exact mul_pos (hm _) h2
-  · rw [e2]; rcases mem_insert.1 hi with rfl | hi
-    · exact mul_pos (hm _) h
-    · rw [mem_singleton.1 hi]; exact mul_pos (hm _) h3
-  · rw [e2]; rcases mem_insert.1 hi with rfl | hi
-    · exact mul_neg_of_pos_of_neg (hm _) h
-    · rw [mem_singleton.1 hi]; exact mul_neg_of_pos_of_neg (hm _) h4
+/-! ## The two first dates of an outcome -/
+
+section Dates
+
+open DatedJointExistence EndogenousLoopClosure CompleteLoopRationed CompleteLoopVoteMarket CompleteLoopLongShare
+open CompleteLoopVoteNode CompleteLoopTreeRangeInfinite CompleteLoopWitness CompleteLoopVoteTreeChain
+
+variable {W : VInf Unit I κ J} {k : ℕ} {lbar m0 M c ch : ℝ} {z : Plan (IHist Unit)} {a : I → IHist Unit → ℝ}
+
+/-- Output from one more unit of compute, where compute is short. -/
+noncomputable def adds (m : Mkt) (C K : ℝ) : ℝ := m.g * (m.bs K * C ^ (m.g - 1))
+
+/-- The most there can be at a date that starts with capital `K`, and so the most capital at the next. -/
+noncomputable def most (m : Mkt) (K : ℝ) : ℝ := m.top K + K
+
+/-- **An outcome in a band**: a vote equilibrium of the core with no last date, whose capital and compute stay in some band above zero. -/
+structure Outcome (W : VInf Unit I κ J) (lbar m0 M c ch : ℝ) (z : Plan (IHist Unit)) (a : I → IHist Unit → ℝ) : Prop where
+  votes : W.VoteEq c z a
+  m0_pos : 0 < m0
+  m0_le : m0 ≤ W.P.K0
+  c_pos : 0 < c
+  band : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M
+  cap : ∀ n, c ≤ z n 1
+  full : VHypT (W.full c) lbar M ch (fun _ => m0)
+  box : z ∈ ZBox (W.full c) M ch
+
+/-- What the accounts say about the first two dates. `R` is what a claim returns at the second. -/
+structure Start (W : VInf Unit I κ J) (c : ℝ) (z : Plan (IHist Unit)) (a : I → IHist Unit → ℝ) : Prop where
+  K_pos : 0 < z (at' 0) 0
+  K_le : z (at' 0) 0 ≤ most W.prod W.P.K0
+  C_pos : 0 < z (at' 0) 1
+  build : z (at' 0) 1 = (1 - W.dc) * capTot W.P + spN (W.full c) plain z (at' 0) (z (at' 0) 3) / W.bc
+  meal : ∀ j, eat W c z a j 0 ≤ most W.prod W.P.K0
+  ret_low : ∀ j, (1 - W.P.δ) * (W.x0 j * W.P.K0) ≤ eat W c z a j 0 + a j (at' 0)
+  hold_le : ∀ j, a j (at' 0) ≤ z (at' 0) 0
+  hold_nonneg : ∀ j, 0 ≤ a j (at' 0)
+  ret_pos : 0 < W.r c z (at' 1)
+  ret : W.r c z (at' 1) * z (at' 0) 0 ≤ (W.prod.α + W.prod.γ) * W.prod.Y (z (at' 0) 1) (z (at' 0) 0) + z (at' 0) 0
+  pay : ∀ j, W.ℓ j * ((W.prod.ω - W.lam (at' 1)) * W.prod.Y (z (at' 0) 1) (z (at' 0) 0)) ≤ W.y c z j (at' 1)
+  eat_next : ∀ j, eat W c z a j 1 ≤ W.r c z (at' 1) * a j (at' 0) + W.y c z j (at' 1)
+
+theorem kN_next (n : IHist Unit) : kN (W.full c) plain z (ich n ()) = z n 0 := CoreForgetsStart.kN_ich W c z n ()
+
+theorem cap_next (n : IHist Unit) : CompleteLoopVoteTree.cap (W.full c) z (ich n ()) = z n 1 := by
+  unfold CompleteLoopVoteTree.cap; rw [show (W.full c).tr.par (ich n ()) = some n from ipar_ich n ()]
+
+theorem kN_first : kN (W.full c) plain z (at' 0) = W.P.K0 := by
+  unfold kN; rw [show (W.full c).tr.par (at' 0) = none from par_zero]; rfl
+
+theorem cap_first : CompleteLoopVoteTree.cap (W.full c) z (at' 0) = capTot W.P := by
+  unfold CompleteLoopVoteTree.cap; rw [show (W.full c).tr.par (at' 0) = none from par_zero]; rfl
+
+/-- **The accounts of the two first dates (PROVED).** -/
+theorem Outcome.start [W.Plain] (h : Outcome W lbar m0 M c ch z a) (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) :
+    Start W c z a := by
+  have hl := fun n => (links_of_vote b ho.lam_nonneg ho.lam_le h.votes h.m0_pos h.c_pos h.band h.cap h.full h.box n).1
+  have hd : 0 < 1 - W.P.δ := by linarith [b.δ_lt_one]
+  have hr := fun n => CompleteLoopRiskRunsOut.ret_left b h.full h.box h.band n
+  have hR := fun n => CoreOneWhenUnlike.all_ret (hl n)
+  have hτ := fun n => (h.votes.split_mem n)
+  have hlo : ∀ n, 0 ≤ z n 2 := fun n => by
+    have h1 := (hτ n).1; rw [VInf.Plain.lo] at h1; exact b.tlo_nonneg.trans h1
+  have hhi : ∀ n, z n 2 ≤ 1 := fun n => by
+    have h1 := (hτ n).2; rw [VInf.Plain.hi] at h1; exact h1.trans b.thi_le_one
+  have hK0 := b.reg.K0_pos
+  have hC0 := capTot_pos b.reg
+  have e1 : ich (at' 0) () = at' 1 := at_succ 0
+  have k1 : kN (W.full c) plain z (at' 1) = z (at' 0) 0 := by rw [← e1, kN_next]
+  have c1 : CompleteLoopVoteTree.cap (W.full c) z (at' 1) = z (at' 0) 1 := by rw [← e1, cap_next]
+  have hKp : 0 < z (at' 0) 0 := h.m0_pos.trans_le (h.band _).1
+  have hCp : 0 < z (at' 0) 1 := h.c_pos.trans_le (h.cap _)
+  have y0 : yN (W.full c) plain z (at' 0) = W.prod.Y (capTot W.P) W.P.K0 := by unfold yN; rw [kN_first, cap_first]; rfl
+  have y1 : yN (W.full c) plain z (at' 1) = W.prod.Y (z (at' 0) 1) (z (at' 0) 0) := by unfold yN; rw [k1, c1]; rfl
+  have hY0 := b.mreg.Y_pos hC0 hK0
+  have hY1 := b.mreg.Y_pos hCp hKp
+  have hYt := b.mreg.Y_le_top hC0 hK0
+  have goods := (hl (at' 0)).goods
+  rw [kN_first, cap_first, y0] at goods
+  have hcap := (hl (at' 0)).capacity
+  have hcons : ∀ j, 0 < CompleteLoopVoteTreeChain.cons (W.full c) z a j (at' 0) := fun j => ((hl (at' 0)).saving j).2
+  have hwork : ∀ j, CompleteLoopVoteTreeChain.cons (W.full c) z a j (at' 0) ≤ eats (W.full c) z a j (at' 0) := fun j =>
+    le_add_of_nonneg_right (b.work_nonneg j _ _ (cap_first (W := W) (c := c) (z := z) ▸ hC0) (kN_first (W := W) (c := c) (z := z) ▸ hK0))
+  have hsum := fun j => (single_le_sum (f := fun j => eats (W.full c) z a j (at' 0)) (fun i _ => (hcons i).le.trans (hwork i)) (mem_univ j))
+  have hlam0 := mul_nonneg (ho.lam_nonneg (at' 0)) hY0.le
+  have hrun : 0 ≤ W.prod.uc * min (W.prod.D W.P.K0) (capTot W.P) := mul_nonneg b.mreg.uc_pos.le (lt_min (b.mreg.D_pos hK0) hC0).le
+  have hdK : (1 - W.P.δ) * W.P.K0 ≤ W.P.K0 := mul_le_of_le_one_left hK0.le (by linarith [b.δ_pos])
+  have hG : ∑ j, eats (W.full c) z a j (at' 0) + z (at' 0) 0 ≤ most W.prod W.P.K0 := by
+    unfold most
+    have g2 : ∑ j, eats (W.full c) z a j (at' 0) + z (at' 0) 0 + iN (W.full c) plain z (at' 0) + W.lam (at' 0) * W.prod.Y (capTot W.P) W.P.K0
+      + W.prod.uc * min (W.prod.D W.P.K0) (capTot W.P) = W.prod.Y (capTot W.P) W.P.K0 + (1 - W.P.δ) * W.P.K0 := goods
+    linarith [hcap.1]
+  have hS0 : 0 ≤ ∑ j, eats (W.full c) z a j (at' 0) := sum_nonneg fun i _ => (hcons i).le.trans (hwork i)
+  have hr1 := hR (at' 1)
+  rw [k1, y1] at hr1
+  have hyj := fun j => VInf.Plain.y (W := W) (c := c) (z := z) j (at' 1)
+  refine ⟨hKp, by linarith, hCp, ?_, fun j => ?_, fun j => ?_, fun j => ?_, fun j => (h.votes.limits j _).1, hd.trans_le (hr _), ?_, fun j => ?_, fun j => ?_⟩
+  · have := hcap.2.2 (at' 1) (par_succ 0)
+    rw [c1, cap_first] at this; exact this
+  · exact (hwork j).trans ((hsum j).trans (by linarith))
+  · show _ ≤ W.r c z (at' 0) * ain (W.house c) j (a j) (at' 0) + W.y c z j (at' 0) - a j (at' 0) + a j (at' 0)
+    rw [ain_zero]
+    have h1 := mul_le_mul_of_nonneg_right (hr (at' 0)) (mul_nonneg (b.x0_nonneg j) hK0.le)
+    have h2 : 0 ≤ W.y c z j (at' 0) := by
+      rw [VInf.Plain.y]; exact mul_nonneg (b.ℓ_nonneg j) (hl (at' 0)).covers.2.le
+    linarith
+  · rw [h.votes.clear]
+    exact single_le_sum (f := fun j => a j (at' 0)) (fun i _ => (h.votes.limits i _).1) (mem_univ j)
+  · have h1 := (hl (at' 1)).capacity.1
+    have h2 : rnN (W.full c) plain z (at' 1) ≤ W.prod.γ * W.prod.Y (z (at' 0) 1) (z (at' 0) 0) := by
+      unfold rnN; rw [k1, c1]; exact rn_le b.mreg hCp hKp
+    have h3 := mul_nonneg (mul_nonneg (hlo (at' 1)) (ho.lam_nonneg (at' 1))) hY1.le
+    have h4 := mul_le_mul_of_nonneg_right (show 1 - W.P.δ ≤ 1 by linarith [b.δ_pos]) hKp.le
+    rw [hr1]
+    linarith
+  · rw [hyj]
+    refine mul_le_mul_of_nonneg_left ?_ (b.ℓ_nonneg j)
+    show _ ≤ (W.prod.ω - (1 - z (at' 1) 2) * W.lam (at' 1)) * yN (W.full c) plain z (at' 1)
+    rw [y1]
+    have h3 := mul_nonneg (mul_nonneg (hlo (at' 1)) (ho.lam_nonneg (at' 1))) hY1.le
+    linarith
+  · show W.r c z (at' 1) * ain (W.house c) j (a j) (at' (0 + 1)) + W.y c z j (at' 1) - a j (at' 1) ≤ _
+    rw [ain_succ]
+    linarith [(h.votes.limits j (at' 1)).1]
+
+end Dates
 
 end CoreNoSurvivor
