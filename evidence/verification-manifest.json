@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2101,
-  "audited_endpoints": 23097,
+  "module_count": 2102,
+  "audited_endpoints": 23111,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -47021,9 +47021,9 @@
       "stage": "CORE",
       "title": "Two first charters that keep themselves",
       "source": "formal/CoreBothKeep.lean",
-      "source_sha256": "b9baf0ea7879d97177ca612b847303e86644a0cf4be590500f23d9caf5012fd1",
+      "source_sha256": "26c4970c98574a47200ca24f35625e0185c3645fc3cf68b427c7cff4e0fd4c6d",
       "audit_log": "evidence/axioms/CoreBothKeep.txt",
-      "audit_log_sha256": "aa5076989f5fa39be8599e263e9f40a793bcae0285552c01870045675024515f",
+      "audit_log_sha256": "f2b910792b0ec4bdccaa1aaea4b18925f03056bfcc867be5ae458d25c4718e4e",
       "audited_declarations": [
         "CoreBothKeep.loss_zero",
         "CoreBothKeep.loss_tangent",
@@ -47041,8 +47041,32 @@
         "CoreBothKeep.townW_ok",
         "CoreBothKeep.town_level",
         "CoreBothKeep.town_rests",
+        "CoreBothKeep.claims_town",
+        "CoreBothKeep.heads_town",
+        "CoreBothKeep.claims_town_keeps",
+        "CoreBothKeep.heads_town_keeps",
         "CoreBothKeep.both_charters_keep",
         "CoreBothKeep.two_thirds_keep"
+      ]
+    },
+    "CoreLockCost": {
+      "stage": "CORE",
+      "title": "What a locked rule costs, and what bounds it",
+      "source": "formal/CoreLockCost.lean",
+      "source_sha256": "7ed0a52dd39d7c02cbd658831fa4d31693ac1bba1245e509b03a8f89762ada99",
+      "audit_log": "evidence/axioms/CoreLockCost.txt",
+      "audit_log_sha256": "eebf7a0b350aa9d10afe8be8b4dc9690c00a9165184ac5d0ab342f888b9e71d2",
+      "audited_declarations": [
+        "CoreLockCost.rests_apart",
+        "CoreLockCost.rest_shifts_all",
+        "CoreLockCost.rest_bound",
+        "CoreLockCost.lose_at_given_prices",
+        "CoreLockCost.little_to_lose",
+        "CoreLockCost.narrow_range",
+        "CoreLockCost.narrow_locks",
+        "CoreLockCost.town_level_rest",
+        "CoreLockCost.power_between",
+        "CoreLockCost.heads_keep_costs_NEGATIVE"
       ]
     },
     "CoreLateMeals": {
