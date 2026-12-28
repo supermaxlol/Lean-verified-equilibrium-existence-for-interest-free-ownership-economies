@@ -2633,7 +2633,7 @@ theorem come_back_band_necessary [W.Plain]
       < hi / lo := by
     rw [div_lt_iff₀ hpos0]
     calc eatN W c z a j (at' (t + 1)) < W.ℓ j * hi := hcj1
-      _ = (hi / lo) * (W.ℓ j * lo) := by field_simp; ring
+      _ = (hi / lo) * (W.ℓ j * lo) := by field_simp
       _ ≤ (hi / lo) * eatN W c z a j (at' t) :=
           mul_le_mul_of_nonneg_left hcj0 (div_pos hhi hlo).le
   have hσ : 0 < W.σ j := by linarith [G.base.σ_gt_one j]
