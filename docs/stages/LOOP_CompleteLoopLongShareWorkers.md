@@ -41,8 +41,8 @@ at rest they stay where they started. Working does not change that.
 
 - `runs_out` and `less_patient_worker` need a certain future, open financing and the same
   curvature as the more patient household. Whether the share stays at zero from some
-  date on is not claimed. With real risk the less patient household may save against
-  it, and its long-run share is **OPEN**.
+  date on is not claimed. For real risk and unlike curvature see `CompleteLoopRiskRunsOut`: it still comes
+  back to holding none. How much it holds in between is **OPEN**.
 - `less_patient_worker` is about vote equilibria whose capital and capacity stay in a band
   above zero. The existence theorem gives one.
 - `any_division_lasts` is at the capital where the return is worth exactly the patience. It
