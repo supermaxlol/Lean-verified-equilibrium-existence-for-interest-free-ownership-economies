@@ -28,7 +28,7 @@ gains in the first order. What the household loses because `s` is above a half i
 ## Limits
 
 - The gain is measured at prices that the voter takes as given. If all sell, prices move, and that isn't counted.
-- It is about parts of claims just above the part of work. How far above is enough for the rule to keep itself is **OPEN**.
+- It is about parts of claims just above the part of work. `CoreGapHolds` shows how far above is enough.
 -/
 
 namespace CoreSellFirst
@@ -68,18 +68,13 @@ theorem sums {x c0 c1 : ℝ} (hx : x ∈ Set.Icc (1 / 2 : ℝ) (1 / 2 + 1 / 5000
   have := mul_lt_mul_of_pos_left key b0
   linarith
 
-/-- **Where nothing moves, an owner of a little more than its part of the work gains by selling before the levy falls on claims (PROVED).** -/
-theorem gains_by_selling {K q s : ℝ} (hK : 0 < K) (hD : (fixedL (restP K q)).D K = q)
+/-- **Prices of the economy at rest with the levy on work (PROVED).** -/
+theorem rest_prices {K q s : ℝ} (hK : 0 < K) (hD : (fixedL (restP K q)).D K = q)
     (hR : 24 / 25 * (33 / 100 * (fixedL (restP K q)).Y q K / K + 23 / 25) = 1)
-    (hl : ∀ n, NodeLinks ((restW K q s).full q) (still K q 0) (fun j _ => (restW K q s).x0 j * K) n)
-    {i : Fin 2} (hx : (restW K q s).x0 i ∈ Set.Icc (1 / 2 : ℝ) (1 / 2 + 1 / 50000)) (n : IHist Unit) :
-    PathGains (restW K q s) q (still K q 0) (fun j _ => (restW K q s).x0 j * K) i n (laterOn n) ∧
-      ∀ m, cN ((restW K q s).house q) ((restW K q s).r q (withSplit (still K q 0) (laterOn n))) ((restW K q s).y q (withSplit (still K q 0) (laterOn n))) i
-          (fun _ => (restW K q s).x0 i * K) m
-        ≤ cN ((restW K q s).house q) ((restW K q s).r q (still K q 0)) ((restW K q s).y q (still K q 0)) i (fun _ => (restW K q s).x0 i * K) m := by
-  classical
+    (hl : ∀ n, NodeLinks ((restW K q s).full q) (still K q 0) (fun j _ => (restW K q s).x0 j * K) n) :
+    (∀ m, (restW K q s).r q (still K q 0) m = 25 / 24) ∧ (∀ m, wgN ((restW K q s).full q) plain (still K q 0) m = 61 * 73 / 19800 * K) ∧
+      (∀ m, yN ((restW K q s).full q) plain (still K q 0) m = 73 / 198 * K) ∧ ∀ m, kN ((restW K q s).full q) plain (still K q 0) m = K := by
   set W := restW K q s with hW
-  set x := W.x0 i with hxd
   have hcq : capTot W.P = q := by show ∑ _j : Fin 1, q = q; simp
   have hkN : ∀ m, kN (W.full q) plain (still K q 0) m = K := fun m => by unfold kN; split <;> rfl
   have hC : ∀ m, CompleteLoopVoteTree.cap (W.full q) (still K q 0) m = q := fun m => by unfold CompleteLoopVoteTree.cap; split <;> [exact hcq; rfl]
@@ -109,9 +104,26 @@ theorem gains_by_selling {K q s : ℝ} (hK : 0 < K) (hD : (fixedL (restP K q)).D
     rw [hkN, hyN, eα, eδ, g6, show iN (W.full q) plain (still K q 0) m = 0 by linarith, show still K q 0 m 2 = 0 from rfl] at g5
     refine mul_right_cancel₀ hK.ne' (g5.trans ?_)
     ring
+  refine ⟨hr, fun m => ?_, hyN, hkN⟩
+  show (W.prod.ω - (1 - 0) * (1 / 100)) * yN (W.full q) plain (still K q 0) m = _
+  rw [eω, hyN]; ring
+
+/-- **Where nothing moves, an owner of a little more than its part of the work gains by selling before the levy falls on claims (PROVED).** -/
+theorem gains_by_selling {K q s : ℝ} (hK : 0 < K) (hD : (fixedL (restP K q)).D K = q)
+    (hR : 24 / 25 * (33 / 100 * (fixedL (restP K q)).Y q K / K + 23 / 25) = 1)
+    (hl : ∀ n, NodeLinks ((restW K q s).full q) (still K q 0) (fun j _ => (restW K q s).x0 j * K) n)
+    {i : Fin 2} (hx : (restW K q s).x0 i ∈ Set.Icc (1 / 2 : ℝ) (1 / 2 + 1 / 50000)) (n : IHist Unit) :
+    PathGains (restW K q s) q (still K q 0) (fun j _ => (restW K q s).x0 j * K) i n (laterOn n) ∧
+      ∀ m, cN ((restW K q s).house q) ((restW K q s).r q (withSplit (still K q 0) (laterOn n))) ((restW K q s).y q (withSplit (still K q 0) (laterOn n))) i
+          (fun _ => (restW K q s).x0 i * K) m
+        ≤ cN ((restW K q s).house q) ((restW K q s).r q (still K q 0)) ((restW K q s).y q (still K q 0)) i (fun _ => (restW K q s).x0 i * K) m := by
+  classical
+  set W := restW K q s with hW
+  set x := W.x0 i with hxd
+  obtain ⟨hr, hw, hyN, hkN⟩ := rest_prices hK hD hR hl
   have hy : ∀ m, W.y q (still K q 0) i m = 61 * 73 / 39600 * K := fun m => by
-    show 1 / 2 * ((W.prod.ω - (1 - 0) * (1 / 100)) * yN (W.full q) plain (still K q 0) m) = _
-    rw [eω, hyN]; ring
+    show 1 / 2 * wgN (W.full q) plain (still K q 0) m = _
+    rw [hw]; ring
   have hr' : ∀ m, W.r q (withSplit (still K q 0) (laterOn n)) m = 25 / 24 - laterOn n m * (73 / 19800) := fun m => by
     rw [ret_split, hr, hkN, hyN]
     show _ - (laterOn n m - 0) * (1 / 100) * _ / _ = _
@@ -211,21 +223,14 @@ theorem gains_by_selling {K q s : ℝ} (hK : 0 < K) (hD : (fixedL (restP K q)).D
     ite_eq_left rfl, ite_eq_left rfl]
   ring
 
-/-- **A rule that no vote at one node changes, and that does not keep itself (NEGATIVE).** Yearly numbers, a levy of 1%, and two households that do half of the work each. The first holds the
-part `s` of all claims, from a half to `0.50002`. Votes are by claims and the whole split is on the ballot. The economy is at rest with the levy on work.
-
-1. It is a vote equilibrium of the core: at no node does a decisive group gain from another split there.
-2. The first household holds at least its part of the work at every node. With the claims it holds in force, it never eats more when the levy falls on claims at the next date.
-3. Still a decisive group gains from that path at every node, because its members sell first. So the rule does not keep itself. -/
-theorem replan_NEGATIVE : ∃ K q : ℝ, 0 < K ∧ 0 < q ∧ ∀ s ∈ Set.Icc (1 / 2 : ℝ) (1 / 2 + 1 / 50000), ∃ z a, (restW K q s).VoteEq q z a ∧
-    (∀ n, z n 2 = 0 ∧ xN ((restW K q s).full q) plain z a n 0 = s ∧ (restW K q s).ℓ 0 ≤ s) ∧
-    (∀ n m, cN ((restW K q s).house q) ((restW K q s).r q (withSplit z (laterOn n))) ((restW K q s).y q (withSplit z (laterOn n))) 0 (a 0) m
-      ≤ cN ((restW K q s).house q) ((restW K q s).r q z) ((restW K q s).y q z) 0 (a 0) m) ∧
-    (∀ n, PathFrom (restW K q s) z n (laterOn n) ∧ PathMoves (restW K q s) q z a n (laterOn n)) ∧ ¬ KeepsItself (restW K q s) q z a := by
-  classical
-  obtain ⟨K, q, hK, hq, hD, hR⟩ := rest_level
-  refine ⟨K, q, hK, hq, fun s hs => ?_⟩
-  have b := restW_base (s := s) hK hq ⟨by linarith [hs.1], by linarith [hs.2]⟩
+/-- **Any division from a half on lasts, with the levy on work (PROVED)**, and the core's links hold. -/
+theorem rest_votes {K q s : ℝ} (hK : 0 < K) (hq : 0 < q) (hD : (fixedL (restP K q)).D K = q)
+    (hR : 24 / 25 * (33 / 100 * (fixedL (restP K q)).Y q K / K + 23 / 25) = 1) (hs : s ∈ Set.Icc (1 / 2 : ℝ) 1) :
+    VoteBase (restW K q s).toVData (1 / 50) ∧ InfOK (restW K q s) (1 / 50) 0 ∧
+      (restW K q s).VoteEq q (still K q 0) (fun j _ => (restW K q s).x0 j * K) ∧
+      (∀ n, NodeLinks ((restW K q s).full q) (still K q 0) (fun j _ => (restW K q s).x0 j * K) n) ∧
+      ∀ n j, xN ((restW K q s).full q) plain (still K q 0) (fun j _ => (restW K q s).x0 j * K) n j = (restW K q s).x0 j := by
+  have b := restW_base (s := s) hK hq ⟨by linarith [hs.1], hs.2⟩
   have ho : InfOK (restW K q s) (1 / 50) 0 := line_ok rfl rfl rfl
   have hcq : capTot (restW K q s).P = q := by show ∑ _j : Fin 1, q = q; simp
   have h := any_division_lasts (W := restW K q s) (c := q) b ho (fun _ => rfl) (l := 1 / 100)
@@ -234,28 +239,7 @@ theorem replan_NEGATIVE : ∃ K q : ℝ, 0 < K ∧ 0 < q ∧ ∀ s ∈ Set.Icc (
     have hv : (restW K q s).VoteEq q (still K q 0) fun j _ => (restW K q s).x0 j * K := h.1
     have hx : ∀ n j, xN ((restW K q s).full q) plain (still K q 0) (fun j _ => (restW K q s).x0 j * K) n j = (restW K q s).x0 j := h.2
     have hl := CoreOneWhenUnlike.links_when_kept b ho rfl hcq.ge hK hv (fun _ => le_rfl) fun _ => hcq.symm
-    have hp : ∀ n, PathFrom (restW K q s) (still K q 0) n (laterOn n) := fun n m => ⟨by
-      show laterOn n m ∈ Set.Icc (0 : ℝ) 1
-      unfold laterOn; split_ifs <;> norm_num, fun hb => by
-      unfold laterOn; rw [ite_eq_right (by rintro rfl; exact hb (.step .refl (ipar_ich n ())))]; rfl⟩
-    have hm : ∀ n, PathMoves (restW K q s) q (still K q 0) (fun j _ => (restW K q s).x0 j * K) n (laterOn n) := fun n => by
-      refine ⟨univ.filter fun i => 1 / 2 ≤ (restW K q s).x0 i, ?_, fun i hi => (gains_by_selling hK hD hR hl ⟨(mem_filter.1 hi).2, ?_⟩ n).1⟩
-      · have e : xN ((restW K q s).full q) plain (still K q 0) (fun j _ => (restW K q s).x0 j * K) n = ![s, 1 - s] := funext (hx n)
-        show 1 / 2 * ∑ i, xN ((restW K q s).full q) plain (still K q 0) (fun j _ => (restW K q s).x0 j * K) n i
-          < ∑ i ∈ univ.filter fun i => 1 / 2 ≤ (![s, 1 - s] : Fin 2 → ℝ) i, xN ((restW K q s).full q) plain (still K q 0) (fun j _ => (restW K q s).x0 j * K) n i
-        rw [e, sum_filter, Fin.sum_univ_two, Fin.sum_univ_two]
-        show 1 / 2 * (s + (1 - s)) < (if 1 / 2 ≤ s then s else 0) + if 1 / 2 ≤ 1 - s then 1 - s else 0
-        rw [ite_eq_left hs.1]
-        split_ifs with h1
-        · linarith
-        · linarith
-      · have h1 : (![s, 1 - s] : Fin 2 → ℝ) i ≤ 1 / 2 + 1 / 50000 := by
-          fin_cases i
-          · exact hs.2
-          · show 1 - s ≤ _; linarith [hs.1]
-        exact h1
-    refine ⟨_, _, hv, fun n => ⟨rfl, hx n 0, hs.1⟩, fun n m => (gains_by_selling hK hD hR hl (i := 0) hs n).2 m, fun n => ⟨hp n, hm n⟩, fun hk => ?_⟩
-    exact hk ⟨0, Fin.elim0⟩ _ (hp _) (hm _)
+    exact ⟨b, ho, hv, hl, hx⟩
   · have h1 : (univ.filter fun j => (restW K q s).x0 j < (restW K q s).ℓ j) ⊆ {1} := fun j hj => by
       have h2 := (mem_filter.1 hj).2
       fin_cases j
@@ -277,9 +261,60 @@ theorem replan_NEGATIVE : ∃ K q : ℝ, 0 < K ∧ 0 < q ∧ ∀ s ∈ Set.Icc (
     show 24 / 25 * ((33 / 100 - 0 * (1 / 100)) * (fixedL (restP K q)).Y q K / K + (1 - 2 / 25)) = 1
     linear_combination hR
 
+
+/-- `replan_NEGATIVE` at given levels of capital and compute. -/
+theorem replan_at {K q : ℝ} (hK : 0 < K) (hq : 0 < q) (hD : (fixedL (restP K q)).D K = q)
+    (hR : 24 / 25 * (33 / 100 * (fixedL (restP K q)).Y q K / K + 23 / 25) = 1) : ∀ s ∈ Set.Icc (1 / 2 : ℝ) (1 / 2 + 1 / 50000), ∃ z a, (restW K q s).VoteEq q z a ∧
+    (∀ n, z n 2 = 0 ∧ xN ((restW K q s).full q) plain z a n 0 = s ∧ (restW K q s).ℓ 0 ≤ s) ∧
+    (∀ n m, cN ((restW K q s).house q) ((restW K q s).r q (withSplit z (laterOn n))) ((restW K q s).y q (withSplit z (laterOn n))) 0 (a 0) m
+      ≤ cN ((restW K q s).house q) ((restW K q s).r q z) ((restW K q s).y q z) 0 (a 0) m) ∧
+    (∀ n, PathFrom (restW K q s) z n (laterOn n) ∧ PathMoves (restW K q s) q z a n (laterOn n)) ∧ ¬ KeepsItself (restW K q s) q z a := by
+  classical
+  intro s hs
+  obtain ⟨b, ho, hv, hl, hx⟩ := rest_votes hK hq hD hR (s := s) ⟨hs.1, by linarith [hs.2]⟩
+  have hp : ∀ n, PathFrom (restW K q s) (still K q 0) n (laterOn n) := fun n m => ⟨by
+    show laterOn n m ∈ Set.Icc (0 : ℝ) 1
+    unfold laterOn; split_ifs <;> norm_num, fun hb => by
+    unfold laterOn; rw [ite_eq_right (by rintro rfl; exact hb (.step .refl (ipar_ich n ())))]; rfl⟩
+  have hm : ∀ n, PathMoves (restW K q s) q (still K q 0) (fun j _ => (restW K q s).x0 j * K) n (laterOn n) := fun n => by
+    refine ⟨univ.filter fun i => 1 / 2 ≤ (restW K q s).x0 i, ?_, fun i hi => (gains_by_selling hK hD hR hl ⟨(mem_filter.1 hi).2, ?_⟩ n).1⟩
+    · have e : xN ((restW K q s).full q) plain (still K q 0) (fun j _ => (restW K q s).x0 j * K) n = ![s, 1 - s] := funext (hx n)
+      show 1 / 2 * ∑ i, xN ((restW K q s).full q) plain (still K q 0) (fun j _ => (restW K q s).x0 j * K) n i
+        < ∑ i ∈ univ.filter fun i => 1 / 2 ≤ (![s, 1 - s] : Fin 2 → ℝ) i, xN ((restW K q s).full q) plain (still K q 0) (fun j _ => (restW K q s).x0 j * K) n i
+      rw [e, sum_filter, Fin.sum_univ_two, Fin.sum_univ_two]
+      show 1 / 2 * (s + (1 - s)) < (if 1 / 2 ≤ s then s else 0) + if 1 / 2 ≤ 1 - s then 1 - s else 0
+      rw [ite_eq_left hs.1]
+      split_ifs with h1
+      · linarith
+      · linarith
+    · have h1 : (![s, 1 - s] : Fin 2 → ℝ) i ≤ 1 / 2 + 1 / 50000 := by
+        fin_cases i
+        · exact hs.2
+        · show 1 - s ≤ _; linarith [hs.1]
+      exact h1
+  refine ⟨_, _, hv, fun n => ⟨rfl, hx n 0, hs.1⟩, fun n m => (gains_by_selling hK hD hR hl (i := 0) hs n).2 m, fun n => ⟨hp n, hm n⟩, fun hk => ?_⟩
+  exact hk ⟨0, Fin.elim0⟩ _ (hp _) (hm _)
+
+/-- **A rule that no vote at one node changes, and that does not keep itself (NEGATIVE).** Yearly numbers, a levy of 1%, and two households that do half of the work each. The first holds the
+part `s` of all claims, from a half to `0.50002`. Votes are by claims and the whole split is on the ballot. The economy is at rest with the levy on work.
+
+1. It is a vote equilibrium of the core: at no node does a decisive group gain from another split there.
+2. The first household holds at least its part of the work at every node. With the claims it holds in force, it never eats more when the levy falls on claims at the next date.
+3. Still a decisive group gains from that path at every node, because its members sell first. So the rule does not keep itself. -/
+theorem replan_NEGATIVE : ∃ K q : ℝ, 0 < K ∧ 0 < q ∧ ∀ s ∈ Set.Icc (1 / 2 : ℝ) (1 / 2 + 1 / 50000), ∃ z a, (restW K q s).VoteEq q z a ∧
+    (∀ n, z n 2 = 0 ∧ xN ((restW K q s).full q) plain z a n 0 = s ∧ (restW K q s).ℓ 0 ≤ s) ∧
+    (∀ n m, cN ((restW K q s).house q) ((restW K q s).r q (withSplit z (laterOn n))) ((restW K q s).y q (withSplit z (laterOn n))) 0 (a 0) m
+      ≤ cN ((restW K q s).house q) ((restW K q s).r q z) ((restW K q s).y q z) 0 (a 0) m) ∧
+    (∀ n, PathFrom (restW K q s) z n (laterOn n) ∧ PathMoves (restW K q s) q z a n (laterOn n)) ∧ ¬ KeepsItself (restW K q s) q z a := by
+  obtain ⟨K, q, hK, hq, hD, hR⟩ := rest_level
+  exact ⟨K, q, hK, hq, replan_at hK hq hD hR⟩
+
 end CoreSellFirst
 
 #print axioms CoreSellFirst.next_ne
 #print axioms CoreSellFirst.sums
+#print axioms CoreSellFirst.rest_prices
 #print axioms CoreSellFirst.gains_by_selling
+#print axioms CoreSellFirst.rest_votes
+#print axioms CoreSellFirst.replan_at
 #print axioms CoreSellFirst.replan_NEGATIVE
