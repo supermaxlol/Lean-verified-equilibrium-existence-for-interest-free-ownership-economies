@@ -3521,13 +3521,11 @@ theorem aggregate_euler_NEGATIVE :
     norm_num at h0 h1
     -- h0 : 7 ^ (-σ') = β * (9/8) * 5 ^ (-σ')
     -- h1 : 5 ^ (-σ') = β * (9/8) * 4 ^ (-σ')
-    have hβr : (0 : ℝ) < β * (9 / 8) := mul_pos hβ (by norm_num)
     have key : (25 : ℝ) ^ (-σ') = 28 ^ (-σ') := by
       have e1 : ((5 : ℝ) ^ (-σ')) ^ 2
           = (7 : ℝ) ^ (-σ') * (4 : ℝ) ^ (-σ') := by
         rw [h0, h1]
         field_simp
-        ring
       have e2 : ((5 : ℝ) ^ (-σ')) ^ 2 = (25 : ℝ) ^ (-σ') := by
         rw [← Real.rpow_natCast ((5 : ℝ) ^ (-σ')) 2,
           ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 5)]
