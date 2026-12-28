@@ -31,7 +31,7 @@ and below it the owners want more compute too, so the plan would not stand even 
 ## Limits
 
 - **Voters take prices, returns and capital as given**, as everywhere in the core. So a package need not be better for people in the end.
-- **Whether some outcome survives joint ballots in every economy is OPEN.** With three people whose slopes point three ways, some majority gains from a package at every choice inside the menu. That is by hand.
+- An outcome need not survive in every economy: `CoreNoSurvivor.no_survivor_NEGATIVE` has one where none does. **Which economies keep an outcome is OPEN.**
 - One node at a time. A package over several dates is not here.
 - `package_carries` needs both sides in one group that decides. Where one side decides alone the first result applies if it agrees within itself.
 - The example has a certain future. The general results hold with shocks and closures, and most of them with small loans.
