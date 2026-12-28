@@ -1,0 +1,1163 @@
+/-
+Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Author: Shehzad Ahmed
+-/
+import CoreLockCost
+
+/-!
+# The locks survive foresight, for a small levy
+
+In `CoreBothKeep` two towns at rest each keep their own first rule. Voters there take prices and capital as given. Here they do not. They foresee the whole path of capital, wages and returns that a change brings about.
+
+## Which foresight
+
+The motion is one change of the split, for good, voted once at the first date. Everybody plans rightly on the true path after it, and compares that life with the rest they leave.
+
+## PROVED
+
+- `foresight_keeps_heads`: the town that votes by heads, at yearly numbers, with any levy up to 0.2% of output. The motion gives the whole levy back to work. Both small owners lose over their lives. The first household gains. So the motion is not carried.
+- `foresight_keeps_claims`: the town that votes by claims, same people and same levies. The motion moves the whole levy to claims. The first household, with 70% of all claims and half of the work, loses. So the motion is not carried.
+- Both hold in **every** equilibrium with the new split, so nothing hangs on which path people foresee. `path_exists` says that there is one.
+- `foresight_below`, `foresight_above`: the same for any economy of the setting `Steady`, with one inequality that says how small the levy must be. Claims may be divided in any way between two classes.
+- `account`: what a household gains against its meal at rest, valued at the prices of the rest. It is exact. `by_parts` writes it with the wage weighed by what the household has more of the work than of the claims.
+- `never_above`, `never_below`: with a certain future, capital never passes the rest it goes to, **whoever owns what**, also when some run out of claims. `CoreForgetsStart.order_kept` has shocks, but needs everybody in proportion.
+
+## NEGATIVE
+
+- `below_needed_NEGATIVE`: in the town that votes by heads, the first household meets every condition of `foresight_below` but one. It holds more than its part of the work. It gains from the same motion, with the same foresight.
+
+## How
+
+At the first date capital has not moved. A household with the part `x` of the claims and `l` of the work pays `(l - x)` times the levy at once, if the levy moves to it. Wages take the levy back only as capital moves. What is left at later dates is of second order in
+the levy. So for a small levy the first date decides.
+
+## What is old here
+
+Votes over taxes by people who foresee what a tax does to the economy are not new: Krusell, Quadrini and Ríos-Rull (1997). That a tax on capital falls on wages in the long run is Judd (1985) and Chamley (1986). What is added is that two rules on one ballot each keep
+themselves under such foresight.
+
+## Limits
+
+- **One vote.** A voter who foresees **later** votes is **OPEN**. A majority may accept a loss now if the change can be undone.
+- **A small levy.** At 1% there are numbers from a solver only, and no proof. They say the same.
+- A certain future, financing open, everybody with one patience and one curvature. Compute is plentiful all along the path and does not wear out. Real shocks are **OPEN**.
+- One household does not think that its own saving moves prices.
+- `never_above` and `never_below` keep capital on one side of the new rest. They do not say that it gets there.
+-/
+
+namespace CoreForesight
+
+open Finset Filter Topology
+open DatedJointExistence EndogenousLoopClosure CompleteLoopProduction CompleteLoopRationed CompleteLoopTree CompleteLoopTreeInf
+  CompleteLoopNodeRange CompleteLoopVoteTreeHouse CompleteLoopVoteTree CompleteLoopVoteTreeRange CompleteLoopVoteNode CompleteLoopVoteTreeCut
+  CrraGeneralSigma CorePriceWhenShut CoreRuleKeepsItself CoreBothKeep
+open CompleteLoopTreeRangeInfinite (ich ipar_ich)
+open CorePartPrices (eatN)
+
+universe u
+
+/-! ## One household -/
+
+/-- What a household gains against its meal at rest, valued at the prices of the rest (PROVED). Exact, for any plan `A` of claims, any returns `R` and any wages `w`. -/
+theorem account {β l w0 : ℝ} (hβ : β ≠ 0) (R w A : ℕ → ℝ) (N : ℕ) :
+    ∑ t ∈ range (N + 1), β ^ t * ((R t * A t + l * w t - A (t + 1)) - (l * w0 + (1 / β - 1) * A 0))
+      = ∑ t ∈ range (N + 1), β ^ t * (l * (w t - w0) + A t * (R t - 1 / β)) - β ^ N * (A (N + 1) - A 0) := by
+  induction N with
+  | zero => simp; ring
+  | succ N ih =>
+    have e : β * (1 / β) = 1 := mul_one_div_cancel hβ
+    rw [sum_range_succ, ih, sum_range_succ _ (N + 1), pow_succ]
+    linear_combination β ^ N * (A (N + 1) - A 0) * e
+
+/-- The same gain, by parts: the wage weighs with what the household has more of the work than of the claims, and the total with its part `x` of the claims (PROVED). -/
+theorem by_parts {β l w0 K R w x : ℝ} : l * (w - w0) + x * K * (R - 1 / β) = (l - x) * (w - w0) + x * ((w + R * K - K / β) - w0) := by ring
+
+theorem eats_more {σ q x y : ℝ} (hσ : 0 < σ) (hq : 0 < q) (hx : 0 < x) (hy : 0 < y) (h : q * y ^ (-σ) ≤ x ^ (-σ)) : q ^ (1 / σ) * x ≤ y := by
+  by_contra hlt
+  push Not at hlt
+  have h1 := Real.rpow_lt_rpow_of_neg hy hlt (neg_lt_zero.2 hσ)
+  rw [Real.mul_rpow (Real.rpow_nonneg hq.le _) hx.le, ← Real.rpow_mul hq.le, show 1 / σ * -σ = -1 by field_simp, Real.rpow_neg_one] at h1
+  have h2 := mul_lt_mul_of_pos_left h1 hq
+  rw [← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h2
+  linarith
+
+theorem eats_less {σ q x y : ℝ} (hσ : 0 < σ) (hq : 0 < q) (hx : 0 < x) (h : x ^ (-σ) ≤ q * y ^ (-σ)) : y ≤ q ^ (1 / σ) * x := by
+  by_contra hlt
+  push Not at hlt
+  have h1 := Real.rpow_lt_rpow_of_neg (mul_pos (Real.rpow_pos_of_pos hq _) hx) hlt (neg_lt_zero.2 hσ)
+  rw [Real.mul_rpow (Real.rpow_nonneg hq.le _) hx.le, ← Real.rpow_mul hq.le, show 1 / σ * -σ = -1 by field_simp, Real.rpow_neg_one] at h1
+  have h2 := mul_lt_mul_of_pos_left h1 hq
+  rw [← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h2
+  linarith
+
+/-! ## A path of capital, with any division of claims -/
+
+/-- **What the technology gives at each amount of capital**: a return `R` that falls, and wages `w` and returns on all capital that do not. -/
+structure Tech (R w : ℝ → ℝ) : Prop where
+  falls : ∀ {K K'}, 0 < K → K < K' → R K' < R K
+  all_up : ∀ {K K'}, 0 < K → K ≤ K' → R K * K ≤ R K' * K'
+  wage_up : ∀ {K K'}, 0 < K → K ≤ K' → w K ≤ w K'
+  ret_pos : ∀ {K}, 0 < K → 0 < R K
+  wage_pos : ∀ {K}, 0 < K → 0 < w K
+
+/-- **A path**: everybody plans rightly at the returns and wages that all together bring about. Nobody owes. Claims are divided in any way, and may reach zero. -/
+structure Path {I : Type*} [Fintype I] (σ β : ℝ) (l : I → ℝ) (R w : ℝ → ℝ) (K : ℕ → ℝ) (A e : I → ℕ → ℝ) : Prop where
+  own : ∀ t, ∑ j, A j t = K t
+  cap : ∀ t, 0 < K t
+  nonneg : ∀ j t, 0 ≤ A j t
+  eat : ∀ j t, e j t = R (K t) * A j t + l j * w (K t) - A j (t + 1)
+  pos : ∀ j t, 0 < e j t
+  save_ge : ∀ j t, β * R (K (t + 1)) * e j (t + 1) ^ (-σ) ≤ e j t ^ (-σ)
+  save : ∀ j t, 0 < A j (t + 1) → e j t ^ (-σ) = β * R (K (t + 1)) * e j (t + 1) ^ (-σ)
+  works : ∀ j, 0 < l j
+  work_all : ∑ j, l j = 1
+  floor : ∀ j T {g : ℝ}, 0 < g → (∀ s, T ≤ s → g ≤ l j * w (K s)) → ∃ fl > 0, ∀ s, fl ≤ e j s
+
+variable {I : Type*} [Fintype I] {σ β : ℝ} {l : I → ℝ} {R w : ℝ → ℝ} {K : ℕ → ℝ} {A e : I → ℕ → ℝ}
+
+theorem Path.all_eat (h : Path σ β l R w K A e) (t : ℕ) : ∑ j, e j t = R (K t) * K t + w (K t) - K (t + 1) := by
+  rw [sum_congr rfl fun j _ => h.eat j t, sum_sub_distrib, sum_add_distrib, ← mul_sum, ← sum_mul, h.own, h.own, h.work_all, one_mul]
+
+theorem Path.one (h : Path σ β l R w K A e) : Nonempty I := by
+  by_contra hn
+  have := not_nonempty_iff.1 hn
+  have := h.work_all
+  simp at this
+
+/-- **Capital that starts above its rest never falls below it (PROVED)**, whoever owns what. -/
+theorem never_below (hσ : 0 < σ) (hβ : 0 < β) (T : Tech R w) (h : Path σ β l R w K A e) {K1 : ℝ} (h1 : 0 < K1) (hR : β * R K1 = 1) (h0 : K1 ≤ K 0) (t : ℕ) :
+    K1 ≤ K t := by
+  obtain ⟨i⟩ := h.one
+  induction t with
+  | zero => exact h0
+  | succ t ih =>
+    by_contra hlt
+    push Not at hlt
+    set G := R K1 * K1 + w K1 with hG
+    have hGl : ∀ s, K s ≤ K1 → R (K s) * K s + w (K s) ≤ G := fun s hs => add_le_add (T.all_up (h.cap s) hs) (T.wage_up (h.cap s) hs)
+    have hGt : G ≤ R (K t) * K t + w (K t) := add_le_add (T.all_up h1 ih) (T.wage_up h1 ih)
+    set ε := ∑ j, e j t - (G - K1) with hε
+    have hε0 : 0 < ε := by rw [hε, h.all_eat]; linarith
+    -- below the rest, everybody eats more at each date
+    have up : ∀ s, K (s + 1) ≤ K1 → ∀ j, e j s ≤ e j (s + 1) := fun s hs j => by
+      have k1 : 1 ≤ β * R (K (s + 1)) := by
+        rcases hs.eq_or_lt with h2 | h2
+        · rw [h2, hR]
+        · have := mul_lt_mul_of_pos_left (T.falls (h.cap _) h2) hβ
+          linarith
+      have k2 := eats_more hσ one_pos (h.pos j s) (h.pos j (s + 1)) (by
+        rw [one_mul]
+        refine le_trans ?_ (h.save_ge j s)
+        exact le_mul_of_one_le_left (Real.rpow_nonneg (h.pos j _).le _) k1)
+      rwa [Real.one_rpow, one_mul] at k2
+    have key : ∀ s, K (t + 1 + s) < K1 ∧ ∑ j, e j t ≤ ∑ j, e j (t + 1 + s) := fun s => by
+      induction s with
+      | zero => exact ⟨hlt, sum_le_sum fun j _ => up t hlt.le j⟩
+      | succ s ih2 =>
+        have k1 := h.all_eat (t + 1 + s)
+        have k2 := hGl _ ih2.1.le
+        have k3 : K (t + 1 + s + 1) < K1 := by linarith
+        exact ⟨k3, ih2.2.trans (sum_le_sum fun j _ => up _ k3.le j)⟩
+    have low : ∀ s, K (t + 1 + s + 1) ≤ K1 - ε := fun s => by
+      have k1 := h.all_eat (t + 1 + s)
+      have k2 := hGl _ (key s).1.le
+      linarith [(key s).2]
+    have hKε : 0 < K1 - ε := (h.cap _).trans_le (low 0)
+    set q := β * R (K1 - ε) with hq
+    have hq1 : 1 < q := by
+      have := mul_lt_mul_of_pos_left (T.falls hKε (by linarith : K1 - ε < K1)) hβ
+      linarith
+    have hθ : 1 < q ^ (1 / σ) := Real.one_lt_rpow hq1 (by positivity)
+    have grow : ∀ s, (q ^ (1 / σ)) ^ s * e i (t + 1) ≤ e i (t + 1 + s) := fun s => by
+      induction s with
+      | zero => simp
+      | succ s ih2 =>
+        have k1 : q ≤ β * R (K (t + 1 + s + 1)) := by
+          refine mul_le_mul_of_nonneg_left ?_ hβ.le
+          rcases (low s).eq_or_lt with h2 | h2
+          · rw [h2]
+          · exact (T.falls (h.cap _) h2).le
+        have k2 := eats_more hσ (by linarith : 0 < q) (h.pos i (t + 1 + s)) (h.pos i (t + 1 + s + 1))
+          ((mul_le_mul_of_nonneg_right k1 (Real.rpow_nonneg (h.pos i _).le _)).trans (h.save_ge i _))
+        rw [pow_succ']
+        have := mul_le_mul_of_nonneg_left ih2 (by linarith : 0 ≤ q ^ (1 / σ))
+        show _ ≤ e i (t + 1 + s + 1)
+        linarith
+    have hinf : Tendsto (fun s => (q ^ (1 / σ)) ^ s * e i (t + 1)) atTop atTop := (tendsto_pow_atTop_atTop_of_one_lt hθ).atTop_mul_const (h.pos i _)
+    obtain ⟨s, hs⟩ := (hinf.eventually_gt_atTop G).exists
+    have k1 := h.all_eat (t + 1 + s)
+    have k2 := hGl _ (key s).1.le
+    have k3 := single_le_sum (fun j _ => (h.pos j (t + 1 + s)).le) (mem_univ i)
+    linarith [grow s, h.cap (t + 1 + s + 1)]
+
+/-- **Capital that starts below its rest never passes it (PROVED)**, whoever owns what. A household that has run out of claims may eat more as wages rise. It cannot eat more than the rise in its pay, so all together still save. -/
+theorem never_above (hσ : 0 < σ) (hβ : 0 < β) (T : Tech R w) (h : Path σ β l R w K A e) {K1 : ℝ} (h1 : 0 < K1) (hR : β * R K1 = 1) (h0 : K 0 ≤ K1) (t : ℕ) :
+    K t ≤ K1 := by
+  induction t with
+  | zero => exact h0
+  | succ t ih =>
+    by_contra hlt
+    push Not at hlt
+    -- capital rises for ever
+    have rise : ∀ s, K (t + s) ≤ K (t + s + 1) ∧ K1 < K (t + s + 1) := fun s => by
+      induction s with
+      | zero => exact ⟨ih.trans hlt.le, hlt⟩
+      | succ s ih2 =>
+        obtain ⟨u1, u2⟩ := ih2
+        have k0 : β * R (K (t + s + 1)) ≤ 1 := by
+          have := mul_lt_mul_of_pos_left (T.falls h1 u2) hβ
+          linarith
+        have k1 : ∀ j, e j (t + s + 1) - e j (t + s) ≤ l j * (w (K (t + s + 1)) - w (K (t + s))) := fun j => by
+          have g0 := mul_nonneg (h.works j).le (sub_nonneg.2 (T.wage_up (h.cap (t + s)) u1))
+          rcases (h.nonneg j (t + s + 1)).eq_or_lt with g | g
+          · have g1 := h.eat j (t + s + 1)
+            have g2 := h.eat j (t + s)
+            rw [← g] at g1 g2
+            have g3 := h.nonneg j (t + s + 1 + 1)
+            have g4 := mul_nonneg (T.ret_pos (h.cap (t + s))).le (h.nonneg j (t + s))
+            linarith
+          · have g1 := eats_less (y := e j (t + s + 1)) hσ one_pos (h.pos j (t + s)) (by
+              rw [h.save j _ g]
+              exact mul_le_mul_of_nonneg_right k0 (Real.rpow_nonneg (h.pos j _).le _))
+            rw [Real.one_rpow, one_mul] at g1
+            linarith
+        have k2 := sum_le_sum fun j (_ : j ∈ univ) => k1 j
+        rw [sum_sub_distrib, ← sum_mul, h.work_all, one_mul, h.all_eat, h.all_eat] at k2
+        have k3 := T.all_up (h.cap (t + s)) u1
+        have k4 : K (t + s + 1) ≤ K (t + s + 1 + 1) := by linarith
+        exact ⟨k4, u2.trans_le k4⟩
+    set K2 := K (t + 1) with hK2
+    have mono : ∀ s s', s ≤ s' → K (t + s) ≤ K (t + s') := fun s s' hs => by
+      induction s', hs using Nat.le_induction with
+      | base => exact le_rfl
+      | succ n _ ih2 => exact ih2.trans (rise n).1
+    set q := β * R K2 with hq
+    have hq0 : 0 < q := mul_pos hβ (T.ret_pos (h.cap _))
+    have hq1 : q < 1 := by
+      have := mul_lt_mul_of_pos_left (T.falls h1 hlt) hβ
+      linarith
+    set θ := q ^ (1 / σ) with hθ
+    have hθ0 : 0 < θ := Real.rpow_pos_of_pos hq0 _
+    have hθ1 : θ < 1 := Real.rpow_lt_one hq0.le hq1 (by positivity)
+    have fall : ∀ s, 1 ≤ s → ∀ j, 0 < A j (t + s + 1) → e j (t + s + 1) ≤ θ * e j (t + s) := fun s hs j g =>
+      eats_less hσ hq0 (h.pos j _) (by
+        rw [h.save j _ g]
+        refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ?_ hβ.le) (Real.rpow_nonneg (h.pos j _).le _)
+        rcases (mono 1 (s + 1) (by omega)).eq_or_lt with g1 | g1
+        · exact (congrArg R g1).ge
+        · exact (T.falls (h.cap _) g1).le)
+    -- nobody holds for ever
+    have out : ∀ j s, 1 ≤ s → ∃ s', s ≤ s' ∧ A j (t + s' + 1) = 0 := fun j s hs => by
+      by_contra hno
+      push Not at hno
+      have g0 : ∀ s', s ≤ s' → 0 < A j (t + s' + 1) := fun s' hs' => lt_of_le_of_ne (h.nonneg j _) (hno s' hs').symm
+      have hg : 0 < l j * w (K (t + s)) := mul_pos (h.works j) (T.wage_pos (h.cap _))
+      obtain ⟨fl, f0, f1⟩ := h.floor j (t + s) hg fun s' hs' => by
+        obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le (show t ≤ s' by omega)
+        exact mul_le_mul_of_nonneg_left (T.wage_up (h.cap _) (mono s r (by omega))) (h.works j).le
+      have g1 : ∀ d, e j (t + s + d) ≤ θ ^ d * e j (t + s) := fun d => by
+        induction d with
+        | zero => simp
+        | succ d ih2 =>
+          have g2 := fall (s + d) (by omega) j (g0 _ (by omega))
+          simp only [← Nat.add_assoc] at g2
+          rw [pow_succ', mul_assoc]
+          exact g2.trans (mul_le_mul_of_nonneg_left ih2 hθ0.le)
+      have g2 : Tendsto (fun d => θ ^ d * e j (t + s)) atTop (𝓝 0) := by
+        simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hθ0.le hθ1).mul_const (e j (t + s))
+      obtain ⟨d, hd⟩ := (g2.eventually_lt_const f0).exists
+      exact absurd (f1 (t + s + d)) (not_le.2 ((g1 d).trans_lt hd))
+    -- and who has run out never comes back
+    have stay : ∀ j s, 1 ≤ s → A j (t + s + 1) = 0 → A j (t + s + 1 + 1) = 0 := fun j s hs g => by
+      by_contra hne
+      have g0 : 0 < A j (t + s + 1 + 1) := lt_of_le_of_ne (h.nonneg j _) (Ne.symm hne)
+      have g1 : ∀ d, 0 < A j (t + (s + 1 + d) + 1) ∧ e j (t + (s + 1 + d)) < l j * w (K (t + (s + 1 + d))) := fun d => by
+        induction d with
+        | zero =>
+          refine ⟨g0, ?_⟩
+          have := h.eat j (t + s + 1)
+          rw [g, mul_zero, zero_add] at this
+          show e j (t + s + 1) < l j * w (K (t + s + 1))
+          have : 0 < A j (t + s + 1 + 1) := g0
+          linarith
+        | succ d ih2 =>
+          obtain ⟨v1, v2⟩ := ih2
+          have v3 := fall (s + 1 + d) (by omega) j v1
+          have v4 : e j (t + (s + 1 + d) + 1) < l j * w (K (t + (s + 1 + d) + 1)) := by
+            have v5 := mul_le_mul_of_nonneg_left (T.wage_up (h.cap _) (rise (s + 1 + d)).1) (h.works j).le
+            have v6 : θ * e j (t + (s + 1 + d)) ≤ 1 * e j (t + (s + 1 + d)) := mul_le_mul_of_nonneg_right hθ1.le (h.pos j _).le
+            linarith
+          have v7 := h.eat j (t + (s + 1 + d) + 1)
+          have v8 := mul_nonneg (T.ret_pos (h.cap (t + (s + 1 + d) + 1))).le (h.nonneg j (t + (s + 1 + d) + 1))
+          exact ⟨by show 0 < A j (t + (s + 1 + d) + 1 + 1); linarith, v4⟩
+      obtain ⟨s', v1, v2⟩ := out j (s + 1) (by omega)
+      obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le v1
+      exact (g1 d).1.ne' v2
+    have gone : ∀ j, ∃ s, 1 ≤ s ∧ ∀ s', s ≤ s' → A j (t + s' + 1) = 0 := fun j => by
+      obtain ⟨s, v1, v2⟩ := out j 1 le_rfl
+      refine ⟨s, v1, fun s' hs' => ?_⟩
+      induction s', hs' using Nat.le_induction with
+      | base => exact v2
+      | succ n hn ih2 => exact stay j n (v1.trans hn) ih2
+    choose s v1 v2 using gone
+    have v3 := h.own (t + univ.sup s + 1)
+    rw [sum_eq_zero fun j _ => v2 j _ (le_sup (mem_univ j))] at v3
+    exact (h.cap _).ne v3
+
+/-- **Who loses from a path (PROVED).** Its first date costs at least `g` at the prices of the rest, and no later date gives more than `D`. When `D` for ever is worth less than `g`, it is worse off over its life, and the loss does not
+fade with the last date looked at. -/
+theorem loses {β σ c g D : ℝ} (hσ : 0 < σ) (hσ1 : σ ≠ 1) (hβ : 0 < β) (hβ1 : β < 1) {l w0 : ℝ} {R w A : ℕ → ℝ} (hA : ∀ t, 0 ≤ A t) (hc : 0 < c)
+    (hrest : c = l * w0 + (1 / β - 1) * A 0) (hpos : ∀ t, 0 < R t * A t + l * w t - A (t + 1))
+    (h0 : l * (w 0 - w0) + A 0 * (R 0 - 1 / β) ≤ -g) (h1 : ∀ t, l * (w (t + 1) - w0) + A (t + 1) * (R (t + 1) - 1 / β) ≤ D) (hD : 0 ≤ D)
+    (hgD : D * β < g * (1 - β)) :
+    ∃ η > 0, ∀ᶠ N in atTop, ∑ t ∈ range N, β ^ t * crraUtility σ (R t * A t + l * w t - A (t + 1)) + η ≤ ∑ t ∈ range N, β ^ t * crraUtility σ c := by
+  obtain ⟨u0, u1⟩ := crra_supergradient_general hσ hσ1 hc
+  set m := c ^ (-σ) with hm
+  set L := g - D * β / (1 - β) with hL
+  have h1β : 0 < 1 - β := by linarith
+  have hL0 : 0 < L := by rw [hL, sub_pos, div_lt_iff₀ h1β]; exact hgD
+  refine ⟨m * (L / 2), mul_pos u0 (by linarith), ?_⟩
+  have hlim : Tendsto (fun N : ℕ => β ^ N * A 0) atTop (𝓝 0) := by
+    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hβ.le hβ1).mul_const (A 0)
+  have ev := hlim.eventually_lt_const (show 0 < L / 2 by linarith)
+  obtain ⟨N0, hN0⟩ := eventually_atTop.1 ev
+  filter_upwards [eventually_ge_atTop (N0 + 1)] with M hM
+  obtain ⟨N, rfl⟩ : ∃ N, M = N + 1 := ⟨M - 1, by omega⟩
+  have hN := hN0 N (by omega)
+  have k1 : ∑ t ∈ range (N + 1), β ^ t * crraUtility σ (R t * A t + l * w t - A (t + 1))
+      ≤ ∑ t ∈ range (N + 1), β ^ t * crraUtility σ c + m * ∑ t ∈ range (N + 1), β ^ t * ((R t * A t + l * w t - A (t + 1)) - c) := by
+    rw [mul_sum, ← sum_add_distrib]
+    refine sum_le_sum fun t _ => ?_
+    have := mul_le_mul_of_nonneg_left (u1 _ (hpos t)) (pow_pos hβ t).le
+    linarith
+  have k0 : ∑ t ∈ range (N + 1), β ^ t * ((R t * A t + l * w t - A (t + 1)) - c)
+      = ∑ t ∈ range N, β ^ (t + 1) * (l * (w (t + 1) - w0) + A (t + 1) * (R (t + 1) - 1 / β)) + (l * (w 0 - w0) + A 0 * (R 0 - 1 / β))
+        - β ^ N * (A (N + 1) - A 0) := by
+    rw [hrest, account hβ.ne', sum_range_succ', pow_zero, one_mul]
+  rw [k0] at k1
+  have k2 : ∑ t ∈ range N, β ^ (t + 1) * (l * (w (t + 1) - w0) + A (t + 1) * (R (t + 1) - 1 / β)) ≤ D * β / (1 - β) := by
+    have k3 : ∑ t ∈ range N, β ^ (t + 1) * (l * (w (t + 1) - w0) + A (t + 1) * (R (t + 1) - 1 / β)) ≤ ∑ t ∈ range N, D * β * β ^ t :=
+      sum_le_sum fun t _ => (mul_le_mul_of_nonneg_left (h1 t) (pow_pos hβ _).le).trans (le_of_eq (by rw [pow_succ]; ring))
+    refine k3.trans ?_
+    rw [← mul_sum, div_eq_mul_inv, geom_sum_eq hβ1.ne, ← neg_div_neg_eq, neg_sub, neg_sub, div_eq_mul_inv]
+    refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg hD hβ.le)
+    exact mul_le_of_le_one_left (inv_pos.2 h1β).le (by linarith [pow_pos hβ N])
+  have k4 := mul_nonneg (pow_pos hβ N).le (hA (N + 1))
+  have k5 : ∑ t ∈ range N, β ^ (t + 1) * (l * (w (t + 1) - w0) + A (t + 1) * (R (t + 1) - 1 / β)) + (l * (w 0 - w0) + A 0 * (R 0 - 1 / β))
+      - β ^ N * (A (N + 1) - A 0) ≤ -(L / 2) := by rw [mul_sub]; linarith
+  have k6 := mul_le_mul_of_nonneg_left k5 u0.le
+  linarith
+
+/-! ## The economy -/
+
+section Economy
+
+open CompleteLoopLongShare CompleteLoopOneOutcome CompleteLoopOutcomes CompleteLoopVoteMarket
+
+variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] {W : VInf Unit I κ J} {lbar c lam Kb e : ℝ} {k : ℕ}
+  {z : Plan (IHist Unit)} {a : I → IHist Unit → ℝ}
+
+/-- **The setting.** A certain future with financing always open and a steady levy `lam`. Compute is plentiful and does not wear out. Everybody works, and all have one patience and one curvature. Claims are divided in any way. -/
+structure Steady (W : VInf Unit I κ J) (lbar : ℝ) (k : ℕ) (lam Kb e : ℝ) : Prop where
+  base : VoteBase W.toVData lbar
+  ok : InfOK W lbar k
+  opened : ∀ n, W.kap n = 1
+  levy : ∀ n, W.lam n = lam
+  lasts : W.dc = 0
+  rent_only : W.topUp = 0
+  none : ∀ C, W.prod.Y C 0 = 0
+  start : W.P.K0 ≤ Kb
+  high : W.prod.top Kb ≤ W.P.δ * Kb
+  room : W.prod.D Kb ≤ capTot W.P
+  works : ∀ j, 0 < W.ℓ j
+  β : ∀ i j, W.P.β i = W.P.β j
+  σ : ∀ i j, W.σ i = W.σ j
+  top : TopReg W.prod
+  tangent : Tangent W.prod
+  e_pos : 0 < e
+  falls : Falls W.prod e
+
+/-- The return at capital `K` when the levy is split at `τ`, with plenty of compute. -/
+noncomputable def retAt (W : VInf Unit I κ J) (lam τ K : ℝ) : ℝ := (W.prod.α - τ * lam) * (W.prod.top K / K) + (1 - W.P.δ)
+
+/-- Pay for all the work there. -/
+noncomputable def payAt (W : VInf Unit I κ J) (lam τ K : ℝ) : ℝ := (W.prod.ω - (1 - τ) * lam) * W.prod.top K
+
+namespace Steady
+
+variable (S : Steady W lbar k lam Kb e)
+include S
+
+theorem levy_in : 0 ≤ lam ∧ lam ≤ lbar := ⟨S.levy (at' 0) ▸ S.ok.lam_nonneg _, S.levy (at' 0) ▸ S.ok.lam_le _⟩
+
+theorem full {C K : ℝ} (hK : 0 < K) (hC : W.prod.D K ≤ C) : W.prod.Y C K = W.prod.top K :=
+  le_antisymm (S.base.mreg.Y_le_top ((S.base.mreg.D_pos hK).trans_le hC) hK)
+    ((S.top.full hK).trans (S.base.mreg.Y_mono (S.base.mreg.D_pos hK) hC hK le_rfl))
+
+theorem top_pos {K : ℝ} (hK : 0 < K) : 0 < W.prod.top K := by
+  rw [← S.full hK le_rfl]; exact S.base.mreg.Y_pos (S.base.mreg.D_pos hK) hK
+
+theorem ratio_falls {K K' : ℝ} (hK : 0 < K) (h : K < K') : W.prod.top K' / K' < W.prod.top K / K := by
+  have hK' := hK.trans h
+  have h1 := S.falls (W.prod.D K') K K' (S.base.mreg.D_pos hK') hK h.le
+  rw [S.full hK' le_rfl, S.full hK (S.base.mreg.D_mono hK h.le)] at h1
+  have h2 : K / K' < 1 := (div_lt_one hK').2 h
+  have h3 := mul_pos (div_pos (S.top_pos hK) hK) (mul_pos S.e_pos (sub_pos.2 h2))
+  linarith
+
+theorem covers {τ : ℝ} (hτ : τ ∈ Set.Icc W.tlo W.thi) : 0 < W.prod.α - τ * lam ∧ 0 < W.prod.ω - (1 - τ) * lam := by
+  obtain ⟨h0, h1⟩ := S.levy_in
+  have := S.base.tlo_nonneg
+  have := S.base.thi_le_one
+  constructor
+  · have := mul_le_mul hτ.2 h1 h0 (by linarith [hτ.1, hτ.2])
+    linarith [S.base.cap_ok]
+  · have := mul_le_mul (by linarith [hτ.1] : 1 - τ ≤ 1 - W.tlo) h1 h0 (by linarith [hτ.1, hτ.2])
+    linarith [S.base.wage_ok]
+
+theorem tech {τ : ℝ} (hτ : τ ∈ Set.Icc W.tlo W.thi) : Tech (retAt W lam τ) (payAt W lam τ) := by
+  obtain ⟨c1, c2⟩ := S.covers hτ
+  have hd : 0 < 1 - W.P.δ := by linarith [S.base.δ_lt_one]
+  refine ⟨fun hK h => ?_, fun {K K'} hK h => ?_, fun hK h => mul_le_mul_of_nonneg_left (S.base.mreg.top_mono hK h) c2.le,
+    fun hK => add_pos (mul_pos c1 (div_pos (S.top_pos hK) hK)) hd, fun hK => mul_pos c2 (S.top_pos hK)⟩
+  · have := mul_lt_mul_of_pos_left (S.ratio_falls hK h) c1
+    unfold retAt; linarith
+  · have e : ∀ {K}, 0 < K → retAt W lam τ K * K = (W.prod.α - τ * lam) * W.prod.top K + (1 - W.P.δ) * K := fun {K} hK => by
+      unfold retAt; field_simp
+    rw [e hK, e (hK.trans_le h)]
+    exact add_le_add (mul_le_mul_of_nonneg_left (S.base.mreg.top_mono hK h) c1.le) (mul_le_mul_of_nonneg_left h hd.le)
+
+/-- The split held at one value is the same setting. -/
+theorem held {τ : ℝ} (hτ : τ ∈ Set.Icc W.tlo W.thi) : Steady (hold1 W τ) lbar k lam Kb e :=
+  { S with
+    base := hold1_base S.base hτ
+    ok := ⟨S.ok.lam_nonneg, S.ok.lam_le, S.ok.open_or, S.ok.rows, S.ok.pr_pos, S.ok.pr_root, S.ok.pr_sum⟩ }
+
+/-- **Every equilibrium of the setting is such a path (PROVED)**, when the split is the same at every date. -/
+theorem path [W.Plain] {σ β : ℝ} (hσ : ∀ j, W.σ j = σ) (hβ : ∀ j, W.P.β j = β) (hc : c ≤ capTot W.P) (h : W.VoteEq c z a) {τ : ℝ} (hs : ∀ n, z n 2 = τ) :
+    (∀ n, NodeLinks (W.full c) z a n) ∧ (∀ n, W.r c z n = retAt W lam τ (kN (W.full c) plain z n)) ∧ (∀ j n, W.y c z j n = W.ℓ j * payAt W lam τ (kN (W.full c) plain z n)) ∧
+    Path σ β W.ℓ (retAt W lam τ) (payAt W lam τ) (fun t => kN (W.full c) plain z (at' t)) (fun j t => ain (W.house c) j (a j) (at' t)) fun j t => eat W c z a j t := by
+  have b := S.base
+  have hg := good_of_vote b S.ok S.rent_only S.lasts S.none S.start S.high S.room hc h
+  have hl := links_of_good b S.ok hg
+  have flat := plenty_flat b hg.plenty hg.K_pos hg.C_pos hg.floor hg.rent_only
+  have hK := hg.K_pos
+  have hY : ∀ n, yN (W.full c) plain z n = W.prod.top (kN (W.full c) plain z n) := fun n => S.full (hK n) (hg.plenty n)
+  have hr : ∀ n, W.r c z n = retAt W lam τ (kN (W.full c) plain z n) := fun n => by
+    have h1 := CoreOneWhenUnlike.all_ret (hl n)
+    rw [(flat n).1, (flat n).2, hY, hs, S.levy] at h1
+    refine mul_right_cancel₀ (hK n).ne' (h1.trans ?_)
+    have := (hK n).ne'
+    unfold retAt; field_simp; ring
+  have hy : ∀ j n, W.y c z j n = W.ℓ j * payAt W lam τ (kN (W.full c) plain z n) := fun j n => by
+    rw [VInf.Plain.y]
+    show W.ℓ j * ((W.prod.ω - (1 - z n 2) * W.lam n) * yN (W.full c) plain z n) = _
+    rw [hY, hs, S.levy]; rfl
+  have hτ : τ ∈ Set.Icc W.tlo W.thi := hs (at' 0) ▸ (W.full c).wide (h.split_mem (at' 0))
+  have T := S.tech hτ
+  have hx : ∀ j t, ain (W.house c) j (a j) (at' (t + 1)) = a j (at' t) := fun j t => ain_succ j (a j) t
+  refine ⟨hl, hr, hy, fun t => CoreReads.ain_sum b h.clear _, fun t => hK _, fun j t => ?_, fun j t => ?_, fun j t => h.pos j _, fun j t => ?_, fun j t g => ?_, S.works, b.ℓ_sum,
+    fun j t0 g hg0 hw => ?_⟩
+  · rcases t with _ | t
+    · show 0 ≤ ain (W.house c) j (a j) (at' 0)
+      rw [ain_zero]; exact mul_nonneg (b.x0_nonneg j) b.reg.K0_pos.le
+    · show 0 ≤ ain (W.house c) j (a j) (at' (t + 1))
+      rw [hx]; exact (h.limits j _).1
+  · show W.r c z (at' t) * ain (W.house c) j (a j) (at' t) + W.y c z j (at' t) - a j (at' t) = _
+    rw [hr, hy, hx]
+  · have := euler_ge b S.ok S.opened h j t
+    rwa [hr, hσ, hβ] at this
+  · have := euler_line b S.ok S.opened h (j := j) (t := t) (by rw [← hx]; exact g)
+    rwa [hr, hσ, hβ] at this
+  · have hp : ∀ t, 0 < W.ℓ j * payAt W lam τ (kN (W.full c) plain z (at' t)) := fun t => mul_pos (S.works j) (T.wage_pos (hK _))
+    have h1 : ∀ N, ∃ g' > 0, ∀ t < N, g' ≤ W.ℓ j * payAt W lam τ (kN (W.full c) plain z (at' t)) := fun N => by
+      induction N with
+      | zero => exact ⟨1, one_pos, fun t ht => absurd ht (Nat.not_lt_zero t)⟩
+      | succ N ih =>
+        obtain ⟨g', h2, h3⟩ := ih
+        refine ⟨min g' (W.ℓ j * payAt W lam τ (kN (W.full c) plain z (at' N))), lt_min h2 (hp N), fun t ht => ?_⟩
+        rcases Nat.lt_succ_iff_lt_or_eq.1 ht with h4 | h4
+        · exact (min_le_left _ _).trans (h3 t h4)
+        · rw [h4]; exact min_le_right _ _
+    obtain ⟨g', h2, h3⟩ := h1 t0
+    have h5 : ∀ n, min g g' ≤ W.y c z j n := fun n => by
+      rw [at_eq n, hy]
+      rcases lt_or_ge n.1 t0 with h6 | h6
+      · exact (min_le_right _ _).trans (h3 _ h6)
+      · exact (min_le_left _ _).trans (hw _ h6)
+    exact ⟨_, mul_pos (lt_min hg0 h2) (Real.rpow_pos_of_pos (by linarith [b.β_lt_one j] : 0 < 1 - W.P.β j) (1 / (W.σ j - 1))),
+      fun t => even_floor b S.ok h (fun n => by rw [hr]; exact (T.ret_pos (hK n)).le) (lt_min hg0 h2) h5 (at' t)⟩
+
+/-- What a date gives, at most, against the old rest at `K0` with the split `τ`, when the split is `τ'` and capital is `K` (PROVED). Output lies under its tangent. -/
+theorem date_le {τ τ' K0 K x l : ℝ} (hτ' : τ' ∈ Set.Icc W.tlo W.thi) (hK0 : 0 < K0) (hK : 0 < K) (hx : 0 ≤ x) :
+    l * (payAt W lam τ' K - payAt W lam τ K0) + x * K * (retAt W lam τ' K - retAt W lam τ K0)
+      ≤ (l - x) * (payAt W lam τ' K - payAt W lam τ K0)
+        + x * (lam * (τ - W.prod.α / (W.prod.α + W.prod.ω)) * (W.prod.top K0 / K0) * (K - K0)) := by
+  obtain ⟨c1, c2⟩ := S.covers hτ'
+  have hα := S.base.mreg.α_pos
+  have hω := S.base.mreg.ω_pos
+  have hs : 0 < W.prod.α + W.prod.ω := by linarith
+  have h1 := S.tangent (max (W.prod.D K0) (W.prod.D K)) K0 K hK0 hK (le_max_left _ _) (le_max_right _ _)
+  rw [S.full hK0 (le_max_left _ _), S.full hK (le_max_right _ _)] at h1
+  have h2 : W.prod.top K ≤ (W.prod.α * W.prod.top K0 / K0 * K + W.prod.ω * W.prod.top K0) / (W.prod.α + W.prod.ω) := by
+    rw [le_div_iff₀ hs]; linarith
+  have h3 := mul_le_mul_of_nonneg_left h2 (by linarith : 0 ≤ W.prod.α + W.prod.ω - lam)
+  have e1 : payAt W lam τ' K + K * (retAt W lam τ' K - retAt W lam τ K0) - payAt W lam τ K0
+      = (W.prod.α + W.prod.ω - lam) * W.prod.top K - (W.prod.α - τ * lam) * (W.prod.top K0 / K0) * K - (W.prod.ω - (1 - τ) * lam) * W.prod.top K0 := by
+    unfold payAt retAt; field_simp; ring
+  have e2 : (W.prod.α + W.prod.ω - lam) * ((W.prod.α * W.prod.top K0 / K0 * K + W.prod.ω * W.prod.top K0) / (W.prod.α + W.prod.ω))
+      - (W.prod.α - τ * lam) * (W.prod.top K0 / K0) * K - (W.prod.ω - (1 - τ) * lam) * W.prod.top K0
+      = lam * (τ - W.prod.α / (W.prod.α + W.prod.ω)) * (W.prod.top K0 / K0) * (K - K0) := by
+    field_simp; ring
+  have h4 := mul_le_mul_of_nonneg_left (show payAt W lam τ' K + K * (retAt W lam τ' K - retAt W lam τ K0) - payAt W lam τ K0
+    ≤ lam * (τ - W.prod.α / (W.prod.α + W.prod.ω)) * (W.prod.top K0 / K0) * (K - K0) by linarith) hx
+  linarith
+
+omit S in
+/-- What the first date gives, exactly: capital has not moved yet (PROVED). -/
+theorem first_date {τ τ' K0 x l : ℝ} (hK0 : 0 < K0) :
+    l * (payAt W lam τ' K0 - payAt W lam τ K0) + x * K0 * (retAt W lam τ' K0 - retAt W lam τ K0) = -((τ - τ') * lam * W.prod.top K0 * (l - x)) := by
+  unfold payAt retAt; field_simp; ring
+
+end Steady
+
+/-! ## The vote -/
+
+/-- `j` is **worse off over its life** in the second outcome, by an amount that does not fade with the last date looked at. -/
+def LifeLoss (W : VInf Unit I κ J) (c : ℝ) (z : Plan (IHist Unit)) (a : I → IHist Unit → ℝ) (W' : VInf Unit I κ J) (c' : ℝ) (z' : Plan (IHist Unit)) (a' : I → IHist Unit → ℝ) (j : I) : Prop :=
+  ∃ η > 0, ∀ᶠ N in atTop, valN (W'.at c' z' (W'.y c' z')) 0 j (a' j) N + η ≤ valN (W.at c z (W.y c z)) 0 j (a j) N
+
+/-- `j` **gains over its life** in the second outcome. This is the weak reading, as in the core's votes: some amount, at last dates as late as we like. -/
+def LifeGain (W : VInf Unit I κ J) (c : ℝ) (z : Plan (IHist Unit)) (a : I → IHist Unit → ℝ) (W' : VInf Unit I κ J) (c' : ℝ) (z' : Plan (IHist Unit)) (a' : I → IHist Unit → ℝ) (j : I) : Prop :=
+  ∃ η > 0, ∃ᶠ N in atTop, valN (W.at c z (W.y c z)) 0 j (a j) N + η ≤ valN (W'.at c' z' (W'.y c' z')) 0 j (a' j) N
+
+theorem LifeLoss.no_gain {W' : VInf Unit I κ J} {c' : ℝ} {z' : Plan (IHist Unit)} {a' : I → IHist Unit → ℝ} {j : I} (h : LifeLoss W c z a W' c' z' a' j) :
+    ¬ LifeGain W c z a W' c' z' a' j := by
+  rintro ⟨η, h1, h2⟩
+  obtain ⟨η', h3, h4⟩ := h
+  obtain ⟨N, h5, h6⟩ := (h2.and_eventually h4).exists
+  linarith
+
+open CompleteLoopLongShareWorkers (still)
+
+/-- **A path against the rest it leaves (PROVED).** The economy rests at the split `τ`. From the first date on the split is `τ'` for good, and everybody foresees the whole path. Take a household whose first date costs it something, and which gains at most `D` at
+each later date. When `D` for ever is worth less than the first date, it loses over its life, in every equilibrium with the split `τ'`. -/
+theorem rest_or_path [W.Plain] (S : Steady W lbar k lam Kb e) {τ τ' D : ℝ} (hτ' : τ' ∈ Set.Icc W.tlo W.thi)
+    (h0 : W.VoteEq c (still W.P.K0 (capTot W.P) τ) fun j _ => W.x0 j * W.P.K0) (hc : c ≤ capTot W.P) {j : I} (hrest : W.P.β j * retAt W lam τ W.P.K0 = 1)
+    {c' : ℝ} (hc' : c' ≤ capTot W.P) (h : (hold1 W τ').VoteEq c' z a) (hD : 0 ≤ D)
+    (hd : ∀ t, let K := kN ((hold1 W τ').full c') plain z (at' (t + 1)); let x := xN ((hold1 W τ').full c') plain z a (at' (t + 1)) j
+      (W.ℓ j - x) * (payAt W lam τ' K - payAt W lam τ W.P.K0) + x * (lam * (τ - W.prod.α / (W.prod.α + W.prod.ω)) * (W.prod.top W.P.K0 / W.P.K0) * (K - W.P.K0)) ≤ D)
+    (hgD : D * W.P.β j < (τ - τ') * lam * W.prod.top W.P.K0 * (W.ℓ j - W.x0 j) * (1 - W.P.β j)) :
+    LifeLoss W c (still W.P.K0 (capTot W.P) τ) (fun j _ => W.x0 j * W.P.K0) (hold1 W τ') c' z a j := by
+  have S' := S.held hτ'
+  have hβ := S.base.reg.β_pos j
+  have hK0 := S.base.reg.K0_pos
+  have eR : retAt W lam τ W.P.K0 = 1 / W.P.β j := by rw [eq_div_iff hβ.ne']; linarith
+  obtain ⟨-, r0, y0, -⟩ := S.path (fun i => S.σ i j) (fun i => S.β i j) hc h0 (fun _ => rfl)
+  obtain ⟨-, r1, y1, P⟩ := S'.path (fun i => S.σ i j) (fun i => S.β i j) hc' h fun n => le_antisymm (h.split_mem n).2 (h.split_mem n).1
+  have kst : ∀ n, kN (W.full c) plain (still W.P.K0 (capTot W.P) τ) n = W.P.K0 := fun n => by unfold kN; split <;> rfl
+  -- the meal at rest
+  have m0 : ∀ n, cN (W.house c) (W.r c (still W.P.K0 (capTot W.P) τ)) (W.y c (still W.P.K0 (capTot W.P) τ)) j (fun _ => W.x0 j * W.P.K0) n
+      = W.ℓ j * payAt W lam τ W.P.K0 + (1 / W.P.β j - 1) * (W.x0 j * W.P.K0) := fun n => by
+    have hA : ain (W.house c) j (fun _ => W.x0 j * W.P.K0) n = W.x0 j * W.P.K0 := by unfold ain; split <;> rfl
+    unfold cN
+    rw [hA, r0, y0, kst, eR]; ring
+  have hA0 : ain ((hold1 W τ').house c') j (a j) (at' 0) = W.x0 j * W.P.K0 := ain_zero j (a j)
+  have hKz : kN ((hold1 W τ').full c') plain z (at' 0) = W.P.K0 := rfl
+  have key := loses (σ := W.σ j) (g := (τ - τ') * lam * W.prod.top W.P.K0 * (W.ℓ j - W.x0 j)) (D := D) (by linarith [S.base.σ_gt_one j]) (S.base.σ_gt_one j).ne'
+    hβ (S.base.β_lt_one j) (l := W.ℓ j) (w0 := payAt W lam τ W.P.K0)
+    (R := fun t => retAt W lam τ' (kN ((hold1 W τ').full c') plain z (at' t))) (w := fun t => payAt W lam τ' (kN ((hold1 W τ').full c') plain z (at' t)))
+    (A := fun t => ain ((hold1 W τ').house c') j (a j) (at' t)) (fun t => P.nonneg j t)
+    (c := W.ℓ j * payAt W lam τ W.P.K0 + (1 / W.P.β j - 1) * (W.x0 j * W.P.K0)) (by rw [← m0 (at' 0)]; exact h0.pos j _) (by rw [hA0])
+    (fun t => by have := P.pos j t; rw [P.eat] at this; exact this)
+    (by
+      show W.ℓ j * (payAt W lam τ' (kN ((hold1 W τ').full c') plain z (at' 0)) - _) + ain ((hold1 W τ').house c') j (a j) (at' 0) * (retAt W lam τ' (kN ((hold1 W τ').full c') plain z (at' 0)) - _) ≤ _
+      rw [hA0, hKz, ← eR]
+      exact (Steady.first_date hK0).le)
+    (fun t => by
+      have g1 := hd t
+      have hK := P.cap (t + 1)
+      have g2 : ain ((hold1 W τ').house c') j (a j) (at' (t + 1)) = xN ((hold1 W τ').full c') plain z a (at' (t + 1)) j * kN ((hold1 W τ').full c') plain z (at' (t + 1)) :=
+        (div_mul_cancel₀ _ hK.ne').symm
+      show W.ℓ j * (payAt W lam τ' _ - _) + ain ((hold1 W τ').house c') j (a j) (at' (t + 1)) * (retAt W lam τ' _ - _) ≤ D
+      rw [g2, ← eR]
+      exact (S.date_le hτ' hK0 hK (div_nonneg (P.nonneg j (t + 1)) hK.le)).trans g1) hD hgD
+  obtain ⟨η, u1, u2⟩ := key
+  refine ⟨η, u1, u2.mono fun N hN => ?_⟩
+  rw [CompleteLoopLongShareWorkers.val_line S'.ok (h.pos j), CompleteLoopLongShareWorkers.val_line S.ok (h0.pos j)]
+  refine le_trans (le_of_eq ?_) (hN.trans (le_of_eq ?_))
+  · refine congrArg (· + η) (sum_congr rfl fun t _ => ?_)
+    exact congrArg (fun x => W.P.β j ^ t * crraUtility (W.σ j) x) (P.eat j t)
+  · exact sum_congr rfl fun t _ => by rw [m0]
+
+/-- **Below its part of the work (PROVED).** The economy rests with the levy more on claims than output's own shares would put it. The motion moves it toward work for good. Everybody foresees the true path of capital, wages and returns. A household that holds less than its
+part of the work loses over its life, when the levy is small: `K1` is the new rest and `dw` what wages gain there. -/
+theorem foresight_below [W.Plain] (S : Steady W lbar k lam Kb e) (hlam : 0 < lam) {G : Finset I} (hC : CoreAboveStays.Classes W.toVData G) {τ τ' K1 dw : ℝ} (hτ' : τ' ∈ Set.Icc W.tlo W.thi)
+    (hττ : τ' < τ) (hθ : W.prod.α / (W.prod.α + W.prod.ω) ≤ τ)
+    (h0 : W.VoteEq c (still W.P.K0 (capTot W.P) τ) fun j _ => W.x0 j * W.P.K0) (hc : c ≤ capTot W.P) {j : I} (hj : j ∉ G) (hrest : W.P.β j * retAt W lam τ W.P.K0 = 1)
+    (hK1 : 0 < K1) (hrest1 : W.P.β j * retAt W lam τ' K1 = 1) (hdw0 : 0 ≤ dw) (hdw : payAt W lam τ' K1 - payAt W lam τ W.P.K0 ≤ dw)
+    (hsmall : W.ℓ j * (dw + lam * (τ - W.prod.α / (W.prod.α + W.prod.ω)) * (W.prod.top W.P.K0 / W.P.K0) * (K1 - W.P.K0)) * W.P.β j
+      < (τ - τ') * lam * W.prod.top W.P.K0 * (W.ℓ j - W.x0 j) * (1 - W.P.β j))
+    {c' : ℝ} (hc' : c' ≤ capTot W.P) (h : (hold1 W τ').VoteEq c' z a) :
+    LifeLoss W c (still W.P.K0 (capTot W.P) τ) (fun j _ => W.x0 j * W.P.K0) (hold1 W τ') c' z a j := by
+  have S' := S.held hτ'
+  have hβ := S.base.reg.β_pos j
+  have hK0 := S.base.reg.K0_pos
+  have T := S.tech hτ'
+  obtain ⟨hl, -, -, P⟩ := S'.path (fun i => S.σ i j) (fun i => S.β i j) hc' h fun n => le_antisymm (h.split_mem n).2 (h.split_mem n).1
+  have hv := div_pos (S.top_pos hK0) hK0
+  have h01 : W.P.K0 ≤ K1 := by
+    by_contra hlt
+    push Not at hlt
+    have g1 := T.falls hK1 hlt
+    have g2 : retAt W lam τ W.P.K0 < retAt W lam τ' W.P.K0 := by
+      unfold retAt
+      have := mul_pos (mul_pos (sub_pos.2 hττ) hlam) hv
+      linarith
+    have := mul_lt_mul_of_pos_left (g2.trans g1) hβ
+    linarith
+  have hA := CoreAboveStays.above_stays S'.base S'.ok h hl (G := G) ⟨hC.works, hC.β, hC.σ, hC.inside, hC.apart, hC.some_in, hC.some_out⟩
+  have hcf : 0 ≤ lam * (τ - W.prod.α / (W.prod.α + W.prod.ω)) * (W.prod.top W.P.K0 / W.P.K0) := mul_nonneg (mul_nonneg hlam.le (sub_nonneg.2 hθ)) hv.le
+  have hs0 := mul_nonneg hcf (sub_nonneg.2 h01)
+  refine rest_or_path S hτ' h0 hc hrest hc' h (D := W.ℓ j * (dw + lam * (τ - W.prod.α / (W.prod.α + W.prod.ω)) * (W.prod.top W.P.K0 / W.P.K0) * (K1 - W.P.K0)))
+    (mul_nonneg (S.works j).le (add_nonneg hdw0 hs0)) (fun t => ?_) hsmall
+  intro K x
+  have hK : 0 < K := P.cap (t + 1)
+  have hup : K ≤ K1 := never_above (by linarith [S.base.σ_gt_one j] : 0 < W.σ j) hβ T P hK1 hrest1 h01 (t + 1)
+  have hx0 : 0 ≤ x := div_nonneg (P.nonneg j (t + 1)) hK.le
+  have hx1 : x < W.ℓ j := (hA (at' (t + 1))).2 j hj
+  have g1 := (sub_le_sub_right (T.wage_up hK hup) (payAt W lam τ W.P.K0)).trans hdw
+  have g2 := mul_le_mul_of_nonneg_left g1 (sub_pos.2 hx1).le
+  have g3 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (sub_le_sub_right hup W.P.K0) hcf) hx0
+  have g4 := mul_le_mul_of_nonneg_right hx1.le hs0
+  have g5 := mul_nonneg hx0 hdw0
+  linarith
+
+/-- **Above its part of the work (PROVED).** The other way round. The levy is more on work than output's own shares would put it, and the motion moves it toward claims for good. A household that holds more than its part of the work loses over its life, when the levy is
+small: `K1` is the new and lower rest, and `dw` what wages lose there. -/
+theorem foresight_above [W.Plain] (S : Steady W lbar k lam Kb e) (hlam : 0 < lam) {G : Finset I} (hC : CoreAboveStays.Classes W.toVData G) {τ τ' K1 dw : ℝ} (hτ' : τ' ∈ Set.Icc W.tlo W.thi)
+    (hττ : τ < τ') (hθ : τ ≤ W.prod.α / (W.prod.α + W.prod.ω))
+    (h0 : W.VoteEq c (still W.P.K0 (capTot W.P) τ) fun j _ => W.x0 j * W.P.K0) (hc : c ≤ capTot W.P) {j : I} (hj : j ∈ G) (hrest : W.P.β j * retAt W lam τ W.P.K0 = 1)
+    (hK1 : 0 < K1) (hrest1 : W.P.β j * retAt W lam τ' K1 = 1) (hdw0 : 0 ≤ dw) (hdw : payAt W lam τ W.P.K0 - payAt W lam τ' K1 ≤ dw)
+    (hsmall : ((1 - W.ℓ j) * dw + lam * (W.prod.α / (W.prod.α + W.prod.ω) - τ) * (W.prod.top W.P.K0 / W.P.K0) * (W.P.K0 - K1)) * W.P.β j
+      < (τ' - τ) * lam * W.prod.top W.P.K0 * (W.x0 j - W.ℓ j) * (1 - W.P.β j))
+    {c' : ℝ} (hc' : c' ≤ capTot W.P) (h : (hold1 W τ').VoteEq c' z a) :
+    LifeLoss W c (still W.P.K0 (capTot W.P) τ) (fun j _ => W.x0 j * W.P.K0) (hold1 W τ') c' z a j := by
+  have S' := S.held hτ'
+  have hβ := S.base.reg.β_pos j
+  have hK0 := S.base.reg.K0_pos
+  have T := S.tech hτ'
+  obtain ⟨hl, -, -, P⟩ := S'.path (fun i => S.σ i j) (fun i => S.β i j) hc' h fun n => le_antisymm (h.split_mem n).2 (h.split_mem n).1
+  have hv := div_pos (S.top_pos hK0) hK0
+  have h01 : K1 ≤ W.P.K0 := by
+    by_contra hlt
+    push Not at hlt
+    have g1 := T.falls hK0 hlt
+    have g2 : retAt W lam τ' W.P.K0 < retAt W lam τ W.P.K0 := by
+      unfold retAt
+      have := mul_pos (mul_pos (sub_pos.2 hττ) hlam) hv
+      linarith
+    have := mul_lt_mul_of_pos_left (g1.trans g2) hβ
+    linarith
+  have hA := CoreAboveStays.above_stays S'.base S'.ok h hl (G := G) ⟨hC.works, hC.β, hC.σ, hC.inside, hC.apart, hC.some_in, hC.some_out⟩
+  have hcf : 0 ≤ lam * (W.prod.α / (W.prod.α + W.prod.ω) - τ) * (W.prod.top W.P.K0 / W.P.K0) := mul_nonneg (mul_nonneg hlam.le (sub_nonneg.2 hθ)) hv.le
+  have hs0 := mul_nonneg hcf (sub_nonneg.2 h01)
+  have hℓ1 : W.ℓ j ≤ 1 := by rw [← S.base.ℓ_sum]; exact single_le_sum (fun i _ => S.base.ℓ_nonneg i) (mem_univ j)
+  refine rest_or_path S hτ' h0 hc hrest hc' h (D := (1 - W.ℓ j) * dw + lam * (W.prod.α / (W.prod.α + W.prod.ω) - τ) * (W.prod.top W.P.K0 / W.P.K0) * (W.P.K0 - K1))
+    (add_nonneg (mul_nonneg (sub_nonneg.2 hℓ1) hdw0) hs0) (fun t => ?_) (hsmall.trans_le (le_of_eq (by ring)))
+  intro K x
+  have hK : 0 < K := P.cap (t + 1)
+  have hlow : K1 ≤ K := never_below (by linarith [S.base.σ_gt_one j] : 0 < W.σ j) hβ T P hK1 hrest1 h01 (t + 1)
+  have hx1 : W.ℓ j < x := (hA (at' (t + 1))).1 j hj
+  have hx2 : x ≤ 1 := (div_le_one hK).2 ((single_le_sum (fun i _ => P.nonneg i (t + 1)) (mem_univ j)).trans (P.own (t + 1)).le)
+  have hx0 : 0 ≤ x := (S.works j).le.trans hx1.le
+  have g1 := (sub_le_sub_left (T.wage_up hK1 hlow) (payAt W lam τ W.P.K0)).trans hdw
+  have g2 := mul_le_mul_of_nonneg_left g1 (sub_pos.2 hx1).le
+  have g3 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (sub_le_sub_left hlow W.P.K0) hcf) hx0
+  have g4 := mul_le_mul_of_nonneg_right hx2 hs0
+  have g5 := mul_le_mul_of_nonneg_right (sub_le_sub_right hx2 (W.ℓ j)) hdw0
+  linarith
+
+/-- **Above its part of the work, the same motion pays (PROVED).** The motion moves the levy toward work. A household that holds enough more than its part of the work gains over its life: it could keep its claims as they are, and eat at least its old meal at every
+date and more at the first. `hw` says that wages end no lower, and `hx` how far above it must be. -/
+theorem foresight_gains [W.Plain] (S : Steady W lbar k lam Kb e) (hlam : 0 < lam) {τ τ' K1 : ℝ} (hτ' : τ' ∈ Set.Icc W.tlo W.thi)
+    (hττ : τ' < τ) (h0 : W.VoteEq c (still W.P.K0 (capTot W.P) τ) fun j _ => W.x0 j * W.P.K0) (hc : c ≤ capTot W.P) {j : I} (hj : W.ℓ j < W.x0 j)
+    (hrest : W.P.β j * retAt W lam τ W.P.K0 = 1) (hK1 : 0 < K1) (h01 : W.P.K0 ≤ K1) (hrest1 : W.P.β j * retAt W lam τ' K1 = 1)
+    (hw : payAt W lam τ W.P.K0 ≤ payAt W lam τ' K1)
+    (hx : W.ℓ j * (W.prod.ω - (1 - τ') * lam) * W.prod.α ≤ W.x0 j * W.P.K0 * (W.prod.α - τ' * lam) / K1 * W.prod.ω)
+    {c' : ℝ} (hc' : c' ≤ capTot W.P) (h : (hold1 W τ').VoteEq c' z a) :
+    LifeGain W c (still W.P.K0 (capTot W.P) τ) (fun j _ => W.x0 j * W.P.K0) (hold1 W τ') c' z a j := by
+  have S' := S.held hτ'
+  have hβ := S.base.reg.β_pos j
+  have hK0 := S.base.reg.K0_pos
+  have hσ := S.base.σ_gt_one j
+  have T := S.tech hτ'
+  have hα := S.base.mreg.α_pos
+  have hω := S.base.mreg.ω_pos
+  obtain ⟨c1, c2⟩ := S.covers hτ'
+  have eR : retAt W lam τ W.P.K0 = 1 / W.P.β j := by rw [eq_div_iff hβ.ne']; linarith
+  have eR1 : retAt W lam τ' K1 = 1 / W.P.β j := by rw [eq_div_iff hβ.ne']; linarith
+  obtain ⟨-, r0, y0, -⟩ := S.path (fun i => S.σ i j) (fun i => S.β i j) hc h0 (fun _ => rfl)
+  obtain ⟨-, r1, y1, P⟩ := S'.path (fun i => S.σ i j) (fun i => S.β i j) hc' h fun n => le_antisymm (h.split_mem n).2 (h.split_mem n).1
+  have kst : ∀ n, kN (W.full c) plain (still W.P.K0 (capTot W.P) τ) n = W.P.K0 := fun n => by unfold kN; split <;> rfl
+  set m := W.ℓ j * payAt W lam τ W.P.K0 + (1 / W.P.β j - 1) * (W.x0 j * W.P.K0) with hm
+  have m0 : ∀ n, cN (W.house c) (W.r c (still W.P.K0 (capTot W.P) τ)) (W.y c (still W.P.K0 (capTot W.P) τ)) j (fun _ => W.x0 j * W.P.K0) n = m := fun n => by
+    have hA : ain (W.house c) j (fun _ => W.x0 j * W.P.K0) n = W.x0 j * W.P.K0 := by unfold ain; split <;> rfl
+    unfold cN
+    rw [hA, r0, y0, kst, eR]; ring
+  have hm0 : 0 < m := by rw [← m0 (at' 0)]; exact h0.pos j _
+  -- the plan that keeps its claims
+  set b : IHist Unit → ℝ := fun _ => W.x0 j * W.P.K0 with hb
+  set g : ℕ → ℝ := fun t => cN ((hold1 W τ').house c') ((hold1 W τ').r c' z) ((hold1 W τ').y c' z) j b (at' t) with hg
+  have eg : ∀ t, g t = m + (W.ℓ j * (payAt W lam τ' (kN ((hold1 W τ').full c') plain z (at' t)) - payAt W lam τ W.P.K0)
+      + W.x0 j * W.P.K0 * (retAt W lam τ' (kN ((hold1 W τ').full c') plain z (at' t)) - 1 / W.P.β j)) := fun t => by
+    have hA : ain ((hold1 W τ').house c') j b (at' t) = W.x0 j * W.P.K0 := by unfold ain; split <;> rfl
+    show (hold1 W τ').r c' z (at' t) * ain ((hold1 W τ').house c') j b (at' t) + (hold1 W τ').y c' z j (at' t) - W.x0 j * W.P.K0 = _
+    rw [hA, r1, y1]
+    show retAt W lam τ' _ * _ + W.ℓ j * payAt W lam τ' _ - _ = _
+    rw [hm]; ring
+  have hge : ∀ t, m ≤ g t := fun t => by
+    rw [eg]
+    set K := kN ((hold1 W τ').full c') plain z (at' t) with hKd
+    have hK : 0 < K := P.cap t
+    have hup : K ≤ K1 := never_above (by linarith : 0 < W.σ j) hβ T P hK1 hrest1 h01 t
+    have g1 := S.tangent (max (W.prod.D K) (W.prod.D K1)) K K1 hK hK1 (le_max_left _ _) (le_max_right _ _)
+    rw [S.full hK (le_max_left _ _), S.full hK1 (le_max_right _ _)] at g1
+    set u := K1 / K with hu
+    have hu1 : 1 ≤ u := (one_le_div hK).2 hup
+    have g2 : (W.prod.α + W.prod.ω) * W.prod.top K1 ≤ (W.prod.α * u + W.prod.ω) * W.prod.top K := g1.trans (le_of_eq (by rw [hu]; field_simp))
+    have e1 : W.x0 j * W.P.K0 * (retAt W lam τ' K - 1 / W.P.β j) = W.x0 j * W.P.K0 * (W.prod.α - τ' * lam) / K1 * (u * W.prod.top K - W.prod.top K1) := by
+      rw [← eR1, hu]; unfold retAt; field_simp; ring
+    have e2 : payAt W lam τ' K = payAt W lam τ' K1 - (W.prod.ω - (1 - τ') * lam) * (W.prod.top K1 - W.prod.top K) := by unfold payAt; ring
+    set p := W.x0 j * W.P.K0 * (W.prod.α - τ' * lam) / K1 with hp
+    set v := W.ℓ j * (W.prod.ω - (1 - τ') * lam) with hv
+    have hv0 : 0 < v := mul_pos (S.works j) c2
+    have hp0 : 0 < p := by rw [hp]; exact div_pos (mul_pos (mul_pos ((S.works j).trans hj) hK0) c1) hK1
+    have hY := S.base.mreg.top_mono hK hup
+    have hY0 := S.top_pos hK
+    have key : v * (W.prod.top K1 - W.prod.top K) ≤ p * (u * W.prod.top K - W.prod.top K1) := by
+      refine le_of_mul_le_mul_left ?_ hα
+      have k1 := mul_le_mul_of_nonneg_right hx (sub_nonneg.2 hY)
+      have k2 := mul_le_mul_of_nonneg_left g2 hp0.le
+      linarith
+    have k3 := mul_le_mul_of_nonneg_left hw (S.works j).le
+    rw [e1, e2, mul_sub, mul_sub, ← mul_assoc]
+    linarith
+  have hfirst : m < g 0 := by
+    have hKz : kN ((hold1 W τ').full c') plain z (at' 0) = W.P.K0 := rfl
+    rw [eg, hKz, ← eR, Steady.first_date hK0]
+    have := mul_pos (mul_pos (mul_pos (sub_pos.2 hττ) hlam) (S.top_pos hK0)) (sub_pos.2 hj)
+    linarith
+  have hpos : ∀ n, 0 < cN ((hold1 W τ').house c') ((hold1 W τ').r c' z) ((hold1 W τ').y c' z) j b n := fun n => by
+    rw [at_eq n]; exact hm0.trans_le (hge _)
+  have hlim : Limits ((hold1 W τ').house c') j b := fun n =>
+    ⟨mul_nonneg ((S.works j).trans hj).le hK0.le, fun hz => absurd ((S.opened n).symm.trans hz) one_ne_zero⟩
+  have hu0 : 0 < crraUtility (W.σ j) (g 0) - crraUtility (W.σ j) m := by
+    obtain ⟨k1, k2⟩ := crra_supergradient_general (by linarith : 0 < W.σ j) hσ.ne' (hm0.trans hfirst)
+    have := k2 m hm0
+    have := mul_pos k1 (sub_pos.2 hfirst)
+    linarith
+  set η := crraUtility (W.σ j) (g 0) - crraUtility (W.σ j) m with hη
+  refine ⟨η / 2, by linarith, Eventually.frequently ?_⟩
+  filter_upwards [h.best j b hlim hpos (η / 2) (by linarith), eventually_gt_atTop 0] with N hN hN0
+  have k1 : valN (W.at c (still W.P.K0 (capTot W.P) τ) (W.y c (still W.P.K0 (capTot W.P) τ))) 0 j (fun _ => W.x0 j * W.P.K0) N + η
+      ≤ valN ((hold1 W τ').at c' z ((hold1 W τ').y c' z)) 0 j b N := by
+    rw [CompleteLoopLongShareWorkers.val_line S'.ok hpos, CompleteLoopLongShareWorkers.val_line S.ok (h0.pos j), ← le_sub_iff_add_le', ← sum_sub_distrib]
+    refine le_trans (le_of_eq ?_) (single_le_sum (fun t _ => ?_) (mem_range.2 hN0))
+    · rw [m0, pow_zero, one_mul, pow_zero, one_mul]; rfl
+    · rw [m0]
+      show 0 ≤ W.P.β j ^ t * crraUtility (W.σ j) (g t) - W.P.β j ^ t * crraUtility (W.σ j) m
+      rw [← mul_sub]
+      exact mul_nonneg (pow_pos hβ t).le (sub_nonneg.2 (CompleteLoopTreeRange.crra_mono (by linarith) hσ.ne' hm0 (hge t)))
+  have k2 : valN ((hold1 W τ').at c' z ((hold1 W τ').y c' z)) 0 j b N ≤ valN ((hold1 W τ').at c' z ((hold1 W τ').y c' z)) 0 j (a j) N + η / 2 := hN
+  linarith
+
+/-- **There is such a path (PROVED)**, for every split on the ballot. -/
+theorem path_exists [W.Plain] (S : Steady W lbar k lam Kb e) {τ' : ℝ} (hτ' : τ' ∈ Set.Icc W.tlo W.thi) :
+    ∃ (c' : ℝ) (z : Plan (IHist Unit)) (a : I → IHist Unit → ℝ), c' ≤ capTot W.P ∧ (hold1 W τ').VoteEq c' z a := by
+  have S' := S.held hτ'
+  have : Nonempty I := by
+    by_contra hn
+    have := not_nonempty_iff.1 hn
+    have := S.base.ℓ_sum
+    simp at this
+  obtain ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5, h6, h7⟩ := vote_equilibrium_no_last_date S'.base S'.ok fun j => Or.inl (S'.works j)
+  exact ⟨cT, z, a, floor_low (W := hold1 W τ') S'.base S'.ok S'.start S'.high S'.room h1 (fun n => (h4 n).1)
+    (fun n => (CompleteLoopWitness.links_of_vote S'.base S'.ok.lam_nonneg S'.ok.lam_le h3 h1 h2 h4 (fun n => (h5 n).1) h6 h7 n).1) h6, h3⟩
+
+end Economy
+
+/-! ## Two towns with a small levy -/
+
+section Towns
+
+open CompleteLoopLongShareWorkers CompleteLoopTreeRangeWitness CompleteLoopCapitalRange CompleteLoopVoteMarket CoreFirstCharter CompleteLoopOneOutcome CompleteLoopOutcomes CoreLockCost
+
+/-- The town of `CoreBothKeep`, with any levy `lam`. -/
+noncomputable def smallW (r : VotingRulesOnMenu.VotingRule (Fin 3)) (K q lam : ℝ) : VInf Unit (Fin 3) (Fin 1) (Fin 1) := { townW r K q with lam := fun _ => lam }
+
+instance (r : VotingRulesOnMenu.VotingRule (Fin 3)) (K q lam : ℝ) : (smallW r K q lam).Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- A level of capital that nobody can pass. -/
+theorem town_top (K : ℝ) : ∃ Kb, 0 < Kb ∧ K ≤ Kb ∧ outY (townP 1 1) Kb ≤ 2 / 25 * Kb := by
+  have h0 := townP_regular one_pos one_pos
+  obtain ⟨Kb, h1, h2⟩ := (((fixedL_top h0 (by norm_num [townP, threeP, scarceP, ordP])).inf.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 2 / 25))).and
+    (eventually_ge_atTop (max K 1))).exists
+  have h3 : 0 < Kb := one_pos.trans_le ((le_max_right _ _).trans h2)
+  exact ⟨Kb, h3, (le_max_left _ _).trans h2, (div_le_iff₀ h3).1 h1⟩
+
+theorem small_steady {r : VotingRulesOnMenu.VotingRule (Fin 3)} {K lam Kb : ℝ} (hr : 1 / 2 ≤ r.quota) (hc : ∀ j, Continuous fun x => r.weights x j)
+    (hK : 0 < K) (hKb : K ≤ Kb) (htop : outY (townP 1 1) Kb ≤ 2 / 25 * Kb) (h0 : 0 < lam) (h1 : lam ≤ 1 / 500) :
+    Steady (smallW r K (computeAt (townP 1 1) Kb) lam) (1 / 50) 0 lam Kb (62 / 95) := by
+  have hq : 0 < computeAt (townP 1 1) Kb := computeAt_pos (townP_regular one_pos one_pos) (hK.trans_le hKb)
+  set q := computeAt (townP 1 1) Kb with hqd
+  have hP := townP_regular hK hq
+  have hag : (townP K q).α + (townP K q).γ < 1 := by norm_num [townP, threeP, scarceP, ordP]
+  have hθ : 1 - CompleteLoopJoins.theta (townP K q) = 62 / 95 := by unfold CompleteLoopJoins.theta; norm_num [townP, threeP, scarceP, ordP]
+  exact
+    { base := townW_base hK hq hr hc
+      ok :=
+        { lam_nonneg := fun _ => h0.le
+          lam_le := fun _ => by show lam ≤ 1 / 50; linarith
+          open_or := fun _ => Or.inr rfl
+          rows := fun n => by rw [row_eq]; simp [smallW, townW]
+          pr_pos := fun _ => one_pos
+          pr_root := fun _ => rfl
+          pr_sum := fun _ => by show ∑ _s : Unit, (1 : ℝ) = 1; simp }
+      opened := fun _ => rfl
+      levy := fun _ => rfl
+      lasts := rfl
+      rent_only := rfl
+      none := fun C => CompleteLoopGroupExit.nothing_without_capital hP C
+      start := hKb
+      high := by
+        have e : (townP K q).δ = 2 / 25 := by norm_num [townP, threeP, scarceP, ordP]
+        show outY (townP 1 1) Kb ≤ (townP K q).δ * Kb
+        rw [e]; exact htop
+      room := by
+        show computeAt (townP 1 1) Kb ≤ ∑ _j : Fin 1, q
+        simp [hqd]
+      works := fun j => by show 0 < (![1 / 2, 1 / 4, 1 / 4] : Fin 3 → ℝ) j; fin_cases j <;> norm_num
+      β := fun _ _ => rfl
+      σ := fun _ _ => rfl
+      top := fixedL_top hP hag
+      tangent := tangent_fixedL hP hag
+      e_pos := by norm_num
+      falls := by rw [← hθ]; exact fixedL_falls hP hag }
+
+theorem small_classes (r : VotingRulesOnMenu.VotingRule (Fin 3)) (K q lam : ℝ) : CoreAboveStays.Classes (smallW r K q lam).toVData {0} where
+  works := fun j => by show 0 < (![1 / 2, 1 / 4, 1 / 4] : Fin 3 → ℝ) j; fin_cases j <;> norm_num
+  β := fun _ _ => rfl
+  σ := fun _ _ => rfl
+  inside := fun i j h => by
+    show (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ) i * (![1 / 2, 1 / 4, 1 / 4] : Fin 3 → ℝ) j = (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ) j * (![1 / 2, 1 / 4, 1 / 4] : Fin 3 → ℝ) i
+    fin_cases i <;> fin_cases j <;> simp_all
+  apart := fun i hi j hj => by
+    show (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ) j * (![1 / 2, 1 / 4, 1 / 4] : Fin 3 → ℝ) i < (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ) i * (![1 / 2, 1 / 4, 1 / 4] : Fin 3 → ℝ) j
+    fin_cases i <;> fin_cases j <;> simp_all <;> norm_num
+  some_in := ⟨0, by simp⟩
+  some_out := ⟨1, by simp⟩
+
+/-- **The two rests of the town, close together when the levy is small.** `K` is the rest with the levy on claims, and `K'` the rest with the levy on work. -/
+theorem small_levels {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500) : ∃ K K' : ℝ, 0 < K ∧ 0 < K' ∧ outY (townP 1 1) K = 73 / 600 / (33 / 100 - lam) * K ∧ outY (townP 1 1) K' = 73 / 198 * K' ∧
+    K' ≤ (1 + lam / (33 / 100 - lam)) ^ 2 * K ∧ outY (townP 1 1) K' ≤ (1 + 33 / 62 * (lam / (33 / 100 - lam))) * outY (townP 1 1) K ∧
+    62 / 100 * outY (townP 1 1) K ≤ (62 / 100 - lam) * outY (townP 1 1) K' := by
+  have hd : 0 < 33 / 100 - lam := by linarith
+  have hd1 : 33 / 100 - lam ≠ 0 := hd.ne'
+  have hd2 : 33 - 100 * lam ≠ 0 := by intro h; linarith
+  have hd3 : 33 - lam * 100 ≠ 0 := by intro h; linarith
+  have hv : 0 < 73 / 600 / (33 / 100 - lam) := by positivity
+  have hv' : (0 : ℝ) < 73 / 198 := by norm_num
+  have hs : 0 < lam / (33 / 100 - lam) := by positivity
+  obtain ⟨K, q, u1, u2, u3, u4⟩ := town_level hv
+  obtain ⟨K', q', w1, w2, w3, w4⟩ := town_level hv'
+  have H := town_level_rest u1 u3 u4
+  have H' := town_level_rest w1 w3 w4
+  have e : ∀ {v K}, RestAt (CompleteLoopJoins.Atil (townP 1 1)) (33 / 100 / (1 - 1 / 20)) v K (v * K) → outY (townP 1 1) K = v * K := fun {v K} H => by
+    have e0 : CompleteLoopJoins.theta (townP 1 1) = 33 / 100 / (1 - 1 / 20) := by unfold CompleteLoopJoins.theta; norm_num [townP, threeP, scarceP, ordP]
+    rw [CompleteLoopJoins.outY_power (townP_regular one_pos one_pos) H.capital, e0]; exact H.makes.symm
+  obtain ⟨r1, r2⟩ := rests_apart (h := 1 + lam / (33 / 100 - lam)) (by norm_num) hv hv' H H' (by field_simp; ring)
+  refine ⟨K, K', u1, w1, e H, e H', ?_, ?_, ?_⟩
+  · rw [r1]
+    refine mul_le_mul_of_nonneg_right ?_ u1.le
+    rw [← Real.rpow_natCast]
+    exact Real.rpow_le_rpow_of_exponent_le (by linarith) (by norm_num)
+  · rw [e H, e H', r2]
+    refine mul_le_mul_of_nonneg_right ?_ (mul_pos hv u1).le
+    rw [show (33 / 100 / (1 - 1 / 20) / (1 - 33 / 100 / (1 - 1 / 20)) : ℝ) = 33 / 62 by norm_num]
+    exact rpow_one_add_le_one_add_mul_self (by linarith) (by norm_num) (by norm_num)
+  · have := rest_shifts_all (α := 33 / 100) (γ := 1 / 20) (ω := 62 / 100) (ρ := 0) (l := 1) (by norm_num) (by norm_num) (by norm_num) h0 (by linarith) hv' hv H' H (by field_simp; ring) one_pos
+    unfold restMeal at this
+    rw [e H, e H']
+    linarith
+
+/-- **The majority of the town that votes by heads keeps its levy with open eyes (PROVED).** Any levy up to 0.2% of output. The town rests with the levy on claims. The motion moves the whole levy to work for good. Everybody foresees the path of capital, wages and
+returns, in any equilibrium with that split. Then both small owners lose over their lives, though they would eat more in the end. The first household gains. So those who gain cannot carry the motion. Such an equilibrium exists. -/
+theorem foresight_keeps_heads {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500) : ∃ K q : ℝ, 0 < K ∧ 0 < q ∧
+    let W := smallW (headsRule (Fin 3)) K q lam
+    let z := still K q 1
+    let a : Fin 3 → IHist Unit → ℝ := fun j _ => W.x0 j * K
+    VoteBase W.toVData (1 / 50) ∧ W.VoteEq q z a ∧ (∃ c' z' a', c' ≤ q ∧ (hold1 W 0).VoteEq c' z' a') ∧
+      ∀ c' ≤ q, ∀ z' a', (hold1 W 0).VoteEq c' z' a' → (∀ j, j ≠ 0 → LifeLoss W q z a (hold1 W 0) c' z' a' j) ∧ LifeGain W q z a (hold1 W 0) c' z' a' 0 ∧
+        ¬ VotingPower.Decisive (W.rule.weights W.x0) W.rule.quota (@Finset.filter _ (fun j => LifeGain W q z a (hold1 W 0) c' z' a' j) (Classical.decPred _) univ) := by
+  classical
+  obtain ⟨K, K', u1, w1, u2, w2, l1, l2, l3⟩ := small_levels h0 h1
+  obtain ⟨Kb, -, b1, b2⟩ := town_top K
+  have S := small_steady (r := headsRule (Fin 3)) le_rfl (fun _ => continuous_const) u1 b1 b2 h0 h1
+  have hq : 0 < computeAt (townP 1 1) Kb := computeAt_pos (townP_regular one_pos one_pos) (u1.trans_le b1)
+  refine ⟨K, computeAt (townP 1 1) Kb, u1, hq, ?_⟩
+  set q := computeAt (townP 1 1) Kb with hqd
+  intro W z a
+  have hcq : capTot W.P = q := by show ∑ _j : Fin 1, q = q; simp
+  have eα : W.prod.α = 33 / 100 := by show scarceP.α = _; norm_num [scarceP, ordP]
+  have eω : W.prod.ω = 62 / 100 := by show 1 - scarceP.α - scarceP.γ = _; norm_num [scarceP, ordP]
+  have eδ : W.P.δ = 2 / 25 := by show scarceP.δ = _; norm_num [scarceP, ordP]
+  have eβ : ∀ j, W.P.β j = 24 / 25 := fun _ => rfl
+  have t0 : W.prod.top K = 73 / 600 / (33 / 100 - lam) * K := u2
+  have t1 : W.prod.top K' = 73 / 198 * K' := w2
+  have hd : 0 < 33 / 100 - lam := by linarith
+  have hd1 : 33 / 100 - lam ≠ 0 := hd.ne'
+  have hd2 : 33 - 100 * lam ≠ 0 := by intro h; linarith
+  have hd3 : 33 - lam * 100 ≠ 0 := by intro h; linarith
+  have hr0 : ∀ j, W.P.β j * retAt W lam 1 W.P.K0 = 1 := fun j => by
+    show 24 / 25 * ((W.prod.α - 1 * lam) * (W.prod.top K / K) + (1 - W.P.δ)) = 1
+    rw [t0, eα, eδ, mul_div_assoc, div_self u1.ne']; field_simp; ring
+  have hr1 : ∀ j, W.P.β j * retAt W lam 0 K' = 1 := fun j => by
+    show 24 / 25 * ((W.prod.α - 0 * lam) * (W.prod.top K' / K') + (1 - W.P.δ)) = 1
+    rw [t1, eα, eδ, mul_div_assoc, div_self w1.ne']; norm_num
+  have h := division_lasts_at (W := W) (c := q) S.base S.ok S.opened (l := lam) S.levy S.lasts (S.base.mreg.D_mono u1 b1 |>.trans S.room) hcq.ge (τ := 1) ⟨zero_le_one, le_rfl⟩ heads_unmoved fun j => by
+    rw [show W.prod.Y (capTot W.P) W.P.K0 = W.prod.top K from S.full u1 ((S.base.mreg.D_mono u1 b1).trans S.room), mul_div_assoc]; exact hr0 j
+  have hv := h.1
+  have h00 : (0 : ℝ) ∈ Set.Icc W.tlo W.thi := ⟨le_rfl, zero_le_one⟩
+  rw [hcq] at hv
+  refine ⟨S.base, hv, ?_, fun c' hc' z' a' h' => ?_⟩
+  · obtain ⟨c', z', a', v1, v2⟩ := path_exists S h00
+    exact ⟨c', z', a', v1.trans hcq.le, v2⟩
+  have lose : ∀ j, j ≠ 0 → LifeLoss W q z a (hold1 W 0) c' z' a' j := fun j hj => by
+    have key := foresight_below S h0 (small_classes _ K q lam) (τ := 1) (τ' := 0) (K1 := K') (dw := lam * (lam / (33 / 100 - lam)) * W.prod.top K) h00 one_pos
+      (by rw [eα, eω]; norm_num) (by rw [hcq]; exact hv) hcq.ge (j := j) (by simpa using hj) (hr0 j) w1 (hr1 j) (by rw [t0]; positivity) (by
+        show (W.prod.ω - (1 - 0) * lam) * W.prod.top K' - (W.prod.ω - (1 - 1) * lam) * W.prod.top K ≤ _
+        rw [eω]
+        have g1 := mul_le_mul_of_nonneg_left (show W.prod.top K' ≤ (1 + 33 / 62 * (lam / (33 / 100 - lam))) * W.prod.top K from l2) (by linarith : 0 ≤ 62 / 100 - lam)
+        have g2 : 0 < W.prod.top K := S.top_pos u1
+        have g3 : (62 / 100 - lam) * (1 + 33 / 62 * (lam / (33 / 100 - lam))) - 62 / 100 ≤ lam * (lam / (33 / 100 - lam)) := by
+          have g4 : 33 / 100 * (lam / (33 / 100 - lam)) - lam = lam * (lam / (33 / 100 - lam)) := by field_simp; ring
+          have g5 : 0 ≤ lam * (lam / (33 / 100 - lam)) := by positivity
+          linarith
+        have := mul_le_mul_of_nonneg_right g3 g2.le
+        linarith) (by
+        have x1 : W.ℓ j = 1 / 4 := by
+          show (![1 / 2, 1 / 4, 1 / 4] : Fin 3 → ℝ) j = _
+          fin_cases j <;> simp_all
+        have x2 : W.x0 j = 3 / 20 := by
+          show (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ) j = _
+          fin_cases j <;> simp_all
+        rw [x1, x2, eα, eω]
+        show 1 / 4 * (lam * (lam / (33 / 100 - lam)) * W.prod.top K + lam * (1 - 33 / 100 / (33 / 100 + 62 / 100)) * (W.prod.top K / K) * (K' - K)) * (24 / 25)
+          < (1 - 0) * lam * W.prod.top K * (1 / 4 - 3 / 20) * (1 - 24 / 25)
+        have g2 : 0 < W.prod.top K := S.top_pos u1
+        have g3 : W.prod.top K / K * (K' - K) ≤ W.prod.top K * ((1 + lam / (33 / 100 - lam)) ^ 2 - 1) := by
+          rw [div_mul_eq_mul_div, div_le_iff₀ u1, mul_assoc]
+          exact mul_le_mul_of_nonneg_left (by linarith) g2.le
+        have g4 : lam / (33 / 100 - lam) ≤ 1 / 164 := by rw [div_le_iff₀ hd]; linarith
+        have g5 : 0 < lam / (33 / 100 - lam) := by positivity
+        set s := lam / (33 / 100 - lam)
+        have g6 : (1 + s) ^ 2 - 1 ≤ 1 / 81 := by nlinarith
+        have g7 := mul_le_mul_of_nonneg_left (g3.trans (mul_le_mul_of_nonneg_left g6 g2.le)) h0.le
+        have g8 := mul_le_mul_of_nonneg_left g4 (mul_pos h0 g2).le
+        have g9 := mul_pos h0 g2
+        have e1 : lam * (1 - 33 / 100 / (33 / 100 + 62 / 100)) * (W.prod.top K / K) * (K' - K) = 62 / 95 * (lam * (W.prod.top K / K * (K' - K))) := by ring
+        rw [e1]
+        linarith) (hc'.trans hcq.ge) h'
+    rw [hcq] at key
+    exact key
+  have gain : LifeGain W q z a (hold1 W 0) c' z' a' 0 := by
+    have hle : K ≤ K' := by
+      have T := S.tech h00
+      by_contra hlt
+      push Not at hlt
+      have v1 := T.falls w1 hlt
+      have v2 : retAt W lam 1 K < retAt W lam 0 K := by
+        unfold retAt
+        have := mul_pos h0 (div_pos (S.top_pos u1) u1)
+        linarith
+      have v3 : W.P.β 0 * retAt W lam 1 K = 1 := hr0 0
+      have v4 := hr1 0
+      have v5 := mul_lt_mul_of_pos_left (v2.trans v1) (S.base.reg.β_pos 0)
+      linarith
+    have key := foresight_gains S h0 (τ := 1) (τ' := 0) (K1 := K') (j := 0) h00 one_pos (by rw [hcq]; exact hv) hcq.ge
+      (by show (1 / 2 : ℝ) < 7 / 10; norm_num) (hr0 0) w1 hle (hr1 0) (by
+        show (W.prod.ω - (1 - 1) * lam) * W.prod.top K ≤ (W.prod.ω - (1 - 0) * lam) * W.prod.top K'
+        rw [eω, sub_self, zero_mul, sub_zero, sub_zero, one_mul]; exact l3) (by
+        have x1 : W.ℓ 0 = 1 / 2 := rfl
+        have x2 : W.x0 0 = 7 / 10 := rfl
+        have x3 : W.P.K0 = K := rfl
+        rw [x1, x2, x3, eα, eω, show 7 / 10 * K * (33 / 100 - 0 * lam) / K' * (62 / 100) = 7 / 10 * K * (33 / 100) * (62 / 100) / K' by ring, le_div_iff₀ w1]
+        have g4 : lam / (33 / 100 - lam) ≤ 1 / 164 := by rw [div_le_iff₀ hd]; linarith
+        have g5 : 0 < lam / (33 / 100 - lam) := by positivity
+        have g6 : (1 + lam / (33 / 100 - lam)) ^ 2 ≤ 82 / 81 := by nlinarith
+        have g7 := l1.trans (mul_le_mul_of_nonneg_right g6 u1.le)
+        have g8 := mul_pos h0 w1
+        linarith) (hc'.trans hcq.ge) h'
+    rw [hcq] at key
+    exact key
+  refine ⟨lose, gain, fun hdec => heads_unmoved 0 ⟨le_rfl, zero_le_one⟩ (VotingPower.decisive_mono (fun _ => zero_le_one) (fun j hj => ?_) hdec)⟩
+  have hj' := (mem_filter.1 hj).2
+  have : j = 0 := by
+    by_contra hne
+    exact (lose j hne).no_gain hj'
+  rw [this]
+  simp; norm_num
+
+/-- **The rich household of the town that votes by claims keeps the levy on work with open eyes (PROVED).** Any levy up to 0.2% of output. The town rests with the levy on work. The motion moves the whole levy to claims for good, and everybody foresees the path. The first
+household holds 70% of all claims, and does half of the work. It loses over its life, though in the end wages fall for the others too. So those who gain cannot carry the motion. -/
+theorem foresight_keeps_claims {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500) : ∃ K q : ℝ, 0 < K ∧ 0 < q ∧
+    let W := smallW VotingRulesOnMenu.majorityRule K q lam
+    let z := still K q 0
+    let a : Fin 3 → IHist Unit → ℝ := fun j _ => W.x0 j * K
+    VoteBase W.toVData (1 / 50) ∧ W.VoteEq q z a ∧ (∃ c' z' a', c' ≤ q ∧ (hold1 W 1).VoteEq c' z' a') ∧
+      ∀ c' ≤ q, ∀ z' a', (hold1 W 1).VoteEq c' z' a' → LifeLoss W q z a (hold1 W 1) c' z' a' 0 ∧
+        ¬ VotingPower.Decisive (W.rule.weights W.x0) W.rule.quota (@Finset.filter _ (fun j => LifeGain W q z a (hold1 W 1) c' z' a' j) (Classical.decPred _) univ) := by
+  classical
+  obtain ⟨K', K, w1, u1, w2, u2, l1, l2, -⟩ := small_levels h0 h1
+  obtain ⟨Kb, -, b1, b2⟩ := town_top K
+  have S := small_steady (r := VotingRulesOnMenu.majorityRule) le_rfl (fun j => continuous_apply j) u1 b1 b2 h0 h1
+  have hq : 0 < computeAt (townP 1 1) Kb := computeAt_pos (townP_regular one_pos one_pos) (u1.trans_le b1)
+  refine ⟨K, computeAt (townP 1 1) Kb, u1, hq, ?_⟩
+  set q := computeAt (townP 1 1) Kb with hqd
+  intro W z a
+  have hcq : capTot W.P = q := by show ∑ _j : Fin 1, q = q; simp
+  have eα : W.prod.α = 33 / 100 := by show scarceP.α = _; norm_num [scarceP, ordP]
+  have eω : W.prod.ω = 62 / 100 := by show 1 - scarceP.α - scarceP.γ = _; norm_num [scarceP, ordP]
+  have eδ : W.P.δ = 2 / 25 := by show scarceP.δ = _; norm_num [scarceP, ordP]
+  have t0 : W.prod.top K = 73 / 198 * K := u2
+  have t1 : W.prod.top K' = 73 / 600 / (33 / 100 - lam) * K' := w2
+  have hd : 0 < 33 / 100 - lam := by linarith
+  have hd1 : 33 / 100 - lam ≠ 0 := hd.ne'
+  have hd2 : 33 - 100 * lam ≠ 0 := by intro h; linarith
+  have hd3 : 33 - lam * 100 ≠ 0 := by intro h; linarith
+  have hr0 : ∀ j, W.P.β j * retAt W lam 0 W.P.K0 = 1 := fun j => by
+    show 24 / 25 * ((W.prod.α - 0 * lam) * (W.prod.top K / K) + (1 - W.P.δ)) = 1
+    rw [t0, eα, eδ, mul_div_assoc, div_self u1.ne']; norm_num
+  have hr1 : ∀ j, W.P.β j * retAt W lam 1 K' = 1 := fun j => by
+    show 24 / 25 * ((W.prod.α - 1 * lam) * (W.prod.top K' / K') + (1 - W.P.δ)) = 1
+    rw [t1, eα, eδ, mul_div_assoc, div_self w1.ne']; field_simp; ring
+  have h := division_lasts_at (W := W) (c := q) S.base S.ok S.opened (l := lam) S.levy S.lasts (S.base.mreg.D_mono u1 b1 |>.trans S.room) hcq.ge (τ := 0) ⟨le_rfl, zero_le_one⟩ claims_unmoved fun j => by
+    rw [show W.prod.Y (capTot W.P) W.P.K0 = W.prod.top K from S.full u1 ((S.base.mreg.D_mono u1 b1).trans S.room), mul_div_assoc]; exact hr0 j
+  have hv := h.1
+  have h11 : (1 : ℝ) ∈ Set.Icc W.tlo W.thi := ⟨zero_le_one, le_rfl⟩
+  rw [hcq] at hv
+  refine ⟨S.base, hv, ?_, fun c' hc' z' a' h' => ?_⟩
+  · obtain ⟨c', z', a', v1, v2⟩ := path_exists S h11
+    exact ⟨c', z', a', v1.trans hcq.le, v2⟩
+  have g4 : lam / (33 / 100 - lam) ≤ 1 / 164 := by rw [div_le_iff₀ hd]; linarith
+  have g5 : 0 < lam / (33 / 100 - lam) := by positivity
+  have g2 : 0 < W.prod.top K := S.top_pos u1
+  have g2' : 0 < W.prod.top K' := S.top_pos w1
+  have l2' : W.prod.top K ≤ (1 + 33 / 62 * (lam / (33 / 100 - lam))) * W.prod.top K' := l2
+  have hle : W.prod.top K' ≤ W.prod.top K := S.base.mreg.top_mono w1 (by
+    have T := S.tech h11
+    by_contra hlt
+    push Not at hlt
+    have v1 := T.falls u1 hlt
+    have v2 : retAt W lam 1 K < retAt W lam 0 K := by
+      unfold retAt
+      have := mul_pos h0 (div_pos g2 u1)
+      linarith
+    have v3 := hr0 0
+    have v4 := hr1 0
+    have v5 := mul_lt_mul_of_pos_left (v1.trans v2) (S.base.reg.β_pos 0)
+    have v6 : W.P.β 0 * retAt W lam 0 K = 1 := v3
+    linarith)
+  have lose : LifeLoss W q z a (hold1 W 1) c' z' a' 0 := by
+    have key := foresight_above S h0 (small_classes _ K q lam) (τ := 0) (τ' := 1) (K1 := K') (dw := lam * (lam / (33 / 100 - lam)) * W.prod.top K) h11 one_pos
+      (by rw [eα, eω]; norm_num) (by rw [hcq]; exact hv) hcq.ge (j := 0) (by simp) (hr0 0) w1 (hr1 0) (by positivity) (by
+        show (W.prod.ω - (1 - 0) * lam) * W.prod.top K - (W.prod.ω - (1 - 1) * lam) * W.prod.top K' ≤ _
+        rw [eω]
+        have v1 : 33 / 100 * (lam / (33 / 100 - lam)) - lam = lam * (lam / (33 / 100 - lam)) := by field_simp; ring
+        set s := lam / (33 / 100 - lam)
+        have v2 := mul_le_mul_of_nonneg_left hle (by positivity : 0 ≤ 33 / 100 * s)
+        have v3 : lam * s * W.prod.top K = 33 / 100 * s * W.prod.top K - lam * W.prod.top K := by rw [← v1]; ring
+        rw [v3]
+        linarith) (by
+        have x1 : W.ℓ 0 = 1 / 2 := rfl
+        have x2 : W.x0 0 = 7 / 10 := rfl
+        rw [x1, x2, eα, eω]
+        show ((1 - 1 / 2) * (lam * (lam / (33 / 100 - lam)) * W.prod.top K) + lam * (33 / 100 / (33 / 100 + 62 / 100) - 0) * (W.prod.top K / K) * (K - K')) * (24 / 25)
+          < (1 - 0) * lam * W.prod.top K * (7 / 10 - 1 / 2) * (1 - 24 / 25)
+        set s := lam / (33 / 100 - lam)
+        have v1 : K - K' ≤ 2 * s * K := by
+          have v2 := mul_le_mul_of_nonneg_left l1 (by linarith : 0 ≤ 1 - 2 * s)
+          have v3 : (1 - 2 * s) * ((1 + s) ^ 2 * K') ≤ K' := by
+            rw [← mul_assoc]
+            refine mul_le_of_le_one_left w1.le ?_
+            have := mul_pos g5 g5
+            have := mul_pos this g5
+            nlinarith
+          linarith
+        have g3 : W.prod.top K / K * (K - K') ≤ W.prod.top K * (2 * s) := by
+          rw [div_mul_eq_mul_div, div_le_iff₀ u1, mul_assoc]
+          exact mul_le_mul_of_nonneg_left v1 g2.le
+        have g9 := mul_pos h0 g2
+        have g7 := mul_le_mul_of_nonneg_left g3 h0.le
+        have g8 := mul_le_mul_of_nonneg_left g4 g9.le
+        have e1 : lam * (33 / 100 / (33 / 100 + 62 / 100) - 0) * (W.prod.top K / K) * (K - K') = 33 / 95 * (lam * (W.prod.top K / K * (K - K'))) := by ring
+        rw [e1]
+        linarith) (hc'.trans hcq.ge) h'
+    rw [hcq] at key
+    exact key
+  refine ⟨lose, fun hdec => claims_unmoved 1 ⟨zero_le_one, le_rfl⟩ (VotingPower.decisive_mono (fun i => by show 0 ≤ (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ) i; fin_cases i <;> norm_num) (fun j hj => ?_) hdec)⟩
+  have hj' := (mem_filter.1 hj).2
+  have : j ≠ 0 := fun h => lose.no_gain (h ▸ hj')
+  fin_cases j
+  · exact absurd rfl this
+  · simp; norm_num
+  · simp; norm_num
+
+/-- **The condition on claims is needed (NEGATIVE).** In the town that votes by heads, with the same small levy, the same motion and the same foresight, every condition of `foresight_below` holds for the first household but one: it holds more than its part of the work. It gains, and does
+not lose. -/
+theorem below_needed_NEGATIVE {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500) : ∃ (K q c' : ℝ) (z' : Plan (IHist Unit)) (a' : Fin 3 → IHist Unit → ℝ), 0 < K ∧ 0 < q ∧
+    let W := smallW (headsRule (Fin 3)) K q lam
+    W.VoteEq q (still K q 1) (fun j _ => W.x0 j * K) ∧ (hold1 W 0).VoteEq c' z' a' ∧ W.ℓ 0 < W.x0 0 ∧
+      LifeGain W q (still K q 1) (fun j _ => W.x0 j * K) (hold1 W 0) c' z' a' 0 ∧ ¬ LifeLoss W q (still K q 1) (fun j _ => W.x0 j * K) (hold1 W 0) c' z' a' 0 := by
+  obtain ⟨K, q, hK, hq, -, hv, ⟨c', z', a', hc', h'⟩, hall⟩ := foresight_keeps_heads h0 h1
+  obtain ⟨-, g, -⟩ := hall c' hc' z' a' h'
+  exact ⟨K, q, c', z', a', hK, hq, hv, h', by show (1 / 2 : ℝ) < 7 / 10; norm_num, g, fun hl => hl.no_gain g⟩
+
+end Towns
+
+end CoreForesight
+
+#print axioms CoreForesight.account
+#print axioms CoreForesight.by_parts
+#print axioms CoreForesight.eats_more
+#print axioms CoreForesight.eats_less
+#print axioms CoreForesight.Path.all_eat
+#print axioms CoreForesight.Path.one
+#print axioms CoreForesight.never_below
+#print axioms CoreForesight.never_above
+#print axioms CoreForesight.loses
+#print axioms CoreForesight.Steady.levy_in
+#print axioms CoreForesight.Steady.full
+#print axioms CoreForesight.Steady.top_pos
+#print axioms CoreForesight.Steady.ratio_falls
+#print axioms CoreForesight.Steady.covers
+#print axioms CoreForesight.Steady.tech
+#print axioms CoreForesight.Steady.held
+#print axioms CoreForesight.Steady.path
+#print axioms CoreForesight.Steady.date_le
+#print axioms CoreForesight.Steady.first_date
+#print axioms CoreForesight.LifeLoss.no_gain
+#print axioms CoreForesight.rest_or_path
+#print axioms CoreForesight.foresight_below
+#print axioms CoreForesight.foresight_above
+#print axioms CoreForesight.foresight_gains
+#print axioms CoreForesight.path_exists
+#print axioms CoreForesight.town_top
+#print axioms CoreForesight.small_steady
+#print axioms CoreForesight.small_classes
+#print axioms CoreForesight.small_levels
+#print axioms CoreForesight.foresight_keeps_heads
+#print axioms CoreForesight.foresight_keeps_claims
+#print axioms CoreForesight.below_needed_NEGATIVE
