@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,101 modules and 23,146 audited declarations.
+2,102 modules and 23,184 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -142,7 +142,7 @@ last date. One of them joins named stocks, growth and families. The rest stand a
   split of the levy, with the same bounds for every draw.
 
 **Which starts last, what counts as good backing, and one link to two other repositories (after v2.37, on main, not yet in a
-release).** Nineteen files read from the core. One more is a word for word copy from
+release).** Twenty files read from the core. One more is a word for word copy from
 the formula repository, and 138 of the audited declarations on main are its own, small examples among them.
 
 - **Which starts can last** (`CoreStartsThatLast.lasts_iff`): an exact test on the first claims, capital, compute capacity, money and costs. From a
@@ -191,7 +191,11 @@ the formula repository, and 138 of the audited declarations on main are its own,
   questions, nothing new is carried. Where two sides are both needed, a package with more compute is carried when one more unit of compute is worth more than its cost to the two sides together, and only then.
   This asks for a levy at that date, room to invest more, and a split inside the menu.
   `package_NEGATIVE` has yearly numbers with two owners and two workers and three votes needed: no single ballot changes the plan, and a package has all four for it at every date. Voters take prices as given,
-  so it need not be better for people in the end. Whether some outcome survives such ballots in every economy is **OPEN**.
+  so it need not be better for people in the end. Whether some outcome always survives such ballots is the next entry.
+- **With two questions on one ballot, no outcome may be left** (`CoreNoSurvivor.no_survivor_NEGATIVE`): an economy of three people, one vote each, with no last date. Votes on one question at a time have an outcome. If one
+  ballot may set both, a majority changes the first date of **every** outcome whose capital and compute stay in a band above zero. That majority may find no winner on two questions is an old result (Plott 1967, McKelvey 1976).
+  Here it happens inside this economy, with its prices, capital and owners. It is a reason for the core's rule of one question at a time. One voter must be very impatient, and new compute cheap to build. Which economies keep an
+  outcome is **OPEN**.
 - **One outcome when people differ** (`CoreOneWhenUnlike.one_outcome_owners_workers`): owners in proportion among themselves, and workers who start with
   nothing and are impatient enough. With real risk, one split of the levy and one path of compute, there is at most one outcome in a band of capital,
   and the workers never save. How impatient has no formula, and in the example their patience may be far below any yearly number. `exactly_one` shows that it exists, for one owner who also works and compute that is never short.
@@ -376,7 +380,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,101 Lean modules and 23,146 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,102 Lean modules and 23,184 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -434,7 +438,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,101 Lean modules and 23,146 audited
+- **Every step is machine-checked.** Main has 2,102 Lean modules and 23,184 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
