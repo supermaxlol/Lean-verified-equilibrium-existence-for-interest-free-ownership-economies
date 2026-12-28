@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,097 modules and 22,998 audited declarations.
+2,098 modules and 23,046 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -65,7 +65,7 @@ no last date, within the limits in the header of its file.
   v2.37): a less patient household that works holds no claims at dates that never stop coming, when its
   curvature is that of a more patient one. With equal patience, any first division of claims that the vote
   leaves alone can last for ever, so labour, patience and curvature do not settle the share. With real risk
-  the long run is **OPEN**, except that households of one kind keep the ratio of their claims.
+  see `CompleteLoopRiskRunsOut` below, new on main.
 - **Patient owners who never work, a counterexample** (`CompleteLoopPatientOwner`): an economy that meets
   every other condition has no equilibrium with no last date. So the condition on their patience can't be
   dropped.
@@ -220,8 +220,12 @@ read from the core with no last date. Each has its limits in its header.
 - **An honest reader** (`CompleteLoopHonestReader`): nobody is assumed honest. No hand can buy a wrong reading that agrees
   when what readers can expect to lose is more than what the hand can take.
 - **Who keeps what** (`CompleteLoopWhoKeeps`, `CompleteLoopLongShareRisk`): with equal patience two owners who never work keep
-  the ratio of their claims after every history. A less patient one loses its part of all claims, with real risk too. For
-  households with wages and real risk it is **OPEN**.
+  the ratio of their claims after every history. A less patient one loses its part of all claims, with real risk too.
+- **The less patient worker and risk** (`CompleteLoopRiskRunsOut`): saving against risky wages doesn't save a less patient worker's claims. With
+  financing open, after every history some future of at most `N` dates brings it back to holding none, with votes, levies, a grant that may be sold and
+  any curvature. With small loans it comes back to owing all it may, and with a locked part of the grant to exactly what is locked. The chance to stay
+  away from that for `q N` dates is at most `(1 - ε^N)^q`, where `ε` is the least chance of a shock. With equal patience it is false. How much it holds
+  in between is **OPEN**.
 - **A start out of order** (`CompleteLoopOutOfOrder`): with shocks that take no money and raise no cost, an exact
   test of which starts survive a cap on the levy. When one office holds every power the charter has to change first.
 - **Debts that are too large** (`CompleteLoopDebtOverhang`): such debts leave no equilibrium, and the same start with
@@ -359,7 +363,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,097 Lean modules and 22,998 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,098 Lean modules and 23,046 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -417,7 +421,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,097 Lean modules and 22,998 audited
+- **Every step is machine-checked.** Main has 2,098 Lean modules and 23,046 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).

@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,097 modules and 22,998 audited declarations. Capstones
+manifest holds 2,098 modules and 23,046 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -25,8 +25,9 @@ Added in v2.37:
   history and at most `N` jumps last along each (`CompleteLoopRepairLasting.lasting_no_last_date`).
 - Owners who never work in the vote that changes hours, when they start with some claims and are
   impatient enough (`CompleteLoopHoursVoteJoin.hours_loop`, `owner_loop`).
-- The long-run share of households that work, for a certain future only
-  (`CompleteLoopLongShareWorkers`). With real risk it is **OPEN**.
+- The long-run share of households that work, for a certain future
+  (`CompleteLoopLongShareWorkers`). With real risk a less patient one comes back to holding nothing too
+  (`CompleteLoopRiskRunsOut`, on main after v2.37). How much it holds in between is **OPEN**.
 - One outcome or many (`CompleteLoopOutcomes`): when neither side carries the vote, one economy has an
   equilibrium for every split of the levy between claims and wages, though people differ. When compute
   is short, one path of compute gives one outcome, if households start in proportion and financing
@@ -193,8 +194,12 @@ read from the core with no last date. Each has its limits in its header.
 - **An honest reader** (`CompleteLoopHonestReader`): nobody is assumed honest. No hand can buy a wrong reading that agrees
   when what readers can expect to lose is more than what the hand can take.
 - **Who keeps what** (`CompleteLoopWhoKeeps`, `CompleteLoopLongShareRisk`): with equal patience two owners who never work keep
-  the ratio of their claims after every history. A less patient one loses its part of all claims, with real risk too. For
-  households with wages and real risk it is **OPEN**.
+  the ratio of their claims after every history. A less patient one loses its part of all claims, with real risk too.
+- **The less patient worker and risk** (`CompleteLoopRiskRunsOut`): saving against risky wages doesn't save a less patient worker's claims. With
+  financing open, after every history some future of at most `N` dates brings it back to holding none, with votes, levies, a grant that may be sold and
+  any curvature. With small loans it comes back to owing all it may, and with a locked part of the grant to exactly what is locked. The chance to stay
+  away from that for `q N` dates is at most `(1 - ε^N)^q`, where `ε` is the least chance of a shock. With equal patience it is false. How much it holds
+  in between is **OPEN**.
 - **A start out of order** (`CompleteLoopOutOfOrder`): with shocks that take no money and raise no cost, an exact
   test of which starts survive a cap on the levy. When one office holds every power the charter has to change first.
 - **Debts that are too large** (`CompleteLoopDebtOverhang`): such debts leave no equilibrium, and the same start with
@@ -309,7 +314,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,097 Lean modules and 22,998 audited results, each resting
+- **Scale.** Main has 2,098 Lean modules and 23,046 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always

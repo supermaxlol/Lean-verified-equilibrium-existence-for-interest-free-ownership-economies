@@ -39,7 +39,7 @@ and in what people use.
 - Labour, the ballot's limits and the voting rule are the same at every node in
   every statement but `someone_keeps` and `use_floor` (`VInf.Plain`).
 - A gap in patience is met only in a certain future with open financing. With real risk,
-  `CompleteLoopLongShareRisk` treats two owners who never work. For households with wages it is OPEN.
+  `CompleteLoopLongShareRisk` treats two owners who never work, and `CompleteLoopRiskRunsOut` those with wages.
 - With a grant the use of goods has a floor above zero. That it ends at or above the use at the
   first date is not claimed.
 - The menu has no grant that is locked. `CompleteLoopGrant.lock_floor` gives the floor in
