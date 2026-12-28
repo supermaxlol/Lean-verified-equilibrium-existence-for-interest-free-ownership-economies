@@ -220,6 +220,39 @@ second outcome with differing savers.
   `2`, and `1 / 2 * (9 / 8) * (11 / 10) ^ 2 < 1`. These are
   numbers meeting the condition, not an outcome of the core and
   not a `Givens` economy; no outcome meeting it is claimed.
+- `ret_ge_band`, `come_back_band_necessary` and
+  `patient_out_stays_out`: the other side of the comeback bound.
+  In an outcome in the band the return at every node is at least
+  `1 - δ` plus capital's kept share of the least output in the
+  band spread over the most capital in the band
+  (`ret_ge_band`, reusing `all_ret`, `NodeLinks.capacity`, the
+  levy caps, `Y_mono` and `K_in`; the `1 - δ` term is paid by
+  the undepreciated capital stock carried in, the second by
+  capital's kept share of output after the levy part goes to
+  the levy receiver, the rent not invested dropped only as a
+  non-negative term paid to claims). So one comeback by a
+  household doing some of the work, financing open, already
+  forces patience times that return floor below (highest pay
+  over lowest pay) to its curvature
+  (`come_back_band_necessary`, reusing
+  `come_back_eats_below_pay` and `Givens.wage_in`; pay bounds
+  paid by the wage in the band). Contrapositive: if the pay
+  ratio to the curvature is at most patience times the return
+  floor and the household is out at `T`, it stays out from `T`
+  on (`patient_out_stays_out`, first holding date; financing
+  open is used, being the less patient is not). This condition
+  and the impatience condition are not complements: the middle
+  window is exactly where neither holds. `pair_patient_tail_one_outcome`
+  and `pair_patient_agree_or_gap_close` join it to
+  `tail_one_outcome` and `tail_agree_or_gap_positive_close`
+  (two households, both working, unlike patience, same split
+  and compute path, financing open): PARTIAL, capital agreement
+  still assumed in the first and undecided in the second.
+  `patient_condition_witness` meets the condition in numbers
+  only; joint non-vacuity with `Givens` is OPEN. Dropping the
+  condition, comeback is shown only at the margin level
+  (`stays_out_NEGATIVE`); an outcome comeback in the middle
+  window is OPEN.
 
 ## NEGATIVE
 
@@ -300,10 +333,13 @@ second outcome with differing savers.
 ## Limits
 
 - The less patient runs out again and again. Under the impatience
-  condition of `impatient_out_stays_out`, once it is out at one date
-  it stays out from then on. Without that condition it is not shown
-  that it stays out in an outcome, and by `stays_out_NEGATIVE` that
-  cannot follow from the margin equations and bounds alone. A
+  condition of `impatient_out_stays_out`, or under the
+  return-floor condition of `patient_out_stays_out` (financing
+  open), once it is out at one date it stays out from then on.
+  The two conditions are not complements; in the middle window
+  where neither holds it is not shown that it stays out in an
+  outcome, and by `stays_out_NEGATIVE` that cannot follow from
+  the margin equations and bounds alone. A
   comeback again and again must meet the return bound of
   `come_back_often_return_bound` and the pay bound of
   `come_back_often_pay_bound` at comeback dates that never stop
@@ -338,8 +374,10 @@ second outcome with differing savers.
   so deciding it needs the return tied to capital in the band, or
   the vote, or clearing beyond `somebody_holds`, none of which the
   margin equations carry. Under the impatience condition of
-  `impatient_out_stays_out` the shape is decided once it is out
-  at one date: it stays out. Without that condition it is not. By `come_back_eats_below_pay` a comeback
+  `impatient_out_stays_out`, or the return-floor condition of
+  `patient_out_stays_out`, the shape is decided once it is out
+  at one date: it stays out. In the middle window where neither
+  condition holds it is not. By `come_back_eats_below_pay` a comeback
   needs the return into the comeback date held down against the
   eating ratio there, and by `come_back_often_pay_bound` against
   the pay ratio there. Whether capital in the band can keep doing
@@ -2473,6 +2511,303 @@ theorem band_capital_comeback_NEGATIVE :
       norm_num
 
 
+/-- **The band holds the return up (PROVED).** In an outcome in the
+band, the return at every node is at least what is left of capital
+after wear, plus capital's kept share of the least output in the
+band, spread over the most capital in the band. Claims earn
+capital's part of output and the rent that is not invested
+(`CoreOneWhenUnlike.all_ret`); the rent not invested is not
+negative (`NodeLinks.capacity`), capital's kept share is at least
+`α - thi * lbar` because the levy split and the levy rate are each
+held down, output is at least `Y cT m0` in the band, and capital
+coming in is at most `M`, so spreading the same earnings over it
+cannot pay less per unit than spreading them over `M`. The
+`1 - δ` term is paid by the undepreciated capital stock carried
+in, not by output; the second term is paid by capital's kept
+share of output in the band, after the levy part of that share
+goes to the levy receiver and the rest of output goes to its
+other receivers (wages and rent, the rent not invested being
+dropped here only as a non-negative term in `all_ret`, paid to
+claims). Nothing is received from nowhere. This is the floor under the return that
+`come_back_often_return_bound` needs tested: capital in the band
+cannot hold the return below it, at any date. -/
+theorem ret_ge_band (G : Givens W lbar k m0 M cT e)
+    (h : Out W c z a m0 M cT) (n : IHist Unit) :
+    (1 - W.P.δ) + (W.prod.α - W.thi * lbar) * W.prod.Y cT m0 / M
+      ≤ W.r c z n := by
+  have H := G.base.mreg
+  have hM : 0 < M := G.top_ret.1
+  have hKb := G.K_in h n
+  have hY : W.prod.Y cT m0 ≤ yN (W.full c) plain z n :=
+    H.Y_mono G.cT_pos (G.C_in h n) G.m0_pos hKb.1
+  have hY0 : 0 < W.prod.Y cT m0 := H.Y_pos G.cT_pos G.m0_pos
+  have hα : 0 < W.prod.α - W.thi * lbar := by linarith [G.base.cap_ok]
+  have hlev : z n 2 * W.lam n ≤ W.thi * lbar :=
+    mul_le_mul ((W.full c).wide (h.votes.split_mem n)).2 (G.ok.lam_le n)
+      (G.ok.lam_nonneg n) (G.base.tlo_nonneg.trans G.base.tlo_le)
+  have hcap : (W.prod.α - W.thi * lbar) * W.prod.Y cT m0
+      ≤ (W.prod.α - z n 2 * W.lam n) * yN (W.full c) plain z n :=
+    mul_le_mul (by linarith) hY hY0.le (by linarith)
+  have hret := all_ret (h.links n)
+  have hrn : iN (W.full c) plain z n ≤ rnN (W.full c) plain z n :=
+    (h.links n).capacity.2.1
+  have hge : (W.prod.α - W.thi * lbar) * W.prod.Y cT m0
+      ≤ (W.r c z n - (1 - W.P.δ)) * kN (W.full c) plain z n := by
+    have heq : (W.r c z n - (1 - W.P.δ)) * kN (W.full c) plain z n
+        = (W.prod.α - z n 2 * W.lam n) * yN (W.full c) plain z n
+          + (rnN (W.full c) plain z n - iN (W.full c) plain z n) := by
+      rw [sub_mul, hret]; ring
+    rw [heq]; linarith
+  have hnonneg : 0 ≤ W.r c z n - (1 - W.P.δ) := (G.ret_le h n).1
+  have hMge : (W.prod.α - W.thi * lbar) * W.prod.Y cT m0
+      ≤ (W.r c z n - (1 - W.P.δ)) * M :=
+    hge.trans (mul_le_mul_of_nonneg_left hKb.2 hnonneg)
+  have hdiv : (W.prod.α - W.thi * lbar) * W.prod.Y cT m0 / M
+      ≤ W.r c z n - (1 - W.P.δ) := (div_le_iff₀ hM).2 hMge
+  linarith
+
+/-- **One comeback already tests the band (PROVED).** If a household
+doing some of the work holds nothing at date `t` and holds claims
+at date `t + 1` in an outcome in the band, then its patience times
+the band's return floor of `ret_ge_band` is below (highest pay
+over lowest pay) to its curvature. For at the comeback date it
+eats below its pay (`come_back_eats_below_pay`), so below its
+share of the highest pay in the band; at the out date it eats its
+pay and whatever its claims coming in return, so at least its
+share of the lowest pay. Its eating ratio into the comeback date
+is therefore below highest pay over lowest pay, and
+`come_back_eats_below_pay` bounds patience times the return into
+that date by that ratio to its curvature, while `ret_ge_band`
+holds that return up. So capital in the band can meet the
+comeback bound of `come_back_often_return_bound`, once or again
+and again, only when this condition on the givens holds: patience
+times the return floor below the pay ratio to the curvature. Financing open
+(`hk`) is used, through `come_back_eats_below_pay`. The pay
+bounds are paid by the wage in the band (`Givens.wage_in`); the
+return floor is paid as in `ret_ge_band` (undepreciated stock
+plus capital's kept share of output); the eating below pay at
+the comeback date is paid for by holding nothing at `t`, so no
+claims come in. Nothing is received from nowhere. The condition is
+necessary, not sufficient: meeting it does not give a comeback,
+in one outcome or again and again, and that remains OPEN. -/
+theorem come_back_band_necessary [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (h : Out W c z a m0 M cT)
+    (hk : ∀ n, W.kap n = 1) {j : I} (hℓj : 0 < W.ℓ j)
+    {t : ℕ} (hj : a j (at' t) = 0) (hj1 : 0 < a j (at' (t + 1))) :
+    W.P.β j * ((1 - W.P.δ)
+        + (W.prod.α - W.thi * lbar) * W.prod.Y cT m0 / M)
+      < (W.prod.ω * W.prod.top M
+        / ((W.prod.ω - (1 - W.tlo) * lbar) * W.prod.Y cT m0))
+        ^ W.σ j := by
+  obtain ⟨heats, hbound⟩ :=
+    come_back_eats_below_pay G.base G.ok h.votes hk hj hj1
+  set lo : ℝ := (W.prod.ω - (1 - W.tlo) * lbar) * W.prod.Y cT m0 with hlo_def
+  set hi : ℝ := W.prod.ω * W.prod.top M with hhi_def
+  have hlo : 0 < lo := G.pay_bounds.1
+  have hhi : 0 < hi := G.pay_bounds.2
+  have hy : ∀ n, W.ℓ j * lo ≤ W.y c z j n ∧ W.y c z j n ≤ W.ℓ j * hi :=
+    fun n => by
+      rw [VInf.Plain.y]
+      exact ⟨mul_le_mul_of_nonneg_left (G.wage_in h n).1 hℓj.le,
+        mul_le_mul_of_nonneg_left (G.wage_in h n).2 hℓj.le⟩
+  have hcj0 : W.ℓ j * lo ≤ eatN W c z a j (at' t) := by
+    have hr0 : 0 ≤ W.r c z (at' t) := by
+      have h1 := (G.ret_le h (at' t)).1
+      linarith [G.base.δ_lt_one]
+    have hain0 : 0 ≤ ain (W.house c) j (a j) (at' t) :=
+      CoreReads.ain_nonneg G.base (fun m => (h.votes.limits j m).1) (at' t)
+    have heq : eatN W c z a j (at' t)
+        = W.r c z (at' t) * ain (W.house c) j (a j) (at' t)
+          + W.y c z j (at' t) := by
+      show W.r c z (at' t) * ain (W.house c) j (a j) (at' t)
+          + W.y c z j (at' t) - a j (at' t) = _
+      rw [hj]; ring
+    rw [heq]
+    have h2 := mul_nonneg hr0 hain0
+    linarith [(hy (at' t)).1]
+  have hcj1 : eatN W c z a j (at' (t + 1)) < W.ℓ j * hi :=
+    heats.trans_le (hy _).2
+  have hpos0 : 0 < eatN W c z a j (at' t) :=
+    (mul_pos hℓj hlo).trans_le hcj0
+  have hratio : eatN W c z a j (at' (t + 1)) / eatN W c z a j (at' t)
+      < hi / lo := by
+    rw [div_lt_iff₀ hpos0]
+    calc eatN W c z a j (at' (t + 1)) < W.ℓ j * hi := hcj1
+      _ = (hi / lo) * (W.ℓ j * lo) := by field_simp; ring
+      _ ≤ (hi / lo) * eatN W c z a j (at' t) :=
+          mul_le_mul_of_nonneg_left hcj0 (div_pos hhi hlo).le
+  have hσ : 0 < W.σ j := by linarith [G.base.σ_gt_one j]
+  have hpow : (eatN W c z a j (at' (t + 1)) / eatN W c z a j (at' t))
+        ^ W.σ j
+      < (hi / lo) ^ W.σ j :=
+    Real.rpow_lt_rpow (div_pos (h.votes.pos j _) hpos0).le hratio hσ
+  have hβ : 0 < W.P.β j := G.base.reg.β_pos j
+  have hfloor : W.P.β j * ((1 - W.P.δ)
+        + (W.prod.α - W.thi * lbar) * W.prod.Y cT m0 / M)
+      ≤ W.P.β j * W.r c z (at' (t + 1)) :=
+    mul_le_mul_of_nonneg_left (ret_ge_band G h (at' (t + 1))) hβ.le
+  exact (hfloor.trans hbound).trans_lt hpow
+
+/-- **Patient enough against the return floor, out stays out
+(PROVED).** The other side of `impatient_out_stays_out`. A
+household doing some of the work whose patience times the band's
+return floor of `ret_ge_band` is at least (highest pay over
+lowest pay) to its curvature, and which holds no claims at date
+`T`, holds none at any date from `T` on. For the first date after
+`T` at which it held claims would be a comeback date, and
+`come_back_band_necessary` says one comeback already needs
+patience times the return floor below the pay ratio to the
+curvature. Capital in the band cannot hold the return down
+enough for this household to come back, once or again and again:
+the comeback bound of `come_back_often_return_bound` cannot be
+met at any comeback date, because eating at a comeback date is
+below the highest pay and eating at the out date before it is at
+least the lowest pay, so the eating ratio the bound needs is
+capped by the pay ratio while the return is floored by the band.
+Financing open (`hk`) is used, through
+`come_back_band_necessary`; being the less patient is not
+needed for this step. This condition and the impatience
+condition of `impatient_out_stays_out` are not complements:
+the middle window is exactly where neither holds, that is,
+patience times the highest return in the band times the pay
+ratio to the curvature is at least one (impatience fails) and
+the pay ratio to the curvature is above patience times the
+return floor (this condition fails). Dropping the condition, coming back occurs at the margin
+level (`stays_out_NEGATIVE`: patience `25 / 32`, comeback return
+`81 / 128`, fixed pay, so patience times that return is below
+one, the pay ratio there, and it is out and back again and
+again); those are paths meeting the margin equations, not an
+outcome, and an outcome-level comeback when the condition fails
+is still OPEN. The condition is not empty:
+`patient_condition_witness`. -/
+theorem patient_out_stays_out [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (h : Out W c z a m0 M cT)
+    (hk : ∀ n, W.kap n = 1) {j : I} (hℓj : 0 < W.ℓ j)
+    (hcond : (W.prod.ω * W.prod.top M
+        / ((W.prod.ω - (1 - W.tlo) * lbar) * W.prod.Y cT m0))
+        ^ W.σ j
+      ≤ W.P.β j * ((1 - W.P.δ)
+        + (W.prod.α - W.thi * lbar) * W.prod.Y cT m0 / M))
+    {T : ℕ} (houtT : a j (at' T) = 0) :
+    ∀ t, T ≤ t → a j (at' t) = 0 := by
+  intro t htT
+  rcases eq_or_lt_of_le htT with rfl | htT
+  · exact houtT
+  · by_contra hne
+    have hpos : 0 < a j (at' t) :=
+      lt_of_le_of_ne (h.votes.limits j _).1 (Ne.symm hne)
+    have hex : ∃ s, T < s ∧ 0 < a j (at' s) := ⟨t, htT, hpos⟩
+    set s := Nat.find hex with hs_def
+    obtain ⟨hsT, hspos⟩ := Nat.find_spec hex
+    have hprev : a j (at' (s - 1)) = 0 := by
+      by_cases hs1 : s - 1 = T
+      · rw [hs1]; exact houtT
+      · by_contra hne'
+        have hpos' : 0 < a j (at' (s - 1)) :=
+          lt_of_le_of_ne (h.votes.limits j _).1 (Ne.symm hne')
+        have hmin := Nat.find_min' hex (m := s - 1) ⟨by omega, hpos'⟩
+        omega
+    have hback := come_back_band_necessary G h hk hℓj (t := s - 1) hprev
+      (by rwa [show s - 1 + 1 = s by omega])
+    linarith
+
+/-- **Two outcomes, the patient household out at one date in both:
+one outcome from then on, at the price of capital agreeing
+(PARTIAL).** As `pair_impatient_tail_one_outcome`, with
+`patient_out_stays_out` in place of `impatient_out_stays_out`:
+two households only, both doing some of the work, unlike
+patience with `j` the less patient, two outcomes in one band
+with the same split of the levy and the same path of compute
+(`Pair`), financing open, the less patient meeting the
+return-floor condition and out at `T` in both outcomes, staying out is derived in both, because
+capital in the band cannot hold the return down enough for a
+comeback, and `tail_one_outcome` then gives exact agreement from
+`T` on if capital agrees at `T`. Capital agreement is still
+assumed, so this is PARTIAL: exact capital agreement, the
+comeback shape when neither condition holds, and two outcomes
+themselves remain open. -/
+theorem pair_patient_tail_one_outcome [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (hk : ∀ n, W.kap n = 1)
+    {i j : I} (h2 : ∀ m, m = i ∨ m = j)
+    (hβ : W.P.β j < W.P.β i) (hℓi : 0 < W.ℓ i) (hℓj : 0 < W.ℓ j)
+    (hcond : (W.prod.ω * W.prod.top M
+        / ((W.prod.ω - (1 - W.tlo) * lbar) * W.prod.Y cT m0))
+        ^ W.σ j
+      ≤ W.P.β j * ((1 - W.P.δ)
+        + (W.prod.α - W.thi * lbar) * W.prod.Y cT m0 / M))
+    (h : Pair W c z a z' a' m0 M cT) {T : ℕ}
+    (houtT : a j (at' T) = 0) (houtT' : a' j (at' T) = 0)
+    (hcap : z (at' T) 0 = z' (at' T) 0) :
+    (∀ t, T ≤ t → z (at' t) 0 = z' (at' t) 0)
+      ∧ (∀ t, T ≤ t → a i (at' t) = a' i (at' t))
+      ∧ (∀ t, T ≤ t → a j (at' t) = a' j (at' t))
+      ∧ ∀ t, T < t →
+        eatN W c z a i (at' t) = eatN W c z' a' i (at' t)
+        ∧ eatN W c z a j (at' t) = eatN W c z' a' j (at' t) :=
+  tail_one_outcome G hk h2 hβ hℓi h
+    (patient_out_stays_out G h.one hk hℓj hcond houtT)
+    (patient_out_stays_out G h.two hk hℓj hcond houtT') hcap
+
+/-- **Two outcomes, the patient household out at one date in both:
+exact agreement from some date on, or a positive capital gap
+arbitrarily small again and again (PARTIAL).** As
+`pair_impatient_agree_or_gap_close`, with `patient_out_stays_out`
+in place of `impatient_out_stays_out`: two households only,
+both doing some of the work, unlike patience with `j` the less
+patient, two outcomes in one band with the same split of the
+levy and the same path of compute (`Pair`), financing open,
+the less patient meeting the return-floor condition and out at
+`T` in both outcomes: staying out from `T` on in both outcomes
+is derived, and then
+`tail_agree_or_gap_positive_close` gives the two shapes. Which
+shape occurs is not decided, so this is PARTIAL: exact capital
+agreement, the comeback shape when neither condition holds, and
+two outcomes themselves remain open. -/
+theorem pair_patient_agree_or_gap_close [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (hk : ∀ n, W.kap n = 1)
+    {i j : I} (h2 : ∀ m, m = i ∨ m = j)
+    (hβ : W.P.β j < W.P.β i) (hℓi : 0 < W.ℓ i) (hℓj : 0 < W.ℓ j)
+    (hcond : (W.prod.ω * W.prod.top M
+        / ((W.prod.ω - (1 - W.tlo) * lbar) * W.prod.Y cT m0))
+        ^ W.σ j
+      ≤ W.P.β j * ((1 - W.P.δ)
+        + (W.prod.α - W.thi * lbar) * W.prod.Y cT m0 / M))
+    (h : Pair W c z a z' a' m0 M cT) {T : ℕ}
+    (houtT : a j (at' T) = 0) (houtT' : a' j (at' T) = 0) :
+    (∃ S, T ≤ S
+      ∧ (∀ t, S ≤ t → z (at' t) 0 = z' (at' t) 0)
+      ∧ (∀ t, S ≤ t → a i (at' t) = a' i (at' t))
+      ∧ (∀ t, S ≤ t → a j (at' t) = a' j (at' t))
+      ∧ ∀ t, S < t →
+        eatN W c z a i (at' t) = eatN W c z' a' i (at' t)
+        ∧ eatN W c z a j (at' t) = eatN W c z' a' j (at' t))
+    ∨ ((∀ t, T ≤ t → z (at' t) 0 ≠ z' (at' t) 0)
+      ∧ ∀ ε > 0, ∀ T₀, ∃ t, T₀ ≤ t
+        ∧ |z (at' t) 0 - z' (at' t) 0| < ε) :=
+  tail_agree_or_gap_positive_close G hk h2 hβ hℓi h
+    (patient_out_stays_out G h.one hk hℓj hcond houtT)
+    (patient_out_stays_out G h.two hk hℓj hcond houtT')
+
+/-- **The return-floor condition is not empty (witness).** Patience
+`19 / 20`, return floor `6 / 5`, lowest pay `20`, highest pay
+`21` and curvature `2` meet the condition of
+`patient_out_stays_out` as a condition on those quantities:
+(highest pay over lowest pay) to the curvature is at most
+patience times the return floor. These are numbers meeting the
+condition, not an outcome of the core and not a `Givens` economy;
+joint non-vacuity with the `Givens` band conditions is OPEN and
+no outcome meeting it is claimed here. -/
+theorem patient_condition_witness :
+    ∃ β Rlo lo hi σ : ℝ, 0 < β ∧ β < 1 ∧ 1 < Rlo ∧ 0 < lo ∧ lo < hi
+      ∧ 1 < σ ∧ (hi / lo) ^ σ ≤ β * Rlo := by
+  refine ⟨19 / 20, 6 / 5, 20, 21, 2, by norm_num, by norm_num,
+    by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
+  have hpow : ((21 : ℝ) / 20) ^ (2 : ℝ) = 441 / 400 := by
+    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+    norm_num
+  rw [hpow]
+  norm_num
+
 end CoreWhoRunsOut
 
 #print axioms CoreWhoRunsOut.weighted_step_le
@@ -2508,3 +2843,9 @@ end CoreWhoRunsOut
 #print axioms CoreWhoRunsOut.impatient_condition_witness
 #print axioms CoreWhoRunsOut.come_back_often_pay_bound
 #print axioms CoreWhoRunsOut.band_capital_comeback_NEGATIVE
+#print axioms CoreWhoRunsOut.ret_ge_band
+#print axioms CoreWhoRunsOut.come_back_band_necessary
+#print axioms CoreWhoRunsOut.patient_out_stays_out
+#print axioms CoreWhoRunsOut.pair_patient_tail_one_outcome
+#print axioms CoreWhoRunsOut.pair_patient_agree_or_gap_close
+#print axioms CoreWhoRunsOut.patient_condition_witness
