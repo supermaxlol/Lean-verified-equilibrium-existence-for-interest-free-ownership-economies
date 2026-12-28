@@ -10,7 +10,7 @@ import CoreAboveStays
 # Far enough above to keep the rule
 
 `CoreSellFirst.replan_NEGATIVE` shows that a group which holds a little more than its part of the work can lose its own rule. Its members gain when they sell first and the levy falls on claims after.
-This file gives a gap that is enough. The gap needed grows in step with the levy.
+This file gives a gap that is enough.
 
 ## PROVED
 
@@ -20,12 +20,13 @@ This file gives a gap that is enough. The gap needed grows in step with the levy
   in it, because the quota is at least a half. Nothing is asked of the others.
 - `firm_of_one`: one number for all nodes is enough to be firm.
 - `gap_witness`: one economy at yearly numbers, with a levy of 1% and two households that do half of the work each. The first keeps the rule when it holds from 70% to all of the claims. It does **not** keep it when it holds from
-  50% to 50.002%.
+  50% to 50.002%. Its part stays the same at every date. At 100% the other household holds nothing.
 
 ## What firm says
 
 The **margin** is what a household eats above its part of the work of what all eat. The **bite** is the most that the levy can take from a claim. Firm asks at each node that the margin, times a number that curvature and the return
-set, covers the bite. At rest the margin is the gap in claims times the return beyond wear and capital. So the gap needed is in proportion to the levy.
+set, covers the bite. At rest the margin is the gap in claims times the return beyond wear and capital. So at rest, for a small levy, the formula asks for a gap in proportion to the levy. That is read off the formula, and no
+theorem states it.
 
 ## How
 
@@ -468,7 +469,7 @@ theorem rest_firm {K q s : ℝ} (hK : 0 < K) (hq : 0 < q) (hD : (fixedL (restP K
     field_simp
 
 /-- **One economy, two answers (PROVED).** Yearly numbers: patience `0.96`, curvature two, a levy of 1%, and two households that do half of the work each. Votes are by claims, and the whole split is on the
-ballot. The first household holds the part `s` of all claims at rest, and alone it is decisive when `s` is above a half.
+ballot. The first household holds the part `s` of all claims at every date, and alone it is decisive when `s` is above a half. When `s` is one, the other holds nothing.
 
 1. For every `s` from `0.7` to one, the levy falls on work at every node and the rule keeps itself.
 2. For every `s` from a half to `0.50002`, the levy falls on work at every node too, and the rule does **not** keep itself. -/

@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,095 modules and 22,933 audited declarations.
+2,097 modules and 22,998 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -142,7 +142,7 @@ last date. One of them joins named stocks, growth and families. The rest stand a
   split of the levy, with the same bounds for every draw.
 
 **Which starts last, what counts as good backing, and one link to two other repositories (after v2.37, on main, not yet in a
-release).** Seventeen files read from the core. One more is a word for word copy from
+release).** Eighteen files read from the core. One more is a word for word copy from
 the formula repository, and 138 of the audited declarations on main are its own, small examples among them.
 
 - **Which starts can last** (`CoreStartsThatLast.lasts_iff`): an exact test on the first claims, capital, compute capacity, money and costs. From a
@@ -173,6 +173,10 @@ the formula repository, and 138 of the audited declarations on main are its own,
   (`CoreClaimsPrice.save_eq`). It costs more than one where little capital meets shut financing (`dear_when_shut`), with an owner and a worker at yearly numbers and a very poor start. It
   can't cost one everywhere when first capital is large and some owner is not too patient (`price_one_NEGATIVE`). When financing is always open, a price of one everywhere
   gives the core back (`core_is_one`). By how much prices leave one, one outcome, and votes that count their effect on prices are **OPEN**.
+- **Compute paid for from more than its own rent** (`CoreInvestMore.room_loop`): in the core new compute is paid from the rent it earns. Now a part of what
+  claims earn, below one, may be added. There is still an equilibrium with votes and no last date. `old_cap_test` says exactly when an old equilibrium stays one.
+  `rent_only_NEGATIVE` is a yearly example in which the old limit holds a majority of workers back. `no_limit_NEGATIVE` has two dates: if a majority may charge
+  the owners any amount, there may be no equilibrium. Who sets the part is **OPEN**.
 - **One outcome when compute is short and financing is shut** (`CoreShortAndShut.one_outcome_short_shut`): people in proportion, one split of the levy and one
   path of compute. Compute may be short and financing may shut, a bounded number of times in a row. Two outcomes in one band of capital are then the
   same. In the yearly example short and shut meet at the first node only. The vote need not settle the path of compute (next point).
@@ -209,6 +213,10 @@ read from the core with no last date. Each has its limits in its header.
   size of the levy and the reserve can be voted on. Voters who look at one date only always cut the reserve.
 - **An equal grant** (`CompleteLoopGrant`): the loop runs when everyone foresees the grant. It puts a floor
   under what people use, and none under what they own if it may be sold.
+- **A part of the grant that can't be sold** (`CompleteLoopLock.locked_grant`): out of each date's grant everybody has to keep a small fixed amount of claims for
+  good. There is an equilibrium with shocks, votes and no last date that everybody foresees, and nobody's part of all claims falls below a floor again. The
+  grant pays for it. At given returns the lock never makes a household better off, and the less patient come back to exactly what is locked. In the
+  yearly example about one part in eighty of a first grant is locked, and the floor is one part in 100,000 of all claims. A lock of the whole grant is **OPEN**.
 - **An honest reader** (`CompleteLoopHonestReader`): nobody is assumed honest. No hand can buy a wrong reading that agrees
   when what readers can expect to lose is more than what the hand can take.
 - **Who keeps what** (`CompleteLoopWhoKeeps`, `CompleteLoopLongShareRisk`): with equal patience two owners who never work keep
@@ -351,7 +359,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,095 Lean modules and 22,933 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,097 Lean modules and 22,998 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -409,7 +417,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,095 Lean modules and 22,933 audited
+- **Every step is machine-checked.** Main has 2,097 Lean modules and 22,998 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).

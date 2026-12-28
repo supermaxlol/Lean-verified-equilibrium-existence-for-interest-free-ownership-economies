@@ -3,7 +3,7 @@
 Module: `CoreGapHolds.lean`. Label: **PROVED and NEGATIVE**, with the limits named below. Author: Shehzad Ahmed.
 
 `CoreSellFirst.replan_NEGATIVE` shows that a group which holds a little more than its part of the work can lose its own rule. Its members gain when they sell first and the levy falls on claims after.
-This file gives a gap that is enough. The gap needed grows in step with the levy.
+This file gives a gap that is enough.
 
 ## PROVED
 
@@ -13,12 +13,13 @@ This file gives a gap that is enough. The gap needed grows in step with the levy
   in it, because the quota is at least a half. Nothing is asked of the others.
 - `firm_of_one`: one number for all nodes is enough to be firm.
 - `gap_witness`: one economy at yearly numbers, with a levy of 1% and two households that do half of the work each. The first keeps the rule when it holds from 70% to all of the claims. It does **not** keep it when it holds from
-  50% to 50.002%.
+  50% to 50.002%. Its part stays the same at every date. At 100% the other household holds nothing.
 
 ## What firm says
 
 The **margin** is what a household eats above its part of the work of what all eat. The **bite** is the most that the levy can take from a claim. Firm asks at each node that the margin, times a number that curvature and the return
-set, covers the bite. At rest the margin is the gap in claims times the return beyond wear and capital. So the gap needed is in proportion to the levy.
+set, covers the bite. At rest the margin is the gap in claims times the return beyond wear and capital. So at rest, for a small levy, the formula asks for a gap in proportion to the levy. That is read off the formula, and no
+theorem states it.
 
 ## How
 
