@@ -332,6 +332,26 @@ second outcome with differing savers.
   cross-date link from capital to return and pay, through
   `all_ret` and `Falls`, is the exact missing step; paths meeting
   the equations, not an outcome.
+- `aggregate_euler_direction`: on the paths of
+  `aggregate_euler_NEGATIVE`, aggregate eating meets `euler_ge` at
+  the less patient's patience `2 / 9` and `euler_le` at the more
+  patient's `8 / 9`, at the common curvature `2`. The ranges are
+  sharp and disjoint: `euler_ge` at every date forces patience at
+  most `200 / 441`, the first date's threshold, and `euler_le` at
+  every date forces at least `8 / 9`, the tail's threshold. So the
+  aggregate inequality in the direction every household satisfies
+  is not refuted by these paths at the less patient's patience;
+  whether it holds for aggregate eating in an outcome is OPEN.
+  Paths meeting the equations, not an outcome.
+- `band_aggregate_euler_NEGATIVE`: the paths of
+  `band_capital_comeback_NEGATIVE`, capital in the band, clearing,
+  both budgets, both margins, comeback bound met again and again,
+  still do not make aggregate eating one side at the common
+  curvature `2`: aggregate eating is `7` then `9`, and one margin
+  equation would force patience `81 / 98` at the first date and
+  `6272 / 6561` at the second. At some other curvature those two
+  dates could be reconciled; that is not ruled out here. Paths
+  meeting the equations, not an outcome.
 - Dropping unlike patience, or the floor, or the top, breaks the who
   theorem the ways already shown: `equal_patience_witness_unlike_curvature`,
   `drift_witness_unlike_curvature` and the proportion counterexamples
@@ -3545,6 +3565,326 @@ theorem aggregate_euler_NEGATIVE :
     rw [key] at hlt
     exact lt_irrefl _ hlt
 
+/-- **The aggregate margin inequality holds in each direction, at
+opposite patiences, and at no patience in both (direction test,
+PROVED on the paths of `aggregate_euler_NEGATIVE`).** Same paths:
+curvature `2`, return `9 / 8`, the more patient, patience `8 / 9`,
+eats `3` at every date, the less patient, patience `2 / 9`, eats
+`4`, then `2`, then `1`, halving, each meeting its own margin
+equation. What they eat added up is `7`, then `5`, then `4`,
+tending to `3`. Read as one side at the common curvature, the
+aggregate eating meets `euler_ge`, next dates' worth at most this
+date's, at the less patient's patience `2 / 9`, and meets
+`euler_le`, this date's worth at most the next dates', at the more
+patient's patience `8 / 9`. Neither direction is an accident of
+those two numbers: `euler_ge` at every date forces the patience to
+be at most `200 / 441`, the threshold the first date sets, and
+`euler_le` at every date forces it to be at least `8 / 9`, the
+threshold the tail sets as aggregate eating tends to `3`. The two
+ranges do not meet, which is the direction form of
+`aggregate_euler_NEGATIVE`: no one patience makes aggregate eating
+one side, because the two weakenings of its margin equation live
+at opposite ends. What this does not give is an aggregate
+`SideGe` in an outcome: at the less patient's patience the
+inequality is not refuted by these paths, and whether it holds
+for aggregate eating in an outcome, where the return moves with
+capital and the curvatures may differ, is OPEN. These are paths
+meeting the equations, not an outcome of the core, and no two
+outcomes are claimed from them. PAID: nothing; the paths are
+assumed. CANCELS: nothing. NOWHERE: the return, the pay and the
+link from capital to either, as in `aggregate_euler_NEGATIVE`. -/
+theorem aggregate_euler_direction :
+    ∃ β₁ β₂ σ r : ℝ, ∃ c₁ c₂ : ℕ → ℝ,
+      0 < β₂ ∧ β₂ < β₁ ∧ β₁ < 1 ∧ 1 < σ ∧ 0 < r
+      ∧ (∀ t, 0 < c₁ t) ∧ (∀ t, 0 < c₂ t)
+      ∧ (∀ t, c₁ t ^ (-σ) = β₁ * r * c₁ (t + 1) ^ (-σ))
+      ∧ (∀ t, c₂ t ^ (-σ) = β₂ * r * c₂ (t + 1) ^ (-σ))
+      ∧ (∀ t, β₂ * r * (c₁ (t + 1) + c₂ (t + 1)) ^ (-σ)
+          ≤ (c₁ t + c₂ t) ^ (-σ))
+      ∧ (∀ t, (c₁ t + c₂ t) ^ (-σ)
+          ≤ β₁ * r * (c₁ (t + 1) + c₂ (t + 1)) ^ (-σ))
+      ∧ (∀ β : ℝ, (∀ t, β * r * (c₁ (t + 1) + c₂ (t + 1)) ^ (-σ)
+            ≤ (c₁ t + c₂ t) ^ (-σ)) → β ≤ 200 / 441)
+      ∧ (∀ β : ℝ, (∀ t, (c₁ t + c₂ t) ^ (-σ)
+            ≤ β * r * (c₁ (t + 1) + c₂ (t + 1)) ^ (-σ))
+          → 8 / 9 ≤ β) := by
+  have he : ∀ x : ℝ, 0 < x → x ^ (-(2 : ℝ)) = 1 / (x * x) :=
+    fun x hx => by
+      rw [show (-(2 : ℝ)) = -((2 : ℕ) : ℝ) by norm_num,
+        Real.rpow_neg hx.le, Real.rpow_natCast, pow_two, one_div]
+  refine ⟨8 / 9, 2 / 9, 2, 9 / 8, fun _ => 3,
+    fun t => 4 * (1 / 2) ^ t,
+    by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    fun t => by norm_num,
+    fun t => mul_pos (by norm_num) (pow_pos (by norm_num) t),
+    fun t => by rw [he 3 (by norm_num)]; norm_num,
+    fun t => ?_, fun t => ?_, fun t => ?_, ?_, ?_⟩
+  · have hpos : (0 : ℝ) < 4 * (1 / 2) ^ t :=
+      mul_pos (by norm_num) (pow_pos (by norm_num) t)
+    have hpos' : (0 : ℝ) < 4 * (1 / 2) ^ (t + 1) :=
+      mul_pos (by norm_num) (pow_pos (by norm_num) _)
+    rw [he _ hpos, he _ hpos', pow_succ]
+    field_simp
+    ring
+  · -- euler_ge at the less patient's patience
+    have hx : (0 : ℝ) < (1 / 2) ^ t := pow_pos (by norm_num) t
+    have hsucc : (1 / 2 : ℝ) ^ (t + 1) = (1 / 2) ^ t / 2 := by
+      rw [pow_succ]; ring
+    rw [he _ (by positivity), he _ (by positivity), hsucc]
+    have hle : (3 + 4 * (1 / 2 : ℝ) ^ t) * (3 + 4 * (1 / 2 : ℝ) ^ t)
+        ≤ 4 * ((3 + 4 * ((1 / 2 : ℝ) ^ t / 2))
+          * (3 + 4 * ((1 / 2 : ℝ) ^ t / 2))) := by
+      nlinarith [hx]
+    have hone := one_div_le_one_div_of_le
+      (show (0 : ℝ) < (3 + 4 * (1 / 2 : ℝ) ^ t)
+        * (3 + 4 * (1 / 2 : ℝ) ^ t) by positivity) hle
+    have hne : (3 + 4 * ((1 / 2 : ℝ) ^ t / 2))
+        * (3 + 4 * ((1 / 2 : ℝ) ^ t / 2)) ≠ 0 := by positivity
+    convert hone using 1
+    field_simp
+    ring
+  · -- euler_le at the more patient's patience
+    have hx : (0 : ℝ) < (1 / 2) ^ t := pow_pos (by norm_num) t
+    have hsucc : (1 / 2 : ℝ) ^ (t + 1) = (1 / 2) ^ t / 2 := by
+      rw [pow_succ]; ring
+    rw [he _ (by positivity), he _ (by positivity), hsucc]
+    have hle : (3 + 4 * ((1 / 2 : ℝ) ^ t / 2))
+          * (3 + 4 * ((1 / 2 : ℝ) ^ t / 2))
+        ≤ (3 + 4 * (1 / 2 : ℝ) ^ t) * (3 + 4 * (1 / 2 : ℝ) ^ t) := by
+      nlinarith [hx]
+    have hone := one_div_le_one_div_of_le
+      (show (0 : ℝ) < (3 + 4 * ((1 / 2 : ℝ) ^ t / 2))
+        * (3 + 4 * ((1 / 2 : ℝ) ^ t / 2)) by positivity) hle
+    have hne : (3 + 4 * ((1 / 2 : ℝ) ^ t / 2))
+        * (3 + 4 * ((1 / 2 : ℝ) ^ t / 2)) ≠ 0 := by positivity
+    convert hone using 1
+    field_simp
+    ring
+  · -- the first date caps any patience meeting euler_ge throughout
+    intro β hβ
+    have h0 := hβ 0
+    have e7 := he 7 (by norm_num)
+    have e5 := he 5 (by norm_num)
+    norm_num [e7, e5] at h0
+    linarith
+  · -- the tail floors any patience meeting euler_le throughout
+    intro β hβ
+    have hsq : ∀ t, (3 + 4 * (1 / 2 : ℝ) ^ (t + 1)) ^ 2
+        ≤ β * (9 / 8) * (3 + 4 * (1 / 2 : ℝ) ^ t) ^ 2 := by
+      intro t
+      have ht := hβ t
+      rw [he _ (by positivity), he _ (by positivity)] at ht
+      have hCC : (0 : ℝ) < (3 + 4 * (1 / 2 : ℝ) ^ t)
+          * (3 + 4 * (1 / 2 : ℝ) ^ t) := by positivity
+      have hC'C' : (0 : ℝ) < (3 + 4 * (1 / 2 : ℝ) ^ (t + 1))
+          * (3 + 4 * (1 / 2 : ℝ) ^ (t + 1)) := by positivity
+      rw [div_le_iff₀ hCC] at ht
+      have hmul := mul_le_mul_of_nonneg_right ht hC'C'.le
+      have heq : β * (9 / 8)
+            * (1 / ((3 + 4 * (1 / 2 : ℝ) ^ (t + 1))
+              * (3 + 4 * (1 / 2 : ℝ) ^ (t + 1))))
+            * ((3 + 4 * (1 / 2 : ℝ) ^ t) * (3 + 4 * (1 / 2 : ℝ) ^ t))
+            * ((3 + 4 * (1 / 2 : ℝ) ^ (t + 1))
+              * (3 + 4 * (1 / 2 : ℝ) ^ (t + 1)))
+          = β * (9 / 8)
+            * ((3 + 4 * (1 / 2 : ℝ) ^ t) * (3 + 4 * (1 / 2 : ℝ) ^ t)) := by
+        field_simp
+      rw [heq] at hmul
+      nlinarith [hmul]
+    have hlimC : Tendsto (fun t => 3 + 4 * (1 / 2 : ℝ) ^ t)
+        atTop (𝓝 3) := by
+      have h0 : Tendsto (fun t => (1 / 2 : ℝ) ^ t) atTop (𝓝 0) :=
+        tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num)
+          (by norm_num)
+      have h1 := (tendsto_const_nhds (x := (3 : ℝ))).add
+        (h0.const_mul 4)
+      simpa using h1
+    have hlim' : Tendsto
+        (fun t => (3 + 4 * (1 / 2 : ℝ) ^ (t + 1)) ^ 2)
+        atTop (𝓝 (3 ^ 2)) :=
+      (hlimC.comp (tendsto_add_atTop_nat 1)).pow 2
+    have hlimR : Tendsto
+        (fun t => β * (9 / 8) * (3 + 4 * (1 / 2 : ℝ) ^ t) ^ 2)
+        atTop (𝓝 (β * (9 / 8) * 3 ^ 2)) :=
+      tendsto_const_nhds.mul (hlimC.pow 2)
+    have hle := le_of_tendsto_of_tendsto' hlim' hlimR hsq
+    norm_num at hle
+    linarith
+
+/-- **Band capital, clearing, both budgets and both margins do not
+make aggregate eating one side at the common curvature (NEGATIVE,
+for that aggregate side).** The paths of
+`band_capital_comeback_NEGATIVE`, at their common curvature `2`:
+the more patient, patience `8 / 9`, eats `3` at even dates and `4`
+at odd dates and holds `3` always; the less patient, patience
+`25 / 32`, eats `4` then `5`, holds `1 / 3` at even dates and
+nothing at odd dates; capital the sum, in the band from `3` to
+`10 / 3`, clearing at every date, both budgets at every date after
+the first, both margin conditions, pay and return positive and
+bounded, and the comeback bound met again and again. What they eat
+added up is `7` at even dates and `9` at odd dates. One aggregate
+margin equation at curvature `2` would force the patience at the
+first date, where the return into the next date is `2`, to be
+`81 / 98`, and at the second date, where that return is
+`81 / 128`, to be `6272 / 6561`. Those are different numbers, so
+no patience makes aggregate eating meet one margin equation at
+the common curvature, even with capital in the band and every
+account above filled in. The curvature is fixed at the households'
+common curvature here: at some other curvature the two dates
+could be reconciled, and that is not ruled out by this example,
+as `aggregate_euler_NEGATIVE` rules it out on its paths at every
+curvature but without the band accounts. So the aggregate `Side`
+in `global_one_outcome_of_side` is not a consequence of band
+capital, clearing, both budgets and both margins at the common
+curvature; a global bridge must use the cross-date link from
+capital to the return and the pay through production, the same
+missing step as in `band_capital_comeback_NEGATIVE`, where the
+return moves the wrong way against capital. These are paths
+meeting the stated equations, not an outcome of the core, and no
+two outcomes are claimed from them. PAID: the accounts stated,
+each by its own line. CANCELS: nothing. NOWHERE: production, the
+vote, and the link from capital to the return and the pay. -/
+theorem band_aggregate_euler_NEGATIVE :
+    ∃ ci cj ai aj K r yi yj : ℕ → ℝ, ∃ βi βj : ℝ,
+      0 < βj ∧ βj < βi ∧ βi < 1 ∧
+      (∀ t, 0 < r t ∧ r t ≤ 2) ∧
+      (∀ t, 0 < yi t ∧ yi t ≤ 525 / 128) ∧ (∀ t, yj t = 13 / 3) ∧
+      (∀ t, 3 ≤ ci t ∧ ci t ≤ 4) ∧ (∀ t, 4 ≤ cj t ∧ cj t ≤ 5) ∧
+      (∀ t, ai t = 3) ∧ (∀ t, 0 ≤ aj t) ∧
+      (∀ t, K t = ai t + aj t) ∧ (∀ t, 3 ≤ K t ∧ K t ≤ 10 / 3) ∧
+      (∀ t, ci t ^ (-(2 : ℝ))
+        = βi * r (t + 1) * ci (t + 1) ^ (-(2 : ℝ))) ∧
+      (∀ t, βj * r (t + 1) * cj (t + 1) ^ (-(2 : ℝ))
+        ≤ cj t ^ (-(2 : ℝ))) ∧
+      (∀ t, 0 < aj t → cj t ^ (-(2 : ℝ))
+        = βj * r (t + 1) * cj (t + 1) ^ (-(2 : ℝ))) ∧
+      (∀ t, ci (t + 1) = yi (t + 1) + r (t + 1) * ai t - ai (t + 1)) ∧
+      (∀ t, cj (t + 1) = yj (t + 1) + r (t + 1) * aj t - aj (t + 1)) ∧
+      (∀ t, Even t → K t = 10 / 3 ∧ r (t + 1) = 2) ∧
+      (∀ t, ¬ Even t → K t = 3 ∧ r (t + 1) = 81 / 128) ∧
+      (∀ T, ∃ t, T ≤ t ∧ aj t = 0 ∧ 0 < aj (t + 1)
+        ∧ cj (t + 1) < yj (t + 1)
+        ∧ βj * r (t + 1) ≤ (cj (t + 1) / cj t) ^ (2 : ℝ)) ∧
+      (∀ β : ℝ, (ci 0 + cj 0) ^ (-(2 : ℝ))
+          = β * r 1 * (ci 1 + cj 1) ^ (-(2 : ℝ)) → β = 81 / 98) ∧
+      (∀ β : ℝ, (ci 1 + cj 1) ^ (-(2 : ℝ))
+          = β * r 2 * (ci 2 + cj 2) ^ (-(2 : ℝ))
+        → β = 6272 / 6561) ∧
+      ¬ ∃ β : ℝ, ∀ t, (ci t + cj t) ^ (-(2 : ℝ))
+          = β * r (t + 1) * (ci (t + 1) + cj (t + 1)) ^ (-(2 : ℝ)) := by
+  have he : ∀ x : ℝ, 0 < x → x ^ (-(2 : ℝ)) = 1 / (x * x) :=
+    fun x hx => by
+      rw [show (-(2 : ℝ)) = -((2 : ℕ) : ℝ) by norm_num,
+        Real.rpow_neg hx.le, Real.rpow_natCast, pow_two, one_div]
+  have hodd : ∀ t : ℕ, Even t → ¬ Even (t + 1) := by
+    intro t ht
+    rw [Nat.even_add_one]
+    exact not_not_intro ht
+  have heven : ∀ t : ℕ, ¬ Even t → Even (t + 1) := by
+    intro t ht
+    rw [Nat.even_add_one]
+    exact ht
+  refine ⟨fun t => if Even t then 3 else 4,
+    fun t => if Even t then 4 else 5,
+    fun _ => 3,
+    fun t => if Even t then 1 / 3 else 0,
+    fun t => if Even t then 10 / 3 else 3,
+    fun t => if Even t then 81 / 128 else 2,
+    fun t => if Even t then 525 / 128 else 1,
+    fun _ => 13 / 3,
+    8 / 9, 25 / 32,
+    by norm_num, by norm_num, by norm_num,
+    fun t => by by_cases ht : Even t <;> norm_num [ht],
+    fun t => by by_cases ht : Even t <;> norm_num [ht],
+    fun _ => rfl,
+    fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
+    fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
+    fun _ => rfl,
+    fun t => by by_cases ht : Even t <;> simp [ht],
+    fun t => by by_cases ht : Even t <;> norm_num [ht],
+    fun t => by by_cases ht : Even t <;> simp [ht] <;> norm_num,
+    ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro t
+    by_cases ht : Even t
+    · simp only [ht, hodd t ht, ite_true, ite_false]
+      rw [he 3 (by norm_num), he 4 (by norm_num)]
+      norm_num
+    · simp only [ht, heven t ht, ite_true, ite_false]
+      rw [he 4 (by norm_num), he 3 (by norm_num)]
+      norm_num
+  · intro t
+    by_cases ht : Even t
+    · simp only [ht, hodd t ht, ite_true, ite_false]
+      rw [he 4 (by norm_num), he 5 (by norm_num)]
+      norm_num
+    · simp only [ht, heven t ht, ite_true, ite_false]
+      rw [he 5 (by norm_num), he 4 (by norm_num)]
+      norm_num
+  · intro t ht0
+    by_cases ht : Even t
+    · simp only [ht, hodd t ht, ite_true, ite_false]
+      rw [he 4 (by norm_num), he 5 (by norm_num)]
+      norm_num
+    · simp only [ht, ite_false] at ht0
+      exact absurd ht0 (lt_irrefl 0)
+  · intro t
+    by_cases ht : Even t
+    · simp only [ite_eq_right (hodd t ht)]
+      norm_num
+    · simp only [ite_eq_left (heven t ht)]
+      norm_num
+  · intro t
+    by_cases ht : Even t
+    · simp only [ht, hodd t ht, ite_true, ite_false]
+      norm_num
+    · simp only [ht, heven t ht, ite_true, ite_false]
+      norm_num
+  · intro t ht
+    simp only [ht, hodd t ht, ite_true, ite_false]
+    exact ⟨trivial, trivial⟩
+  · intro t ht
+    simp only [ht, heven t ht, ite_true, ite_false]
+    exact ⟨trivial, trivial⟩
+  · intro T
+    refine ⟨2 * T + 1, by omega, ?_, ?_, ?_, ?_⟩
+    · have ht : ¬ Even (2 * T + 1) := by
+        rintro ⟨k, hk⟩
+        omega
+      simp [ht]
+    · have ht : Even (2 * T + 1 + 1) := ⟨T + 1, by ring⟩
+      simp [ht]
+    · have ht : Even (2 * T + 1 + 1) := ⟨T + 1, by ring⟩
+      simp only [ht, ite_true]
+      norm_num
+    · have ht : ¬ Even (2 * T + 1) := by
+        rintro ⟨k, hk⟩
+        omega
+      have ht1 : Even (2 * T + 1 + 1) := ⟨T + 1, by ring⟩
+      simp only [ht, ht1, ite_true, ite_false]
+      have hpow : ((4 : ℝ) / 5) ^ (2 : ℝ) = 16 / 25 := by
+        rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num,
+          Real.rpow_natCast]
+        norm_num
+      rw [hpow]
+      norm_num
+  · intro β hβ
+    have e7 := he 7 (by norm_num)
+    have e9 := he 9 (by norm_num)
+    norm_num [e7, e9] at hβ
+    linarith
+  · intro β hβ
+    have e7 := he 7 (by norm_num)
+    have e9 := he 9 (by norm_num)
+    norm_num [e7, e9] at hβ
+    linarith
+  · rintro ⟨β, hβ⟩
+    have h0 := hβ 0
+    have h1 := hβ 1
+    have e7 := he 7 (by norm_num)
+    have e9 := he 9 (by norm_num)
+    norm_num [e7, e9] at h0 h1
+    linarith
+
 /-- **One side saved at least rightly at the margin.** The fields of
 `Side`, with the margin equation weakened to the inequality every
 household satisfies, `euler_ge`: what the next dates are worth at
@@ -4149,6 +4489,8 @@ end CoreWhoRunsOut
 #print axioms CoreWhoRunsOut.global_gap
 #print axioms CoreWhoRunsOut.global_one_outcome_of_side
 #print axioms CoreWhoRunsOut.aggregate_euler_NEGATIVE
+#print axioms CoreWhoRunsOut.aggregate_euler_direction
+#print axioms CoreWhoRunsOut.band_aggregate_euler_NEGATIVE
 #print axioms CoreWhoRunsOut.sideGe_of_side
 #print axioms CoreWhoRunsOut.sideLe_of_side
 #print axioms CoreWhoRunsOut.eat_le_ge_le
