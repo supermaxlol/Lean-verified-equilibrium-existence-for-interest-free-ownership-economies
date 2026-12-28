@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,097 modules and 23,035 audited declarations. Capstones
+manifest holds 2,098 modules and 23,102 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -116,7 +116,7 @@ last date. One of them joins named stocks, growth and families. The rest stand a
 - **A lot on the split** (`CompleteLoopLot`): under unanimity, a draw made once before the first date can pick the
   split of the levy, with the same bounds for every draw.
 
-Which starts last, what counts as good backing, and one link to two other repositories, also after v2.37. Eighteen files read from the core. One more is a word for word copy from
+Which starts last, what counts as good backing, and one link to two other repositories, also after v2.37. Nineteen files read from the core. One more is a word for word copy from
 the formula repository, and 138 of the audited declarations on main are its own, small examples among them.
 
 - **Which starts can last** (`CoreStartsThatLast.lasts_iff`): an exact test on the first claims, capital, compute capacity, money and costs. From a
@@ -161,6 +161,10 @@ the formula repository, and 138 of the audited declarations on main are its own,
   first date. In the other all the rent of compute is, and less capital is carried on. It holds when new compute is dear enough and the workers' first claims are small in
   proportion, and the core's yearly technology with a yearly owner meets the givens. The workers' patience is some number above zero, not a yearly one. The outcomes differ in the first vote only.
   What people eat is not compared.
+- **One ballot on two questions** (`CoreJointBallot.core_survives`): one ballot may set the split of the levy and the investment in compute together. Where a group that decides agrees on both
+  questions, nothing new is carried. Where two sides are both needed, a package is carried when one more unit of compute is worth more than its cost to the two sides together, and only then.
+  `package_NEGATIVE` has yearly numbers with two owners and two workers and three votes needed: no single ballot changes the plan, and a package has all four for it at every date. Voters take prices as given,
+  so it need not be better for people in the end. Whether some outcome survives such ballots in every economy is **OPEN**.
 - **One outcome when people differ** (`CoreOneWhenUnlike.one_outcome_owners_workers`): owners in proportion among themselves, and workers who start with
   nothing and are impatient enough. With real risk, one split of the levy and one path of compute, there is at most one outcome in a band of capital,
   and the workers never save. How impatient has no formula, and in the example their patience may be far below any yearly number. `exactly_one` shows that it exists, for one owner who also works and compute that is never short.
@@ -311,7 +315,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,097 Lean modules and 23,035 audited results, each resting
+- **Scale.** Main has 2,098 Lean modules and 23,102 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
