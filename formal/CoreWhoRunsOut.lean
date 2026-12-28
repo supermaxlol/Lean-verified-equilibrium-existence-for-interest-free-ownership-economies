@@ -2577,7 +2577,6 @@ theorem ret_ge_band (G : Givens W lbar k m0 M cT e)
   have hY : W.prod.Y cT m0 ≤ yN (W.full c) plain z n :=
     H.Y_mono G.cT_pos (G.C_in h n) G.m0_pos hKb.1
   have hY0 : 0 < W.prod.Y cT m0 := H.Y_pos G.cT_pos G.m0_pos
-  have hα : 0 < W.prod.α - W.thi * lbar := by linarith [G.base.cap_ok]
   have hlev : z n 2 * W.lam n ≤ W.thi * lbar :=
     mul_le_mul ((W.full c).wide (h.votes.split_mem n)).2 (G.ok.lam_le n)
       (G.ok.lam_nonneg n) (G.base.tlo_nonneg.trans G.base.tlo_le)
@@ -2966,7 +2965,7 @@ theorem come_back_capital_necessary [W.Plain]
       div_le_div₀ (H.Y_pos G.cT_pos G.m0_pos).le hY
         (G.m0_pos.trans_le (h.band _).1) (h.band _).2
     have hmul := mul_le_mul_of_nonneg_left hdiv hα.le
-    rw [mul_div_assoc, mul_div_assoc] at hmul
+    rw [← mul_div_assoc, ← mul_div_assoc] at hmul
     exact mul_le_mul_of_nonneg_left (by linarith) hβ.le
   set lo : ℝ := (W.prod.ω - (1 - W.tlo) * lbar) * W.prod.Y cT m0 with hlo_def
   set hi : ℝ := W.prod.ω * W.prod.top M with hhi_def
@@ -3135,12 +3134,6 @@ theorem tail_gap_summable [W.Plain] (G : Givens W lbar k m0 M cT e)
           exact Real.rpow_pos_of_pos
             (div_pos (hci _) (hci _)) _
         exact pos_of_mul_pos_right h1 hβi.le
-      have hr'pos : 0 < W.r c z' (at' (t + 1)) := by
-        have h1 : 0 < W.P.β i * W.r c z' (at' (t + 1)) := by
-          rw [he']
-          exact Real.rpow_pos_of_pos
-            (div_pos (hci' _) (hci' _)) _
-        exact pos_of_mul_pos_right h1 hβi.le
       have hgap0 : 0 ≤ z' (at' t) 0 - z (at' t) 0 :=
         sub_nonneg.2 (hzord t htT)
       have hfe : 0 < 1 + fall W lbar m0 M cT e
@@ -3192,6 +3185,13 @@ theorem tail_gap_summable [W.Plain] (G : Givens W lbar k m0 M cT e)
             * (1 + fall W lbar m0 M cT e
                 * (z' (at' t) 0 - z (at' t) 0))
           ≤ X t := (le_div_iff₀ hfe).1 (hstep t ht)
+      have hexp : X (t + 1)
+            * (1 + fall W lbar m0 M cT e
+                * (z' (at' t) 0 - z (at' t) 0))
+          = X (t + 1) + X (t + 1)
+            * (fall W lbar m0 M cT e
+                * (z' (at' t) 0 - z (at' t) 0)) := by ring
+      rw [hexp] at hmul
       have hX1 : 1 ≤ X (t + 1) := hXge (t + 1) (by omega)
       have h2 : fall W lbar m0 M cT e * (z' (at' t) 0 - z (at' t) 0)
           ≤ X (t + 1)
@@ -3223,6 +3223,7 @@ theorem tail_gap_summable [W.Plain] (G : Givens W lbar k m0 M cT e)
         Summable (fun s =>
           z' (at' (T + 1 + s)) 0 - z (at' (T + 1 + s)) 0) := by
       refine summable_of_sum_range_le
+        (c := X (T + 1) / fall W lbar m0 M cT e)
         (fun s => sub_nonneg.2 (hzord _ (by omega))) (fun n => ?_)
       have h1 : ∑ s ∈ Finset.range n,
             (z' (at' (T + 1 + s)) 0 - z (at' (T + 1 + s)) 0)
@@ -3234,7 +3235,7 @@ theorem tail_gap_summable [W.Plain] (G : Givens W lbar k m0 M cT e)
         exact Finset.sum_congr rfl (fun s _ => by
           rw [mul_div_cancel_left₀ _ hf.ne'])
       rw [h1]
-      refine (div_le_iff₀ hf).2 ?_
+      refine (div_le_div_right hf).2 ?_
       have h2 := hsum n
       have h3 : 0 < X (T + 1 + n) := hXpos _
       linarith
