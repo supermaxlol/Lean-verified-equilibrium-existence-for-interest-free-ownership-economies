@@ -9,7 +9,46 @@ import CompleteLoopRepairReserveInfinite
 import CoreNoSurvivor
 
 /-!
-WIP
+# Wages paid on a measured output, when the measure is wrong
+
+In `CompleteLoopWitness` goods are handed out from readings of output, but what a household earns is its part of the **true** output. Here wages are paid on the reading. The reading at a node is `(1 + e)` times output, and the error `e` may
+differ by node and by history. Claims get what is left.
+
+The main fact is a simple one. **A wrong reading of wages is a shift of the levy between work and claims.** Work gets `(ω (1 + e) - (1 - t) λ) Y` and claims get `(α - t λ - ω e) Y`. These are the core's own parts, with the split `t` moved to `t + ω e / λ`.
+What it buys is that the core's results hold for pay from a reading, as long as the errors are smaller than the levy.
+
+## Who bears a wrong reading
+
+The gap goes between two sides: those who are paid on the reading, and those who get what is left. Here work is paid on the reading and claims get what is left.
+
+- A reading too high takes from claims and gives to work. A reading too low does the opposite.
+- The Witness's safe rule never reads too high (`safe_err`). So under this rule of pay, its shortfall falls on work, and claims gain it. If claims were paid on the reading and work got what is left, it would fall on claims (`mirror`).
+- Goods can't be missing. The return on claims is worked out last, from the goods that are there. So each claim has capital behind it, also after a reading that is too high (`Books`).
+
+## PROVED
+
+- `same_economy`: the outcomes are the same, both ways. A plan is an outcome with wages paid on the reading exactly when the same plan, with the split moved by `ω e / λ`, is an outcome of the core with the ballot's range moved as far. With no error it is the core (`no_error`).
+- `undo_iff`: when a ballot can undo an error. Voters know the reading, so they can move the split back, but only inside the ballot's range. **Where the split is already at the end that the error pushes against, no ballot undoes it.**
+- `pay_from_reading`: an equilibrium with votes, shocks, closures and no last date, for every pattern of errors that are `Small`, with the accounts at every node.
+- `confirmed_pay`: wages paid on the Witness's safe reading, when `4 ε ω` is at most the levy times the room below the ballot's range.
+- `pay_with_bills`: the same with the institution's bills, cuts and reserve. The levy is paid in true goods, so the institution's path does not change. One bound on the errors serves every node, because the levy is never below one administration.
+- `left_pos_iff`: the exact size of an error at which claims can still get something at a date.
+- `small_errors_witness`, `safe_pay_witness`, `bills_witness`: yearly numbers. With a levy of 2% that may be split between a quarter and three quarters, readings may be 0.8% wrong at every node.
+
+## NEGATIVE
+
+- `too_large_NEGATIVE`: if the overpaid wages at the first date are not below all that claims could get there, there is no equilibrium. Whoever only owns has nothing to eat.
+- `young_NEGATIVE`: in numbers. In a young economy with one unit of capital, a first reading that is 62% too high, or more, leaves no equilibrium. The number is `153/248`, and it is exact for that date (`young_exact`).
+
+## Limits
+
+- **The errors are small**: they have to fit in the levy and in the room that the ballot leaves on both sides (`Small`). So there are none at a node without a levy. **Larger errors are OPEN**, up to the size where claims get nothing. The limit comes from two conditions of
+  the core, that the split of the levy is not below zero and not above one.
+- **The error is a part of output, set before compute is chosen.** An error that is a fixed amount of goods would change what one more unit of compute is worth, and would not carry over to that ballot.
+- The errors after each history are given, and people know them as they know the shocks. Nobody learns, and nobody disputes a reading.
+- Only wages are paid on the reading. The levy, running cost and new compute are goods, so they are true amounts.
+- Between the small errors and the size in the NEGATIVE nothing is said about all dates together.
+- Who reads, and why they read true, is in `CompleteLoopHonestReader`.
 -/
 
 namespace CorePayFromReading
@@ -561,6 +600,32 @@ theorem small_errors_witness {e : IHist (Fin 2) → ℝ} (he : ∀ n, |e n| ≤ 
       fun n => by rw [hs]; show (3 / 4 : ℝ) + _ ≤ 1; linarith [(abs_le.1 (he n)).2]⟩
   exact ⟨m0, M, cT, ch, z, a, h1, h2, h3, h4, h5, h6⟩
 
+/-- **Witness for the safe rule (PROVED).** In that economy, take readers who may read anything as long as one of them is within `0.2%` at each node, and a recount as near where they disagree. Wages paid on what is confirmed have an equilibrium. The error is never above zero, so
+wages are never overpaid. -/
+theorem safe_pay_witness {R : Type} [Fintype R] [Nonempty R] {m : IHist (Fin 2) → R → ℝ} {m' : IHist (Fin 2) → ℝ} (h : ∀ n, ∃ i, Near (1 / 500) 1 (m n i))
+    (h' : ∀ n, ¬ Calm (1 / 500) (m n) → Near (1 / 500) 1 (m' n)) :
+    (∀ n, safeErr (1 / 500) (m n) (m' n) ≤ 0) ∧ ∃ (cT : ℝ) (z : Plan (IHist (Fin 2))) (a : Fin 3 → IHist (Fin 2) → ℝ),
+      ReadingEq pairW (fun n => safeErr (1 / 500) (m n) (m' n)) cT z a ∧ ∀ n, Books pairW (fun n => safeErr (1 / 500) (m n) (m' n)) cT z a n := by
+  have hs := (confirmed_pay (W := pairW) (ε := 1 / 500) (by show (0 : ℝ) < 1 - 33 / 100 - 1 / 20; norm_num) (by norm_num) (by norm_num)
+    (fun _ => by show (0 : ℝ) < 1 / 50; norm_num) h h' fun _ => by show (4 * (1 / 500) * (1 - 33 / 100 - 1 / 20) : ℝ) ≤ (1 / 4 - 0) * (1 / 50); norm_num).1
+  obtain ⟨-, -, cT, -, z, a, -, -, h3, -, -, h6, -⟩ := pay_from_reading (tri_base one_pos (by norm_num) (by norm_num) (by norm_num)) pair_ok
+    (tri_means (C := 1) (b := 4 / 5) (β := 9 / 10)) (W := pairW) hs
+  exact ⟨fun n => (safe_err (by norm_num) (by norm_num) (h n) (h' n)).2, cT, z, a, h3, h6⟩
+
+open InstitutionalAccessControl CompleteLoopVoteTreeWitness CompleteLoopRepairReserve CompleteLoopRepairLedger CompleteLoopRepairRisk CompleteLoopRepairTree CompleteLoopRepairInfinite in
+/-- **Witness with bills (PROVED).** The yearly economy with cuts, passing surges and a reserve of one administration. The least levy is `1/150` of output, and readings may be a quarter of a percent wrong at every node. -/
+theorem bills_witness {e : IHist (Fin 3) → ℝ} (he : ∀ n, |e n| ≤ 1 / 400) :
+    ∃ (cT : ℝ) (z : Plan (IHist (Fin 3))) (a : Fin 2 → IHist (Fin 3) → ℝ),
+      ReadingEq (billR eP gP canonicalInstitutionalState pP 100 yearD (1 / 15000) (1 / 4) (3 / 4) (by norm_num [yearD]) (by norm_num) (by norm_num [yearD])) e cT z a ∧
+      ∀ n, Books (billR eP gP canonicalInstitutionalState pP 100 yearD (1 / 15000) (1 / 4) (3 / 4) (by norm_num [yearD]) (by norm_num) (by norm_num [yearD])) e cT z a n := by
+  obtain ⟨-, -, cT, -, z, a, -, -, h3, -, -, h6, -⟩ := pay_with_bills (ev := eP) (g := gP) (x0 := canonicalInstitutionalState) (P := pP) (R := 100) (D := yearD) (u := 1 / 15000)
+    (lo := 1 / 4) (hi := 3 / 4) (ρ := 1 / 4) (e := e) yearD_base (fun _ => Or.inl (by norm_num [yearD])) (by norm_num) canonical_institutional_viability
+    (by rw [canonical_tight.2]; norm_num) (canonical_tight.1.trans (Nat.le_add_right _ _)) eP_passing pP_law.1 pP_law.2 (by rw [canonical_tight.2]; norm_num)
+    (by norm_num [yearD]) (by norm_num) (by norm_num [yearD]) (by norm_num [yearD]) (by norm_num [yearD]) (fun n => by
+      have hω : yearD.prod.ω = 62 / 100 := by show (1 - 33 / 100 - 1 / 20 : ℝ) = _; norm_num
+      rw [canonical_tight.2, hω]; have := he n; push_cast; linarith)
+  exact ⟨cT, z, a, h3, h6⟩
+
 /-- The same economy when it starts with one unit of capital and one of compute, all the compute that is asked for. Output is then 16. -/
 noncomputable def youngW : VInf (Fin 2) (Fin 3) (Fin 1) (Fin 1) :=
   { pairW with P := { triP 1 (9 / 10) with K0 := 1 } }
@@ -604,3 +669,52 @@ theorem young_exact (x : ℝ) : (∃ τ ∈ Set.Icc (1 / 4 : ℝ) (3 / 4), ∃ i
 end Numbers
 
 end CorePayFromReading
+
+#print axioms CorePayFromReading.payR
+#print axioms CorePayFromReading.leftR
+#print axioms CorePayFromReading.retR
+#print axioms CorePayFromReading.splitR
+#print axioms CorePayFromReading.earnR
+#print axioms CorePayFromReading.investR
+#print axioms CorePayFromReading.GainsR
+#print axioms CorePayFromReading.MovesR
+#print axioms CorePayFromReading.ReadingEq
+#print axioms CorePayFromReading.shift
+#print axioms CorePayFromReading.moveP
+#print axioms CorePayFromReading.Small
+#print axioms CorePayFromReading.moved
+#print axioms CorePayFromReading.shift_levy
+#print axioms CorePayFromReading.kN_move
+#print axioms CorePayFromReading.ret_move
+#print axioms CorePayFromReading.pay_move
+#print axioms CorePayFromReading.split_move
+#print axioms CorePayFromReading.earn_move
+#print axioms CorePayFromReading.invest_move
+#print axioms CorePayFromReading.gains_move
+#print axioms CorePayFromReading.moves_move
+#print axioms CorePayFromReading.same_economy
+#print axioms CorePayFromReading.no_error
+#print axioms CorePayFromReading.undo_iff
+#print axioms CorePayFromReading.eatsR
+#print axioms CorePayFromReading.Books
+#print axioms CorePayFromReading.pay_from_reading
+#print axioms CorePayFromReading.safeErr
+#print axioms CorePayFromReading.safe_err
+#print axioms CorePayFromReading.safe_scale
+#print axioms CorePayFromReading.confirmed_pay
+#print axioms CorePayFromReading.mirror
+#print axioms CorePayFromReading.left_pos_iff
+#print axioms CorePayFromReading.too_large_NEGATIVE
+#print axioms CorePayFromReading.billR
+#print axioms CorePayFromReading.bill_levy_low
+#print axioms CorePayFromReading.pay_with_bills
+#print axioms CorePayFromReading.pairW
+#print axioms CorePayFromReading.pair_ok
+#print axioms CorePayFromReading.small_errors_witness
+#print axioms CorePayFromReading.safe_pay_witness
+#print axioms CorePayFromReading.bills_witness
+#print axioms CorePayFromReading.youngW
+#print axioms CorePayFromReading.young_base
+#print axioms CorePayFromReading.young_out
+#print axioms CorePayFromReading.young_NEGATIVE
+#print axioms CorePayFromReading.young_exact
