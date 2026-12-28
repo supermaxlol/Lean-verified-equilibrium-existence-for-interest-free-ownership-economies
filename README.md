@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,088 modules and 22,824 audited declarations.
+2,090 modules and 22,882 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -192,7 +192,7 @@ the formula repository, and 138 of the audited declarations on main are its own,
   carried by owners who never work, every promise that puts more than the least on claims is overturned as soon as they vote on it again.
   A later vote changes one date and takes later returns as given.
 
-**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Twenty-eight files
+**Rules that people choose, and who ends up owning (after v2.37, on main, not yet in a release).** Thirty files
 read from the core with no last date. Each has its limits in its header.
 
 - **The voting rule** (`CompleteLoopConstitution.charter_stands`): people make one choice, once, before the first
@@ -246,6 +246,11 @@ read from the core with no last date. Each has its limits in its header.
 - **Somebody owes, again and again** (`CompleteLoopFixedUsed.somebody_owes`): two households work, may both owe, and differ in patience. Then in every such equilibrium somebody owes within a
   number of dates after every history, while financing stays open. A yearly example has patience `0.96` and `0.94` and a levy that moves by chance (`owes_witness`). With limits at zero nobody owes
   (`no_limit_NEGATIVE`). When all have the same patience it is **OPEN**.
+- **The first charter decides who pays, for good** (`CoreFirstCharter.first_charter_decides`): people may vote on the voting rule again at every node. Take one town: owners who never work,
+  and workers who start with nothing and are much less patient. Under votes by claims the levy falls on work at every node, in every outcome. Under votes by heads it falls on claims, when workers are more
+  than half of the heads. Neither rule is ever voted out (`CoreRuleKeepsItself`). People, technology, shocks and first claims are the same. The charter changes who bears the levy and what people eat.
+  It does **not** change who owns: the workers own nothing under either, because they are impatient. When owners are most of the heads too, the charter decides nothing (`owners_most_heads_NEGATIVE`).
+  Voters take prices and capital as given. The workers' patience in the yearly example is some number above zero, and may be far below any yearly number. Workers who save and owners who work are **OPEN**.
 
 **Older parts (new in v2.37).** Twenty-five new files stand beside the older capstones and
 Stages 1785 to 2040. They read the older joint tuple, saving at the margin, firms, power and
@@ -334,7 +339,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,088 Lean modules and 22,824 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,090 Lean modules and 22,882 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -392,7 +397,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,088 Lean modules and 22,824 audited
+- **Every step is machine-checked.** Main has 2,090 Lean modules and 22,882 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
