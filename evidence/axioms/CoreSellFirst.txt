@@ -1,4 +1,7 @@
 'CoreSellFirst.next_ne' depends on axioms: [propext, Quot.sound]
 'CoreSellFirst.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreSellFirst.rest_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoreSellFirst.gains_by_selling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreSellFirst.rest_votes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreSellFirst.replan_at' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CoreSellFirst.replan_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

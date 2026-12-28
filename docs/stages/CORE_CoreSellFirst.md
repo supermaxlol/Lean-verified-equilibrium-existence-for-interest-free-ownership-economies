@@ -22,4 +22,4 @@ gains in the first order. What the household loses because `s` is above a half i
 ## Limits
 
 - The gain is measured at prices that the voter takes as given. If all sell, prices move, and that isn't counted.
-- It is about parts of claims just above the part of work. How far above is enough for the rule to keep itself is **OPEN**.
+- It is about parts of claims just above the part of work. `CoreGapHolds` shows how far above is enough.
