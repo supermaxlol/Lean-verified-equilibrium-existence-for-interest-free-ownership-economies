@@ -37,6 +37,8 @@ that curvature takes from eating `ρ y` more, not in a square, because `y` has n
 
 - **The two towns do not have the same amount of capital.** Each is where it rests. The levy on claims lowers what a claim gives, so the town that votes by heads has less. This compares two towns at rest. It is not one town that
   chooses its first rule, and it does not show what happens on the way after a change of the rule.
+- **The majority eats less at rest under its own rule than in the other town.** Voters take prices and capital as given, so they don't count this. The levy on claims lowers capital, and wages fall with it. So the theorem says who keeps
+  the rule, not that anybody is better off with it.
 - No shocks and no closures. Prices, capital, capacity and investment are given to the voter, as in `CoreRuleKeepsItself`. The vote on new compute is not counted.
 - Everybody's part of all claims stays what it was, in both towns. So the first rule decides who bears the levy and how much there is, not who owns which part.
 - In the economy of `two_thirds_keep`, between 50.002% and 67% is **OPEN**.
