@@ -39,7 +39,7 @@ returns moves both plans in the same way.
 
 - Labour, the ballot's limits and the voting rule are the same at every node here (`VInf.Plain`).
 - Both owners never work. A household with wages that carry a risk of their own may save against it. For
-  that household real risk is still OPEN.
+  that household see `CompleteLoopRiskRunsOut`: it comes back to holding no claims, and may earn them back.
 - Both have the same curvature. Different curvature is not treated here.
 - The more patient owner meets `β (1 - δ) ^ (1 - σ) < 1`.
 -/
