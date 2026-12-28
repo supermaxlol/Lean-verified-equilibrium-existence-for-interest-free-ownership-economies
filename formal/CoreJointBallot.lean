@@ -9,7 +9,42 @@ import CoreTwoAnswers
 import CoreTwoAnswersForever
 
 /-!
-WIP
+# One ballot on the split of the levy and on new compute together
+
+In the core each ballot changes one thing at one node: how the levy is split between claims and wages, or how much is invested in compute. Here one ballot may change both. Does an outcome of
+the separate votes survive that? It does where a group that decides agrees on both questions. It can fail where two sides are both needed.
+
+## PROVED
+
+- `yBoth`, `moved_now`, `moved_next`: a joint change adds up from the two single ones, and it is the income at the moved plan. Nothing at the node reads the split when investment is worked out.
+- `both_line`: whoever gains from a joint change has a gain in the sum of its two slopes, each times how far that ballot moves.
+- `agree_survives`, `core_survives`: at a node where a group that decides agrees on both questions, no joint change is carried. "Agrees" is exact: the slope of the split goes one way for everybody in the group,
+  and so does the slope of investment. All up, all down, or all zero. A group in which some are pulled one way and others not at all doesn't count. One household that decides alone always agrees with itself (`agrees_one`).
+- `slopes_of_votes`: in every vote equilibrium in the band the choices are where the slopes say. The existence proof had only the converse. `package_small` is the tool: what gains at the margin gains.
+- `alike_survive`: households in proportion, claims to labour, with one patience and one curvature. They agree on everything, so no joint change is carried anywhere.
+- `no_levy_survives`: at a node with no levy a joint ballot is a ballot on investment, so nothing new is carried.
+- `package_carries`: a group that decides has two sides, and what one side pays less of the levy the other pays more. If one more unit put into compute is worth more than its cost to the two sides together, a package is carried.
+  This is Samuelson's rule for a public good. It is asked for that there is a levy at the node, that the most that is useful to invest is above what the floor on compute asks for, that not all of it is invested, and that the split is inside the menu.
+- `no_package`: if that unit is worth no more than its cost to two members of opposite sides in every group that decides, no package with more compute is carried. If it is worth no less, none with less compute is.
+- `steady`: when a plan that never changes is an outcome of best plans, with compute that wears out and is made good.
+
+## NEGATIVE
+
+- `package_NEGATIVE`: yearly numbers with no last date. Two owners who don't work, two workers without claims, one vote each, three votes needed. Owners want no more compute and workers want more, and neither side has three votes. So
+  the plan never changes. At every node one ballot on both questions is carried, with all four for it: the workers take a little more of the levy, and more is invested.
+- `package_proof`: the same economy with compute at a cost where the unit is worth just what it costs to the four together. There the outcome survives every joint ballot.
+
+The example is not on a knife edge. It holds for every cost of compute from `4/5` to `3`. The level of technology follows from that cost, so that the return is worth a patience of `0.96`. Near `0.77` the owners' own slope is zero,
+and below it the owners want more compute too, so the plan would not stand even with separate votes. These last two are by hand.
+
+## Limits
+
+- **Voters take prices, returns and capital as given**, as everywhere in the core. So a package need not be better for people in the end.
+- **Whether some outcome survives joint ballots in every economy is OPEN.** With three people whose slopes point three ways, some majority gains from a package at every choice inside the menu. That is by hand.
+- One node at a time. A package over several dates is not here.
+- `package_carries` needs both sides in one group that decides. Where one side decides alone the first result applies if it agrees within itself.
+- The example has a certain future. The general results hold with shocks and closures, and most of them with small loans.
+- The separate votes stay the core's rule. Nothing here changes it.
 -/
 
 namespace CoreJointBallot
@@ -661,13 +696,13 @@ theorem inside {x lo hi : ℝ} (v : ℝ) (h1 : lo < x) (h2 : x < hi) : ∀ᶠ t 
 /-- **A package gains for everybody where new compute is worth more than it costs to the two sides together (PROVED).** In a group everybody is on one of two sides.
 Those on the first side gain `e` for each unit of the levy that moves to claims, and those on the second lose `e`. One more unit put into compute is worth
 at least `v1` to each on the first side and `v2` to each on the second, its cost counted, and `v1 + v2` is above zero. There is a levy, new compute can still be used and is not at the most, and
-the split is not at an end of the menu. Then some change of both together, with more compute than now, is a gain for everybody in the group. -/
+the split is not at an end of the menu. Then some change of both together, with more compute than now, is a gain for everybody in the group. When compute is worth more to the first side, that side takes more of the levy. -/
 theorem package_gains [Nonempty S] (hA : AllocF W sl c z a)
     (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hzB : z ∈ ZBox (W.full c) M ch) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M)
     {n : IHist S} {G : Finset I} (hlam : 0 < W.lam n) (hJ : 0 < room W c z n) (hθ : z n 3 < 1) (hτ : W.lo n < z n 2 ∧ z n 2 < W.hi n)
     {e v1 v2 : ℝ} (he : 0 < e) (hv : 0 < v1 + v2)
     (hside : ∀ i ∈ G, (lean W c z a n i = e ∧ v1 ≤ worth W c z a n i) ∨ (lean W c z a n i = -e ∧ v2 ≤ worth W c z a n i)) :
-    ∃ τ ∈ Set.Icc (W.lo n) (W.hi n), ∃ θ ∈ Set.Icc (0 : ℝ) 1, z n 3 < θ ∧
+    ∃ τ ∈ Set.Icc (W.lo n) (W.hi n), ∃ θ ∈ Set.Icc (0 : ℝ) 1, z n 3 < θ ∧ (v2 < v1 → τ < z n 2) ∧
       ∀ i ∈ G, GainsF W sl c z a i n (yBoth W c z a n τ θ) := by
   have hy := out_pos hfull hzB hband n
   have hly : 0 < W.lam n * yN (W.full c) plain z n := mul_pos hlam hy
@@ -702,7 +737,10 @@ theorem package_gains [Nonempty S] (hA : AllocF W sl c z a)
     exact (hcont.eventually_lt_const hθ).mono fun _ h => h.le
   obtain ⟨t, ⟨h3, h4⟩, h5, h6⟩ := ((h1.and (inside s hτ.1 hτ.2)).and (h2.and self_mem_nhdsWithin)).exists
   have h6 : (0 : ℝ) < t := h6
-  exact ⟨_, h4, _, ⟨by linarith [(hzB n).2.2.2.1], h5⟩, by linarith, h3⟩
+  refine ⟨_, h4, _, ⟨by linarith [(hzB n).2.2.2.1], h5⟩, by linarith, fun hlt => ?_, h3⟩
+  have h7 : s < 0 := by
+    rw [hs]; exact div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg hJ (by linarith)) (by positivity)
+  linarith [mul_neg_of_pos_of_neg h6 h7]
 
 /-- **So one ballot on both questions is carried (PROVED)**, when such a group decides. -/
 theorem package_carries [Nonempty S] (hA : AllocF W sl c z a)
@@ -712,7 +750,7 @@ theorem package_carries [Nonempty S] (hA : AllocF W sl c z a)
     {e v1 v2 : ℝ} (he : 0 < e) (hv : 0 < v1 + v2)
     (hside : ∀ i ∈ G, (lean W c z a n i = e ∧ v1 ≤ worth W c z a n i) ∨ (lean W c z a n i = -e ∧ v2 ≤ worth W c z a n i)) :
     ∃ τ ∈ Set.Icc (W.lo n) (W.hi n), ∃ θ ∈ Set.Icc (0 : ℝ) 1, z n 3 < θ ∧ MovesF W sl c z a n (yBoth W c z a n τ θ) := by
-  obtain ⟨τ, h1, θ, h2, h3, h4⟩ := package_gains hA hfull hzB hband hlam hJ hθ hτ he hv hside
+  obtain ⟨τ, h1, θ, h2, h3, -, h4⟩ := package_gains hA hfull hzB hband hlam hJ hθ hτ he hv hside
   exact ⟨τ, h1, θ, h2, h3, G, hG, h4⟩
 
 /-- **And only there (PROVED).** Every group that decides has two members of opposite sides, for whom one more unit put into compute is worth no more than it costs to the two
@@ -808,6 +846,68 @@ theorem core_survives [Nonempty S] (h : W.VoteEq c z a) (hfull : VHypT (W.full c
   rcases (frame (W.full c) fun j => crraUtility ((W.full c).σ j)).tr.par n with _ | m
   · exact mul_nonneg (hx j) hP.le
   · exact ha j m
+
+/-- **Households in proportion agree on both questions at every node (PROVED).** So in every vote equilibrium of theirs no joint change is carried. -/
+theorem alike_survive [Nonempty S] [Nonempty I] [W.Plain] {k : ℕ} (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (hA : CompleteLoopOneOutcome.InProportion W.toVData) (h : W.VoteEq c z a) (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hm0 : 0 < m0) (hmK : m0 ≤ W.P.K0)
+    (hzB : z ∈ ZBox (W.full c) M ch) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) (n : IHist S)
+    {τ θ : ℝ} (hτ : τ ∈ Set.Icc (W.lo n) (W.hi n)) (hθ : θ ∈ Set.Icc (0 : ℝ) 1) : ¬ W.Moves c z a n (yBoth W c z a n τ θ) := by
+  have hK := cap_pos' hfull hband
+  have hs := CompleteLoopOneOutcome.alike_share b ho hA h
+  obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
+  set W : VInf S I κ J := { D with lam := lam, kap := kap, pr := pr }
+  have hℓ : ∀ j, 0 < W.ℓ j := fun j => (b.able j).elim id fun h => by rwa [hA.own j] at h
+  have hx : ∀ m j, xN (W.full c) plain z a m j = W.ℓ j := fun m j => by
+    show ain (W.house c) j (a j) m / _ = _
+    rw [hs m j, mul_div_cancel_right₀ _ (hK m).ne']
+  obtain ⟨v⟩ := ‹Nonempty S›
+  have hz : ∀ m j, a j m = W.ℓ j * z m 0 := fun m j => by
+    have h1 := hs (ich m v) j
+    rwa [show ain (W.house c) j (a j) (ich m v) = a j m from CompleteLoopLongShareRisk.ain_par (show (itree S).par (ich m v) = some m from ipar_ich m v) _,
+      show kN (W.full c) plain z (ich m v) = z m 0 from CoreForgetsStart.kN_ich _ _ _ _ _] at h1
+  set C : IHist S → ℝ := fun m => W.r c z m * kN (W.full c) plain z m + wgN (W.full c) plain z m - z m 0
+  have hC : ∀ m j, cN (W.house c) (W.r c z) (W.y c z) j (a j) m = W.ℓ j * C m := fun m j => by
+    unfold cN; rw [hs m j, hz m j]
+    show _ + W.ℓ j * wgN (W.full c) plain z m - _ = _
+    simp only [C]; ring
+  have hCp : ∀ m, 0 < C m := fun m => by
+    obtain ⟨j⟩ := ‹Nonempty I›
+    have := h.pos j m; rw [hC] at this; exact pos_of_mul_pos_right this (hℓ j).le
+  obtain ⟨j0⟩ := ‹Nonempty I›
+  set β := W.P.β j0
+  set σ := W.σ j0
+  have hmu : ∀ m j, mu (W.full c) plain z a j m = W.ℓ j ^ (-σ) * (β ^ m.1 * W.pr m * C m ^ (-σ)) := fun m j => by
+    show W.P.β j ^ m.1 * W.pr m * cN (W.house c) (W.r c z) (W.y c z) j (a j) m ^ (-W.σ j) = _
+    rw [hC, hA.β j j0, hA.σ j j0, Real.mul_rpow (hℓ j).le (hCp m).le]; ring
+  set N : IHist S → ℝ := fun m => ((W.prod.α - z m 2 * W.lam m) * mpc (W.full c) plain z m + (W.prod.γ * mpc (W.full c) plain z m - W.prod.uc))
+    + (W.prod.ω - (1 - z m 2) * W.lam m) * mpc (W.full c) plain z m
+  have hN : ∀ m j, mInc (W.full c) plain z a m j = W.ℓ j * N m := fun m j => by
+    unfold mInc; rw [hx]
+    simp only [N]; exact (mul_add _ _ _).symm
+  set Q := -(β ^ n.1 * W.pr n * C n ^ (-σ)) + ∑ s, β ^ (ich n s).1 * W.pr (ich n s) * C (ich n s) ^ (-σ) * N (ich n s) / W.bc
+  have hd : ∀ j, W.dInv c plain z a n j = W.ℓ j ^ (-σ) * W.ℓ j * Q := fun j => by
+    unfold VInf.dInv; simp only [hmu, hN, hx, Q]
+    rw [mul_add, mul_sum]
+    congr 1
+    · ring
+    · exact sum_congr rfl fun s _ => by ring
+  have hp : ∀ j, 0 < W.ℓ j ^ (-σ) * W.ℓ j := fun j => mul_pos (Real.rpow_pos_of_pos (hℓ j) _) (hℓ j)
+  have hD : VotingPower.Decisive ((W.rl n).weights (xN (W.full c) plain z a n)) (W.rl n).quota univ ∨
+      ∀ G, ¬ VotingPower.Decisive ((W.rl n).weights (xN (W.full c) plain z a n)) (W.rl n).quota G := by
+    by_cases hh : ∃ G, VotingPower.Decisive ((W.rl n).weights (xN (W.full c) plain z a n)) (W.rl n).quota G
+    · obtain ⟨G, hG⟩ := hh
+      exact Or.inl (lt_of_lt_of_le hG (sum_le_sum_of_subset_of_nonneg (subset_univ G) fun i _ _ =>
+        (W.rl n).weights_nonneg _ (fun j => by rw [hx]; exact (hℓ j).le) i))
+    · exact Or.inr fun G hG => hh ⟨G, hG⟩
+  rcases hD with hD | hD
+  · refine core_survives h hfull hm0 hmK hzB hband hD ⟨Or.inr (Or.inr fun j _ => ?_), ?_⟩ hτ hθ
+    · show _ * (W.ℓ j - xN (W.full c) plain z a n j) = 0
+      rw [hx, sub_self, mul_zero]
+    · rcases lt_trichotomy Q 0 with hQ | hQ | hQ
+      · exact Or.inr (Or.inl fun j _ => by rw [hd]; exact mul_neg_of_pos_of_neg (hp j) hQ)
+      · exact Or.inr (Or.inr fun j _ => by rw [hd, hQ, mul_zero])
+      · exact Or.inl fun j _ => by rw [hd]; exact mul_pos (hp j) hQ
+  · rintro ⟨G, hG, -⟩; exact hD G hG
 
 /-- **Where there is no levy a joint ballot is a ballot on investment (PROVED)**, so nothing new can be carried there. -/
 theorem no_levy_survives (h : W.VoteEq c z a) {n : IHist S} (h0 : W.lam n = 0) {τ θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
@@ -1376,9 +1476,9 @@ theorem box_votes (hb : 4 / 5 ≤ b) (h3 : b ≤ 4) : VoteEqF (boxW b) (fun _ _ 
 
 /-- **NEGATIVE: what no single ballot changes, one ballot on both questions does.** Yearly numbers with no last date. Two alike owners who don't work, two alike workers without claims, one vote each,
 and three votes needed. The levy is 2% of output and split half and half. For every cost of compute from `4/5` to `3` there is an outcome of the core that never changes. At every node of it a
-ballot that sets the split and the investment together is carried, with all four for it, and with more compute than before. -/
+ballot that sets the split and the investment together is carried, with all four for it, with more compute than before, and with more of the levy on wages. -/
 theorem package_NEGATIVE (hb : 4 / 5 ≤ b) (h3 : b ≤ 3) :
-    (boxW b).VoteEq (1 / 10) (boxZ b) (boxA b) ∧ ∀ n, ∃ τ ∈ Set.Icc (0 : ℝ) 1, ∃ θ ∈ Set.Icc (0 : ℝ) 1, boxZ b n 3 < θ ∧
+    (boxW b).VoteEq (1 / 10) (boxZ b) (boxA b) ∧ ∀ n, ∃ τ ∈ Set.Icc (0 : ℝ) 1, ∃ θ ∈ Set.Icc (0 : ℝ) 1, boxZ b n 3 < θ ∧ τ < 1 / 2 ∧
       (∀ i, (boxW b).Gains (1 / 10) (boxZ b) (boxA b) i n (yBoth (boxW b) (1 / 10) (boxZ b) (boxA b) n τ θ)) ∧
       (boxW b).Moves (1 / 10) (boxZ b) (boxA b) n (yBoth (boxW b) (1 / 10) (boxZ b) (boxA b) n τ θ) := by
   have hb0 : 0 < b := by linarith
@@ -1390,7 +1490,7 @@ theorem package_NEGATIVE (hb : 4 / 5 ≤ b) (h3 : b ≤ 3) :
     have e : workB b + ownB b = (24 / 25 * (98 / 100 * (outB b / 5) - 4 / 5) - b) / (2 * b) := by unfold workB ownB; field_simp; ring
     rw [e]; refine div_pos ?_ (by linarith)
     unfold outB; linarith
-  obtain ⟨τ, h1, θ, h2, h4, h5⟩ := package_gains (W := boxW b) (n := n) (G := univ) hA hy hz (fun _ => ⟨le_rfl, le_rfl⟩)
+  obtain ⟨τ, h1, θ, h2, h4, h7, h5⟩ := package_gains (W := boxW b) (n := n) (G := univ) hA hy hz (fun _ => ⟨le_rfl, le_rfl⟩)
     (by show (0 : ℝ) < 1 / 50; norm_num) (by rw [hr]; exact hT0) (by show b / 20 / topB b < 1; rwa [div_lt_one hT0])
     ⟨by show (0 : ℝ) < 1 / 2; norm_num, by show (1 / 2 : ℝ) < 1; norm_num⟩ (e := 1 / 2) (by norm_num) hsum
     (fun i _ => by
@@ -1400,7 +1500,10 @@ theorem package_NEGATIVE (hb : 4 / 5 ≤ b) (h3 : b ≤ 3) :
       · exact Or.inr ⟨(o i h).1, (o i h).2.ge⟩
       · exact Or.inl ⟨(w i h).1, (w i h).2.ge⟩)
   have h6 := fun i => (gains_core i n _).1 (h5 i (mem_univ i))
-  refine ⟨τ, h1, θ, h2, h4, h6, univ, ?_, fun i _ => h6 i⟩
+  have h8 : ownB b < workB b := by
+    have h9 : ownB b ≤ 0 := by unfold ownB outB; rw [neg_add_nonpos_iff, div_le_iff₀ hb0]; linarith
+    linarith
+  refine ⟨τ, h1, θ, h2, h4, h7 h8, h6, univ, ?_, fun i _ => h6 i⟩
   show (1 / 2 : ℝ) * ∑ _i : Fin 4, (1 : ℝ) < ∑ _i : Fin 4, (1 : ℝ)
   norm_num
 
@@ -1437,3 +1540,71 @@ theorem package_proof : (boxW evenB).VoteEq (1 / 10) (boxZ evenB) (boxA evenB) �
 end Witness
 
 end CoreJointBallot
+
+#print axioms CoreJointBallot.yBoth
+#print axioms CoreJointBallot.moved
+#print axioms CoreJointBallot.par_ne
+#print axioms CoreJointBallot.moved_now
+#print axioms CoreJointBallot.moved_next
+#print axioms CoreJointBallot.split_worth
+#print axioms CoreJointBallot.invest_worth
+#print axioms CoreJointBallot.dsum_until
+#print axioms CoreJointBallot.both_line
+#print axioms CoreJointBallot.OneWay
+#print axioms CoreJointBallot.Agrees
+#print axioms CoreJointBallot.agrees_one
+#print axioms CoreJointBallot.agree_survives
+#print axioms CoreJointBallot.gain_small
+#print axioms CoreJointBallot.room
+#print axioms CoreJointBallot.sp_eq
+#print axioms CoreJointBallot.inc_deriv
+#print axioms CoreJointBallot.package_small
+#print axioms CoreJointBallot.both_split
+#print axioms CoreJointBallot.both_inv
+#print axioms CoreJointBallot.slopes_of_votes
+#print axioms CoreJointBallot.worth
+#print axioms CoreJointBallot.lean
+#print axioms CoreJointBallot.mu_pos'
+#print axioms CoreJointBallot.out_pos
+#print axioms CoreJointBallot.inside
+#print axioms CoreJointBallot.package_gains
+#print axioms CoreJointBallot.package_carries
+#print axioms CoreJointBallot.no_package
+#print axioms CoreJointBallot.no_loans
+#print axioms CoreJointBallot.gains_core
+#print axioms CoreJointBallot.moves_core
+#print axioms CoreJointBallot.cap_pos'
+#print axioms CoreJointBallot.core_survives
+#print axioms CoreJointBallot.alike_survive
+#print axioms CoreJointBallot.no_levy_survives
+#print axioms CoreJointBallot.same
+#print axioms CoreJointBallot.steady
+#print axioms CoreJointBallot.steady_hyp
+#print axioms CoreJointBallot.steady_worth
+#print axioms CoreJointBallot.votes_from_slopes
+#print axioms CoreJointBallot.outB
+#print axioms CoreJointBallot.boxP
+#print axioms CoreJointBallot.boxD
+#print axioms CoreJointBallot.boxW
+#print axioms CoreJointBallot.outB_pos
+#print axioms CoreJointBallot.box_num
+#print axioms CoreJointBallot.boxP_regular
+#print axioms CoreJointBallot.boxP_lt
+#print axioms CoreJointBallot.box_uc
+#print axioms CoreJointBallot.box_base
+#print axioms CoreJointBallot.box_ok
+#print axioms CoreJointBallot.box_bs
+#print axioms CoreJointBallot.box_out
+#print axioms CoreJointBallot.topB
+#print axioms CoreJointBallot.topB_big
+#print axioms CoreJointBallot.boxZ
+#print axioms CoreJointBallot.boxA
+#print axioms CoreJointBallot.box_facts
+#print axioms CoreJointBallot.box_groups
+#print axioms CoreJointBallot.ownB
+#print axioms CoreJointBallot.workB
+#print axioms CoreJointBallot.box_sides
+#print axioms CoreJointBallot.box_votes
+#print axioms CoreJointBallot.package_NEGATIVE
+#print axioms CoreJointBallot.evenB
+#print axioms CoreJointBallot.package_proof
