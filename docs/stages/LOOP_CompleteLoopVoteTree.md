@@ -41,7 +41,7 @@ is open, so any further use has to prove what its cost of work is.
 
 The compute rent pays first. `topUp` in `VData` is a part of claims' other earnings that may be added, below one. It is
 zero unless an economy says otherwise, and then the rent alone pays, as before. Claims always get something out of
-output. The files with chosen hours leave it at zero.
+output. The files with chosen hours have their own rule for investment and do not read `topUp`. `CoreInvestMore` says what `topUp` changes.
 
 ## Gaps
 

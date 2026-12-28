@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2094,
-  "audited_endpoints": 22922,
+  "module_count": 2095,
+  "audited_endpoints": 22942,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43038,7 +43038,7 @@
       "stage": "LOOP",
       "title": "CompleteLoopVoteTree",
       "source": "formal/CompleteLoopVoteTree.lean",
-      "source_sha256": "e91fcd6e82c5eda46f5912ce62e9f19ca0bf7d392ceabf5531497c089c2d5ce5",
+      "source_sha256": "d796c84707314d03bb353500e98aed29d1d1be1c0753fea670327d0f1a632426",
       "audit_log": "evidence/axioms/CompleteLoopVoteTree.txt",
       "audit_log_sha256": "c868452eb565082ce45033a5dfc51c23c7798e9b789e0596f54843b21bf5c48a",
       "audited_declarations": [
@@ -46850,6 +46850,36 @@
         "CoreAboveStays.allD_base",
         "CoreAboveStays.allD_classes",
         "CoreAboveStays.all_work_witness"
+      ]
+    },
+    "CoreInvestMore": {
+      "stage": "CORE",
+      "title": "Compute paid for from more than its own rent",
+      "source": "formal/CoreInvestMore.lean",
+      "source_sha256": "fb80bc57953055cee7974bf7793d6270531fd43400b12cc4362593dfe10c02c0",
+      "audit_log": "evidence/axioms/CoreInvestMore.txt",
+      "audit_log_sha256": "d81bf4bfe7e17e2e503f818afe3c0f535c7080332ba15a695dc336b945be7340",
+      "audited_declarations": [
+        "CoreInvestMore.more_base",
+        "CoreInvestMore.more_ok",
+        "CoreInvestMore.room_loop",
+        "CoreInvestMore.same_i",
+        "CoreInvestMore.same_nums",
+        "CoreInvestMore.same_moves",
+        "CoreInvestMore.old_cap_test",
+        "CoreInvestMore.newD_base",
+        "CoreInvestMore.newW_ok",
+        "CoreInvestMore.f_big",
+        "CoreInvestMore.f_twins",
+        "CoreInvestMore.f_more",
+        "CoreInvestMore.rent_only_NEGATIVE",
+        "CoreInvestMore.best_same",
+        "CoreInvestMore.dryD_base",
+        "CoreInvestMore.dry_ok",
+        "CoreInvestMore.d_euler",
+        "CoreInvestMore.d_push",
+        "CoreInvestMore.no_free",
+        "CoreInvestMore.no_limit_NEGATIVE"
       ]
     }
   },
