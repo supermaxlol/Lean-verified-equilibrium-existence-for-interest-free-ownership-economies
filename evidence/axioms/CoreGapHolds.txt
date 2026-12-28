@@ -1,0 +1,8 @@
+'CoreGapHolds.less_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreGapHolds.node_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreGapHolds.firm_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreGapHolds.firm_no_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreGapHolds.firm_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreGapHolds.firm_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreGapHolds.rest_firm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreGapHolds.gap_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
