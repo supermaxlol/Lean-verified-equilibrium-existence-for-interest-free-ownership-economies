@@ -63,8 +63,8 @@ thing granted can't be sold. `right_floor` is arithmetic on the income of one no
 - The part of the levy that falls on wages falls on the grant too.
 - `grant_eaten_NEGATIVE` needs a certain future, open financing and equal curvature. With real risk
   the less patient household may save against it: OPEN.
-- For `lock_floor` no equilibrium is given. With a lock people carry claims that they did not
-  choose, and capital is more than the claims they chose. That economy is OPEN.
+- For `lock_floor` no equilibrium is given here. `CompleteLoopLock` has one in which a small fixed part of
+  each grant is locked for good. A lock on the whole grant is OPEN.
 - The grant is a given number here. Nobody votes on it.
 -/
 
