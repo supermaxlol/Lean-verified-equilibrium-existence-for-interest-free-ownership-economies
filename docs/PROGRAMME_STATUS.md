@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,090 modules and 22,882 audited declarations. Capstones
+manifest holds 2,097 modules and 23,035 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -25,8 +25,9 @@ Added in v2.37:
   history and at most `N` jumps last along each (`CompleteLoopRepairLasting.lasting_no_last_date`).
 - Owners who never work in the vote that changes hours, when they start with some claims and are
   impatient enough (`CompleteLoopHoursVoteJoin.hours_loop`, `owner_loop`).
-- The long-run share of households that work, for a certain future only
-  (`CompleteLoopLongShareWorkers`). With real risk it is **OPEN**.
+- The long-run share of households that work, for a certain future
+  (`CompleteLoopLongShareWorkers`). With real risk a less patient one comes back to holding nothing too
+  (`CompleteLoopRiskRunsOut`, on main after v2.37). How much it holds in between is **OPEN**.
 - One outcome or many (`CompleteLoopOutcomes`): when neither side carries the vote, one economy has an
   equilibrium for every split of the levy between claims and wages, though people differ. When compute
   is short, one path of compute gives one outcome, if households start in proportion and financing
@@ -115,7 +116,7 @@ last date. One of them joins named stocks, growth and families. The rest stand a
 - **A lot on the split** (`CompleteLoopLot`): under unanimity, a draw made once before the first date can pick the
   split of the levy, with the same bounds for every draw.
 
-Which starts last, what counts as good backing, and one link to two other repositories, also after v2.37. Seventeen files read from the core. One more is a word for word copy from
+Which starts last, what counts as good backing, and one link to two other repositories, also after v2.37. Eighteen files read from the core. One more is a word for word copy from
 the formula repository, and 138 of the audited declarations on main are its own, small examples among them.
 
 - **Which starts can last** (`CoreStartsThatLast.lasts_iff`): an exact test on the first claims, capital, compute capacity, money and costs. From a
@@ -146,6 +147,10 @@ the formula repository, and 138 of the audited declarations on main are its own,
   (`CoreClaimsPrice.save_eq`). It costs more than one where little capital meets shut financing (`dear_when_shut`), with an owner and a worker at yearly numbers and a very poor start. It
   can't cost one everywhere when first capital is large and some owner is not too patient (`price_one_NEGATIVE`). When financing is always open, a price of one everywhere
   gives the core back (`core_is_one`). By how much prices leave one, one outcome, and votes that count their effect on prices are **OPEN**.
+- **Compute paid for from more than its own rent** (`CoreInvestMore.room_loop`): in the core new compute is paid from the rent it earns. Now a part of what
+  claims earn, below one, may be added. There is still an equilibrium with votes and no last date. `old_cap_test` says exactly when an old equilibrium stays one.
+  `rent_only_NEGATIVE` is a yearly example in which the old limit holds a majority of workers back. `no_limit_NEGATIVE` has two dates: if a majority may charge
+  the owners any amount, there may be no equilibrium. Who sets the part is **OPEN**.
 - **One outcome when compute is short and financing is shut** (`CoreShortAndShut.one_outcome_short_shut`): people in proportion, one split of the levy and one
   path of compute. Compute may be short and financing may shut, a bounded number of times in a row. Two outcomes in one band of capital are then the
   same. In the yearly example short and shut meet at the first node only. The vote need not settle the path of compute (next point).
@@ -165,7 +170,7 @@ the formula repository, and 138 of the audited declarations on main are its own,
   carried by owners who never work, every promise that puts more than the least on claims is overturned as soon as they vote on it again.
   A later vote changes one date and takes later returns as given.
 
-Rules that people choose, and who ends up owning, also after v2.37. Thirty files
+Rules that people choose, and who ends up owning, also after v2.37. Thirty-four files
 read from the core with no last date. Each has its limits in its header.
 
 - **The voting rule** (`CompleteLoopConstitution.charter_stands`): people make one choice, once, before the first
@@ -182,11 +187,19 @@ read from the core with no last date. Each has its limits in its header.
   size of the levy and the reserve can be voted on. Voters who look at one date only always cut the reserve.
 - **An equal grant** (`CompleteLoopGrant`): the loop runs when everyone foresees the grant. It puts a floor
   under what people use, and none under what they own if it may be sold.
+- **A part of the grant that can't be sold** (`CompleteLoopLock.locked_grant`): out of each date's grant everybody has to keep a small fixed amount of claims for
+  good. There is an equilibrium with shocks, votes and no last date that everybody foresees, and nobody's part of all claims falls below a floor again. The
+  grant pays for it. At given returns the lock never makes a household better off, and the less patient come back to exactly what is locked. In the
+  yearly example about one part in eighty of a first grant is locked, and the floor is one part in 100,000 of all claims. A lock of the whole grant is **OPEN**.
 - **An honest reader** (`CompleteLoopHonestReader`): nobody is assumed honest. No hand can buy a wrong reading that agrees
   when what readers can expect to lose is more than what the hand can take.
 - **Who keeps what** (`CompleteLoopWhoKeeps`, `CompleteLoopLongShareRisk`): with equal patience two owners who never work keep
-  the ratio of their claims after every history. A less patient one loses its part of all claims, with real risk too. For
-  households with wages and real risk it is **OPEN**.
+  the ratio of their claims after every history. A less patient one loses its part of all claims, with real risk too.
+- **The less patient worker and risk** (`CompleteLoopRiskRunsOut`): saving against risky wages doesn't save a less patient worker's claims. With
+  financing open, after every history some future of at most `N` dates brings it back to holding none, with votes, levies, a grant that may be sold and
+  any curvature. With small loans it comes back to owing all it may, and with a locked part of the grant to exactly what is locked. The chance to stay
+  away from that for `q N` dates is at most `(1 - ε^N)^q`, where `ε` is the least chance of a shock. With equal patience it is false. How much it holds
+  in between is **OPEN**.
 - **A start out of order** (`CompleteLoopOutOfOrder`): with shocks that take no money and raise no cost, an exact
   test of which starts survive a cap on the levy. When one office holds every power the charter has to change first.
 - **Debts that are too large** (`CompleteLoopDebtOverhang`): such debts leave no equilibrium, and the same start with
@@ -223,7 +236,16 @@ read from the core with no last date. Each has its limits in its header.
   and workers who start with nothing and are much less patient. Under votes by claims the levy falls on work at every node, in every outcome. Under votes by heads it falls on claims, when workers are more
   than half of the heads. Neither rule is ever voted out (`CoreRuleKeepsItself`). People, technology, shocks and first claims are the same. The charter changes who bears the levy and what people eat.
   It does **not** change who owns: the workers own nothing under either, because they are impatient. When owners are most of the heads too, the charter decides nothing (`owners_most_heads_NEGATIVE`).
-  Voters take prices and capital as given. The workers' patience in the yearly example is some number above zero, and may be far below any yearly number. Workers who save and owners who work are **OPEN**.
+  Voters take prices and capital as given. The workers' patience in the yearly example is some number above zero, and may be far below any yearly number. Workers who save and owners who work are in the next entry.
+- **When everybody works and saves** (`CoreAboveStays.first_charter_working`, **PARTIAL**): two classes with one patience. The upper class starts with more claims for each unit of work, does at least half of the
+  work, and is less than half of the heads. In every outcome that keeps the accounts it holds more than its part of the work at every node, with shocks and shut financing. Votes by claims leave the levy on
+  work at every node. Votes by heads put it on claims. A yearly example has 60% of the work and 90% of the first claims in one household. These are votes on the split at each node. Whether the group also
+  keeps the voting *rule* is a stronger question, and with only a little more than its part of the work it does **not** (`CoreSellFirst.replan_NEGATIVE`): its members gain by selling some claims before the
+  levy falls on claims. How far above is enough is **OPEN**. The vote on new compute is not looked at, and how much each class owns under the two charters is not compared.
+- **A clause that wealth can't close** (`CoreOpenClause.clause_open`): a clause on changing the rule that counts heads, or anything else that claims don't move, stays open to every group above its quota. A
+  clause by claims is open to nobody but all together. No clause is open to two groups with no member in common (`no_neutral_clause_NEGATIVE`). That people obey the clause is assumed.
+- **A lock is not a law of rising concentration** (`CoreShareFormula.share_formula`): with one patience, no risk and claims for all, everybody's part of all claims moves away from or back to its part of the
+  work by one common factor. A larger owner who alone holds the rule for ever can leave the smaller one's part exactly where it was (`share_still_NEGATIVE`).
 
 ## Where we stood before the core (stages up to 1784)
 
@@ -289,7 +311,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,090 Lean modules and 22,882 audited results, each resting
+- **Scale.** Main has 2,097 Lean modules and 23,035 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always

@@ -43,7 +43,7 @@ Labour, the limits of the ballot and the voting rule may differ from node to nod
 The compute rent pays first. `topUp` in `VData` is a part of claims' other earnings that may be added, below one. It is
 zero unless an economy says otherwise, and then the rent alone pays, as before. The part counts the whole levy as if it fell on
 claims, so no vote on the split moves it. Whatever is built, claims still get something out of output (`pay_low`).
-The files with chosen hours leave it at zero.
+The files with chosen hours have their own rule for investment and do not read `topUp`. `CoreInvestMore` says what `topUp` changes.
 
 ## The cost of work
 
