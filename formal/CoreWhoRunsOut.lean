@@ -3545,6 +3545,563 @@ theorem aggregate_euler_NEGATIVE :
     rw [key] at hlt
     exact lt_irrefl _ hlt
 
+/-- **One side saved at least rightly at the margin.** The fields of
+`Side`, with the margin equation weakened to the inequality every
+household satisfies, `euler_ge`: what the next dates are worth at
+the margin is at most what this date is worth. This is a hypothesis
+shape, not an outcome: nothing here is paid for by an economy.
+PAID: nothing. CANCELS: nothing. NOWHERE: every field, until a
+caller derives it from an outcome, as `tail_side` derives `Side`
+for a sole saver. -/
+structure SideGe {S : Type*} (σ β fl top d : ℝ) (k : ℕ)
+    (row : IHist S → ℕ) (shut : IHist S → Prop)
+    (p A B C q r : IHist S → ℝ) : Prop where
+  next : ∀ n s, A (ich n s) = B n
+  eat : ∀ n, fl ≤ C n ∧ C n ≤ top
+  price : ∀ n, 1 ≤ q n
+  pay : ∀ n, 0 < r n
+  euler_ge : ∀ n, β * ∑ s, p (ich n s)
+      * (C (ich n s) ^ (-σ) * (r (ich n s) + d * q (ich n s)))
+    ≤ p n * (C n ^ (-σ) * q n)
+  full : ∀ n, q n ≠ 1 → shut n ∧ B n = d * A n
+  keep : ∀ n, shut n → B n ≤ d * A n
+
+/-- **One side saved at most rightly at the margin.** The fields of
+`Side`, with the margin equation weakened the other way,
+`euler_le`. No household gives this on its own: a holder gives the
+equation, which gives both weakenings, and a non-holder gives only
+`SideGe`. So this shape is exactly the price the larger side has
+to pay in `eat_le_ge_le` below, and
+`euler_ge_only_NEGATIVE` shows that price cannot be dropped.
+PAID: nothing. CANCELS: nothing. NOWHERE: every field, until a
+caller derives it, for a holder from the margin equation. -/
+structure SideLe {S : Type*} (σ β fl top d : ℝ) (k : ℕ)
+    (row : IHist S → ℕ) (shut : IHist S → Prop)
+    (p A B C q r : IHist S → ℝ) : Prop where
+  next : ∀ n s, A (ich n s) = B n
+  eat : ∀ n, fl ≤ C n ∧ C n ≤ top
+  price : ∀ n, 1 ≤ q n
+  pay : ∀ n, 0 < r n
+  euler_le : ∀ n, p n * (C n ^ (-σ) * q n)
+    ≤ β * ∑ s, p (ich n s)
+      * (C (ich n s) ^ (-σ) * (r (ich n s) + d * q (ich n s)))
+  full : ∀ n, q n ≠ 1 → shut n ∧ B n = d * A n
+  keep : ∀ n, shut n → B n ≤ d * A n
+
+/-- **A side is a `SideGe` (PROVED).** The equation gives the
+inequality. Composition, not a new margin claim. -/
+theorem sideGe_of_side {S : Type*} {σ β fl top d : ℝ} {kk : ℕ}
+    {row : IHist S → ℕ} {shut : IHist S → Prop}
+    {p A B C q r : IHist S → ℝ}
+    (h : Side σ β fl top d kk row shut p A B C q r) :
+    SideGe σ β fl top d kk row shut p A B C q r :=
+  ⟨h.next, h.eat, h.price, h.pay, fun n => (h.euler n).ge,
+    h.full, h.keep⟩
+
+/-- **A side is a `SideLe` (PROVED).** The equation gives the
+inequality the other way too. Composition, not a new margin
+claim: a non-holder does not give this, only a holder, through
+the equation, does. -/
+theorem sideLe_of_side {S : Type*} {σ β fl top d : ℝ} {kk : ℕ}
+    {row : IHist S → ℕ} {shut : IHist S → Prop}
+    {p A B C q r : IHist S → ℝ}
+    (h : Side σ β fl top d kk row shut p A B C q r) :
+    SideLe σ β fl top d kk row shut p A B C q r :=
+  ⟨h.next, h.eat, h.price, h.pay, fun n => (h.euler n).le,
+    h.full, h.keep⟩
+
+/-- **Whoever holds more eats more, with the margin equation
+weakened asymmetrically (PROVED).** `CoreOneWhenUnlike.eat_le`
+with the smaller side's equation weakened to `euler_ge`, the
+inequality every household satisfies, and the larger side's
+weakened only to `euler_le`, which a holder gives through its
+equation. That direction is the sound one: in the one step of
+`CoreForgetsStart.order_abs`, some next node keeps the worth
+ratio, because the larger side's worth at this date is at most
+its next dates' worth (`euler_le`) and the smaller side's next
+dates' worth is at most its worth here (`euler_ge`); the rest of
+that argument, the gap in claims carried on, the return falling
+by `1 + κg * gap`, the floor and the top, is unchanged, and is
+read here on the `SideGe`/`SideLe`/`Gap` fields exactly as
+`eat_le` reads them on `Side`/`Gap`. Weakening the larger side
+to `euler_ge` instead is false: `euler_ge_only_NEGATIVE`, where
+the smaller side even meets the equation. So ordering propagates
+from a non-holder on the smaller side to a holder on the larger
+side, and not the other way round. This is the eating order
+only: `next_le`, `worth_le` and `one_path` are not upgraded
+here, and whether they hold under this weakening is not claimed.
+PAID: the `Gap` fields and both margin inequalities are
+hypotheses of this abstract statement, paid by nobody here; a
+caller in an outcome must pay them as `tail_gap` and
+`tail_side` pay theirs. CANCELS: the patience and the weights
+`p` in the one step. NOWHERE: `SideGe`, `SideLe` and `Gap`
+themselves; no outcome, and no two outcomes, are claimed. -/
+theorem eat_le_ge_le {S : Type*} [Fintype S] [Nonempty S]
+    {σ β fl top d κg : ℝ} {kk : ℕ}
+    {row : IHist S → ℕ} {shut : IHist S → Prop}
+    {p A B C q r A' B' C' q' r' : IHist S → ℝ}
+    (hσ : 0 < σ) (hβ : 0 < β) (hd : 0 < d) (hd1 : d ≤ 1)
+    (hκ : 0 < κg) (hfl : 0 < fl) (hrow : ∀ n, row n ≤ kk)
+    (hrs : ∀ n s, shut (ich n s) → row (ich n s) = row n + 1)
+    (hp : ∀ n, 0 < p n)
+    (h : SideGe σ β fl top d kk row shut p A B C q r)
+    (h' : SideLe σ β fl top d kk row shut p A' B' C' q' r')
+    (g : Gap κg d A B C r A' B' C' r')
+    {n : IHist S} (hA : A n ≤ A' n) : C n ≤ C' n := by
+  -- the fields of the two sides and the gap, in the shape
+  -- `CoreForgetsStart.order_abs` reads them, as in `eat_le`
+  have hopen : ∀ m, ¬ shut m → q m = 1 ∧ q' m = 1 :=
+    fun m hm => ⟨by by_contra h2; exact hm (h.full m h2).1,
+      by by_contra h2; exact hm (h'.full m h2).1⟩
+  have hT : ∀ m s, A m ≤ A' m → A (ich m s) + (C m - C' m)
+      ≤ A' (ich m s) := fun m s hAm => by
+    rw [h.next, h'.next]
+    have h1 := g.more m hAm
+    have h2 := mul_nonneg hd.le (sub_nonneg.2 hAm)
+    linarith
+  have hb : ∀ m, q m ≠ 1 → A m ≤ A' m → C m ≤ C' m :=
+    fun m h1 hAm => by
+      obtain ⟨h2, h3⟩ := h.full m h1
+      have h4 := g.more m hAm
+      have h5 := h'.keep m h2
+      have h6 : d * A m ≤ d * A' m :=
+        mul_le_mul_of_nonneg_left hAm hd.le
+      linarith
+  have hb' : ∀ m s, q' m ≠ 1 → A m ≤ A' m →
+      A (ich m s) + d * (A' m - A m) ≤ A' (ich m s) :=
+    fun m s h1 hAm => by
+      obtain ⟨h2, h3⟩ := h'.full m h1
+      rw [h.next, h'.next, h3]
+      have h4 := h.keep m h2
+      have h6 : d * A m ≤ d * A' m :=
+        mul_le_mul_of_nonneg_left hAm hd.le
+      linarith
+  have hg1 : ∀ m, A m ≤ A' m →
+      (1 + κg * (A' m - A m)) * r' m ≤ r m :=
+    fun m hAm => (g.less m hAm).1
+  have hg2 : ∀ m, A m ≤ A' m →
+      (1 + κg * (A' m - A m)) * (r' m + d) ≤ r m + d :=
+    fun m hAm => (g.less m hAm).2
+  by_contra hlt
+  push Not at hlt
+  have hCp : ∀ m, 0 < C' m := fun m => hfl.trans_le (h'.eat m).1
+  have hC : ∀ m, 0 < C m := fun m => hfl.trans_le (h.eat m).1
+  have u1 : ∀ m, 0 < C m ^ (-σ) :=
+    fun m => Real.rpow_pos_of_pos (hC m) _
+  have u2 : ∀ m, 0 < C' m ^ (-σ) :=
+    fun m => Real.rpow_pos_of_pos (hCp m) _
+  set h0 := C n / C' n with hh0
+  have hh1 : 1 < h0 := (one_lt_div (hCp n)).2 hlt
+  set Q0 := h0 ^ σ with hQ0
+  have hQ1 : 1 < Q0 := Real.one_lt_rpow hh1 hσ
+  have ahead : ∀ {m : IHist S} {Q : ℝ}, Q0 ≤ Q →
+      Q * C m ^ (-σ) ≤ C' m ^ (-σ) → h0 * C' m ≤ C m :=
+    fun {m Q} h1 h2 => by
+      by_contra hno
+      push Not at hno
+      have h3 := Real.rpow_lt_rpow_of_neg (hC m) hno
+        (by linarith : -σ < 0)
+      rw [Real.mul_rpow (by linarith) (hCp m).le] at h3
+      have h4 : Q0 * h0 ^ (-σ) = 1 := by
+        rw [hQ0, ← Real.rpow_add (by linarith), add_neg_cancel,
+          Real.rpow_zero]
+      have h5 := mul_lt_mul_of_pos_left h3 (by linarith : 0 < Q0)
+      rw [← mul_assoc, h4, one_mul] at h5
+      have h6 := mul_le_mul_of_nonneg_right h1 (u1 m).le
+      linarith
+  set γ := (h0 - 1) * fl with hγ
+  have hγ0 : 0 < γ := mul_pos (by linarith) hfl
+  have far : ∀ {m : IHist S}, h0 * C' m ≤ C m → A m ≤ A' m →
+      ∀ s, A (ich m s) + γ ≤ A' (ich m s) := fun {m} h1 h2 s => by
+    have h3 := hT m s h2
+    have h4 := mul_le_mul_of_nonneg_left (h'.eat m).1
+      (by linarith : 0 ≤ h0 - 1)
+    linarith
+  let Good : IHist S → ℝ → Prop := fun m Q => A m ≤ A' m
+    ∧ Q * (C m ^ (-σ) * q m) ≤ C' m ^ (-σ) * q' m
+    ∧ ∀ s, A (ich m s) + d ^ row m * γ ≤ A' (ich m s)
+  have hdpow : ∀ i : ℕ, 0 < d ^ i ∧ d ^ i ≤ 1 :=
+    fun i => ⟨pow_pos hd i, pow_le_one₀ hd.le hd1⟩
+  set gg := d ^ kk * γ with hgg
+  have hg0 : 0 < gg := mul_pos (hdpow kk).1 hγ0
+  set G := 1 + κg * gg with hG
+  have hG1 : 1 < G := by linarith [mul_pos hκ hg0]
+  have start : Good n Q0 := by
+    refine ⟨hA, ?_, fun s => ?_⟩
+    · have h1 : q n = 1 := by
+        by_contra h2; exact absurd (hb n h2 hA) (not_le.2 hlt)
+      have h2 : Q0 * C n ^ (-σ) = C' n ^ (-σ) := by
+        rw [show C n = h0 * C' n
+            from (div_mul_cancel₀ _ (hCp n).ne').symm,
+          Real.mul_rpow (by linarith) (hCp n).le, hQ0,
+          ← mul_assoc, ← Real.rpow_add (by linarith),
+          add_neg_cancel, Real.rpow_zero, one_mul]
+      rw [h1, mul_one, h2]
+      exact le_mul_of_one_le_right (u2 n).le (h'.price n)
+    · have h1 := far (m := n)
+        (by rw [hh0, div_mul_cancel₀ _ (hCp n).ne']) hA s
+      have h2 := mul_le_mul_of_nonneg_right (hdpow (row n)).2 hγ0.le
+      linarith
+  have step : ∀ {m : IHist S} {Q : ℝ}, Q0 ≤ Q → Good m Q →
+      ∃ s, Good (ich m s) Q
+        ∧ (¬ shut (ich m s) → Good (ich m s) (Q * G)) := by
+    intro m Q hQ ⟨i1, i2, i3⟩
+    have hQp : 0 < Q := by linarith
+    -- some next node where the worth of claims is as far apart.
+    -- This is the one step where the direction matters: the
+    -- larger side's `euler_le` and the smaller side's
+    -- `euler_ge` are exactly what the step reads.
+    obtain ⟨s, hs⟩ : ∃ s, Q * (C (ich m s) ^ (-σ)
+          * (r (ich m s) + d * q (ich m s)))
+        ≤ C' (ich m s) ^ (-σ) * (r' (ich m s) + d * q' (ich m s)) := by
+      by_contra hno
+      push Not at hno
+      have h1 := sum_lt_sum_of_nonempty (univ_nonempty (α := S))
+        fun s _ => mul_lt_mul_of_pos_left (hno s)
+          (mul_pos hβ (hp (ich m s)))
+      have e1 : p m * (C' m ^ (-σ) * q' m)
+          ≤ ∑ s, β * p (ich m s) * (C' (ich m s) ^ (-σ)
+            * (r' (ich m s) + d * q' (ich m s))) := by
+        calc p m * (C' m ^ (-σ) * q' m)
+            ≤ β * ∑ s, p (ich m s) * (C' (ich m s) ^ (-σ)
+              * (r' (ich m s) + d * q' (ich m s))) :=
+            h'.euler_le m
+          _ = ∑ s, β * p (ich m s) * (C' (ich m s) ^ (-σ)
+              * (r' (ich m s) + d * q' (ich m s))) := by
+            rw [mul_sum]
+            exact sum_congr rfl fun s _ => by ring
+      have e2 : (∑ s, β * p (ich m s) * (Q * (C (ich m s) ^ (-σ)
+            * (r (ich m s) + d * q (ich m s)))))
+          ≤ p m * (Q * (C m ^ (-σ) * q m)) := by
+        have hsum : (∑ s, β * p (ich m s) * (Q * (C (ich m s) ^ (-σ)
+              * (r (ich m s) + d * q (ich m s)))))
+            = Q * (β * ∑ s, p (ich m s) * (C (ich m s) ^ (-σ)
+              * (r (ich m s) + d * q (ich m s)))) := by
+          rw [mul_sum, mul_sum]
+          exact sum_congr rfl fun s _ => by ring
+        calc (∑ s, β * p (ich m s) * (Q * (C (ich m s) ^ (-σ)
+              * (r (ich m s) + d * q (ich m s)))))
+            = Q * (β * ∑ s, p (ich m s) * (C (ich m s) ^ (-σ)
+              * (r (ich m s) + d * q (ich m s)))) := hsum
+          _ ≤ Q * (p m * (C m ^ (-σ) * q m)) :=
+            mul_le_mul_of_nonneg_left (h.euler_ge m) hQp.le
+          _ = p m * (Q * (C m ^ (-σ) * q m)) := by ring
+      have hi2 := mul_le_mul_of_nonneg_left i2 (hp m).le
+      linarith
+    set t := ich m s with ht
+    have hgap : gg ≤ A' t - A t := by
+      have h1 := i3 s
+      have h2 : d ^ kk * γ ≤ d ^ row m * γ :=
+        mul_le_mul_of_nonneg_right
+          (pow_le_pow_of_le_one hd.le hd1 (hrow m)) hγ0.le
+      linarith
+    have hAt : A t ≤ A' t := by linarith
+    have hfac : G ≤ 1 + κg * (A' t - A t) := by
+      have h1 := mul_le_mul_of_nonneg_left hgap hκ.le
+      linarith
+    have hx : Q * (C t ^ (-σ) * q t) ≤ C' t ^ (-σ) * q' t := by
+      by_contra hno
+      push Not at hno
+      have h1 : Q * (C t ^ (-σ) * r t) < C' t ^ (-σ) * r' t := by
+        have h2 := mul_lt_mul_of_pos_left hno hd
+        linarith
+      have h2 : r' t ≤ r t := by
+        have h3 := hg1 t hAt
+        have h4 := mul_nonneg
+          (mul_nonneg hκ.le (sub_nonneg.2 hAt)) (h'.pay t).le
+        linarith
+      have h3 : Q * C t ^ (-σ) < C' t ^ (-σ) := by
+        have h4 := mul_le_mul_of_nonneg_left h2
+          (mul_pos hQp (u1 t)).le
+        exact lt_of_mul_lt_mul_right (by linarith) (h'.pay t).le
+      have h5 := ahead hQ h3.le
+      have h6 : C' t < C t := by
+        have h7 := mul_lt_mul_of_pos_right hh1 (hCp t)
+        linarith
+      have h7 : q t = 1 := by
+        by_contra h8; exact absurd (hb t h8 hAt) (not_le.2 h6)
+      rw [h7, mul_one] at hno
+      have h8 := le_mul_of_one_le_right (u2 t).le (h'.price t)
+      linarith
+    have hsep : ∀ s', A (ich t s') + d ^ row t * γ
+        ≤ A' (ich t s') := fun s' => by
+      by_cases h1 : q' t = 1
+      · rw [h1, mul_one] at hx
+        have h2 : Q * C t ^ (-σ) ≤ C' t ^ (-σ) :=
+          (mul_le_mul_of_nonneg_left
+            (le_mul_of_one_le_right (u1 t).le (h.price t))
+            hQp.le).trans hx
+        have h3 := far (ahead hQ h2) hAt s'
+        have h4 := mul_le_mul_of_nonneg_right
+          (hdpow (row t)).2 hγ0.le
+        linarith
+      · have h2 : shut t := by
+          by_contra h3; exact h1 (hopen t h3).2
+        have h3 := hb' t s' h1 hAt
+        have h4 := mul_le_mul_of_nonneg_left
+          (show d ^ row m * γ ≤ A' t - A t by linarith [i3 s]) hd.le
+        have h5 : d ^ row t * γ = d * (d ^ row m * γ) := by
+          rw [ht, hrs m s h2, pow_succ]; ring
+        linarith
+    refine ⟨s, ⟨hAt, hx, hsep⟩, fun hop => ⟨hAt, ?_, hsep⟩⟩
+    obtain ⟨o1, o2⟩ := hopen t hop
+    rw [o1, o2] at hs ⊢
+    simp only [mul_one] at hs ⊢
+    have h1 := hg2 t hAt
+    have h2 : G * (r' t + d) ≤ r t + d :=
+      (mul_le_mul_of_nonneg_right hfac
+        (by linarith [h'.pay t])).trans h1
+    have h3 := mul_le_mul_of_nonneg_left h2
+      (mul_pos hQp (u1 t)).le
+    refine le_of_mul_le_mul_right ?_
+      (show 0 < r' t + d by linarith [h'.pay t])
+    linarith
+  have reach : ∀ (i : ℕ) {m : IHist S} {Q : ℝ}, Q0 ≤ Q →
+      kk ≤ row m + i → Good m Q →
+      ∃ m', ¬ shut m' ∧ Good m' (Q * G) := by
+    intro i
+    induction i with
+    | zero =>
+      intro m Q hQ hi hm
+      obtain ⟨s, h1, h2⟩ := step hQ hm
+      by_cases h3 : shut (ich m s)
+      · have h4 := hrs m s h3
+        have h5 := hrow (ich m s)
+        omega
+      · exact ⟨_, h3, h2 h3⟩
+    | succ i ih =>
+      intro m Q hQ hi hm
+      obtain ⟨s, h1, h2⟩ := step hQ hm
+      by_cases h3 : shut (ich m s)
+      · exact ih hQ (by have h4 := hrs m s h3; omega) h1
+      · exact ⟨_, h3, h2 h3⟩
+  have key : ∀ t : ℕ, ∃ m, ¬ shut m ∧ Good m (Q0 * G ^ (t + 1)) := by
+    intro t
+    induction t with
+    | zero =>
+      obtain ⟨m, h1, h2⟩ := reach kk le_rfl (by omega) start
+      exact ⟨m, h1, by rwa [zero_add, pow_one]⟩
+    | succ t ih =>
+      obtain ⟨m, h1, h2⟩ := ih
+      obtain ⟨m', h3, h4⟩ := reach kk
+        (le_mul_of_one_le_right (by linarith)
+          (one_le_pow₀ hG1.le)) (by omega) h2
+      exact ⟨m', h3, by rwa [mul_assoc, ← pow_succ] at h4⟩
+  have hlim : Tendsto (fun t : ℕ => Q0 * G ^ (t + 1) * top ^ (-σ))
+      atTop atTop :=
+    (((tendsto_pow_atTop_atTop_of_one_lt hG1).comp
+      (tendsto_add_atTop_nat 1)).const_mul_atTop
+      (by linarith : 0 < Q0)).atTop_mul_const
+      (Real.rpow_pos_of_pos ((hC n).trans_le (h.eat n).2) _)
+  obtain ⟨t, ht⟩ := (hlim.eventually_gt_atTop (fl ^ (-σ))).exists
+  obtain ⟨m, h1, -, h2, -⟩ := key t
+  obtain ⟨o1, o2⟩ := hopen m h1
+  rw [o1, o2, mul_one, mul_one] at h2
+  have h3 : top ^ (-σ) ≤ C m ^ (-σ) :=
+    Real.rpow_le_rpow_of_nonpos (hC m) (h.eat m).2 (by linarith)
+  have h4 : C' m ^ (-σ) ≤ fl ^ (-σ) :=
+    Real.rpow_le_rpow_of_nonpos hfl (h'.eat m).1 (by linarith)
+  have h5 := mul_le_mul_of_nonneg_left h3
+    (mul_nonneg (by linarith : 0 ≤ Q0)
+      (pow_nonneg (by linarith : 0 ≤ G) (t + 1)))
+  linarith
+
+/-- **The asymmetric hypotheses are not empty (witness).** One
+curvature `1`, patience `1 / 2`, wear leaving `1 / 2`, floor `1`,
+top `2`, gap rate `1 / 100`, both sides the same constants:
+claims in and out `1`, eating `1`, price `1`, return beside wear
+`3 / 2`, meeting the margin equation, so `SideGe` on one side
+and `SideLe` on the other, with the `Gap` between them and the
+eating order. Numbers meeting the hypotheses, not an outcome of
+the core. PAID: nothing. CANCELS: nothing. NOWHERE: the
+constants are assumed, which is the point of a witness. -/
+theorem eat_le_ge_le_witness :
+    ∃ A B C q r A' B' C' q' r' : IHist Unit → ℝ,
+      SideGe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A B C q r
+        ∧ SideLe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A' B' C' q' r'
+        ∧ Gap (S := Unit) (1 / 100) (1 / 2) A B C r A' B' C' r'
+        ∧ A (at' 0) ≤ A' (at' 0) ∧ C (at' 0) ≤ C' (at' 0) := by
+  refine ⟨fun _ => 1, fun _ => 1, fun _ => 1, fun _ => 1,
+    fun _ => 3 / 2, fun _ => 1, fun _ => 1, fun _ => 1,
+    fun _ => 1, fun _ => 3 / 2, ?_, ?_, ?_, by norm_num,
+    by norm_num⟩
+  · refine ⟨fun _ _ => rfl, fun _ => by norm_num,
+      fun _ => by norm_num, fun _ => by norm_num, fun _ => ?_,
+      fun _ h1 => by norm_num at h1, fun _ h1 => h1.elim⟩
+    simp [Fintype.sum_unit]
+  · refine ⟨fun _ _ => rfl, fun _ => by norm_num,
+      fun _ => by norm_num, fun _ => by norm_num, fun _ => ?_,
+      fun _ h1 => by norm_num at h1, fun _ h1 => h1.elim⟩
+    simp [Fintype.sum_unit]
+  · exact ⟨fun _ _ => by norm_num,
+      fun _ _ => ⟨by norm_num, by norm_num⟩⟩
+
+/-- **The margin inequality on both sides does not propagate the
+eating order (NEGATIVE, for that weakening).** At the `Side`/`Gap`
+level, with one curvature `1`, patience `1 / 2`, wear leaving
+`1 / 2`, floor `1`, top `2` and gap rate `1 / 100`: the smaller
+side, claims in and out `1`, eating `2`, return beside wear
+`3 / 2`, meets the margin equation itself, so it is a `Side` and
+in particular a `SideGe`. The larger side, claims in and out
+`10`, eating `1`, return beside wear `1 / 2`, meets `euler_ge`
+strictly and does not meet `euler_le`. The `Gap` between them
+holds at every node, claims coming in are ordered `1 ≤ 10`, and
+eating is not ordered: `2` is not at most `1`. So `eat_le` with
+both equations weakened to the inequality every household
+satisfies is false, and the failure is on the larger side alone:
+that side must pay `euler_le`, as a holder does through its
+equation, which is exactly the asymmetry of `eat_le_ge_le`. A
+non-holder on the larger side therefore does not propagate the
+order, and no ordering claim through a comeback, where the
+larger side may not hold, follows from these fields alone.
+These are constant paths meeting the stated fields, not an
+outcome of the core, and no two outcomes are claimed from them.
+PAID: nothing; the `Gap` fields are met by the constants, not
+paid by production, a split or a compute path. CANCELS:
+nothing. NOWHERE: the returns, the eating and the claims are
+assumed constants; that absence is what the example isolates. -/
+theorem euler_ge_only_NEGATIVE :
+    ∃ A B C q r A' B' C' q' r' : IHist Unit → ℝ,
+      Side (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A B C q r
+        ∧ SideGe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A' B' C' q' r'
+        ∧ Gap (S := Unit) (1 / 100) (1 / 2) A B C r A' B' C' r'
+        ∧ A (at' 0) ≤ A' (at' 0) ∧ ¬ C (at' 0) ≤ C' (at' 0)
+        ∧ ¬ SideLe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1)
+          A' B' C' q' r' := by
+  refine ⟨fun _ => 1, fun _ => 1, fun _ => 2, fun _ => 1,
+    fun _ => 3 / 2, fun _ => 10, fun _ => 10, fun _ => 1,
+    fun _ => 1, fun _ => 1 / 2, ?_, ?_, ?_, by norm_num,
+    by norm_num, ?_⟩
+  · refine ⟨fun _ _ => rfl, fun _ => by norm_num,
+      fun _ => by norm_num, fun _ => by norm_num, fun _ => ?_,
+      fun _ h1 => by norm_num at h1, fun _ h1 => h1.elim⟩
+    simp [Fintype.sum_unit, Real.rpow_neg_one]
+  · refine ⟨fun _ _ => rfl, fun _ => by norm_num,
+      fun _ => by norm_num, fun _ => by norm_num, fun _ => ?_,
+      fun _ h1 => by norm_num at h1, fun _ h1 => h1.elim⟩
+    simp [Fintype.sum_unit]
+  · exact ⟨fun _ _ => by norm_num,
+      fun _ _ => ⟨by norm_num, by norm_num⟩⟩
+  · intro hle
+    have h1 := hle.euler_le (at' 0)
+    simp [Fintype.sum_unit] at h1
+    norm_num at h1
+
+/-- **Stays out in both: agree exactly, or a positive gap that
+is summable (PROVED).** The composition of
+`tail_agree_or_gap_positive_close` with `tail_gap_summable`, at
+the same hypotheses: two households of unlike patience, the more
+patient doing some of the work, two outcomes in one band with
+the same split and the same path of compute, the less patient
+out from date `T` on in both. Either capital, both households'
+claims and, after the meeting date, what each eats agree exactly
+from some date on, or the capital gap is nonzero at every date
+from `T` on, the shifted gaps are summable, the gap tends to
+zero along every late date, and it is arbitrarily small at dates
+that never stop coming. The second shape is the whole of what
+is left of the capital agreement, now at its sharpest proved
+form; by `summable_gap_not_exact_NEGATIVE` summability alone
+does not close it, and whether it occurs is OPEN. No two
+outcomes are claimed: this classifies a pair, it does not give
+one. PAID: every quantity is the two outcomes' own, paid as in
+`tail_gap_summable` by `Pair.ret_falls`, `tail_ordered` and sole
+holding against the band. CANCELS: the patience in the eating
+ratio step, there. NOWHERE: nothing new; the staying out in both
+outcomes is a hypothesis, not derived here. -/
+theorem tail_agree_or_gap_positive_summable [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (hk : ∀ n, W.kap n = 1)
+    {i j : I} (h2 : ∀ m, m = i ∨ m = j)
+    (hβ : W.P.β j < W.P.β i) (hℓi : 0 < W.ℓ i)
+    (h : Pair W c z a z' a' m0 M cT) {T : ℕ}
+    (hout : ∀ t, T ≤ t → a j (at' t) = 0)
+    (hout' : ∀ t, T ≤ t → a' j (at' t) = 0) :
+    (∃ S, T ≤ S
+      ∧ (∀ t, S ≤ t → z (at' t) 0 = z' (at' t) 0)
+      ∧ (∀ t, S ≤ t → a i (at' t) = a' i (at' t))
+      ∧ (∀ t, S ≤ t → a j (at' t) = a' j (at' t))
+      ∧ ∀ t, S < t →
+        eatN W c z a i (at' t) = eatN W c z' a' i (at' t)
+        ∧ eatN W c z a j (at' t) = eatN W c z' a' j (at' t))
+    ∨ ((∀ t, T ≤ t → z (at' t) 0 ≠ z' (at' t) 0)
+      ∧ Summable (fun t => |z (at' (T + t)) 0 - z' (at' (T + t)) 0|)
+      ∧ Tendsto (fun t => |z (at' (T + t)) 0 - z' (at' (T + t)) 0|)
+          atTop (𝓝 0)
+      ∧ ∀ ε > 0, ∀ T₀, ∃ t, T₀ ≤ t
+        ∧ |z (at' t) 0 - z' (at' t) 0| < ε) := by
+  rcases tail_agree_or_gap_positive_close G hk h2 hβ hℓi h
+      hout hout' with hagree | ⟨hne, hclose⟩
+  · exact Or.inl hagree
+  · obtain ⟨hsum, htend⟩ :=
+      tail_gap_summable G hk h2 hβ hℓi h hout hout'
+    exact Or.inr ⟨hne, hsum, htend, hclose⟩
+
+/-- **Coming back again and again, at the capital actually
+carried in (PROVED).** The composition of
+`come_back_often_return_bound` with
+`come_back_capital_necessary`: if the less patient, doing some
+of the work, holds claims at dates that never stop coming, then
+after every date there is a comeback date at which it holds
+nothing, holds claims at the next date, eats below its pay
+there, its patience times the return into that date is at most
+its eating ratio there to its curvature, and at that same date
+the own-capital floor binds: patience times the band return
+floor is at most patience times the own floor, output at the
+comeback date over the capital carried out of the out date,
+which is below (highest pay over lowest pay) to its curvature
+and below its own pay ratio into the comeback date to its
+curvature, and the claims it carries out of the comeback date
+are below its pay there. So a comeback again and again needs
+output over capital carried in held down, against the pay
+ratio, again and again, at the outcome's own comeback dates,
+and each jump is paid out of that date's pay alone. Necessary,
+not sufficient: whether capital in the band, tied to output and
+pay across dates, can keep meeting it, and whether a comeback
+outcome in the middle window exists, are OPEN, for the
+cross-date reason in `band_capital_comeback_NEGATIVE`. No
+outcome is constructed here. PAID: the own floor as in
+`ret_ge_own_capital`, undepreciated capital plus capital's kept
+share of output after the levy part goes to the levy receiver;
+the pay bounds by the wage in the band; the jump by that date's
+pay, no claims coming in. CANCELS: nothing. NOWHERE: nothing;
+the comeback shape itself is a hypothesis, not derived. -/
+theorem come_back_often_own_capital [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (h : Out W c z a m0 M cT)
+    (hk : ∀ n, W.kap n = 1) {i j : I} (hβ : W.P.β j < W.P.β i)
+    (hℓj : 0 < W.ℓ j)
+    (hback : ∀ T, ∃ t, T ≤ t ∧ 0 < a j (at' t)) (T : ℕ) :
+    ∃ t, T ≤ t ∧ a j (at' t) = 0 ∧ 0 < a j (at' (t + 1))
+      ∧ eatN W c z a j (at' (t + 1)) < W.y c z j (at' (t + 1))
+      ∧ W.P.β j * W.r c z (at' (t + 1))
+        ≤ (eatN W c z a j (at' (t + 1)) / eatN W c z a j (at' t))
+          ^ W.σ j
+      ∧ W.P.β j * ((1 - W.P.δ)
+          + (W.prod.α - W.thi * lbar) * W.prod.Y cT m0 / M)
+        ≤ W.P.β j * ((1 - W.P.δ)
+          + (W.prod.α - W.thi * lbar)
+              * yN (W.full c) plain z (at' (t + 1)) / z (at' t) 0)
+      ∧ W.P.β j * ((1 - W.P.δ)
+          + (W.prod.α - W.thi * lbar)
+              * yN (W.full c) plain z (at' (t + 1)) / z (at' t) 0)
+        < (W.prod.ω * W.prod.top M
+          / ((W.prod.ω - (1 - W.tlo) * lbar) * W.prod.Y cT m0))
+          ^ W.σ j
+      ∧ W.P.β j * ((1 - W.P.δ)
+          + (W.prod.α - W.thi * lbar)
+              * yN (W.full c) plain z (at' (t + 1)) / z (at' t) 0)
+        < (W.y c z j (at' (t + 1)) / W.y c z j (at' t)) ^ W.σ j
+      ∧ a j (at' (t + 1)) < W.y c z j (at' (t + 1)) := by
+  obtain ⟨t, htT, ht0, ht1, heats, hbound⟩ :=
+    come_back_often_return_bound G h hk hβ hℓj hback T
+  obtain ⟨hband, hown_band, hown_pay, hjump⟩ :=
+    come_back_capital_necessary G h hk hℓj ht0 ht1
+  exact ⟨t, htT, ht0, ht1, heats, hbound, hband, hown_band,
+    hown_pay, hjump⟩
+
 end CoreWhoRunsOut
 
 #print axioms CoreWhoRunsOut.weighted_step_le
@@ -3593,3 +4150,10 @@ end CoreWhoRunsOut
 #print axioms CoreWhoRunsOut.global_gap
 #print axioms CoreWhoRunsOut.global_one_outcome_of_side
 #print axioms CoreWhoRunsOut.aggregate_euler_NEGATIVE
+#print axioms CoreWhoRunsOut.sideGe_of_side
+#print axioms CoreWhoRunsOut.sideLe_of_side
+#print axioms CoreWhoRunsOut.eat_le_ge_le
+#print axioms CoreWhoRunsOut.eat_le_ge_le_witness
+#print axioms CoreWhoRunsOut.euler_ge_only_NEGATIVE
+#print axioms CoreWhoRunsOut.tail_agree_or_gap_positive_summable
+#print axioms CoreWhoRunsOut.come_back_often_own_capital
