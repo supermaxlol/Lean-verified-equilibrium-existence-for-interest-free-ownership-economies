@@ -16,6 +16,7 @@ open Finset Filter Topology
 open CompleteLoopTree CompleteLoopTreeInf CompleteLoopVoteTree CompleteLoopVoteTreeHouse CrraGeneralSigma
   CompleteLoopNodeRange CompleteLoopVoteTreeRange CompleteLoopTreeRange CompleteLoopVoteTreeCut
 open CompleteLoopTreeRangeInfinite (ich ipar_ich)
+open CompleteLoopVoteNode CompleteLoopVoteTreeBounds
 open CompleteLoopBorrowFloor CompleteLoopBorrowTree CompleteLoopBorrowForever
 
 universe u
@@ -39,6 +40,7 @@ omit [Fintype S] in
 theorem par_ne {n m : IHist S} (h : (itree S).par n = some m) : m ≠ n := fun e => by
   have := (itree S).rank_par n m h; rw [e] at this; exact absurd this (Nat.succ_ne_self n.1).symm
 
+omit [Fintype S] in
 /-- **The joint change is the income at the moved plan (PROVED).** At the node itself, what a household gets from its claims and its
 work at the moved plan is what it got before, with `yBoth` in the place of its income. Nothing at the node reads the split when
 investment is worked out, so the two ballots don't disturb each other. -/
@@ -82,6 +84,7 @@ theorem moved_now (hK : ∀ k, 0 < kN (W.full c) plain z k) (n : IHist S) (τ θ
   unfold iN
   ring
 
+omit [Fintype S] in
 /-- **And at the next nodes (PROVED).** There the same holds when what is spent on new compute at those nodes is left out, since their own
 votes set it. -/
 theorem moved_next (hK : ∀ k, 0 < kN (W.full c) plain z k)
@@ -327,7 +330,7 @@ section Small
 /-- **From the margin to a gain (PROVED).** Incomes move along a line of changes that stop after some date. When the change at the start of
 the line is worth something at a household's own marginal utility, every small enough change is a gain for it. It keeps its plan of claims and eats
 the difference. -/
-theorem gain_small (hA : AllocF W sl c z a) (hσ : ∀ j, 1 < W.σ j) (hπ : ∀ j n, 0 < (W.house c).π j n) {j : I} (n : IHist S)
+theorem gain_small (hA : AllocF W sl c z a) (hσ : ∀ j, 1 < W.σ j) {j : I} (n : IHist S)
     {N0 : ℕ} {g : ℝ → IHist S → ℝ} {d : IHist S → ℝ} (h0 : ∀ t k, N0 ≤ k.1 → g t k = 0) (hg0 : ∀ k, g 0 k = 0)
     (hd : ∀ k, HasDerivWithinAt (fun t => g t k) (d k) (Set.Ioi 0) 0)
     (hw : 0 < dsum N0 fun k => mu (W.full c) plain z a j k * d k) :
@@ -385,5 +388,347 @@ theorem gain_small (hA : AllocF W sl c z a) (hσ : ∀ j, 1 < W.σ j) (hπ : ∀
   linarith
 
 end Small
+
+
+/-! ## Packages -/
+
+section Package
+
+variable {lbar M ch m0 : ℝ}
+
+/-- How far investment can be moved at a node: the most that is useful less what the floor asks for. -/
+noncomputable def room (W : VInf S I κ J) (c : ℝ) (z : Plan (IHist S)) (n : IHist S) : ℝ :=
+  topN (W.full c) plain z n - baseN (W.full c) z n
+
+omit [Fintype S] in
+theorem sp_eq (n : IHist S) [Nonempty S] (t : ℝ) : spN (W.full c) plain z n t = baseN (W.full c) z n + t * room W c z n := by
+  unfold spN; exact ite_eq_left (inner_full n)
+
+omit [Fintype S] in
+/-- How a household's income at a next node moves with the share of investment, at the share in force. -/
+theorem inc_deriv [Nonempty S] (hbuild : ∀ n, z n 1 = capOut (W.full c) plain z n)
+    (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hzB : z ∈ ZBox (W.full c) M ch) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M)
+    (n : IHist S) (s : S) (j : I) (hJ : 0 < room W c z n) {v : ℝ} (h1 : 0 < v → z n 3 < 1) (h0 : v < 0 → 0 < z n 3) :
+    HasDerivWithinAt (fun t => incN (W.full c) plain z a j (ich n s) (capTh (W.full c) plain z n (z n 3 + t * v))
+      - incN (W.full c) plain z a j (ich n s) (capTh (W.full c) plain z n (z n 3)))
+      (v * (room W c z n * (mInc (W.full c) plain z a (ich n s) j / W.bc))) (Set.Ioi 0) 0 := by
+  have hr' : ∀ n, Inner (W.full c) n → m0 ≤ z n 0 ∧ z n 0 ≤ M := fun n _ => hband n
+  have hin : Inner (W.full c) n := inner_full n
+  have hp : (W.full c).tr.par (ich n s) = some n := ipar_ich n s
+  set k := ich n s
+  set K := kN (W.full c) plain z k with hKd
+  have hKn : K = z n 0 := by rw [hKd]; unfold kN; rw [hp]; rfl
+  have hK : 0 < K := by rw [hKn]; exact (hfull.ψ_pos n).trans_le (hband n).1
+  have hhold : hold (fun _ => m0) M n (z n 0) = z n 0 := by
+    unfold hold; rw [min_eq_left (hband n).2, max_eq_right (hband n).1]
+  have hte : topN (W.full c) (hold (fun _ => m0) M) z n = topN (W.full c) plain z n := topN_plain hr' hin
+  have hsp := spN_plain (V := W.full c) hr'
+  have hdem : ∀ θ ∈ Set.Icc (0 : ℝ) 1, 0 < capTh (W.full c) plain z n θ ∧ capTh (W.full c) plain z n θ ≤ W.prod.D K := fun θ hθ => by
+    have := capTh_dem hfull hzB hin (by rw [hte]; exact hJ) hθ
+    unfold capTh at this ⊢
+    rw [hsp, hhold, ← hKn] at this
+    exact this
+  set C0 := capTh (W.full c) plain z n (z n 3) with hC0
+  have hC0p := (hdem _ (hzB n).2.2.2).1
+  have hcap : CompleteLoopVoteTree.cap (W.full c) z k = C0 := by
+    unfold CompleteLoopVoteTree.cap; rw [hp]; show z n 1 = _; rw [hbuild n]; unfold capOut; exact ite_eq_left hin
+  have hcth : ∀ t, capTh (W.full c) plain z n (z n 3 + t * v) = C0 + t * (v * room W c z n / W.bc) := fun t => by
+    rw [hC0]; unfold capTh; rw [sp_eq, sp_eq]
+    show _ + _ / W.bc = _ + _ / W.bc + _
+    ring
+  set u := v * room W c z n / W.bc with hu
+  -- the smooth function that income follows where compute is short
+  set H : ℝ → ℝ := fun C => xN (W.full c) plain z a k j * ((W.prod.α - z k 2 * W.lam k) * (W.prod.bs K * C ^ W.prod.g)
+      + (W.prod.γ * (W.prod.bs K * C ^ W.prod.g) - W.prod.uc * C))
+    + W.lab j k * ((W.prod.ω - (1 - z k 2) * W.lam k) * (W.prod.bs K * C ^ W.prod.g)) with hH
+  have hinc : ∀ C, 0 < C → C ≤ W.prod.D K → incN (W.full c) plain z a j k C = H C := fun C hC hD => by
+    unfold incN
+    rw [show (W.full c).prod = W.prod from rfl, ← hKd, show W.prod.rn C K = _ from hfull.mreg.rn_eq hC hK, show min ((W.full c).prod.D K) C = C from min_eq_right hD,
+      show (W.full c).prod.Y C K = W.prod.bs K * C ^ W.prod.g from hfull.mreg.Y_binding hC hK hD,
+      show W.prod.Y C K = W.prod.bs K * C ^ W.prod.g from hfull.mreg.Y_binding hC hK hD]
+    simp only [hH]; rfl
+  have hY : HasDerivAt (fun t : ℝ => W.prod.bs K * (C0 + t * u) ^ W.prod.g)
+      (W.prod.bs K * (u * W.prod.g * C0 ^ (W.prod.g - 1))) 0 := by
+    have e : HasDerivAt (fun t : ℝ => C0 + t * u) u 0 := by
+      simpa using ((hasDerivAt_id (0 : ℝ)).mul_const u).const_add C0
+    have := (e.rpow_const (p := W.prod.g) (Or.inl (by simpa using hC0p.ne'))).const_mul (W.prod.bs K)
+    simpa using this
+  have hL : HasDerivAt (fun t : ℝ => C0 + t * u) u 0 := by
+    simpa using ((hasDerivAt_id (0 : ℝ)).mul_const u).const_add C0
+  have hD : HasDerivAt (fun t => H (C0 + t * u) - H C0) (v * (room W c z n * (mInc (W.full c) plain z a k j / W.bc))) 0 := by
+    have := ((((hY.const_mul (W.prod.α - z k 2 * W.lam k)).add ((hY.const_mul W.prod.γ).sub (hL.const_mul W.prod.uc))).const_mul
+      (xN (W.full c) plain z a k j)).add ((hY.const_mul (W.prod.ω - (1 - z k 2) * W.lam k)).const_mul (W.lab j k))).sub_const (H C0)
+    refine this.congr_deriv ?_
+    unfold mInc mpc
+    rw [hcap, ← hKd, hu]
+    show _ = v * (room W c z n * ((xN (W.full c) plain z a k j * ((W.prod.α - z k 2 * W.lam k) * (W.prod.g * (W.prod.bs K * C0 ^ (W.prod.g - 1)))
+      + (W.prod.γ * (W.prod.g * (W.prod.bs K * C0 ^ (W.prod.g - 1))) - W.prod.uc))
+      + W.lab j k * ((W.prod.ω - (1 - z k 2) * W.lam k) * (W.prod.g * (W.prod.bs K * C0 ^ (W.prod.g - 1))))) / W.bc))
+    ring
+  have hz3 := (hzB n).2.2.2
+  have hev : ∀ᶠ t in 𝓝[>] (0 : ℝ), z n 3 + t * v ∈ Set.Icc (0 : ℝ) 1 := by
+    have hcont : Tendsto (fun t : ℝ => z n 3 + t * v) (𝓝[>] 0) (𝓝 (z n 3)) := by
+      have : Continuous fun t : ℝ => z n 3 + t * v := by fun_prop
+      simpa using (this.tendsto 0).mono_left nhdsWithin_le_nhds
+    rcases lt_trichotomy v 0 with hv | hv | hv
+    · filter_upwards [hcont.eventually_const_lt (h0 hv), self_mem_nhdsWithin] with t ht ht0
+      exact ⟨ht.le, by linarith [mul_neg_of_pos_of_neg (show (0 : ℝ) < t from ht0) hv, hz3.2]⟩
+    · exact Eventually.of_forall fun t => by rw [hv, mul_zero, add_zero]; exact hz3
+    · filter_upwards [hcont.eventually_lt_const (h1 hv), self_mem_nhdsWithin] with t ht ht0
+      exact ⟨by linarith [mul_pos (show (0 : ℝ) < t from ht0) hv, hz3.1], ht.le⟩
+  refine hD.hasDerivWithinAt.congr_of_eventuallyEq ?_ ?_
+  · filter_upwards [hev] with t ht
+    obtain ⟨h3, h4⟩ := hdem _ ht
+    rw [hinc _ h3 h4, hinc _ hC0p (hdem _ hz3).2, hcth]
+  · rw [zero_mul, add_zero, zero_mul, add_zero]; ring
+
+/-- **A package that gains at the margin gains (PROVED).** The split moves at the speed `s` and the share of investment at the speed `v`. A household for whom
+the slopes add up to more than zero gains from every small enough step. -/
+theorem package_small [Nonempty S] (hA : AllocF W sl c z a)
+    (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hzB : z ∈ ZBox (W.full c) M ch) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M)
+    (n : IHist S) {s v : ℝ} (hJ : v ≠ 0 → 0 < room W c z n) (h1 : 0 < v → z n 3 < 1) (h0 : v < 0 → 0 < z n 3) {i : I}
+    (hg : 0 < s * (W.lam n * yN (W.full c) plain z n * dSplit (W.full c) plain z a n i) + v * (room W c z n * W.dInv c plain z a n i)) :
+    ∀ᶠ t in 𝓝[>] (0 : ℝ), GainsF W sl c z a i n (yBoth W c z a n (z n 2 + t * s) (z n 3 + t * v)) := by
+  classical
+  set g : ℝ → IHist S → ℝ := fun t k => yBoth W c z a n (z n 2 + t * s) (z n 3 + t * v) i k - W.y c z i k with hgd
+  have hnp : ¬ (W.full c).tr.par n = some n := fun e => par_ne e rfl
+  have g1 : ∀ t, g t n = t * (s * (W.lam n * yN (W.full c) plain z n * (W.lab i n - xN (W.full c) plain z a n i))
+      - v * (room W c z n * xN (W.full c) plain z a n i)) := fun t => by
+    simp only [hgd]; unfold yBoth ySplit yInv VInf.y
+    rw [ite_eq_left rfl, ite_eq_left rfl, ite_eq_right hnp]
+    unfold iN; rw [sp_eq, sp_eq]
+    show _ + _ * (W.lam n * _) * (W.lab i n - _) + (_ + _) - _ - _ = _
+    ring
+  have g2 : ∀ t q, g t (ich n q) = incN (W.full c) plain z a i (ich n q) (capTh (W.full c) plain z n (z n 3 + t * v))
+      - incN (W.full c) plain z a i (ich n q) (capTh (W.full c) plain z n (z n 3)) := fun t q => by
+    have hq : (W.full c).tr.par (ich n q) = some n := ipar_ich n q
+    simp only [hgd]; unfold yBoth ySplit yInv VInf.y
+    rw [ite_eq_right (par_ne hq).symm, ite_eq_right (par_ne hq).symm, ite_eq_left hq]; ring
+  have g3 : ∀ t k, k ≠ n → ¬ (W.full c).tr.par k = some n → g t k = 0 := fun t k h2 h3 => by
+    simp only [hgd]; unfold yBoth ySplit yInv VInf.y
+    rw [ite_eq_right h2, ite_eq_right h2, ite_eq_right h3]; ring
+  have hsn : ∀ k : IHist S, (W.full c).tr.par k = some n → ∃ q, k = ich n q := fun k hk => by
+    obtain ⟨q, hq⟩ := CompleteLoopTreeRangeInfinite.ich_of_par (show (itree S).par k = some n from hk)
+    exact ⟨q, hq⟩
+  set d : IHist S → ℝ := fun k => if k = n then s * (W.lam n * yN (W.full c) plain z n * (W.lab i n - xN (W.full c) plain z a n i))
+      - v * (room W c z n * xN (W.full c) plain z a n i)
+    else if (W.full c).tr.par k = some n then v * (room W c z n * (mInc (W.full c) plain z a k i / W.bc)) else 0 with hd
+  have hder : ∀ k, HasDerivWithinAt (fun t => g t k) (d k) (Set.Ioi 0) 0 := fun k => by
+    by_cases h2 : k = n
+    · subst h2
+      simp only [hd, g1, ↓reduceIte]
+      exact (by simpa using (hasDerivAt_id (0 : ℝ)).mul_const _ : HasDerivAt _ _ _).hasDerivWithinAt
+    by_cases h3 : (W.full c).tr.par k = some n
+    · obtain ⟨q, rfl⟩ := hsn k h3
+      simp only [hd, g2]
+      rw [ite_eq_right h2, ite_eq_left h3]
+      by_cases hv : v = 0
+      · subst hv; simp only [mul_zero, add_zero, sub_self, zero_mul]; exact hasDerivWithinAt_const _ _ _
+      · exact inc_deriv hA.build hfull hzB hband n q i (hJ hv) h1 h0
+    · simp only [hd]; rw [ite_eq_right h2, ite_eq_right h3]
+      simp only [g3 _ k h2 h3]; exact hasDerivWithinAt_const _ _ _
+  have hw : 0 < dsum (n.1 + 2) fun k => mu (W.full c) plain z a i k * d k := by
+    rw [dsum_two (n := n) (by omega) _ fun k h2 h3 => by
+      simp only [hd]; rw [ite_eq_right h2, ite_eq_right (show ¬ (W.full c).tr.par k = some n from h3), mul_zero]]
+    refine hg.trans_le (le_of_eq ?_)
+    have e1 : d n = s * (W.lam n * yN (W.full c) plain z n * (W.lab i n - xN (W.full c) plain z a n i))
+      - v * (room W c z n * xN (W.full c) plain z a n i) := by simp only [hd, ↓reduceIte]
+    have e2 : ∀ q, d (ich n q) = v * (room W c z n * (mInc (W.full c) plain z a (ich n q) i / W.bc)) := fun q => by
+      have hq : (W.full c).tr.par (ich n q) = some n := ipar_ich n q
+      simp only [hd]; rw [ite_eq_right (par_ne hq).symm, ite_eq_left hq]
+    simp only [e1, e2]
+    have e3 : ∑ q, mu (W.full c) plain z a i (ich n q) * (v * (room W c z n * (mInc (W.full c) plain z a (ich n q) i / W.bc)))
+        = v * (room W c z n * ∑ q, mu (W.full c) plain z a i (ich n q) * mInc (W.full c) plain z a (ich n q) i / W.bc) := by
+      rw [mul_sum, mul_sum]; exact sum_congr rfl fun q _ => by ring
+    rw [e3]
+    unfold dSplit VInf.dInv
+    show _ * (_ * (_ * (W.lab i n - _))) + _ = _
+    ring
+  have h3 := gain_small hA hfull.σ_gt_one n (N0 := n.1 + 2) (g := g) (d := d) (fun t k hk => ?_) (fun k => ?_) hder hw
+  · filter_upwards [h3] with t ht
+    exact ht _ fun k => by simp only [hgd]; ring
+  · refine g3 t k (fun e => by rw [e] at hk; omega) fun e => ?_
+    have := (itree S).rank_par k n e; change k.1 = n.1 + 1 at this; omega
+  · by_cases h2 : k = n
+    · rw [h2, g1, zero_mul]
+    by_cases h3 : (W.full c).tr.par k = some n
+    · obtain ⟨q, rfl⟩ := hsn k h3
+      rw [g2, zero_mul, add_zero, sub_self]
+    · exact g3 0 k h2 h3
+
+omit [Fintype S] in
+/-- A joint change that leaves investment alone is a change of the split. -/
+theorem both_split (n : IHist S) (τ : ℝ) : yBoth W c z a n τ (z n 3) = ySplit (W.full c) plain z a n τ := by
+  funext j k; unfold yBoth yInv VInf.y iN; rw [sub_self, sub_self]; simp
+
+omit [Fintype S] in
+/-- A joint change that leaves the split alone is a change of investment. -/
+theorem both_inv (n : IHist S) (θ : ℝ) : yBoth W c z a n (z n 2) θ = yInv (W.full c) plain z a n θ := by
+  funext j k; unfold yBoth ySplit VInf.y; simp
+
+/-- **Votes put the choices where the slopes say (PROVED).** In every vote equilibrium in the band, when a group that decides is pulled one way, the
+choice is at that end already. The converse of what the existence proof uses. -/
+theorem slopes_of_votes [Nonempty S] (hv : VoteEqF W sl c z a) (hfull : VHypT (W.full c) lbar M ch (fun _ => m0))
+    (hzB : z ∈ ZBox (W.full c) M ch) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) : SlopesF W c z a := by
+  have hA := hv.toAllocF
+  have hy : ∀ n, 0 < yN (W.full c) plain z n := fun n => by
+    unfold yN; rw [← kN_plain (V := W.full c) fun n _ => hband n]; exact yN_pos hfull hzB n
+  have near : ∀ x lo hi v : ℝ, x ∈ Set.Icc lo hi → (0 < v → x < hi) → (v < 0 → lo < x) →
+      ∀ᶠ t in 𝓝[>] (0 : ℝ), x + t * v ∈ Set.Icc lo hi := fun x lo hi v hx h1 h0 => by
+    have hcont : Tendsto (fun t : ℝ => x + t * v) (𝓝[>] 0) (𝓝 x) := by
+      have : Continuous fun t : ℝ => x + t * v := by fun_prop
+      simpa using (this.tendsto 0).mono_left nhdsWithin_le_nhds
+    rcases lt_trichotomy v 0 with hv | hv | hv
+    · filter_upwards [hcont.eventually_const_lt (h0 hv), self_mem_nhdsWithin] with t ht ht0
+      exact ⟨ht.le, by linarith [mul_neg_of_pos_of_neg (show (0 : ℝ) < t from ht0) hv, hx.2]⟩
+    · exact Eventually.of_forall fun t => by rw [hv, mul_zero, add_zero]; exact hx
+    · filter_upwards [hcont.eventually_lt_const (h1 hv), self_mem_nhdsWithin] with t ht ht0
+      exact ⟨by linarith [mul_pos (show (0 : ℝ) < t from ht0) hv, hx.1], ht.le⟩
+  have split : ∀ n G s, VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n)) (W.rl n).quota G →
+      (0 < s → z n 2 < W.hi n) → (s < 0 → W.lo n < z n 2) →
+      ¬ ∀ i ∈ G, 0 < s * (W.lam n * yN (W.full c) plain z n * dSplit (W.full c) plain z a n i) := fun n G s hG h1 h0 h => by
+    have h2 : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ i ∈ G, GainsF W sl c z a i n (yBoth W c z a n (z n 2 + t * s) (z n 3 + t * 0)) :=
+      (eventually_all_finset G).2 fun i hi => package_small hA hfull hzB hband n (fun h => absurd rfl h) (fun h => absurd h (lt_irrefl _))
+        (fun h => absurd h (lt_irrefl _)) (by rw [zero_mul, add_zero]; exact h i hi)
+    obtain ⟨t, h3, h4⟩ := (h2.and (near _ _ _ s (hA.split_mem n) h1 h0)).exists
+    refine hv.split_unbeaten n _ h4 ⟨G, hG, fun i hi => ?_⟩
+    have := h3 i hi
+    rwa [mul_zero, add_zero, both_split] at this
+  have inv : ∀ n G v, VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n)) (W.rl n).quota G → 0 < room W c z n →
+      (0 < v → z n 3 < 1) → (v < 0 → 0 < z n 3) →
+      ¬ ∀ i ∈ G, 0 < v * (room W c z n * W.dInv c plain z a n i) := fun n G v hG hJ h1 h0 h => by
+    have h2 : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ i ∈ G, GainsF W sl c z a i n (yBoth W c z a n (z n 2 + t * 0) (z n 3 + t * v)) :=
+      (eventually_all_finset G).2 fun i hi => package_small hA hfull hzB hband n (fun _ => hJ) h1 h0
+        (by rw [zero_mul, zero_add]; exact h i hi)
+    obtain ⟨t, h3, h4⟩ := (h2.and (near _ _ _ v (hA.share_mem n) h1 h0)).exists
+    refine hv.invest_unbeaten n _ h4 ⟨G, hG, fun i hi => ?_⟩
+    have := h3 i hi
+    rwa [mul_zero, add_zero, both_inv] at this
+  constructor
+  · intro n G hl hG h
+    by_contra hne
+    exact split n G 1 hG (fun _ => lt_of_le_of_ne (hA.split_mem n).2 hne) (fun h => absurd h (by norm_num))
+      fun i hi => by rw [one_mul]; exact mul_pos (mul_pos hl (hy n)) (h i hi)
+  · intro n G hl hG h
+    by_contra hne
+    exact split n G (-1) hG (fun h => absurd h (by norm_num)) (fun _ => lt_of_le_of_ne (hA.split_mem n).1 (Ne.symm hne))
+      fun i hi => mul_pos_of_neg_of_neg (by norm_num) (mul_neg_of_pos_of_neg (mul_pos hl (hy n)) (h i hi))
+  · intro n G hJ hG h
+    by_contra hne
+    exact inv n G 1 hG hJ (fun _ => lt_of_le_of_ne (hA.share_mem n).2 hne) (fun h => absurd h (by norm_num))
+      fun i hi => by rw [one_mul]; exact mul_pos hJ (h i hi)
+  · intro n G hJ hG h
+    by_contra hne
+    exact inv n G (-1) hG hJ (fun h => absurd h (by norm_num)) (fun _ => lt_of_le_of_ne (hA.share_mem n).1 (Ne.symm hne))
+      fun i hi => mul_pos_of_neg_of_neg (by norm_num) (mul_neg_of_pos_of_neg hJ (h i hi))
+
+end Package
+
+
+/-! ## Two sides that are both needed -/
+
+section TwoSides
+
+variable {lbar M ch m0 : ℝ}
+
+/-- What one more unit of goods put into compute at a node is worth to a household, in goods at that node. -/
+noncomputable def worth (W : VInf S I κ J) (c : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ) (n : IHist S) (j : I) : ℝ :=
+  W.dInv c plain z a n j / mu (W.full c) plain z a j n
+
+/-- What a household's part of the levy falls by, for each unit that moves from wages to claims. -/
+noncomputable def lean (W : VInf S I κ J) (c : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ) (n : IHist S) (j : I) : ℝ :=
+  W.lab j n - xN (W.full c) plain z a n j
+
+theorem mu_pos' (hA : AllocF W sl c z a) (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (j : I) (n : IHist S) :
+    0 < mu (W.full c) plain z a j n :=
+  mul_pos (mul_pos (pow_pos (hfull.reg.β_pos j) _) (hfull.pr_pos n)) (Real.rpow_pos_of_pos (hA.pos j n) _)
+
+theorem out_pos (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hzB : z ∈ ZBox (W.full c) M ch)
+    (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) (n : IHist S) : 0 < yN (W.full c) plain z n := by
+  unfold yN; rw [← kN_plain (V := W.full c) fun n _ => hband n]; exact yN_pos hfull hzB n
+
+omit [Fintype S] in
+theorem inside {x lo hi : ℝ} (v : ℝ) (h1 : lo < x) (h2 : x < hi) : ∀ᶠ t in 𝓝[>] (0 : ℝ), x + t * v ∈ Set.Icc lo hi := by
+  have hcont : Tendsto (fun t : ℝ => x + t * v) (𝓝[>] 0) (𝓝 x) := by
+    have : Continuous fun t : ℝ => x + t * v := by fun_prop
+    simpa using (this.tendsto 0).mono_left nhdsWithin_le_nhds
+  filter_upwards [hcont.eventually_const_lt h1, hcont.eventually_lt_const h2] with t h3 h4
+  exact ⟨h3.le, h4.le⟩
+
+/-- **A package is carried where new compute is worth more than it costs to the two sides together (PROVED).** In a group that decides everybody is on one of two sides.
+Those on the first side gain `e` for each unit of the levy that moves to claims, and those on the second lose `e`. One more unit put into compute is worth
+at least `v1` to each on the first side and `v2` to each on the second, its cost counted, and `v1 + v2` is above zero. There is a levy, new compute can still be used and is not at the most, and
+the split is not at an end of the menu. Then one ballot on both questions is carried, with more compute than now. -/
+theorem package_carries [Nonempty S] (hA : AllocF W sl c z a)
+    (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hzB : z ∈ ZBox (W.full c) M ch) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M)
+    {n : IHist S} {G : Finset I} (hG : VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n)) (W.rl n).quota G)
+    (hlam : 0 < W.lam n) (hJ : 0 < room W c z n) (hθ : z n 3 < 1) (hτ : W.lo n < z n 2 ∧ z n 2 < W.hi n)
+    {e v1 v2 : ℝ} (he : 0 < e) (hv : 0 < v1 + v2)
+    (hside : ∀ i ∈ G, (lean W c z a n i = e ∧ v1 ≤ worth W c z a n i) ∨ (lean W c z a n i = -e ∧ v2 ≤ worth W c z a n i)) :
+    ∃ τ ∈ Set.Icc (W.lo n) (W.hi n), ∃ θ ∈ Set.Icc (0 : ℝ) 1, z n 3 < θ ∧ MovesF W sl c z a n (yBoth W c z a n τ θ) := by
+  have hy := out_pos hfull hzB hband n
+  have hly : 0 < W.lam n * yN (W.full c) plain z n := mul_pos hlam hy
+  set L := W.lam n * yN (W.full c) plain z n with hL
+  set R := room W c z n
+  -- the split pays the first side half the difference
+  set s := R * (v2 - v1) / (2 * L * e) with hs
+  have hse : s * L * e = R * (v2 - v1) / 2 := by rw [hs]; field_simp
+  have hev : ∀ i ∈ G, 0 < s * (L * dSplit (W.full c) plain z a n i) + 1 * (R * W.dInv c plain z a n i) := fun i hi => by
+    have hm := mu_pos' hA hfull i n
+    have e1 : dSplit (W.full c) plain z a n i = mu (W.full c) plain z a i n * lean W c z a n i := rfl
+    have e2 : W.dInv c plain z a n i = mu (W.full c) plain z a i n * worth W c z a n i := by
+      unfold worth; rw [mul_div_cancel₀ _ hm.ne']
+    rw [e1, e2]
+    have e3 : s * (L * (mu (W.full c) plain z a i n * lean W c z a n i)) + 1 * (R * (mu (W.full c) plain z a i n * worth W c z a n i))
+        = mu (W.full c) plain z a i n * (s * L * lean W c z a n i + R * worth W c z a n i) := by ring
+    rw [e3]
+    refine mul_pos hm ?_
+    have hp := mul_pos hJ hv
+    rcases hside i hi with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · have h3 := mul_le_mul_of_nonneg_left h2 hJ.le
+      rw [h1, hse]; linarith
+    · have h3 := mul_le_mul_of_nonneg_left h2 hJ.le
+      rw [h1, mul_neg, hse]; linarith
+  have h1 : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ i ∈ G, GainsF W sl c z a i n (yBoth W c z a n (z n 2 + t * s) (z n 3 + t * 1)) :=
+    (eventually_all_finset G).2 fun i hi => package_small hA hfull hzB hband n (fun _ => hJ) (fun _ => hθ)
+      (fun h => absurd h (by norm_num)) (hev i hi)
+  have h2 : ∀ᶠ t in 𝓝[>] (0 : ℝ), z n 3 + t * 1 ≤ 1 := by
+    have hcont : Tendsto (fun t : ℝ => z n 3 + t * 1) (𝓝[>] 0) (𝓝 (z n 3)) := by
+      have : Continuous fun t : ℝ => z n 3 + t * 1 := by fun_prop
+      simpa using (this.tendsto 0).mono_left nhdsWithin_le_nhds
+    exact (hcont.eventually_lt_const hθ).mono fun _ h => h.le
+  obtain ⟨t, ⟨h3, h4⟩, h5, h6⟩ := ((h1.and (inside s hτ.1 hτ.2)).and (h2.and self_mem_nhdsWithin)).exists
+  have h6 : (0 : ℝ) < t := h6
+  exact ⟨_, h4, _, ⟨by linarith [(hzB n).2.2.2.1], h5⟩, by linarith, G, hG, h3⟩
+
+/-- **And only there (PROVED).** Two people of opposite sides who are both in every group that decides. If one more unit put into compute is worth no more than it costs to the two of
+them together, no ballot on both questions with more compute is carried. If it is worth no less, none with less compute is. -/
+theorem no_package [Nonempty S] (hA : AllocF W sl c z a)
+    (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hl : LoanOK (W.full c) lbar M m0 4 (fun _ => m0) sl) (hm0 : 0 < m0) (hmK : m0 ≤ W.P.K0)
+    (hzB : z ∈ ZBox (W.full c) M ch) (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M)
+    {n : IHist S} {i j : I} (hboth : ∀ G, VotingPower.Decisive ((W.rl n).weights (vw (W.full c) plain z a n)) (W.rl n).quota G → i ∈ G ∧ j ∈ G)
+    (hop : lean W c z a n i = -lean W c z a n j) {τ θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1)
+    (hw : (θ - z n 3) * (worth W c z a n i + worth W c z a n j) ≤ 0) : ¬ MovesF W sl c z a n (yBoth W c z a n τ θ) := by
+  rintro ⟨G, hG, hg⟩
+  obtain ⟨hi, hj⟩ := hboth G hG
+  have hJ : 0 ≤ topN (W.full c) plain z n - baseN (W.full c) z n := by
+    rw [← topN_plain (fun n _ => hband n) (inner_full n)]; exact sub_nonneg.mpr (base_le_top hfull hzB n)
+  have key : ∀ q ∈ G, 0 < (τ - z n 2) * (W.lam n * yN (W.full c) plain z n * lean W c z a n q)
+      + (θ - z n 3) * ((topN (W.full c) plain z n - baseN (W.full c) z n) * worth W c z a n q) := fun q hq => by
+    have hm := mu_pos' hA hfull q n
+    have h1 := both_line hA hfull hl hm0 hmK hzB hband n (τ := τ) hθ q (hg q hq)
+    have e1 : dSplit (W.full c) plain z a n q = mu (W.full c) plain z a q n * lean W c z a n q := rfl
+    have e2 : W.dInv c plain z a n q = mu (W.full c) plain z a q n * worth W c z a n q := by
+      unfold worth; rw [mul_div_cancel₀ _ hm.ne']
+    rw [e1, e2] at h1
+    refine pos_of_mul_pos_right (a := mu (W.full c) plain z a q n) (h1.trans_le (le_of_eq ?_)) hm.le
+    ring
+  have h1 := key i hi
+  have h2 := key j hj
+  rw [hop] at h1
+  have h3 := mul_nonpos_of_nonneg_of_nonpos hJ hw
+  linarith
+
+end TwoSides
 
 end CoreJointBallot
