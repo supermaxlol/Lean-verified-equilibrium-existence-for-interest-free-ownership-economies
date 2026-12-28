@@ -88,8 +88,8 @@ settles the split: each one on the ballot lasts once it is there.
 
 ## Limits
 
-- Whether the vote on new compute can have two answers, with the split fixed and compute
-  short, is **OPEN**. A voter on investment counts the next dates' incomes and not
+- The vote on new compute can have two answers, with the split fixed and compute short: on two dates (`CoreTwoAnswers`), and with no last date when
+  compute is dear (`CoreTwoAnswersForever`). When it has only one is **OPEN**. A voter on investment counts the next dates' incomes and not
   the compute left after them, so the outcome is not the best plan of one owner.
 - Whether there is one outcome when people differ, the split is fixed and nobody can
   move it, is **OPEN**.

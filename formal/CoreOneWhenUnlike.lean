@@ -49,7 +49,7 @@ with the plan of never saving, over all dates at once (`carried_loss`), so nothi
 ## OPEN
 
 - Real risk where some people hold claims at some nodes and none at others, as patient workers do who save against bad years.
-- Whether people who differ can give two outcomes. No example is known here, and none is claimed.
+- Whether people who differ can give two outcomes **with the same path of compute**. No example is known here. When the vote settles the path they can (`CoreTwoAnswersForever`).
 -/
 
 namespace CoreOneWhenUnlike
@@ -450,6 +450,7 @@ theorem ret_le (h : Out W c z a m0 M cT) (n : IHist S) :
     exact g7.trans (div_le_div_of_nonneg_left (mul_nonneg hαγ.le (hY.le.trans hYt)) G.m0_pos hKb.1)
   linarith [G.base.δ_pos]
 
+omit G in
 theorem pay_pos (h : Out W c z a m0 M cT) (n : IHist S) : 0 < W.r c z n - (1 - W.P.δ) := by
   have hK0 := (h.links n).owned.1
   have g1 : 0 < (W.prod.α - z n 2 * W.lam n) * yN (W.full c) plain z n + (rnN (W.full c) plain z n - iN (W.full c) plain z n) := (h.links n).pays
@@ -725,7 +726,7 @@ theorem side_of_holder [W.Plain] (G : Givens W lbar k m0 M cT e) (h : Out W c z 
   next := fun n s => CoreReads.ain_next (ipar_ich n s) j (a j)
   eat := fun n => ⟨hfl n, G.eat_top h j n (hain n)⟩
   price := fun n => (price_is_mean G.base G.ok h.votes ha n).2
-  pay := G.pay_pos h
+  pay := Givens.pay_pos h
   euler := fun n => by
     have h1 := wt_mean G.ok h.votes j (claimPrice W c z a k j) n
     rw [← (price_is_mean G.base G.ok h.votes ha n).1] at h1
@@ -1133,7 +1134,7 @@ theorem side_of_all [W.Plain] (G : Givens W lbar k m0 M cT e) (h : Out W c z a m
         have h5 := mul_le_mul h2.2 (G.K_in h n).2 (h.links n).owned.1.le G.top_ret.2.1.le
         linarith
       price := fun _ => le_rfl
-      pay := G.pay_pos h
+      pay := Givens.pay_pos h
       euler := fun n => by
         rw [su]
         have hp := G.ok.pr_sum n
