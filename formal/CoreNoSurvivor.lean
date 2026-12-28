@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
 import CoreJointBallot
+import CoreTwoAnswersForever
 
 /-!
 WIP
@@ -561,5 +562,245 @@ theorem none_survives [W.Plain] (G : Givens W lbar aL cL) (h : Outcome W lbar m0
     · rw [mem_singleton.1 hi]; exact hw1 (hgpos hw.le)
 
 end None
+
+/-! ## Yearly numbers -/
+
+section Numbers
+
+open DatedJointExistence EndogenousLoopClosure CompleteLoopRationed CompleteLoopVoteMarket CompleteLoopLongShare CompleteLoopDebtOverhang CoreTwoAnswersForever
+
+/-- The core's yearly technology for three people: shares `0.33` for capital and `0.05` for compute, capital loses 8% a year and starts at 64. The first compute is `C`. The owner's patience is `0.94`, person 1's `0.9`, and
+person 2's `β`. -/
+noncomputable def triP (C β : ℝ) : CanonicalPrimitives (Fin 3) (Fin 1) (Fin 1) where
+  β := ![47 / 50, 9 / 10, β]
+  A := 16
+  α := 33 / 100
+  γ := 1 / 20
+  δ := 2 / 25
+  lam := 0
+  Lbar := 1
+  K0 := 64
+  x0 := fun _ => 1 / 3
+  q := fun _ => 4 / 5
+  a := fun _ => 1
+  cap := fun _ => C
+  retainedRate := 0
+  floorRate := 0
+
+/-- The economy. Person 0 has nine tenths of the claims and does not work. Person 1 does half of the work and has no claims. Person 2 does the other half and has a tenth of the claims. One vote each, and two
+carry a change. Compute loses a fifth a year, and a unit of it costs `b`. The split may be anything. -/
+noncomputable def triD (C b β : ℝ) : VData (Fin 3) (Fin 1) (Fin 1) where
+  P := triP C β
+  x0 := ![9 / 10, 0, 1 / 10]
+  σ := ![3 / 2, 2, 2]
+  ℓ := ![0, 1 / 2, 1 / 2]
+  prod := fixedL (triP C β)
+  work := fun _ _ _ => 0
+  dc := 1 / 5
+  bc := b
+  tlo := 0
+  thi := 1
+  rule := CoreTwoAnswers.oneVote
+
+/-- A certain future with a levy of 2% of output and financing open. -/
+noncomputable def triW (C b β : ℝ) : VInf Unit (Fin 3) (Fin 1) (Fin 1) :=
+  { triD C b β with lam := fun _ => 1 / 50, kap := fun _ => 1, pr := fun _ => 1 }
+
+instance (C b β : ℝ) : (triW C b β).Plain := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+variable {C b β : ℝ}
+
+theorem triP_regular (hC : 0 < C) (hβ : 0 < β) : Regular (triP C β) where
+  β_pos := fun i => by fin_cases i <;> simp [triP, hβ]
+  A_pos := by norm_num [triP]
+  α_pos := by norm_num [triP]
+  α_lt_one := by norm_num [triP]
+  δ_le_one := by norm_num [triP]
+  K0_pos := by norm_num [triP]
+  x0_pos := fun _ => by norm_num [triP]
+  x0_sum := by simp [triP]
+  Lbar_pos := by norm_num [triP]
+  γ_pos := by norm_num [triP]
+  γ_lt_one := by norm_num [triP]
+  unitCost_pos := by simp [triP, JointComputeFactorChoice.unitCost]
+  cap_nonneg := fun _ => hC.le
+  cap_pos := by simpa [triP] using hC
+
+theorem triP_lt : (triP C β).α + (triP C β).γ < 1 := by norm_num [triP]
+
+theorem tri_cap : capTot (triP C β) = C := by simp [capTot, triP]
+
+theorem tri_base (hC : 0 < C) (hb : 0 < b) (hβ : 0 < β) (hβ1 : β < 1) : VoteBase (triD C b β) (1 / 50) where
+  reg := triP_regular hC hβ
+  mreg := fixedL_reg (triP_regular hC hβ) triP_lt
+  top := fixedL_top (triP_regular hC hβ) triP_lt
+  β_lt_one := fun i => by fin_cases i <;> simp [triD, triP, hβ1] <;> norm_num
+  σ_gt_one := fun i => by fin_cases i <;> norm_num [triD]
+  ℓ_nonneg := fun j => by fin_cases j <;> norm_num [triD]
+  ℓ_sum := by simp [triD, Fin.sum_univ_three]; norm_num
+  δ_pos := by norm_num [triD, triP]
+  δ_lt_one := by norm_num [triD, triP]
+  lbar_nonneg := by norm_num
+  tlo_nonneg := le_rfl
+  tlo_le := by norm_num [triD]
+  thi_le_one := le_rfl
+  cap_ok := by show (1 : ℝ) * (1 / 50) < 33 / 100; norm_num
+  wage_ok := by show ((1 : ℝ) - 0) * (1 / 50) < 1 - 33 / 100 - 1 / 20; norm_num
+  x0_nonneg := fun j => by fin_cases j <;> norm_num [triD]
+  x0_sum := by simp [triD, Fin.sum_univ_three]; norm_num
+  able := fun j => by fin_cases j <;> norm_num [triD]
+  work_nonneg := fun _ _ _ _ _ => le_rfl
+  work_sum := fun C' K _ _ => by
+    show ∑ _j : Fin 3, (0 : ℝ) = (1 - 33 / 100 - 1 / 20 - (1 - 33 / 100 - 1 / 20)) * _
+    simp
+  dc_nonneg := by norm_num [triD]
+  dc_lt_one := by norm_num [triD]
+  bc_pos := hb
+  quota := le_rfl
+  weights_cont := fun _ => continuous_const
+
+theorem tri_ok : InfOK (triW C b β) (1 / 50) 0 where
+  lam_nonneg := fun _ => by show (0 : ℝ) ≤ 1 / 50; norm_num
+  lam_le := fun _ => le_rfl
+  open_or := fun _ => Or.inr rfl
+  rows := fun n => by show row _ (fun _ => 1) n ≤ 0; rw [row_eq]; simp
+  pr_pos := fun _ => one_pos
+  pr_root := fun _ => rfl
+  pr_sum := fun _ => by show ∑ _s : Unit, (1 : ℝ) = 1; simp
+
+theorem tri_means (j : Fin 3) : 0 < (triW C b β).ℓ j ∨ (triW C b β).P.β j * (1 - (triW C b β).P.δ) ^ (1 - (triW C b β).σ j) < 1 := by
+  fin_cases j
+  · right
+    have h := (four_means 1).resolve_left (by norm_num [fourD])
+    norm_num [fourD, fourP, CompleteLoopTreeRangeWitness.scarceP, CompleteLoopCapitalRange.ordP] at h
+    norm_num [triW, triD, triP]
+    exact h
+  · left; norm_num [triW, triD]
+  · left; norm_num [triW, triD]
+
+/-- **There are outcomes (PROVED).** -/
+theorem tri_exists (hC : 0 < C) (hb : 0 < b) (hβ : 0 < β) (hβ1 : β < 1) :
+    ∃ m0 M c ch z a, c ≤ C ∧ Outcome (triW C b β) (1 / 50) m0 M c ch z a := by
+  have B := tri_base hC hb hβ hβ1
+  obtain ⟨m0, M, c, cT, ch, hB, hcT⟩ := bands_low B 0
+  obtain ⟨z, a, r⟩ := run_exists (W := triW C b β) B tri_ok tri_means hB hcT
+  exact ⟨m0, M, cT, ch, z, a, tri_cap (C := C) (β := β) ▸ hcT, r.votes, r.m0_pos, hB.2.1, r.cT_pos, r.band, r.cap, r.full, r.box⟩
+
+/-- The technology is the same whatever compute there is and however patient person 2 is. -/
+noncomputable def triM : Mkt := fixedL (triP 1 (1 / 2))
+
+theorem tri_prod : (triD C b β).prod = triM := rfl
+
+theorem triM_reg : MktReg triM := fixedL_reg (triP_regular one_pos (by norm_num)) triP_lt
+
+theorem triM_dem {K : ℝ} (hK : 0 < K) : triM.γ * triM.top K = triM.uc * triM.D K :=
+  CompleteLoopComputeRent.share_demand (triP_regular one_pos (by norm_num)) hK
+
+/-- One more unit adds without limit when there is little compute. -/
+theorem adds_big {K : ℝ} (hK : 0 < K) (x : ℝ) : ∀ᶠ C in 𝓝[>] (0 : ℝ), x < adds triM C K := by
+  have h1 : Tendsto (fun C : ℝ => C ^ (triM.g - 1)) (𝓝[>] 0) atTop := tendsto_rpow_neg_nhdsGT_zero (by linarith [triM_reg.g_lt_one])
+  have h2 := h1.const_mul_atTop (mul_pos (triM_reg.γ_pos.trans_le triM_reg.γ_le_g) (triM_reg.bs_pos hK))
+  filter_upwards [h2.eventually_gt_atTop x] with C h
+  unfold adds; rwa [← mul_assoc]
+
+/-- **The order of choice (PROVED).** First the technology, then little compute at the start, then a low cost of new compute, then how little person 2 cares for the next date. -/
+theorem tri_givens : ∃ C b β aL cL : ℝ, 0 < C ∧ 0 < b ∧ 0 < β ∧ β < 1 ∧ Givens (triW C b β) (1 / 50) aL cL := by
+  have H := triM_reg
+  have h64 : (0 : ℝ) < 64 := by norm_num
+  have top_pos : ∀ {K}, 0 < K → 0 < triM.top K := fun hK => (H.Y_pos one_pos hK).trans_le (H.Y_le_top one_pos hK)
+  have most_pos : ∀ {K}, 0 < K → 0 < most triM K := fun hK => add_pos (top_pos hK) hK
+  set M1 := most triM 64 with hM1
+  have hM1p : 0 < M1 := most_pos h64
+  set B := most triM M1 with hB
+  have hBp : 0 < B := most_pos hM1p
+  set q : ℝ := (1 - 2 / 25) * (9 / 10 * 64) / 2 with hq
+  have hq0 : 0 < q := by rw [hq]; norm_num
+  have hf : 0 < 47 / 50 * B ^ (1 - 3 / 2 : ℝ) * q ^ (3 / 2 : ℝ) := by positivity
+  set aL := min q (47 / 50 * B ^ (1 - 3 / 2 : ℝ) * q ^ (3 / 2 : ℝ)) with haL
+  have haL0 : 0 < aL := lt_min hq0 hf
+  have haq : aL ≤ 64 := (min_le_left _ _).trans (by rw [hq]; norm_num)
+  have hu := H.uc_pos
+  obtain ⟨C, ⟨hC1, hC2⟩, hC0⟩ := (((adds_big haL0 (triM.uc / (33 / 100 - 1 / 50 + 1 / 20))).and
+    ((eventually_lt_nhds (H.D_pos haL0)).filter_mono nhdsWithin_le_nhds)).and self_mem_nhdsWithin).exists
+  have hC0 : 0 < C := hC0
+  have hwant : 0 < (33 / 100 - 1 / 50 + 1 / 20) * adds triM C aL - triM.uc := by
+    rw [div_lt_iff₀ (by norm_num)] at hC1; linarith
+  have hrn : 0 < triM.rn C 64 := (H.rn_pos_iff hC0 h64).2 (hC2.trans_le (H.D_mono haL0 haq))
+  have hDM := H.D_pos hM1p
+  set b := min (triM.rn C 64 / triM.D M1) (aL * ((33 / 100 - 1 / 50 + 1 / 20) * adds triM C aL - triM.uc) / (2 * (9 / 10 * B))) with hbd
+  have hb0 : 0 < b := lt_min (div_pos hrn hDM) (div_pos (mul_pos haL0 hwant) (by positivity))
+  have hdC : 0 < (1 - 1 / 5) * C := by positivity
+  set cL := 1 / 2 * ((62 / 100 - 1 / 50) * triM.Y ((1 - 1 / 5) * C) aL) / 2 with hcL
+  have hcL0 : 0 < cL := by have := H.Y_pos hdC haL0; positivity
+  set X := cL ^ (-2 : ℝ) / M1 ^ (-2 : ℝ) * (adds triM ((1 - 1 / 5) * C) M1 / b) with hX
+  have hX0 : 0 < X := by have := adds_pos H hdC hM1p; positivity
+  set β := min (1 / 8) (1 / (20 * X)) with hβd
+  have hβ0 : 0 < β := lt_min (by norm_num) (by positivity)
+  have hβ8 : β ≤ 1 / 8 := min_le_left _ _
+  have hinv : (1 - 2 / 25 : ℝ) ^ (1 - 2 : ℝ) = 25 / 23 := by
+    rw [show (1 - 2 : ℝ) = -1 by norm_num, Real.rpow_neg_one]; norm_num
+  have hcap : capTot (triP C β) = C := tri_cap
+  refine ⟨C, b, β, aL, cL, hC0, hb0, hβ0, by linarith, ?_⟩
+  exact
+    { two := fun x p q hpq => by
+        show 1 / 2 * ∑ _i : Fin 3, (1 : ℝ) < ∑ _i ∈ ({p, q} : Finset (Fin 3)), (1 : ℝ)
+        rw [sum_pair hpq]; norm_num
+      idle := rfl
+      owns := by show (0 : ℝ) < 9 / 10; norm_num
+      works := by show (0 : ℝ) < 1 / 2; norm_num
+      bare := rfl
+      little := by show (0 : ℝ) < 1 / 10; norm_num
+      less := by show (1 / 10 : ℝ) < 1 / 2; norm_num
+      levy := by show (0 : ℝ) < 1 / 50; norm_num
+      menu := by show (0 : ℝ) < 1; norm_num
+      rent_only := rfl
+      same := rfl
+      dem := fun hK => triM_dem hK
+      aL_pos := haL0
+      half := min_le_left _ _
+      floor := min_le_right _ _
+      scarce := by show capTot (triP C β) < _; rw [hcap]; exact hC2
+      cheap := by
+        show b * triM.D M1 ≤ triM.rn (capTot (triP C β)) 64
+        rw [hcap]; exact (le_div_iff₀ hDM).1 (min_le_left _ _)
+      wants := by
+        show 9 / 10 * B * b < aL * ((33 / 100 - 1 / 50 + 1 / 20) * adds triM (capTot (triP C β)) aL - triM.uc)
+        rw [hcap]
+        have h1 := (le_div_iff₀ (by positivity : 0 < 2 * (9 / 10 * B))).1 (min_le_right (triM.rn C 64 / triM.D M1) (aL * ((33 / 100 - 1 / 50 + 1 / 20) * adds triM C aL - triM.uc) / (2 * (9 / 10 * B))))
+        rw [← hbd] at h1
+        have h2 : 0 < 9 / 10 * B * b := by positivity
+        linarith
+      cL_pos := hcL0
+      meal := by
+        show 2 * cL ≤ 1 / 2 * ((1 - 33 / 100 - 1 / 20 - 1 / 50) * triM.Y ((1 - 1 / 5) * capTot (triP C β)) aL)
+        rw [hcap, hcL]; exact le_of_eq (by ring)
+      pay := by show (1 / 50 : ℝ) < 1 - 33 / 100 - 1 / 20; norm_num
+      thrifty := by
+        show β * (1 - 2 / 25 : ℝ) ^ (1 - 2 : ℝ) < 1
+        rw [hinv]; linarith
+      spends := by
+        show (β * (1 - 2 / 25 : ℝ) ^ (1 - 2 : ℝ)) ^ (1 / 2 : ℝ) ≤ 1 / 2
+        rw [hinv, ← Real.sqrt_eq_rpow]
+        exact Real.sqrt_le_iff.2 ⟨by norm_num, by linarith⟩
+      now := by
+        show β * (cL ^ (-2 : ℝ) / M1 ^ (-2 : ℝ)) * (adds triM ((1 - 1 / 5) * capTot (triP C β)) M1 / b) < 1 / 10
+        rw [hcap, mul_assoc, ← hX]
+        have h1 := (le_div_iff₀ (by positivity : 0 < 20 * X)).1 (min_le_right (1 / 8) (1 / (20 * X)))
+        rw [← hβd] at h1
+        linarith }
+
+/-- **NEGATIVE: with ballots on two questions the core can be left with no outcome.** An economy of three people with yearly numbers and no last date. It has outcomes in which nothing changes when the split and the investment are voted on
+one at a time. In every such outcome in a band above zero, a ballot that sets both at the first date is carried. -/
+theorem no_survivor_NEGATIVE : ∃ C b β : ℝ, 0 < C ∧ 0 < b ∧ 0 < β ∧ β < 1 ∧ (∃ m0 M c ch z a, c ≤ C ∧ Outcome (triW C b β) (1 / 50) m0 M c ch z a) ∧
+    ∀ m0 M c ch z a, c ≤ C → Outcome (triW C b β) (1 / 50) m0 M c ch z a →
+      ∃ τ ∈ Set.Icc (0 : ℝ) 1, ∃ θ ∈ Set.Icc (0 : ℝ) 1, (triW C b β).Moves c z a (at' 0) (yBoth (triW C b β) c z a (at' 0) τ θ) := by
+  obtain ⟨C, b, β, aL, cL, hC, hb, hβ, hβ1, G⟩ := tri_givens
+  refine ⟨C, b, β, hC, hb, hβ, hβ1, tri_exists hC hb hβ hβ1, fun m0 M c ch z a hc h => ?_⟩
+  have B := tri_base hC hb hβ hβ1
+  obtain ⟨τ, h1, θ, h2, h3⟩ := none_survives G h B tri_ok (fun _ => rfl) (by show c ≤ capTot (triP C β); rw [tri_cap]; exact hc)
+  refine ⟨τ, h1, θ, h2, (moves_core (fun n => ?_) B.reg.K0_pos B.x0_nonneg (fun j n => (h.votes.limits j n).1) _ _).1 h3⟩
+  exact (CompleteLoopWitness.links_of_vote B tri_ok.lam_nonneg tri_ok.lam_le h.votes h.m0_pos h.c_pos h.band h.cap h.full h.box n).1.owned.1
+
+end Numbers
 
 end CoreNoSurvivor
