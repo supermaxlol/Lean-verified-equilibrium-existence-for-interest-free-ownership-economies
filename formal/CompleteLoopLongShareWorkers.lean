@@ -314,29 +314,24 @@ theorem less_patient_worker [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK 
 date. -/
 def still (K C τ : ℝ) : Plan (IHist Unit) := fun _ => ![K, C, τ, 0]
 
-/-- **Any division of claims lasts for ever in some economy (PROVED).** A certain future
-with financing open, a steady levy, and compute that is plentiful and does not
-wear out. Everybody has the same patience, and it is worth exactly the return on
-the first capital. Those who hold a smaller part of all claims than of all labour,
-and so gain when the levy moves to claims, are not decisive. Then the first
-division of claims is the division at every date of a vote equilibrium. In it the
-levy stays on wages as far as the ballot allows. Labour and curvature may differ in
-any way. -/
-theorem any_division_lasts [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+/-- **Any division lasts at a split that nobody can carry a change from (PROVED).** A certain future with financing open, a steady levy, and compute that is plentiful and does not
+wear out. Everybody has the same patience, worth exactly the return on the first capital at the split `τ`. Another split `τ'` helps those for whom `(τ' - τ) (ℓ - x)` is above zero. If they are not
+decisive for any `τ'` on the ballot, the first division of claims and the split `τ` last for ever in a vote equilibrium. -/
+theorem division_lasts_at [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     (hk : ∀ n, W.kap n = 1) {l : ℝ} (hlam : ∀ n, W.lam n = l) (hdc : W.dc = 0)
-    (hD : W.prod.D W.P.K0 ≤ capTot W.P) (hc : c ≤ capTot W.P)
-    (hvote : ¬ VotingPower.Decisive (W.rule.weights W.x0) W.rule.quota
-      (univ.filter fun j => W.x0 j < W.ℓ j))
-    (hβ : ∀ j, W.P.β j * ((W.prod.α - W.tlo * l) * W.prod.Y (capTot W.P) W.P.K0 / W.P.K0
+    (hD : W.prod.D W.P.K0 ≤ capTot W.P) (hc : c ≤ capTot W.P) {τ : ℝ} (hτ0 : τ ∈ Set.Icc W.tlo W.thi)
+    (hvote : ∀ τ' ∈ Set.Icc W.tlo W.thi, ¬ VotingPower.Decisive (W.rule.weights W.x0) W.rule.quota
+      (univ.filter fun j => 0 < (τ' - τ) * (W.ℓ j - W.x0 j)))
+    (hβ : ∀ j, W.P.β j * ((W.prod.α - τ * l) * W.prod.Y (capTot W.P) W.P.K0 / W.P.K0
       + (1 - W.P.δ)) = 1) :
-    W.VoteEq c (still W.P.K0 (capTot W.P) W.tlo) (fun j _ => W.x0 j * W.P.K0) ∧
-      ∀ n j, xN (W.full c) plain (still W.P.K0 (capTot W.P) W.tlo)
+    W.VoteEq c (still W.P.K0 (capTot W.P) τ) (fun j _ => W.x0 j * W.P.K0) ∧
+      ∀ n j, xN (W.full c) plain (still W.P.K0 (capTot W.P) τ)
         (fun j _ => W.x0 j * W.P.K0) n j = W.x0 j := by
   obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
   set W : VInf Unit I κ J := { D with lam := lam, kap := kap, pr := pr }
   set K := W.P.K0 with hKd
   set C := capTot W.P with hCd
-  set z := still K C W.tlo with hz
+  set z := still K C τ with hz
   set a : I → IHist Unit → ℝ := fun j _ => W.x0 j * K with ha
   have hK : 0 < K := b.reg.K0_pos
   have hC : 0 < C := capTot_pos b.reg
@@ -361,14 +356,14 @@ theorem any_division_lasts [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W
   have esp : ∀ n θ, spN (W.full c) plain z n θ = 0 := fun n θ => by
     unfold spN; rw [ebase, etop]; split_ifs <;> ring
   have ei : ∀ n, iN (W.full c) plain z n = 0 := fun n => esp n _
-  set R := (W.prod.α - W.tlo * l) * W.prod.Y C K / K + (1 - W.P.δ) with hR
+  set R := (W.prod.α - τ * l) * W.prod.Y C K / K + (1 - W.P.δ) with hR
   have er : ∀ n, W.r c z n = R := fun n => by
     show capI (W.full c) plain z n / kN (W.full c) plain z n = R
     unfold capI yN
     rw [ern, ei, eK, eC, show (W.full c).lam n = l from hlam n]
-    show ((W.prod.α - W.tlo * l) * W.prod.Y C K + (0 - 0) + (1 - W.P.δ) * K) / K = _
+    show ((W.prod.α - τ * l) * W.prod.Y C K + (0 - 0) + (1 - W.P.δ) * K) / K = _
     rw [hR]; field_simp; ring
-  set w := (W.prod.ω - (1 - W.tlo) * l) * W.prod.Y C K with hw
+  set w := (W.prod.ω - (1 - τ) * l) * W.prod.Y C K with hw
   have ey : ∀ j n, W.y c z j n = W.ℓ j * w := fun j n => by
     show W.ℓ j * wgN (W.full c) plain z n = _
     unfold wgN yN
@@ -377,8 +372,8 @@ theorem any_division_lasts [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W
   have hl1 : l ≤ lbar := hlam (at' 0) ▸ ho.lam_le _
   have hw0 : 0 < w := by
     refine mul_pos ?_ (b.mreg.Y_pos hC hK)
-    have e1 : (1 - W.tlo) * l ≤ (1 - W.tlo) * lbar :=
-      mul_le_mul_of_nonneg_left hl1 (by linarith [b.tlo_le, b.thi_le_one])
+    have e1 : (1 - τ) * l ≤ (1 - W.tlo) * lbar :=
+      mul_le_mul (by linarith [hτ0.1]) hl1 hl0 (by linarith [b.tlo_le, b.thi_le_one])
     linarith [b.wage_ok]
   have hain : ∀ j n, ain (W.house c) j (a j) n = W.x0 j * K := fun j n => by
     unfold ain; rcases (W.house c).tr.par n with _ | m <;> rfl
@@ -458,8 +453,8 @@ theorem any_division_lasts [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W
   have hstay : ∀ n y', (∀ i, y' i = W.y c z i) → ¬ W.Moves c z a n y' := fun n y' hy =>
     same_incomes b ho (by rw [eK]; exact hK) (fun j => by
       rw [hain]; exact mul_nonneg (b.x0_nonneg j) hK.le) hbest hy
-  refine ⟨⟨⟨hlim, hpos, hbest, fun n => ?_, fun n => ?_, fun n => ⟨le_rfl, b.tlo_le⟩,
-    fun n => ⟨le_rfl, zero_le_one⟩⟩, fun n τ hτ => ?_, fun n θ _ => ?_⟩, hxn⟩
+  refine ⟨⟨⟨hlim, hpos, hbest, fun n => ?_, fun n => ?_, fun n => hτ0,
+    fun n => ⟨le_rfl, zero_le_one⟩⟩, fun n τ' hτ => ?_, fun n θ _ => ?_⟩, hxn⟩
   · show K = ∑ j, W.x0 j * K
     rw [← sum_mul, b.x0_sum, one_mul]
   · unfold capOut
@@ -468,21 +463,47 @@ theorem any_division_lasts [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W
     ring
   · refine lower_incomes b ho (by rw [eK]; exact hK) (fun j => by
       rw [hain]; exact mul_nonneg (b.x0_nonneg j) hK.le) hbest
-      (L := univ.filter fun j => W.x0 j < W.ℓ j) (by rw [funext (hxn n)]; exact hvote) fun i hi m => ?_
-    have h1 : W.ℓ i ≤ W.x0 i := not_lt.1 fun h => hi (mem_filter.2 ⟨mem_univ _, h⟩)
+      (L := univ.filter fun j => 0 < (τ' - τ) * (W.ℓ j - W.x0 j)) (by rw [funext (hxn n)]; exact hvote τ' hτ) fun i hi m => ?_
+    have h1 : (τ' - τ) * (W.ℓ i - W.x0 i) ≤ 0 := not_lt.1 fun h => hi (mem_filter.2 ⟨mem_univ _, h⟩)
     unfold ySplit
     refine (add_le_add_right (?_ : _ ≤ (0 : ℝ)) _).trans_eq (add_zero _)
     split_ifs
     · rw [hxn, show (W.full c).lam n = l from hlam n]
-      refine mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (sub_nonneg.2 hτ.1) (mul_nonneg hl0 ?_))
-        (sub_nonpos.2 h1)
-      unfold yN; rw [eK, eC]; exact (b.mreg.Y_pos hC hK).le
+      have hY : 0 ≤ l * yN (W.full c) plain z n := mul_nonneg hl0 (by unfold yN; rw [eK, eC]; exact (b.mreg.Y_pos hC hK).le)
+      have h2 := mul_le_mul_of_nonneg_right h1 hY
+      refine le_trans (le_of_eq ?_) (h2.trans_eq (zero_mul _))
+      show (τ' - τ) * _ * (W.ℓ i - W.x0 i) = _
+      ring
     · exact le_rfl
   · refine hstay n _ fun i => funext fun m => ?_
     unfold yInv
     have e1 : capTh (W.full c) plain z n θ = capTh (W.full c) plain z n (z n 3) := by
       unfold capTh; rw [esp, esp]
     rw [ei, esp, e1, sub_self, sub_self, mul_zero, ite_self, ite_self, add_zero, add_zero]; rfl
+
+/-- **Any division of claims lasts for ever in some economy (PROVED).** A certain future
+with financing open, a steady levy, and compute that is plentiful and does not
+wear out. Everybody has the same patience, and it is worth exactly the return on
+the first capital. Those who hold a smaller part of all claims than of all labour,
+and so gain when the levy moves to claims, are not decisive. Then the first
+division of claims is the division at every date of a vote equilibrium. In it the
+levy stays on wages as far as the ballot allows. Labour and curvature may differ in
+any way. -/
+theorem any_division_lasts [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
+    (hk : ∀ n, W.kap n = 1) {l : ℝ} (hlam : ∀ n, W.lam n = l) (hdc : W.dc = 0)
+    (hD : W.prod.D W.P.K0 ≤ capTot W.P) (hc : c ≤ capTot W.P)
+    (hvote : ¬ VotingPower.Decisive (W.rule.weights W.x0) W.rule.quota
+      (univ.filter fun j => W.x0 j < W.ℓ j))
+    (hβ : ∀ j, W.P.β j * ((W.prod.α - W.tlo * l) * W.prod.Y (capTot W.P) W.P.K0 / W.P.K0
+      + (1 - W.P.δ)) = 1) :
+    W.VoteEq c (still W.P.K0 (capTot W.P) W.tlo) (fun j _ => W.x0 j * W.P.K0) ∧
+      ∀ n j, xN (W.full c) plain (still W.P.K0 (capTot W.P) W.tlo)
+        (fun j _ => W.x0 j * W.P.K0) n j = W.x0 j := by
+  refine division_lasts_at b ho hk hlam hdc hD hc ⟨le_rfl, b.tlo_le⟩ (fun τ' hτ' h => hvote ?_) hβ
+  refine VotingPower.decisive_mono (W.rule.weights_nonneg _ b.x0_nonneg) (fun j hj => ?_) h
+  refine mem_filter.2 ⟨mem_univ _, ?_⟩
+  by_contra h1
+  exact absurd (mem_filter.1 hj).2 (not_lt.2 (mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.2 hτ'.1) (sub_nonpos.2 (not_lt.1 h1))))
 
 end Line
 
@@ -651,6 +672,7 @@ end CompleteLoopLongShareWorkers
 #print axioms CompleteLoopLongShareWorkers.runs_out
 #print axioms CompleteLoopLongShareWorkers.eat_le
 #print axioms CompleteLoopLongShareWorkers.less_patient_worker
+#print axioms CompleteLoopLongShareWorkers.division_lasts_at
 #print axioms CompleteLoopLongShareWorkers.any_division_lasts
 #print axioms CompleteLoopLongShareWorkers.pairP_regular
 #print axioms CompleteLoopLongShareWorkers.pairW_base

@@ -29,7 +29,7 @@ them had a better plan.
 ## Limits
 
 - **PARTIAL for the voting rule itself.** These are the votes on the split, one at each node, as in the core. Whether a group would also hold on to its own *rule* against a whole path of later splits is not
-  shown. `CoreSellFirst.replan_NEGATIVE` shows that it fails when the group holds only a little more than its part of the work. `CoreGapHolds` has a gap that is enough.
+  shown. `CoreSellFirst.replan_NEGATIVE` shows that it fails when the group holds only a little more than its part of the work. `CoreGapHolds` has a gap that is enough, and `CoreBothKeep` has both charters at rest, each keeping its own rule.
 - One patience and one curvature for all, and exactly two classes. With three classes the middle one may cross its part of the work. Not shown either way.
 - The vote on new compute is not looked at. The two charters may differ there too.
 - The result compares who pays the levy under the two charters. It does not compare how much each class owns under them.
