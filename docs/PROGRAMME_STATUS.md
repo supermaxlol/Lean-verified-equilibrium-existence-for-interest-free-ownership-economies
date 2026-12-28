@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,095 modules and 22,942 audited declarations. Capstones
+manifest holds 2,096 modules and 22,987 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -186,6 +186,10 @@ read from the core with no last date. Each has its limits in its header.
   size of the levy and the reserve can be voted on. Voters who look at one date only always cut the reserve.
 - **An equal grant** (`CompleteLoopGrant`): the loop runs when everyone foresees the grant. It puts a floor
   under what people use, and none under what they own if it may be sold.
+- **A part of the grant that can't be sold** (`CompleteLoopLock.locked_grant`): out of each date's grant everybody has to keep a small fixed amount of claims for
+  good. There is an equilibrium with shocks, votes and no last date that everybody foresees, and nobody's part of all claims falls below a floor again. The
+  grant pays for it. At given returns the lock never makes a household better off, and the less patient come back to exactly what is locked. In the
+  yearly example about one part in eighty of a first grant is locked, and the floor is one part in 100,000 of all claims. A lock of the whole grant is **OPEN**.
 - **An honest reader** (`CompleteLoopHonestReader`): nobody is assumed honest. No hand can buy a wrong reading that agrees
   when what readers can expect to lose is more than what the hand can take.
 - **Who keeps what** (`CompleteLoopWhoKeeps`, `CompleteLoopLongShareRisk`): with equal patience two owners who never work keep
@@ -302,7 +306,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,095 Lean modules and 22,942 audited results, each resting
+- **Scale.** Main has 2,096 Lean modules and 22,987 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
