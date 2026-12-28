@@ -295,6 +295,32 @@ second outcome with differing savers.
   backward worth comparison inside `one_path` (`worth_le`,
   `next_le`) read in both orders from that root. Each
   household's own claims and eating agreeing is not claimed.
+- `eat_le_ge_le`, `worth_le_ge_le` and
+  `carried_out_le_of_ge_le_both`: how far the bridge steps
+  upgrade when the margin equation is weakened
+  asymmetrically. With the smaller side's equation weakened
+  to `euler_ge`, the inequality every household satisfies,
+  and the larger side's only to `euler_le`, which a holder
+  gives through its equation, whoever holds more eats more
+  (`eat_le_ge_le`) and values one more claim less
+  (`worth_le_ge_le`, reusing `eat_le_ge_le` by name; the
+  backward step reads the two inequalities in exactly that
+  direction). So eating and worth propagate from a
+  non-holder on the smaller side to a holder on the larger
+  side. Claims carried out do not: that order needs both
+  directions on both sides (`carried_out_le_of_ge_le_both`,
+  `next_le` read through `side_of_ge_le`), which in an
+  outcome only holding pays, so through a comeback it is
+  PARTIAL. The exact failing step of `next_le` under the
+  asymmetry is its last one, turning a crossed
+  carrying-out at the next dates into a crossed worth here,
+  which needs the smaller side's `euler_le` and the larger
+  side's `euler_ge`. PAID: the abstract `SideGe`, `SideLe`
+  and `Gap` fields are hypotheses a caller must pay, the
+  `euler_le` direction only through holding. CANCELS: the
+  patience and the weights in the one steps. NOWHERE: the
+  fields themselves; no outcome, and no two outcomes, are
+  claimed from these steps.
 
 ## NEGATIVE
 
@@ -396,6 +422,35 @@ second outcome with differing savers.
   every date, summable and never zero, so `tail_gap_summable`
   alone does not give finite capital agreement. Numbers, not an
   outcome, and no two outcomes are claimed from them.
+- `worth_le_ge_le_NEGATIVE_ge_only`: the worth comparison with
+  `euler_ge` on both sides is false, on the constants of
+  `euler_ge_only_NEGATIVE`: the smaller side meets the margin
+  equation, the larger meets `euler_ge` and not `euler_le`,
+  the `Gap` holds, claims coming in are ordered, and worth is
+  not, `1` against `1 / 2`. Dropping the larger side's
+  `euler_le` breaks worth as it breaks eating. Constant paths,
+  not an outcome, and no two outcomes are claimed.
+- `next_le_ge_le_NEGATIVE`, `next_le_NEGATIVE_smaller_side` and
+  `next_le_NEGATIVE_larger_side`: the carried-out order under
+  the asymmetry is false, and adding back either missing
+  direction alone does not give it. In the family of
+  `next_le_counterexample_of_returns` the two sides come in
+  with nothing at the first date, eating and worth are ordered
+  there, the `Gap` holds in both orders, and claims carried
+  out are `1` against `1 / 2`; after that the larger side
+  comes in with less by `(1 / 2) ^ t` and the reverse `Gap`
+  is met exactly. With returns `1 / 2` against `3 / 2` after
+  the first date neither missing direction holds; with
+  `3 / 2` against `2` the smaller side meets the equation
+  itself and only the larger side's `euler_ge` is missing;
+  with `1 / 2` against `5 / 6` then `3 / 2` the larger side
+  meets the equation itself and only the smaller side's
+  `euler_le` is missing. So the price in
+  `carried_out_le_of_ge_le_both`, both directions on both
+  sides, is exact, and `next_le` and the carried-out step of
+  `one_path` do not upgrade to the asymmetry. Paths meeting
+  the stated fields, not an outcome, and no two outcomes are
+  claimed from them.
 
 ## Limits
 
@@ -429,6 +484,16 @@ second outcome with differing savers.
   (`global_one_outcome_of_side`), and a side for one household
   globally would need it to hold at every date with its claims
   ordering capital, which sole holding gives only in the tail.
+  The asymmetric bridge stops at the same place from the other
+  side: eating and worth propagate from a non-holder on the
+  smaller side to a holder on the larger side
+  (`eat_le_ge_le`, `worth_le_ge_le`), but claims carried out
+  do not (`next_le_ge_le_NEGATIVE`, and either missing
+  direction alone added back still does not give it), so an
+  asymmetric `one_path` through a comeback, where either side
+  may not hold, is not available from these fields. The exact
+  failing step is the last step of `next_le`, named in
+  `carried_out_le_of_ge_le_both`.
 - That an outcome in the band exists at all, with unlike patience, is
   not shown here, as in `CoreUnlikeCurvature`. The counterexample
   paths show the margin hypotheses are not empty; they are not an
@@ -491,6 +556,18 @@ second outcome with differing savers.
   everything alone. The comeback shape, and two outcomes in it,
   are likewise OPEN. No example of two outcomes is known here,
   and none is claimed.
+- Whether the carried-out order, and with it an asymmetric
+  `one_path`, holds in an outcome through a comeback by some
+  step other than the last step of `next_le`. At the
+  `SideGe`/`SideLe`/`Gap` level it is false, with either
+  missing direction alone added back still false
+  (`next_le_ge_le_NEGATIVE` and the two variants), while
+  eating and worth do propagate that way (`eat_le_ge_le`,
+  `worth_le_ge_le`). So a proof in an outcome must use what
+  those fields do not carry: the return and the pay tied to
+  capital across dates, clearing beyond the `Gap`, or the
+  vote. That is the same cross-date link the comeback shape
+  above is narrowed to, and it is OPEN.
 -/
 
 namespace CoreWhoRunsOut
@@ -4443,6 +4520,703 @@ theorem come_back_often_own_capital [W.Plain]
   exact ⟨t, htT, ht0, ht1, heats, hbound, hband, hown_band,
     hown_pay, hjump⟩
 
+/-- **Whoever holds more values one more claim less, with the
+margin equation weakened asymmetrically (PROVED).**
+`CoreOneWhenUnlike.worth_le` with the smaller side's equation
+weakened to `euler_ge`, the inequality every household
+satisfies, and the larger side's weakened only to `euler_le`,
+which a holder gives through its equation: the same asymmetry
+as `eat_le_ge_le`, which this reuses by name for the eating
+order. The backward step reads the two inequalities in exactly
+that direction: the larger side's worth here is at most its
+next dates' worth (`SideLe.euler_le`), term by term at most
+the smaller side's next dates' worth (the eating order, the
+return falling by the `Gap`, and the worth order at the next
+dates), and that is at most the smaller side's worth here
+(`SideGe.euler_ge`). So the worth comparison, like the eating
+order, propagates from a non-holder on the smaller side to a
+holder on the larger side. What does not follow is the order
+of claims carried out: `next_le_ge_le_NEGATIVE` below, where
+the eating order and this worth order both hold at the first
+date and the carried-out order still fails. PAID: the `Gap`
+fields and both margin inequalities are hypotheses of this
+abstract statement, paid by nobody here; a caller in an
+outcome must pay them as `tail_gap` and `tail_side` pay
+theirs, the larger side's `euler_le` only through holding.
+CANCELS: the patience and the weights `p` in the backward
+step. NOWHERE: `SideGe`, `SideLe` and `Gap` themselves; no
+outcome, and no two outcomes, are claimed. -/
+theorem worth_le_ge_le {S : Type*} [Fintype S] [Nonempty S]
+    {σ β fl top d κg : ℝ} {kk : ℕ}
+    {row : IHist S → ℕ} {shut : IHist S → Prop}
+    {p A B C q r A' B' C' q' r' : IHist S → ℝ}
+    (hσ : 0 < σ) (hβ : 0 < β) (hd : 0 < d) (hd1 : d ≤ 1)
+    (hκ : 0 < κg) (hfl : 0 < fl) (hrow : ∀ n, row n ≤ kk)
+    (hrs : ∀ n s, shut (ich n s) → row (ich n s) = row n + 1)
+    (hp : ∀ n, 0 < p n)
+    (h : SideGe σ β fl top d kk row shut p A B C q r)
+    (h' : SideLe σ β fl top d kk row shut p A' B' C' q' r')
+    (g : Gap κg d A B C r A' B' C' r') :
+    ∀ (i : ℕ) (n : IHist S), kk ≤ row n + i → A n ≤ A' n →
+      C' n ^ (-σ) * q' n ≤ C n ^ (-σ) * q n := by
+  have hC : ∀ n, 0 < C n := fun n => hfl.trans_le (h.eat n).1
+  have u : ∀ n, 0 < C n ^ (-σ) := fun n => Real.rpow_pos_of_pos (hC n) _
+  have hu : ∀ {n}, A n ≤ A' n → C' n ^ (-σ) ≤ C n ^ (-σ) := fun hA =>
+    Real.rpow_le_rpow_of_nonpos (hC _)
+      (eat_le_ge_le hσ hβ hd hd1 hκ hfl hrow hrs hp h h' g hA)
+      (by linarith)
+  have easy : ∀ n, q' n = 1 → A n ≤ A' n →
+      C' n ^ (-σ) * q' n ≤ C n ^ (-σ) * q n := fun n h1 hA => by
+    rw [h1, mul_one]
+    exact (hu hA).trans (le_mul_of_one_le_right (u n).le (h.price n))
+  have back : ∀ n, q' n ≠ 1 → A n ≤ A' n →
+      (∀ s, q' (ich n s) ≠ 1 → A (ich n s) ≤ A' (ich n s) →
+        C' (ich n s) ^ (-σ) * q' (ich n s)
+          ≤ C (ich n s) ^ (-σ) * q (ich n s)) →
+      C' n ^ (-σ) * q' n ≤ C n ^ (-σ) * q n := by
+    intro n h1 hA hs
+    obtain ⟨h2, h3⟩ := h'.full n h1
+    refine le_of_mul_le_mul_left ?_ (hp n)
+    calc p n * (C' n ^ (-σ) * q' n)
+        ≤ β * ∑ s, p (ich n s) * (C' (ich n s) ^ (-σ)
+            * (r' (ich n s) + d * q' (ich n s))) := h'.euler_le n
+      _ ≤ β * ∑ s, p (ich n s) * (C (ich n s) ^ (-σ)
+            * (r (ich n s) + d * q (ich n s))) := by
+          refine mul_le_mul_of_nonneg_left
+            (sum_le_sum fun s _ => mul_le_mul_of_nonneg_left ?_
+              (hp _).le) hβ.le
+          have h4 : A (ich n s) ≤ A' (ich n s) := by
+            rw [h.next, h'.next, h3]
+            exact (h.keep n h2).trans
+              (mul_le_mul_of_nonneg_left hA hd.le)
+          have h5 : C' (ich n s) ^ (-σ) * q' (ich n s)
+              ≤ C (ich n s) ^ (-σ) * q (ich n s) := by
+            by_cases h6 : q' (ich n s) = 1
+            · exact easy _ h6 h4
+            · exact hs s h6 h4
+          have h6 : r' (ich n s) ≤ r (ich n s) := by
+            have h7 := (g.less _ h4).1
+            have h8 := mul_nonneg
+              (mul_nonneg hκ.le (sub_nonneg.2 h4)) (h'.pay (ich n s)).le
+            linarith
+          have h7 := mul_le_mul (hu h4) h6 (h'.pay (ich n s)).le
+            (u (ich n s)).le
+          have h8 := mul_le_mul_of_nonneg_left h5 hd.le
+          linarith
+      _ ≤ p n * (C n ^ (-σ) * q n) := h.euler_ge n
+  intro i
+  induction i with
+  | zero =>
+    intro n hi hA
+    by_cases h1 : q' n = 1
+    · exact easy n h1 hA
+    · exact back n h1 hA fun s h2 _ => by
+        have h3 := hrs n s (h'.full _ h2).1
+        have h4 := hrow (ich n s)
+        omega
+  | succ i ih =>
+    intro n hi hA
+    by_cases h1 : q' n = 1
+    · exact easy n h1 hA
+    · exact back n h1 hA fun s h2 h3 =>
+        ih _ (by rw [hrs n s (h'.full _ h2).1]; omega) h3
+
+/-- **The worth comparison's hypotheses are not empty
+(witness).** The constants of `eat_le_ge_le_witness`, read
+through `worth_le_ge_le` by name: `SideGe` on the smaller
+side, `SideLe` on the larger, the `Gap` between them, claims
+coming in ordered, and the worth order at the first date.
+Numbers meeting the hypotheses, not an outcome of the core.
+PAID: nothing. CANCELS: nothing. NOWHERE: the constants are
+assumed, which is the point of a witness. -/
+theorem worth_le_ge_le_witness :
+    ∃ A B C q r A' B' C' q' r' : IHist Unit → ℝ,
+      SideGe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A B C q r
+        ∧ SideLe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A' B' C' q' r'
+        ∧ Gap (S := Unit) (1 / 100) (1 / 2) A B C r A' B' C' r'
+        ∧ A (at' 0) ≤ A' (at' 0)
+        ∧ C' (at' 0) ^ (-(1 : ℝ)) * q' (at' 0)
+          ≤ C (at' 0) ^ (-(1 : ℝ)) * q (at' 0) := by
+  obtain ⟨A, B, C, q, r, A', B', C', q', r', hge, hle, g,
+    hA, -⟩ := eat_le_ge_le_witness
+  exact ⟨A, B, C, q, r, A', B', C', q', r', hge, hle, g, hA,
+    worth_le_ge_le (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num)
+      (fun _ => le_rfl) (fun _ _ hs => hs.elim)
+      (fun _ => by norm_num) hge hle g 0 (at' 0) (by simp) hA⟩
+
+
+/-- **The worth comparison with `euler_ge` on both sides is
+false (NEGATIVE, for that weakening).** The constants of
+`euler_ge_only_NEGATIVE`: the smaller side meets the margin
+equation itself, so it is a `SideGe` by `sideGe_of_side`; the
+larger side meets `euler_ge` and not `euler_le`; the `Gap`
+holds and claims coming in are ordered `1 ≤ 10`. Eating is
+`2` against `1`, so the worth order fails at the first date:
+`1` is not at most `1 / 2`. Dropping the larger side's
+`euler_le`, the one named hypothesis `worth_le_ge_le` asks
+of it, breaks the worth comparison just as it breaks the
+eating order. Constant paths meeting the stated fields, not
+an outcome of the core, and no two outcomes are claimed.
+PAID: nothing; the `Gap` fields are met by the constants,
+not paid by production, a split or a compute path. CANCELS:
+nothing. NOWHERE: the returns, the eating and the claims
+are assumed constants; that absence is what the example
+isolates. -/
+theorem worth_le_ge_le_NEGATIVE_ge_only :
+    ∃ A B C q r A' B' C' q' r' : IHist Unit → ℝ,
+      SideGe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A B C q r
+        ∧ SideGe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A' B' C' q' r'
+        ∧ Gap (S := Unit) (1 / 100) (1 / 2) A B C r A' B' C' r'
+        ∧ A (at' 0) ≤ A' (at' 0)
+        ∧ ¬ C' (at' 0) ^ (-(1 : ℝ)) * q' (at' 0)
+          ≤ C (at' 0) ^ (-(1 : ℝ)) * q (at' 0)
+        ∧ ¬ SideLe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A' B' C' q' r' := by
+  refine ⟨fun _ => 1, fun _ => 1, fun _ => 2, fun _ => 1,
+    fun _ => 3 / 2, fun _ => 10, fun _ => 10, fun _ => 1,
+    fun _ => 1, fun _ => 1 / 2, ?_, ?_, ?_, by norm_num,
+    by norm_num [Real.rpow_neg_one], ?_⟩
+  · exact sideGe_of_side
+      ⟨fun _ _ => rfl, fun _ => by norm_num,
+        fun _ => by norm_num, fun _ => by norm_num, fun _ => by
+          norm_num [Real.rpow_neg_one],
+        fun _ h1 => by norm_num at h1, fun _ h1 => h1.elim⟩
+  · refine ⟨fun _ _ => rfl, fun _ => by norm_num,
+      fun _ => by norm_num, fun _ => by norm_num, fun _ => ?_,
+      fun _ h1 => by norm_num at h1, fun _ h1 => h1.elim⟩
+    norm_num [Real.rpow_neg_one]
+  · exact ⟨fun _ _ => by norm_num,
+      fun _ _ => ⟨by norm_num, by norm_num⟩⟩
+  · intro hle
+    have h1 := hle.euler_le (at' 0)
+    norm_num [Real.rpow_neg_one] at h1
+
+/-- **Both margin inequalities are the margin equation
+(PROVED).** A side that is a `SideGe` and a `SideLe` is a
+`Side`, by `le_antisymm` on the two inequalities; every
+other field is shared. Composition, not a new margin claim:
+in an outcome only a holder pays both directions, through
+its equation, and a non-holder pays `SideGe` alone. PAID:
+nothing here; both inequalities are hypotheses a caller
+must pay. CANCELS: nothing. NOWHERE: the fields themselves,
+until a caller derives them. -/
+theorem side_of_ge_le {S : Type*} [Fintype S] {σ β fl top d : ℝ} {kk : ℕ}
+    {row : IHist S → ℕ} {shut : IHist S → Prop}
+    {p A B C q r : IHist S → ℝ}
+    (hge : SideGe σ β fl top d kk row shut p A B C q r)
+    (hle : SideLe σ β fl top d kk row shut p A B C q r) :
+    Side σ β fl top d kk row shut p A B C q r :=
+  ⟨hge.next, hge.eat, hge.price, hge.pay,
+    fun n => le_antisymm (hle.euler_le n) (hge.euler_ge n),
+    hge.full, hge.keep⟩
+
+/-- **Whoever holds more carries more out, at the price of
+both margin directions on both sides (PROVED, PARTIAL as an
+outcome claim).** `CoreOneWhenUnlike.next_le` read through
+`side_of_ge_le` by name: if each side meets both `euler_ge`
+and `euler_le`, and the `Gap` holds in both orders, then
+claims coming in ordered gives claims carried out ordered.
+That price is exact against the asymmetry of
+`eat_le_ge_le` and `worth_le_ge_le`: with only the smaller
+side's `euler_ge` and the larger side's `euler_le` the
+carried-out order is false (`next_le_ge_le_NEGATIVE`), and
+adding back either missing direction alone still does not
+give it (`next_le_NEGATIVE_smaller_side`,
+`next_le_NEGATIVE_larger_side`). The exact failing step of
+`next_le` under the asymmetry is its last one: a crossed
+carrying-out makes the next dates' worth strictly crossed,
+and turning that into a crossed worth at this date needs
+the smaller side's `euler_le` and the larger side's
+`euler_ge`, the two directions the asymmetry does not give.
+In an outcome a non-holder pays only `euler_ge`, so through
+a comeback, where either side may not hold, this ordering
+is not available from these fields; that is why the outcome
+claim is PARTIAL. PAID: the `Gap` fields in both orders and
+all four margin inequalities are hypotheses, paid by
+nobody here; a caller must pay both directions through
+holding, as `tail_side` does in the tail. CANCELS: the
+patience and the weights `p` inside `next_le`. NOWHERE:
+`SideGe`, `SideLe` and `Gap` themselves; no outcome, and
+no two outcomes, are claimed. -/
+theorem carried_out_le_of_ge_le_both {S : Type*} [Fintype S]
+    [Nonempty S] {σ β fl top d κg : ℝ} {kk : ℕ}
+    {row : IHist S → ℕ} {shut : IHist S → Prop}
+    {p A B C q r A' B' C' q' r' : IHist S → ℝ}
+    (hσ : 0 < σ) (hβ : 0 < β) (hd : 0 < d) (hd1 : d ≤ 1)
+    (hκ : 0 < κg) (hfl : 0 < fl) (hrow : ∀ n, row n ≤ kk)
+    (hrs : ∀ n s, shut (ich n s) → row (ich n s) = row n + 1)
+    (hp : ∀ n, 0 < p n)
+    (hge : SideGe σ β fl top d kk row shut p A B C q r)
+    (hle : SideLe σ β fl top d kk row shut p A B C q r)
+    (hge' : SideGe σ β fl top d kk row shut p A' B' C' q' r')
+    (hle' : SideLe σ β fl top d kk row shut p A' B' C' q' r')
+    (g : Gap κg d A B C r A' B' C' r')
+    (g' : Gap κg d A' B' C' r' A B C r)
+    {n : IHist S} (hA : A n ≤ A' n) : B n ≤ B' n :=
+  next_le hσ hβ hd hd1 hκ hfl hrow hrs hp
+    (side_of_ge_le hge hle) (side_of_ge_le hge' hle') g g' hA
+
+
+/-- **The carried-out comparison's hypotheses are not
+empty (witness).** Both sides the same constants as
+`eat_le_ge_le_witness`: claims in and out `1`, eating `1`,
+price `1`, return beside wear `3 / 2`, meeting the margin
+equation, so both inequalities on both sides, the `Gap` in
+both orders, and claims coming in and carried out ordered.
+Numbers meeting the hypotheses, not an outcome of the
+core. PAID: nothing. CANCELS: nothing. NOWHERE: the
+constants are assumed, which is the point of a witness. -/
+theorem carried_out_le_of_ge_le_both_witness :
+    ∃ A B C q r A' B' C' q' r' : IHist Unit → ℝ,
+      SideGe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A B C q r
+        ∧ SideLe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A B C q r
+        ∧ SideGe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A' B' C' q' r'
+        ∧ SideLe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A' B' C' q' r'
+        ∧ Gap (S := Unit) (1 / 100) (1 / 2) A B C r A' B' C' r'
+        ∧ Gap (S := Unit) (1 / 100) (1 / 2) A' B' C' r' A B C r
+        ∧ A (at' 0) ≤ A' (at' 0) ∧ B (at' 0) ≤ B' (at' 0) := by
+  refine ⟨fun _ => 1, fun _ => 1, fun _ => 1, fun _ => 1,
+    fun _ => 3 / 2, fun _ => 1, fun _ => 1, fun _ => 1,
+    fun _ => 1, fun _ => 3 / 2, ?_, ?_, ?_, ?_, ?_, ?_,
+    by norm_num, by norm_num⟩
+  · refine ⟨fun _ _ => rfl, fun _ => by norm_num,
+      fun _ => by norm_num, fun _ => by norm_num, fun _ => ?_,
+      fun _ h1 => by norm_num at h1, fun _ h1 => h1.elim⟩
+    norm_num [Real.rpow_neg_one]
+  · refine ⟨fun _ _ => rfl, fun _ => by norm_num,
+      fun _ => by norm_num, fun _ => by norm_num, fun _ => ?_,
+      fun _ h1 => by norm_num at h1, fun _ h1 => h1.elim⟩
+    norm_num [Real.rpow_neg_one]
+  · refine ⟨fun _ _ => rfl, fun _ => by norm_num,
+      fun _ => by norm_num, fun _ => by norm_num, fun _ => ?_,
+      fun _ h1 => by norm_num at h1, fun _ h1 => h1.elim⟩
+    norm_num [Real.rpow_neg_one]
+  · refine ⟨fun _ _ => rfl, fun _ => by norm_num,
+      fun _ => by norm_num, fun _ => by norm_num, fun _ => ?_,
+      fun _ h1 => by norm_num at h1, fun _ h1 => h1.elim⟩
+    norm_num [Real.rpow_neg_one]
+  · exact ⟨fun _ _ => by norm_num,
+      fun _ _ => ⟨by norm_num, by norm_num⟩⟩
+  · exact ⟨fun _ _ => by norm_num,
+      fun _ _ => ⟨by norm_num, by norm_num⟩⟩
+
+/-- **The carried-out counterexample, at given returns
+(NEGATIVE family).** One curvature `1`, patience `1 / 2`,
+wear leaving `1 / 2`, floor `1`, top `2`, gap rate
+`1 / 100`, price `1`, financing never shut. The smaller
+side comes in with nothing at the first date and `1` after,
+carries out `1` always and eats `1` always. The larger
+side comes in with nothing at the first date and
+`1 - (1 / 2) ^ t` at date `t` after, carries out
+`1 - (1 / 2) ^ (t + 1)` and eats `3 / 2` at the first date
+and `1` after. Claims coming in agree at the first date,
+eating is ordered there, and the worth order of
+`worth_le_ge_le` holds there, `2 / 3` against `1`; claims
+carried out are not ordered, `1` against `1 / 2`. At every
+later date the larger side comes in with less, by
+`(1 / 2) ^ t`, and the reverse `Gap` is met exactly: what
+it eats plus what it carries out plus wear's share of the
+gap is what the smaller side eats and carries out. The
+returns are the only freedom left, and the hypotheses on
+them are exactly what the three counterexamples below
+spend: the smaller side's return after the first date at
+most `3 / 2` pays its `euler_ge`; the larger side's return
+at the second date at least `5 / 6` and after at least
+`3 / 2` pays its `euler_le`; equal returns at the first
+date pay both `Gap` orders there, where claims coming in
+agree; and the larger return beating the smaller by the
+factor `101 / 100` after the first date pays the reverse
+`Gap`'s return fall, the gap `(1 / 2) ^ t` being at most
+`1`. Paths meeting the stated fields, not an outcome of
+the core, and no two outcomes are claimed from them.
+PAID: nothing; every field is met by the stated paths and
+the return hypotheses, not by production, a split or a
+compute path. CANCELS: nothing. NOWHERE: the returns, the
+eating and the claims are assumed paths; that absence is
+what the family isolates, namely that the carried-out
+order needs margin directions a non-holder does not pay. -/
+theorem next_le_counterexample_of_returns
+    {r r' : IHist Unit → ℝ}
+    (hrpos : ∀ n, 0 < r n) (hr'pos : ∀ n, 0 < r' n)
+    (hrle : ∀ n, n.1 ≠ 0 → r n ≤ 3 / 2)
+    (hr'1 : ∀ n, n.1 = 1 → 5 / 6 ≤ r' n)
+    (hr'ge : ∀ n, 2 ≤ n.1 → 3 / 2 ≤ r' n)
+    (hrroot : r' (at' 0) = r (at' 0))
+    (hgap' : ∀ n, n.1 ≠ 0 → (101 / 100) * r n ≤ r' n
+      ∧ (101 / 100) * (r n + 1 / 2) ≤ r' n + 1 / 2) :
+    ∃ A B C q rr A' B' C' q' rr' : IHist Unit → ℝ,
+      SideGe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A B C q rr
+        ∧ SideLe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A' B' C' q' rr'
+        ∧ Gap (S := Unit) (1 / 100) (1 / 2) A B C rr A' B' C' rr'
+        ∧ Gap (S := Unit) (1 / 100) (1 / 2) A' B' C' rr' A B C rr
+        ∧ A (at' 0) ≤ A' (at' 0) ∧ ¬ B (at' 0) ≤ B' (at' 0)
+        ∧ C (at' 0) ≤ C' (at' 0)
+        ∧ C' (at' 0) ^ (-(1 : ℝ)) * q' (at' 0)
+          ≤ C (at' 0) ^ (-(1 : ℝ)) * q (at' 0)
+        ∧ rr = r ∧ rr' = r' ∧ C = (fun _ => 1)
+        ∧ C' = (fun n => if n.1 = 0 then 3 / 2 else 1)
+        ∧ q = (fun _ => 1) ∧ q' = (fun _ => 1) := by
+  refine ⟨fun n => if n.1 = 0 then 0 else 1, fun _ => 1,
+    fun _ => 1, fun _ => 1, r,
+    fun n => 1 - (1 / 2) ^ n.1, fun n => 1 - (1 / 2) ^ (n.1 + 1),
+    fun n => if n.1 = 0 then 3 / 2 else 1, fun _ => 1, r',
+    ?_, ?_, ?_, ?_, by norm_num [at'], by norm_num [at'], by norm_num [at'],
+    by norm_num [at', Real.rpow_neg_one], rfl, rfl, rfl, rfl, rfl, rfl⟩
+  · refine ⟨fun n s => ?_, fun n => by norm_num,
+      fun n => by norm_num, hrpos, fun n => ?_,
+      fun n h1 => by norm_num at h1, fun n h1 => h1.elim⟩
+    · show (if (ich n s).1 = 0 then (0 : ℝ) else 1) = 1
+      rw [ite_eq_right (show (ich n s).1 ≠ 0 from Nat.succ_ne_zero _)]
+    · have h1 : r (ich n ()) ≤ 3 / 2 :=
+        hrle _ (Nat.succ_ne_zero _)
+      simp [Real.rpow_neg_one]
+      linarith
+  · refine ⟨fun n s => rfl, fun n => by split_ifs <;> norm_num,
+      fun n => by norm_num, hr'pos, fun n => ?_,
+      fun n h1 => by norm_num at h1, fun n h1 => h1.elim⟩
+    · by_cases hn : n.1 = 0
+      · have h1 : 5 / 6 ≤ r' (ich n ()) := hr'1 _ (by
+          show n.1 + 1 = 1; omega)
+        have hC : ∀ s : Unit,
+            (if (ich n s).1 = 0 then (3 / 2 : ℝ) else 1) = 1 :=
+          fun s => ite_eq_right (Nat.succ_ne_zero _)
+        simp [hn, hC, Real.rpow_neg_one]
+        linarith
+      · have h1 : 3 / 2 ≤ r' (ich n ()) := hr'ge _ (by
+          show 2 ≤ n.1 + 1; omega)
+        have hC : ∀ s : Unit,
+            (if (ich n s).1 = 0 then (3 / 2 : ℝ) else 1) = 1 :=
+          fun s => ite_eq_right (Nat.succ_ne_zero _)
+        simp [hn, hC, Real.rpow_neg_one]
+        linarith
+  · refine ⟨fun n hA => ?_, fun n hA => ?_⟩
+    · by_cases hn : n.1 = 0
+      · simp [hn]
+        norm_num
+      · exfalso
+        rw [ite_eq_right hn] at hA
+        have h1 : (0 : ℝ) < (1 / 2) ^ n.1 :=
+          pow_pos (by norm_num) _
+        linarith
+    · by_cases hn : n.1 = 0
+      · have hn' : n = at' 0 := by
+          obtain ⟨t, ht⟩ := n
+          simp only [] at hn
+          subst hn
+          rfl
+        subst hn'
+        rw [hrroot]
+        constructor <;> simp [at']
+      · exfalso
+        rw [ite_eq_right hn] at hA
+        have h1 : (0 : ℝ) < (1 / 2) ^ n.1 :=
+          pow_pos (by norm_num) _
+        linarith
+  · refine ⟨fun n _ => ?_, fun n _ => ?_⟩
+    · by_cases hn : n.1 = 0
+      · simp [hn]
+        norm_num
+      · have hpow : (1 / 2 : ℝ) ^ (n.1 + 1)
+            = (1 / 2) * (1 / 2) ^ n.1 := by
+          rw [pow_succ]; ring
+        rw [ite_eq_right hn, ite_eq_right hn]
+        linarith
+    · by_cases hn : n.1 = 0
+      · have hn' : n = at' 0 := by
+          obtain ⟨t, ht⟩ := n
+          simp only [] at hn
+          subst hn
+          rfl
+        subst hn'
+        rw [hrroot]
+        constructor <;> simp [at']
+      · obtain ⟨g1, g2⟩ := hgap' n hn
+        have h1 : (0 : ℝ) < (1 / 2) ^ n.1 :=
+          pow_pos (by norm_num) _
+        have h2 : (1 / 2 : ℝ) ^ n.1 ≤ 1 :=
+          pow_le_one₀ (by norm_num) (by norm_num)
+        have hr0 := (hrpos n).le
+        have h3 := mul_nonneg (sub_nonneg.2 h2) hr0
+        have h4 := mul_nonneg (sub_nonneg.2 h2)
+          (show (0 : ℝ) ≤ r n + 1 / 2 by linarith)
+        rw [ite_eq_right hn]
+        constructor <;> nlinarith
+
+/-- **The carried-out order under the asymmetry is false
+(NEGATIVE, for `next_le` weakened that way).** The paths
+of `next_le_counterexample_of_returns` with the smaller
+side's return `1` at the first date and `1 / 2` after, the
+larger side's `1` then `3 / 2`: the smaller side is a
+`SideGe` and not a `SideLe` (its worth here is `1`, its
+next dates' worth `1 / 2`), the larger side is a `SideLe`
+and not a `SideGe` (its next dates' worth at the first
+date is `1`, its worth there `2 / 3`), the `Gap` holds in
+both orders, claims coming in agree at the first date,
+eating and worth are ordered there, and claims carried
+out are not: `1` against `1 / 2`. So `next_le`, and with
+it the carried-out step of `one_path`, does not upgrade
+to the asymmetry that `eat_le_ge_le` and `worth_le_ge_le`
+do upgrade to. The failing step is the last step of
+`next_le`, named in `carried_out_le_of_ge_le_both`: the
+crossed carrying-out is already there at the second date,
+where the larger side comes in with `1 / 2` against `1`
+and its return `3 / 2` beats the smaller side's `1 / 2`,
+and only the two missing margin directions could turn
+that back into a crossed worth at the first date. Paths
+meeting the stated fields, not an outcome of the core,
+and no two outcomes are claimed from them. PAID:
+nothing; the fields are met by the stated paths. CANCELS:
+nothing. NOWHERE: the returns, the eating and the claims
+are assumed paths, not paid by production, a split or a
+compute path. -/
+theorem next_le_ge_le_NEGATIVE :
+    ∃ A B C q r A' B' C' q' r' : IHist Unit → ℝ,
+      SideGe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A B C q r
+        ∧ SideLe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A' B' C' q' r'
+        ∧ Gap (S := Unit) (1 / 100) (1 / 2) A B C r A' B' C' r'
+        ∧ Gap (S := Unit) (1 / 100) (1 / 2) A' B' C' r' A B C r
+        ∧ A (at' 0) ≤ A' (at' 0) ∧ ¬ B (at' 0) ≤ B' (at' 0)
+        ∧ C (at' 0) ≤ C' (at' 0)
+        ∧ C' (at' 0) ^ (-(1 : ℝ)) * q' (at' 0)
+          ≤ C (at' 0) ^ (-(1 : ℝ)) * q (at' 0)
+        ∧ ¬ SideLe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A B C q r
+        ∧ ¬ SideGe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A' B' C' q' r' := by
+  obtain ⟨A, B, C, q, rr, A', B', C', q', rr', hge, hle, g, g',
+    hA, hB, hC, hw, hrr, hrr', hCeq, hC'eq, hqeq, hq'eq⟩ :=
+    next_le_counterexample_of_returns
+      (r := fun n => if n.1 = 0 then 1 else 1 / 2)
+      (r' := fun n => if n.1 = 0 then 1 else 3 / 2)
+      (fun n => by split_ifs <;> norm_num)
+      (fun n => by split_ifs <;> norm_num)
+      (fun n hn => by rw [ite_eq_right hn]; norm_num)
+      (fun n hn => by
+        rw [ite_eq_right (show n.1 ≠ 0 by omega)]; norm_num)
+      (fun n hn => by
+        rw [ite_eq_right (show n.1 ≠ 0 by omega)] )
+      (by norm_num [at'])
+      (fun n hn => by
+        rw [ite_eq_right hn, ite_eq_right hn]
+        constructor <;> norm_num)
+  subst hrr; subst hrr'; subst hCeq; subst hC'eq
+  subst hqeq; subst hq'eq
+  refine ⟨A, B, _, _, _, A', B', _, _, _, hge, hle, g, g',
+    hA, hB, hC, hw, fun hle2 => ?_, fun hge2 => ?_⟩
+  · have h1 := hle2.euler_le (at' 0)
+    have hchild : ∀ s : Unit,
+        (if (ich (at' 0) s).1 = 0 then (1 : ℝ) else 1 / 2) = 1 / 2 :=
+      fun s => ite_eq_right (Nat.succ_ne_zero _)
+    simp only [Fintype.sum_unique, Real.rpow_neg_one, one_mul,
+      mul_one, inv_one] at h1
+    rw [hchild default] at h1
+    norm_num at h1
+  · have h1 := hge2.euler_ge (at' 0)
+    have hchild : ∀ s : Unit,
+        (if (ich (at' 0) s).1 = 0 then (3 / 2 : ℝ) else 1) = 1 :=
+      fun s => ite_eq_right (Nat.succ_ne_zero _)
+    have hrchild : ∀ s : Unit,
+        (if (ich (at' 0) s).1 = 0 then (1 : ℝ) else 3 / 2) = 3 / 2 :=
+      fun s => ite_eq_right (Nat.succ_ne_zero _)
+    have hroot : (if (at' 0).1 = 0 then (3 / 2 : ℝ) else 1)
+        = 3 / 2 := ite_eq_left rfl
+    simp only [Fintype.sum_unique, Real.rpow_neg_one, one_mul,
+      mul_one, hroot] at h1
+    rw [hchild default, hrchild default] at h1
+    norm_num at h1
+
+/-- **Adding back the smaller side's `euler_le` alone
+does not give the carried-out order (NEGATIVE).** The same
+paths with the smaller side's return `3 / 2` after the
+first date, so it meets the margin equation itself and is
+a `Side`, and the larger side's return `2` after the first
+date, so it is a `SideLe` and not a `SideGe` (its next
+dates' worth at the first date is `5 / 4`, its worth there
+`2 / 3`). The `Gap` holds in both orders, claims coming
+in agree, eating and worth are ordered at the first date,
+and claims carried out are not. So the larger side's
+`euler_ge` is a named hypothesis the carried-out order
+cannot drop, even with the smaller side holding outright.
+Paths meeting the stated fields, not an outcome of the
+core, and no two outcomes are claimed. PAID: nothing.
+CANCELS: nothing. NOWHERE: the returns, the eating and
+the claims are assumed paths. -/
+theorem next_le_NEGATIVE_smaller_side :
+    ∃ A B C q r A' B' C' q' r' : IHist Unit → ℝ,
+      Side (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A B C q r
+        ∧ SideLe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A' B' C' q' r'
+        ∧ Gap (S := Unit) (1 / 100) (1 / 2) A B C r A' B' C' r'
+        ∧ Gap (S := Unit) (1 / 100) (1 / 2) A' B' C' r' A B C r
+        ∧ A (at' 0) ≤ A' (at' 0) ∧ ¬ B (at' 0) ≤ B' (at' 0)
+        ∧ C (at' 0) ≤ C' (at' 0)
+        ∧ C' (at' 0) ^ (-(1 : ℝ)) * q' (at' 0)
+          ≤ C (at' 0) ^ (-(1 : ℝ)) * q (at' 0)
+        ∧ ¬ SideGe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A' B' C' q' r' := by
+  obtain ⟨A, B, C, q, rr, A', B', C', q', rr', hge, hle, g, g',
+    hA, hB, hC, hw, hrr, hrr', hCeq, hC'eq, hqeq, hq'eq⟩ :=
+    next_le_counterexample_of_returns
+      (r := fun n => if n.1 = 0 then 1 else 3 / 2)
+      (r' := fun n => if n.1 = 0 then 1 else 2)
+      (fun n => by split_ifs <;> norm_num)
+      (fun n => by split_ifs <;> norm_num)
+      (fun n hn => by rw [ite_eq_right hn] )
+      (fun n hn => by
+        rw [ite_eq_right (show n.1 ≠ 0 by omega)]; norm_num)
+      (fun n hn => by
+        rw [ite_eq_right (show n.1 ≠ 0 by omega)]; norm_num)
+      (by norm_num [at'])
+      (fun n hn => by
+        rw [ite_eq_right hn, ite_eq_right hn]
+        constructor <;> norm_num)
+  subst hrr; subst hrr'; subst hCeq; subst hC'eq
+  subst hqeq; subst hq'eq
+  have hle2 : SideLe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+      (fun _ => 0) (fun _ => False) (fun _ => 1) A B
+      (fun _ => 1) (fun _ => 1)
+      (fun n => if n.1 = 0 then 1 else 3 / 2) :=
+    ⟨hge.next, hge.eat, hge.price, hge.pay, fun n => by
+      have hchild : ∀ s : Unit,
+          (if (ich n s).1 = 0 then (1 : ℝ) else 3 / 2) = 3 / 2 :=
+        fun s => ite_eq_right (Nat.succ_ne_zero _)
+      simp only [Fintype.sum_unique, Real.rpow_neg_one, one_mul,
+        mul_one, inv_one]
+      rw [hchild default]
+      norm_num,
+      hge.full, hge.keep⟩
+  refine ⟨A, B, _, _, _, A', B', _, _, _,
+    side_of_ge_le hge hle2, hle, g, g', hA, hB, hC, hw,
+    fun hge2 => ?_⟩
+  have h1 := hge2.euler_ge (at' 0)
+  have hchild : ∀ s : Unit,
+      (if (ich (at' 0) s).1 = 0 then (3 / 2 : ℝ) else 1) = 1 :=
+    fun s => ite_eq_right (Nat.succ_ne_zero _)
+  have hrchild : ∀ s : Unit,
+      (if (ich (at' 0) s).1 = 0 then (1 : ℝ) else 2) = 2 :=
+    fun s => ite_eq_right (Nat.succ_ne_zero _)
+  have hroot : (if (at' 0).1 = 0 then (3 / 2 : ℝ) else 1)
+      = 3 / 2 := ite_eq_left rfl
+  simp only [Fintype.sum_unique, Real.rpow_neg_one, one_mul,
+    mul_one, hroot] at h1
+  rw [hchild default, hrchild default] at h1
+  norm_num at h1
+
+/-- **Adding back the larger side's `euler_ge` alone
+does not give the carried-out order (NEGATIVE).** The same
+paths with the smaller side's return `1 / 2` after the
+first date, so it is a `SideGe` and not a `SideLe`, and
+the larger side's return `5 / 6` at the second date and
+`3 / 2` after, so it meets the margin equation itself:
+at the first date its next dates' worth is
+`(1 / 2) * (5 / 6 + 1 / 2) = 2 / 3`, its worth there, and
+after that `1` against `1`. It is a `Side`, the `Gap`
+holds in both orders, claims coming in agree, eating and
+worth are ordered at the first date, and claims carried
+out are not. So the smaller side's `euler_le` is also a
+named hypothesis the carried-out order cannot drop, even
+with the larger side holding outright. Together with
+`next_le_NEGATIVE_smaller_side` this makes the price in
+`carried_out_le_of_ge_le_both` exact: both directions on
+both sides, no one of the four dropped. Paths meeting
+the stated fields, not an outcome of the core, and no two
+outcomes are claimed. PAID: nothing. CANCELS: nothing.
+NOWHERE: the returns, the eating and the claims are
+assumed paths. -/
+theorem next_le_NEGATIVE_larger_side :
+    ∃ A B C q r A' B' C' q' r' : IHist Unit → ℝ,
+      SideGe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A B C q r
+        ∧ Side (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A' B' C' q' r'
+        ∧ Gap (S := Unit) (1 / 100) (1 / 2) A B C r A' B' C' r'
+        ∧ Gap (S := Unit) (1 / 100) (1 / 2) A' B' C' r' A B C r
+        ∧ A (at' 0) ≤ A' (at' 0) ∧ ¬ B (at' 0) ≤ B' (at' 0)
+        ∧ C (at' 0) ≤ C' (at' 0)
+        ∧ C' (at' 0) ^ (-(1 : ℝ)) * q' (at' 0)
+          ≤ C (at' 0) ^ (-(1 : ℝ)) * q (at' 0)
+        ∧ ¬ SideLe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+          (fun _ => 0) (fun _ => False) (fun _ => 1) A B C q r := by
+  obtain ⟨A, B, C, q, rr, A', B', C', q', rr', hge, hle, g, g',
+    hA, hB, hC, hw, hrr, hrr', hCeq, hC'eq, hqeq, hq'eq⟩ :=
+    next_le_counterexample_of_returns
+      (r := fun n => if n.1 = 0 then 1 else 1 / 2)
+      (r' := fun n => if n.1 = 0 then 1
+        else if n.1 = 1 then 5 / 6 else 3 / 2)
+      (fun n => by split_ifs <;> norm_num)
+      (fun n => by split_ifs <;> norm_num)
+      (fun n hn => by rw [ite_eq_right hn]; norm_num)
+      (fun n hn => by
+        rw [ite_eq_right (show n.1 ≠ 0 by omega),
+          ite_eq_left hn] )
+      (fun n hn => by
+        rw [ite_eq_right (show n.1 ≠ 0 by omega),
+          ite_eq_right (show n.1 ≠ 1 by omega)] )
+      (by norm_num [at'])
+      (fun n hn => by
+        rw [ite_eq_right hn]
+        by_cases hn1 : n.1 = 1
+        · rw [ite_eq_right hn, ite_eq_left hn1]
+          constructor <;> norm_num
+        · rw [ite_eq_right hn, ite_eq_right hn1]
+          constructor <;> norm_num)
+  subst hrr; subst hrr'; subst hCeq; subst hC'eq
+  subst hqeq; subst hq'eq
+  have hge2 : SideGe (S := Unit) 1 (1 / 2) 1 2 (1 / 2) 0
+      (fun _ => 0) (fun _ => False) (fun _ => 1) A' B'
+      (fun n => if n.1 = 0 then 3 / 2 else 1) (fun _ => 1)
+      (fun n => if n.1 = 0 then 1
+        else if n.1 = 1 then 5 / 6 else 3 / 2) :=
+    ⟨hle.next, hle.eat, hle.price, hle.pay, fun n => by
+      have hCchild : ∀ s : Unit,
+          (if (ich n s).1 = 0 then (3 / 2 : ℝ) else 1) = 1 :=
+        fun s => ite_eq_right (Nat.succ_ne_zero _)
+      by_cases hn : n.1 = 0
+      · have hrchild : ∀ s : Unit,
+            (if (ich n s).1 = 0 then (1 : ℝ)
+              else if (ich n s).1 = 1 then 5 / 6 else 3 / 2)
+            = 5 / 6 := fun s => by
+          show (if n.1 + 1 = 0 then (1 : ℝ)
+            else if n.1 + 1 = 1 then 5 / 6 else 3 / 2) = 5 / 6
+          rw [ite_eq_right (by omega), ite_eq_left (by omega)]
+        simp [hn, hCchild, hrchild, Real.rpow_neg_one]
+        norm_num
+      · have hrchild : ∀ s : Unit,
+            (if (ich n s).1 = 0 then (1 : ℝ)
+              else if (ich n s).1 = 1 then 5 / 6 else 3 / 2)
+            = 3 / 2 := fun s => by
+          show (if n.1 + 1 = 0 then (1 : ℝ)
+            else if n.1 + 1 = 1 then 5 / 6 else 3 / 2) = 3 / 2
+          rw [ite_eq_right (by omega), ite_eq_right (by omega)]
+        simp [hn, hCchild, hrchild, Real.rpow_neg_one]
+        norm_num,
+      hle.full, hle.keep⟩
+  refine ⟨A, B, _, _, _, A', B', _, _, _, hge,
+    side_of_ge_le hge2 hle, g, g', hA, hB, hC, hw,
+    fun hle2 => ?_⟩
+  have h1 := hle2.euler_le (at' 0)
+  have hchild : ∀ s : Unit,
+      (if (ich (at' 0) s).1 = 0 then (1 : ℝ) else 1 / 2) = 1 / 2 :=
+    fun s => ite_eq_right (Nat.succ_ne_zero _)
+  simp only [Fintype.sum_unique, Real.rpow_neg_one, one_mul,
+    mul_one, inv_one] at h1
+  rw [hchild default] at h1
+  norm_num at h1
+
 end CoreWhoRunsOut
 
 #print axioms CoreWhoRunsOut.weighted_step_le
@@ -4500,3 +5274,13 @@ end CoreWhoRunsOut
 #print axioms CoreWhoRunsOut.euler_ge_only_NEGATIVE
 #print axioms CoreWhoRunsOut.tail_agree_or_gap_positive_summable
 #print axioms CoreWhoRunsOut.come_back_often_own_capital
+#print axioms CoreWhoRunsOut.worth_le_ge_le
+#print axioms CoreWhoRunsOut.worth_le_ge_le_witness
+#print axioms CoreWhoRunsOut.worth_le_ge_le_NEGATIVE_ge_only
+#print axioms CoreWhoRunsOut.side_of_ge_le
+#print axioms CoreWhoRunsOut.carried_out_le_of_ge_le_both
+#print axioms CoreWhoRunsOut.carried_out_le_of_ge_le_both_witness
+#print axioms CoreWhoRunsOut.next_le_counterexample_of_returns
+#print axioms CoreWhoRunsOut.next_le_ge_le_NEGATIVE
+#print axioms CoreWhoRunsOut.next_le_NEGATIVE_smaller_side
+#print axioms CoreWhoRunsOut.next_le_NEGATIVE_larger_side
