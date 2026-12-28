@@ -2,7 +2,7 @@
 
 As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,102 modules and 23,184 audited declarations. Capstones
+manifest holds 2,104 modules and 23,216 audited declarations. Capstones
 remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
 10 PARTIAL survivors. Every audited declaration uses only the
 three standard axioms. The summary directly below was first written for v2.30 and is
@@ -151,6 +151,10 @@ the formula repository, and 138 of the audited declarations on main are its own,
   claims earn, below one, may be added. There is still an equilibrium with votes and no last date. `old_cap_test` says exactly when an old equilibrium stays one.
   `rent_only_NEGATIVE` is a yearly example in which the old limit holds a majority of workers back. `no_limit_NEGATIVE` has two dates: if a majority may charge
   the owners any amount, there may be no equilibrium. Who sets the part is **OPEN**.
+- **The complete loop with log utility** (`CoreAnyCurvature.loop_any_curvature`, `loop_log`): the core asked for curvature above one. Now each household may have any curvature of one
+  and above, log among them, with votes, real shocks, failed repairs and no last date as before. With log nothing is asked of an owner who never works beyond `β < 1`.
+  The yearly town holds for every pair of such curvatures. Curvature zero fails where a unit saved is worth more than a unit eaten (`linear_NEGATIVE`). Curvature
+  between zero and one is **OPEN**.
 - **One outcome when compute is short and financing is shut** (`CoreShortAndShut.one_outcome_short_shut`): people in proportion, one split of the levy and one
   path of compute. Compute may be short and financing may shut, a bounded number of times in a row. Two outcomes in one band of capital are then the
   same. In the yearly example short and shut meet at the first node only. The vote need not settle the path of compute (next point).
@@ -331,7 +335,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,102 Lean modules and 23,184 audited results, each resting
+- **Scale.** Main has 2,104 Lean modules and 23,216 audited results, each resting
   only on the three standard axioms of mathematics. To our knowledge this is one of the
   largest machine-checked bodies of economic theory. Anyone can rebuild it from source.
 - **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
