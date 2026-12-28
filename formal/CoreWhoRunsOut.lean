@@ -2577,6 +2577,7 @@ theorem ret_ge_band (G : Givens W lbar k m0 M cT e)
   have hY : W.prod.Y cT m0 ≤ yN (W.full c) plain z n :=
     H.Y_mono G.cT_pos (G.C_in h n) G.m0_pos hKb.1
   have hY0 : 0 < W.prod.Y cT m0 := H.Y_pos G.cT_pos G.m0_pos
+  have hα : 0 < W.prod.α - W.thi * lbar := by linarith [G.base.cap_ok]
   have hlev : z n 2 * W.lam n ≤ W.thi * lbar :=
     mul_le_mul ((W.full c).wide (h.votes.split_mem n)).2 (G.ok.lam_le n)
       (G.ok.lam_nonneg n) (G.base.tlo_nonneg.trans G.base.tlo_le)
@@ -2867,8 +2868,7 @@ theorem ret_ge_own_capital (G : Givens W lbar k m0 M cT e)
   have hKpos : 0 < kN (W.full c) plain z n :=
     G.m0_pos.trans_le hKb.1
   have hY0 : 0 < yN (W.full c) plain z n :=
-    H.Y_pos (G.C_in h n) hKpos
-  have hα : 0 < W.prod.α - W.thi * lbar := by linarith [G.base.cap_ok]
+    H.Y_pos (G.cT_pos.trans_le (G.C_in h n)) hKpos
   have hlev : z n 2 * W.lam n ≤ W.thi * lbar :=
     mul_le_mul ((W.full c).wide (h.votes.split_mem n)).2 (G.ok.lam_le n)
       (G.ok.lam_nonneg n) (G.base.tlo_nonneg.trans G.base.tlo_le)
@@ -2962,7 +2962,8 @@ theorem come_back_capital_necessary [W.Plain]
       H.Y_mono G.cT_pos (G.C_in h _) G.m0_pos (G.K_in h _).1
     have hdiv : W.prod.Y cT m0 / M
         ≤ yN (W.full c) plain z (at' (t + 1)) / z (at' t) 0 :=
-      div_le_div₀ (H.Y_pos G.cT_pos G.m0_pos).le hY
+      div_le_div₀ (H.Y_pos (G.cT_pos.trans_le (G.C_in h _))
+        (G.m0_pos.trans_le (G.K_in h _).1)).le hY
         (G.m0_pos.trans_le (h.band _).1) (h.band _).2
     have hmul := mul_le_mul_of_nonneg_left hdiv hα.le
     rw [← mul_div_assoc, ← mul_div_assoc] at hmul
@@ -3235,7 +3236,7 @@ theorem tail_gap_summable [W.Plain] (G : Givens W lbar k m0 M cT e)
         exact Finset.sum_congr rfl (fun s _ => by
           rw [mul_div_cancel_left₀ _ hf.ne'])
       rw [h1]
-      refine (div_le_div_right hf).2 ?_
+      refine (div_le_div_iff_of_pos_right hf).2 ?_
       have h2 := hsum n
       have h3 : 0 < X (T + 1 + n) := hXpos _
       linarith
