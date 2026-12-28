@@ -36,4 +36,4 @@ theorem states it.
 - Firm is a condition on the outcome in force, node by node. It is shown here for an economy at rest. With shocks it may fail. It needs a return above one after the bite, at least on the mean of the nodes. The weights may
   differ by node, so one bad year need not break it, but no example with shocks is given.
 - The witness is at rest, without shocks or closures.
-- Enough is not needed. Between 50.002% and 70% the witness economy is **OPEN** in Lean. Numbers, not proved, put the true line near 65%, and at 60% the household still gains from selling first.
+- Enough is not needed. `CoreBothKeep.two_thirds_keep` brings the 70% down to 67%. Between 50.002% and 67% the witness economy is **OPEN** in Lean. Numbers, not proved, put the true line near 65%, and at 60% the household still gains from selling first.

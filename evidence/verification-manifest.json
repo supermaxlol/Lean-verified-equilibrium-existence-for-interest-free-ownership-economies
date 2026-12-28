@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2098,
-  "audited_endpoints": 23046,
+  "module_count": 2099,
+  "audited_endpoints": 23065,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -44475,15 +44475,16 @@
       "stage": "LOOP",
       "title": "The share of a household that works, in the long run",
       "source": "formal/CompleteLoopLongShareWorkers.lean",
-      "source_sha256": "ec981d0386dc763a5c60871ef42bd2726487a69f411a3df67b2434a548daa79e",
+      "source_sha256": "91d4184ba52a58979513806af8fcba73b06cfa8033336db11cf6799b5370cd01",
       "audit_log": "evidence/axioms/CompleteLoopLongShareWorkers.txt",
-      "audit_log_sha256": "5a54d9394047cdb084b8add2cc92b62b1b5758cea3a671dbb22078812b054c5b",
+      "audit_log_sha256": "e152fadb61fabf28b62ff87ebcbc690a907f1c56f21c6286f1c6a23a964edd4c",
       "audited_declarations": [
         "CompleteLoopLongShareWorkers.val_line",
         "CompleteLoopLongShareWorkers.loses_ground",
         "CompleteLoopLongShareWorkers.runs_out",
         "CompleteLoopLongShareWorkers.eat_le",
         "CompleteLoopLongShareWorkers.less_patient_worker",
+        "CompleteLoopLongShareWorkers.division_lasts_at",
         "CompleteLoopLongShareWorkers.any_division_lasts",
         "CompleteLoopLongShareWorkers.pairP_regular",
         "CompleteLoopLongShareWorkers.pairW_base",
@@ -46831,7 +46832,7 @@
       "stage": "CORE",
       "title": "Who is above stays above",
       "source": "formal/CoreAboveStays.lean",
-      "source_sha256": "f0bd9dfa1742b55be22db35e75315eb2a266525ba3124975582daa8cd62161a1",
+      "source_sha256": "13620fd8ec6260345436579008bf6e6a9d6dc4eb785f051d15915d4f271ce83b",
       "audit_log": "evidence/axioms/CoreAboveStays.txt",
       "audit_log_sha256": "a24a7eda343192ec11d1c3b564867f43ed9dd14adcaed2440580b2f91e2e4d86",
       "audited_declarations": [
@@ -47002,7 +47003,7 @@
       "stage": "CORE",
       "title": "Far enough above to keep the rule",
       "source": "formal/CoreGapHolds.lean",
-      "source_sha256": "7bea79a57cfd07da0ae4e428446585377963f63a2fd7e02ade383b20ed9ba3d7",
+      "source_sha256": "1684cdff15206033aca90f6224d8563c45088a827b9b6262c76e83c7ee30cfbb",
       "audit_log": "evidence/axioms/CoreGapHolds.txt",
       "audit_log_sha256": "bbf350b42d9ba68f85da8526b9e223decbac81c929a2d912cf84ab602c31649c",
       "audited_declarations": [
@@ -47014,6 +47015,34 @@
         "CoreGapHolds.firm_numbers",
         "CoreGapHolds.rest_firm",
         "CoreGapHolds.gap_witness"
+      ]
+    },
+    "CoreBothKeep": {
+      "stage": "CORE",
+      "title": "Two first charters that keep themselves",
+      "source": "formal/CoreBothKeep.lean",
+      "source_sha256": "b9baf0ea7879d97177ca612b847303e86644a0cf4be590500f23d9caf5012fd1",
+      "audit_log": "evidence/axioms/CoreBothKeep.txt",
+      "audit_log_sha256": "aa5076989f5fa39be8599e263e9f40a793bcae0285552c01870045675024515f",
+      "audited_declarations": [
+        "CoreBothKeep.loss_zero",
+        "CoreBothKeep.loss_tangent",
+        "CoreBothKeep.loss_nonneg",
+        "CoreBothKeep.loss_le",
+        "CoreBothKeep.node_above",
+        "CoreBothKeep.node_below",
+        "CoreBothKeep.account_closes",
+        "CoreBothKeep.more_eaten",
+        "CoreBothKeep.below_no_gain",
+        "CoreBothKeep.above_no_gain",
+        "CoreBothKeep.keeps_of_none",
+        "CoreBothKeep.townP_regular",
+        "CoreBothKeep.townW_base",
+        "CoreBothKeep.townW_ok",
+        "CoreBothKeep.town_level",
+        "CoreBothKeep.town_rests",
+        "CoreBothKeep.both_charters_keep",
+        "CoreBothKeep.two_thirds_keep"
       ]
     }
   },
