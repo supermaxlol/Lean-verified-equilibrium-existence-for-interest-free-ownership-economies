@@ -253,6 +253,29 @@ second outcome with differing savers.
   condition, comeback is shown only at the margin level
   (`stays_out_NEGATIVE`); an outcome comeback in the middle
   window is OPEN.
+- `ret_ge_own_capital` and `come_back_capital_necessary`: the
+  comeback bound at the capital actually carried in. The return
+  at every node is at least `1 - δ` plus capital's kept share of
+  output at that node over capital carried into that node;
+  `ret_ge_band` is that floor with output worsened to the band
+  least and capital to the band most. One comeback therefore
+  forces patience times the own floor at the comeback date,
+  output there over the capital carried out of the out date,
+  below (highest pay over lowest pay) to its curvature and below
+  its own pay ratio into the comeback date to its curvature, and
+  the claims carried out of the comeback date are below its pay
+  there: the jump from holding nothing is paid out of that
+  date's pay alone. Necessary only; sufficiency is OPEN, for the
+  cross-date reason in `band_capital_comeback_NEGATIVE`.
+- `tail_gap_summable`: stays out in both, the capital gap is
+  summable and tends to zero. Sharper than `tail_capital_close`:
+  the eating-ratio step read at the gap standing at each date
+  cuts the sole holder's eating ratio, at least one, by
+  `1 + fall * gap` there (`Pair.ret_falls`, `holder_return_eq`,
+  ordering by `tail_ordered`), so the ratio falls by at least
+  `fall * gap` each date and the falls telescope. The gap tends
+  to zero along every late date, not only a subsequence. Still
+  not finite agreement: `summable_gap_not_exact_NEGATIVE`.
 
 ## NEGATIVE
 
@@ -329,6 +352,11 @@ second outcome with differing savers.
   claimed from them. Dropping the return falling with capital
   instead is `sole_holder_capital_not_pinned_NEGATIVE` above:
   there the gap does not even get close.
+- `summable_gap_not_exact_NEGATIVE`: summable does not upgrade to
+  exactly meeting either. A gap of `(1 / 2) ^ t` is positive at
+  every date, summable and never zero, so `tail_gap_summable`
+  alone does not give finite capital agreement. Numbers, not an
+  outcome, and no two outcomes are claimed from them.
 
 ## Limits
 
@@ -343,7 +371,12 @@ second outcome with differing savers.
   comeback again and again must meet the return bound of
   `come_back_often_return_bound` and the pay bound of
   `come_back_often_pay_bound` at comeback dates that never stop
-  coming. Band capital with clearing, both budgets and both
+  coming, and each single comeback must meet the own-capital
+  floor and own pay ratio of `come_back_capital_necessary`, with
+  claims carried out below that date's pay. With stays out in
+  both outcomes the capital gap is summable and tends to zero
+  (`tail_gap_summable`), which still does not give finite
+  agreement. Band capital with clearing, both budgets and both
   margins can meet the bound again and again
   (`band_capital_comeback_NEGATIVE`), with the return moving the
   wrong way against capital; whether capital in the band, tied to
@@ -400,9 +433,12 @@ second outcome with differing savers.
   falling with capital. Whether that capital must ever agree
   exactly is OPEN, narrowed by
   `tail_agree_or_gap_positive_close` to one shape: a gap
-  positive at every date and arbitrarily small again and again.
-  By `gap_close_not_exact_NEGATIVE` that shape meets the
-  eating-ratio step and the ordering, and by
+  positive at every date, arbitrarily small again and again, and
+  by `tail_gap_summable` summable and tending to zero. By
+  `gap_close_not_exact_NEGATIVE` that shape meets the
+  eating-ratio step and the ordering, by
+  `summable_gap_not_exact_NEGATIVE` summability alone does not
+  force a meeting, and by
   `sole_holder_capital_not_pinned_NEGATIVE` exact agreement does
   not follow from the margin equations, the budget and holding
   everything alone. The comeback shape, and two outcomes in it,
@@ -2808,6 +2844,445 @@ theorem patient_condition_witness :
   rw [hpow]
   norm_num
 
+/-- **The return floor at the capital actually carried in (PROVED).**
+Sharper than `ret_ge_band`: at every node the return is at least
+`1 - δ` plus capital's kept share of the output at that node spread
+over the capital carried into that node, not the least output in
+the band spread over the most capital in the band. The `1 - δ`
+term is paid by the undepreciated capital stock carried in, the
+second by capital's kept share of output after the levy part goes
+to the levy receiver, the rent not invested dropped only as a
+non-negative term paid to claims, exactly as in `ret_ge_band`;
+the only change is that neither the output nor the capital is
+replaced by its band extreme. So `ret_ge_band` is this floor with
+both quantities worsened to the band, and wherever output is above
+its band least or capital below its band most, this floor is
+strictly higher. -/
+theorem ret_ge_own_capital (G : Givens W lbar k m0 M cT e)
+    (h : Out W c z a m0 M cT) (n : IHist Unit) :
+    (1 - W.P.δ) + (W.prod.α - W.thi * lbar)
+        * yN (W.full c) plain z n / kN (W.full c) plain z n
+      ≤ W.r c z n := by
+  have H := G.base.mreg
+  have hKb := G.K_in h n
+  have hKpos : 0 < kN (W.full c) plain z n :=
+    G.m0_pos.trans_le hKb.1
+  have hY0 : 0 < yN (W.full c) plain z n :=
+    H.Y_pos (G.C_in h n) hKpos
+  have hα : 0 < W.prod.α - W.thi * lbar := by linarith [G.base.cap_ok]
+  have hlev : z n 2 * W.lam n ≤ W.thi * lbar :=
+    mul_le_mul ((W.full c).wide (h.votes.split_mem n)).2 (G.ok.lam_le n)
+      (G.ok.lam_nonneg n) (G.base.tlo_nonneg.trans G.base.tlo_le)
+  have hcap : (W.prod.α - W.thi * lbar) * yN (W.full c) plain z n
+      ≤ (W.prod.α - z n 2 * W.lam n) * yN (W.full c) plain z n :=
+    mul_le_mul_of_nonneg_right (by linarith) hY0.le
+  have hret := all_ret (h.links n)
+  have hrn : iN (W.full c) plain z n ≤ rnN (W.full c) plain z n :=
+    (h.links n).capacity.2.1
+  have hge : (W.prod.α - W.thi * lbar) * yN (W.full c) plain z n
+      ≤ (W.r c z n - (1 - W.P.δ)) * kN (W.full c) plain z n := by
+    have heq : (W.r c z n - (1 - W.P.δ)) * kN (W.full c) plain z n
+        = (W.prod.α - z n 2 * W.lam n) * yN (W.full c) plain z n
+          + (rnN (W.full c) plain z n - iN (W.full c) plain z n) := by
+      rw [sub_mul, hret]; ring
+    rw [heq]; linarith
+  have hdiv : (W.prod.α - W.thi * lbar) * yN (W.full c) plain z n
+        / kN (W.full c) plain z n
+      ≤ W.r c z n - (1 - W.P.δ) := (div_le_iff₀ hKpos).2 hge
+  linarith
+
+/-- **One comeback, at the capital actually carried into it
+(PROVED).** Sharper than `come_back_band_necessary` in three
+places, all necessary conditions only. A household doing some of
+the work holds nothing at date `t` and holds claims at date
+`t + 1`. First, the band return floor of `ret_ge_band` is at most
+the own-capital floor of `ret_ge_own_capital` at the comeback
+date, output there over the capital `z (at' t) 0` carried out of
+the out date into the comeback date. Second, patience times that
+own floor is below (highest pay over lowest pay) to its curvature,
+and below its own pay ratio into the comeback date, pay at
+`t + 1` over pay at `t`, to its curvature: at the out date it
+eats at least its pay, at the comeback date below its pay
+(`come_back_eats_below_pay`), so the eating ratio the margin
+inequality bounds is below both ratios. Third, the claims it
+carries out of the comeback date are below its pay there, since
+no claims come into that date and what it eats there is positive:
+the jump from holding nothing to holding claims in one date is
+paid for out of that date's pay alone. The pay bounds are paid by
+the wage in the band (`Givens.wage_in`); the own floor is paid as
+in `ret_ge_own_capital`; nothing is received from nowhere.
+Meeting any of these does not give a comeback: sufficiency, once
+or again and again, is OPEN, for the cross-date reason in
+`band_capital_comeback_NEGATIVE`. -/
+theorem come_back_capital_necessary [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (h : Out W c z a m0 M cT)
+    (hk : ∀ n, W.kap n = 1) {j : I} (hℓj : 0 < W.ℓ j)
+    {t : ℕ} (hj : a j (at' t) = 0) (hj1 : 0 < a j (at' (t + 1))) :
+    W.P.β j * ((1 - W.P.δ)
+        + (W.prod.α - W.thi * lbar) * W.prod.Y cT m0 / M)
+      ≤ W.P.β j * ((1 - W.P.δ)
+        + (W.prod.α - W.thi * lbar)
+            * yN (W.full c) plain z (at' (t + 1)) / z (at' t) 0)
+    ∧ W.P.β j * ((1 - W.P.δ)
+        + (W.prod.α - W.thi * lbar)
+            * yN (W.full c) plain z (at' (t + 1)) / z (at' t) 0)
+      < (W.prod.ω * W.prod.top M
+        / ((W.prod.ω - (1 - W.tlo) * lbar) * W.prod.Y cT m0))
+        ^ W.σ j
+    ∧ W.P.β j * ((1 - W.P.δ)
+        + (W.prod.α - W.thi * lbar)
+            * yN (W.full c) plain z (at' (t + 1)) / z (at' t) 0)
+      < (W.y c z j (at' (t + 1)) / W.y c z j (at' t)) ^ W.σ j
+    ∧ a j (at' (t + 1)) < W.y c z j (at' (t + 1)) := by
+  obtain ⟨heats, hbound⟩ :=
+    come_back_eats_below_pay G.base G.ok h.votes hk hj hj1
+  have H := G.base.mreg
+  have hβ : 0 < W.P.β j := G.base.reg.β_pos j
+  have hα : 0 < W.prod.α - W.thi * lbar := by linarith [G.base.cap_ok]
+  have hkN : kN (W.full c) plain z (at' (t + 1)) = z (at' t) 0 := by
+    rw [← CompleteLoopLongShare.at_succ]
+    exact CoreForgetsStart.kN_ich W c z (at' t) ()
+  have hfloor : (1 - W.P.δ)
+        + (W.prod.α - W.thi * lbar)
+            * yN (W.full c) plain z (at' (t + 1)) / z (at' t) 0
+      ≤ W.r c z (at' (t + 1)) := by
+    have h1 := ret_ge_own_capital G h (at' (t + 1))
+    rwa [hkN] at h1
+  have hβfloor : W.P.β j * ((1 - W.P.δ)
+        + (W.prod.α - W.thi * lbar)
+            * yN (W.full c) plain z (at' (t + 1)) / z (at' t) 0)
+      ≤ W.P.β j * W.r c z (at' (t + 1)) :=
+    mul_le_mul_of_nonneg_left hfloor hβ.le
+  -- the band floor is the own floor with both quantities worsened
+  have hband_le : W.P.β j * ((1 - W.P.δ)
+        + (W.prod.α - W.thi * lbar) * W.prod.Y cT m0 / M)
+      ≤ W.P.β j * ((1 - W.P.δ)
+        + (W.prod.α - W.thi * lbar)
+            * yN (W.full c) plain z (at' (t + 1)) / z (at' t) 0) := by
+    have hY : W.prod.Y cT m0 ≤ yN (W.full c) plain z (at' (t + 1)) :=
+      H.Y_mono G.cT_pos (G.C_in h _) G.m0_pos (G.K_in h _).1
+    have hdiv : W.prod.Y cT m0 / M
+        ≤ yN (W.full c) plain z (at' (t + 1)) / z (at' t) 0 :=
+      div_le_div₀ (H.Y_pos G.cT_pos G.m0_pos).le hY
+        (G.m0_pos.trans_le (h.band _).1) (h.band _).2
+    have hmul := mul_le_mul_of_nonneg_left hdiv hα.le
+    rw [mul_div_assoc, mul_div_assoc] at hmul
+    exact mul_le_mul_of_nonneg_left (by linarith) hβ.le
+  set lo : ℝ := (W.prod.ω - (1 - W.tlo) * lbar) * W.prod.Y cT m0 with hlo_def
+  set hi : ℝ := W.prod.ω * W.prod.top M with hhi_def
+  have hlo : 0 < lo := G.pay_bounds.1
+  have hhi : 0 < hi := G.pay_bounds.2
+  have hy : ∀ n, W.ℓ j * lo ≤ W.y c z j n ∧ W.y c z j n ≤ W.ℓ j * hi :=
+    fun n => by
+      rw [VInf.Plain.y]
+      exact ⟨mul_le_mul_of_nonneg_left (G.wage_in h n).1 hℓj.le,
+        mul_le_mul_of_nonneg_left (G.wage_in h n).2 hℓj.le⟩
+  have hypos : ∀ n, 0 < W.y c z j n :=
+    fun n => (mul_pos hℓj hlo).trans_le (hy n).1
+  have hr0 : 0 ≤ W.r c z (at' t) := by
+    have h1 := (G.ret_le h (at' t)).1
+    linarith [G.base.δ_lt_one]
+  have hain0 : 0 ≤ ain (W.house c) j (a j) (at' t) :=
+    CoreReads.ain_nonneg G.base (fun m => (h.votes.limits j m).1) (at' t)
+  have heq0 : eatN W c z a j (at' t)
+      = W.r c z (at' t) * ain (W.house c) j (a j) (at' t)
+        + W.y c z j (at' t) := by
+    show W.r c z (at' t) * ain (W.house c) j (a j) (at' t)
+        + W.y c z j (at' t) - a j (at' t) = _
+    rw [hj]; ring
+  have hge_y : W.y c z j (at' t) ≤ eatN W c z a j (at' t) := by
+    rw [heq0]
+    have h2 := mul_nonneg hr0 hain0
+    linarith
+  have hcj0 : W.ℓ j * lo ≤ eatN W c z a j (at' t) :=
+    (hy _).1.trans hge_y
+  have hcj1 : eatN W c z a j (at' (t + 1)) < W.ℓ j * hi :=
+    heats.trans_le (hy _).2
+  have hpos0 : 0 < eatN W c z a j (at' t) :=
+    (mul_pos hℓj hlo).trans_le hcj0
+  have hσ : 0 < W.σ j := by linarith [G.base.σ_gt_one j]
+  have hratio_band : eatN W c z a j (at' (t + 1)) / eatN W c z a j (at' t)
+      < hi / lo := by
+    rw [div_lt_iff₀ hpos0]
+    calc eatN W c z a j (at' (t + 1)) < W.ℓ j * hi := hcj1
+      _ = (hi / lo) * (W.ℓ j * lo) := by field_simp
+      _ ≤ (hi / lo) * eatN W c z a j (at' t) :=
+          mul_le_mul_of_nonneg_left hcj0 (div_pos hhi hlo).le
+  have hpow_band : (eatN W c z a j (at' (t + 1)) / eatN W c z a j (at' t))
+        ^ W.σ j
+      < (hi / lo) ^ W.σ j :=
+    Real.rpow_lt_rpow (div_pos (h.votes.pos j _) hpos0).le hratio_band hσ
+  have hratio_own : eatN W c z a j (at' (t + 1)) / eatN W c z a j (at' t)
+      < W.y c z j (at' (t + 1)) / W.y c z j (at' t) :=
+    (div_lt_div_of_pos_right heats (h.votes.pos j _)).trans_le
+      (div_le_div_of_nonneg_left (hypos _).le (hypos _) hge_y)
+  have hpow_own : (eatN W c z a j (at' (t + 1)) / eatN W c z a j (at' t))
+        ^ W.σ j
+      < (W.y c z j (at' (t + 1)) / W.y c z j (at' t)) ^ W.σ j :=
+    Real.rpow_lt_rpow
+      (div_pos (h.votes.pos j _) hpos0).le hratio_own hσ
+  have hjump : a j (at' (t + 1)) < W.y c z j (at' (t + 1)) := by
+    have heq1 : eatN W c z a j (at' (t + 1))
+        = W.y c z j (at' (t + 1)) - a j (at' (t + 1)) := by
+      show W.r c z (at' (t + 1)) * ain (W.house c) j (a j) (at' (t + 1))
+          + W.y c z j (at' (t + 1)) - a j (at' (t + 1)) = _
+      rw [CompleteLoopLongShare.ain_succ, hj]
+      ring
+    have hpos1 : 0 < eatN W c z a j (at' (t + 1)) := h.votes.pos j _
+    linarith
+  exact ⟨hband_le, (hβfloor.trans hbound).trans_lt hpow_band,
+    (hβfloor.trans hbound).trans_lt hpow_own, hjump⟩
+
+/-- **Stays out in both: the capital gap is summable, so it tends
+to zero (PROVED).** Sharper than `tail_capital_close`, which gives
+the gap arbitrarily small at dates that never stop coming. Here
+the whole tail of gaps adds up to a finite total, so the gap
+tends to zero along every late date, not only along a subsequence.
+The step is the one `tail_capital_close` iterates, read at the
+gap actually standing at each date instead of at a fixed size:
+with capital ordered by `tail_ordered`, the sole holder's eating
+ratio `X`, at least one after the staying out starts, is cut at
+each date by the factor `1 + fall * gap` at that date, because
+the outcome with more capital pays the lower return
+(`Pair.ret_falls`, paid for by the same split and the same path
+of compute) and the sole holder's margin equation
+(`holder_return_eq`) turns that return gap into the eating cut,
+the patience cancelling. So `X` falls at each date by at least
+`fall * gap`, since `X` stays at least one; the falls telescope
+against the starting value of `X`, and the gaps are summable.
+Nothing is received from nowhere: the return gap is paid by
+`Pair.ret_falls`, the eating order by `tail_ordered`, the sole
+holding by `two_person_out_holds_all` against the band. Summable
+is still not finite agreement: a gap positive at every date can
+be summable (`summable_gap_not_exact_NEGATIVE`), and whether the
+capitals must ever meet exactly is still OPEN, narrowed by
+`tail_agree_or_gap_positive_close` to a gap positive always and
+now summable. No two outcomes are claimed. -/
+theorem tail_gap_summable [W.Plain] (G : Givens W lbar k m0 M cT e)
+    (hk : ∀ n, W.kap n = 1)
+    {i j : I} (h2 : ∀ m, m = i ∨ m = j)
+    (hβ : W.P.β j < W.P.β i) (hℓi : 0 < W.ℓ i)
+    (h : Pair W c z a z' a' m0 M cT) {T : ℕ}
+    (hout : ∀ t, T ≤ t → a j (at' t) = 0)
+    (hout' : ∀ t, T ≤ t → a' j (at' t) = 0) :
+    Summable (fun t => |z (at' (T + t)) 0 - z' (at' (T + t)) 0|)
+      ∧ Tendsto (fun t => |z (at' (T + t)) 0 - z' (at' (T + t)) 0|)
+          atTop (𝓝 0) := by
+  have hij : i ≠ j := fun he => by
+    rw [he] at hβ
+    exact lt_irrefl _ hβ
+  -- one ordering direction: the signed gap from the date the
+  -- staying out starts is summable
+  have key : ∀ {z z' : Plan (IHist Unit)}
+      {a a' : I → IHist Unit → ℝ},
+      Pair W c z a z' a' m0 M cT →
+      (∀ t, T ≤ t → a j (at' t) = 0) →
+      (∀ t, T ≤ t → a' j (at' t) = 0) →
+      z (at' T) 0 ≤ z' (at' T) 0 →
+      Summable (fun t => z' (at' (T + t)) 0 - z (at' (T + t)) 0) := by
+    intro z z' a a' h hout hout' hcap
+    obtain ⟨hzord, -, heatord⟩ :=
+      tail_ordered G hk h2 hβ hℓi h hout hout' hcap
+    obtain ⟨-, -, hf⟩ := G.top_ret
+    set X : ℕ → ℝ := fun t =>
+      eatN W c z' a' i (at' t) ^ W.σ i
+        / eatN W c z a i (at' t) ^ W.σ i with hX
+    have hci : ∀ m, 0 < eatN W c z a i m := h.one.votes.pos i
+    have hci' : ∀ m, 0 < eatN W c z' a' i m := h.two.votes.pos i
+    have hσ : 0 < W.σ i := by linarith [G.base.σ_gt_one i]
+    have hXge : ∀ t, T + 1 ≤ t → 1 ≤ X t := by
+      intro t ht
+      rw [hX]
+      show 1 ≤ eatN W c z' a' i (at' t) ^ W.σ i
+        / eatN W c z a i (at' t) ^ W.σ i
+      rw [one_le_div (Real.rpow_pos_of_pos (hci _) _)]
+      exact Real.rpow_le_rpow (hci _).le
+        (heatord t (by omega)) hσ.le
+    have hstep : ∀ t, T + 1 ≤ t →
+        X (t + 1) ≤ X t
+          / (1 + fall W lbar m0 M cT e
+              * (z' (at' t) 0 - z (at' t) 0)) := by
+      intro t ht
+      have htT : T ≤ t := by omega
+      have ha : 0 < a i (at' t) := by
+        rw [(two_person_out_holds_all h.one h2 hij
+          (hout t htT)).1]
+        exact G.m0_pos.trans_le (h.one.band _).1
+      have ha' : 0 < a' i (at' t) := by
+        rw [(two_person_out_holds_all h.two h2 hij
+          (hout' t htT)).1]
+        exact G.m0_pos.trans_le (h.two.band _).1
+      have he := holder_return_eq G.base G.ok h.one.votes hk ha
+      have he' := holder_return_eq G.base G.ok h.two.votes hk ha'
+      have hkN : kN (W.full c) plain z (at' (t + 1))
+          = z (at' t) 0 := by
+        rw [← CompleteLoopLongShare.at_succ]
+        exact CoreForgetsStart.kN_ich W c z (at' t) ()
+      have hkN' : kN (W.full c) plain z' (at' (t + 1))
+          = z' (at' t) 0 := by
+        rw [← CompleteLoopLongShare.at_succ]
+        exact CoreForgetsStart.kN_ich W c z' (at' t) ()
+      have hK : kN (W.full c) plain z (at' (t + 1))
+          ≤ kN (W.full c) plain z' (at' (t + 1)) := by
+        rw [hkN, hkN']
+        exact hzord t htT
+      have hfactor := h.ret_falls G hK
+      rw [hkN, hkN'] at hfactor
+      have hβi : 0 < W.P.β i := G.base.reg.β_pos i
+      have hrpos : 0 < W.r c z (at' (t + 1)) := by
+        have h1 : 0 < W.P.β i * W.r c z (at' (t + 1)) := by
+          rw [he]
+          exact Real.rpow_pos_of_pos
+            (div_pos (hci _) (hci _)) _
+        exact pos_of_mul_pos_right h1 hβi.le
+      have hr'pos : 0 < W.r c z' (at' (t + 1)) := by
+        have h1 : 0 < W.P.β i * W.r c z' (at' (t + 1)) := by
+          rw [he']
+          exact Real.rpow_pos_of_pos
+            (div_pos (hci' _) (hci' _)) _
+        exact pos_of_mul_pos_right h1 hβi.le
+      have hgap0 : 0 ≤ z' (at' t) 0 - z (at' t) 0 :=
+        sub_nonneg.2 (hzord t htT)
+      have hfe : 0 < 1 + fall W lbar m0 M cT e
+          * (z' (at' t) 0 - z (at' t) 0) := by
+        have h1 : 0 ≤ fall W lbar m0 M cT e
+            * (z' (at' t) 0 - z (at' t) 0) := mul_nonneg hf.le hgap0
+        linarith
+      have e1 : eatN W c z' a' i (at' (t + 1)) ^ W.σ i
+          = W.P.β i * W.r c z' (at' (t + 1))
+            * eatN W c z' a' i (at' t) ^ W.σ i := by
+        rw [Real.div_rpow (hci' _).le (hci' _).le,
+          eq_div_iff (Real.rpow_pos_of_pos (hci' _) _).ne'] at he'
+        linarith
+      have e0 : eatN W c z a i (at' (t + 1)) ^ W.σ i
+          = W.P.β i * W.r c z (at' (t + 1))
+            * eatN W c z a i (at' t) ^ W.σ i := by
+        rw [Real.div_rpow (hci _).le (hci _).le,
+          eq_div_iff (Real.rpow_pos_of_pos (hci _) _).ne'] at he
+        linarith
+      rw [hX]
+      show eatN W c z' a' i (at' (t + 1)) ^ W.σ i
+          / eatN W c z a i (at' (t + 1)) ^ W.σ i
+        ≤ (eatN W c z' a' i (at' t) ^ W.σ i
+            / eatN W c z a i (at' t) ^ W.σ i)
+          / (1 + fall W lbar m0 M cT e
+              * (z' (at' t) 0 - z (at' t) 0))
+      rw [e1, e0, div_div, div_le_div_iff₀
+        (mul_pos (mul_pos hβi hrpos)
+          (Real.rpow_pos_of_pos (hci _) _))
+        (mul_pos (Real.rpow_pos_of_pos (hci _) _) hfe)]
+      have h1 := mul_le_mul_of_nonneg_left hfactor
+        (mul_nonneg hβi.le (mul_nonneg
+          (Real.rpow_nonneg (hci' (at' t)).le (W.σ i))
+          (Real.rpow_nonneg (hci (at' t)).le (W.σ i))))
+      nlinarith
+    -- the eating ratio falls by at least `fall` times the gap
+    have hfall_gap : ∀ t, T + 1 ≤ t →
+        fall W lbar m0 M cT e * (z' (at' t) 0 - z (at' t) 0)
+          ≤ X t - X (t + 1) := by
+      intro t ht
+      have hgap0 : 0 ≤ z' (at' t) 0 - z (at' t) 0 :=
+        sub_nonneg.2 (hzord t (by omega))
+      have hfe : 0 < 1 + fall W lbar m0 M cT e
+          * (z' (at' t) 0 - z (at' t) 0) := by
+        have h1 : 0 ≤ fall W lbar m0 M cT e
+            * (z' (at' t) 0 - z (at' t) 0) := mul_nonneg hf.le hgap0
+        linarith
+      have hmul : X (t + 1)
+            * (1 + fall W lbar m0 M cT e
+                * (z' (at' t) 0 - z (at' t) 0))
+          ≤ X t := (le_div_iff₀ hfe).1 (hstep t ht)
+      have hX1 : 1 ≤ X (t + 1) := hXge (t + 1) (by omega)
+      have h2 : fall W lbar m0 M cT e * (z' (at' t) 0 - z (at' t) 0)
+          ≤ X (t + 1)
+            * (fall W lbar m0 M cT e
+                * (z' (at' t) 0 - z (at' t) 0)) :=
+        le_mul_of_one_le_left (mul_nonneg hf.le hgap0) hX1
+      linarith
+    -- the falls telescope, so the gaps from `T + 1` on add up
+    have hsum : ∀ n,
+        ∑ s ∈ Finset.range n,
+            fall W lbar m0 M cT e
+              * (z' (at' (T + 1 + s)) 0 - z (at' (T + 1 + s)) 0)
+          ≤ X (T + 1) - X (T + 1 + n) := by
+      intro n
+      induction n with
+      | zero => simp
+      | succ n ih =>
+        rw [Finset.sum_range_succ]
+        have h1 := hfall_gap (T + 1 + n) (by omega)
+        have hd : T + 1 + n + 1 = T + 1 + (n + 1) := by omega
+        rw [hd] at h1
+        linarith
+    have hXpos : ∀ t, 0 < X t := by
+      intro t
+      rw [hX]
+      exact div_pos (Real.rpow_pos_of_pos (hci' _) _)
+        (Real.rpow_pos_of_pos (hci _) _)
+    have hsummable_shift :
+        Summable (fun s =>
+          z' (at' (T + 1 + s)) 0 - z (at' (T + 1 + s)) 0) := by
+      refine summable_of_sum_range_le
+        (fun s => sub_nonneg.2 (hzord _ (by omega))) (fun n => ?_)
+      have h1 : ∑ s ∈ Finset.range n,
+            (z' (at' (T + 1 + s)) 0 - z (at' (T + 1 + s)) 0)
+          = (∑ s ∈ Finset.range n,
+              fall W lbar m0 M cT e
+                * (z' (at' (T + 1 + s)) 0 - z (at' (T + 1 + s)) 0))
+            / fall W lbar m0 M cT e := by
+        rw [Finset.sum_div]
+        exact Finset.sum_congr rfl (fun s _ => by
+          rw [mul_div_cancel_left₀ _ hf.ne'])
+      rw [h1]
+      refine (div_le_iff₀ hf).2 ?_
+      have h2 := hsum n
+      have h3 : 0 < X (T + 1 + n) := hXpos _
+      linarith
+    have hshift : (fun s =>
+          z' (at' (T + (s + 1))) 0 - z (at' (T + (s + 1))) 0)
+        = fun s =>
+          z' (at' (T + 1 + s)) 0 - z (at' (T + 1 + s)) 0 :=
+      funext (fun s => by rw [show T + (s + 1) = T + 1 + s from by omega])
+    exact (summable_nat_add_iff 1).1
+      ((congrArg Summable hshift).mpr hsummable_shift)
+  have hsummable :
+      Summable (fun t => |z (at' (T + t)) 0 - z' (at' (T + t)) 0|) := by
+    rcases le_total (z (at' T) 0) (z' (at' T) 0) with hcap | hcap
+    · obtain ⟨hzord, -, -⟩ :=
+        tail_ordered G hk h2 hβ hℓi h hout hout' hcap
+      have heq : (fun t => |z (at' (T + t)) 0 - z' (at' (T + t)) 0|)
+          = fun t => z' (at' (T + t)) 0 - z (at' (T + t)) 0 :=
+        funext (fun t => by
+          rw [abs_of_nonpos (by
+            have h1 := hzord (T + t) (by omega)
+            linarith)]
+          ring)
+      rw [heq]
+      exact key h hout hout' hcap
+    · obtain ⟨hzord, -, -⟩ :=
+        tail_ordered G hk h2 hβ hℓi h.swap hout' hout hcap
+      have heq : (fun t => |z (at' (T + t)) 0 - z' (at' (T + t)) 0|)
+          = fun t => z (at' (T + t)) 0 - z' (at' (T + t)) 0 :=
+        funext (fun t => abs_of_nonneg (by
+          have h1 := hzord (T + t) (by omega)
+          linarith))
+      rw [heq]
+      exact key h.swap hout' hout hcap
+  exact ⟨hsummable, hsummable.tendsto_atTop_zero⟩
+
+/-- **Summable does not upgrade to exactly meeting (NEGATIVE, for
+that upgrade).** A gap of `(1 / 2) ^ t` is positive at every date,
+summable, and never zero. So `tail_gap_summable` alone does not
+give finite capital agreement: exact agreement still needs the
+meeting itself, or more than the eating-ratio step, as in
+`gap_close_not_exact_NEGATIVE`. These are numbers, not an outcome
+of the core, and no two outcomes are claimed from them. -/
+theorem summable_gap_not_exact_NEGATIVE :
+    ∃ g : ℕ → ℝ, (∀ t, 0 < g t) ∧ Summable g ∧ ∀ t, g t ≠ 0 :=
+  ⟨fun t => (1 / 2) ^ t, fun t => pow_pos (by norm_num) t,
+    summable_geometric_of_lt_one (by norm_num) (by norm_num),
+    fun t => (pow_pos (by norm_num : (0 : ℝ) < 1 / 2) t).ne'⟩
+
 end CoreWhoRunsOut
 
 #print axioms CoreWhoRunsOut.weighted_step_le
@@ -2849,3 +3324,7 @@ end CoreWhoRunsOut
 #print axioms CoreWhoRunsOut.pair_patient_tail_one_outcome
 #print axioms CoreWhoRunsOut.pair_patient_agree_or_gap_close
 #print axioms CoreWhoRunsOut.patient_condition_witness
+#print axioms CoreWhoRunsOut.ret_ge_own_capital
+#print axioms CoreWhoRunsOut.come_back_capital_necessary
+#print axioms CoreWhoRunsOut.tail_gap_summable
+#print axioms CoreWhoRunsOut.summable_gap_not_exact_NEGATIVE
