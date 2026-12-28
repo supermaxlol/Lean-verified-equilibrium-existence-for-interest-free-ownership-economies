@@ -103,6 +103,7 @@ structure Start (W : VInf Unit I κ J) (c : ℝ) (z : Plan (IHist Unit)) (a : I 
   K_pos : 0 < z (at' 0) 0
   K_le : z (at' 0) 0 ≤ most W.prod W.P.K0
   C_pos : 0 < z (at' 0) 1
+  C_low : (1 - W.dc) * capTot W.P ≤ z (at' 0) 1
   build : z (at' 0) 1 = (1 - W.dc) * capTot W.P + spN (W.full c) plain z (at' 0) (z (at' 0) 3) / W.bc
   meal : ∀ j, eat W c z a j 0 ≤ most W.prod W.P.K0
   ret_low : ∀ j, (1 - W.P.δ) * (W.x0 j * W.P.K0) ≤ eat W c z a j 0 + a j (at' 0)
@@ -167,9 +168,11 @@ theorem Outcome.start [W.Plain] (h : Outcome W lbar m0 M c ch z a) (b : VoteBase
   have hr1 := hR (at' 1)
   rw [k1, y1] at hr1
   have hyj := fun j => VInf.Plain.y (W := W) (c := c) (z := z) j (at' 1)
-  refine ⟨hKp, by linarith, hCp, ?_, fun j => ?_, fun j => ?_, fun j => ?_, fun j => (h.votes.limits j _).1, hd.trans_le (hr _), ?_, fun j => ?_, fun j => ?_⟩
-  · have := hcap.2.2 (at' 1) (par_succ 0)
-    rw [c1, cap_first] at this; exact this
+  have hbd := hcap.2.2 (at' 1) (par_succ 0)
+  rw [c1, cap_first] at hbd
+  have hbd' : z (at' 0) 1 = (1 - W.dc) * capTot W.P + iN (W.full c) plain z (at' 0) / W.bc := hbd
+  refine ⟨hKp, by linarith, hCp, by rw [hbd']; exact le_add_of_nonneg_right (div_nonneg hcap.1 b.bc_pos.le), ?_, fun j => ?_, fun j => ?_, fun j => ?_, fun j => (h.votes.limits j _).1, hd.trans_le (hr _), ?_, fun j => ?_, fun j => ?_⟩
+  · exact hbd'
   · exact (hwork j).trans ((hsum j).trans (by linarith))
   · show _ ≤ W.r c z (at' 0) * ain (W.house c) j (a j) (at' 0) + W.y c z j (at' 0) - a j (at' 0) + a j (at' 0)
     rw [ain_zero]
@@ -196,6 +199,367 @@ theorem Outcome.start [W.Plain] (h : Outcome W lbar m0 M c ch z a) (b : VoteBase
     rw [ain_succ]
     linarith [(h.votes.limits j (at' 1)).1]
 
+/-- What the second date gives a household out of one more unit of compute there. -/
+noncomputable def later (W : VInf Unit I κ J) (z : Plan (IHist Unit)) (a : I → IHist Unit → ℝ) (j : I) : ℝ :=
+  a j (at' 0) / z (at' 0) 0 * ((W.prod.α - z (at' 1) 2 * W.lam (at' 1)) * adds W.prod (z (at' 0) 1) (z (at' 0) 0)
+      + (W.prod.γ * adds W.prod (z (at' 0) 1) (z (at' 0) 0) - W.prod.uc))
+    + W.ℓ j * ((W.prod.ω - (1 - z (at' 1) 2) * W.lam (at' 1)) * adds W.prod (z (at' 0) 1) (z (at' 0) 0))
+
+theorem rank_first : (itree Unit).rank (at' 0) = 0 := rfl
+
+theorem rank_second : (itree Unit).rank (at' 1) = 1 := rfl
+
+/-- **What new compute is worth at the first date, in goods (PROVED).** -/
+theorem worth_first [W.Plain] (h : Outcome W lbar m0 M c ch z a) (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (j : I) :
+    worth W c z a (at' 0) j = -W.x0 j + W.P.β j * (eat W c z a j 1 ^ (-W.σ j) / eat W c z a j 0 ^ (-W.σ j)) * (later W z a j / W.bc) := by
+  have hc0 := h.votes.pos j (at' 0)
+  have hm0 : mu (W.full c) plain z a j (at' 0) = eat W c z a j 0 ^ (-W.σ j) := by
+    show W.P.β j ^ (itree Unit).rank (at' 0) * W.pr (at' 0) * eat W c z a j 0 ^ (-W.σ j) = _
+    rw [rank_first, chance_one ho, pow_zero, one_mul, one_mul]
+  have hm1 : mu (W.full c) plain z a j (at' 1) = W.P.β j * eat W c z a j 1 ^ (-W.σ j) := by
+    show W.P.β j ^ (itree Unit).rank (at' 1) * W.pr (at' 1) * eat W c z a j 1 ^ (-W.σ j) = _
+    rw [rank_second, chance_one ho, pow_one, mul_one]
+  have hK0 := b.reg.K0_pos
+  have e1 : ich (at' 0) () = at' 1 := at_succ 0
+  have k1 : kN (W.full c) plain z (at' 1) = z (at' 0) 0 := by rw [← e1, kN_next]
+  have c1 : CompleteLoopVoteTree.cap (W.full c) z (at' 1) = z (at' 0) 1 := by rw [← e1, cap_next]
+  have x0 : xN (W.full c) plain z a (at' 0) j = W.x0 j := by
+    unfold xN; rw [kN_first]
+    show ain (W.house c) j (a j) (at' 0) / _ = _
+    rw [ain_zero, mul_div_cancel_right₀ _ hK0.ne']
+  have x1 : xN (W.full c) plain z a (at' 1) j = a j (at' 0) / z (at' 0) 0 := by
+    unfold xN; rw [k1]
+    show ain (W.house c) j (a j) (at' (0 + 1)) / _ = _
+    rw [ain_succ]
+  have e2 : mInc (W.full c) plain z a (at' 1) j = later W z a j := by
+    unfold mInc mpc later adds; rw [x1, k1, c1, show (W.full c).lab j (at' 1) = W.ℓ j from congrFun (congrFun (VInf.Plain.lab (W := W)) j) _]; rfl
+  have hp : 0 < eat W c z a j 0 ^ (-W.σ j) := Real.rpow_pos_of_pos hc0 _
+  unfold worth VInf.dInv
+  rw [Fintype.sum_unique, show ich (at' 0) (default : Unit) = at' 1 from e1, hm0, hm1, x0, e2]
+  field_simp
+
+theorem lean_first [W.Plain] (b : VoteBase W.toVData lbar) (j : I) : lean W c z a (at' 0) j = W.ℓ j - W.x0 j := by
+  unfold lean xN
+  rw [kN_first, show W.lab j (at' 0) = W.ℓ j from congrFun (congrFun (VInf.Plain.lab (W := W)) j) _]
+  show _ - ain (W.house c) j (a j) (at' 0) / _ = _
+  rw [ain_zero, mul_div_cancel_right₀ _ b.reg.K0_pos.ne']
+
 end Dates
+
+
+/-! ## No outcome survives -/
+
+section None
+
+open DatedJointExistence EndogenousLoopClosure CompleteLoopRationed CompleteLoopVoteMarket CompleteLoopLongShare CompleteLoopDebtOverhang
+open CompleteLoopVoteNode CompleteLoopTreeRangeInfinite CompleteLoopWitness CompleteLoopVoteTreeChain CompleteLoopLongShareRisk
+
+variable {κ J : Type*} [Fintype κ] [Fintype J] {W : VInf Unit (Fin 3) κ J} {k : ℕ} {lbar m0 M c ch aL cL : ℝ} {z : Plan (IHist Unit)} {a : Fin 3 → IHist Unit → ℝ}
+
+theorem adds_pos {m : Mkt} (H : MktReg m) {C K : ℝ} (hC : 0 < C) (hK : 0 < K) : 0 < adds m C K :=
+  mul_pos (H.γ_pos.trans_le H.γ_le_g) (mul_pos (H.bs_pos hK) (Real.rpow_pos_of_pos hC _))
+
+/-- More compute means one more unit adds less, and more capital means it adds more. -/
+theorem adds_le {m : Mkt} (H : MktReg m) {C C' K K' : ℝ} (hC : 0 < C) (hC' : C ≤ C') (hK : 0 < K) (hK' : K ≤ K') : adds m C' K ≤ adds m C K' :=
+  mul_le_mul_of_nonneg_left (mul_le_mul (H.bs_mono hK hK') (Real.rpow_le_rpow_of_nonpos hC hC' (by linarith [H.g_lt_one]))
+    (Real.rpow_nonneg (hC.le.trans hC') _) (H.bs_pos (hK.trans_le hK')).le) (H.γ_pos.trans_le H.γ_le_g).le
+
+/-- With all the compute that is asked for, one more unit adds what it costs to run. -/
+theorem adds_demand {m : Mkt} (H : MktReg m) (T : TopReg m) (E : ∀ {K}, 0 < K → m.γ * m.top K = m.uc * m.D K) (hg : m.g = m.γ) {K : ℝ} (hK : 0 < K) : adds m (m.D K) K = m.uc := by
+  have hD := H.D_pos hK
+  have h1 := E hK
+  rw [top_eq H T hK] at h1
+  have h2 : m.D K ^ m.g = m.D K ^ (m.g - 1) * m.D K := by
+    rw [Real.rpow_sub_one hD.ne']; field_simp
+  rw [h2] at h1
+  unfold adds
+  rw [hg] at h1 ⊢
+  exact mul_right_cancel₀ hD.ne' (by linarith)
+
+/-- **What is asked of the economy.** Person 0 owns claims and does not work. Person 1 works and owns nothing at the start. Person 2 works and owns a little, less than their part of the work. Any two of them decide.
+`aL` is a floor on what the owner carries on, and `cL` a floor on what person 2 eats at the second date. Both are written in things known at the start. -/
+structure Givens (W : VInf Unit (Fin 3) κ J) (lbar aL cL : ℝ) : Prop where
+  two : ∀ x p q, p ≠ q → VotingPower.Decisive (W.rule.weights x) W.rule.quota {p, q}
+  idle : W.ℓ 0 = 0
+  owns : 0 < W.x0 0
+  works : 0 < W.ℓ 1
+  bare : W.x0 1 = 0
+  little : 0 < W.x0 2
+  less : W.x0 2 < W.ℓ 2
+  levy : 0 < W.lam (at' 0)
+  menu : W.tlo < W.thi
+  rent_only : W.topUp = 0
+  same : W.prod.g = W.prod.γ
+  /-- Compute at demand is paid just what it costs to run. -/
+  dem : ∀ {K}, 0 < K → W.prod.γ * W.prod.top K = W.prod.uc * W.prod.D K
+  /-- The owner carries on at least `aL`. -/
+  aL_pos : 0 < aL
+  half : aL ≤ (1 - W.P.δ) * (W.x0 0 * W.P.K0) / 2
+  floor : aL ≤ W.P.β 0 * most W.prod (most W.prod W.P.K0) ^ (1 - W.σ 0) * ((1 - W.P.δ) * (W.x0 0 * W.P.K0) / 2) ^ W.σ 0
+  /-- Compute is scarce at the start. -/
+  scarce : capTot W.P < W.prod.D aL
+  /-- New compute costs little to build: the first rent pays for all that can be used. -/
+  cheap : W.bc * W.prod.D (most W.prod W.P.K0) ≤ W.prod.rn (capTot W.P) W.P.K0
+  /-- With no more compute than at the start, the owner wants more. -/
+  wants : W.x0 0 * most W.prod (most W.prod W.P.K0) * W.bc < aL * ((W.prod.α - lbar + W.prod.γ) * adds W.prod (capTot W.P) aL - W.prod.uc)
+  /-- Person 2 cares little for the second date. -/
+  cL_pos : 0 < cL
+  meal : 2 * cL ≤ W.ℓ 2 * ((W.prod.ω - lbar) * W.prod.Y ((1 - W.dc) * capTot W.P) aL)
+  pay : lbar < W.prod.ω
+  thrifty : W.P.β 2 * (1 - W.P.δ) ^ (1 - W.σ 2) < 1
+  spends : thrift W.toVData 2 ≤ 1 / 2
+  now : W.P.β 2 * (cL ^ (-W.σ 2) / most W.prod W.P.K0 ^ (-W.σ 2)) * (adds W.prod ((1 - W.dc) * capTot W.P) (most W.prod W.P.K0) / W.bc) < W.x0 2
+
+/-- **A floor on what the owner carries on (PROVED).** It does not know the price of compute, the compute at the start, or how patient the others are. -/
+theorem owner_floor [W.Plain] (G : Givens W lbar aL cL) (h : Outcome W lbar m0 M c ch z a) (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
+    (s : Start W c z a) : aL ≤ a 0 (at' 0) ∧
+      eat W c z a 0 1 ^ (-W.σ 0) / eat W c z a 0 0 ^ (-W.σ 0) = 1 / (W.P.β 0 * W.r c z (at' 1)) ∧ W.r c z (at' 1) * z (at' 0) 0 ≤ most W.prod (most W.prod W.P.K0) := by
+  have hβ := b.reg.β_pos 0
+  have hσ := b.σ_gt_one 0
+  have ha : 0 < a 0 (at' 0) := (owner_carries h.votes G.idle 0).1
+  have hR := s.ret_pos
+  have hc0 : 0 < eat W c z a 0 0 := h.votes.pos 0 (at' 0)
+  have hc1 : 0 < eat W c z a 0 1 := h.votes.pos 0 (at' 1)
+  have he := euler_line b ho hk h.votes ha
+  set R := W.r c z (at' 1) with hRd
+  set A := a 0 (at' 0) with hA
+  set c0 := eat W c z a 0 0
+  set c1 := eat W c z a 0 1
+  have he : c0 ^ (-W.σ 0) = W.P.β 0 * R * c1 ^ (-W.σ 0) := he
+  set B := most W.prod (most W.prod W.P.K0) with hB
+  have hYt := b.mreg.Y_le_top s.C_pos s.K_pos
+  have hM1 := s.K_pos.trans_le s.K_le
+  have hRK : R * z (at' 0) 0 ≤ B := by
+    refine s.ret.trans ?_
+    have h1 := b.mreg.top_mono s.K_pos s.K_le
+    have h2 : (W.prod.α + W.prod.γ) * W.prod.Y (z (at' 0) 1) (z (at' 0) 0) ≤ W.prod.Y (z (at' 0) 1) (z (at' 0) 0) :=
+      mul_le_of_le_one_left (b.mreg.Y_pos s.C_pos s.K_pos).le (by linarith [b.mreg.shares, b.mreg.ω_pos])
+    rw [hB]; unfold most at h1 ⊢; have h3 := s.K_le; unfold most at h3; linarith
+  have hp0 := Real.rpow_pos_of_pos hc0 (-W.σ 0)
+  have hp1 := Real.rpow_pos_of_pos hc1 (-W.σ 0)
+  refine ⟨?_, ?_, hRK⟩
+  · by_contra hlt
+    push Not at hlt
+    have hRA : R * A ≤ B := (mul_le_mul_of_nonneg_left (s.hold_le 0) hR.le).trans hRK
+    have hB0 : 0 < B := (mul_pos hR ha).trans_le hRA
+    have hq : (1 - W.P.δ) * (W.x0 0 * W.P.K0) / 2 < c0 := by linarith [s.ret_low 0, G.half]
+    have hq0 : 0 < (1 - W.P.δ) * (W.x0 0 * W.P.K0) / 2 := G.aL_pos.trans_le G.half
+    have hy : W.y c z 0 (at' 1) = 0 := by rw [VInf.Plain.y, G.idle, zero_mul]
+    have hc1R : c1 ≤ R * A := by have := s.eat_next 0; rw [hy, add_zero] at this; exact this
+    have e1 : c1 ^ W.σ 0 = W.P.β 0 * R * c0 ^ W.σ 0 := by
+      rw [Real.rpow_neg hc0.le, Real.rpow_neg hc1.le] at he
+      have h1 := (Real.rpow_pos_of_pos hc0 (W.σ 0)).ne'
+      have h2 := (Real.rpow_pos_of_pos hc1 (W.σ 0)).ne'
+      field_simp at he; linarith
+    have h1 : W.P.β 0 * R * c0 ^ W.σ 0 ≤ (R * A) ^ W.σ 0 := e1 ▸ Real.rpow_le_rpow hc1.le hc1R (by linarith)
+    have h2 : (R * A) ^ W.σ 0 = (R * A) * (R * A) ^ (W.σ 0 - 1) := by
+      rw [Real.rpow_sub_one (mul_pos hR ha).ne']; field_simp
+    have h3 : (R * A) ^ (W.σ 0 - 1) ≤ B ^ (W.σ 0 - 1) := Real.rpow_le_rpow (mul_pos hR ha).le hRA (by linarith)
+    have h4 : W.P.β 0 * c0 ^ W.σ 0 ≤ A * B ^ (W.σ 0 - 1) := by
+      rw [h2] at h1
+      have h5 : R * (W.P.β 0 * c0 ^ W.σ 0) ≤ R * (A * B ^ (W.σ 0 - 1)) := by
+        linarith [mul_le_mul_of_nonneg_left h3 (mul_pos hR ha).le]
+      exact le_of_mul_le_mul_left h5 hR
+    have h5 : B ^ (1 - W.σ 0) * B ^ (W.σ 0 - 1) = 1 := by rw [← Real.rpow_add hB0]; ring_nf; exact Real.rpow_zero _
+    have h6 := Real.rpow_pos_of_pos hB0 (1 - W.σ 0)
+    have h7 : W.P.β 0 * B ^ (1 - W.σ 0) * c0 ^ W.σ 0 ≤ A := by
+      have := mul_le_mul_of_nonneg_left h4 h6.le
+      calc _ = B ^ (1 - W.σ 0) * (W.P.β 0 * c0 ^ W.σ 0) := by ring
+        _ ≤ _ := this
+        _ = A * (B ^ (1 - W.σ 0) * B ^ (W.σ 0 - 1)) := by ring
+        _ = A := by rw [h5, mul_one]
+    have h8 := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hq0.le hq.le (by linarith : 0 ≤ W.σ 0)) (mul_pos hβ h6).le
+    linarith [G.floor]
+  · rw [he]; field_simp
+
+/-- **No outcome in a band above zero survives a ballot on two questions (PROVED).** In every outcome of the core with no last date, whose compute floor is at most the compute at the start, some ballot that sets the split and the
+investment of the first date together is carried. -/
+theorem none_survives [W.Plain] (G : Givens W lbar aL cL) (h : Outcome W lbar m0 M c ch z a) (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1)
+    (hcT : c ≤ capTot W.P) :
+    ∃ τ ∈ Set.Icc (W.lo (at' 0)) (W.hi (at' 0)), ∃ θ ∈ Set.Icc (0 : ℝ) 1, MovesF W (fun _ _ => 0) c z a (at' 0) (yBoth W c z a (at' 0) τ θ) := by
+  have s := h.start b ho
+  obtain ⟨hA, hμ, hRK⟩ := owner_floor G h b ho hk s
+  have hv : VoteEqF W (fun _ _ => 0) c z a := (zero_is_core_inf b.reg.K0_pos b.x0_nonneg fun n =>
+    (links_of_vote b ho.lam_nonneg ho.lam_le h.votes h.m0_pos h.c_pos h.band h.cap h.full h.box n).1.owned.1).2 h.votes
+  have hs := slopes_of_votes hv h.full h.box h.band
+  have hdec : ∀ p q, p ≠ q → VotingPower.Decisive ((W.rl (at' 0)).weights (vw (W.full c) plain z a (at' 0))) (W.rl (at' 0)).quota {p, q} := fun p q hpq => by
+    rw [show W.rl (at' 0) = W.rule from congrFun (VInf.Plain.rl (W := W)) _]; exact G.two _ p q hpq
+  -- numbers
+  have hK0 := b.reg.K0_pos
+  have hC0 := capTot_pos b.reg
+  have hbc := b.bc_pos
+  have hdc : 0 < 1 - W.dc := by linarith [b.dc_lt_one]
+  have hlow : 0 < (1 - W.dc) * capTot W.P := mul_pos hdc hC0
+  have hKp := s.K_pos
+  have hKa : aL ≤ z (at' 0) 0 := hA.trans (s.hold_le 0)
+  have hM1 := hKp.trans_le s.K_le
+  have hDa := b.mreg.D_mono G.aL_pos hKa
+  have hDM := b.mreg.D_mono hKp s.K_le
+  have hR := s.ret_pos
+  have hap : 0 < a 0 (at' 0) := G.aL_pos.trans_le hA
+  have hβ := b.reg.β_pos 0
+  have hlam := ho.lam_nonneg (at' 1)
+  have hlamle := ho.lam_le (at' 1)
+  have hτ1 := h.votes.split_mem (at' 1)
+  rw [VInf.Plain.lo, VInf.Plain.hi] at hτ1
+  have ht0 : 0 ≤ z (at' 1) 2 := b.tlo_nonneg.trans hτ1.1
+  have ht1 : z (at' 1) 2 ≤ 1 := hτ1.2.trans b.thi_le_one
+  have hx1 : z (at' 1) 2 * W.lam (at' 1) ≤ lbar := (mul_le_of_le_one_left hlam ht1).trans hlamle
+  have hx2 : (1 - z (at' 1) 2) * W.lam (at' 1) ≤ lbar := (mul_le_of_le_one_left hlam (by linarith)).trans hlamle
+  have hx0 : 0 ≤ z (at' 1) 2 * W.lam (at' 1) := mul_nonneg ht0 hlam
+  have hx3 : 0 ≤ (1 - z (at' 1) 2) * W.lam (at' 1) := mul_nonneg (by linarith) hlam
+  set C := z (at' 0) 1 with hCd
+  set K := z (at' 0) 0 with hKd
+  have hAd : 0 < adds W.prod C K := adds_pos b.mreg s.C_pos hKp
+  set e := adds W.prod C K with hed
+  set g := (W.prod.α - z (at' 1) 2 * W.lam (at' 1)) * e + (W.prod.γ * e - W.prod.uc) with hgd
+  have hyard : 0 < W.prod.ω - (1 - z (at' 1) 2) * W.lam (at' 1) := by linarith [G.pay]
+  have hlat : ∀ j, later W z a j = a j (at' 0) / K * g + W.ℓ j * ((W.prod.ω - (1 - z (at' 1) 2) * W.lam (at' 1)) * e) := fun j => rfl
+  -- the owner's slope
+  have hw0 : worth W c z a (at' 0) 0 = -W.x0 0 + a 0 (at' 0) * g / (W.r c z (at' 1) * K * W.bc) := by
+    rw [worth_first h b ho, hμ, hlat, G.idle]
+    field_simp; ring
+  have hden : 0 < W.r c z (at' 1) * K * W.bc := mul_pos (mul_pos hR hKp) hbc
+  have hgpos : 0 ≤ worth W c z a (at' 0) 0 → 0 < g := fun hw => by
+    rw [hw0] at hw
+    have h1 : 0 < a 0 (at' 0) * g / (W.r c z (at' 1) * K * W.bc) := by linarith [G.owns]
+    exact (mul_pos_iff_of_pos_left hap).1 ((div_pos_iff_of_pos_right hden).1 h1)
+  -- the worker without claims
+  have hw1 : 0 < g → 0 < worth W c z a (at' 0) 1 := fun hg => by
+    rw [worth_first h b ho, G.bare, hlat]
+    have h1 : 0 < W.P.β 1 * (eat W c z a 1 1 ^ (-W.σ 1) / eat W c z a 1 0 ^ (-W.σ 1)) :=
+      mul_pos (b.reg.β_pos 1) (div_pos (Real.rpow_pos_of_pos (h.votes.pos 1 (at' 1)) _) (Real.rpow_pos_of_pos (h.votes.pos 1 (at' 0)) _))
+    have h2 := mul_nonneg (div_nonneg (s.hold_nonneg 1) hKp.le) hg.le
+    have h3 := mul_pos G.works (mul_pos hyard hAd)
+    rw [neg_zero, zero_add]
+    exact mul_pos h1 (div_pos (by linarith) hbc)
+  -- the impatient worker
+  have hw2 : worth W c z a (at' 0) 2 < 0 := by
+    rw [worth_first h b ho]
+    have h1 : later W z a 2 ≤ adds W.prod ((1 - W.dc) * capTot W.P) (most W.prod W.P.K0) := by
+      refine le_trans ?_ (adds_le b.mreg hlow s.C_low hKp s.K_le)
+      rw [hlat]
+      have h2 : a 2 (at' 0) / K ≤ 1 := (div_le_one hKp).2 (s.hold_le 2)
+      have h3 : 0 ≤ a 2 (at' 0) / K := div_nonneg (s.hold_nonneg 2) hKp.le
+      have h4 : g ≤ (W.prod.α + W.prod.γ) * e := by rw [hgd]; linarith [mul_nonneg hx0 hAd.le, b.mreg.uc_pos]
+      have h5 : W.ℓ 2 ≤ 1 := by rw [← b.ℓ_sum]; exact single_le_sum (fun i _ => b.ℓ_nonneg i) (mem_univ _)
+      have h6 : 0 ≤ (W.prod.α + W.prod.γ) * e := mul_nonneg (by linarith [b.mreg.α_pos, b.mreg.γ_pos]) hAd.le
+      have h7 := (mul_le_mul_of_nonneg_left h4 h3).trans (mul_le_of_le_one_left h6 h2)
+      have h8 := mul_le_of_le_one_left (mul_pos hyard hAd).le h5
+      have h9 := mul_nonneg hx3 hAd.le
+      have h10 := mul_le_mul_of_nonneg_right b.mreg.shares hAd.le
+      linarith
+    have h2 : cL ≤ eat W c z a 2 1 := by
+      have h3 := CompleteLoopLongShareRisk.spends b ho G.thrifty (bestAt_of_vote h.votes 2) (at' 1)
+        (fun m _ => CompleteLoopRiskRunsOut.ret_left b h.full h.box h.band m)
+        (fun m _ => by
+          rw [VInf.Plain.y]
+          exact mul_nonneg (b.ℓ_nonneg 2) (links_of_vote b ho.lam_nonneg ho.lam_le h.votes h.m0_pos h.c_pos h.band h.cap h.full h.box m).1.covers.2.le)
+      have h4 := s.pay 2
+      have h5 := b.mreg.Y_mono hlow s.C_low G.aL_pos hKa
+      have h6 : 0 < W.prod.ω - lbar := by linarith [G.pay]
+      have h7 : 0 < W.ℓ 2 := G.little.trans G.less
+      have h8 := mul_le_mul_of_nonneg_left (mul_le_mul (by linarith : W.prod.ω - lbar ≤ W.prod.ω - W.lam (at' 1)) h5 (b.mreg.Y_pos hlow G.aL_pos).le (by linarith)) h7.le
+      have h9 : 0 ≤ W.r c z (at' 1) * ain (W.house c) 2 (a 2) (at' 1) := mul_nonneg hR.le (by
+        show 0 ≤ ain (W.house c) 2 (a 2) (at' (0 + 1)); rw [ain_succ]; exact s.hold_nonneg 2)
+      have h10 := G.meal
+      have h11 : 2 * cL ≤ W.r c z (at' 1) * ain (W.house c) 2 (a 2) (at' 1) + W.y c z 2 (at' 1) := by linarith
+      have h12 := mul_le_mul_of_nonneg_right (by linarith [G.spends] : (1 : ℝ) / 2 ≤ 1 - thrift W.toVData 2) (by linarith [G.cL_pos] : 0 ≤ W.r c z (at' 1) * ain (W.house c) 2 (a 2) (at' 1) + W.y c z 2 (at' 1))
+      have h13 : (1 - thrift W.toVData 2) * (W.r c z (at' 1) * ain (W.house c) 2 (a 2) (at' 1) + W.y c z 2 (at' 1)) ≤ eat W c z a 2 1 := h3
+      linarith
+    have hσ := b.σ_gt_one 2
+    have hc0 : 0 < eat W c z a 2 0 := h.votes.pos 2 (at' 0)
+    have hc1 : 0 < eat W c z a 2 1 := h.votes.pos 2 (at' 1)
+    have h3 : eat W c z a 2 1 ^ (-W.σ 2) ≤ cL ^ (-W.σ 2) := Real.rpow_le_rpow_of_nonpos G.cL_pos h2 (by linarith)
+    have h4 : most W.prod W.P.K0 ^ (-W.σ 2) ≤ eat W c z a 2 0 ^ (-W.σ 2) := Real.rpow_le_rpow_of_nonpos hc0 (s.meal 2) (by linarith)
+    have h5 := Real.rpow_pos_of_pos hM1 (-W.σ 2)
+    have h6 : eat W c z a 2 1 ^ (-W.σ 2) / eat W c z a 2 0 ^ (-W.σ 2) ≤ cL ^ (-W.σ 2) / most W.prod W.P.K0 ^ (-W.σ 2) :=
+      div_le_div₀ (Real.rpow_nonneg G.cL_pos.le _) h3 h5 h4
+    have h7 : 0 < eat W c z a 2 1 ^ (-W.σ 2) / eat W c z a 2 0 ^ (-W.σ 2) := div_pos (Real.rpow_pos_of_pos hc1 _) (Real.rpow_pos_of_pos hc0 _)
+    have h8 := adds_pos b.mreg hlow hM1
+    have h9 := (mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right h1 hbc.le) (mul_pos (b.reg.β_pos 2) h7).le).trans
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h6 (b.reg.β_pos 2).le) (div_pos h8 hbc).le)
+    linarith [G.now]
+  -- what the share does
+  have hDl : (1 - W.dc) * capTot W.P ≤ capTot W.P := mul_le_of_le_one_left hC0.le (by linarith [b.dc_nonneg])
+  have hgap : capTot W.P < W.prod.D K := G.scarce.trans_le hDa
+  have htopN : topN (W.full c) plain z (at' 0) = W.bc * (W.prod.D K - (1 - W.dc) * capTot W.P) := by
+    unfold topN
+    rw [topUpN_zero _ _ _ G.rent_only, add_zero, cap_first]
+    show min (rnN (W.full c) plain z (at' 0)) (W.bc * max 0 (W.prod.D K - (1 - W.dc) * capTot W.P)) = _
+    rw [max_eq_right (by linarith)]
+    refine min_eq_right ?_
+    unfold rnN; rw [kN_first, cap_first]
+    refine le_trans ?_ G.cheap
+    exact mul_le_mul_of_nonneg_left (by linarith) hbc.le
+  have hbaseN : baseN (W.full c) z (at' 0) = W.bc * max 0 (c - (1 - W.dc) * capTot W.P) := by
+    unfold baseN; rw [cap_first]; rfl
+  have hroom : 0 < room W c z (at' 0) := by
+    unfold room; rw [htopN, hbaseN, ← mul_sub]
+    refine mul_pos hbc (sub_pos.2 (max_lt (by linarith) (by linarith)))
+  have hbuild : C = (1 - W.dc) * capTot W.P + (baseN (W.full c) z (at' 0) + z (at' 0) 3 * room W c z (at' 0)) / W.bc := by
+    rw [← sp_eq]; exact s.build
+  have hone : z (at' 0) 3 = 1 → worth W c z a (at' 0) 0 < 0 := fun h1 => by
+    have hC : C = W.prod.D K := by
+      rw [hbuild, h1, one_mul]; unfold room; rw [add_sub_cancel, htopN, mul_div_cancel_left₀ _ hbc.ne']; ring
+    have he : e = W.prod.uc := by rw [hed, hC]; exact adds_demand b.mreg b.top G.dem G.same hKp
+    have hg : g < 0 := by
+      rw [hgd, he]
+      have h2 : W.prod.α + W.prod.γ - 1 < 0 := by linarith [b.mreg.shares, b.mreg.ω_pos]
+      have h3 := mul_neg_of_neg_of_pos h2 b.mreg.uc_pos
+      linarith [mul_nonneg hx0 b.mreg.uc_pos.le]
+    rw [hw0]
+    linarith [div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg hap hg) hden, G.owns]
+  have hzero : z (at' 0) 3 = 0 → 0 < worth W c z a (at' 0) 0 := fun h1 => by
+    have hC : C ≤ capTot W.P := by
+      rw [hbuild, h1, zero_mul, add_zero, hbaseN, mul_div_cancel_left₀ _ hbc.ne']
+      have : max 0 (c - (1 - W.dc) * capTot W.P) ≤ capTot W.P - (1 - W.dc) * capTot W.P := max_le (by linarith) (by linarith)
+      linarith
+    have h2 : adds W.prod (capTot W.P) aL ≤ e := adds_le b.mreg s.C_pos hC G.aL_pos hKa
+    have hB := b.mreg.top_mono hK0 le_rfl
+    have hB0 : 0 < most W.prod (most W.prod W.P.K0) := (mul_pos hR hKp).trans_le hRK
+    have h3 := G.wants
+    have h4 : 0 < (W.prod.α - lbar + W.prod.γ) * adds W.prod (capTot W.P) aL - W.prod.uc :=
+      (mul_pos_iff_of_pos_left G.aL_pos).1 ((mul_pos (mul_pos G.owns hB0) hbc).trans h3)
+    have h5 : (W.prod.α - lbar + W.prod.γ) * adds W.prod (capTot W.P) aL - W.prod.uc ≤ g := by
+      have h6 : 0 < adds W.prod (capTot W.P) aL := adds_pos b.mreg hC0 G.aL_pos
+      have h7 : 0 < W.prod.α - lbar + W.prod.γ := (pos_iff_pos_of_mul_pos (by linarith [b.mreg.uc_pos] : 0 < (W.prod.α - lbar + W.prod.γ) * adds W.prod (capTot W.P) aL)).2 h6
+      have h8 := mul_le_mul_of_nonneg_left h2 h7.le
+      have h9 := mul_le_mul_of_nonneg_right hx1 hAd.le
+      rw [hgd]; linarith
+    have h6 := mul_le_mul hA h5 h4.le hap.le
+    have h7 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hRK hbc.le) G.owns.le
+    rw [hw0]
+    have h8 : W.x0 0 < a 0 (at' 0) * g / (W.r c z (at' 1) * K * W.bc) := by rw [lt_div_iff₀ hden]; linarith
+    linarith
+  -- the split
+  have hm : ∀ j, 0 < mu (W.full c) plain z a j (at' 0) := fun j => mu_pos' hv.toAllocF h.full j _
+  have hsp : ∀ i, dSplit (W.full c) plain z a (at' 0) i = mu (W.full c) plain z a i (at' 0) * (W.ℓ i - W.x0 i) := fun i => by
+    rw [← lean_first (c := c) (z := z) (a := a) b i]; rfl
+  have hin : ∀ i, W.dInv c plain z a (at' 0) i = mu (W.full c) plain z a i (at' 0) * worth W c z a (at' 0) i := fun i => by
+    unfold worth; rw [mul_div_cancel₀ _ (hm i).ne']
+  have htop : z (at' 0) 2 = W.hi (at' 0) := hs.split_up _ {1, 2} G.levy (hdec 1 2 (by decide)) fun i hi => by
+    rw [hsp]; refine mul_pos (hm i) ?_
+    rcases mem_insert.1 hi with rfl | hi
+    · rw [G.bare]; linarith [G.works]
+    · rw [mem_singleton.1 hi]; linarith [G.less]
+  rcases lt_trichotomy (worth W c z a (at' 0) 0) 0 with hw | hw | hw
+  · refine absurd (hzero (hs.invest_down _ {0, 2} hroom (hdec 0 2 (by decide)) fun i hi => ?_)) (not_lt.2 hw.le)
+    rw [hin]; refine mul_neg_of_pos_of_neg (hm i) ?_
+    rcases mem_insert.1 hi with rfl | hi
+    · exact hw
+    · rw [mem_singleton.1 hi]; exact hw2
+  · have h1 := hw1 (hgpos hw.ge)
+    have h2 : z (at' 0) 3 < 1 := (h.votes.share_mem _).2.lt_of_ne fun e => (hone e).ne hw
+    refine won_over (p := 0) (q := 1) hv.toAllocF h.full h.box h.band (hdec 0 1 (by decide)) G.levy hroom h2 ?_ ?_ hw h1
+    · rw [htop, VInf.Plain.lo, VInf.Plain.hi]; exact G.menu
+    · rw [lean_first b, G.idle]; linarith [G.owns]
+  · refine absurd (hone (hs.invest_up _ {0, 1} hroom (hdec 0 1 (by decide)) fun i hi => ?_)) (not_lt.2 hw.le)
+    rw [hin]; refine mul_pos (hm i) ?_
+    rcases mem_insert.1 hi with rfl | hi
+    · exact hw
+    · rw [mem_singleton.1 hi]; exact hw1 (hgpos hw.le)
+
+end None
 
 end CoreNoSurvivor
