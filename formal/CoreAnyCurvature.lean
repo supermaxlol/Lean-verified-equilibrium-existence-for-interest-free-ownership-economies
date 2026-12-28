@@ -4,9 +4,64 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
 import CoreLateMeals
+import CompleteLoopBorrowZero
+import CompleteLoopVoteTreeJoin
 
 /-!
-# WIP
+# The complete loop with log utility, or any curvature of one and above
+
+`complete_no_last_date` asks that everybody's curvature is above one. That leaves out log, which many would try first.
+Here log is allowed, for everybody or for some.
+
+## PROVED
+
+- `loop_any_curvature`: the complete loop with no last date when each household has its own curvature, one or more. Votes, real shocks,
+  failed repairs, compute that wears out, the institution's budget and the balance of goods are all as in `complete_no_last_date`.
+- `loop_log`: the same with log utility for everybody. Nothing is asked of somebody who never works.
+- `any_curvature_in_band`: one band for capital and one floor under compute serve every tree, levy and pattern of closures, for any curvatures of one and above.
+- `bands_sig`: one band serves all curvatures above one and up to a given one at the same time.
+- `voteEqA_iff`: where nobody's curvature is one, the outcome here is the core's own `VInf.VoteEq`.
+
+## NEGATIVE
+
+- `linear_NEGATIVE`: curvature zero can't be added. Where financing is open and a unit saved is worth more than a unit eaten, `β E[r] > 1`, somebody
+  with curvature zero always wants to save more. So there is no outcome in which everybody eats.
+
+## Witnesses
+
+- `any_curvature_witness`: the yearly town with chosen hours, votes by claims and a budget cut with chance `1/4` at every date, for every pair of
+  curvatures of one and above. Log for both is one case, and log beside curvature 2 is another.
+- `owner_log_witness`: the same shocks where the owner holds all claims and never works. The owner's curvature may be anything from one to `3/2`.
+
+## One utility
+
+`uAny σ c` is `log c` when `σ = 1`, and the core's `crraUtility σ c` otherwise. `VoteEqA` is the core's `VInf.VoteEq` word for word with that utility.
+
+## How
+
+1. Take vote equilibria at curvatures just above one. Prices, pay and the law of capital don't see curvature, so only the plans and the votes change.
+2. `bands_sig`: one band for all of them. Curvature enters the least wealth people want only through `(β R)^(1/σ)`. With capital low enough `β R` is at least one,
+   and then a lower curvature only makes people want less. The band is found for the highest curvature. No core file is changed.
+3. `CoreLateMeals.best_limit`: a part of the best plans converges to a best plan at the limit curvature. Plans are not compared directly. A small move towards any rival gains
+   nothing, at finitely many nodes, up to the worth of late meals, and that worth is bounded for all curvatures at once.
+4. `curvature_closed`: a ballot's slopes use only `c ^ (-σ)`, which goes to `1 / c`. So whoever wants a change at the limit wants it just before.
+
+## Conditions on patience and wear, one line each
+
+- `β < 1` for everybody **stays**. It bounds the worth of late meals.
+- `0 < δ < 1` **stays**. It keeps the band, as in the core.
+- `β (1 - δ) ^ (1 - σ) < 1` for somebody who never works **falls away at log**, where it reads `β < 1`. Above curvature one it stays, and `patient_owner_NEGATIVE` says why.
+- Nothing is asked of the patience of anybody who works, as before.
+
+## Limits
+
+- **Curvature below one is OPEN.** It needs a change in the core's own list of conditions.
+- In `linear_NEGATIVE` it is a given that `β E[r] > 1` at the node. No economy is worked out in which it holds.
+- The versions with loans, the claims market, fixed-interest loans, the voted levy on chosen hours and the locked grant each have an existence proof of their own. Log is not added to them here.
+- One outcome, stability and long-run shares are not extended to log here.
+- The limit gives an outcome. It doesn't say that every outcome with log is such a limit.
+- Somebody without work must have no pay at any node (`any_curvature_in_band`). In `loop_any_curvature` that holds by itself.
+- Everybody keeps the same tastes at every date.
 -/
 
 namespace CoreAnyCurvature
@@ -445,7 +500,8 @@ theorem any_curvature_in_band [Nonempty I] {D : VData I κ J} {lbar : ℝ} (hb :
     (hσ : ∀ j, 1 ≤ D.σ j) (hj : ∀ j, D.ℓ j = 0 → D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) (k : ℕ) :
     ∃ m0 M cT ch, 0 < m0 ∧ 0 < cT ∧ ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J), W.toVData = D →
       InfOK W lbar k → (∀ j, W.ℓ j = 0 → ∀ n, W.lab j n = 0) →
-        ∃ z a, VoteEqA W cT z a ∧ ∀ n, (m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ cT ≤ z n 1 ∧ z n 1 ≤ ch := by
+        ∃ z a, VoteEqA W cT z a ∧ ∀ n, (m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ (cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
+          baseN (W.full cT) z n ≤ topN (W.full cT) plain z n := by
   have hd : 0 < 1 - D.P.δ := by linarith [show D.P.δ < 1 from hb.δ_lt_one]
   -- one step above curvature one at which nobody without work is too patient
   obtain ⟨ε, ⟨hε0, hε1⟩, hε⟩ : ∃ ε : ℝ, (0 < ε ∧ ε < 1) ∧ ∀ j, D.P.β j * (1 - D.P.δ) ^ (1 - (1 + ε)) < 1 := by
@@ -518,11 +574,239 @@ theorem any_curvature_in_band [Nonempty I] {D : VData I κ J} {lbar : ℝ} (hb :
     tendsto_pi_nhds.1 (tendsto_pi_nhds.1 ((continuous_snd.tendsto _).comp hl) n) i
   refine ⟨z, a, curvature_closed (t := t) (sq := fun q => sq (φ q)) (hbs t ht1) h hσ (fun j => ?_) hfull hm0 B0.2.1
     (fun q => hs1 _) (fun q => hst _) (fun j => (hsl j).comp hφ.tendsto_atTop) (fun q => hA _) (fun q => hS _) (fun q => hbq _)
-    (fun q => hBq _) hz ha, fun n => ⟨hzm n trivial 0 trivial, hzm n trivial 1 trivial⟩⟩
+    (fun q => hBq _) hz ha, fun n => ⟨hzm n trivial 0 trivial, hzm n trivial 1 trivial, ?_⟩⟩
   rcases (hb.ℓ_nonneg j).eq_or_lt with e | e
   · exact Or.inr ⟨hown j e.symm, hjt j e.symm⟩
   · exact Or.inl e
+  · have hzB : z ∈ ZBox ((sigW W t).full cT) M ch := fun n =>
+      ⟨⟨hm0.le.trans (hzm n trivial 0 trivial).1, (hzm n trivial 0 trivial).2⟩, hzm n trivial 1 trivial, hzm n trivial 2 trivial,
+        hzm n trivial 3 trivial⟩
+    have h1 := base_le_top hfull hzB n
+    rw [topN_plain (V := (sigW W t).full cT) (ψ := fun _ => m0) (M := M) (fun n _ => hzm n trivial 0 trivial) (inner_full n)] at h1
+    exact h1
 
 end Limit
 
+/-! ## The complete loop -/
+
+section Loop
+
+open InstitutionalAccessControl CompleteLoopRepairRisk CompleteLoopRepairTree CompleteLoopRepairLedger CompleteLoopRepairInfinite
+  CompleteLoopVoteTreeChain CompleteLoopVoteNode CompleteLoopVoteTight CompleteLoopVoteTreeJoin CompleteLoopVoteTreeOwners
+
+variable {St : Type u} [Fintype St] {e : St → Disturbance} {x0 : InstitutionalState} {f : LevyRule St} {P : List St → St → ℝ}
+  {D : VData I κ J} {u lbar : ℝ} {k : ℕ}
+
+/-- **Everything the loop says, with no last date, at any curvature.** `CompleteLoopVoteTreeJoin.Complete` with the utility `uAny`. -/
+structure CompleteA (e : St → Disturbance) (x0 : InstitutionalState) (f : LevyRule St) (P : List St → St → ℝ) (D : VData I κ J)
+    (u c : ℝ) (z : Plan (IHist St)) (a : I → IHist St → ℝ) : Prop where
+  votes : VoteEqA (onTree e x0 f P D u) c z a
+  chain : ∀ n, NodeChain (itree St) ihl e x0 f P (voteOn (itree St) ihl e x0 f P D u fun _ => c) z a n
+  split : ∀ m n, ipar n = some m → VoteSplit ihl e x0 f u (voteOn (itree St) ihl e x0 f P D u fun _ => c) z a m n
+
+/-- **The complete loop with no last date at any curvature of one and above (PROVED).** The conditions are those of
+`complete_no_last_date`, with curvature one allowed. Only somebody who never works has to be impatient enough,
+`β (1 - δ) ^ (1 - σ) < 1`. -/
+theorem loop_any_curvature [DecidableEq St] [Nonempty St] [Nonempty I] (hb : VoteBase (sigD D fun _ => 2) lbar) (hσ : ∀ j, 1 ≤ D.σ j)
+    (hj : ∀ j, D.ℓ j = 0 → D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1) (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
+    (hP : ∀ h s, 0 < P h s) (hP1 : ∀ h, ∑ s, P h s = 1) (hlev : ∀ n : IHist St, (levyAt e x0 f (ihl n) : ℝ) * u ≤ lbar)
+    (hrow : ∀ n, row (itree St) (fun n => switchAt e x0 f (ihl n)) n ≤ k) :
+    ∃ (m0 M cT ch : ℝ) (z : Plan (IHist St)) (a : I → IHist St → ℝ), 0 < m0 ∧ 0 < cT ∧ CompleteA e x0 f P D u cT z a ∧
+      (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ ∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch := by
+  obtain ⟨m0, M, cT, ch, h1, h2, H⟩ := any_curvature_in_band.{u} hb hσ hj k
+  obtain ⟨z, a, hv, hz⟩ := H St (onTree e x0 f P D u) rfl (onTree_ok hu hP hP1 hlev hrow) fun j e _ => e
+  set V := voteOn (itree St) ihl e x0 f P D u fun _ => cT
+  set V' := voteOn (itree St) ihl e x0 f P (sigD D fun _ => 2) u fun _ => cT
+  have hK : ∀ n, 0 < kN V' plain z n := fun n => by
+    unfold kN
+    rcases V'.tr.par n with _ | p
+    · show 0 < D.P.K0
+      exact hb.reg.K0_pos
+    · exact h1.trans_le (hz p).1.1
+  have hC : ∀ n, 0 < cap V' z n := fun n => by
+    unfold cap
+    rcases V'.tr.par n with _ | p
+    · exact CompleteLoopRationed.capTot_pos hb.reg
+    · exact h2.trans_le (hz p).2.1.1
+  have hkept : Kept V' z a := ⟨hv.limits, hv.pos, hv.clear, hv.build, hv.split_mem, hv.share_mem⟩
+  have hn := node_links hb (fun n => mul_nonneg (Nat.cast_nonneg _) hu) hlev hkept hK hC fun n _ => (hz n).2.2
+  obtain ⟨hch, hsp⟩ := node_chain (D := D) (cl := fun _ => cT) (infinite_follows hP) hx0
+    ⟨hv.limits, hv.pos, hv.clear, hv.build, hv.split_mem, hv.share_mem⟩ fun n => by
+      obtain ⟨e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11⟩ := hn n
+      exact ⟨e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11⟩
+  exact ⟨m0, M, cT, ch, z, a, h1, h2, ⟨hv, hch, hsp⟩, fun n => (hz n).1, fun n => (hz n).2.1⟩
+
+/-- **The complete loop with log utility for everybody (PROVED).** No condition is left on somebody who never works, since
+`β (1 - δ) ^ 0 = β` is below one. -/
+theorem loop_log [DecidableEq St] [Nonempty St] [Nonempty I] (hb : VoteBase D lbar) (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
+    (hP : ∀ h s, 0 < P h s) (hP1 : ∀ h, ∑ s, P h s = 1) (hlev : ∀ n : IHist St, (levyAt e x0 f (ihl n) : ℝ) * u ≤ lbar)
+    (hrow : ∀ n, row (itree St) (fun n => switchAt e x0 f (ihl n)) n ≤ k) :
+    (uAny 1 = Real.log) ∧ ∃ (m0 M cT ch : ℝ) (z : Plan (IHist St)) (a : I → IHist St → ℝ), 0 < m0 ∧ 0 < cT ∧
+      CompleteA e x0 f P (sigD D fun _ => 1) u cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ ∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch :=
+  ⟨funext fun _ => ite_eq_left rfl, loop_any_curvature (D := sigD D fun _ => 1) (base_sig hb fun _ => one_lt_two) (fun _ => le_rfl)
+    (fun j _ => by
+      show D.P.β j * (1 - D.P.δ) ^ (1 - 1 : ℝ) < 1
+      rw [sub_self, Real.rpow_zero, mul_one]; exact hb.β_lt_one j) hu hx0 hP hP1 hlev hrow⟩
+
+end Loop
+
+/-! ## Yearly witnesses -/
+
+section Witness
+
+open InstitutionalAccessControl CompleteLoopRepairRisk CompleteLoopRepairTree CompleteLoopRepairLedger CompleteLoopRepairInfinite
+  CompleteLoopVoteTreeChain CompleteLoopVoteNode CompleteLoopVoteTight CompleteLoopVoteTreeJoin CompleteLoopVoteTreeOwners CompleteLoopVoteTreeHours
+  CompleteLoopTreeRangeWitness CompleteLoopVoteTreeWitness
+
+/-- The town of `risk_witness`: the first household holds all claims at the start, both work, and hours are chosen. -/
+noncomputable def workD : VData (Fin 2) (Fin 1) (Fin 1) := hoursD yearG ![1, 0] (1 / 5) 100 0 1 VotingRulesOnMenu.majorityRule
+
+/-- The town of `owner_risk_witness`: the second household holds all claims at the start and never works. -/
+noncomputable def idleD : VData (Fin 2) (Fin 1) (Fin 1) := hoursD ownG ![0, 1] (1 / 5) 100 0 1 VotingRulesOnMenu.majorityRule
+
+/-- The levy of the tight rule stays under 2% of output there, and financing shuts for one date at most. -/
+theorem tight_there : (∀ n : IHist Bool, (levyAt shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) (ihl n) : ℝ)
+      * (1 / 10000) ≤ 1 / 50) ∧
+    ∀ n, row (itree Bool) (fun n => switchAt shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) (ihl n)) n ≤ 1 := by
+  have hc : ∀ s, shock s ≠ Disturbance.costSurge := fun s => by cases s <;> decide
+  have hP : ∀ h s, 0 < cutP h s := fun _ s => by cases s <;> norm_num [cutP]
+  refine ⟨fun n => ?_, raise_row_inf (P := cutP) hP canonical_institutional_viability fun h s _ hs =>
+    ((tight_stock canonical_institutional_viability canonical_tight.1 hc h).2.2.2 s).2 hs⟩
+  have h1 : levyAt shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) (ihl n)
+      ≤ 2 * adminCost canonicalInstitutionalState := by
+    unfold levyAt tightRule raiseRule
+    split_ifs <;> omega
+  have h2 : (levyAt shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) (ihl n) : ℝ)
+      ≤ 2 * adminCost canonicalInstitutionalState := by exact_mod_cast h1
+  rw [canonical_tight.2] at h2
+  push_cast at h2
+  linarith
+
+/-- **Witness: everybody works, at any curvatures of one and above (PROVED).** The yearly town with chosen hours, votes by claims, the
+tight rule, and a cut with chance `1/4` at every date. `s = fun _ => 1` is log for both. `s = ![1, 2]` is log beside curvature 2. -/
+theorem any_curvature_witness (s : Fin 2 → ℝ) (hs : ∀ j, 1 ≤ s j) :
+    ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Bool)) (a : Fin 2 → IHist Bool → ℝ), 0 < m0 ∧ 0 < cT ∧
+      CompleteA shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP (sigD workD s) (1 / 10000) cT z a ∧
+      (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ ∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch :=
+  loop_any_curvature (D := sigD workD s) (base_sig (hours_base yearG_base) fun _ => one_lt_two) hs
+    (fun j e => absurd e (div_pos (CompleteLoopHours.eff_pos yearG_base.hreg (by fin_cases j <;> norm_num [yearG]))
+      (CompleteLoopHours.Th_pos yearG_base.hreg)).ne') (by norm_num)
+    canonical_institutional_viability (fun _ s => by cases s <;> norm_num [cutP]) (fun _ => by norm_num [cutP]) tight_there.1 tight_there.2
+
+/-- **Witness: an owner who never works, with log utility (PROVED).** The owner's curvature may be anything from one to `3/2`, the worker's
+anything from one up. The owner eats at every history. -/
+theorem owner_log_witness (s : Fin 2 → ℝ) (hs : ∀ j, 1 ≤ s j) (hs1 : s 1 ≤ 3 / 2) :
+    (sigD idleD s).ℓ 1 = 0 ∧ ∃ (m0 M cT ch : ℝ) (z : Plan (IHist Bool)) (a : Fin 2 → IHist Bool → ℝ), 0 < m0 ∧ 0 < cT ∧
+      CompleteA shock canonicalInstitutionalState (tightRule canonicalInstitutionalState) cutP (sigD idleD s) (1 / 10000) cT z a ∧
+      (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ ∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch := by
+  have hb := hours_base ownG_base
+  refine ⟨owner_idle, loop_any_curvature (D := sigD idleD s) (base_sig hb fun _ => one_lt_two) hs (fun j e => ?_) (by norm_num)
+    canonical_institutional_viability (fun _ s => by cases s <;> norm_num [cutP]) (fun _ => by norm_num [cutP]) tight_there.1 tight_there.2⟩
+  fin_cases j
+  · rcases owner_or_worker 0 with h | h
+    · exact absurd e h.ne'
+    · have h1 := hb.ℓ_sum
+      rw [Fin.sum_univ_two, owner_idle, add_zero] at h1
+      exact absurd (e.symm.trans h1) zero_ne_one
+  · refine lt_of_le_of_lt (mul_le_mul_of_nonneg_left ?_ (hb.reg.β_pos 1).le) owner_patience
+    exact Real.rpow_le_rpow_of_exponent_ge (sub_pos.2 hb.δ_lt_one) (sub_le_self _ hb.δ_pos.le)
+      (by show 1 - (3 / 2 : ℝ) ≤ 1 - s 1; linarith)
+
+end Witness
+
+/-! ## NEGATIVE: curvature zero -/
+
+section Linear
+
+variable {S : Type u} [Fintype S] {W : VInf S I κ J} {c : ℝ} {z : Plan (IHist S)} {a : I → IHist S → ℝ}
+
+/-- **NEGATIVE: curvature zero can't be added (PROVED).** Take a node with financing open where one unit saved is worth more than one unit
+eaten, `β E[r] > 1`. This is a given here, and it is what a poor start brings. Somebody with curvature zero would then save more
+whatever they already save, so no plan with everybody eating at that node is a vote equilibrium. -/
+theorem linear_NEGATIVE {j : I} {n : IHist S} (hσ : W.σ j = 0) (hβ : 0 < W.P.β j) (hop : W.kap n = 1)
+    (hd : 0 ≤ 1 - W.P.δ) (hr : ∀ s, 0 ≤ W.r c z (ich n s)) (hR : W.pr n < W.P.β j * ∑ s, W.pr (ich n s) * W.r c z (ich n s)) :
+    ¬ VoteEqA W c z a := by
+  classical
+  intro hv
+  set E := houseA W c
+  set x := cN E (W.r c z) (W.y c z) j (a j)
+  have hx := hv.pos j
+  set ε := x n / 2
+  have hε : 0 < ε := half_pos (hx n)
+  set b : IHist S → ℝ := fun k => a j k + if k = n then ε else 0 with hb
+  have hain : ∀ k, ain E j b k = ain E j (a j) k + if ipar k = some n then ε else 0 := fun k => by
+    rw [ain_eq (E := E) rfl, ain_eq (E := E) rfl]
+    rcases ipar k with _ | p
+    · simp
+    · simp only [hb, Option.some.injEq]
+  have hne : ∀ k, ipar k = some n → k ≠ n := fun k hk e => by
+    have := (itree S).rank_par k n hk
+    rw [e] at this; exact absurd this (Nat.succ_ne_self _).symm
+  have hcb : ∀ k, cN E (W.r c z) (W.y c z) j b k = x k + (W.r c z k * (if ipar k = some n then ε else 0) - if k = n then ε else 0) := fun k => by
+    show _ * _ + _ - _ = _ * _ + _ - _ + _
+    rw [hain]; ring
+  have hchild : ∀ k, ipar k = some n → 0 ≤ W.r c z k := fun k hk => by
+    obtain ⟨s, rfl⟩ := ich_of_par hk; exact hr s
+  have hbp : ∀ k, 0 < cN E (W.r c z) (W.y c z) j b k := fun k => by
+    rw [hcb]
+    have := hx k
+    by_cases e : k = n
+    · rw [ite_eq_left e, ite_eq_right fun h => hne k h e, e, mul_zero, zero_sub, ← sub_eq_add_neg]
+      exact sub_pos.2 (half_lt_self (hx n))
+    · rw [ite_eq_right e, sub_zero]
+      split_ifs with h
+      · exact add_pos_of_pos_of_nonneg this (mul_nonneg (hchild k h) hε.le)
+      · rw [mul_zero, add_zero]; exact this
+  have hbl : Limits E j b := fun k => by
+    have h0 := hv.limits j k
+    refine ⟨add_nonneg h0.1 (by split_ifs <;> [exact hε.le; exact le_rfl]), fun hk => ?_⟩
+    have e : k ≠ n := fun e => by
+      rw [e] at hk; exact absurd (hop.symm.trans hk) one_ne_zero
+    rw [hain, mul_add]
+    simp only [hb, ite_eq_right e, add_zero]
+    exact (h0.2 hk).trans (le_add_of_nonneg_right (mul_nonneg hd (by split_ifs <;> [exact hε.le; exact le_rfl])))
+  have hlin : ∀ t, 0 < t → uE (W.σ j) t = t - 1 := fun t ht => by
+    rw [uE_eq ht, hσ]; unfold uAny crraUtility
+    rw [ite_eq_right zero_ne_one, sub_zero, Real.rpow_one, div_one]
+  have hπ : ∀ k, E.π j k = W.P.β j ^ k.1 * W.pr k := fun _ => rfl
+  set G := W.P.β j * ∑ s, W.pr (ich n s) * W.r c z (ich n s) - W.pr n
+  have hG : 0 < W.P.β j ^ n.1 * (ε * G) := mul_pos (pow_pos hβ _) (mul_pos hε (sub_pos.2 hR))
+  have hval : ∀ N, n.1 + 1 < N → valN (atNum E (W.r c z) (W.y c z)) 0 j b N
+      = valN (atNum E (W.r c z) (W.y c z)) 0 j (a j) N + W.P.β j ^ n.1 * (ε * G) := fun N hN => by
+    have h1 : valN (atNum E (W.r c z) (W.y c z)) 0 j b N = dsum N fun k => E.π j k * uE (W.σ j) (x k)
+        + E.π j k * (W.r c z k * (if ipar k = some n then ε else 0) - if k = n then ε else 0) := dsum_congr fun k _ => by
+      show E.π j k * uE (W.σ j) (cN E (W.r c z) (W.y c z) j b k) = _
+      rw [hlin _ (hbp k), hlin _ (hx k), hcb]; ring
+    have h3 := dsum_two (n := n) hN (fun k => E.π j k * (W.r c z k * (if ipar k = some n then ε else 0) - if k = n then ε else 0))
+      fun k h1 h2 => by rw [ite_eq_right h1, ite_eq_right h2]; ring
+    rw [h1, CompleteLoopTreeGain.dsum_add, h3]
+    refine congrArg (dsum N (fun k => E.π j k * uE (W.σ j) (x k)) + ·) ?_
+    rw [ite_eq_left rfl, ite_eq_right fun h => hne n h rfl]
+    have h2 : ∀ s, E.π j (ich n s) * (W.r c z (ich n s) * (if ipar (ich n s) = some n then ε else 0) - if ich n s = n then ε else 0)
+        = W.P.β j ^ n.1 * W.P.β j * ε * (W.pr (ich n s) * W.r c z (ich n s)) := fun s => by
+      rw [ite_eq_left (ipar_ich n s), ite_eq_right (hne _ (ipar_ich n s)), hπ,
+        show (ich n s).1 = n.1 + 1 from rfl, pow_succ]; ring
+    simp only [h2]
+    rw [← mul_sum, hπ]; simp only [G]; ring
+  obtain ⟨N, h1, h2⟩ := ((hv.best j b hbl hbp _ (half_pos hG)).and (eventually_gt_atTop (n.1 + 1))).exists
+  rw [hval N h2] at h1
+  linarith
+
+end Linear
+
 end CoreAnyCurvature
+
+#print axioms CoreAnyCurvature.base_sig
+#print axioms CoreAnyCurvature.edges_sig
+#print axioms CoreAnyCurvature.bands_sig
+#print axioms CoreAnyCurvature.voteEqA_iff
+#print axioms CoreAnyCurvature.gain_posA
+#print axioms CoreAnyCurvature.parts_tend
+#print axioms CoreAnyCurvature.curvature_closed
+#print axioms CoreAnyCurvature.any_curvature_in_band
+#print axioms CoreAnyCurvature.loop_any_curvature
+#print axioms CoreAnyCurvature.loop_log
+#print axioms CoreAnyCurvature.tight_there
+#print axioms CoreAnyCurvature.any_curvature_witness
+#print axioms CoreAnyCurvature.owner_log_witness
+#print axioms CoreAnyCurvature.linear_NEGATIVE

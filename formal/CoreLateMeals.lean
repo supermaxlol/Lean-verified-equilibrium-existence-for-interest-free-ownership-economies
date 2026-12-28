@@ -3,25 +3,36 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
-import CompleteLoopBorrowZero
 import CoreMargins
-import LogLimit
 
 /-!
-# WIP
+# Late meals are worth little, for all curvatures near one at once
+
+What `CoreAnyCurvature` needs from one household, at given returns and incomes. Nothing here mentions votes or capital.
+
+## PROVED
+
+- `uAny`, `uAny_support`: one utility for every curvature, `log` at one. A unit eaten is worth `c ^ (-σ)`, also at one.
+- `small_move`: at a best plan with curvature above one, a small move towards any rival plan before date `N` gains at most what the best plan's meals from date `N` on are worth.
+- `late_small`: what is eaten from date `N` on is worth at most `τ N`, and `τ N` goes to zero. One `τ` serves every curvature above one and up to a given one, all returns and
+  incomes in the bounds, and all best plans.
+- `owner_tail`: the step for somebody with no pay. What they eat from a date on is worth at most a fixed multiple of what they eat at that date.
+- `meal_floor`: a floor under each meal that doesn't depend on the curvature.
+- `best_limit`: best plans at curvatures that go to `σ` from above one lead to a best plan at `σ`, also when `σ` is one.
+
+## Limits
+
+- Curvature below one is not covered: `small_move` uses that a smaller meal has a larger weight `c ^ (1 - σ)`.
+- Somebody has pay at every node, or no pay at any node (`PaidOr`).
+- `τ` has no size given.
 -/
 
 namespace CoreLateMeals
 
 open Finset Filter Topology
-open DatedJointExistence EndogenousLoopClosure CompleteLoopProduction CompleteLoopTree CompleteLoopTreeInf CompleteLoopVoteTree
-  CompleteLoopVoteTreeHouse CrraGeneralSigma CompleteLoopNodeRange CompleteLoopVoteTreeRange CompleteLoopTreeRange
-  CompleteLoopVoteTreeCut CompleteLoopVoteTreeBounds CompleteLoopVoteMarket CompleteLoopRationed
-open CompleteLoopTreeRangeInfinite (ich ipar_ich ich_of_par crraE crraE_eq dat dat_succ dat_mono dat_mul dsum_eq)
-open CompleteLoopBorrowFloor CompleteLoopBorrowTree CompleteLoopBorrowForever
+open CompleteLoopTree CompleteLoopTreeInf CompleteLoopVoteTreeHouse CrraGeneralSigma
+open CompleteLoopTreeRangeInfinite (ich ipar_ich crraE dat dat_succ dat_mono dat_mul)
 open CoreMargins (Best wt mv wt_catch deriv_nonneg_right)
-
-universe u
 
 /-! ## One utility for every curvature -/
 
@@ -559,3 +570,22 @@ theorem best_limit (hπ : ∀ n, 0 < E.π j n) (htr : E.tr = itree S) (hF : 0 �
 end House
 
 end CoreLateMeals
+
+#print axioms CoreLateMeals.uAny_support
+#print axioms CoreLateMeals.uE_eq
+#print axioms CoreLateMeals.uE_crra
+#print axioms CoreLateMeals.ain_eq
+#print axioms CoreLateMeals.ain_stop
+#print axioms CoreLateMeals.ain_nonneg
+#print axioms CoreLateMeals.stop_limits
+#print axioms CoreLateMeals.stop_eats
+#print axioms CoreLateMeals.mix_limits
+#print axioms CoreLateMeals.small_move
+#print axioms CoreLateMeals.tail_rival
+#print axioms CoreLateMeals.keep_eq
+#print axioms CoreLateMeals.ain_keep
+#print axioms CoreLateMeals.pow_le_top
+#print axioms CoreLateMeals.owner_tail
+#print axioms CoreLateMeals.late_small
+#print axioms CoreLateMeals.meal_floor
+#print axioms CoreLateMeals.best_limit
