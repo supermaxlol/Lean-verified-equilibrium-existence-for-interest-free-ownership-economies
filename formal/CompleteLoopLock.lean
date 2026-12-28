@@ -63,7 +63,7 @@ they stand.
 - Financing has to be open at the first date. Else nothing is locked until it opens.
 - Nobody may borrow against locked claims. With small loans people could undo a part of the lock: **OPEN**.
 - `lock_costs` holds returns fixed. Whether people are better off once returns have moved is **OPEN**.
-- `back_to_lock` needs a certain future.
+- `back_to_lock` needs a certain future. `CompleteLoopRiskRunsOut.back_to_lock_risk` has it with real risk.
 - The grant is a given part of output, and nobody votes on it or on the lock.
 - The example keeps `topUp`, the part of claims' earnings that may pay for compute, at zero. The theorems hold for any value
   that the core allows.

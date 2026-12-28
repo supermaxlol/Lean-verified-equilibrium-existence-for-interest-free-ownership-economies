@@ -28,6 +28,7 @@ same holds then. It does. Saving against risk changes how long it takes and not 
   dates after a date is at most `(1 - ε^N)^q`. This is a finite sum over histories.
 - `back_from`, `back_to_limit`: the same for any equilibrium with limits, on loans or as a lock.
 - `holds_nothing_again`, `worker_comes_back`: in the core, with votes and levies.
+- `grant_sold_again`: an equal grant that may be sold doesn't change this.
 - `owes_all_again`, `small_loans_come_back`: with small loans it comes back to owing all it may. Such equilibria exist on every tree.
 - `back_to_lock_risk`: with a locked part of the grant it comes back to exactly what is locked.
 - `risk_runs_out_witness`, `lock_risk_witness`: yearly numbers, patience `0.96` and `0.94`, and a levy of 1% or 2% after
@@ -972,6 +973,23 @@ theorem equal_patience_holds_NEGATIVE [Nonempty S] [W.Plain] (b : VoteBase W.toV
   rw [h2, h3] at h1
   rw [h1]; exact mul_pos hℓ (hz n)
 
+open CompleteLoopGrant in
+/-- **A grant that may be sold is sold off again, whatever the risk (PROVED).** Everybody gets an equal grant each date. After every
+node some history of at most `N` dates ends where a household who is less patient than another carries no claims, whatever its labour is. -/
+theorem grant_sold_again [Nonempty S] [Nonempty I] {D : VData I κ J} {θ : ℝ} (b : GrantBase D lbar θ)
+    (hW : W.toVData = grantD D θ) (ho : InfOK W lbar k) (hk : ∀ n, W.kap n = 1) (h : W.VoteEq c z a)
+    (hfull : VHypT (W.full c) lbar M ch (fun _ => m0)) (hzB : z ∈ ZBox (W.full c) M ch)
+    (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) (hc : 0 < c) (hcap : ∀ n, c ≤ z n 1) {i j : I}
+    (hβ : D.P.β i < D.P.β j) : ComesBack W (a i) (fun _ => 0) := by
+  have b' : VoteBase W.toVData lbar := hW ▸ grant_base b
+  have hℓ : ∀ l, 0 < W.ℓ l := fun l => by
+    have e : W.ℓ l = (grantD D θ).ℓ l := by rw [← hW]
+    rw [e]; exact grant_part_pos b.mreg.ω_pos b.ℓ_nonneg b.grant_pos l
+  have e : W.P = D.P := by
+    have : W.P = (grantD D θ).P := by rw [← hW]
+    exact this
+  exact worker_comes_back b' ho hk h hfull hzB hband hc hcap (by rw [e]; exact hβ) (hℓ i) (hℓ j)
+
 /-! ## Small loans and the lock -/
 
 /-- **With small loans the less patient comes back to owing all it may (PROVED)**, whatever the risk.
@@ -1176,6 +1194,7 @@ end CompleteLoopRiskRunsOut
 #print axioms CompleteLoopRiskRunsOut.holds_nothing_again
 #print axioms CompleteLoopRiskRunsOut.worker_comes_back
 #print axioms CompleteLoopRiskRunsOut.equal_patience_holds_NEGATIVE
+#print axioms CompleteLoopRiskRunsOut.grant_sold_again
 #print axioms CompleteLoopRiskRunsOut.owes_all_again
 #print axioms CompleteLoopRiskRunsOut.small_loans_come_back
 #print axioms CompleteLoopRiskRunsOut.back_to_lock_risk
