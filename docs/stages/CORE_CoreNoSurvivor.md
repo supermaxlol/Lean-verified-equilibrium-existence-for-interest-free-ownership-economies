@@ -26,17 +26,17 @@ Three people, one vote each, two needed. The owner lives from claims. The second
 
 ## NEGATIVE
 
-- `no_survivor_NEGATIVE`: the two together. The economy has yearly numbers for technology, wear, the levy and the owner. It has an outcome of the separate votes, and none of its outcomes stands when one ballot may set both.
+- `no_survivor_NEGATIVE`: the two together. The economy has yearly numbers for technology, wear, the levy and the owner. The compute at the start, the cost of new compute and the third person's patience are small numbers that exist and are not computed. It has an outcome of the separate votes, and none of its outcomes stands when one ballot may set both.
 
 ## What is known already
 
 That a majority may find no winner when it votes on two questions at once is an old result (Plott 1967, McKelvey 1976). That voting on one question at a time can give a stable result is old too (Kramer 1972, Shepsle 1979). What is added here is that
 it happens inside this economy, with its prices, its capital, its owners and workers, and no last date. It is a reason for the core's rule that each ballot has one question.
 
-- C. R. Plott, A notion of equilibrium and its possibility under majority rule, American Economic Review 57, 1967.
-- G. H. Kramer, Sophisticated voting over multidimensional choice spaces, Journal of Mathematical Sociology 2, 1972.
-- R. D. McKelvey, Intransitivities in multidimensional voting models and some implications for agenda control, Journal of Economic Theory 12, 1976.
-- K. A. Shepsle, Institutional arrangements and equilibrium in multidimensional voting models, American Journal of Political Science 23, 1979.
+- C. R. Plott, A notion of equilibrium and its possibility under majority rule, American Economic Review, 1967.
+- G. H. Kramer, Sophisticated voting over multidimensional choice spaces, Journal of Mathematical Sociology, 1972.
+- R. D. McKelvey, Intransitivities in multidimensional voting models and some implications for agenda control, Journal of Economic Theory, 1976.
+- K. A. Shepsle, Institutional arrangements and equilibrium in multidimensional voting models, American Journal of Political Science, 1979.
 
 ## Limits
 

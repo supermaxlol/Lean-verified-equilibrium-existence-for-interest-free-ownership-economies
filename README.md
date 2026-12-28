@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,102 modules and 23,184 audited declarations.
+2,103 modules and 23,232 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for a two-date exchange economy, and many results about production,
@@ -142,7 +142,7 @@ last date. One of them joins named stocks, growth and families. The rest stand a
   split of the levy, with the same bounds for every draw.
 
 **Which starts last, what counts as good backing, and one link to two other repositories (after v2.37, on main, not yet in a
-release).** Twenty files read from the core. One more is a word for word copy from
+release).** Twenty-one files read from the core. One more is a word for word copy from
 the formula repository, and 138 of the audited declarations on main are its own, small examples among them.
 
 - **Which starts can last** (`CoreStartsThatLast.lasts_iff`): an exact test on the first claims, capital, compute capacity, money and costs. From a
@@ -196,6 +196,9 @@ the formula repository, and 138 of the audited declarations on main are its own,
   ballot may set both, a majority changes the first date of **every** outcome whose capital and compute stay in a band above zero. That majority may find no winner on two questions is an old result (Plott 1967, McKelvey 1976).
   Here it happens inside this economy, with its prices, capital and owners. It is a reason for the core's rule of one question at a time. One voter must be very impatient, and new compute cheap to build. Which economies keep an
   outcome is **OPEN**.
+- **Wages paid on a reading that may be wrong** (`CorePayFromReading.same_economy`): wages are paid on a measured output, and claims get what is left. A wrong reading is then a shift of the levy between work and
+  claims, so the core's results hold for every pattern of errors smaller than the levy (`pay_from_reading`). Readings may be 0.8% wrong at every date in a yearly example. Goods are never missing. A safe reading errs low, and whoever is
+  paid on it bears that, here work. In a young economy a first reading 62% too high leaves no equilibrium (`young_NEGATIVE`). Errors larger than the levy are **OPEN**.
 - **One outcome when people differ** (`CoreOneWhenUnlike.one_outcome_owners_workers`): owners in proportion among themselves, and workers who start with
   nothing and are impatient enough. With real risk, one split of the levy and one path of compute, there is at most one outcome in a band of capital,
   and the workers never save. How impatient has no formula, and in the example their patience may be far below any yearly number. `exactly_one` shows that it exists, for one owner who also works and compute that is never short.
@@ -380,7 +383,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,102 Lean modules and 23,184 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,103 Lean modules and 23,232 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -438,7 +441,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,102 Lean modules and 23,184 audited
+- **Every step is machine-checked.** Main has 2,103 Lean modules and 23,232 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
