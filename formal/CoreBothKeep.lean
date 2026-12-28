@@ -38,7 +38,7 @@ that curvature takes from eating `ρ y` more, not in a square, because `y` has n
 - **The two towns do not have the same amount of capital.** Each is where it rests. The levy on claims lowers what a claim gives, so the town that votes by heads has less. This compares two towns at rest. It is not one town that
   chooses its first rule, and it does not show what happens on the way after a change of the rule.
 - **The majority eats less at rest under its own rule than in the other town.** Voters take prices and capital as given, so they don't count this. The levy on claims lowers capital, and wages fall with it. So the theorem says who keeps
-  the rule, not that anybody is better off with it.
+  the rule, not that anybody is better off with it. `CoreLockCost` has the meals.
 - No shocks and no closures. Prices, capital, capacity and investment are given to the voter, as in `CoreRuleKeepsItself`. The vote on new compute is not counted.
 - Everybody's part of all claims stays what it was, in both towns. So the first rule decides who bears the levy and how much there is, not who owns which part.
 - In the economy of `two_thirds_keep`, between 50.002% and 67% is **OPEN**.
@@ -583,6 +583,94 @@ theorem town_rests {r : VotingRulesOnMenu.VotingRule (Fin 3)} {K q v τ : ℝ} (
     have := mul_pos hℓ this
     positivity
 
+/-- The town that votes by claims, at rest with the levy on work. -/
+theorem claims_town {K q : ℝ} (hK : 0 < K) (hq : 0 < q) (hD : (fixedL (townP K q)).D K = q) (hY : (fixedL (townP K q)).Y q K = 73 / 198 * K) :
+    let W := townW VotingRulesOnMenu.majorityRule K q
+    let z := still K q 0
+    let a : Fin 3 → IHist Unit → ℝ := fun j _ => W.x0 j * K
+    VoteBase W.toVData (1 / 50) ∧ W.VoteEq q z a ∧ (∀ n, NodeLinks (W.full q) z a n) ∧ (∀ n j, xN (W.full q) plain z a n j = W.x0 j) ∧
+      (∀ n, yN (W.full q) plain z n = 73 / 198 * K) ∧
+      ∀ j, Rests W q z a j K (1 / 24) (W.x0 j * K) ((W.x0 j / 24 + W.ℓ j * ((62 / 100 - (1 - 0) * (1 / 100)) * (73 / 198))) * K) :=
+  town_rests (r := VotingRulesOnMenu.majorityRule) (τ := 0) hK hq le_rfl (fun j => continuous_apply j) hD hY ⟨le_rfl, zero_le_one⟩ (by norm_num) (fun τ' hτ' hd => by
+  have h1 := VotingPower.decisive_mono (T := {1, 2}) (w := (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ)) (fun i => by fin_cases i <;> norm_num) (fun j hj => by
+    have h2 := (mem_filter.1 hj).2
+    fin_cases j
+    · exact absurd h2 (not_lt.2 (by show (τ' - 0) * (1 / 2 - 7 / 10) ≤ 0; linarith [hτ'.1]))
+    · simp
+    · simp) hd
+  have h3 : 1 / 2 * ∑ j, (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ) j < ∑ j ∈ ({1, 2} : Finset (Fin 3)), (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ) j := h1
+  rw [Fin.sum_univ_three, sum_pair (by decide)] at h3
+  norm_num at h3)
+
+/-- The town that votes by heads, at rest with the levy on claims. -/
+theorem heads_town {K q : ℝ} (hK : 0 < K) (hq : 0 < q) (hD : (fixedL (townP K q)).D K = q) (hY : (fixedL (townP K q)).Y q K = 73 / 192 * K) :
+    let W := townW (headsRule (Fin 3)) K q
+    let z := still K q 1
+    let a : Fin 3 → IHist Unit → ℝ := fun j _ => W.x0 j * K
+    VoteBase W.toVData (1 / 50) ∧ W.VoteEq q z a ∧ (∀ n, NodeLinks (W.full q) z a n) ∧ (∀ n j, xN (W.full q) plain z a n j = W.x0 j) ∧
+      (∀ n, yN (W.full q) plain z n = 73 / 192 * K) ∧
+      ∀ j, Rests W q z a j K (1 / 24) (W.x0 j * K) ((W.x0 j / 24 + W.ℓ j * ((62 / 100 - (1 - 1) * (1 / 100)) * (73 / 192))) * K) :=
+  town_rests (r := (headsRule (Fin 3))) (τ := 1) hK hq le_rfl (fun _ => continuous_const) hD hY ⟨zero_le_one, le_rfl⟩ (by norm_num) (fun τ' hτ' hd => by
+  have h1 := VotingPower.decisive_mono (T := {0}) (w := fun _ : Fin 3 => (1 : ℝ)) (fun _ => zero_le_one) (fun j hj => by
+    have h2 := (mem_filter.1 hj).2
+    fin_cases j
+    · simp
+    · exact absurd h2 (not_lt.2 (by show (τ' - 1) * (1 / 4 - 3 / 20) ≤ 0; linarith [hτ'.2]))
+    · exact absurd h2 (not_lt.2 (by show (τ' - 1) * (1 / 4 - 3 / 20) ≤ 0; linarith [hτ'.2]))) hd
+  have h3 : 1 / 2 * ∑ _j : Fin 3, (1 : ℝ) < ∑ _j ∈ ({0} : Finset (Fin 3)), (1 : ℝ) := h1
+  norm_num at h3)
+
+/-- It keeps its rule. -/
+theorem claims_town_keeps {K q : ℝ} (hK : 0 < K) (hq : 0 < q) (hD : (fixedL (townP K q)).D K = q) (hY : (fixedL (townP K q)).Y q K = 73 / 198 * K) :
+    KeepsItself (townW VotingRulesOnMenu.majorityRule K q) q (still K q 0) (fun j _ => (townW VotingRulesOnMenu.majorityRule K q).x0 j * K) := by
+  obtain ⟨b, hv, hl, hx, hy, hrest⟩ := claims_town hK hq hD hY
+  refine keeps_of_none b hv hl (G := {0}) (fun n => ?_) fun i hi n t ht => ?_
+  · have e : xN ((townW VotingRulesOnMenu.majorityRule K q).full q) plain (still K q 0) (fun j _ => (townW VotingRulesOnMenu.majorityRule K q).x0 j * K) n = ![7 / 10, 3 / 20, 3 / 20] := funext (hx n)
+    show 1 / 2 * ∑ j, xN ((townW VotingRulesOnMenu.majorityRule K q).full q) plain (still K q 0) (fun j _ => (townW VotingRulesOnMenu.majorityRule K q).x0 j * K) n j
+      < ∑ j ∈ {0}, xN ((townW VotingRulesOnMenu.majorityRule K q).full q) plain (still K q 0) (fun j _ => (townW VotingRulesOnMenu.majorityRule K q).x0 j * K) n j
+    rw [e, sum_singleton, Fin.sum_univ_three]
+    show 1 / 2 * (7 / 10 + 3 / 20 + 3 / 20) < (7 / 10 : ℝ)
+    norm_num
+  · rw [mem_singleton.1 hi]
+    refine above_no_gain b (townW_ok _ K q) hl (hrest 0) (β := 73 / 19800) (by show (0 : ℝ) < 1 / 2; norm_num) (by show 1 / 2 * K < 7 / 10 * K; linarith) ?_ (fun n => ?_) ?_
+      (fun m _ => (ht m).1.1) fun m => (ht m).1.2
+    · show 1 / 24 * (1 / 2 * K) < (7 / 10 / 24 + 1 / 2 * ((62 / 100 - (1 - 0) * (1 / 100)) * (73 / 198))) * K
+      rw [← mul_assoc]
+      exact mul_lt_mul_of_pos_right (by norm_num) hK
+    · rw [hy]
+      show (1 - 0) * (1 / 100 * (73 / 198 * K)) / K ≤ _
+      rw [div_le_iff₀ hK]; linarith
+    · show (1 - 1 / 24 * (1 / 2 * K) / ((7 / 10 / 24 + 1 / 2 * ((62 / 100 - (1 - 0) * (1 / 100)) * (73 / 198))) * K)) ^ (2 : ℝ)
+        ≤ 1 - 73 / 19800 * (1 / 2 * K) / (1 / 24 * (7 / 10 * K - 1 / 2 * K))
+      rw [show 1 / 24 * (1 / 2 * K) / ((7 / 10 / 24 + 1 / 2 * ((62 / 100 - (1 - 0) * (1 / 100)) * (73 / 198))) * K)
+          = 1 / 48 / (7 / 10 / 24 + 1 / 2 * ((62 / 100 - (1 - 0) * (1 / 100)) * (73 / 198))) by field_simp; norm_num,
+        show 73 / 19800 * (1 / 2 * K) / (1 / 24 * (7 / 10 * K - 1 / 2 * K)) = 73 / 39600 / (1 / 120) by
+          rw [show 1 / 24 * (7 / 10 * K - 1 / 2 * K) = 1 / 120 * K by ring]; field_simp; norm_num, Real.rpow_two]
+      norm_num
+
+/-- It keeps its rule. -/
+theorem heads_town_keeps {K q : ℝ} (hK : 0 < K) (hq : 0 < q) (hD : (fixedL (townP K q)).D K = q) (hY : (fixedL (townP K q)).Y q K = 73 / 192 * K) :
+    KeepsItself (townW (headsRule (Fin 3)) K q) q (still K q 1) (fun j _ => (townW (headsRule (Fin 3)) K q).x0 j * K) := by
+  obtain ⟨b, hv, hl, hx, hy, hrest⟩ := heads_town hK hq hD hY
+  refine keeps_of_none b hv hl (G := {1, 2}) (fun n => ?_) fun i hi n t ht => ?_
+  · show 1 / 2 * ∑ _j : Fin 3, (1 : ℝ) < ∑ _j ∈ ({1, 2} : Finset (Fin 3)), (1 : ℝ)
+    rw [sum_const, sum_const, card_univ, show ({1, 2} : Finset (Fin 3)).card = 2 from rfl]
+    norm_num
+  · have e0 : (townW (headsRule (Fin 3)) K q).x0 i = 3 / 20 ∧ (townW (headsRule (Fin 3)) K q).ℓ i = 1 / 4 := by
+      rcases mem_insert.1 hi with rfl | hi
+      · exact ⟨rfl, rfl⟩
+      · rw [mem_singleton.1 hi]; exact ⟨rfl, rfl⟩
+    have hi' := hrest i
+    rw [e0.1, e0.2] at hi'
+    refine below_no_gain b (townW_ok _ K q) hl hi' (β := 73 / 19200) (by rw [e0.2]; linarith) (fun n => ?_) ?_
+      (fun m _ => (ht m).1.2) fun m => (ht m).1.1
+    · rw [hy]
+      show (1 - 0) * (1 / 100 * (73 / 192 * K)) / K ≤ _
+      rw [div_le_iff₀ hK]; linarith
+    · rw [e0.2]
+      show 73 / 19200 * ((3 / 20 / 24 + 1 / 4 * ((62 / 100 - (1 - 1) * (1 / 100)) * (73 / 192))) * K) ≤ 2 * (1 / 24) ^ 2 * (1 / 4 * K - 3 / 20 * K)
+      linarith
+
 /-- **Each first rule keeps itself (PROVED).** Yearly numbers. Three households who all work and may all save. People, technology, patience, work, the levy and the first **parts** of all claims are the same in both towns.
 
 1. Votes by claims, in a town at rest. The levy falls on work at every node, and the rule keeps itself.
@@ -598,67 +686,9 @@ theorem both_charters_keep : ∃ K q K' q' : ℝ, 0 < K ∧ 0 < q ∧ 0 < K' ∧
       KeepsItself (townW (headsRule (Fin 3)) K' q') q' z a := by
   obtain ⟨K, q, hK, hq, hD, hY⟩ := town_level (v := 73 / 198) (by norm_num)
   obtain ⟨K', q', hK', hq', hD', hY'⟩ := town_level (v := 73 / 192) (by norm_num)
-  refine ⟨K, q, K', q', hK, hq, hK', hq', ?_, ?_⟩
-  · obtain ⟨b, hv, hl, hx, hy, hrest⟩ := town_rests (r := VotingRulesOnMenu.majorityRule) (τ := 0) hK hq le_rfl (fun j => continuous_apply j) hD hY ⟨le_rfl, zero_le_one⟩ (by norm_num) (fun τ' hτ' hd => by
-      have h1 := VotingPower.decisive_mono (T := {1, 2}) (w := (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ)) (fun i => by fin_cases i <;> norm_num) (fun j hj => by
-        have h2 := (mem_filter.1 hj).2
-        fin_cases j
-        · exact absurd h2 (not_lt.2 (by show (τ' - 0) * (1 / 2 - 7 / 10) ≤ 0; linarith [hτ'.1]))
-        · simp
-        · simp) hd
-      have h3 : 1 / 2 * ∑ j, (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ) j < ∑ j ∈ ({1, 2} : Finset (Fin 3)), (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ) j := h1
-      rw [Fin.sum_univ_three, sum_pair (by decide)] at h3
-      norm_num at h3)
-    refine ⟨_, _, hv, fun n => ⟨rfl, rfl, hx n⟩, keeps_of_none b hv hl (G := {0}) (fun n => ?_) fun i hi n t ht => ?_⟩
-    · have e : xN ((townW VotingRulesOnMenu.majorityRule K q).full q) plain (still K q 0) (fun j _ => (townW VotingRulesOnMenu.majorityRule K q).x0 j * K) n = ![7 / 10, 3 / 20, 3 / 20] := funext (hx n)
-      show 1 / 2 * ∑ j, xN ((townW VotingRulesOnMenu.majorityRule K q).full q) plain (still K q 0) (fun j _ => (townW VotingRulesOnMenu.majorityRule K q).x0 j * K) n j
-        < ∑ j ∈ {0}, xN ((townW VotingRulesOnMenu.majorityRule K q).full q) plain (still K q 0) (fun j _ => (townW VotingRulesOnMenu.majorityRule K q).x0 j * K) n j
-      rw [e, sum_singleton, Fin.sum_univ_three]
-      show 1 / 2 * (7 / 10 + 3 / 20 + 3 / 20) < (7 / 10 : ℝ)
-      norm_num
-    · rw [mem_singleton.1 hi]
-      refine above_no_gain b (townW_ok _ K q) hl (hrest 0) (β := 73 / 19800) (by show (0 : ℝ) < 1 / 2; norm_num) (by show 1 / 2 * K < 7 / 10 * K; linarith) ?_ (fun n => ?_) ?_
-        (fun m _ => (ht m).1.1) fun m => (ht m).1.2
-      · show 1 / 24 * (1 / 2 * K) < (7 / 10 / 24 + 1 / 2 * ((62 / 100 - (1 - 0) * (1 / 100)) * (73 / 198))) * K
-        rw [← mul_assoc]
-        exact mul_lt_mul_of_pos_right (by norm_num) hK
-      · rw [hy]
-        show (1 - 0) * (1 / 100 * (73 / 198 * K)) / K ≤ _
-        rw [div_le_iff₀ hK]; linarith
-      · show (1 - 1 / 24 * (1 / 2 * K) / ((7 / 10 / 24 + 1 / 2 * ((62 / 100 - (1 - 0) * (1 / 100)) * (73 / 198))) * K)) ^ (2 : ℝ)
-          ≤ 1 - 73 / 19800 * (1 / 2 * K) / (1 / 24 * (7 / 10 * K - 1 / 2 * K))
-        rw [show 1 / 24 * (1 / 2 * K) / ((7 / 10 / 24 + 1 / 2 * ((62 / 100 - (1 - 0) * (1 / 100)) * (73 / 198))) * K)
-            = 1 / 48 / (7 / 10 / 24 + 1 / 2 * ((62 / 100 - (1 - 0) * (1 / 100)) * (73 / 198))) by field_simp; norm_num,
-          show 73 / 19800 * (1 / 2 * K) / (1 / 24 * (7 / 10 * K - 1 / 2 * K)) = 73 / 39600 / (1 / 120) by
-            rw [show 1 / 24 * (7 / 10 * K - 1 / 2 * K) = 1 / 120 * K by ring]; field_simp; norm_num, Real.rpow_two]
-        norm_num
-  · obtain ⟨b, hv, hl, hx, hy, hrest⟩ := town_rests (r := headsRule (Fin 3)) (τ := 1) hK' hq' le_rfl (fun _ => continuous_const) hD' hY' ⟨zero_le_one, le_rfl⟩ (by norm_num) (fun τ' hτ' hd => by
-      have h1 := VotingPower.decisive_mono (T := {0}) (w := fun _ : Fin 3 => (1 : ℝ)) (fun _ => zero_le_one) (fun j hj => by
-        have h2 := (mem_filter.1 hj).2
-        fin_cases j
-        · simp
-        · exact absurd h2 (not_lt.2 (by show (τ' - 1) * (1 / 4 - 3 / 20) ≤ 0; linarith [hτ'.2]))
-        · exact absurd h2 (not_lt.2 (by show (τ' - 1) * (1 / 4 - 3 / 20) ≤ 0; linarith [hτ'.2]))) hd
-      have h3 : 1 / 2 * ∑ _j : Fin 3, (1 : ℝ) < ∑ _j ∈ ({0} : Finset (Fin 3)), (1 : ℝ) := h1
-      norm_num at h3)
-    refine ⟨_, _, hv, fun n => ⟨rfl, rfl, hx n⟩, keeps_of_none b hv hl (G := {1, 2}) (fun n => ?_) fun i hi n t ht => ?_⟩
-    · show 1 / 2 * ∑ _j : Fin 3, (1 : ℝ) < ∑ _j ∈ ({1, 2} : Finset (Fin 3)), (1 : ℝ)
-      rw [sum_const, sum_const, card_univ, show ({1, 2} : Finset (Fin 3)).card = 2 from rfl]
-      norm_num
-    · have e0 : (townW (headsRule (Fin 3)) K' q').x0 i = 3 / 20 ∧ (townW (headsRule (Fin 3)) K' q').ℓ i = 1 / 4 := by
-        rcases mem_insert.1 hi with rfl | hi
-        · exact ⟨rfl, rfl⟩
-        · rw [mem_singleton.1 hi]; exact ⟨rfl, rfl⟩
-      have hi' := hrest i
-      rw [e0.1, e0.2] at hi'
-      refine below_no_gain b (townW_ok _ K' q') hl hi' (β := 73 / 19200) (by rw [e0.2]; linarith) (fun n => ?_) ?_
-        (fun m _ => (ht m).1.2) fun m => (ht m).1.1
-      · rw [hy]
-        show (1 - 0) * (1 / 100 * (73 / 192 * K')) / K' ≤ _
-        rw [div_le_iff₀ hK']; linarith
-      · rw [e0.2]
-        show 73 / 19200 * ((3 / 20 / 24 + 1 / 4 * ((62 / 100 - (1 - 1) * (1 / 100)) * (73 / 192))) * K') ≤ 2 * (1 / 24) ^ 2 * (1 / 4 * K' - 3 / 20 * K')
-        linarith
+  exact ⟨K, q, K', q', hK, hq, hK', hq',
+    ⟨_, _, (claims_town hK hq hD hY).2.1, fun n => ⟨rfl, rfl, (claims_town hK hq hD hY).2.2.2.1 n⟩, claims_town_keeps hK hq hD hY⟩,
+    ⟨_, _, (heads_town hK' hq' hD' hY').2.1, fun n => ⟨rfl, rfl, (heads_town hK' hq' hD' hY').2.2.2.1 n⟩, heads_town_keeps hK' hq' hD' hY'⟩⟩
 
 /-- **The open part is smaller (PROVED).** The economy of `CoreGapHolds.gap_witness`, with two households that do half of the work each. The first keeps the rule from 67% of all claims on, in place of 70%. -/
 theorem two_thirds_keep : ∃ K q : ℝ, 0 < K ∧ 0 < q ∧
@@ -728,5 +758,9 @@ end CoreBothKeep
 #print axioms CoreBothKeep.townW_ok
 #print axioms CoreBothKeep.town_level
 #print axioms CoreBothKeep.town_rests
+#print axioms CoreBothKeep.claims_town
+#print axioms CoreBothKeep.heads_town
+#print axioms CoreBothKeep.claims_town_keeps
+#print axioms CoreBothKeep.heads_town_keeps
 #print axioms CoreBothKeep.both_charters_keep
 #print axioms CoreBothKeep.two_thirds_keep
