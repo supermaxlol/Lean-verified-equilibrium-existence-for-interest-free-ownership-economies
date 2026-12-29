@@ -1208,8 +1208,8 @@ theorem uAny_le_log {σ x : ℝ} (hσ : 1 ≤ σ) (hx : 0 < x) :
     have he : x ^ (1 - σ) = Real.exp (Real.log x * (1 - σ)) :=
       Real.rpow_def_of_pos hx _
     rw [he]
-    have h1 : Real.exp (Real.log x * (1 - σ))
-        ≥ 1 + Real.log x * (1 - σ) :=
+    have h1 : Real.log x * (1 - σ) + 1
+        ≤ Real.exp (Real.log x * (1 - σ)) :=
       Real.add_one_le_exp _
     rw [div_le_iff_of_neg (by linarith : (1 : ℝ) - σ < 0)]
     nlinarith [h1]
@@ -1290,7 +1290,8 @@ theorem best_floor_ge_one_any {Nd' I' : Type*} [Fintype Nd'] [DecidableEq Nd']
     have h2 : -(low ^ (-σ)) / (1 - β)
         ≤ (∑ n, E.π j n) * (-(low ^ (-σ))) := by
       have h3 := mul_le_mul_of_nonpos_right hsum
-        (neg_nonpos.mpr (Real.rpow_nonneg hlow0.le _))
+        (show -(low ^ (-σ)) ≤ 0 from
+          neg_nonpos.mpr (Real.rpow_nonneg hlow0.le _))
       rwa [one_div, inv_mul_eq_div] at h3
     linarith [h1, h2]
   have hub2 : ∑ n, E.π j n * uAny σ (cN E r y j a n)
@@ -1387,8 +1388,11 @@ theorem best_floor_uniform_near_log {Nd' I' : Type*} [Fintype Nd'] [DecidableEq 
       linarith [Real.rpow_nonneg hlow0.le (-2 : ℝ)]
   have hden : (0 : ℝ) < (1 - β) * E.π j n0 :=
     mul_pos (sub_pos.mpr hβ) (hπ n0)
-  rw [div_le_div_iff hden hden]
-  nlinarith [hlowσ, hden]
+  have hle : -(1 + low ^ (-2 : ℝ) + |Real.log cap|)
+      ≤ -(low ^ (-σ) + |Real.log cap|) := by linarith [hlowσ]
+  have hmul := mul_le_mul_of_nonneg_right hle
+    (inv_nonneg.mpr hden.le)
+  simpa [div_eq_mul_inv] using hmul
 
 section GoodsAny
 variable {V : VTree Nd I κ J} {z : Plan Nd} {a : I → Nd → ℝ}
