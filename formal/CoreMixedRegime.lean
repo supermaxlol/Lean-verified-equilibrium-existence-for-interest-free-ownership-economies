@@ -790,7 +790,7 @@ theorem deterrence_finite_iff {c : Cutoff} {π : Partner} {M κ0 Dx r : ℝ}
     have hdenp : 0 < reserveAt (supplied c { π with p := p }) L + κ0 := by
       have hres0 := (hsurv L le_rfl).2
       linarith [hres0, hκ]
-    have h := (cover_and_no_default_iff (c := supplied c { π with p := p }) hH hR hr hdRp hdenp).mp
+    have h := (cover_and_no_default_iff (c := supplied c { π with p := p }) (M := M) (κ0 := κ0) (Dx := Dx) (r := r) (L := L) hH hR hr hdRp hdenp).mp
       ⟨hsurv, hnodef⟩
     obtain ⟨h1, -, h3⟩ := h
     rw [(supplied_drains c { π with p := p }).1] at h1
@@ -823,7 +823,7 @@ theorem deterrence_finite_iff {c : Cutoff} {π : Partner} {M κ0 Dx r : ℝ}
         rfl
       rw [hreseq]
       linarith [h2, hcrit, hκ]
-    have h := (cover_and_no_default_iff (c := supplied c { π with p := π.k + π.alt / π.q }) hH hR hr hdR hden).mpr
+    have h := (cover_and_no_default_iff (c := supplied c { π with p := π.k + π.alt / π.q }) (M := M) (κ0 := κ0) (Dx := Dx) (r := r) (L := L) hH hR hr hdR hden).mpr
     apply h
     rw [(supplied_drains c { π with p := π.k + π.alt / π.q }).1,
       (supplied_drains c { π with p := π.k + π.alt / π.q }).2]
