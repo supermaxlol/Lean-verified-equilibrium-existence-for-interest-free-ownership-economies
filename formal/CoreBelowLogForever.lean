@@ -421,6 +421,7 @@ theorem limitA_from [Nonempty I] (h : InfOK W lbar k)
   rw [ext_cut _ hq.le]
   exact clampR_eq (hmem _ (cutN (φ q) n hq.le) hq i)
 
+omit [DecidableEq S] [Nonempty S] in
 /-- **Best plans pass to the limit below log (PROVED).** Fix a
 date `Mm` and a rival. On cuts far beyond `Mm` the stopped rival
 is admissible and finite bestness applies; split at `Mm`, the
@@ -624,7 +625,6 @@ theorem bestA_of_limit (h : InfOK W lbar k) (hb : VoteBaseA W.toVData lbar)
               (cutN T n (hn.le.trans hq.le)) = π n from rfl,
           ← ext_cut (nums (W.cut T cT) plain (zT T)).1 (hn.le.trans hq.le),
           ← ext_cut ((nums (W.cut T cT) plain (zT T)).2 j) (hn.le.trans hq.le)]
-        simp only [hFb]
     have hheadAeq : dsum Mm (ext T (fun m =>
           (frame (W.cut T cT) fun j => crraUtility ((W.cut T cT).σ j)).π j m
           * crraUtility σ (cN (frame (W.cut T cT)
@@ -934,8 +934,7 @@ theorem slopesA_of_limit {zT : ∀ T, Plan (Hist S T)} {aT : ∀ T, I → Hist S
       (eventually_all_finset G).2 fun i hi =>
         (hdI n i).eventually (lt_mem_nhds (hp i hi))] with q hq hd hgain
     have hq' : n.1 < φ q := by omega
-    obtain ⟨e1
-  -⟩ := hcut n q hq'
+    obtain ⟨e1, -⟩ := hcut n q hq'
     refine Eq.trans (hhere q (cutN (φ q) n hq'.le) hq' 3) ?_
     rw [e1] at hd
     exact (hT (φ q)).2.2.1.invest_up _ G hd fun i hi => by
@@ -945,8 +944,7 @@ theorem slopesA_of_limit {zT : ∀ T, Plan (Hist S T)} {aT : ∀ T, I → Hist S
       (eventually_all_finset G).2 fun i hi =>
         (hdI n i).eventually (gt_mem_nhds (hp i hi))] with q hq hd hgain
     have hq' : n.1 < φ q := by omega
-    obtain ⟨e1
-  -⟩ := hcut n q hq'
+    obtain ⟨e1, -⟩ := hcut n q hq'
     refine Eq.trans (hhere q (cutN (φ q) n hq'.le) hq' 3) ?_
     rw [e1] at hd
     exact (hT (φ q)).2.2.1.invest_down _ G hd fun i hi => by
