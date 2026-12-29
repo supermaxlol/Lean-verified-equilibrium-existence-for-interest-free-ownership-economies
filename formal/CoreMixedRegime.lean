@@ -721,6 +721,7 @@ theorem supplied_cover_iff {c : Cutoff} {π : Partner}
   rw [cover_iff (c := supplied c π) hH hR]
   obtain ⟨hH', hR'⟩ := supplied_drains c π
   rw [hH', hR']
+  exact Iff.rfl
 
 /-- **The indefinite deterrence window, exact.** Suppose partner quantity
 covers the stockpile drain, cost and outside option are nonnegative, and
@@ -766,7 +767,7 @@ theorem deterrence_finite_iff {c : Cutoff} {π : Partner} {M κ0 Dx r : ℝ}
     (hq : 0 < π.q) (hk : 0 ≤ π.k) (halt : 0 ≤ π.alt)
     (hr : 0 < r) (hcrit : 0 ≤ criticalReserve M κ0 Dx r)
     (hdRmin : 0 ≤ drainR c + (π.k * π.q + π.alt))
-    (hden : 0 < reserveAt (supplied c { π with p := π.k + π.alt / π.q }) L + κ0) :
+    (hκ : 0 < κ0) :
     (∃ p, 0 ≤ p ∧ SupplyEq { π with p := p } ∧
         survives (supplied c { π with p := p }) L ∧
         ∀ t ≤ L, ¬defaultsAt (supplied c { π with p := p }) M κ0 Dx r t) ↔
@@ -787,30 +788,22 @@ theorem deterrence_finite_iff {c : Cutoff} {π : Partner} {M κ0 Dx r : ℝ}
       dsimp only []
       linarith
     have hdenp : 0 < reserveAt (supplied c { π with p := p }) L + κ0 := by
-      have hres : reserveAt (supplied c { π with p := p }) L ≤
-          reserveAt (supplied c { π with p := π.k + π.alt / π.q }) L := by
-        unfold reserveAt
-        rw [(supplied_drains c { π with p := p }).2,
-          (supplied_drains c { π with p := π.k + π.alt / π.q }).2]
-        dsimp only []
-        rw [hbill]
-        show c.R0 - L * (drainR c + p * π.q) ≤
-          c.R0 - L * (drainR c + (π.k * π.q + π.alt))
-        have hmul : (L : ℝ) * (π.k * π.q + π.alt) ≤ L * (p * π.q) :=
-          mul_le_mul_of_nonneg_left hbillge hLr.le
-        linarith
-      linarith [hden, hres]
+      have hres0 := (hsurv L le_rfl).2
+      linarith [hres0, hκ]
     have h := (cover_and_no_default_iff (c := supplied c { π with p := p }) hH hR hr hdRp hdenp).mp
       ⟨hsurv, hnodef⟩
     obtain ⟨h1, -, h3⟩ := h
     rw [(supplied_drains c { π with p := p }).1] at h1
     rw [(supplied_drains c { π with p := p }).2] at h3
     dsimp only [] at h1 h3
-    refine ⟨h1, ?_⟩
+    have h1' : L * (drainH c - π.q) ≤ c.H0 := h1
+    have h3' : L * (drainR c + p * π.q) + criticalReserve M κ0 Dx r ≤
+        c.R0 := h3
+    refine ⟨h1', ?_⟩
     have hmul : (L : ℝ) * (drainR c + (π.k * π.q + π.alt)) ≤
         L * (drainR c + p * π.q) :=
       mul_le_mul_of_nonneg_left (by linarith [hbillge]) hLr.le
-    linarith
+    linarith [h3', hmul]
   · rintro ⟨h1, h2⟩
     refine ⟨π.k + π.alt / π.q, by positivity, hsupmin, ?_⟩
     have hdR : 0 ≤ drainR (supplied c { π with p := π.k + π.alt / π.q }) := by
@@ -818,6 +811,18 @@ theorem deterrence_finite_iff {c : Cutoff} {π : Partner} {M κ0 Dx r : ℝ}
       dsimp only []
       rw [hbill]
       exact hdRmin
+    have hden : 0 < reserveAt
+        (supplied c { π with p := π.k + π.alt / π.q }) L + κ0 := by
+      have hreseq : reserveAt (supplied c { π with p := π.k + π.alt / π.q }) L =
+          c.R0 - L * (drainR c + (π.k * π.q + π.alt)) := by
+        show (supplied c { π with p := π.k + π.alt / π.q }).R0 -
+            L * drainR (supplied c { π with p := π.k + π.alt / π.q }) = _
+        rw [(supplied_drains c { π with p := π.k + π.alt / π.q }).2]
+        dsimp only []
+        rw [hbill]
+        rfl
+      rw [hreseq]
+      linarith [h2, hcrit, hκ]
     have h := (cover_and_no_default_iff (c := supplied c { π with p := π.k + π.alt / π.q }) hH hR hr hdR hden).mpr
     apply h
     rw [(supplied_drains c { π with p := π.k + π.alt / π.q }).1,
@@ -873,16 +878,14 @@ theorem witness26_deters_two_not_three :
     (by norm_num [partnerW]) (by norm_num [partnerW])
     (by norm_num [partnerW]) (by norm_num)
     (by norm_num [criticalReserve])
-    (by norm_num [witness26, drainR, partnerW])
-    (by norm_num [reserveAt, supplied, drainR, witness26, partnerW])
+    (by norm_num [witness26, drainR, partnerW]) (by norm_num)
   have h3 := deterrence_finite_iff (c := witness26) (π := partnerW)
     (M := 100) (κ0 := 4) (Dx := 2) (r := 10) (L := 3)
     (by norm_num [witness26]) (by norm_num [witness26]) (by norm_num)
     (by norm_num [partnerW]) (by norm_num [partnerW])
     (by norm_num [partnerW]) (by norm_num)
     (by norm_num [criticalReserve])
-    (by norm_num [witness26, drainR, partnerW])
-    (by norm_num [reserveAt, supplied, drainR, witness26, partnerW])
+    (by norm_num [witness26, drainR, partnerW]) (by norm_num)
   constructor
   · rw [h2]
     norm_num [witness26, drainH, drainR, need, partnerW, criticalReserve]
