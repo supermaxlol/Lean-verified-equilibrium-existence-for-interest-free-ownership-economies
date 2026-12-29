@@ -93,18 +93,32 @@ log: only the curvature field changes. Prices and accounts do
 not see it, so the above-log ballot lemmas can be read there. -/
 theorem voteBase_two {D : VData I κ J} {lbar : ℝ} (b : VoteBaseA D lbar) :
     VoteBase (sigD D fun _ => 2) lbar where
-  reg := b.reg, mreg := b.mreg, top := b.top, β_lt_one := b.β_lt_one
+  reg := b.reg
+  mreg := b.mreg
+  top := b.top, β_lt_one := b.β_lt_one
   σ_gt_one := fun _ => one_lt_two, ℓ_nonneg := b.ℓ_nonneg, ℓ_sum := b.ℓ_sum
-  δ_pos := b.δ_pos, δ_lt_one := b.δ_lt_one, lbar_nonneg := b.lbar_nonneg
-  tlo_nonneg := b.tlo_nonneg, tlo_le := b.tlo_le, thi_le_one := b.thi_le_one
-  cap_ok := b.cap_ok, wage_ok := b.wage_ok, x0_nonneg := b.x0_nonneg
-  able := b.able, x0_sum := b.x0_sum, work_nonneg := b.work_nonneg
-  work_sum := b.work_sum, dc_nonneg := b.dc_nonneg, dc_lt_one := b.dc_lt_one
-  bc_pos := b.bc_pos, quota := b.quota, weights_cont := b.weights_cont
+  δ_pos := b.δ_pos, δ_lt_one := b.δ_lt_one
+  lbar_nonneg := b.lbar_nonneg
+  tlo_nonneg := b.tlo_nonneg
+  tlo_le := b.tlo_le
+  thi_le_one := b.thi_le_one
+  cap_ok := b.cap_ok
+  wage_ok := b.wage_ok
+  x0_nonneg := b.x0_nonneg
+  able := b.able
+  x0_sum := b.x0_sum
+  work_nonneg := b.work_nonneg
+  work_sum := b.work_sum
+  dc_nonneg := b.dc_nonneg
+  dc_lt_one := b.dc_lt_one
+  bc_pos := b.bc_pos
+  quota := b.quota
+  weights_cont := b.weights_cont
 
 variable {S : Type u} [Fintype S] [DecidableEq S] [Nonempty S]
   {W : VInf S I κ J} {lbar m0 M c cT ch : ℝ} {k : ℕ}
 
+omit [DecidableEq S] [Nonempty S] in
 /-- The standing conditions on the whole tree below log, from
 those on every cut: `full_hyp` with the curvature fields swapped. -/
 theorem full_hypA (h : InfOK W lbar k)
@@ -129,25 +143,44 @@ theorem full_hypA (h : InfOK W lbar k)
       (hyp n.1).floor_rent ⟨⟨n.1, Nat.lt_succ_self _⟩, n.2⟩ C K
         (by rw [← cFl_loc]; exact hC) hC' (by rw [← kFl_loc]; exact hK) hK' }
 
+omit [Fintype S] [DecidableEq S] [Nonempty S] in
 /-- The standing conditions at curvature two on the whole tree,
 from those below log. -/
-omit [Fintype S] [DecidableEq S] [Nonempty S] in
 theorem hypT_two (hfull : VHypTA (W.full cT) lbar M ch (fun _ => m0)) :
     VHypT ((sigW W fun _ => 2).full cT) lbar M ch (fun _ => m0) where
-  reg := hfull.reg, mreg := hfull.mreg, x0_nonneg := hfull.x0_nonneg
-  x0_sum := hfull.x0_sum, work_nonneg := hfull.work_nonneg
+  reg := hfull.reg
+  mreg := hfull.mreg
+  x0_nonneg := hfull.x0_nonneg
+  x0_sum := hfull.x0_sum
+  work_nonneg := hfull.work_nonneg
   work_sum := hfull.work_sum, σ_gt_one := fun _ => one_lt_two
-  ℓ_nonneg := hfull.ℓ_nonneg, able := hfull.able, ℓ_sum := hfull.ℓ_sum
-  δ_nonneg := hfull.δ_nonneg, lam_nonneg := hfull.lam_nonneg
-  lam_le := hfull.lam_le, kap_open := hfull.kap_open, pr_pos := hfull.pr_pos
-  dc_nonneg := hfull.dc_nonneg, dc_lt_one := hfull.dc_lt_one, bc_pos := hfull.bc_pos
-  tlo_nonneg := hfull.tlo_nonneg, tlo_le := hfull.tlo_le
-  thi_le_one := hfull.thi_le_one, cap_ok := hfull.cap_ok, wage_ok := hfull.wage_ok
-  quota := hfull.quota, weights_cont := hfull.weights_cont, K0_le := hfull.K0_le
-  ψ_pos := hfull.ψ_pos, ψ_le := hfull.ψ_le, le_ch := hfull.le_ch
-  demand_ch := hfull.demand_ch, cl_pos := hfull.cl_pos, cl_le := hfull.cl_le
-  cl_demand := hfull.cl_demand, floor_rent := hfull.floor_rent
+  ℓ_nonneg := hfull.ℓ_nonneg
+  able := hfull.able, ℓ_sum := hfull.ℓ_sum
+  δ_nonneg := hfull.δ_nonneg
+  lam_nonneg := hfull.lam_nonneg
+  lam_le := hfull.lam_le
+  kap_open := hfull.kap_open
+  pr_pos := hfull.pr_pos
+  dc_nonneg := hfull.dc_nonneg
+  dc_lt_one := hfull.dc_lt_one
+  bc_pos := hfull.bc_pos
+  tlo_nonneg := hfull.tlo_nonneg
+  tlo_le := hfull.tlo_le
+  thi_le_one := hfull.thi_le_one
+  cap_ok := hfull.cap_ok
+  wage_ok := hfull.wage_ok
+  quota := hfull.quota
+  weights_cont := hfull.weights_cont
+  K0_le := hfull.K0_le
+  ψ_pos := hfull.ψ_pos, ψ_le := hfull.ψ_le
+  le_ch := hfull.le_ch
+  demand_ch := hfull.demand_ch
+  cl_pos := hfull.cl_pos
+  cl_le := hfull.cl_le
+  cl_demand := hfull.cl_demand
+  floor_rent := hfull.floor_rent
 
+omit [DecidableEq S] [Nonempty S] in
 /-- Discounted chances from date `N` on add to at most
 `β ^ N / (1 - β)`: at each date the chances add to one. -/
 theorem tail_weight_le (h : InfOK W lbar k) {β : ℝ} (hβ : 0 < β) (hβ1 : β < 1)
@@ -224,7 +257,7 @@ theorem limitA_from [Nonempty I] (h : InfOK W lbar k)
       (Classical.arbitrary I)
     exact e1.trans e2
   have hab : ∀ T j n, ext T (aT T j) n ∈ Set.Icc 0 (gTop W.toVData M) := fun T j n => by
-    unfold ext; split_ifs
+    unfold CompleteLoopTreeInf.ext; split_ifs
     · exact (hnb T _).claims j
     · exact ⟨le_rfl, hg0⟩
   have hK : IsCompact ((Set.pi Set.univ fun _ : I => Set.pi Set.univ
@@ -330,7 +363,7 @@ theorem limitA_from [Nonempty I] (h : InfOK W lbar k)
   have hainTend : ∀ j n, Tendsto
       (fun q => ain (houseA W cT) j (ext (φ q) (aT (φ q) j)) n)
       atTop (𝓝 (ain (houseA W cT) j (a j) n)) := fun j n => by
-    simp only [ain_eq rfl]
+    simp only [ain_eq (E := houseA W cT) rfl]
     rcases ipar n with _ | p
     · exact tendsto_const_nhds
     · exact ha j p
@@ -416,7 +449,7 @@ theorem bestA_of_limit (h : InfOK W lbar k) (hb : VoteBaseA W.toVData lbar)
   have hainTend : ∀ n, Tendsto
       (fun q => ain (houseA W cT) j (ext (φ q) (aT (φ q) j)) n)
       atTop (𝓝 (ain (houseA W cT) j (a j) n)) := fun n => by
-    simp only [ain_eq rfl]
+    simp only [ain_eq (E := houseA W cT) rfl]
     rcases ipar n with _ | p
     · exact tendsto_const_nhds
     · exact ha j p
@@ -490,7 +523,7 @@ theorem bestA_of_limit (h : InfOK W lbar k) (hb : VoteBaseA W.toVData lbar)
     set T := φ q with hTdef
     set bT : Hist S T → ℝ := fun m => stopAt Mm b (emb T m) with hbT
     have hstop : Limits (houseA W cT) j (stopAt Mm b) :=
-      stop_limits rfl hF (by linarith [hb.δ_lt_one]) hbl Mm
+      stop_limits rfl hF (by show (0 : ℝ) ≤ 1 - W.P.δ; linarith [hb.δ_lt_one]) hbl Mm
     have hainStop : ∀ m : Hist S T,
         ain (houseA W cT) j (stopAt Mm b) (emb T m)
           = ain (frame (W.cut T cT) fun j => crraUtility ((W.cut T cT).σ j))
@@ -501,9 +534,10 @@ theorem bestA_of_limit (h : InfOK W lbar k) (hb : VoteBaseA W.toVData lbar)
       rcases hp : ipar (emb T m) with _ | p
       · rfl
       · have hple : p.1 ≤ T := by
-          have hr := (itree S).rank_par (emb T m) p hp
-          have : (emb T m).1 = m.1.val := rfl
+          have hr : p.1 + 1 = m.1.val := (itree S).rank_par (emb T m) p hp
+          have hmT : m.1.val ≤ T := Nat.lt_succ_iff.mp m.1.isLt
           omega
+        show stopAt Mm b p = CompleteLoopTreeInf.ext T bT p
         rw [ext_cut _ hple]
         rfl
     have hconsB : ∀ m : Hist S T,
@@ -552,8 +586,16 @@ theorem bestA_of_limit (h : InfOK W lbar k) (hb : VoteBaseA W.toVData lbar)
       rw [← sum_trunc]
       unfold uN
       exact sum_congr rfl fun m _ => by rw [ext_emb]
+    have hbestT' : uN (frame (W.cut T cT)
+          fun j => crraUtility ((W.cut T cT).σ j)) σ
+          (nums (W.cut T cT) plain (zT T)).1 (nums (W.cut T cT) plain (zT T)).2
+          j bT
+        ≤ uN (frame (W.cut T cT) fun j => crraUtility ((W.cut T cT).σ j)) σ
+          (nums (W.cut T cT) plain (zT T)).1 (nums (W.cut T cT) plain (zT T)).2
+          j (aT T j) := hbestT
     rw [huN bT, huN (aT T j), dsum_split (by omega : Mm ≤ T + 1),
-      dsum_split (by omega : Mm ≤ T + 1)] at hbestT
+      dsum_split (by omega : Mm ≤ T + 1)] at hbestT'
+    set hbestT := hbestT' with hbestTdef
     have hheadBeq : dsum Mm (ext T (fun m =>
           (frame (W.cut T cT) fun j => crraUtility ((W.cut T cT).σ j)).π j m
           * crraUtility σ (cN (frame (W.cut T cT)
@@ -762,7 +804,7 @@ theorem slopesA_of_limit {zT : ∀ T, Plan (Hist S T)} {aT : ∀ T, I → Hist S
       atTop (𝓝 (xN (W.full cT) plain z a m j)) := fun m j => by
     have h1 := hxNρ m j
     rw [ex] at h1
-    exact h1.congr fun q =>
+    exact h1.congr fun q => congrArg (fun f => f m j)
       (marg_hold_plain (W := W) (c := cT) (z := zc q) (a := ac q) (hbandq q)).1
   have hcN : ∀ j m, Tendsto (fun q => cN (frame (W.full cT)
         fun j => crraUtility ((W.full cT).σ j))
@@ -782,7 +824,7 @@ theorem slopesA_of_limit {zT : ∀ T, Plan (Hist S T)} {aT : ∀ T, I → Hist S
         atTop (𝓝 (mu (W.full cT) ρ z a j m)) :=
       tendsto_const_nhds.mul ((hcN j m).rpow_const (Or.inl (hcNp j m).ne'))
     rw [emu] at h1
-    exact h1.congr fun q =>
+    exact h1.congr fun q => congrArg (fun f => f j m)
       (marg_hold_plain (W := W) (c := cT) (z := zc q) (a := ac q) (hbandq q)).2.1
   have hdS : ∀ m j, Tendsto (fun q => dSplit (W.full cT) plain (zc q) (ac q) m j)
       atTop (𝓝 (dSplit (W.full cT) plain z a m j)) := fun m j =>
@@ -884,6 +926,7 @@ theorem slopesA_of_limit {zT : ∀ T, Plan (Hist S T)} {aT : ∀ T, I → Hist S
     exact (hT (φ q)).2.2.1.invest_down _ G hd fun i hi => by
       rw [← hcutI n q hq]; exact hgain i hi
 
+omit [DecidableEq S] in
 /-- **From slopes to no gain below log (PROVED).** `gain_posA`
 turns a gain into positive income change at marginal utility
 below log; the ballot lemmas are read at curvature two with
@@ -983,7 +1026,7 @@ theorem below_log_in_band [Nonempty I] (b : VoteBaseA D lbar)
         ∃ z a, VoteEqA W cT z a ∧ (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
           (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
           ∀ n, baseN (W.full cT) z n ≤ topN (W.full cT) plain z n := by
-  obtain ⟨m0, M, c, cT, ch, B⟩ := bandsA_of_voteBaseA.{u} b hℓ hσ k
+  obtain ⟨m0, M, c, cT, ch, B⟩ := bandsA_of_voteBaseA.{u} (D := D) (lbar := lbar) b hℓ hσ k
   have hm0 : 0 < m0 := B.2.2.2.1
   have hcT : 0 < cT := B.2.2.2.2.2.2.1.trans_le B.2.2.2.2.2.2.2.1
   refine ⟨m0, M, cT, ch, hm0, hcT, fun S _ _ _ W hW h => ?_⟩
