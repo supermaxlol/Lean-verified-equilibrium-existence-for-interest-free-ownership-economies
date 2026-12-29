@@ -2359,11 +2359,14 @@ theorem dsum_abs_log_tendsto (h : InfOK W lbar k)
     have h2 : (t : ℝ) * ((1 - r) / r) ≤ (r ^ t)⁻¹ := by linarith
     have h3 : (t : ℝ) * r ^ t * ((1 - r) / r) ≤ 1 := by
       have h4 := mul_le_mul_of_nonneg_right h2 (pow_pos hr0 t).le
-      rwa [inv_mul_cancel₀ (pow_pos hr0 t).ne'] at h4
+      rw [inv_mul_cancel₀ (pow_pos hr0 t).ne'] at h4
+      have heq : (t : ℝ) * r ^ t * ((1 - r) / r)
+          = (t : ℝ) * ((1 - r) / r) * r ^ t := by ring
+      rw [heq]; exact h4
     have h5 : (0 : ℝ) < (1 - r) / r := div_pos (by linarith) hr0
     rw [le_div_iff₀ (by linarith : (0 : ℝ) < 1 - r)]
     have h6 : (t : ℝ) * r ^ t * (1 - r)
-        = ((t : ℝ) * r ^ t * ((1 - r) / r)) * r := by field_simp; ring
+        = ((t : ℝ) * r ^ t * ((1 - r) / r)) * r := by field_simp
     rw [h6]
     calc ((t : ℝ) * r ^ t * ((1 - r) / r)) * r
         ≤ 1 * r := mul_le_mul_of_nonneg_right h3 hr0.le
@@ -2392,7 +2395,7 @@ theorem dsum_abs_log_tendsto (h : InfOK W lbar k)
         rw [Real.log_mul hc0.ne' (pow_ne_zero t hq.ne'),
           Real.log_pow]
         refine le_trans (abs_add_le _ _) ?_
-        rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg t)]
+        rw [abs_mul, abs_of_nonneg (show (0 : ℝ) ≤ t from Nat.cast_nonneg t)]
       have hβt : β ^ t * (A + t * B) ≤ C3 * β2 ^ t := by
         have eβ : β = r * β2 := by rw [hrdef]; field_simp
         have hA1 : β ^ t * A ≤ β2 ^ t * A :=
@@ -3024,7 +3027,7 @@ theorem best_log_of_limit (h : InfOK W lbar k)
         rw [inv_le_iff_one_le_mul₀ (by linarith : (0 : ℝ) < 1 - θ)]
         nlinarith [hθ0.le, hθ1]
       have h3 := Real.log_le_sub_one_of_pos
-        (show (0 : ℝ) < (1 - θ)⁻¹ by positivity)
+        (inv_pos.mpr (by linarith : (0 : ℝ) < 1 - θ))
       linarith
     have hθ2 : θ ≤ ε * (1 - β) / 16 := min_le_right _ _
     rw [div_le_iff₀ (by linarith : (0 : ℝ) < 1 - β)]
@@ -3362,7 +3365,7 @@ theorem best_log_of_limit (h : InfOK W lbar k)
       have hsplit : dsum Mm (fun n => Fb q n + π n * Real.log (1 - θ))
           = dsum Mm (Fb q) + Real.log (1 - θ) * dsum Mm π := by
         unfold dsum
-        rw [Finset.mul_sum]
+        rw [Finset.mul_sum, ← Finset.sum_add_distrib]
         exact sum_congr rfl fun t _ => by
           rw [Finset.mul_sum, ← Finset.sum_add_distrib]
           exact sum_congr rfl fun hh _ => by ring
@@ -3453,7 +3456,7 @@ theorem best_log_of_limit (h : InfOK W lbar k)
             - dIco Mm (T + 1) (fun n =>
                 π n * |Real.log (low j n)|) := by
         unfold dIco
-        rw [Finset.mul_sum]
+        rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
         exact sum_congr rfl fun t _ => by
           rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
           exact sum_congr rfl fun hh _ => by ring
@@ -4014,6 +4017,7 @@ theorem bestAny_of_limit [Nonempty I] (h : InfOK W lbar k)
     exact hN
 
 
+omit [DecidableEq S] in
 /-- **Ballots from slopes with no last date, log allowed
 (PROVED).** `voteEqA_of_slopes` at `VoteBaseAny` and
 `VHypTAny`; `gain_posA` spends only `0 < σ j`, and the ballot
@@ -4219,7 +4223,7 @@ theorem witness_mixed_log_owner :
   have hbA : VoteBaseA mixedOwnerYearD (1 / 50) :=
     { VoteBaseA.of_voteBase CompleteLoopVoteTreeWitness.yearD_base with
       σ_pos := fun j => by
-        fin_cases j <;> simp [mixedOwnerYearD]
+        fin_cases j <;> simp [mixedOwnerYearD, sigD]
       σ_ne_one := fun j => by
         fin_cases j <;> norm_num [mixedOwnerYearD, sigD]
       ℓ_nonneg := fun j => by
@@ -4234,7 +4238,7 @@ theorem witness_mixed_log_owner :
         · exact Or.inr (by simp [mixedOwnerYearD]) }
   have hb : VoteBaseAny (sigD mixedOwnerYearD ![1 / 2, 1]) (1 / 50) :=
     voteBaseAny_sig (VoteBaseAny.of_voteBaseA hbA)
-      (fun j => by fin_cases j <;> simp [sigD])
+      (fun j => by fin_cases j <;> simp)
   have hpat : PatientOrWork (sigD mixedOwnerYearD ![1 / 2, 1]) :=
     fun j => by
       fin_cases j
