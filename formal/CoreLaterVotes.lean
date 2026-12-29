@@ -50,7 +50,8 @@ open Finset Filter Topology
 open DatedJointExistence EndogenousLoopClosure CompleteLoopProduction CompleteLoopRationed CompleteLoopTree CompleteLoopTreeInf
   CompleteLoopNodeRange CompleteLoopVoteTreeHouse CompleteLoopVoteTree CompleteLoopVoteTreeRange CompleteLoopVoteNode CompleteLoopVoteTreeCut
   CrraGeneralSigma CorePriceWhenShut CoreRuleKeepsItself CoreFirstCharter CoreAboveStays CoreBothKeep CoreLockCost CoreForesight
-open CompleteLoopLongShareWorkers (still at' at_eq)
+open CompleteLoopLongShareWorkers (still)
+open CompleteLoopLongShare (at' at_eq)
 open CorePartPrices (eatN)
 open VotingRulesOnMenu (VotingRule majorityRule)
 
@@ -111,6 +112,14 @@ theorem alloc_to_quiet [Nonempty I] {W : VInf S I κ J} {rl : IHist S → Voting
   split_unbeaten := fun _ _ _ ⟨G, hG, _⟩ => quietRule_not_decisive _ G hG
   invest_unbeaten := fun _ _ _ ⟨G, hG, _⟩ => quietRule_not_decisive _ G hG
 
+/-- `NodeLinks` reads technology, preferences, labour, ballot limits and chances, not the voting rules `rule` or `rl`. -/
+theorem nodeLinks_withRules {W : VInf S I κ J} {rl : IHist S → VotingRule I}
+    {hq : ∀ n, 1 / 2 ≤ (rl n).quota} {hc : ∀ n j, Continuous fun x => (rl n).weights x j}
+    {r : VotingRule I} {c : ℝ} {z : Plan (IHist S)} {a : I → IHist S → ℝ} {n : IHist S} :
+    NodeLinks ((withRules W rl hq hc).full c) z a n ↔ NodeLinks ((charter W r).full c) z a n :=
+  ⟨fun ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩ => ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩,
+   fun ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩ => ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩⟩
+
 /-- **Who is above stays above under any schedule of voting rules (PROVED).** Real shocks, closures and no debt. -/
 theorem above_stays_withRules [Nonempty S] {W : VInf S I κ J} {lbar c : ℝ} {k : ℕ} {G : Finset I}
     {rl : IHist S → VotingRule I} {hq : ∀ n, 1 / 2 ≤ (rl n).quota} {hc : ∀ n j, Continuous fun x => (rl n).weights x j}
@@ -125,7 +134,7 @@ theorem above_stays_withRules [Nonempty S] {W : VInf S I κ J} {lbar c : ℝ} {k
   obtain ⟨bQ, hoQ⟩ := CoreAboveStays.under b ho (r := quietRule I) (by norm_num : (1 / 2 : ℝ) ≤ 2) (fun _ => continuous_const)
   have hC' : Classes (charter W (quietRule I)).toVData G :=
     ⟨hC.works, hC.β, hC.σ, hC.inside, hC.apart, hC.some_in, hC.some_out⟩
-  exact CoreAboveStays.above_stays bQ hoQ (alloc_to_quiet hv) hl hC' n
+  exact CoreAboveStays.above_stays bQ hoQ (alloc_to_quiet hv) (fun m => nodeLinks_withRules.1 (hl m)) hC' n
 
 /-- At any node governed by claims (`majorityRule`), `G` holds more than half of all claims, puts the levy on work, and blocks every coalition disjoint from `G`. -/
 theorem claims_at_node [Nonempty S] {W : VInf S I κ J} {lbar c : ℝ} {k : ℕ} {G : Finset I}
@@ -144,13 +153,9 @@ theorem claims_at_node [Nonempty S] {W : VInf S I κ J} {lbar c : ℝ} {k : ℕ}
   obtain ⟨h1, -⟩ := above_stays_withRules b ho hv hl hC n
   have hmaj : 1 / 2 < ∑ i ∈ G, xN (W'.full c) plain z a n i := hw.trans_lt (sum_lt_sum_of_nonempty hC.some_in h1)
   have hsum : ∑ j, xN (W'.full c) plain z a n j = 1 := by
-    show ∑ j, ain (W'.house c) j (a j) n / kN (W'.full c) plain z n = 1
-    rw [← sum_div, CoreReads.ain_sum b hv.clear n, div_self (hl n).owned.1.ne']
+    unfold xN; rw [← sum_div, (hl n).owned.2, div_self (hl n).owned.1.ne']
   have hnn : ∀ j, 0 ≤ xN (W'.full c) plain z a n j := fun j =>
-    div_nonneg (by
-      rcases hpn : (itree S).par n with _ | p
-      · rw [CoreReads.ain_root hpn]; exact mul_nonneg (b.x0_nonneg j) b.reg.K0_pos.le
-      · rw [CoreReads.ain_next hpn]; exact (hv.limits j p).1) (hl n).owned.1.le
+    div_nonneg (CoreReads.ain_nonneg (W := W') (c := c) b (fun m => (hv.limits j m).1) n) (hl n).owned.1.le
   have hdecG : VotingPower.Decisive ((rl n).weights (xN (W'.full c) plain z a n)) (rl n).quota G := by
     rw [hr]
     show 1 / 2 * ∑ j, xN (W'.full c) plain z a n j < ∑ j ∈ G, xN (W'.full c) plain z a n j
@@ -160,7 +165,7 @@ theorem claims_at_node [Nonempty S] {W : VInf S I κ J} {lbar c : ℝ} {k : ℕ}
     have h3 : z n 2 ∈ Set.Icc W.tlo W.thi := hv.split_mem n
     have h4 : W.tlo < z n 2 := lt_of_le_of_ne h3.1 (Ne.symm hne)
     refine hv.split_unbeaten n W.tlo ⟨le_rfl, h3.1.trans h3.2⟩ ⟨G, hdecG, fun i hi =>
-      CoreBrokenPromise.gain_split b (withRules_ok ho rl hq hc) hv (hl n).owned.1 (hl n).room hlam ?_⟩
+      CoreBrokenPromise.gain_split (W := W') b (withRules_ok ho rl hq hc) hv (hl n).owned.1 (hl n).room hlam ?_⟩
     show 0 < (W.tlo - z n 2) * (W.ℓ i - xN (W'.full c) plain z a n i)
     exact mul_pos_of_neg_of_neg (by linarith) (by linarith [h1 i hi])
   · exact VotingPower.quota_proper (fun i => (rl n).weights_nonneg _ hnn i) (hq n) hdisj ⟨hdecH, hdecG⟩
@@ -192,7 +197,7 @@ theorem heads_at_node [Nonempty S] {W : VInf S I κ J} {lbar c : ℝ} {k : ℕ} 
     have h3 : z n 2 ∈ Set.Icc W.tlo W.thi := hv.split_mem n
     have h4 : z n 2 < W.thi := lt_of_le_of_ne h3.2 hne
     refine hv.split_unbeaten n W.thi ⟨h3.1.trans h3.2, le_rfl⟩ ⟨univ \ G, hdecOut, fun j hj =>
-      CoreBrokenPromise.gain_split b (withRules_ok ho rl hq hc) hv (hl n).owned.1 (hl n).room hlam ?_⟩
+      CoreBrokenPromise.gain_split (W := W') b (withRules_ok ho rl hq hc) hv (hl n).owned.1 (hl n).room hlam ?_⟩
     show 0 < (W.thi - z n 2) * (W.ℓ j - xN (W'.full c) plain z a n j)
     exact mul_pos (by linarith) (by linarith [h2 j (mem_sdiff.1 hj).2])
   · have hdisj : Disjoint H (univ \ G) := disjoint_sdiff_self_right.mono_left hsub
@@ -223,7 +228,7 @@ theorem twoRules_exists [Nonempty S] [DecidableEq S] {W : VInf S I κ J} {lbar :
   have ho' : InfOK W' lbar k := withRules_ok ho _ _ _
   obtain ⟨m0, M, c, ch, z, a, h1, h2, hv, h3, h4, hfull, hzB⟩ :=
     vote_equilibrium_no_last_date (W := W') b ho' fun j => Or.inl (hC.works j)
-  exact ⟨c, z, a, hv, fun n => (CompleteLoopWitness.links_of_vote b ho'.lam_nonneg ho'.lam_le hv h1 h2 h3 (fun n => (h4 n).1) hfull hzB n).1⟩
+  exact ⟨c, z, a, hv, fun n => (CompleteLoopWitness.links_of_vote (W := W') b ho'.lam_nonneg ho'.lam_le hv h1 h2 h3 (fun n => (h4 n).1) hfull hzB n).1⟩
 
 /-- **Why switching to votes by claims at date `0` cannot be undone by the head-majority at date `T` (PROVED).**
 In every equilibrium of `twoRules W T majorityRule r1`, `G` puts the levy on work before `T` and still holds strictly more than half of all claims at every node of date `T`, so no coalition disjoint from `G` is decisive under `majorityRule` at date `T`. -/
@@ -238,25 +243,21 @@ theorem no_undo_claims_at_T [Nonempty S] {W : VInf S I κ J} {lbar c : ℝ} {k :
       ∀ n : IHist S, n.1 = T →
         1 / 2 < ∑ i ∈ G, xN ((twoRules W T majorityRule r1 le_rfl (fun j => continuous_apply j) hq1 hc1).full c) plain z a n i ∧
         ∀ H : Finset I, Disjoint H G →
-          ¬ VotingPower.Decisive (majorityRule.weights (xN ((twoRules W T majorityRule r1 le_rfl (fun j => continuous_apply j) hq1 hc1).full c) plain z a n)) majorityRule.quota H := by
+          ¬ VotingPower.Decisive ((majorityRule (I := I)).weights (xN ((twoRules W T majorityRule r1 le_rfl (fun j => continuous_apply j) hq1 hc1).full c) plain z a n)) (majorityRule (I := I)).quota H := by
   refine ⟨fun n hn hlam => ?_, fun n hn => ?_⟩
   · exact (claims_at_node b ho hv hl hC hw (show CompleteLoopRulePath.dated T majorityRule r1 n = majorityRule from ite_eq_left hn)).2.1 hlam
   · obtain ⟨h1, -⟩ := above_stays_withRules b ho hv hl hC n
     set W' := twoRules W T majorityRule r1 le_rfl (fun j => continuous_apply j) hq1 hc1
     have hmaj : 1 / 2 < ∑ i ∈ G, xN (W'.full c) plain z a n i := hw.trans_lt (sum_lt_sum_of_nonempty hC.some_in h1)
     have hsum : ∑ j, xN (W'.full c) plain z a n j = 1 := by
-      show ∑ j, ain (W'.house c) j (a j) n / kN (W'.full c) plain z n = 1
-      rw [← sum_div, CoreReads.ain_sum b hv.clear n, div_self (hl n).owned.1.ne']
+      unfold xN; rw [← sum_div, (hl n).owned.2, div_self (hl n).owned.1.ne']
     have hnn : ∀ j, 0 ≤ xN (W'.full c) plain z a n j := fun j =>
-      div_nonneg (by
-        rcases hpn : (itree S).par n with _ | p
-        · rw [CoreReads.ain_root hpn]; exact mul_nonneg (b.x0_nonneg j) b.reg.K0_pos.le
-        · rw [CoreReads.ain_next hpn]; exact (hv.limits j p).1) (hl n).owned.1.le
-    have hdecG : VotingPower.Decisive (majorityRule.weights (xN (W'.full c) plain z a n)) majorityRule.quota G := by
+      div_nonneg (CoreReads.ain_nonneg (W := W') (c := c) b (fun m => (hv.limits j m).1) n) (hl n).owned.1.le
+    have hdecG : VotingPower.Decisive ((majorityRule (I := I)).weights (xN (W'.full c) plain z a n)) (majorityRule (I := I)).quota G := by
       show 1 / 2 * ∑ j, xN (W'.full c) plain z a n j < ∑ j ∈ G, xN (W'.full c) plain z a n j
       rw [hsum]; linarith
     exact ⟨hmaj, fun H hdisj hdecH =>
-      VotingPower.quota_proper (fun i => majorityRule.weights_nonneg _ hnn i) (le_rfl : (1 / 2 : ℝ) ≤ majorityRule.quota) hdisj ⟨hdecH, hdecG⟩⟩
+      VotingPower.quota_proper (fun i => (majorityRule (I := I)).weights_nonneg _ hnn i) (le_rfl : (1 / 2 : ℝ) ≤ (majorityRule (I := I)).quota) hdisj ⟨hdecH, hdecG⟩⟩
 
 /-- **Why switching to votes by heads at date `0` cannot be undone by the rich class `G` at date `T` (PROVED).** -/
 theorem no_undo_heads_at_T [Nonempty S] {W : VInf S I κ J} {lbar c : ℝ} {k : ℕ} {G : Finset I}
@@ -357,7 +358,7 @@ theorem twoRules_steady_links {W : VInf Unit I κ J} {lbar lam Kb e c : ℝ} {k 
     have := S.base.ℓ_sum
     simp at this
   have SQ := S.charter (r := quietRule I) (by norm_num : (1 / 2 : ℝ) ≤ 2) (fun _ => continuous_const)
-  exact SQ.links hc (alloc_to_quiet hv) n
+  exact nodeLinks_withRules.2 (SQ.links hc (alloc_to_quiet hv) n)
 
 /-- **Two foreseen vote dates keep votes by heads in place (PROVED).**
 For every second vote date `T` and any levy `0 < lam ≤ 1 / 500`:
@@ -382,8 +383,8 @@ theorem two_votes_keep_heads_rule {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 5
         (c' : ℝ), c' ≤ q → ∀ z' a',
         (twoRules W T majorityRule r1 le_rfl (fun j => continuous_apply j) hq1 hc1).VoteEq c' z' a' →
           1 / 2 < xN ((twoRules W T majorityRule r1 le_rfl (fun j => continuous_apply j) hq1 hc1).full c') plain z' a' (at' T) 0 ∧
-          ¬ VotingPower.Decisive (majorityRule.weights (xN ((twoRules W T majorityRule r1 le_rfl (fun j => continuous_apply j) hq1 hc1).full c') plain z' a' (at' T)))
-              majorityRule.quota ({1, 2} : Finset (Fin 3)) := by
+          ¬ VotingPower.Decisive ((majorityRule (I := Fin 3)).weights (xN ((twoRules W T majorityRule r1 le_rfl (fun j => continuous_apply j) hq1 hc1).full c') plain z' a' (at' T)))
+              (majorityRule (I := Fin 3)).quota ({1, 2} : Finset (Fin 3)) := by
   classical
   obtain ⟨K, q, Kb, hK, hq, S, hcq, hv, hall⟩ := heads_path h0 h1
   set W := smallW (headsRule (Fin 3)) K q lam
@@ -447,7 +448,7 @@ theorem two_votes_keep_claims_rule {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 
     obtain ⟨hlose, hndec⟩ := hall _ _ _ S' c' hc' z' a' h' hs
     refine ⟨hs, hlose, (lifeLossFrom_iff (S.base.reg.β_pos 0)).2 hlose, hndec, ?_⟩
     intro hdecT
-    refine hndec (VotingPower.decisive_mono (fun i => by show 0 ≤ (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ) i; fin_cases i <;> norm_num) (fun j hj => ?_) hdecT)
+    refine hndec (VotingPower.decisive_mono (fun i => W.rule.weights_nonneg W.x0 S.base.x0_nonneg i) (fun j hj => ?_) hdecT)
     simp only [mem_filter, mem_univ, true_and] at hj ⊢
     exact (lifeGainFrom_iff (S.base.reg.β_pos j)).1 hj
   · have hl2 := twoRules_steady_links S (hc'.trans hcq.ge) h2
@@ -495,6 +496,7 @@ end CoreLaterVotes
 #print axioms CoreLaterVotes.withRules
 #print axioms CoreLaterVotes.withRules_ok
 #print axioms CoreLaterVotes.alloc_to_quiet
+#print axioms CoreLaterVotes.nodeLinks_withRules
 #print axioms CoreLaterVotes.above_stays_withRules
 #print axioms CoreLaterVotes.claims_at_node
 #print axioms CoreLaterVotes.heads_at_node
