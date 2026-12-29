@@ -162,7 +162,7 @@ def survives (c : Cutoff) (L : ℕ) : Prop :=
 
 /-- The reserve-backed exchange rate: domestic units per foreign unit, with money
 stock `M`, reserves `R` and baseline backing `κ0`. Falling reserves depreciate. -/
-def rate (M κ0 R : ℝ) : ℝ := M / (R + κ0)
+noncomputable def rate (M κ0 R : ℝ) : ℝ := M / (R + κ0)
 
 /-- Default at date `t`: domestic resources `r` do not cover foreign-currency
 debt `Dx` at the reserve-backed rate. -/
@@ -171,7 +171,7 @@ def defaultsAt (c : Cutoff) (M κ0 Dx r : ℝ) (t : ℕ) : Prop :=
 
 /-- The critical reserve level: below it the rate has depreciated enough that
 domestic resources `r` no longer cover the debt `Dx`. -/
-def criticalReserve (M κ0 Dx r : ℝ) : ℝ := M * Dx / r - κ0
+noncomputable def criticalReserve (M κ0 Dx r : ℝ) : ℝ := M * Dx / r - κ0
 
 /-! ## The accounts: every receiver named -/
 
@@ -223,7 +223,7 @@ theorem stock_nonneg_iff {S d : ℝ} (hS : 0 ≤ S) (L : ℕ) :
     linarith
   · intro h t ht
     have htL : (t : ℝ) ≤ L := by exact_mod_cast ht
-    rcases le_or_lt 0 d with hd | hd
+    rcases le_or_gt 0 d with hd | hd
     · have : (t : ℝ) * d ≤ L * d := mul_le_mul_of_nonneg_right htL hd
       linarith
     · have : (t : ℝ) * d ≤ 0 :=
@@ -277,13 +277,13 @@ theorem indefinite_iff {c : Cutoff} (hH : 0 ≤ c.H0) (hR : 0 ≤ c.R0) :
   · intro h
     constructor
     · by_contra hd
-      push_neg at hd
+      push Not at hd
       obtain ⟨L, hL⟩ := exists_nat_gt (c.H0 / drainH c)
       have hcover := ((cover_iff hH hR L).mp (h L)).1
       rw [div_lt_iff₀ hd] at hL
       linarith
     · by_contra hd
-      push_neg at hd
+      push Not at hd
       obtain ⟨L, hL⟩ := exists_nat_gt (c.R0 / drainR c)
       have hcover := ((cover_iff hH hR L).mp (h L)).2
       rw [div_lt_iff₀ hd] at hL
@@ -324,8 +324,8 @@ theorem default_shortfall_pos (c : Cutoff) (M κ0 Dx r : ℝ) (t : ℕ) :
       0 < ShockIncidence.shortfall (rate M κ0 (reserveAt c t) * Dx) r :=
   (CurrencyMismatch.fx_default_iff _ _ _).symm
 
-/-- **Default threshold.** With positive money stock, baseline backing, debt and
-domestic resources, and reserves above the point where backing vanishes, default
+/-- **Default threshold.** With positive domestic resources, and reserves above
+the point where backing vanishes, default
 at date `t` holds if and only if reserves at `t` are below the critical level
 `M * Dx / r - κ0`. Cover does not enter this condition. -/
 theorem default_iff_reserve_below {c : Cutoff} {M κ0 Dx r : ℝ} {t : ℕ}
@@ -340,7 +340,7 @@ theorem default_iff_reserve_below {c : Cutoff} {M κ0 Dx r : ℝ} {t : ℕ}
 /-- No default through date `L`, when reserves only fall, is decided at the last
 date: reserves there must still be at or above the critical level. -/
 theorem no_default_through_iff {c : Cutoff} {M κ0 Dx r : ℝ} {L : ℕ}
-    (hM : 0 < M) (hDx : 0 < Dx) (hr : 0 < r)
+    (hr : 0 < r)
     (hdR : 0 ≤ drainR c) (hdenL : 0 < reserveAt c L + κ0) :
     (∀ t ≤ L, ¬defaultsAt c M κ0 Dx r t) ↔
       criticalReserve M κ0 Dx r ≤ reserveAt c L := by
@@ -354,7 +354,7 @@ theorem no_default_through_iff {c : Cutoff} {M κ0 Dx r : ℝ} {L : ℕ}
   constructor
   · intro h
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     exact h L le_rfl ((default_iff_reserve_below hr hdenL).mpr hlt)
   · intro hcrit t ht hdef
     have hden : 0 < reserveAt c t + κ0 := by
@@ -370,12 +370,12 @@ the critical level on top of the cumulative reserve drain. The third condition
 is the one a cover calculation alone does not impose. -/
 theorem cover_and_no_default_iff {c : Cutoff} {M κ0 Dx r : ℝ} {L : ℕ}
     (hH : 0 ≤ c.H0) (hR : 0 ≤ c.R0)
-    (hM : 0 < M) (hDx : 0 < Dx) (hr : 0 < r)
+    (hr : 0 < r)
     (hdR : 0 ≤ drainR c) (hdenL : 0 < reserveAt c L + κ0) :
     (survives c L ∧ ∀ t ≤ L, ¬defaultsAt c M κ0 Dx r t) ↔
       L * drainH c ≤ c.H0 ∧ L * drainR c ≤ c.R0 ∧
         L * drainR c + criticalReserve M κ0 Dx r ≤ c.R0 := by
-  rw [cover_iff hH hR, no_default_through_iff hM hDx hr hdR hdenL]
+  rw [cover_iff hH hR, no_default_through_iff hr hdR hdenL]
   unfold reserveAt criticalReserve
   constructor
   · rintro ⟨⟨h1, h2⟩, h3⟩
@@ -390,13 +390,13 @@ default through date `L` forces initial reserves strictly above the cover
 requirement `L * drainR`, by at least the critical reserve. Reserves that
 merely cover the drain are not enough to keep the rate from defaulting. -/
 theorem extra_reserve_premium {c : Cutoff} {M κ0 Dx r : ℝ} {L : ℕ}
-    (hM : 0 < M) (hDx : 0 < Dx) (hr : 0 < r)
+    (hr : 0 < r)
     (hdR : 0 ≤ drainR c) (hdenL : 0 < reserveAt c L + κ0)
     (hcrit : 0 < criticalReserve M κ0 Dx r)
     (hnodef : ∀ t ≤ L, ¬defaultsAt c M κ0 Dx r t) :
     L * drainR c + criticalReserve M κ0 Dx r ≤ c.R0 ∧
       L * drainR c < c.R0 := by
-  have h := (no_default_through_iff hM hDx hr hdR hdenL).mp hnodef
+  have h := (no_default_through_iff hr hdR hdenL).mp hnodef
   unfold reserveAt at h
   constructor <;> linarith
 
@@ -471,7 +471,7 @@ theorem witness_no_default_before_five :
 theorem witness26_no_default_through_five :
     ∀ t ≤ 5, ¬defaultsAt witness26 100 4 2 10 t := by
   have h := (no_default_through_iff (c := witness26) (M := 100) (κ0 := 4)
-    (Dx := 2) (r := 10) (L := 5) (by norm_num) (by norm_num) (by norm_num)
+    (Dx := 2) (r := 10) (L := 5) (by norm_num)
     (by norm_num [witness26, drainR])
     (by norm_num [witness26, reserveAt, drainR])).mpr
   apply h
