@@ -1165,7 +1165,7 @@ and for `VHypTA` on every tree at the `Bands` universe
 `Type u`. It returns `m ≤ D.P.K0`, `m0 = m * (1 - D.P.δ) ^ k`,
 `cT = q * D.prod.D m0` and `q * D.prod.D m0 ≤ capTot D.P`,
 which `bands_sigA` spends for the range and the bounds. -/
-theorem bands_sigA_hyp.{u} [Nonempty I] {D : VData I κ J} {lbar : ℝ}
+theorem bands_sigA_hyp [Nonempty I] {D : VData I κ J} {lbar : ℝ}
     (b : VoteBaseA D lbar) (k : ℕ) :
     ∃ m0 M c cT ch q m, 0 < m0 ∧ m0 ≤ D.P.K0 ∧ D.P.K0 ≤ M ∧ 0 < c ∧ c ≤ cT ∧
       0 < q ∧ q ≤ 1 ∧ 0 < m ∧ m0 = m * (1 - D.P.δ) ^ k ∧ m ≤ D.P.K0 ∧
@@ -1853,40 +1853,40 @@ variable {V : VTree Nd I κ J} {lbar M ch MM : ℝ} {ψ : Nd → ℝ}
   (h : VHypTA V lbar M ch ψ)
 include h
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem lab_nonnegA (j : I) (n : Nd) : 0 ≤ V.lab j n :=
   (mul_nonneg V.keep.lq_pos.le (h.ℓ_nonneg j)).trans (V.keep.lab_low j n)
 
-omit [Fintype Nd] h in
+omit [Fintype Nd] [DecidableEq Nd] h in
 /-- Whoever has some labour has some at every node. -/
 theorem lab_posA {j : I} (hj : 0 < V.ℓ j) (n : Nd) : 0 < V.lab j n :=
   (mul_pos V.keep.lq_pos hj).trans_le (V.keep.lab_low j n)
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem M_posA : 0 < M := h.reg.K0_pos.trans_le h.K0_le
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem hold_memA (n : Nd) (x : ℝ) : ψ n ≤ hold ψ M n x ∧ hold ψ M n x ≤ M :=
   ⟨le_max_left _ _, max_le (h.ψ_le n) (min_le_right _ _)⟩
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem hold_posA (n : Nd) (x : ℝ) : 0 < hold ψ M n x := (h.ψ_pos n).trans_le (hold_memA h n x).1
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem kFl_posA (n : Nd) : 0 < kFl V ψ n := by
   unfold kFl
   rcases V.tr.par n with _ | m
   · exact h.reg.K0_pos
   · exact h.ψ_pos m
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem cFl_posA (n : Nd) : 0 < cFl V n := by
   unfold cFl
   rcases V.tr.par n with _ | m
   · exact capTot_pos h.reg
   · exact h.cl_pos m
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem kN_memA (z : Plan Nd) (n : Nd) :
     kFl V ψ n ≤ kN V (hold ψ M) z n ∧ kN V (hold ψ M) z n ≤ M := by
   unfold kN kFl
@@ -1894,11 +1894,11 @@ theorem kN_memA (z : Plan Nd) (n : Nd) :
   · exact ⟨le_rfl, h.K0_le⟩
   · exact hold_memA h m _
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem kN_posA (z : Plan Nd) (n : Nd) : 0 < kN V (hold ψ M) z n :=
   (kFl_posA h n).trans_le (kN_memA h z n).1
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem lbar_nonnegA [Nonempty Nd] : 0 ≤ lbar := by
   obtain ⟨n⟩ := (inferInstance : Nonempty Nd)
   exact (h.lam_nonneg n).trans (h.lam_le n)
@@ -1906,21 +1906,21 @@ theorem lbar_nonnegA [Nonempty Nd] : 0 ≤ lbar := by
 variable {z : Plan Nd} (hz : z ∈ ZBox V MM ch)
 include hz
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem cap_memA (n : Nd) : cFl V n ≤ cap V z n ∧ cap V z n ≤ ch := by
   unfold cap cFl
   rcases V.tr.par n with _ | m
   · exact ⟨le_rfl, h.le_ch⟩
   · exact (hz m).2.1
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem cap_posA (n : Nd) : 0 < cap V z n := (cFl_posA h n).trans_le (cap_memA h hz n).1
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem yN_posA (n : Nd) : 0 < yN V (hold ψ M) z n :=
   h.mreg.Y_pos (cap_posA h hz n) (kN_posA h z n)
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem split_posA (n : Nd) : V.prod.α - V.thi * lbar ≤ V.prod.α - z n 2 * V.lam n ∧
     V.prod.ω - (1 - V.tlo) * lbar ≤ V.prod.ω - (1 - z n 2) * V.lam n ∧
     0 < V.prod.α - z n 2 * V.lam n ∧ 0 < V.prod.ω - (1 - z n 2) * V.lam n := by
@@ -1935,16 +1935,16 @@ theorem split_posA (n : Nd) : V.prod.α - V.thi * lbar ≤ V.prod.α - z n 2 * V
     mul_le_mul (by linarith [hτ.1]) hl' hl (by linarith [h.tlo_le])
   exact ⟨by linarith, by linarith, by linarith [h.cap_ok], by linarith [h.wage_ok]⟩
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem rnN_boundsA (n : Nd) : 0 ≤ rnN V (hold ψ M) z n ∧
     rnN V (hold ψ M) z n ≤ V.prod.γ * yN V (hold ψ M) z n :=
   ⟨h.mreg.rn_nonneg (cap_posA h hz n) (kN_posA h z n), rn_le h.mreg (cap_posA h hz n) (kN_posA h z n)⟩
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem topUpN_nonnegA (n : Nd) : 0 ≤ topUpN V (hold ψ M) z n := by
   exact mul_nonneg V.topUp_ok.1 (mul_nonneg (le_max_left _ _) (yN_posA h hz n).le)
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 /-- The part of what claims earn that stays theirs, whatever is built and whatever the split. -/
 theorem topUp_leA (n : Nd) : (1 - V.topUp) * (V.prod.α - V.thi * lbar) * yN V (hold ψ M) z n
     ≤ (V.prod.α - z n 2 * V.lam n) * yN V (hold ψ M) z n - topUpN V (hold ψ M) z n := by
@@ -1960,11 +1960,11 @@ theorem topUp_leA (n : Nd) : (1 - V.topUp) * (V.prod.α - V.thi * lbar) * yN V (
   unfold topUpN
   linarith
 
-omit hz [Fintype Nd] in
+omit hz [Fintype Nd] [DecidableEq Nd] in
 theorem baseN_nonnegA (z : Plan Nd) (n : Nd) : 0 ≤ baseN V z n :=
   mul_nonneg h.bc_pos.le (le_max_left _ _)
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 /-- **The rent covers the floor** at every node. -/
 theorem base_le_rentA (n : Nd) : baseN V z n ≤ rnN V (hold ψ M) z n := by
   unfold baseN
@@ -1974,13 +1974,13 @@ theorem base_le_rentA (n : Nd) : baseN V z n ≤ rnN V (hold ψ M) z n := by
     exact h.floor_rent n _ _ (cap_memA h hz n).1 (cap_memA h hz n).2 (kN_memA h z n).1
       (kN_memA h z n).2
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem base_le_topA (n : Nd) : baseN V z n ≤ topN V (hold ψ M) z n := by
   refine le_min ((base_le_rentA h hz n).trans (le_add_of_nonneg_right (topUpN_nonnegA h hz n))) (mul_le_mul_of_nonneg_left ?_ h.bc_pos.le)
   exact max_le_max le_rfl (sub_le_sub_right
     ((h.cl_demand n).trans (h.mreg.D_mono (h.ψ_pos n) (hold_memA h n _).1)) _)
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem spN_boundsA (n : Nd) {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
     0 ≤ spN V (hold ψ M) z n θ ∧ spN V (hold ψ M) z n θ ≤ rnN V (hold ψ M) z n + topUpN V (hold ψ M) z n ∧
       (Inner V n → baseN V z n ≤ spN V (hold ψ M) z n θ ∧
@@ -2000,7 +2000,7 @@ theorem spN_boundsA (n : Nd) {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
     rw [e]
     exact ⟨le_rfl, add_nonneg (rnN_boundsA h hz n).1 (topUpN_nonnegA h hz n), fun hh => absurd hh hi⟩
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 /-- **Claims always pay something out of output**, at any investment on the ballot. -/
 theorem pay_lowA (n : Nd) {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
     (1 - V.topUp) * (V.prod.α - V.thi * lbar) * yN V (hold ψ M) z n
@@ -2009,12 +2009,12 @@ theorem pay_lowA (n : Nd) {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
   have h2 := (spN_boundsA h hz n hθ).2.1
   linarith
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem pay_posA (n : Nd) {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
     0 < (V.prod.α - z n 2 * V.lam n) * yN V (hold ψ M) z n + (rnN V (hold ψ M) z n - spN V (hold ψ M) z n θ) :=
   (mul_pos (mul_pos (sub_pos.2 V.topUp_ok.2) (sub_pos.2 h.cap_ok)) (yN_posA h hz n)).trans_le (pay_lowA h hz n hθ)
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 /-- Capacity carried out stays in its range. -/
 theorem capOut_memA (n : Nd) : V.cl n ≤ capOut V (hold ψ M) z n ∧ capOut V (hold ψ M) z n ≤ ch := by
   have hb := h.bc_pos
@@ -2050,7 +2050,7 @@ theorem capOut_memA (n : Nd) : V.cl n ≤ capOut V (hold ψ M) z n ∧ capOut V 
   · have e : capOut V (hold ψ M) z n = V.cl n := by unfold capOut; exact ite_eq_right hi
     rw [e]; exact ⟨le_rfl, h.cl_le n⟩
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 /-- Less capacity than the next nodes want, if there is anything useful to
 build. -/
 theorem capTh_demA {n : Nd} (hi : Inner V n)
@@ -2080,30 +2080,31 @@ end FactsA
 section NumbersA
 
 variable {V : VTree Nd I κ J} {lbar M ch MM : ℝ} {ψ : Nd → ℝ}
+variable (h : VHypTA V lbar M ch ψ)
 include h
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem top_posA : 0 < V.prod.top M := by
   have hC := capTot_pos h.reg
   exact (h.mreg.Y_pos hC (M_posA h)).trans_le (h.mreg.Y_le_top hC (M_posA h))
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem RbV_nonnegA {mm : ℝ} (hmm : 0 < mm) : 0 ≤ RbV V mm M := by
   have := top_posA h
   have := h.mreg.α_pos
   have := h.mreg.γ_pos
   unfold RbV; positivity
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem YbV_nonnegA : 0 ≤ YbV V M := mul_nonneg h.mreg.ω_pos.le (top_posA h).le
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem yN_le_topA {z : Plan Nd} (hz : z ∈ ZBox V MM ch) (n : Nd) :
     yN V (hold ψ M) z n ≤ V.prod.top M :=
   (h.mreg.Y_le_top (cap_posA h hz n) (kN_posA h z n)).trans
     (h.mreg.top_mono (kN_posA h z n) (kN_memA h z n).2)
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem capI_nonnegA {z : Plan Nd} (hz : z ∈ ZBox V MM ch) (n : Nd) :
     0 ≤ capI V (hold ψ M) z n := by
   have h1 := pay_posA h hz n (hz n).2.2.2
@@ -2111,7 +2112,7 @@ theorem capI_nonnegA {z : Plan Nd} (hz : z ∈ ZBox V MM ch) (n : Nd) :
   unfold capI iN
   linarith
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 /-- **The numbers stay in one range (PROVED).** -/
 theorem nums_memA {mm ybar : ℝ} (hmm : 0 < mm) (hm : ∀ n, mm ≤ kFl V ψ n)
     (hy : ∀ j n, ybar ≤ V.lab j n * ((V.prod.ω - (1 - V.tlo) * lbar)
@@ -2164,6 +2165,7 @@ variable {V : VTree Nd I κ J} {lbar M ch MM : ℝ} {ψ : Nd → ℝ}
     (nums V (hold ψ M) z).2 j (a j))
 include h hb
 
+omit [DecidableEq Nd] in
 /-- **A household that gains has a positive income gain at its own marginal
 utility (PROVED).** -/
 theorem gains_posA {j : I} {n : Nd} {y' : I → Nd → ℝ}
@@ -2194,6 +2196,7 @@ theorem split_gainA {j : I} {n : Nd} {τ : ℝ}
     · intro hn; exact absurd (mem_univ n) hn
   rwa [e] at h1
 
+omit [DecidableEq Nd] in
 theorem mu_posA (j : I) (n : Nd) : 0 < mu V (hold ψ M) z a j n :=
   mul_pos (mul_pos (pow_pos (h.reg.β_pos j) _) (h.pr_pos n))
     (Real.rpow_pos_of_pos ((hb j).2.1 n) _)
@@ -2246,7 +2249,7 @@ theorem inc_leA (hcap : ∀ n, z n 1 = capOut V (hold ψ M) z n) {n k : Nd}
   have hY : V.prod.Y (capTh V (hold ψ M) z n θ) (kN V (hold ψ M) z k)
       - V.prod.Y (capTh V (hold ψ M) z n (z n 3)) (kN V (hold ψ M) z k)
       ≤ mpc V (hold ψ M) z k * dC := by
-    have ht := rpow_tangent (hP.γ_pos.trans_le hP.γ_le_g) hP.g_lt_one hC2 hC
+    have ht := CompleteLoopVoteBallot.rpow_tangent (hP.γ_pos.trans_le hP.γ_le_g) hP.g_lt_one hC2 hC
     have := mul_le_mul_of_nonneg_left ht hbse.le
     rw [o1, o2]
     unfold mpc
@@ -2357,23 +2360,23 @@ theorem voteEq_of_slopesA {V : VTree Nd I κ J} {lbar M ch MM : ℝ} {ψ : Nd �
 section ContA
 variable {V : VTree Nd I κ J} {lbar M ch MM : ℝ} {ψ : Nd → ℝ}
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem zcA (n : Nd) (i : Fin 4) {S : Set (Plan Nd)} : ContinuousOn (fun z : Plan Nd => z n i) S :=
   ((continuous_apply i).comp (continuous_apply n)).continuousOn
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem hold_contA (n : Nd) (i : Fin 4) {S : Set (Plan Nd)} :
     ContinuousOn (fun z : Plan Nd => hold ψ M n (z n i)) S :=
   continuousOn_const.sup ((zcA n i).inf continuousOn_const)
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem kN_contA (n : Nd) {S : Set (Plan Nd)} : ContinuousOn (fun z => kN V (hold ψ M) z n) S := by
   unfold kN
   rcases V.tr.par n with _ | m
   · exact continuousOn_const
   · exact hold_contA m 0
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem cap_contA (n : Nd) {S : Set (Plan Nd)} : ContinuousOn (fun z => cap V z n) S := by
   unfold cap
   rcases V.tr.par n with _ | m
@@ -2383,16 +2386,16 @@ theorem cap_contA (n : Nd) {S : Set (Plan Nd)} : ContinuousOn (fun z => cap V z 
 variable (h : VHypTA V lbar M ch ψ)
 include h
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem yN_contA (n : Nd) : ContinuousOn (fun z => yN V (hold ψ M) z n) (ZBox V MM ch) :=
   h.mreg.Y_cont.comp ((cap_contA n).prodMk (kN_contA n)) fun z hz => ⟨cap_posA h hz n, kN_posA h z n⟩
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem rnN_contA (n : Nd) : ContinuousOn (fun z => rnN V (hold ψ M) z n) (ZBox V MM ch) :=
   (rn_cont h.mreg).comp ((cap_contA n).prodMk (kN_contA n)) fun z hz =>
     ⟨cap_posA h hz n, kN_posA h z n⟩
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem topUpN_contA (n : Nd) : ContinuousOn (fun z => topUpN V (hold ψ M) z n) (ZBox V MM ch) :=
   continuousOn_const.mul (continuousOn_const.mul (yN_contA h n))
 
@@ -2401,13 +2404,13 @@ theorem baseN_contA (n : Nd) {S : Set (Plan Nd)} : ContinuousOn (fun z => baseN 
   continuousOn_const.mul (continuousOn_const.sup
     (continuousOn_const.sub (continuousOn_const.mul (cap_contA n))))
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem topN_contA (n : Nd) : ContinuousOn (fun z => topN V (hold ψ M) z n) (ZBox V MM ch) :=
   ((rnN_contA h n).add (topUpN_contA h n)).inf (continuousOn_const.mul (continuousOn_const.sup
     ((h.mreg.D_cont.comp (hold_contA n 0) fun _ _ => hold_posA h n _).sub
       (continuousOn_const.mul (cap_contA n)))))
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem iN_contA (n : Nd) : ContinuousOn (fun z => iN V (hold ψ M) z n) (ZBox V MM ch) := by
   unfold iN spN
   by_cases hi : Inner V n
@@ -2416,7 +2419,7 @@ theorem iN_contA (n : Nd) : ContinuousOn (fun z => iN V (hold ψ M) z n) (ZBox V
   · simp only [ite_eq_right hi]
     exact continuousOn_const
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem capOut_contA (n : Nd) : ContinuousOn (fun z => capOut V (hold ψ M) z n) (ZBox V MM ch) := by
   unfold capOut
   by_cases hi : Inner V n
@@ -2425,23 +2428,23 @@ theorem capOut_contA (n : Nd) : ContinuousOn (fun z => capOut V (hold ψ M) z n)
   · simp only [ite_eq_right hi]
     exact continuousOn_const
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem capI_contA (n : Nd) : ContinuousOn (fun z => capI V (hold ψ M) z n) (ZBox V MM ch) :=
   (((continuousOn_const.sub ((zcA n 2).mul continuousOn_const)).mul (yN_contA h n)).add
     ((rnN_contA h n).sub (iN_contA h n))).add (continuousOn_const.mul (kN_contA n))
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem wgN_contA (n : Nd) : ContinuousOn (fun z => wgN V (hold ψ M) z n) (ZBox V MM ch) :=
   (continuousOn_const.sub ((continuousOn_const.sub (zcA n 2)).mul continuousOn_const)).mul
     (yN_contA h n)
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 /-- The numbers move continuously with the whole plan. -/
 theorem nums_contA : ContinuousOn (fun z => nums V (hold ψ M) z) (ZBox V MM ch) :=
   (continuousOn_pi.mpr fun n => (capI_contA h n).div (kN_contA n) fun z _ => (kN_posA h z n).ne').prodMk
     (continuousOn_pi.mpr fun _ => continuousOn_pi.mpr fun n => continuousOn_const.mul (wgN_contA h n))
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem mpc_contA (k : Nd) : ContinuousOn (fun z => mpc V (hold ψ M) z k) (ZBox V MM ch) :=
   continuousOn_const.mul ((h.mreg.bs_cont.comp (kN_contA k) fun z _ => kN_posA h z k).mul
     ((cap_contA k).rpow_const fun _ hz => Or.inl (cap_posA h hz k).ne'))
@@ -2450,7 +2453,7 @@ variable {a : Plan Nd → I → Nd → ℝ}
   (ha : ∀ j n, ContinuousOn (fun z => a z j n) (ZBox V MM ch))
 include ha
 
-omit [Fintype Nd] h in
+omit [Fintype Nd] [DecidableEq Nd] h in
 theorem ain_contA (j : I) (n : Nd) : ContinuousOn (fun z =>
     ain (frame V fun j => crraUtility (V.σ j)) j (a z j) n) (ZBox V MM ch) := by
   show ContinuousOn (fun z => match V.tr.par n with
@@ -2460,12 +2463,12 @@ theorem ain_contA (j : I) (n : Nd) : ContinuousOn (fun z =>
   · exact continuousOn_const
   · exact ha j m
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem xN_contA (n : Nd) (j : I) :
     ContinuousOn (fun z => xN V (hold ψ M) z (a z) n j) (ZBox V MM ch) :=
   (ain_contA ha j n).div (kN_contA n) fun z _ => (kN_posA h z n).ne'
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem mInc_contA (k : Nd) (j : I) :
     ContinuousOn (fun z => mInc V (hold ψ M) z (a z) k j) (ZBox V MM ch) := by
   have hm := mpc_contA (MM := MM) h k
@@ -2478,7 +2481,7 @@ variable (hpos : ∀ z ∈ ZBox V MM ch, ∀ j n, 0 < cN (frame V fun j => crraU
   (nums V (hold ψ M) z).1 (nums V (hold ψ M) z).2 j (a z j) n)
 include hpos
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem mu_contA (j : I) (n : Nd) :
     ContinuousOn (fun z => mu V (hold ψ M) z (a z) j n) (ZBox V MM ch) := by
   have h1 : ContinuousOn (fun z => (nums V (hold ψ M) z).1 n) (ZBox V MM ch) :=
@@ -2488,7 +2491,7 @@ theorem mu_contA (j : I) (n : Nd) :
   exact continuousOn_const.mul ((((h1.mul (ain_contA ha j n)).add h2).sub (ha j n)).rpow_const
     fun z hz => Or.inl (hpos z hz j n).ne')
 
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem dSplit_contA (n : Nd) (j : I) :
     ContinuousOn (fun z => dSplit V (hold ψ M) z (a z) n j) (ZBox V MM ch) :=
   (mu_contA h ha hpos j n).mul (continuousOn_const.sub (xN_contA h ha n j))
@@ -2510,7 +2513,7 @@ end ContA
 section ExistsA
 
 variable {V : VTree Nd I κ J} {lbar M ch MM : ℝ} {ψ : Nd → ℝ}
-omit [Fintype Nd] in
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem zbox_eqA : ZBox V MM ch = Set.pi Set.univ fun n : Nd => Set.pi Set.univ
     fun i : Fin 4 => Set.Icc (![0, V.cl n, V.lo n, 0] i) (![MM, ch, V.hi n, 1] i) := by
   ext z
@@ -2675,6 +2678,7 @@ section RangeA
 
 variable {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
 
+omit [Fintype Nd] [DecidableEq Nd] in
 /-- The capital that the votes read is the capital of the general result. -/
 theorem read_eqA (h : VHypTA V lbar M ch ψ) {z : Plan Nd} {a : I → Nd → ℝ}
     (hc : ∀ n, z n 0 = ∑ j, a j n) (n : Nd) :
@@ -2721,7 +2725,7 @@ theorem ballot_range_fromA {V : VTree Nd I κ J} {lbar q m1 M ch m lo hi : ℝ} 
   have hhl := mul_le_mul_of_nonneg_right hhi b.lbar_nonneg
   have hll := mul_le_mul_of_nonneg_right (sub_le_sub_left hlo 1) b.lbar_nonneg
   have hη := Real.rpow_pos_of_pos (mul_pos hq hs) V.prod.g
-  obtain ⟨MM, hz⟩ := CompleteLoopVoteTreeChain.in_box h hv
+  obtain ⟨MM, hz⟩ := in_boxA h hv
   have hread := read_eqA h hv.clear
   have hψ : ∀ n, m * (1 - V.P.δ) ^ k ≤ m * (1 - V.P.δ) ^ row V.tr V.kap n := fun n =>
     mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hd.le hd1 (hrow n)) hm.le
@@ -2877,14 +2881,18 @@ theorem node_boundsA (h : VHypTA V lbar M ch ψ) (hm : 0 < m0) (hmK : m0 ≤ V.P
     rw [← hv.clear n]
     unfold gTop
     linarith
+  have hScons : ∀ n, 0 ≤ ∑ j, cons V z a j n :=
+    fun n => sum_nonneg fun i _ => (hcons i n).le
+  have hSclaim : ∀ n, 0 ≤ ∑ j, a j n :=
+    fun n => sum_nonneg fun i _ => hclaim i n
   have hcapCons : ∀ j n, cons V z a j n ≤ gTop V.toVData M := fun j n =>
     le_trans (single_le_sum (f := fun j => cons V z a j n)
       (fun i _ => (hcons i n).le) (mem_univ j))
-      (by linarith [hgoods n, sum_nonneg fun i _ => hclaim i n])
+      (by linarith [hgoods n, hSclaim n])
   have hcapClaim : ∀ j n, a j n ≤ gTop V.toVData M := fun j n =>
     le_trans (single_le_sum (f := fun j => a j n)
       (fun i _ => hclaim i n) (mem_univ j))
-      (by linarith [hgoods n, sum_nonneg fun i _ => (hcons i n).le])
+      (by linarith [hgoods n, hScons n])
   refine ⟨⟨(hk n).trans hK.1, hK.2⟩, ⟨(hcf n).trans (cap_memA h hz n).1, (cap_memA h hz n).2⟩,
     (hnum n).1, fun j => ⟨hinc j n, ?_⟩,
     fun j => ⟨fun hℓ => cons_floor_worker h hv hm hc j hℓ (hσ j) (hβ1 j)
@@ -2918,6 +2926,7 @@ theorem nodeBoundsA_floor_pos {V : VTree Nd I κ J} {m0 c M ch : ℝ} {j : I} {n
     (mul_pos (pow_pos (h.reg.β_pos j) _) (h.pr_pos n))
     (KbA_pos hg hβ1 V.keep.lq_pos hyLow)
 
+omit [Fintype Nd] [DecidableEq Nd] in
 /-- **NEGATIVE: no labour, no floor.** Dropping `0 < ℓ j` kills the
 consumption floor of `NodeBoundsA`: at `ℓ j = 0` the income floor
 `yLow` is zero, the pinned `KbA` is zero, and `cLowA` at `K = 0`
