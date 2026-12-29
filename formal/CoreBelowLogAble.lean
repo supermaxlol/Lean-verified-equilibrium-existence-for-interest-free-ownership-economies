@@ -3,7 +3,7 @@ Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Author: Shehzad Ahmed
 -/
-import CoreBelowLog
+import CoreBelowLogForever
 /-!
 # Curvature below log on a finite tree: a household that does not work
 
@@ -115,7 +115,7 @@ open DatedJointExistence EndogenousLoopClosure CompleteLoopProduction CompleteLo
 open CompleteLoopTreeRangeInfinite (ich ipar_ich ich_of_par crraE crraE_eq dat dat_succ)
 open CompleteLoopBorrowFloor CompleteLoopBorrowTree CompleteLoopBorrowForever
 open CoreMargins (Best wt)
-open CoreLateMeals CoreAnyCurvature CoreBelowLog
+open CoreLateMeals CoreAnyCurvature CoreBelowLog CoreBelowLogForever
 universe u
 variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
 variable {Nd : Type*} [Fintype Nd] [DecidableEq Nd]
@@ -493,21 +493,10 @@ theorem held_ableA [Nonempty I] {V : VTree Nd I κ J} {lbar M ch : ℝ}
         j (p N)) atTop
         (𝓝 (uN T (V.σ j) (nums V (hold ψ M) z).1
           (nums V (hold ψ M) z).2 j p0)) :=
-    fun j p p0 hp hpos => tendsto_finsetSum _ fun n _ => by
-      have hwithin : Tendsto (fun N => cN T
-            (nums (mix V (e (φ N)) (he _).1 (he _).2) (hold ψ M)
-              (w (φ N))).1
-            (nums (mix V (e (φ N)) (he _).1 (he _).2) (hold ψ M)
-              (w (φ N))).2 j (p N) n) atTop
-          (𝓝[Set.Ici 0] (cN T (nums V (hold ψ M) z).1
-            (nums V (hold ψ M) z).2 j p0 n)) :=
-        tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
-          (hcn j p p0 hp n)
-          ((hcn j p p0 hp n).eventually_const_lt (hpos n)).mono
-            fun N hN => Set.mem_Ici.mpr hN.le)
-      exact Tendsto.const_mul _
-        (((CoreBelowLog.continuousOn_Ici (hσ j)).continuousWithinAt
-          (Set.mem_Ici.mpr (hpos n).le)).tendsto.comp hwithin)
+    fun j p p0 hp hpos => tendsto_finsetSum _ fun n _ =>
+      Tendsto.const_mul _
+        (((CoreBelowLog.continuousOn_Ici (hσ j)).continuousAt
+          (Ici_mem_nhds (hpos n))).tendsto.comp (hcn j p p0 hp n))
   -- plans stay best, positive consumption by the uniform floor
   have hpos : ∀ j n, 0 < cN T (nums V (hold ψ M) z).1
       (nums V (hold ψ M) z).2 j (a j) n := fun j n => by
@@ -778,6 +767,290 @@ theorem witness_yearly_owner_half :
     by simp [ownerYearD, sigD, CompleteLoopVoteTreeWitness.yearD],
     fun _ => rfl⟩
 
+/-! ## Mixed curvature across log, and a household that does not work
+
+The sections below remove the two remaining restrictions of the
+finite result above and of `CoreBelowLogForever`: curvatures may
+sit on both sides of one, `0 < σ j`, `σ j ≠ 1`, and a household
+may not work. The one extra condition is patience for a household
+that does not work, `PatientOrWork`. Below log it is automatic
+(`patient_automatic_below`, from `CoreBelowLog.patient_automatic`);
+above log it can fail (`patient_fails_above_NEGATIVE`), and
+`CompleteLoopPatientOwner.patient_owner_NEGATIVE` is an economy
+with no equilibrium when it fails, so it is not dropped. -/
+
+/-- **Patience for a household that does not work.** Each household
+works, or is impatient enough that living off carried claims
+loses value: `β j * (1 - δ) ^ (1 - σ j) < 1`. -/
+def PatientOrWork (D : VData I κ J) : Prop :=
+  ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1
+
+/-- **Below log the patience condition is automatic (PROVED)**,
+for every household, working or not, by
+`CoreBelowLog.patient_automatic` applied by name. -/
+theorem patient_automatic_below {D : VData I κ J} {lbar : ℝ}
+    (b : VoteBaseA D lbar) (hσ : ∀ j, D.σ j < 1) :
+    PatientOrWork D :=
+  fun j => Or.inr (patient_automatic (hσ j) (b.reg.β_pos j)
+    (b.β_lt_one j) b.δ_pos b.δ_lt_one)
+
+/-- **NEGATIVE: above log patience can fail.** At `β = 9 / 10`,
+`δ = 1 / 2`, `σ = 2` the product is `9 / 5`, not below one, so
+`PatientOrWork` is a real condition above log. Compare
+`CompleteLoopPatientOwner.patient_owner_NEGATIVE`: there the
+failure kills every equilibrium with no last date. -/
+theorem patient_fails_above_NEGATIVE :
+    ¬ ∀ β δ σ : ℝ, 0 < β → β < 1 → 0 < δ → δ < 1 → 1 < σ →
+      β * (1 - δ) ^ (1 - σ) < 1 := by
+  intro hcon
+  have h := hcon (9 / 10) (1 / 2) 2 (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [show (1 : ℝ) - 2 = -1 by norm_num, Real.rpow_neg_one] at h
+  norm_num at h
+
+/-- The same tree economy with curvatures `s`. Only `σ` changes:
+prices, incomes, labour and the ballots do not see it. -/
+def sigV (V : VTree Nd I κ J) (s : I → ℝ) : VTree Nd I κ J :=
+  { V with σ := s }
+
+/-- Changing curvatures keeps `VHypTA`, at any curvature but log. -/
+theorem hypTA_sigV {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
+    (h : VHypTA V lbar M ch ψ) {s : I → ℝ}
+    (hs : ∀ j, 0 < s j ∧ s j ≠ 1) :
+    VHypTA (sigV V s) lbar M ch ψ :=
+  { h with
+    σ_pos := fun j => (hs j).1
+    σ_ne_one := fun j => (hs j).2 }
+
+/-- Above log, the parallel conditions give the old ones at the
+same tree with curvatures `s` above one. -/
+theorem hypT_sigV {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
+    (h : VHypTA V lbar M ch ψ) {s : I → ℝ} (hs : ∀ j, 1 < s j) :
+    VHypT (sigV V s) lbar M ch ψ where
+  reg := h.reg
+  mreg := h.mreg
+  x0_nonneg := h.x0_nonneg
+  x0_sum := h.x0_sum
+  work_nonneg := h.work_nonneg
+  work_sum := h.work_sum
+  σ_gt_one := hs
+  ℓ_nonneg := h.ℓ_nonneg
+  able := h.able
+  ℓ_sum := h.ℓ_sum
+  δ_nonneg := h.δ_nonneg
+  lam_nonneg := h.lam_nonneg
+  lam_le := h.lam_le
+  kap_open := h.kap_open
+  pr_pos := h.pr_pos
+  dc_nonneg := h.dc_nonneg
+  dc_lt_one := h.dc_lt_one
+  bc_pos := h.bc_pos
+  tlo_nonneg := h.tlo_nonneg
+  tlo_le := h.tlo_le
+  thi_le_one := h.thi_le_one
+  cap_ok := h.cap_ok
+  wage_ok := h.wage_ok
+  quota := h.quota
+  weights_cont := h.weights_cont
+  K0_le := h.K0_le
+  ψ_pos := h.ψ_pos
+  ψ_le := h.ψ_le
+  le_ch := h.le_ch
+  demand_ch := h.demand_ch
+  cl_pos := h.cl_pos
+  cl_le := h.cl_le
+  cl_demand := h.cl_demand
+  floor_rent := h.floor_rent
+
+/-- **One household's problem at mixed curvature (PROVED).** When
+everybody works, household `j` has a well posed problem at its
+own curvature, on whichever side of log it sits: below log by
+`house_hypA` and `clm_bestN_below` read at the constant curvature
+`σ j`, above log by `house_hyp` and `clm_bestN` read the same
+way. The household side of the frame reads only its own
+curvature, so the best claims, their continuity in the numbers
+and their feasibility transfer to `V` unchanged. -/
+theorem house_data_mixed {V : VTree Nd I κ J} {lbar M ch : ℝ}
+    {ψ : Nd → ℝ} (h : VHypTA V lbar M ch ψ)
+    (hℓ : ∀ j, 0 < V.ℓ j) (j : I) :
+    ∃ (E : TreeEcon Nd I) (δ Λ ybar : ℝ) (H : NHyp E δ Λ ybar),
+      0 < ybar ∧
+      (∀ i n, ybar ≤ V.lab i n * ((V.prod.ω - (1 - V.tlo) * lbar)
+        * V.prod.Y (cFl V n) (kFl V ψ n))) ∧
+      ∀ Rb Yb : ℝ, 0 ≤ Rb → 0 ≤ Yb →
+        (∀ p ∈ Num Nd I ybar Rb Yb,
+          BestN (frame V fun j => crraUtility (V.σ j)) (V.σ j)
+            p.1 p.2 j (clm H.u_cont p j) ∧
+          Feasible (atNum E p.1 p.2) 0 j (clm H.u_cont p j)) ∧
+        ∀ n, ContinuousOn (fun p => clm H.u_cont p j n)
+          (Num Nd I ybar Rb Yb) := by
+  by_cases hσj : V.σ j < 1
+  · obtain ⟨ybar, hy0, hy, H⟩ := house_hypA
+      (hypTA_sigV h (s := fun _ => V.σ j)
+        fun _ => ⟨h.σ_pos j, h.σ_ne_one j⟩)
+      (fun _ => hσj) hℓ
+    refine ⟨_, 0, 0, ybar, H, hy0, hy, fun Rb Yb hRb hYb =>
+      ⟨fun p hp => ⟨?_, clm_feas H hp hRb hYb j⟩,
+        fun n => clm_cont H hRb hYb j n⟩⟩
+    exact clm_bestN_below H (fun _ => h.σ_pos j) (fun _ => hσj)
+      (fun _ => rfl) h.kap_open hp hRb hYb j
+  · have hσj1 : 1 < V.σ j :=
+      lt_of_le_of_ne (le_of_not_lt hσj) (Ne.symm (h.σ_ne_one j))
+    obtain ⟨δ, Λ, ybar, hδ, hy, H⟩ := house_hyp
+      (h := hypT_sigV h (s := fun _ => V.σ j) fun _ => hσj1) hℓ
+    refine ⟨_, δ, Λ, ybar, H, H.ybar_pos, hy, fun Rb Yb hRb hYb =>
+      ⟨fun p hp => ⟨?_, clm_feas H hp hRb hYb j⟩,
+        fun n => clm_cont H hRb hYb j n⟩⟩
+    exact clm_bestN H hδ h.kap_open (fun _ => h.σ_pos j)
+      (fun _ => h.σ_ne_one j) (fun _ => rfl) hp hRb hYb j
+
+/-- **A vote equilibrium under the reading when every household
+works, at mixed curvature (PROVED).** The fixed point of
+`held_exists_workersA`, with the household side assembled one
+household at a time by `house_data_mixed`: each household's best
+claims are read at its own curvature, below or above log. The
+claims cap is `tot_bound` at one household's frame, whose
+feasible set is the same for every household. -/
+theorem held_exists_workers_mixed [Nonempty I]
+    {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
+    (h : VHypTA V lbar M ch ψ) (hℓ : ∀ j, 0 < V.ℓ j) {mm : ℝ}
+    (hmm : 0 < mm) (hm : ∀ n, mm ≤ kFl V ψ n) :
+    ∃ z a, z ∈ ZBox V (claimTop V mm M) ch ∧ VoteEq V (hold ψ M) z a ∧
+      Slopes V (hold ψ M) z a := by
+  classical
+  choose E δ Λ ybar H hy0 hy hdata using
+    fun j => house_data_mixed h hℓ j
+  have hRb := RbV_nonnegA h hmm
+  have hYb := YbV_nonnegA h
+  set MM := claimTop V mm M with hMM
+  have hnum : ∀ j, ∀ {z}, z ∈ ZBox V MM ch →
+      nums V (hold ψ M) z ∈ Num Nd I (ybar j) _ _ :=
+    fun j hz => nums_memA h hmm hm (hy j) hz
+  set a : Plan Nd → I → Nd → ℝ :=
+    fun z j => clm (H j).u_cont (nums V (hold ψ M) z) j with hadef
+  have ha : ∀ j n, ContinuousOn (fun z => a z j n) (ZBox V MM ch) :=
+    fun j n => ((hdata j _ _ hRb hYb).2 n).comp (nums_contA h)
+      fun z hz => hnum j hz
+  have hbest : ∀ z ∈ ZBox V MM ch, ∀ j,
+      BestN (frame V fun j => crraUtility (V.σ j)) (V.σ j)
+        (nums V (hold ψ M) z).1 (nums V (hold ψ M) z).2 j (a z j) :=
+    fun z hz j => ((hdata j _ _ hRb hYb).1 _ (hnum j hz)).1
+  have hpos : ∀ z ∈ ZBox V MM ch, ∀ j n,
+      0 < cN (frame V fun j => crraUtility (V.σ j))
+        (nums V (hold ψ M) z).1 (nums V (hold ψ M) z).2 j (a z j) n :=
+    fun z hz j => (hbest z hz j).2.1
+  have hx : ∀ z ∈ ZBox V MM ch, ∀ n j,
+      0 ≤ xN V (hold ψ M) z (a z) n j := fun z hz n j =>
+    xN_nonnegA h (hbest z hz) n j
+  have hwc : ∀ n j, ContinuousOn
+      (fun z => (V.rl n).weights (xN V (hold ψ M) z (a z) n) j)
+      (ZBox V MM ch) := fun n j =>
+    (V.keep.cont h.weights_cont n j).comp_continuousOn
+      (continuousOn_pi.mpr fun i => xN_contA h ha n i)
+  have hcl : ∀ lo hi : ℝ,
+      Continuous (CompleteLoopVoteBallot.clamp lo hi) := fun lo hi =>
+    continuous_const.max (continuous_const.min continuous_id)
+  have hstep : ∀ N n i,
+      ContinuousOn (fun z => step V (hold ψ M) a N z n i)
+        (ZBox V MM ch) := by
+    intro N n i
+    fin_cases i
+    · exact continuousOn_finsetSum _ fun j _ => ha j n
+    · exact capOut_contA h n
+    · exact (hcl _ _).comp_continuousOn ((zcA n 2).add
+        (continuousOn_finsetSum _ fun j _ =>
+          (hwc n j).mul ((CompleteLoopVoteBallot.sg_cont N).comp_continuousOn
+            (dSplit_contA h ha hpos n j))))
+    · exact (hcl _ _).comp_continuousOn ((zcA n 3).add
+        (continuousOn_finsetSum _ fun j _ =>
+          (hwc n j).mul ((CompleteLoopVoteBallot.sg_cont N).comp_continuousOn
+            (dInv_contA h ha hpos n j))))
+  have hsum_le : ∀ z ∈ ZBox V MM ch, ∀ n, ∑ j, a z j n ≤ MM := by
+    intro z hz n
+    obtain ⟨j0⟩ := ‹Nonempty I›
+    have hfeas : ∀ j, Feasible (atNum (E j0)
+        (nums V (hold ψ M) z).1 (nums V (hold ψ M) z).2) 0 j (a z j) :=
+      fun j => ((hdata j _ _ hRb hYb).1 _ (hnum j hz)).2
+    have hTH := num_hyp (H j0) (hnum j0 hz) hRb hYb
+    have hle : ∑ j, a z j n ≤ topM (E j0) (RbV V mm M) (YbV V M) :=
+      le_trans (sum_le_sum fun j _ => by
+        have h2 := (hfeas j n).2
+        unfold capA capOf at h2
+        exact le_trans h2 (min_le_right _ _))
+        (le_trans (tot_bound hTH (zero_box (H j0) (hnum j0 hz) hRb hYb)
+          hfeas n) (hTH.top n))
+    exact hle
+  have hmaps : ∀ N, ∀ z ∈ ZBox V MM ch,
+      step V (hold ψ M) a N z ∈ ZBox V MM ch := by
+    intro N z hz n
+    exact ⟨⟨sum_nonneg fun j _ => ((hbest z hz j).1 n).1,
+      hsum_le z hz n⟩, capOut_memA h hz n,
+      CompleteLoopVoteBallot.clamp_mem (V.keep.lo_le h.tlo_le n) _,
+      CompleteLoopVoteBallot.clamp_mem zero_le_one _⟩
+  have hcomp : IsCompact (ZBox V MM ch) := by
+    rw [zbox_eqA]
+    exact isCompact_univ_pi fun _ =>
+      isCompact_univ_pi fun _ => isCompact_Icc
+  have hconv : Convex ℝ (ZBox V MM ch) := by
+    rw [zbox_eqA]
+    exact convex_pi fun _ _ => convex_pi fun _ _ => convex_Icc _ _
+  have hMM0 : 0 ≤ MM := add_nonneg h.reg.K0_pos.le
+    (sum_nonneg fun n _ => Btop_nonneg hRb hYb h.reg.K0_pos.le _)
+  have hne : (ZBox V MM ch).Nonempty :=
+    ⟨fun n => ![0, V.cl n, V.lo n, 0], fun n =>
+      ⟨⟨le_rfl, hMM0⟩, ⟨le_rfl, h.cl_le n⟩,
+        ⟨le_rfl, V.keep.lo_le h.tlo_le n⟩, le_rfl, zero_le_one⟩⟩
+  have hfix : ∀ N, ∃ z ∈ ZBox V MM ch, step V (hold ψ M) a N z = z := by
+    intro N
+    obtain ⟨x, hx⟩ := FixedPointToolkit.brouwer_interface
+      (ZBox V MM ch) hconv hcomp hne
+      ⟨fun z => ⟨step V (hold ψ M) a N z, hmaps N z z.2⟩,
+        ((continuousOn_iff_continuous_domRestrict.mp
+          (continuousOn_pi.mpr fun n => continuousOn_pi.mpr fun i =>
+            hstep N n i))).subtype_mk _⟩
+    exact ⟨x, x.2, congrArg Subtype.val hx⟩
+  choose w hw hwf using hfix
+  obtain ⟨z, hz, φ, hφ, hlim⟩ := hcomp.tendsto_subseq hw
+  have lim : ∀ {f : Plan Nd → ℝ}, ContinuousOn f (ZBox V MM ch) →
+      Tendsto (fun n => f (w (φ n))) atTop (𝓝 (f z)) := fun hf =>
+    (hf z hz).tendsto.comp (tendsto_nhdsWithin_iff.mpr
+      ⟨hlim, Eventually.of_forall fun n => hw _⟩)
+  have pass : ∀ (n : Nd) (i : Fin 4) {f : Plan Nd → ℝ},
+      ContinuousOn f (ZBox V MM ch) →
+      (∀ N, w N n i = f (w N)) → z n i = f z := fun n i f hf he =>
+    tendsto_nhds_unique (lim (zcA n i))
+      ((lim hf).congr fun N => (he (φ N)).symm)
+  have e0 : ∀ n, z n 0 = ∑ j, a z j n := fun n =>
+    pass n 0 (continuousOn_finsetSum _ fun j _ => ha j n) fun N =>
+      (congrFun (congrFun (hwf N) n) 0).symm
+  have e1 : ∀ n, z n 1 = capOut V (hold ψ M) z n := fun n =>
+    pass n 1 (capOut_contA h n) fun N =>
+      (congrFun (congrFun (hwf N) n) 1).symm
+  have hsp := fun n G => slopes_limit (N := φ) hφ.tendsto_atTop
+    (V.rl n) (V.keep.quota h.quota n) (V.keep.lo_le h.tlo_le n)
+    (lim (zcA n 2)) (hz n).2.2.1
+    (x := fun N => xN V (hold ψ M) (w (φ N)) (a (w (φ N))) n)
+    (fun N j => hx _ (hw _) n j) (hx z hz n) (fun j => lim (hwc n j))
+    (d := fun N j => dSplit V (hold ψ M) (w (φ N)) (a (w (φ N))) n j)
+    (d0 := dSplit V (hold ψ M) z (a z) n)
+    (fun j => lim (dSplit_contA h ha hpos n j))
+    (Eventually.of_forall fun N =>
+      (congrFun (congrFun (hwf (φ N)) n) 2).symm) (G := G)
+  have hin := fun n G => slopes_limit (N := φ) hφ.tendsto_atTop
+    (V.rl n) (V.keep.quota h.quota n) zero_le_one
+    (lim (zcA n 3)) (hz n).2.2.2
+    (x := fun N => xN V (hold ψ M) (w (φ N)) (a (w (φ N))) n)
+    (fun N j => hx _ (hw _) n j) (hx z hz n) (fun j => lim (hwc n j))
+    (d := fun N j => dInv V (hold ψ M) (w (φ N)) (a (w (φ N))) n j)
+    (d0 := dInv V (hold ψ M) z (a z) n)
+    (fun j => lim (dInv_contA h ha hpos n j))
+    (Eventually.of_forall fun N =>
+      (congrFun (congrFun (hwf (φ N)) n) 3).symm) (G := G)
+  have hs : Slopes V (hold ψ M) z (a z) :=
+    ⟨fun n G hG => (hsp n G hG).1, fun n G hG => (hsp n G hG).2,
+      fun n G hG => (hin n G hG).1, fun n G hG => (hin n G hG).2⟩
+  exact ⟨z, a z, hz, voteEq_of_slopesA h hz (hbest z hz) e0 e1 hs, hs⟩
+
 end CoreBelowLogAble
 
 #print axioms CoreBelowLogAble.lowAble_pos
@@ -790,3 +1063,9 @@ end CoreBelowLogAble
 #print axioms CoreBelowLogAble.bands_sigA_able
 #print axioms CoreBelowLogAble.bandsA_able_of_voteBaseA
 #print axioms CoreBelowLogAble.witness_yearly_owner_half
+#print axioms CoreBelowLogAble.patient_automatic_below
+#print axioms CoreBelowLogAble.patient_fails_above_NEGATIVE
+#print axioms CoreBelowLogAble.hypTA_sigV
+#print axioms CoreBelowLogAble.hypT_sigV
+#print axioms CoreBelowLogAble.house_data_mixed
+#print axioms CoreBelowLogAble.held_exists_workers_mixed
