@@ -3941,6 +3941,7 @@ theorem slopesAny_of_limit {zT : ∀ T, Plan (Hist S T)} {aT : ∀ T, I → Hist
     obtain ⟨e1, -⟩ := hcut n q hq'; refine Eq.trans (hhere q (cutN (φ q) n hq'.le) hq' 3) ?_; rw [e1] at hd; exact (hT (φ q)).2.2.1.invest_down _ G hd fun i hi => by
       rw [← hcutI n q hq]; exact hgain i hi
 
+omit [Nonempty S] in
 /-- **Best plans pass to the limit at mixed curvature
 with log allowed (PROVED).** Three branches: below log by
 `best_below_any`, at log by `best_log_of_limit` paid by
