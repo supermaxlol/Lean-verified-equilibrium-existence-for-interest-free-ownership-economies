@@ -456,8 +456,10 @@ theorem flatA_continuous (hσ : σ < 1) : Continuous (flatA σ) :=
   (continuousOn_Ici hσ).comp_continuous (continuous_id.max continuous_const)
     fun c => le_max_right c 0
 
-theorem flatA_mono (hσ : σ < 1) : Monotone (flatA σ) :=
-  fun _ _ h => monoOn hσ (le_max_right _ 0) (le_max_right _ 0) (max_le_max h le_rfl)
+theorem flatA_mono (hσ : σ < 1) : Monotone (flatA σ) := by
+  intro x y h
+  exact monoOn hσ (show max x 0 ∈ Set.Ici 0 from le_max_right x 0)
+    (show max y 0 ∈ Set.Ici 0 from le_max_right y 0) (max_le_max h le_rfl)
 
 theorem flatA_sconc (hσ0 : 0 < σ) (hσ : σ < 1) :
     StrictConcaveOn ℝ (Set.Ici 0) (flatA σ) := by
@@ -491,7 +493,7 @@ Paid by Inada marginal utility through `corner_support`; `K`
 itself is paid in the tree, not here. -/
 noncomputable def cLowA (σ w K : ℝ) : ℝ := (w / (2 ^ σ * K)) ^ (1 / σ)
 
-theorem cLowA_pos (hσ : 0 < σ) {w K : ℝ} (hw : 0 < w) (hK : 0 < K) :
+theorem cLowA_pos (_hσ : 0 < σ) {w K : ℝ} (hw : 0 < w) (hK : 0 < K) :
     0 < cLowA σ w K :=
   Real.rpow_pos_of_pos (div_pos hw (mul_pos (Real.rpow_pos_of_pos two_pos σ) hK)) _
 
@@ -502,11 +504,6 @@ theorem cLow_fails_below_log_NEGATIVE :
     cLow (1 / 2) (1 / 2) 1 0 (1 / 4) < cLow (1 / 2) (1 / 2) 1 0 (1 / 16) := by
   unfold cLow
   norm_num
-  rw [show ((1 : ℝ) / 2 - 1) = -1 / 2 by norm_num]
-  rw [show (1 : ℝ) / (-1 / 2) = -2 by norm_num]
-  rw [Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 1 / 2 * (1 / 4)),
-    Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 1 / 2 * (1 / 16))]
-  norm_num [Real.rpow_natCast]
 
 section Positivity
 
@@ -542,7 +539,7 @@ theorem best_posA (hσ0 : 0 < σ) (hσ : σ < 1) (hπ : 0 < π n) {K : ℝ}
   obtain ⟨ε, hbig, hε1, hε⟩ :=
     (((tendsto_rpow_neg_nhdsGT_zero (by linarith : -σ < 0)).eventually
       (eventually_gt_atTop ((1 - σ) * K / π n))).and
-      ((Iio_mem_nhdsWithin_Ioi (by norm_num : (0 : ℝ) < 1)).and
+      ((nhdsWithin_le_nhds (Iio_mem_nhds (by norm_num : (0 : ℝ) < 1))).and
         self_mem_nhdsWithin)).exists
   obtain ⟨d, hd0, hdn, hloss⟩ := hpert ε hε hε1.le
   have hgain : π n * crraUtility σ (d n) ≤ π n * crraUtility σ (c n) + K * ε := by
@@ -603,8 +600,10 @@ theorem best_floorA (hσ0 : 0 < σ) (hσ : σ < 1) (hπ : 0 < π n) {K : ℝ} (h
       _ = K * c n := by rw [hAE, hBD]; ring
   have hkey : π n / (2 ^ σ * K) ≤ c n ^ σ := by
     rw [div_le_iff₀ (mul_pos h2σ hK)]
-    refine le_of_mul_le_mul_right ?_
-      (mul_pos (Real.rpow_pos_of_pos two_pos _) (Real.rpow_pos_of_pos hcn _))
+    refine le_of_mul_le_mul_right (a := π n) (b := c n ^ σ * (2 ^ σ * K))
+      (c := 2 ^ (-σ) * c n ^ (1 - σ)) ?_
+      (mul_pos (Real.rpow_pos_of_pos two_pos (-σ))
+        (Real.rpow_pos_of_pos hcn (1 - σ)))
     rw [hprod]
     exact hle
   unfold cLowA
@@ -805,9 +804,9 @@ theorem edges_sigA {D : VData I κ J} {lbar a0 w0 η ζ m M : ℝ} (b : BaseA D 
     ∃ m', 0 < m' ∧ m' ≤ m ∧ ∀ s : I → ℝ, (∀ j, 0 < s j ∧ s j ≤ D.σ j) →
       FamEdges (full (sigD D s)) a0 w0 η ζ m' M := by
   have hd : 0 < 1 - D.P.δ := by linarith [b.δ_lt_one]
-  have h1 : ∀ᶠ k in Filter.𝓝[>] (0 : ℝ),
+  have h1 : ∀ᶠ k in 𝓝[>] (0 : ℝ),
       ∀ j, 1 ≤ D.P.β j * (a0 * (η * D.prod.top k) / k + (1 - D.P.δ)) := by
-    refine Filter.eventually_all.2 fun j => ?_
+    refine eventually_all.2 fun j => ?_
     have hβ := b.reg.β_pos j
     filter_upwards [b.top.zero.eventually_ge_atTop (1 / (D.P.β j * (a0 * η)))] with k hk
     rw [div_le_iff₀ (mul_pos hβ (mul_pos ha hη))] at hk
@@ -815,7 +814,7 @@ theorem edges_sigA {D : VData I κ J} {lbar a0 w0 η ζ m M : ℝ} (b : BaseA D 
         = D.prod.top k / k * (D.P.β j * (a0 * η)) := by ring
     rw [mul_add, this]
     linarith [mul_pos hβ hd]
-  obtain ⟨ε, hε, hsub⟩ := Filter.mem_nhdsGT_iff_exists_Ioo_subset.1 h1
+  obtain ⟨ε, hε, hsub⟩ := mem_nhdsGT_iff_exists_Ioo_subset.1 h1
   have hε0 : (0 : ℝ) < ε := hε
   have hm' : 0 < min m (ε / 2) := lt_min e.m_pos (half_pos hε0)
   refine ⟨min m (ε / 2), hm', min_le_left _ _, fun s hs => ?_⟩
@@ -910,6 +909,7 @@ zero. The `floor` field of `NHyp` is `Or.inl rfl`; no flattening
 above log, no `exists_low`, no upper bound on utility is used.
 Per-household flat levels are `flatA (V.σ j)`, value
 `-1 / (1 - V.σ j)` at zero. -/
+omit [DecidableEq Nd] in
 theorem house_hypA {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
     (h : VHypTA V lbar M ch ψ) (hσ : ∀ j, V.σ j < 1) (hℓ : ∀ j, 0 < V.ℓ j) :
     ∃ ybar : ℝ, 0 < ybar ∧
@@ -966,6 +966,7 @@ it consumes at least zero everywhere. Composed from
 Converting consumption at least zero into the positive
 consumption `BestN` asks for is OPEN: it is `best_posA` with the
 perturbation rival paid in the tree. -/
+omit [DecidableEq Nd] in
 theorem exists_bestA_flat {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
     (h : VHypTA V lbar M ch ψ) (hσ : ∀ j, V.σ j < 1) (hℓ : ∀ j, 0 < V.ℓ j)
     {r : Nd → ℝ} {y : I → Nd → ℝ} {Rb Yb : ℝ} (hRb : 0 ≤ Rb) (hYb : 0 ≤ Yb)
@@ -1103,9 +1104,7 @@ theorem witness_round2 :
     norm_num [crraUtility]
   · unfold cLowA
     norm_num
-    rw [show (1 : ℝ) / (2 : ℝ) ^ ((1 : ℝ) / 2) = ((2 : ℝ) ^ ((1 : ℝ) / 2))⁻¹ by
-      rw [one_div]]
-    rw [← Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2),
+    rw [← Real.rpow_natCast ((2 : ℝ) ^ ((1 : ℝ) / 2)) 2,
       ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
     norm_num
 
