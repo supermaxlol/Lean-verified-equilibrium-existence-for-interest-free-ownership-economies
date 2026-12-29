@@ -2355,7 +2355,7 @@ theorem dsum_abs_log_tendsto (h : InfOK W lbar k)
           div_nonneg (by linarith) hr0.le
         linarith) t
     have he : 1 + (1 - r) / r = r⁻¹ := by field_simp; ring
-    rw [he, ← inv_pow] at hbern
+    rw [he, inv_pow] at hbern
     have h2 : (t : ℝ) * ((1 - r) / r) ≤ (r ^ t)⁻¹ := by linarith
     have h3 : (t : ℝ) * r ^ t * ((1 - r) / r) ≤ 1 := by
       have h4 := mul_le_mul_of_nonneg_right h2 (pow_pos hr0 t).le
@@ -2392,12 +2392,12 @@ theorem dsum_abs_log_tendsto (h : InfOK W lbar k)
         rw [Real.log_mul hc0.ne' (pow_ne_zero t hq.ne'),
           Real.log_pow]
         refine le_trans (abs_add_le _ _) ?_
-        rw [abs_mul, abs_natCast]
+        rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg t)]
       have hβt : β ^ t * (A + t * B) ≤ C3 * β2 ^ t := by
         have eβ : β = r * β2 := by rw [hrdef]; field_simp
         have hA1 : β ^ t * A ≤ β2 ^ t * A :=
           mul_le_mul_of_nonneg_right
-            (pow_le_pow_left hβ0.le hβ2.le t) (abs_nonneg _)
+            (pow_le_pow_left₀ hβ0.le hβ2.le t) (abs_nonneg _)
         have hB1 : β ^ t * (t * B) ≤ β2 ^ t * (B / (1 - r)) := by
           have e1 : β ^ t * (t * B)
               = β2 ^ t * ((t * r ^ t) * B) := by
@@ -2423,7 +2423,7 @@ theorem dsum_abs_log_tendsto (h : InfOK W lbar k)
         _ = C3 * β2 ^ t * W.pr n := by ring
     · have e : dat t (fun n => C3 * β2 ^ t * W.pr n)
           = C3 * β2 ^ t * dat t W.pr := by
-        unfold dat; rw [mul_sum]; rfl
+        unfold dat; rw [mul_sum]
       rw [e, CompleteLoopTreeRangeInfinite.dat_p (chance_of h) t,
         mul_one]
   rw [CompleteLoopTreeRangeInfinite.dsum_eq]
@@ -2438,13 +2438,13 @@ theorem dsum_abs_log_tendsto (h : InfOK W lbar k)
         mul_le_mul_of_nonneg_left hgeo hC30
     _ = C3 / (1 - β2) := by ring
 
+omit [DecidableEq S] [Nonempty S] in
 /-- **A safe plan at mixed curvature with log allowed
 (PROVED).** `safe_plan_mixed` at `VoteBaseAny`, with the log
 summability `Qlog` added by `dsum_abs_log_tendsto`: the
 discounted absolute log of the floor adds up, for a worker at a
 constant floor and for an owner at a geometric floor. The
 exponent sum is kept for above log. -/
-omit [DecidableEq S] [Nonempty S] in
 theorem safe_plan_any (hb : VoteBaseAny W.toVData lbar) (h : InfOK W lbar k) (c : ℝ) {j : I} {yl : ℝ}
     (hyl : 0 < W.ℓ j → 0 < yl) (hyl0 : 0 ≤ yl)
     (hj : 0 < W.ℓ j ∨ W.P.β j * (1 - W.P.δ) ^ (1 - W.σ j) < 1) :
@@ -2472,7 +2472,11 @@ theorem safe_plan_any (hb : VoteBaseAny W.toVData lbar) (h : InfOK W lbar k) (c 
       rw [← dsum_cmul]
       exact dsum_congr fun n _ => mul_comm _ _
     · refine hQlog.congr fun N => ?_
-      exact dsum_congr fun n _ => by simp
+      exact dsum_congr fun n _ => by
+        show W.P.β j ^ (itree S).rank n * W.pr n
+            * |Real.log (yl * 1 ^ (itree S).rank n)|
+          = W.P.β j ^ (itree S).rank n * W.pr n * |Real.log yl|
+        rw [one_pow, mul_one]
   · have hx0 : 0 < W.x0 j * W.P.K0 := mul_pos ((hb.able j).resolve_left hl) hb.reg.K0_pos
     obtain ⟨q, ⟨hq0, hq1⟩, hqb⟩ : ∃ q, (0 < q ∧ q < 1 - W.P.δ) ∧
         W.P.β j * q ^ (1 - W.σ j) < 1 := by
@@ -2526,11 +2530,6 @@ theorem safe_plan_any (hb : VoteBaseAny W.toVData lbar) (h : InfOK W lbar k) (c 
       ring
 
 
-/-- **Returns are at least what is left after depreciation
-(PROVED)**, at mixed curvature: `return_ge` with `VHypTA` and
-the `A` lemmas. This is what the safe rival is paid by on a
-cut. -/
-
 /-- **Returns are at least what is left after depreciation,
 log allowed (PROVED).** `return_ge_mixed` at `VHypTAny` and
 `VoteEqAny`. -/
@@ -2549,6 +2548,7 @@ theorem return_ge_any {Nd' : Type*} [Fintype Nd'] [DecidableEq Nd']
   unfold capI iN
   linarith
 
+omit [DecidableEq S] [Nonempty S] in
 /-- **The standing conditions on the whole tree, log allowed
 (PROVED).** `full_hypA` with `σ_ne_one` dropped. -/
 theorem full_hypAny (h : InfOK W lbar k) (hyp : ∀ T, VHypTAny (W.cut T cT) lbar M ch (fun _ => m0)) :
@@ -2568,6 +2568,7 @@ theorem full_hypAny (h : InfOK W lbar k) (hyp : ∀ T, VHypTAny (W.cut T cT) lba
     cl_le := fun _ => h0.cl_le r0, cl_demand := fun _ => h0.cl_demand r0
     floor_rent := fun n C K hC hC' hK hK' => (hyp n.1).floor_rent ⟨⟨n.1, Nat.lt_succ_self _⟩, n.2⟩ C K (by rw [← cFl_loc]; exact hC) hC' (by rw [← kFl_loc]; exact hK) hK' }
 
+omit [Fintype S] [DecidableEq S] [Nonempty S] in
 /-- **The standing conditions at curvature two on the whole
 tree, from log allowed (PROVED).** `hypT_two` at `VHypTAny`. -/
 theorem hypT_two_any_full (hfull : VHypTAny (W.full cT) lbar M ch (fun _ => m0)) :
@@ -2578,6 +2579,7 @@ theorem hypT_two_any_full (hfull : VHypTAny (W.full cT) lbar M ch (fun _ => m0))
   hfull.thi_le_one, cap_ok := hfull.cap_ok, wage_ok := hfull.wage_ok, quota := hfull.quota, weights_cont := hfull.weights_cont, K0_le := hfull.K0_le, ψ_pos := hfull.ψ_pos, ψ_le :=
   hfull.ψ_le, le_ch := hfull.le_ch, demand_ch := hfull.demand_ch, cl_pos := hfull.cl_pos, cl_le := hfull.cl_le, cl_demand := hfull.cl_demand, floor_rent := hfull.floor_rent }
 
+omit [Nonempty S] in
 /-- **Best plans pass to the limit below log, log allowed
 elsewhere (PROVED).** `best_below_of_limit_mixed` at
 `VoteBaseAny`, `VHypTAny` and `VoteEqAny`; on a cut the best
@@ -3011,7 +3013,7 @@ theorem best_log_of_limit (h : InfOK W lbar k)
   obtain ⟨Qlog, hQlogj⟩ := hQlog j
   set θ : ℝ := min (1 / 2) (ε * (1 - β) / 16) with hθdef
   have hθ0 : 0 < θ := lt_min (by norm_num)
-    (by positivity)
+    (div_pos (mul_pos hε (by linarith)) (by norm_num))
   have hθ1 : θ ≤ 1 / 2 := min_le_left _ _
   have hθerr : |Real.log (1 - θ)| / (1 - β) ≤ ε / 8 := by
     have hlog : |Real.log (1 - θ)| ≤ 2 * θ := by
@@ -3250,8 +3252,8 @@ theorem best_log_of_limit (h : InfOK W lbar k)
       have hσT : (W.cut T cT).σ j = 1 := hσj
       rw [hσT, uNAny_one_eq, uNAny_one_eq] at h1
       rw [← sum_trunc, ← sum_trunc]
-      refine h1.trans_eq ?_
-      exact sum_congr rfl fun m _ => by rw [ext_emb]
+      simp only [ext_emb]
+      exact h1
     rw [dsum_split (by omega : Mm ≤ T + 1),
       dsum_split (by omega : Mm ≤ T + 1)] at hbestT
     have hheadAeq : dsum Mm (ext T (fun m =>
@@ -3355,16 +3357,15 @@ theorem best_log_of_limit (h : InfOK W lbar k)
         rw [h2]
         refine h1.trans_eq ?_
         rw [pow_zero]
-        ring
       have hlogθ : Real.log (1 - θ) ≤ 0 :=
         Real.log_nonpos (by linarith) (by linarith)
       have hsplit : dsum Mm (fun n => Fb q n + π n * Real.log (1 - θ))
           = dsum Mm (Fb q) + Real.log (1 - θ) * dsum Mm π := by
         unfold dsum
-        rw [Finset.sum_add_distrib, Finset.mul_sum]
-        exact congrArg _ (sum_congr rfl fun t _ => by
-          rw [Finset.sum_add_distrib, Finset.mul_sum]
-          exact congrArg _ (sum_congr rfl fun hh _ => by ring))
+        rw [Finset.mul_sum]
+        exact sum_congr rfl fun t _ => by
+          rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+          exact sum_congr rfl fun hh _ => by ring
       have hle : dsum Mm (fun n => Fb q n + π n * Real.log (1 - θ))
           ≤ dsum Mm (ext T (fun m =>
             (frame (W.cut T cT) fun j => uAny ((W.cut T cT).σ j)).π j m
@@ -3450,14 +3451,12 @@ theorem best_log_of_limit (h : InfOK W lbar k)
             (fun n => π n * (Real.log θ - |Real.log (low j n)|))
           = Real.log θ * dIco Mm (T + 1) π
             - dIco Mm (T + 1) (fun n =>
-                (houseA W cT).π j n * |Real.log (low j n)|) := by
+                π n * |Real.log (low j n)|) := by
         unfold dIco
-        rw [Finset.mul_sum, Finset.sum_sub_distrib]
-        refine congrArg₂ _ (sum_congr rfl fun t _ => ?_)
-          (sum_congr rfl fun t _ => ?_)
-        · rw [Finset.mul_sum]
+        rw [Finset.mul_sum]
+        exact sum_congr rfl fun t _ => by
+          rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
           exact sum_congr rfl fun hh _ => by ring
-        · exact sum_congr rfl fun hh _ => by ring
       rw [hsplit] at hle
       have hlogθ : Real.log θ ≤ 0 :=
         Real.log_nonpos hθ0.le (by linarith)
@@ -3472,7 +3471,11 @@ theorem best_log_of_limit (h : InfOK W lbar k)
           (mul_pos (pow_pos hβ0 _) (h.pr_pos n)).le (abs_nonneg _))
           hQlogj (by omega)
       have h3 : |Real.log θ| = -Real.log θ := abs_of_nonpos hlogθ
-      linarith [hle, h1, h2, h3.le]
+      have h2' : dIco Mm (T + 1) (fun n =>
+            π n * |Real.log (low j n)|)
+          ≤ Qlog - dsum Mm (fun n =>
+            (houseA W cT).π j n * |Real.log (low j n)|) := h2
+      linarith [hle, h1, h2', h3.le]
     have htailA : dIco Mm (T + 1) (ext T (fun m =>
           (frame (W.cut T cT) fun j => uAny ((W.cut T cT).σ j)).π j m
             * Real.log (cN (frame (W.cut T cT)
@@ -4216,7 +4219,7 @@ theorem witness_mixed_log_owner :
   have hbA : VoteBaseA mixedOwnerYearD (1 / 50) :=
     { VoteBaseA.of_voteBase CompleteLoopVoteTreeWitness.yearD_base with
       σ_pos := fun j => by
-        fin_cases j <;> simp [mixedOwnerYearD, sigD]
+        fin_cases j <;> simp [mixedOwnerYearD]
       σ_ne_one := fun j => by
         fin_cases j <;> norm_num [mixedOwnerYearD, sigD]
       ℓ_nonneg := fun j => by
