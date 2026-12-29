@@ -919,7 +919,7 @@ theorem house_data_mixed {V : VTree Nd I κ J} {lbar M ch : ℝ}
     (hℓ : ∀ j, 0 < V.ℓ j) (j : I) :
     ∃ (E : TreeEcon Nd I) (δ Λ ybar : ℝ) (H : NHyp E δ Λ ybar),
       E.tr = V.tr ∧ E.K0 = V.P.K0 ∧
-      (∀ i, E.F0 i = V.x0 i * V.P.K0) ∧ E.dep = V.P.δ ∧
+      (∀ i, E.F0 i = V.x0 i * V.P.K0) ∧ E.dep = V.P.δ ∧ E.κ = V.kap ∧
       0 < ybar ∧
       (∀ i n, ybar ≤ V.lab i n * ((V.prod.ω - (1 - V.tlo) * lbar)
         * V.prod.Y (cFl V n) (kFl V ψ n))) ∧
@@ -935,7 +935,7 @@ theorem house_data_mixed {V : VTree Nd I κ J} {lbar M ch : ℝ}
       (hypTA_sigV h (s := fun _ => V.σ j)
         fun _ => ⟨h.σ_pos j, h.σ_ne_one j⟩)
       (fun _ => hσj) hℓ
-    refine ⟨_, 0, 0, ybar, H, rfl, rfl, fun _ => rfl, rfl, hy0, hy,
+    refine ⟨_, 0, 0, ybar, H, rfl, rfl, fun _ => rfl, rfl, rfl, hy0, hy,
       fun Rb Yb hRb hYb =>
       ⟨fun p hp => ⟨?_, clm_feas H hp hRb hYb j⟩,
         fun n => clm_cont H hRb hYb j n⟩⟩
@@ -945,7 +945,7 @@ theorem house_data_mixed {V : VTree Nd I κ J} {lbar M ch : ℝ}
       lt_of_le_of_ne (le_of_not_gt hσj) (Ne.symm (h.σ_ne_one j))
     obtain ⟨δ, Λ, ybar, hδ, hy, H⟩ := house_hyp
       (h := hypT_sigV h (s := fun _ => V.σ j) fun _ => hσj1) hℓ
-    refine ⟨_, δ, Λ, ybar, H, rfl, rfl, fun _ => rfl, rfl,
+    refine ⟨_, δ, Λ, ybar, H, rfl, rfl, fun _ => rfl, rfl, rfl,
       H.ybar_pos, hy, fun Rb Yb hRb hYb =>
       ⟨fun p hp => ⟨?_, clm_feas H hp hRb hYb j⟩,
         fun n => clm_cont H hRb hYb j n⟩⟩
@@ -966,7 +966,7 @@ theorem held_exists_workers_mixed [Nonempty I]
     ∃ z a, z ∈ ZBox V (claimTop V mm M) ch ∧ VoteEq V (hold ψ M) z a ∧
       Slopes V (hold ψ M) z a := by
   classical
-  choose E δ Λ ybar H hEtr hEK0 hEF0 hEdep hy0 hy hdata using
+  choose E δ Λ ybar H hEtr hEK0 hEF0 hEdep hEκ hy0 hy hdata using
     fun j => house_data_mixed h hℓ j
   have hRb := RbV_nonnegA h hmm
   have hYb := YbV_nonnegA h
@@ -1021,8 +1021,9 @@ theorem held_exists_workers_mixed [Nonempty I]
       fun j n => by
         have h2 := ((hdata j _ _ hRb hYb).1 _ (hnum j hz)).2 n
         refine ⟨h2.1, le_trans h2.2 ?_⟩
-        unfold capA capOf ain
-        rw [hEtr j, hEtr j0, hEF0 j, hEF0 j0, hEdep j, hEdep j0]
+        unfold capA capOf Vof ain atNum
+        simp only [hEtr j, hEtr j0, hEF0 j, hEF0 j0, hEdep j,
+          hEdep j0, hEκ j, hEκ j0]
     have hTH := num_hyp (H j0) (hnum j0 hz) hRb hYb
     have hle : ∑ j, a z j n ≤ topM (E j0) (RbV V mm M) (YbV V M) :=
       le_trans (sum_le_sum fun j _ => by
@@ -1032,6 +1033,7 @@ theorem held_exists_workers_mixed [Nonempty I]
         (le_trans (tot_bound hTH (zero_box (H j0) (hnum j0 hz) hRb hYb)
           hfeas n) (hTH.top n))
     refine hle.trans_eq ?_
+    rw [hMM]
     unfold topM claimTop
     rw [hEK0 j0, hEtr j0]
   have hmaps : ∀ N, ∀ z ∈ ZBox V MM ch,
@@ -1347,7 +1349,7 @@ theorem mix_floor_mixed [Nonempty I] {V : VTree Nd I κ J}
       · rw [ite_eq_right hmn, add_zero]
         have h1 := mul_le_mul_of_nonneg_left
           (crra_le_inv hσj1 (hb.2.1 m)) (hπ m).le
-        rwa [mul_div_assoc] at h1
+        rwa [mul_one_div] at h1
     unfold uN
     refine le_trans (sum_le_sum hterm) (le_of_eq ?_)
     rw [sum_add_distrib, Finset.sum_ite_eq' Finset.univ n
@@ -1374,6 +1376,7 @@ theorem mix_floor_mixed [Nonempty I] {V : VTree Nd I κ J}
       ≤ 1 + (1 - V.σ j) * L := by
     unfold crraUtility at hU
     rw [le_div_iff_of_neg (by linarith : (1 : ℝ) - V.σ j < 0)] at hU
+    rw [mul_comm] at hU
     linarith
   have hmax : ((max (1 + (1 - V.σ j) * L + 1) 1)
       ^ (1 / (1 - V.σ j))) ^ (1 - V.σ j)
@@ -1654,7 +1657,8 @@ structure NodeBoundsM (V : VTree Nd I κ J) (lbar m0 M c ch : ℝ)
 mixed curvature (PROVED).** The proof of `node_boundsA`, with
 the consumption floor read only for a working household below
 log, where `cons_floor_worker` pays it. -/
-theorem node_boundsM (h : VHypTA V lbar M ch ψ) (hm : 0 < m0) (hmK : m0 ≤ V.P.K0)
+theorem node_boundsM {V : VTree Nd I κ J} {lbar m0 M c ch : ℝ}
+    {ψ : Nd → ℝ} (h : VHypTA V lbar M ch ψ) (hm : 0 < m0) (hmK : m0 ≤ V.P.K0)
     (hψ : ∀ n, m0 ≤ ψ n) (hc : 0 < c) (hcT : c ≤ capTot V.P) (hcl : ∀ n, c ≤ V.cl n)
     (hβ1 : ∀ j, V.P.β j < 1)
     (hsum : ∀ n, (∃ k, V.tr.par k = some n) →
@@ -2126,7 +2130,7 @@ theorem best_below_of_limit_mixed (h : InfOK W lbar k)
     have hheadA : Tendsto (fun q => dsum Mm (Fa q)) atTop (𝓝 (dsum Mm (fun n => π n * crraUtility σ (cN (houseA W cT) (W.r cT z) (W.y cT z) j (a j) n)))) := by
       unfold dsum; refine tendsto_finsetSum _ fun t _ => tendsto_finsetSum _ fun hh _ => ?_
       exact tendsto_const_nhds.mul (((continuousOn_Ici hσ1).continuousAt (Ici_mem_nhds (hpos j ⟨t, hh⟩))).tendsto.comp (hcaTend ⟨t, hh⟩))
-    refine le_of_tendsto_of_tendsto hheadB (hheadA.add (tendsto_const_nhds (a := C * β ^ Mm / (1 - β) + ε / 2))) ?_
+    refine le_of_tendsto_of_tendsto hheadB (hheadA.add (tendsto_const_nhds (x := C * β ^ Mm / (1 - β) + ε / 2))) ?_
     have hevM : ∀ᶠ q in atTop, Mm < φ q := eventually_atTop.2 ⟨Mm + 1, fun q hq => lt_of_lt_of_le (show Mm < q by omega) (hφ.id_le q)⟩
     have hposHead : ∀ᶠ q in atTop, ∀ n : IHist S, n.1 < Mm → 0 < ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).1 n * ain (houseA W cT) j b n
           + ext (φ q) ((nums (W.cut (φ q) cT) plain (zT (φ q))).2 j) n - b n := by
@@ -2158,7 +2162,7 @@ theorem best_below_of_limit_mixed (h : InfOK W lbar k)
       · rw [ain_stop rfl (show (emb T m).1 ≤ Mm from hm.le), show stopAt Mm b (emb T m) = b (emb T m) from ite_eq_left hm]
         have h1 := hqpos (emb T m) hm; rw [ext_emb, ext_emb] at h1; exact h1.le
       · rw [show stopAt Mm b (emb T m) = 0 from ite_eq_right hm, sub_zero]
-        have hy : W.lq * yLow W.toVData lbar m0 c j ≤ (nums (W.cut T cT) plain (zT T)).2 j m := ((hT T).2.2.2 m).income j |>.1
+        have hy : W.lq * yLow W.toVData lbar m0 c j ≤ (nums (W.cut T cT) plain (zT T)).2 j m := (((hT T).2.2.2 m).income j).1
         have hr0 : 0 ≤ (nums (W.cut T cT) plain (zT T)).1 m := ((hT T).2.2.2 m).returns.1
         have hain0 : 0 ≤ ain (houseA W cT) j (stopAt Mm b) (emb T m) := ain_nonneg rfl hF (fun n => (hstop n).1) _
         linarith [hyl0 j, mul_nonneg hr0 hain0]
@@ -2434,7 +2438,9 @@ theorem limitM_from [Nonempty I] (h : InfOK W lbar k)
             + (nums (W.cut T cT) plain (zT T)).2 j n - pl j (emb T n)) ∧
         ∀ j, ∃ Q, Tendsto (fun N => dsum N fun n =>
           (houseA W cT).π j n * low j n ^ (1 - W.σ j)) atTop (𝓝 Q) := by
-  obtain ⟨hb, hσ, h1, h2, h3, h4, h5, h6, hV⟩ := B; have hT := fun T => hV (Hist S T) (W.cut T cT) rfl rfl (cut_ok h T cT) (root_sum h T cT); have hyp := fun T => (hT T).1
+  obtain ⟨hb, hσ, h1, h2, h3, h4, h5, h6, hV⟩ := B; have hT := fun T => @hV (Hist S T) _ _ ⟨⟨⟨0, Nat.succ_pos T⟩, Fin.elim0⟩⟩
+      (W.cut T cT) rfl rfl (cut_ok h T cT) (root_sum h T cT)
+  have hyp := fun T => (hT T).1
   choose zT aT hv hs hbd using fun T => (hT T).2.1
   have hnb := fun T => (hT T).2.2 (zT T) (aT T) (hv T) (hbd T); set lo := W.zlo m0 cT; set hi := W.zhi M ch; have hmM : m0 ≤ M := h2.trans h3
   have hcch : cT ≤ ch := (hyp 0).cl_le ⟨⟨0, Nat.succ_pos 0⟩, Fin.elim0⟩; have hlohi : ∀ n i, lo n i ≤ hi n i := by
@@ -2837,7 +2843,7 @@ theorem bestM_of_limit [Nonempty I] (h : InfOK W lbar k)
       (yT := fun T => (nums (W.cut T cT) plain (zT T)).2)
       (aT := fun T => aT T j)
       (fun T m => ((hT T).2.2.2 m).returns.1)
-      (fun T m => (hyl0 j).trans ((hT T).2.2.2 m).income j |>.1)
+      (fun T m => (hyl0 j).trans (((hT T).2.2.2 m).income j).1)
       (fun T => (hT T).2.1.best j)
       hrTend (fun m => hyTend j m) (fun m => ha j m)
       (hpl j) (hl0 j) (fun T m => hlowR j T m) hQj
@@ -3013,9 +3019,9 @@ theorem witness_mixed_owner :
   have hb : VoteBaseA mixedOwnerYearD (1 / 50) :=
     { VoteBaseA.of_voteBase CompleteLoopVoteTreeWitness.yearD_base with
       σ_pos := fun j => by
-        fin_cases j <;> simp [mixedOwnerYearD, sigD] <;> norm_num
+        fin_cases j <;> simp [mixedOwnerYearD, sigD]
       σ_ne_one := fun j => by
-        fin_cases j <;> simp [mixedOwnerYearD, sigD] <;> norm_num
+        fin_cases j <;> simp [mixedOwnerYearD, sigD]
       ℓ_nonneg := fun j => by
         fin_cases j <;> simp [mixedOwnerYearD]
       ℓ_sum := by simp [mixedOwnerYearD, Fin.sum_univ_two]
