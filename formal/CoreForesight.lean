@@ -1770,9 +1770,9 @@ theorem step_fails_at_rise_NEGATIVE (S : Steady W lbar k lam Kb e) (hlam : 0 < l
   have h1 := (le_max_left _ _).trans h
   linarith
 
-/-- **For a sunset sequence, `hstep` is one inequality at one step (PROVED).** Along any positive capital sequence `Ka` that does not fall at the steps considered, with the split `τ'` before `T` and `τ` from `T` on and `τ' ≤ τ`, the step bound at every rising step is equivalent to the single slack inequality at the sunset step `t + 1 = T`: the wage jump `(τ - τ') * lam * top (Ka T)` paid by the rise in the return on all capital at the old split `τ'`. Every other step does not rise and is `step_of_not_rise`. So in `foresight_below_two_date` and `heads_two_date` the hypothesis `hstep` is exactly this one payment, neither more nor less; whether an outcome above the higher rest always makes it is **OPEN**, and `step_fails_at_rise_NEGATIVE` shows the accounts alone do not make it. -/
+/-- **For a sunset sequence, `hstep` is one inequality at one step (PROVED).** Along any positive capital sequence `Ka` that does not fall at the steps considered, with the split `τ'` before `T` and `τ` from `T` on, the step bound at every rising step is equivalent to the single slack inequality at the sunset step `t + 1 = T`: the wage jump `(τ - τ') * lam * top (Ka T)` paid by the rise in the return on all capital at the old split `τ'`. Every other step does not rise and is `step_of_not_rise`. So in `foresight_below_two_date` and `heads_two_date` the hypothesis `hstep` is exactly this one payment, neither more nor less; whether an outcome above the higher rest always makes it is **OPEN**, and `step_fails_at_rise_NEGATIVE` shows the accounts alone do not make it. -/
 theorem sunset_step_iff (S : Steady W lbar k lam Kb e) {τ τ' : ℝ} {T : ℕ} {Ka : ℕ → ℝ}
-    (hτ : τ ∈ Set.Icc W.tlo W.thi) (hτ' : τ' ∈ Set.Icc W.tlo W.thi) (hττ : τ' ≤ τ)
+    (hτ : τ ∈ Set.Icc W.tlo W.thi) (hτ' : τ' ∈ Set.Icc W.tlo W.thi)
     (hKa : ∀ t, 0 < Ka t) :
     (∀ t, Ka t ≤ Ka (t + 1) →
       max (payAt W lam (if t + 1 < T then τ' else τ) (Ka (t + 1))
