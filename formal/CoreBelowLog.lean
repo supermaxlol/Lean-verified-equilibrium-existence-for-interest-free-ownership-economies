@@ -1054,6 +1054,7 @@ noncomputable def KbA (V : VTree Nd I κ J) (lbar m0 c M : ℝ) (j : I) : ℝ :=
 
 /-- The pinned bound is positive for a working household at a
 positive goods cap and patience below one. -/
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem KbA_pos {V : VTree Nd I κ J} {lbar m0 c M : ℝ} {j : I}
     (hg : 0 < gTop V.toVData M) (hβ : V.P.β j < 1) (hlq : 0 < V.lq)
     (hy : 0 < yLow V.toVData lbar m0 c j) :
@@ -1234,6 +1235,7 @@ theorem crra_chord (hσ0 : 0 < σ) (hσ : σ < 1) {x z ε : ℝ} (hx : 0 ≤ x)
 
 /-- Consumption of a mixed plan is the mix of consumptions, composed
 from `CompleteLoopVoteTreeHouse.cN_mix`. -/
+omit [Fintype Nd] in
 theorem cN_mix_eq (ε : ℝ) (n : Nd) :
     cN E r y j (fun m => a m + ε * (b m - a m)) n
       = (1 - ε) * cN E r y j a n + ε * cN E r y j b n := by
@@ -1306,7 +1308,7 @@ theorem best_pos_of_safe (hσ0 : 0 < σ) (hσ : σ < 1) (hπ : ∀ n, 0 < E.π j
     filter_upwards [nhdsWithin_le_nhds
       (Iio_mem_nhds (show (0 : ℝ) < 1 by norm_num))] with x hx
     exact hx
-  obtain ⟨ε, hεσ, hε1, hε⟩ :=
+  obtain ⟨ε, ⟨hεσ, hε1⟩, hε⟩ :=
     (((hlim.eventually (Iio_mem_nhds hT)).and hε1ev).and
       self_mem_nhdsWithin).exists
   have hεσ2 : ε ^ σ ≤ 1 / 2 := (hεσ.trans_le (min_le_left _ _)).le
@@ -1402,6 +1404,7 @@ variable {Nd I : Type*} [Fintype Nd] [Fintype I] {E : TreeEcon Nd I}
   {r : Nd → ℝ} {y : I → Nd → ℝ} {j : I} {a : Nd → ℝ}
 
 /-- Claims brought into a node under the zero plan are never negative. -/
+omit [Fintype Nd] [Fintype I] in
 theorem ain_zero_nonneg (hF : 0 ≤ E.F0 j) (n : Nd) :
     0 ≤ ain E j (0 : Nd → ℝ) n := by
   unfold ain
@@ -1427,7 +1430,8 @@ theorem cN_zero_ge (hF : 0 ≤ E.F0 j) {ybar : ℝ} (hr : 0 ≤ r n)
 
 /-- A feasible plan keeps the limits, with no positivity needed:
 at a closed node the cap is at most the undepreciated claims. -/
-theorem limits_of_feasible (hκ : ∀ n, E.κ n = 0 ∨ E.κ n = 1)
+omit [Fintype Nd] [Fintype I] in
+theorem limits_of_feasible (_hκ : ∀ n, E.κ n = 0 ∨ E.κ n = 1)
     (h : Feasible (atNum E r y) 0 j a) : Limits E j a :=
   fun n => ⟨(h n).1, fun hk => by
     have h2 := (h n).2
@@ -1441,6 +1445,7 @@ theorem limits_of_feasible (hκ : ∀ n, E.κ n = 0 ∨ E.κ n = 1)
 
 /-- A plan inside the limits consuming at least zero is feasible,
 with no positivity needed. -/
+omit [Fintype Nd] [Fintype I] in
 theorem feasible_of_limits_nonneg (hκ : ∀ n, E.κ n = 0 ∨ E.κ n = 1)
     (hb : Limits E j a) (hc : ∀ n, 0 ≤ cN E r y j a n) :
     Feasible (atNum E r y) 0 j a :=
@@ -1462,6 +1467,7 @@ theorem feasible_of_limits_nonneg (hκ : ∀ n, E.κ n = 0 ∨ E.κ n = 1)
 /-- With flat level at zero, the value in fractions is the true
 expected utility at every plan consuming at least zero, because
 `flatA` is utility itself there. -/
+omit [Fintype I] in
 theorem valA_flatA_eq_uN {τ : I → ℝ} (hu : E.u j = flatA (τ j))
     (hc : ∀ n, 0 ≤ cN E r y j a n) :
     valA (atNum E r y) 0 j a = uN E (τ j) r y j a := by
@@ -1494,7 +1500,7 @@ theorem clm_bestN_below {τ : I → ℝ} {ybar Rb Yb : ℝ}
       (∀ n, 0 ≤ cN E r y j d n) →
       uN E (τ j) r y j d ≤ uN E (τ j) r y j (clm H.u_cont (r, y) j) := by
     intro d hd hdc
-    have h1 := clm_best H j (feasible_of_limits_nonneg hκ hd hdc)
+    have h1 := clm_best (p := (r, y)) H j (feasible_of_limits_nonneg hκ hd hdc)
     rw [valA_flatA_eq_uN (hu j) hdc, valA_flatA_eq_uN (hu j) hc] at h1
     exact h1
   have hpos : ∀ n, 0 < cN E r y j (clm H.u_cont (r, y) j) n :=
@@ -1518,6 +1524,7 @@ best for true utility inside `Limits` and consumes a positive amount
 at every node: the `best` field shape of `VoteEq`, at given numbers.
 Composed from `house_hypA` and `clm_bestN_below`. The held
 equilibrium that produces the numbers is not proved here. -/
+omit [DecidableEq Nd] in
 theorem exists_bestN_below {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
     (h : VHypTA V lbar M ch ψ) (hσ : ∀ j, V.σ j < 1) (hℓ : ∀ j, 0 < V.ℓ j)
     {r : Nd → ℝ} {y : I → Nd → ℝ} {Rb Yb : ℝ} (hRb : 0 ≤ Rb) (hYb : 0 ≤ Yb)
@@ -1561,7 +1568,7 @@ theorem best_floor_of_safe (hσ0 : 0 < σ) (hσ : σ < 1)
     cLowA σ (E.π j n0) (cap ^ (1 - σ) / (2 ^ σ * (1 - β) * low))
       ≤ cN E r y j a n0 := by
   have hca : ∀ n, 0 < cN E r y j a n := hBest.2.1
-  have hfo := first_order hσ0 hσ.ne' hπ hBest hb
+  have hfo := first_order hσ0 hσ.ne hπ hBest hb
   have hdir : ∀ n, dir E r j a b n = cN E r y j b n - cN E r y j a n :=
     fun n => by unfold dir cN; ring
   have h1 : (∑ n, E.π j n * (cN E r y j a n ^ (-σ) * cN E r y j b n))
@@ -1592,7 +1599,6 @@ theorem best_floor_of_safe (hσ0 : 0 < σ) (hσ : σ < 1)
       mul_le_mul_of_nonneg_right hsum (Real.rpow_nonneg hcap0.le _)
     have h6 : (1 / (1 - β)) * cap ^ (1 - σ) = cap ^ (1 - σ) / (1 - β) := by
       field_simp
-      ring
     linarith [h4, h5, h6.le]
   have hsingle : E.π j n0 * (cN E r y j a n0 ^ (-σ) * cN E r y j b n0)
       ≤ ∑ n, E.π j n * (cN E r y j a n ^ (-σ) * cN E r y j b n) :=
@@ -1635,7 +1641,6 @@ theorem best_floor_of_safe (hσ0 : 0 < σ) (hσ : σ < 1)
     have he2 : cap ^ (1 - σ) / (1 - β) * ((1 - β) * x ^ σ)
         = x ^ σ * cap ^ (1 - σ) := by
       field_simp
-      ring
     rw [he1, he2] at h8
     exact h8
   have hkey3 : E.π j n0 / (2 ^ σ * (cap ^ (1 - σ) / (2 ^ σ * (1 - β) * low)))
@@ -1644,7 +1649,6 @@ theorem best_floor_of_safe (hσ0 : 0 < σ) (hσ : σ < 1)
     have he : x ^ σ * (2 ^ σ * (cap ^ (1 - σ) / (2 ^ σ * (1 - β) * low)))
         = (x ^ σ * cap ^ (1 - σ)) / ((1 - β) * low) := by
       field_simp
-      ring
     rw [he, le_div_iff₀ (mul_pos (sub_pos.mpr hβ) hlow0)]
     linarith [hkey2]
   unfold cLowA
@@ -1730,7 +1734,7 @@ pinned floor at the first date. -/
 theorem witness_round3 :
     0 < cN lone (fun _ => 0) (fun _ _ => 1) () (0 : Fin 2 → ℝ) 0
       ∧ cLowA (1 / 2) (lone.π () 0)
-          ((1 : ℝ) ^ (1 - 1 / 2) / (2 ^ (1 / 2 : ℝ) * (1 - 1 / 2) * 1))
+          ((1 : ℝ) ^ ((1 : ℝ) - 1 / 2) / (2 ^ (1 / 2 : ℝ) * (1 - 1 / 2) * 1))
         ≤ cN lone (fun _ => 0) (fun _ _ => 1) () (0 : Fin 2 → ℝ) 0 := by
   have hcN : ∀ (d : Fin 2 → ℝ) (n : Fin 2),
       cN lone (fun _ => 0) (fun _ _ => 1) () d n = 1 - d n := by
@@ -1755,7 +1759,7 @@ theorem witness_round3 :
       (monoOn (σ := (1 / 2 : ℝ)) (by norm_num) (by
         have h1 := hdc n
         rw [hcN] at h1
-        exact h1) zero_le_one (by linarith [(hd n).1])) (hπ n).le
+        exact h1) (Set.mem_Ici.mpr zero_le_one) (by linarith [(hd n).1])) (hπ n).le
   have hpos : ∀ n, 0 < cN lone (fun _ => 0) (fun _ _ => 1) ()
       (0 : Fin 2 → ℝ) n :=
     fun n => best_pos_of_safe (by norm_num) (by norm_num) hπ hlim
