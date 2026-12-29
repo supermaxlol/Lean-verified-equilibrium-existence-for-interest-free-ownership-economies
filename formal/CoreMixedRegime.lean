@@ -97,11 +97,40 @@ drawdown of two stocks against fixed per-date drains, and composing with them he
 would be decoration, not proof. No viability-kernel (`VInf`) result is used or
 claimed.
 
+## The partner chooses (PARTIAL, product/projection)
+
+The second half derives the cutoff instead of assuming it. The partner supplies
+`q` a date at offered price `p`, margin `(p - k) * q` over its unit cost `k`, or
+cuts off for outside option `alt` a date from alternative buyers; ties go to
+supply. Supply is a best response exactly when `k + alt / q ≤ p`
+(`supplyEq_iff_price`), and the minimum deterring bill is `k * q + alt` a date,
+paid to the partner out of reserves. The partner is not the foreign creditor:
+`F` goes to third-party creditors, the partner is paid only for input supplied,
+and debt stock `Dx` is unconnected to service flow `F` in this file. Supply
+lowers the stockpile drain by `q` and raises the reserve drain by `p * q`, so
+deterrence is a window: `extViable_iff` (equilibrium plus every length survived
+under supply, exactly), `deterrence_window_indefinite` (some price deters
+forever exactly when the minimum bill fits the reserve surplus) and
+`deterrence_finite_iff` (some price deters `L` dates with cover and no default
+exactly when reserves carry `L` minimum bills plus the critical reserve).
+Witness: `q = 6`, `k = 1/4`, `alt = 3/2`, minimum price `1/2`, bill 3 a date;
+in `witness26` deterrence with no default is exact at `L = 2`
+(`2 * 5 + 16 = 26`) and impossible at `L = 3`. NEGATIVEs: reserves 25 supply in
+equilibrium and default at date 2; `alt = 4` makes cutoff the unique best
+response and the stockpile exits at date 6 with no default through date 5; no
+price deters indefinitely in `witness26`. This extended viability is a product
+of partner equilibrium and the two stocks only. It is not coupled to the
+household loop kernel `Kern (loopSys ...)` or `CanLast` in
+`CoreStartsThatLast`, and `VInf` is a vote-economy structure, not a viability
+kernel. Joint household-and-partner equilibrium is OPEN.
+
 ## Limits
 
 - PARTIAL, finite and exact: everything above is about a cutoff of stated length
-  `L` with the primitives held fixed. The partner's decision to cut off, its
-  motive, and any partner equilibrium are OPEN. The cutoff is assumed, not derived.
+  `L` with the primitives held fixed. The partner's payoff primitives `q`, `k`
+  and `alt` are given, not derived; its equilibrium action is derived from
+  them. Where `alt` comes from, partner capacity to supply `q`, and any
+  strategic or political gain beyond `alt` are OPEN/NOWHERE.
 - The rate rule `e = M / (R + κ0)` is assumed. A general endogenous exchange rate,
   with prices responding to the cutoff, substitution expanding as the input price
   rises, or exports responding to depreciation, is OPEN. Here `sbar`, `xbar`, `o`
@@ -114,8 +143,17 @@ claimed.
   not which households bear the draw. Coupling to household viability is OPEN.
 - NOWHERE in this file: how the initial stockpile and reserves were accumulated and
   who paid for that, the opportunity cost of holding reserves instead of investing
-  them, the partner's motive, and price responses. Those costs are real and are not
-  counted here, so cover in this file is cheaper than cover in the economy.
+  them, who pays domestic substitution suppliers and third-market export
+  producers (the caps `sbar` and `xbar` are quantities attained exactly, not
+  payments; no levy receiver or payer is in the equations), the domestic
+  willingness to pay for the floor against reserves, reserve freezing by a
+  custodian (not modelled; reserves here are spendable), the link between debt
+  stock `Dx` and service `F`, and price responses beyond the offered partner
+  price. Those costs are real and are not counted here, so cover in this file
+  is cheaper than cover in the economy.
+- `survives` is stock nonnegativity at every date up to `L`, used as the proxy
+  for the output floor being held. It does not by itself prove households eat,
+  claims are paid, or output is produced; that household coupling is OPEN.
 - The output floor `y` is held or it is not. Partial output loss, rationing of the
   essential input across uses, and substitution above the cap at higher cost are
   not modelled.
@@ -492,6 +530,430 @@ theorem witness_not_indefinite_NEGATIVE :
   rw [indefinite_iff (by norm_num [witness]) (by norm_num [witness])]
   norm_num [witness, drainH, drainR, need]
 
+/-! ## The partner chooses: supply at a price, or cutoff
+
+The cutoff above was assumed. Here the partner is a strategic agent with two
+actions. It can supply `q` units of the essential input a date at price `p` a
+unit, paid in foreign exchange out of reserves, or it can cut the domestic
+economy off and take its outside option instead. The partner is not the
+foreign creditor: debt service `F` is paid to third-party creditors, the
+partner is paid only for input it actually supplies, and the debt stock `Dx`
+in the default section is a separate primitive from the service flow `F`.
+Nothing in this file connects `Dx` to `F`, and the accounts state required
+payments: when the rate defaults, the shortfall part of the required payment
+is exactly what the creditor does not receive.
+
+Partner payoff primitives, given before any witness: supplying earns the
+margin `(p - k) * q` a date, where `k` is the partner's unit cost paid to its
+own input suppliers and `p * q` is received from the domestic economy.
+Cutting off earns `alt` a date, received from alternative buyers outside this
+economy. Supply is a best response when the margin covers the outside option,
+cutoff is a best response when it does not, and ties go to supply. The
+equilibrium action is derived from these payoffs, not assumed.
+
+Supplying changes both drains. The stockpile drain falls by `q`, because
+partner input replaces stockpile draw unit for unit. The reserve drain rises
+by the bill `p * q`, because the partner is paid in foreign exchange. That is
+the whole coupling, and it cuts both ways: a price high enough to keep the
+partner supplying is a price that drains reserves faster, possibly into the
+default region. Deterring the cutoff is therefore a window, not a direction.
+
+This is a product/projection coupling, labelled PARTIAL. The extended
+viability below is the product of a partner-equilibrium component and the
+two-stock component above. It is not coupled to the household loop: the exact
+object not coupled here is `CoreStartsThatLast`'s kernel
+`Kern (loopSys ...)` and its `CanLast` characterisation, and `VInf` is a
+vote-economy structure, not a viability kernel. There is no map in this file
+from cutoff stocks to household claims and capacity, the household production
+and choice objects carry no imported-input or foreign-exchange term to attach
+the partner bill to, and importing that cone into this file would add
+hundreds of modules. A joint household-and-partner equilibrium is OPEN. -/
+
+/-- Partner primitives, all given. `q` is the input quantity supplied a date
+under supply, `p` the price a unit the domestic economy offers, `k` the
+partner's unit cost paid to its own suppliers, and `alt` the outside-option
+receipt a date from alternative buyers under cutoff. The partner is distinct
+from the third-party foreign creditors who receive `F`. -/
+structure Partner where
+  q : ℝ
+  p : ℝ
+  k : ℝ
+  alt : ℝ
+
+/-- Partner margin a date under supply: receipt `p * q` from the domestic
+economy less cost `k * q` paid to the partner's own input suppliers. -/
+def supplyPayoff (π : Partner) : ℝ := (π.p - π.k) * π.q
+
+/-- Partner receipt a date under cutoff, paid by alternative buyers. -/
+def cutoffPayoff (π : Partner) : ℝ := π.alt
+
+/-- Supply is a best response: the margin covers the outside option. Ties go
+to supply. -/
+def SupplyEq (π : Partner) : Prop := cutoffPayoff π ≤ supplyPayoff π
+
+/-- Cutoff is a best response: the outside option covers the supply margin. -/
+def CutoffEq (π : Partner) : Prop := supplyPayoff π ≤ cutoffPayoff π
+
+/-- The cutoff primitives under partner supply: substitution is joined by
+partner input `q`, and the foreign-exchange bill rises by the partner payment
+`p * q`, received by the partner and by nobody else. Debt service `F` still
+goes to third-party creditors. -/
+def supplied (c : Cutoff) (π : Partner) : Cutoff :=
+  { c with sbar := c.sbar + π.q, o := c.o + π.p * π.q }
+
+/-- Supply moves the two drains in opposite directions: stockpile drain down
+by the quantity supplied, reserve drain up by the bill. -/
+theorem supplied_drains (c : Cutoff) (π : Partner) :
+    drainH (supplied c π) = drainH c - π.q ∧
+      drainR (supplied c π) = drainR c + π.p * π.q := by
+  unfold supplied drainH drainR need
+  constructor <;> ring
+
+/-- **Partner threshold, exact.** For a positive supply quantity, supply is a
+best response if and only if the offered price covers unit cost plus the
+outside option spread over the quantity: `k + alt / q ≤ p`. Below that price
+cutoff is the strict best response. -/
+theorem supplyEq_iff_price {π : Partner} (hq : 0 < π.q) :
+    SupplyEq π ↔ π.k + π.alt / π.q ≤ π.p := by
+  unfold SupplyEq cutoffPayoff supplyPayoff
+  constructor
+  · intro h
+    have h1 : π.alt / π.q ≤ π.p - π.k := (div_le_iff₀ hq).mpr h
+    linarith
+  · intro h
+    have h1 : π.alt / π.q ≤ π.p - π.k := by linarith
+    exact (div_le_iff₀ hq).mp h1
+
+/-- The minimum deterring price: at `p = k + alt / q` the partner is exactly
+indifferent and, ties going to supply, supplies. The bill at that price is
+`k * q + alt`: cost reimbursement plus the outside option, paid to the
+partner out of reserves. -/
+theorem min_price_bill {π : Partner} (hq : 0 < π.q) :
+    SupplyEq { π with p := π.k + π.alt / π.q } ∧
+      (π.k + π.alt / π.q) * π.q = π.k * π.q + π.alt := by
+  constructor
+  · exact (supplyEq_iff_price (π := { π with p := π.k + π.alt / π.q }) hq).mpr le_rfl
+  · field_simp
+    ring
+
+/-- If the outside option strictly beats the supply margin, cutoff is the
+unique best response: supply is not an equilibrium action. -/
+theorem cutoff_unique_of_alt_gt {π : Partner}
+    (h : supplyPayoff π < cutoffPayoff π) :
+    CutoffEq π ∧ ¬SupplyEq π := by
+  unfold CutoffEq SupplyEq at *
+  constructor <;> linarith
+
+/-! ### The supplied accounts: every receiver named -/
+
+/-- Under supply over `L` dates, the input need is paid by domestic
+substitution suppliers, by partner input, and by the stockpile draw. -/
+theorem supplied_input_account (c : Cutoff) (π : Partner) (L : ℕ) :
+    L * need c =
+      L * c.sbar + L * π.q + (c.H0 - stockAt (supplied c π) L) := by
+  have hstock : stockAt (supplied c π) L = c.H0 - L * (drainH c - π.q) := by
+    unfold stockAt
+    rw [(supplied_drains c π).1]
+  rw [hstock]
+  unfold drainH
+  ring
+
+/-- Under supply over `L` dates, required foreign-exchange payments go to
+three distinct receivers: third-party creditors `L * F`, essential-import
+suppliers `L * o`, and the partner `L * (p * q)`. They are paid by
+third-market export buyers and the reserve draw. Required is not received
+when the rate defaults: the shortfall is the unpaid part. -/
+theorem supplied_fx_account (c : Cutoff) (π : Partner) (L : ℕ) :
+    L * c.F + L * c.o + L * (π.p * π.q) =
+      L * c.xbar + (c.R0 - reserveAt (supplied c π) L) := by
+  have hres : reserveAt (supplied c π) L =
+      c.R0 - L * (drainR c + π.p * π.q) := by
+    unfold reserveAt
+    rw [(supplied_drains c π).2]
+  rw [hres]
+  unfold drainR
+  ring
+
+/-- The partner's receipt splits exactly: cost `k * q` a date to its own input
+suppliers, margin to the partner. The margin is the only part that can cover
+the outside option. -/
+theorem partner_receipt_account (π : Partner) (L : ℕ) :
+    L * (π.p * π.q) = L * (π.k * π.q) + L * supplyPayoff π := by
+  unfold supplyPayoff
+  ring
+
+/-! ### Extended viability: partner equilibrium times the two stocks -/
+
+/-- **Extended viability (PARTIAL, product/projection).** The partner supplies
+in equilibrium and the two stocks survive every finite length under supply.
+The household component is not in this product: no `CanLast` or kernel
+membership is claimed, and joint household-and-partner equilibrium is OPEN. -/
+def ExtViable (c : Cutoff) (π : Partner) : Prop :=
+  SupplyEq π ∧ ∀ L, survives (supplied c π) L
+
+/-- **Extended viability, exact.** With nonnegative initial stocks, extended
+viability holds if and only if supply is a best response, partner quantity
+covers the stockpile drain, and third-market exports cover debt service,
+essential imports and the partner bill together. This is `indefinite_iff`
+composed with the supplied drains, not a restatement of either part alone:
+the equilibrium condition and the two drain conditions constrain the same
+price in opposite directions. -/
+theorem extViable_iff {c : Cutoff} {π : Partner}
+    (hH : 0 ≤ c.H0) (hR : 0 ≤ c.R0) :
+    ExtViable c π ↔
+      SupplyEq π ∧ drainH c ≤ π.q ∧ drainR c + π.p * π.q ≤ 0 := by
+  unfold ExtViable
+  rw [indefinite_iff hH hR]
+  obtain ⟨hH', hR'⟩ := supplied_drains c π
+  rw [hH', hR']
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    exact ⟨h1, by linarith, h3⟩
+  · rintro ⟨h1, h2, h3⟩
+    exact ⟨h1, by linarith, h3⟩
+
+/-- Finite supplied cover, exact: `cover_iff` at the supplied drains. -/
+theorem supplied_cover_iff {c : Cutoff} {π : Partner}
+    (hH : 0 ≤ c.H0) (hR : 0 ≤ c.R0) (L : ℕ) :
+    survives (supplied c π) L ↔
+      L * (drainH c - π.q) ≤ c.H0 ∧ L * (drainR c + π.p * π.q) ≤ c.R0 := by
+  rw [cover_iff hH hR]
+  obtain ⟨hH', hR'⟩ := supplied_drains c π
+  rw [hH', hR']
+
+/-- **The indefinite deterrence window, exact.** Suppose partner quantity
+covers the stockpile drain, cost and outside option are nonnegative, and
+quantity is positive. Some nonnegative price makes the partner supply in
+equilibrium with both stocks viable for every length if and only if the
+minimum bill `k * q + alt` fits inside the reserve surplus `-drainR c`, that
+is, exports cover debt service, essential imports, partner cost and the
+partner's outside option together. Any higher price only drains reserves
+faster, so the minimum deterring price is the cheapest viable one. -/
+theorem deterrence_window_indefinite {c : Cutoff} {π : Partner}
+    (hH : 0 ≤ c.H0) (hR : 0 ≤ c.R0) (hq : 0 < π.q)
+    (hk : 0 ≤ π.k) (halt : 0 ≤ π.alt) (hcov : drainH c ≤ π.q) :
+    (∃ p, 0 ≤ p ∧ ExtViable c { π with p := p }) ↔
+      π.k * π.q + π.alt + drainR c ≤ 0 := by
+  constructor
+  · rintro ⟨p, -, hEq, -⟩
+    rw [extViable_iff hH hR] at hEq
+    obtain ⟨hsup, -, hres⟩ := hEq
+    unfold SupplyEq cutoffPayoff supplyPayoff at hsup
+    dsimp only [] at hsup hres
+    have hexp : (p - π.k) * π.q = p * π.q - π.k * π.q := by ring
+    linarith [hsup, hres]
+  · intro hfit
+    refine ⟨π.k + π.alt / π.q, by positivity, ?_⟩
+    rw [extViable_iff hH hR]
+    obtain ⟨hsup, hbill⟩ := min_price_bill hq
+    refine ⟨hsup, hcov, ?_⟩
+    dsimp only []
+    rw [hbill]
+    linarith
+
+/-- **Finite deterrence with no default, exact.** For a positive length `L`,
+nonnegative critical reserve, positive quantity, and the reserve drain under
+supply nonnegative at the minimum bill, some nonnegative price deters the
+cutoff for `L` dates with cover and no default throughout if and only if the
+stockpile cover holds under supply and reserves carry `L` dates of the
+minimum bill on top of the critical reserve:
+`L * (drainR c + k * q + alt) + criticalReserve ≤ R0`. This composes
+`cover_and_no_default_iff` at the supplied drains with the partner threshold:
+the cheapest deterring price is also the one least likely to default. -/
+theorem deterrence_finite_iff {c : Cutoff} {π : Partner} {M κ0 Dx r : ℝ}
+    {L : ℕ} (hH : 0 ≤ c.H0) (hR : 0 ≤ c.R0) (hL : 0 < L)
+    (hq : 0 < π.q) (hk : 0 ≤ π.k) (halt : 0 ≤ π.alt)
+    (hr : 0 < r) (hcrit : 0 ≤ criticalReserve M κ0 Dx r)
+    (hdRmin : 0 ≤ drainR c + (π.k * π.q + π.alt))
+    (hden : 0 < reserveAt (supplied c { π with p := π.k + π.alt / π.q }) L + κ0) :
+    (∃ p, 0 ≤ p ∧ SupplyEq { π with p := p } ∧
+        survives (supplied c { π with p := p }) L ∧
+        ∀ t ≤ L, ¬defaultsAt (supplied c { π with p := p }) M κ0 Dx r t) ↔
+      L * (drainH c - π.q) ≤ c.H0 ∧
+        L * (drainR c + (π.k * π.q + π.alt)) +
+          criticalReserve M κ0 Dx r ≤ c.R0 := by
+  have hLr : (0 : ℝ) < L := by exact_mod_cast hL
+  obtain ⟨hsupmin, hbill⟩ := min_price_bill hq
+  constructor
+  · rintro ⟨p, -, hsup, hsurv, hnodef⟩
+    have hbillge : π.k * π.q + π.alt ≤ p * π.q := by
+      unfold SupplyEq cutoffPayoff supplyPayoff at hsup
+      dsimp only [] at hsup
+      have hexp : (p - π.k) * π.q = p * π.q - π.k * π.q := by ring
+      linarith [hsup]
+    have hdRp : 0 ≤ drainR (supplied c { π with p := p }) := by
+      rw [(supplied_drains c { π with p := p }).2]
+      dsimp only []
+      linarith
+    have hdenp : 0 < reserveAt (supplied c { π with p := p }) L + κ0 := by
+      have hres : reserveAt (supplied c { π with p := p }) L ≤
+          reserveAt (supplied c { π with p := π.k + π.alt / π.q }) L := by
+        unfold reserveAt
+        rw [(supplied_drains c { π with p := p }).2,
+          (supplied_drains c { π with p := π.k + π.alt / π.q }).2]
+        dsimp only []
+        rw [hbill]
+        have hmul : (L : ℝ) * (π.k * π.q + π.alt) ≤ L * (p * π.q) :=
+          mul_le_mul_of_nonneg_left hbillge hLr.le
+        linarith
+      linarith
+    have h := (cover_and_no_default_iff hH hR hr hdRp hdenp).mp
+      ⟨hsurv, hnodef⟩
+    obtain ⟨h1, -, h3⟩ := h
+    rw [(supplied_drains c { π with p := p }).1] at h1
+    rw [(supplied_drains c { π with p := p }).2] at h3
+    dsimp only [] at h1 h3
+    refine ⟨h1, ?_⟩
+    have hmul : (L : ℝ) * (drainR c + (π.k * π.q + π.alt)) ≤
+        L * (drainR c + p * π.q) :=
+      mul_le_mul_of_nonneg_left (by linarith [hbillge]) hLr.le
+    linarith
+  · rintro ⟨h1, h2⟩
+    refine ⟨π.k + π.alt / π.q, by positivity, hsupmin, ?_⟩
+    have hdR : 0 ≤ drainR (supplied c { π with p := π.k + π.alt / π.q }) := by
+      rw [(supplied_drains c { π with p := π.k + π.alt / π.q }).2]
+      dsimp only []
+      rw [hbill]
+      exact hdRmin
+    have h := (cover_and_no_default_iff hH hR hr hdR hden).mpr
+    apply h
+    rw [(supplied_drains c { π with p := π.k + π.alt / π.q }).1,
+      (supplied_drains c { π with p := π.k + π.alt / π.q }).2]
+    dsimp only []
+    rw [hbill]
+    refine ⟨h1, ?_, h2⟩
+    linarith
+
+/-- **Cutoff equilibrium exits in finite time.** If cutoff is a best response
+and either drain is positive, some finite cutoff length is not survived, by
+`indefinite_iff`. Partner equilibrium does not rescue a positive drain; only
+cover, substitution, exports or a deterring price inside the window do. -/
+theorem cutoff_eq_finite_exit {c : Cutoff} {π : Partner}
+    (hH : 0 ≤ c.H0) (hR : 0 ≤ c.R0) (_hEq : CutoffEq π)
+    (hd : 0 < drainH c ∨ 0 < drainR c) :
+    ∃ L, ¬survives c L := by
+  by_contra h
+  push Not at h
+  have := (indefinite_iff hH hR).mp h
+  rcases hd with hd | hd <;> linarith [this.1, this.2]
+
+/-! ### Partner witness and NEGATIVEs -/
+
+/-- Partner for the witness economy: supplies the whole stockpile drain,
+`q = 6`, at unit cost `k = 1/4`, outside option `alt = 3/2` a date. The
+minimum deterring price is `1/4 + (3/2)/6 = 1/2`, bill `3` a date. -/
+def partnerW : Partner := ⟨6, 1 / 2, 1 / 4, 3 / 2⟩
+
+/-- At the minimum price the partner is exactly indifferent and supplies:
+margin `(1/2 - 1/4) * 6 = 3/2` equals the outside option. -/
+theorem partnerW_supplyEq : SupplyEq partnerW := by
+  norm_num [SupplyEq, cutoffPayoff, supplyPayoff, partnerW]
+
+/-- **Finite deterrence witness, exact at `L = 2`.** In `witness26` (reserves
+26, critical reserve 16), deterring the cutoff at the minimum price for 2
+dates needs `2 * (2 + 3) + 16 = 26` of reserves: exactly what there is.
+Cover holds and there is no default through date 2, by
+`deterrence_finite_iff` applied by name. Three dates do not fit:
+`3 * 5 + 16 = 31 > 26`, so no price deters for 3 dates with no default. -/
+theorem witness26_deters_two_not_three :
+    (∃ p, 0 ≤ p ∧ SupplyEq { partnerW with p := p } ∧
+        survives (supplied witness26 { partnerW with p := p }) 2 ∧
+        ∀ t ≤ 2, ¬defaultsAt (supplied witness26 { partnerW with p := p })
+          100 4 2 10 t) ∧
+      ¬∃ p, 0 ≤ p ∧ SupplyEq { partnerW with p := p } ∧
+        survives (supplied witness26 { partnerW with p := p }) 3 ∧
+        ∀ t ≤ 3, ¬defaultsAt (supplied witness26 { partnerW with p := p })
+          100 4 2 10 t := by
+  have h2 := deterrence_finite_iff (c := witness26) (π := partnerW)
+    (M := 100) (κ0 := 4) (Dx := 2) (r := 10) (L := 2)
+    (by norm_num [witness26]) (by norm_num [witness26]) (by norm_num)
+    (by norm_num [partnerW]) (by norm_num [partnerW])
+    (by norm_num [partnerW]) (by norm_num)
+    (by norm_num [criticalReserve])
+    (by norm_num [witness26, drainR, partnerW])
+    (by norm_num [reserveAt, supplied, drainR, witness26, partnerW])
+  have h3 := deterrence_finite_iff (c := witness26) (π := partnerW)
+    (M := 100) (κ0 := 4) (Dx := 2) (r := 10) (L := 3)
+    (by norm_num [witness26]) (by norm_num [witness26]) (by norm_num)
+    (by norm_num [partnerW]) (by norm_num [partnerW])
+    (by norm_num [partnerW]) (by norm_num)
+    (by norm_num [criticalReserve])
+    (by norm_num [witness26, drainR, partnerW])
+    (by norm_num [reserveAt, supplied, drainR, witness26, partnerW])
+  constructor
+  · rw [h2]
+    norm_num [witness26, drainH, drainR, need, partnerW, criticalReserve]
+  · rw [h3]
+    norm_num [witness26, drainH, drainR, need, partnerW, criticalReserve]
+
+/-- The same economy with reserves 25 instead of 26. -/
+def witness25 : Cutoff := ⟨10, 1, 4, 30, 25, 3, 2, 3⟩
+
+/-- **NEGATIVE.** Reserves 25, one unit less: the partner still supplies in
+equilibrium at the minimum price, cover still holds for 2 dates, and the rate
+defaults at date 2 anyway. Reserves at date 2 are `25 - 2 * 5 = 15`, below
+the critical level 16. Dropping the reserve bound in
+`deterrence_finite_iff` by one unit moves the failure from the partner's
+decision to the creditor's shortfall. -/
+theorem witness25_deterrence_defaults_NEGATIVE :
+    SupplyEq partnerW ∧ survives (supplied witness25 partnerW) 2 ∧
+      defaultsAt (supplied witness25 partnerW) 100 4 2 10 2 := by
+  refine ⟨partnerW_supplyEq, ?_, ?_⟩
+  · rw [supplied_cover_iff (by norm_num [witness25])
+      (by norm_num [witness25])]
+    norm_num [witness25, drainH, drainR, need, partnerW]
+  · norm_num [defaultsAt, rate, reserveAt, supplied, drainR, witness25,
+      partnerW]
+
+/-- A partner whose outside option beats the margin: `alt = 4` against margin
+`3/2` at price `1/2`. Cutoff is the unique best response. -/
+def partnerC : Partner := ⟨6, 1 / 2, 1 / 4, 4⟩
+
+/-- **NEGATIVE.** Dropping the participation bound flips the equilibrium to
+cutoff, and then viability exits even though no foreign-currency default
+occurs first: in `witness26` there is no default through date 5
+(`witness26_no_default_through_five`, by name), yet the stockpile is gone at
+date 6 and 6 dates are not survived. The binding failure under cutoff
+equilibrium is the input stock, not the debt. -/
+theorem cutoff_eq_exits_without_default_NEGATIVE :
+    CutoffEq partnerC ∧ ¬SupplyEq partnerC ∧
+      (∀ t ≤ 5, ¬defaultsAt witness26 100 4 2 10 t) ∧
+      ¬survives witness26 6 := by
+  obtain ⟨hcut, hnot⟩ := cutoff_unique_of_alt_gt (π := partnerC) (by
+    norm_num [supplyPayoff, cutoffPayoff, partnerC])
+  refine ⟨hcut, hnot, witness26_no_default_through_five, ?_⟩
+  rw [cover_iff (by norm_num [witness26]) (by norm_num [witness26])]
+  norm_num [witness26, drainH, drainR, need]
+
+/-- An economy whose exports can pay for deterrence forever: same need,
+substitution and stocks as the witness, but third-market exports 11 a date
+against debt service 3, essential imports 2 and partner bill 3. -/
+def witnessX : Cutoff := ⟨10, 1, 4, 30, 24, 3, 2, 11⟩
+
+/-- **Indefinite witness.** Extended viability holds in `witnessX` at the
+minimum price, by `extViable_iff` applied by name: supply is a best response,
+quantity 6 covers stockpile drain 6, and reserve drain under supply is
+`3 + 2 + 3 - 11 = -3`, so reserves grow. Hypotheses and conclusion together:
+the partner supplies in equilibrium and every finite length is survived. -/
+theorem witnessX_extViable : ExtViable witnessX partnerW := by
+  rw [extViable_iff (by norm_num [witnessX]) (by norm_num [witnessX])]
+  refine ⟨partnerW_supplyEq, ?_, ?_⟩
+  · norm_num [witnessX, drainH, need, partnerW]
+  · norm_num [witnessX, drainR, partnerW]
+
+/-- **NEGATIVE.** In `witness26` no nonnegative price deters indefinitely:
+the minimum bill 3 exceeds the reserve surplus `-2`, exports 3 do not even
+cover debt service plus essential imports, and every deterring price drains
+reserves into finite exit. By `deterrence_window_indefinite`, by name. -/
+theorem witness26_no_indefinite_deterrence_NEGATIVE :
+    ¬∃ p, 0 ≤ p ∧ ExtViable witness26 { partnerW with p := p } := by
+  rw [deterrence_window_indefinite (by norm_num [witness26])
+    (by norm_num [witness26]) (by norm_num [partnerW])
+    (by norm_num [partnerW]) (by norm_num [partnerW])
+    (by norm_num [witness26, drainH, need, partnerW])]
+  norm_num [witness26, drainR, partnerW]
+
+
 end CoreMixedRegime
 
 #print axioms CoreMixedRegime.cover_iff
@@ -507,3 +969,13 @@ end CoreMixedRegime
 #print axioms CoreMixedRegime.stockpile_29_fails_NEGATIVE
 #print axioms CoreMixedRegime.witness26_exact
 #print axioms CoreMixedRegime.witness_not_indefinite_NEGATIVE
+
+#print axioms CoreMixedRegime.supplyEq_iff_price
+#print axioms CoreMixedRegime.extViable_iff
+#print axioms CoreMixedRegime.deterrence_window_indefinite
+#print axioms CoreMixedRegime.deterrence_finite_iff
+#print axioms CoreMixedRegime.witness26_deters_two_not_three
+#print axioms CoreMixedRegime.witness25_deterrence_defaults_NEGATIVE
+#print axioms CoreMixedRegime.cutoff_eq_exits_without_default_NEGATIVE
+#print axioms CoreMixedRegime.witnessX_extViable
+#print axioms CoreMixedRegime.witness26_no_indefinite_deterrence_NEGATIVE
