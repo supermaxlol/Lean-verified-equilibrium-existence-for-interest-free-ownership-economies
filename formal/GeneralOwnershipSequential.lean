@@ -5,12 +5,9 @@ Authors: Shehzad Ahmed
 -/
 import GeneralOwnershipEconomy
 import InfiniteSequential
-
 set_option linter.unusedSectionVars false
-
 /-!
 # Sequential ownership: finite production bridge and infinite blocks
-
 Status: PROVED as stated, PARTIAL as general Module 1. This file does not
 claim an endogenous claim market. Holdings are supplied shares renamed
 `alpha k i j := theta i j`; the identity that they sum to one is accounting
@@ -18,7 +15,6 @@ and CANCELS by the supplied share primitive. Portfolio choice, claim trade,
 issuance, and capital gains are OPEN. No household chooses holdings here,
 no claim price clears a market, and nobody trades at the valuation
 `claimValue` defined below.
-
 Two results, built on the existing base without reproving existence.
 
 1. Finite sequential production bridge. A `GeneralOwnership.ProdEconomy`
@@ -109,7 +105,7 @@ being paid exactly once.
 noncomputable section
 
 open scoped BigOperators
-open Finset MaximumTheorem SequentialEconomy
+open MaximumTheorem SequentialEconomy
 
 namespace GeneralOwnershipSequential
 
@@ -246,13 +242,15 @@ prices are nonnegative and sum to one over goods. -/
 theorem abs_vd_le {p : D × G -> ℝ} (hp : p ∈ Pset D G)
     {z : D × G -> ℝ} {YB : ℝ} (hz : ∀ s, |z s| ≤ YB) (d : D) :
     |vd p d z| ≤ YB := by
+  have hp0 : ∀ g, 0 ≤ p (d, g) := fun g => (hp d).1 g
+  have hpsum : ∑ g, p (d, g) = 1 := (hp d).2
   have h1 : |vd p d z| ≤ ∑ g, p (d, g) * YB := by
     refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
     refine Finset.sum_le_sum (fun g _ => ?_)
-    rw [abs_mul, abs_of_nonneg ((hp d).1 g)]
-    exact mul_le_mul_of_nonneg_left (hz (d, g)) ((hp d).1 g)
+    rw [abs_mul, abs_of_nonneg (hp0 g)]
+    exact mul_le_mul_of_nonneg_left (hz (d, g)) (hp0 g)
   have h2 : ∑ g, p (d, g) * YB = YB := by
-    rw [← Finset.sum_mul, (hp d).2, one_mul]
+    rw [← Finset.sum_mul, hpsum, one_mul]
   rwa [h2] at h1
 
 /-- Pi-weighted node value is bounded by the uniform production bound. -/
@@ -280,7 +278,7 @@ theorem claimValue_summable {pi : D -> ℝ}
     {y : ℕ -> J -> D × G -> ℝ}
     (hy : ∀ k j s, |y k j s| ≤ YB) (k : ℕ) (j : J) :
     Summable (fun m => beta ^ m * weightedNodeValue pi p y (k + m) j) := by
-  refine Summable.of_norm_bounded (fun m => beta ^ m * YB)
+  refine Summable.of_norm_bounded
     ((summable_geometric_of_lt_one hbeta0 hbeta1).mul_right YB)
     (fun m => ?_)
   rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (pow_nonneg hbeta0 m)]
@@ -298,7 +296,7 @@ theorem claimValue_recursion (pi : D -> ℝ) (beta : ℝ)
       = weightedNodeValue pi p y k j
         + beta * claimValue pi beta p y (k + 1) j := by
   unfold claimValue
-  rw [tsum_eq_zero_add hsum]
+  rw [hsum.tsum_eq_zero_add]
   have hshift : (fun m => beta ^ (m + 1)
         * weightedNodeValue pi p y (k + (m + 1)) j)
       = fun m => beta * (beta ^ m
@@ -329,8 +327,8 @@ def prodSeqEconomy (P : GeneralOwnership.ProdEconomy G I K T)
     obtain ⟨y0, hy0, rfl⟩ := hz
     obtain ⟨w, hw, rfl⟩ := hy0
     rw [P.mem_pathTupleSet] at hw
-    have hout := hw.2.2.2.1 s.1 s.2
-    have hcap := hw.2.2.1 s.1 s.2
+    have hcap := hw.2.2.2.1 s.1 s.2
+    have hout := P.Φ_nonneg k _ _ _ (hw.2.2.2.2.1 s.1) s.2
     show -P.cap k s.2
       ≤ GeneralOwnership.flatten (w.2.2 - w.2.1) s
     simp only [GeneralOwnership.flatten, Pi.sub_apply]
@@ -406,11 +404,11 @@ theorem prod_sequential_equilibrium
       = vd p t (GeneralOwnership.flatten (P.ω i))
         + ∑ k, nodeDividend P.θ p y i k t := by
     intro i t
-    refine le_antisymm ((hx i).2.1 t) ?_
-    by_contra hlt
-    push_neg at hlt
     set wealth := vd p t (GeneralOwnership.flatten (P.ω i))
       + ∑ k, nodeDividend P.θ p y i k t with hwealth
+    refine le_antisymm ((hx i).2.1 t) ?_
+    by_contra hcon
+    have hlt : vd p t (x i) < wealth := not_le.1 hcon
     set eps := (wealth - vd p t (x i)) / 2 with heps
     have heps_pos : 0 < eps := by
       rw [heps]
@@ -419,52 +417,73 @@ theorem prod_sequential_equilibrium
       fun u => x i u + (if u.1 = t then eps else 0) with hx'
     have hx'0 : ∀ u, 0 ≤ x' u := by
       intro u
-      rw [hx']
-      split_ifs <;> linarith [(hx i).1 u]
+      show 0 ≤ x i u + (if u.1 = t then eps else 0)
+      split_ifs <;> linarith [(hx i).1 u, heps_pos.le]
     have hvd : ∀ t', vd p t' x'
         = vd p t' (x i) + (if t' = t then eps else 0) := by
       intro t'
       by_cases h : t' = t
-      · subst h
-        simp only [if_pos rfl]
+      · split_ifs with h2
+        swap
+        · exact absurd h h2
+        have hpsum : ∑ g, p (t', g) = 1 := (hp t').2
         unfold vd
-        have hterm : ∀ g : G, p (t, g) * x' (t, g)
-            = p (t, g) * x i (t, g) + p (t, g) * eps := by
+        have hterm : ∀ g : G, p (t', g) * x' (t', g)
+            = p (t', g) * x i (t', g) + p (t', g) * eps := by
           intro g
-          rw [hx']
-          simp only [if_pos rfl, mul_add]
+          show p (t', g) * (x i (t', g)
+              + (if (t', g).1 = t then eps else 0))
+            = p (t', g) * x i (t', g) + p (t', g) * eps
+          split_ifs with h2
+          · rw [mul_add]
+          · exact absurd h h2
         rw [Finset.sum_congr rfl (fun g _ => hterm g),
-          Finset.sum_add_distrib, ← Finset.sum_mul, (hp t).2, one_mul]
-      · simp only [if_neg h, add_zero]
+          Finset.sum_add_distrib, ← Finset.sum_mul, hpsum, one_mul]
+      · split_ifs with h2
+        · exact absurd h2 h
+        rw [add_zero]
         unfold vd
         refine Finset.sum_congr rfl (fun g _ => ?_)
-        rw [hx']
-        simp [h]
+        show p (t', g) * (x i (t', g)
+            + (if (t', g).1 = t then eps else 0))
+          = p (t', g) * x i (t', g)
+        split_ifs with h3
+        · exact absurd h3 h
+        rw [add_zero]
     have hbud : ∀ t', vd p t' x'
         ≤ vd p t' (GeneralOwnership.flatten (P.ω i))
           + ∑ k, nodeDividend P.θ p y i k t' := by
       intro t'
       rw [hvd t']
       by_cases h : t' = t
-      · subst h
-        simp only [if_pos rfl]
+      · split_ifs with h2
+        swap
+        · exact absurd h h2
         rw [heps]
-        have := (hx i).2.1 t
+        have hbud_t := (hx i).2.1 t
+        rw [← h] at hbud_t
+        have hwealth_t : wealth
+            = vd p t' (GeneralOwnership.flatten (P.ω i))
+              + ∑ k, nodeDividend P.θ p y i k t' := by
+          rw [hwealth, h]
         linarith
-      · simp only [if_neg h, add_zero]
+      · split_ifs with h2
+        · exact absurd h2 h
+        rw [add_zero]
         exact (hx i).2.1 t'
     have hopt := (hx i).2.2 x' hx'0 hbud
     have hmono : P.U i (GeneralOwnership.unflatten (x i))
         < P.U i (GeneralOwnership.unflatten x') := by
       refine P.U_mono i _ _ (fun t' g => ?_) ⟨t, Classical.arbitrary G, ?_⟩
-      · show x i (t', g) ≤ x' (t', g)
-        rw [hx']
+      · show x i (t', g)
+          ≤ x i (t', g) + (if (t', g).1 = t then eps else 0)
         split_ifs <;> linarith [heps_pos.le]
       · show x i (t, Classical.arbitrary G)
-          < x' (t, Classical.arbitrary G)
-        rw [hx']
-        simp only [if_pos rfl]
-        linarith
+          < x i (t, Classical.arbitrary G)
+            + (if (t, Classical.arbitrary G).1 = t then eps else 0)
+        split_ifs with h2
+        · linarith
+        · exact absurd rfl h2
     exact absurd hopt (not_le.2 hmono)
   -- Complementary slackness from aggregate exhaustion and clearing.
   have hcs : ∀ t g, p (t, g)
@@ -511,8 +530,11 @@ theorem prod_sequential_equilibrium
         * (∑ i, GeneralOwnership.flatten (P.ω i) (t, g)
           + ∑ k, y k (t, g) - ∑ i, x i (t, g)) := by
       intro g _
-      refine mul_nonneg ((hp t).1 g) ?_
-      have := hf (t, g)
+      have hp0 : 0 ≤ p (t, g) := (hp t).1 g
+      refine mul_nonneg hp0 ?_
+      have hfg : ∑ i, x i (t, g)
+          ≤ ∑ i, GeneralOwnership.flatten (P.ω i) (t, g)
+            + ∑ k, y k (t, g) := hf (t, g)
       linarith
     exact fun g =>
       (Finset.sum_eq_zero_iff_of_nonneg hnonneg).1 hvd_slack g
@@ -652,10 +674,10 @@ def witnessEconomy : SeqEconomy (Fin 2) Unit Bool Unit where
   Y_compact := fun _ =>
     isCompact_univ_pi (fun _ => isCompact_Icc)
   Y_convex := fun _ =>
-    convex_univ_pi (fun _ => convex_Icc (0 : ℝ) 1)
+    convex_pi (fun _ _ => convex_Icc (0 : ℝ) 1)
   Y_zero := by
     intro _
-    simp [Set.mem_pi]
+    simp
   M := 1
   M_nonneg := by norm_num
   c := fun _ _ => 0
@@ -666,7 +688,7 @@ def witnessEconomy : SeqEconomy (Fin 2) Unit Bool Unit where
     linarith [h.1]
   funded := by
     intro i s
-    simp [Finset.sum_const, Finset.card_univ]
+    simp
 
 /-- At any production-maximising plan of the witness, output is one at both
 nodes: node prices are one since there is one good, total value is the sum
@@ -813,6 +835,7 @@ theorem claimValue_NEGATIVE_beta_one
       simpa [SequentialEconomy.block] using h
     have hvd : ∀ d, vd (p (0 + m)) d (y (0 + m) ()) = 1 := by
       intro d
+      simp only [zero_add] at hp1 hforced
       unfold vd
       simp [hp1 d, hforced d]
     unfold weightedNodeValue
