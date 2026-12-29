@@ -3047,7 +3047,9 @@ theorem best_log_of_limit (h : InfOK W lbar k)
         atTop (𝓝 0) := by
       have h1 := tendsto_const_nhds.sub hQlogj
       simpa using h1
-    simpa using ((hpow.const_mul _).add (hpow.const_mul _)).add hdiff
+    simpa using ((hpow.const_mul
+        |Real.log (gTop W.toVData M)|).add
+        (hpow.const_mul |Real.log θ|)).add hdiff
   obtain ⟨Mm0, hMm0⟩ := eventually_atTop.1
     (htailTend.eventually_lt_const (half_pos hε))
   have hainTend : ∀ n, Tendsto
@@ -3478,7 +3480,10 @@ theorem best_log_of_limit (h : InfOK W lbar k)
             π n * |Real.log (low j n)|)
           ≤ Qlog - dsum Mm (fun n =>
             (houseA W cT).π j n * |Real.log (low j n)|) := h2
-      linarith [hle, h1, h2', h3.le]
+      have h3' : |Real.log θ| * (β ^ Mm / (1 - β))
+          = -(Real.log θ * (β ^ Mm / (1 - β))) := by
+        rw [h3]; ring
+      linarith [hle, h1, h2', h3'.le]
     have htailA : dIco Mm (T + 1) (ext T (fun m =>
           (frame (W.cut T cT) fun j => uAny ((W.cut T cT).σ j)).π j m
             * Real.log (cN (frame (W.cut T cT)
@@ -3541,8 +3546,11 @@ theorem best_log_of_limit (h : InfOK W lbar k)
     have hE := hMm0 Mm hMm
     have hθabs : |Real.log (1 - θ)| = -Real.log (1 - θ) :=
       abs_of_nonpos (Real.log_nonpos (by linarith) (by linarith))
+    have hθabs' : |Real.log (1 - θ)| / (1 - β)
+        = -(Real.log (1 - θ) / (1 - β)) := by
+      rw [hθabs]; ring
     linarith [hbestT, hheadR, htailR, htailA, hE.le, hθerr,
-      hθabs.le, hε.le]
+      hθabs'.le, hε.le]
   filter_upwards [eventually_atTop.2 ⟨Mm0, fun N hN => hN⟩]
     with N hN
   rw [hval b hbpos N, hval (a j) (hpos j) N]
