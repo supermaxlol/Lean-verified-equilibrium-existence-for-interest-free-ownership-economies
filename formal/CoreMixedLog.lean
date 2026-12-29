@@ -1319,7 +1319,7 @@ theorem best_floor_ge_one_any {Nd' I' : Type*} [Fintype Nd'] [DecidableEq Nd']
           (Finset.sdiff_subset)
           (fun n _ _ => (hπ n).le)) hsum
       refine le_trans h3 ?_
-      have h5 := mul_le_mul_of_nonneg_right h4 (abs_nonneg _)
+      have h5 := mul_le_mul_of_nonneg_right h4 (abs_nonneg (Real.log cap))
       rwa [one_div, inv_mul_eq_div] at h5
     linarith [h1.le, h2]
   have hkey : -(low ^ (-σ) + |Real.log cap|) / (1 - β)
