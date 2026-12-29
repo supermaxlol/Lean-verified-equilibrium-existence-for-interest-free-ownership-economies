@@ -232,7 +232,6 @@ open CrraGeneralSigma
 
 variable {σ : ℝ}
 
-omit [Fintype Nd] [DecidableEq Nd] in
 /-- Utility at zero consumption is finite below log: the floor
 value `-1 / (1 - σ)`. -/
 theorem u_zero (hσ : σ < 1) : crraUtility σ 0 = -1 / (1 - σ) := by
@@ -1379,8 +1378,6 @@ theorem best_pos_of_safe (hσ0 : 0 < σ) (hσ : σ < 1) (hπ : ∀ n, 0 < E.π j
         = ε ^ (1 - σ) * (E.π j n0 * low ^ (1 - σ) / (2 * (1 - σ))) := by ring
     rw [he2]
     exact h2
-  have hΔle : ε * Δ ≤ ε * |Δ| :=
-    mul_le_mul_of_nonneg_left (le_abs_self Δ) hε.le
   have hπexcess : ε * (|Δ| + 1)
       < E.π j n0 * (low ^ (1 - σ) * ε ^ (1 - σ) / (2 * (1 - σ))) := by
     have he : E.π j n0 * (low ^ (1 - σ) * ε ^ (1 - σ) / (2 * (1 - σ)))
@@ -1391,9 +1388,12 @@ theorem best_pos_of_safe (hσ0 : 0 < σ) (hσ : σ < 1) (hπ : ∀ n, 0 < E.π j
   rw [hd, ← hz] at hexcess
   have hπexcess2 := mul_le_mul_of_nonneg_left hexcess (hπ n0).le
   rw [hd] at hbestd
-  nlinarith [hbestd, hmix, hπexcess, hπexcess2, hΔle, hε,
-    show (1 - ε) * uN E σ r y j a + ε * uN E σ r y j b
-      = uN E σ r y j a + ε * Δ by rw [hΔ]; ring]
+  have hΔge : -(ε * |Δ|) ≤ ε * Δ := by
+    have h1 := mul_le_mul_of_nonneg_left (neg_abs_le Δ) hε.le
+    linarith [h1]
+  have hchord : (1 - ε) * uN E σ r y j a + ε * uN E σ r y j b
+      = uN E σ r y j a + ε * Δ := by rw [hΔ]; ring
+  linarith [hbestd, hmix, hπexcess, hπexcess2, hΔge, hε, hchord.le]
 
 end SafeRival
 
