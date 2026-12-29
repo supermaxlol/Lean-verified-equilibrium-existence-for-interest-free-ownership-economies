@@ -134,6 +134,7 @@ noncomputable def lowAble (V : VTree Nd I κ J) (lbar : ℝ) (ψ : Nd → ℝ)
 /-- **The floor is positive from `able` alone (PROVED).** No
 everybody-working hypothesis: `VHypTA.able` says each household has
 some labour, or some starting claims that can be carried on. -/
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem lowAble_pos {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
     (h : VHypTA V lbar M ch ψ) (j : I) (n : Nd) :
     0 < lowAble V lbar ψ j n := by
@@ -166,6 +167,7 @@ theorem lowAble_pos {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
 zero. Positivity below log is paid by labour or by starting
 claims; compare `CoreBelowLog.no_income_no_positivity_NEGATIVE` and
 `CoreBelowLog.nonworker_floor_zero_NEGATIVE`. -/
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem no_able_no_floor_NEGATIVE {V : VTree Nd I κ J} {lbar : ℝ}
     {ψ : Nd → ℝ} {j : I} {n : Nd} (hℓ : V.ℓ j = 0) (hx : V.x0 j = 0) :
     lowAble V lbar ψ j n = 0 := by
@@ -175,6 +177,7 @@ theorem no_able_no_floor_NEGATIVE {V : VTree Nd I κ J} {lbar : ℝ}
 
 /-- The household frame does not see the mix: `mix` changes only
 labour shares and labour by node, and the frame reads neither. -/
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem frame_mix [Nonempty I] (V : VTree Nd I κ J) (ε : ℝ)
     (h0 : 0 < ε) (h1 : ε ≤ 1 / 2) (ut : I → ℝ → ℝ) :
     frame (mix V ε h0 h1) ut = frame V ut := rfl
@@ -182,6 +185,7 @@ theorem frame_mix [Nonempty I] (V : VTree Nd I κ J) (ε : ℝ)
 /-- **The mixed economy meets the standing conditions (PROVED)**,
 and everybody works there: `mix_hyp` with `VHypTA` in place of
 `VHypT`. Only the labour fields change. -/
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem mix_hypA [Nonempty I] {V : VTree Nd I κ J} {lbar M ch : ℝ}
     {ψ : Nd → ℝ} (h : VHypTA V lbar M ch ψ) {ε : ℝ} (h0 : 0 < ε)
     (h1 : ε ≤ 1 / 2) :
@@ -293,7 +297,8 @@ theorem mix_floorA [Nonempty I] {V : VTree Nd I κ J} {lbar M ch : ℝ}
     fun n => ⟨mul_nonneg hq0 (hx n), fun _ => by
       rw [hain n]
       exact mul_le_mul_of_nonneg_right
-        (by rw [hqdef]; linarith [h.reg.δ_le_one]) (hx n)⟩
+        (by show q ≤ 1 - V.P.δ; rw [hqdef]; linarith [h.reg.δ_le_one])
+        (hx n)⟩
   have hrival : ∀ n, lowAble V lbar ψ j n
       ≤ cN (frame V fun j => crraUtility (V.σ j))
         (nums (mix V ε h0 h1) (hold ψ M) z).1
@@ -355,8 +360,7 @@ theorem mix_floorA [Nonempty I] {V : VTree Nd I κ J} {lbar M ch : ℝ}
         | none => V.x0 j * V.P.K0
         | some m => b m) ≤ claimTop V mm M
       rcases hp : V.tr.par n with _ | m
-      · rw [hp]
-        have hx1 : V.x0 j ≤ 1 :=
+      · have hx1 : V.x0 j ≤ 1 :=
           (single_le_sum (f := V.x0) (fun i _ => h.x0_nonneg i)
             (mem_univ j)).trans_eq h.x0_sum
         have hle : V.x0 j * V.P.K0 ≤ V.P.K0 := by
@@ -367,7 +371,7 @@ theorem mix_floorA [Nonempty I] {V : VTree Nd I κ J} {lbar M ch : ℝ}
         exact le_add_of_nonneg_right
           (sum_nonneg fun k _ =>
             CompleteLoopTreeRange.Btop_nonneg hRb hYb h.reg.K0_pos.le k)
-      · rw [hp]; exact hbtop m
+      · exact hbtop m
     have hain0 : 0 ≤ ain (frame V fun j => crraUtility (V.σ j)) j b n := by
       show 0 ≤ (match V.tr.par n with
         | none => V.x0 j * V.P.K0
@@ -436,7 +440,7 @@ theorem held_ableA [Nonempty I] {V : VTree Nd I κ J} {lbar M ch : ℝ}
   have lim : ∀ {f : Plan Nd → ℝ}, ContinuousOn f (ZBox V MM ch) →
       Tendsto (fun N => f (w (φ N))) atTop (𝓝 (f z)) := fun hf =>
     (hf z hz).tendsto.comp (tendsto_nhdsWithin_iff.mpr
-      ⟨hlz, Eventually.of_forall fun N => hw N⟩)
+      ⟨hlz, Eventually.of_forall fun N => hw (φ N)⟩)
   have hle : ∀ j n, Tendsto
       (fun N => (mix V (e (φ N)) (he _).1 (he _).2).lab j n) atTop
       (𝓝 (V.lab j n)) := fun j n => by
@@ -488,14 +492,21 @@ theorem held_ableA [Nonempty I] {V : VTree Nd I κ J} {lbar M ch : ℝ}
         j (p N)) atTop
         (𝓝 (uN T (V.σ j) (nums V (hold ψ M) z).1
           (nums V (hold ψ M) z).2 j p0)) :=
-    fun j p p0 hp hpos => tendsto_finsetSum _ fun n _ =>
-      Tendsto.const_mul _
+    fun j p p0 hp hpos => tendsto_finsetSum _ fun n _ => by
+      have hwithin : Tendsto (fun N => cN T
+            (nums (mix V (e (φ N)) (he _).1 (he _).2) (hold ψ M)
+              (w (φ N))).1
+            (nums (mix V (e (φ N)) (he _).1 (he _).2) (hold ψ M)
+              (w (φ N))).2 j (p N) n) atTop
+          (𝓝[Set.Ici 0] (cN T (nums V (hold ψ M) z).1
+            (nums V (hold ψ M) z).2 j p0 n)) :=
+        tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
+          (hcn j p p0 hp n)
+          ((hcn j p p0 hp n).eventually_const_lt (hpos n)).mono
+            fun N hN => Set.mem_Ici.mpr hN.le)
+      exact Tendsto.const_mul _
         (((CoreBelowLog.continuousOn_Ici (hσ j)).continuousWithinAt
-          (Set.mem_Ici.mpr (hpos n).le)).comp
-          (tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
-            (hcn j p p0 hp n)
-            ((hcn j p p0 hp n).eventually_const_lt (hpos n)).mono
-              fun N hN => Set.mem_Ici.mpr hN.le))
+          (Set.mem_Ici.mpr (hpos n).le)).tendsto.comp hwithin)
   -- plans stay best, positive consumption by the uniform floor
   have hpos : ∀ j n, 0 < cN T (nums V (hold ψ M) z).1
       (nums V (hold ψ M) z).2 j (a j) n := fun j n => by
@@ -657,7 +668,7 @@ every nonempty finite tree at the `Bands` universe. Composed from
 `bands_sigA_hyp`, `ballot_range_fromA`, `held_ableA` through
 `vote_equilibrium_on_treeA_able`, and `node_boundsA`, none of which
 asks everybody to work. -/
-theorem bands_sigA_able.{u} [Nonempty I] {D : VData I κ J} {lbar : ℝ}
+theorem bands_sigA_able [Nonempty I] {D : VData I κ J} {lbar : ℝ}
     (b : VoteBaseA D lbar) (k : ℕ) :
     ∃ m0 M c cT ch, ∀ s : I → ℝ, (∀ j, 0 < s j ∧ s j < 1 ∧ s j ≤ D.σ j) →
       BandsA_able.{u} (sigD D s) lbar k m0 M c cT ch := by
@@ -714,7 +725,7 @@ at `s = D.σ`: from `VoteBaseA` and every curvature below one,
 constants serve every nonempty finite tree at the `Bands` universe,
 with a vote equilibrium, slopes, capital in the band and
 `NodeBoundsA` at every node. -/
-theorem bandsA_able_of_voteBaseA.{u} [Nonempty I] {D : VData I κ J}
+theorem bandsA_able_of_voteBaseA [Nonempty I] {D : VData I κ J}
     {lbar : ℝ} (b : VoteBaseA D lbar) (hσ : ∀ j, D.σ j < 1) (k : ℕ) :
     ∃ m0 M c cT ch, BandsA_able.{u} D lbar k m0 M c cT ch := by
   have hband : ∃ m0 M c cT ch, ∀ s : I → ℝ,
