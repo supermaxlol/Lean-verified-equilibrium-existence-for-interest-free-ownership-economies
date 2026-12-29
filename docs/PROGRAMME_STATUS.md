@@ -1,11 +1,13 @@
 # What has been constructed, proved and tested
 
-As of 25 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
+As of 29 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,106 modules and 23,302 audited declarations. Capstones
-remain PARTIAL and residual counts remain 0 closed-conditional, 2 NEGATIVE-bounded,
-10 PARTIAL survivors. Every audited declaration uses only the
-three standard axioms. The summary directly below was first written for v2.30 and is
+manifest holds 2,109 modules and 23,406 audited declarations. Historical capstones (including Stages 1656 and 1665)
+retain their original PARTIAL labels, while `CoreJointTuple`, `CoreMargins` and `CoreStartsThatLast` settle
+their derived saving, dividend income, scarcity compute price and initial-state viability legs beside them
+(and `CoreJointTuple.unit_cost_pin_NEGATIVE` refutes Stage 1656's fixed unit-cost price pin when compute is scarce). Every audited declaration uses only the
+three standard axioms. The roadmap for the six-module non-parametric general theory and four core closures is in
+`docs/roadmap/GENERAL_OWNERSHIP_THEORY.md`. The summary directly below was first written for v2.30 and is
 updated here for release status and totals; the stage table further down summarises
 Stages 388–1146 and is retained as that tranche's historical account, with Stages
 1147–1784 published in v2.35 and stages 1785–2040 in v2.36 after it. The rest of the file is the
@@ -151,10 +153,9 @@ the formula repository, and 138 of the audited declarations on main are its own,
   claims earn, below one, may be added. There is still an equilibrium with votes and no last date. `old_cap_test` says exactly when an old equilibrium stays one.
   `rent_only_NEGATIVE` is a yearly example in which the old limit holds a majority of workers back. `no_limit_NEGATIVE` has two dates: if a majority may charge
   the owners any amount, there may be no equilibrium. Who sets the part is **OPEN**.
-- **The complete loop with log utility** (`CoreAnyCurvature.loop_any_curvature`, `loop_log`): the core asked for curvature above one. Now each household may have any curvature of one
-  and above, log among them, with votes, real shocks, failed repairs and no last date as before. With log nothing is asked of an owner who never works beyond `β < 1`.
-  The yearly town holds for every pair of such curvatures. Curvature zero fails where a unit saved is worth more than a unit eaten (`linear_NEGATIVE`). Curvature
-  between zero and one is **OPEN**.
+- **The complete loop with log utility and below log** (`CoreAnyCurvature.loop_any_curvature`, `loop_log`, `CoreBelowLogForever.loop_below_log`): the core first asked for curvature above one. Each household may now have any curvature of one
+  and above, log among them, with votes, real shocks, failed repairs and no last date (`CoreAnyCurvature`), and any curvature between zero and one (`0 < σ < 1`) with no last date when every household works (`CoreBelowLog`, `CoreBelowLogForever`). With log nothing is asked of an owner who never works beyond `β < 1`.
+  Curvature zero fails where a unit saved is worth more than a unit eaten (`linear_NEGATIVE`). Non-working owners below log and mixed profiles straddling one stay **OPEN**.
 - **One outcome when compute is short and financing is shut** (`CoreShortAndShut.one_outcome_short_shut`): people in proportion, one split of the levy and one
   path of compute. Compute may be short and financing may shut, a bounded number of times in a row. Two outcomes in one band of capital are then the
   same. In the yearly example short and shut meet at the first node only. The vote need not settle the path of compute (next point).
@@ -269,7 +270,8 @@ read from the core with no last date. Each has its limits in its header.
   claims, and the first household 0.94% to 0.97% less. The levy on claims lowers capital, and wages fall with it. When capital's part of output is below labour's, a household without claims ends with less than under a levy on work
   (`rest_shifts_all`). That such a levy falls on wages in the long run is old (Chamley 1986, Judd 1985). One bound holds for every household between two rests (`rest_bound`), and at given prices on any path (`little_to_lose`). Both shrink
   with the width of the ballot. A narrower ballot also makes a lock easier to hold (`narrow_range`). The way from one rest to the other is **OPEN**.
-- **The locks survive foresight, for a small levy** (`CoreForesight.foresight_keeps_heads_rule`, `foresight_keeps_claims_rule`): voters foresee the full path of capital, wages and returns after a change. At yearly numbers, for any levy up to 0.2% of output, motions to move the levy or to change the voting rule itself fail in both towns. A voter who foresees later votes on the rule itself is **OPEN**.
+- **The locks survive foresight, for a small levy** (`CoreForesight.foresight_keeps_heads_rule`, `foresight_keeps_claims_rule`): voters foresee the full path of capital, wages and returns after a change. At yearly numbers, for any levy up to 0.2% of output, motions to move the levy or to change the voting rule itself fail in both towns. Two foreseen vote dates on the rule are proved next (`CoreLaterVotes`), while re-voting at every date stays **OPEN**.
+- **Two foreseen vote dates on the rule** (`CoreLaterVotes.two_votes_keep_heads_rule`, `two_votes_keep_claims_rule`): the charter is voted at date `0` and again at any later date `T`. Class ordering between claims and work holds under any node-varying schedule of voting rules (`above_stays_withRules`). Switching to votes by claims at date `0` leaves the rich household with more than half of all claims at every node of date `T` (`no_undo_claims_at_T`), so the head-majority cannot vote the rule back at date `T`. Keeping either initial charter defeats switching at date `T` under continuation foresight for any levy up to 0.2%. At a 1% levy (`promise_overturned_at_T_NEGATIVE`), all three households eat more at rest with the levy on work, yet `headsRule` from date `T` onward always puts the levy back on claims.
 - **A clause that wealth can't close** (`CoreOpenClause.clause_open`): a clause on changing the rule that counts heads, or anything else that claims don't move, stays open to every group above its quota. A
   clause by claims is open to nobody but all together. No clause is open to two groups with no member in common (`no_neutral_clause_NEGATIVE`). That people obey the clause is assumed.
 - **A lock is not a law of rising concentration** (`CoreShareFormula.share_formula`): with one patience, no risk and claims for all, everybody's part of all claims moves away from or back to its part of the
