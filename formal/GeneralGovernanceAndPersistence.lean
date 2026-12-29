@@ -67,9 +67,8 @@ theorem single_peaked_unbeaten_exists
   have hB : B.Nonempty := by
     let m0 := menu.min' hmenu
     refine ⟨m0, mem_filter.2 ⟨min'_mem menu hmenu, ?_⟩⟩
-    have hall : univ.filter (fun i : I => m0 ≤ peak i) = univ := by
-      ext i
-      simp [min'_le menu (peak i) (hsp i).1]
+    have hall : univ.filter (fun i : I => m0 ≤ peak i) = univ :=
+      filter_true_of_mem fun i _ => min'_le menu (peak i) (hsp i).1
     rw [hall]
     show 1 / 2 * Wtot < Wtot
     linarith
@@ -159,15 +158,15 @@ section NonParametricPersistence
 variable {I : Type*} [Fintype I] [DecidableEq I]
 
 /-- Headcount voting rule with quota `1 / 2`. -/
-def headsCharter (I : Type*) [Fintype I] [DecidableEq I] : VotingRule I where
+noncomputable def headsCharter (I : Type*) [Fintype I] [DecidableEq I] : VotingRule I where
   weights := fun _ _ => 1
   quota := 1 / 2
   weights_nonneg := fun _ _ _ => zero_le_one
 
 /-- **Non-parametric dynamic class-share persistence (PROVED).**
-For any sequence of non-negative claim paths `A : ℕ → I → ℝ` with positive total capital `K t = ∑ i, A t i > 0` and positive labour shares `ℓ : I → ℝ` summing to `1`, if the saving transition preserves strict cross-class and weak all-pair per-labour-unit ordering (true for all homothetic preferences under arbitrary CES, Leontief, or multi-sector concave production), then every `i ∈ G` holds strictly more than `ℓ i` of all claims at every date `t`, and every `j ∉ G` holds strictly less. -/
+For any sequence of non-negative claim paths `A : ℕ → I → ℝ` with positive total capital `K t = ∑ i, A t i > 0` and labour shares `ℓ : I → ℝ` summing to `1`, if the saving transition preserves strict cross-class and weak all-pair per-labour-unit ordering (true for all homothetic preferences under arbitrary CES, Leontief, or multi-sector concave production), then every `i ∈ G` holds strictly more than `ℓ i` of all claims at every date `t`, and every `j ∉ G` holds strictly less. -/
 theorem nonparametric_above_stays
-    {ℓ : I → ℝ} (hℓ_pos : ∀ i, 0 < ℓ i) (hℓ_sum : ∑ i, ℓ i = 1)
+    {ℓ : I → ℝ} (hℓ_sum : ∑ i, ℓ i = 1)
     {G : Finset I} (hG_in : G.Nonempty) (hG_out : (univ \ G).Nonempty)
     {A : ℕ → I → ℝ}
     (hA_nonneg : ∀ t i, 0 ≤ A t i)
@@ -226,7 +225,7 @@ Under the non-parametric class-ordering conditions of `nonparametric_above_stays
 1. `G` holds strictly more than half of all claims, so no coalition disjoint from `G` (including `univ \ G`) is decisive under `majorityRule` to overturn a claims-weighted charter.
 2. No subset of `G` is decisive under `headsCharter` to overturn a headcount charter. -/
 theorem nonparametric_charter_irreversibility
-    {ℓ : I → ℝ} (hℓ_pos : ∀ i, 0 < ℓ i) (hℓ_sum : ∑ i, ℓ i = 1)
+    {ℓ : I → ℝ} (hℓ_sum : ∑ i, ℓ i = 1)
     {G : Finset I} (hG_in : G.Nonempty) (hG_out : (univ \ G).Nonempty)
     (hw_work : 1 / 2 ≤ ∑ i ∈ G, ℓ i) (hm_heads : 2 * G.card < Fintype.card I)
     {A : ℕ → I → ℝ}
@@ -247,7 +246,7 @@ theorem nonparametric_charter_irreversibility
       ∀ H : Finset I, H ⊆ G →
         ¬ VotingPower.Decisive ((headsCharter I).weights x) (headsCharter I).quota H := by
   obtain ⟨habove, -, hx_sum, hx_nn⟩ :=
-    nonparametric_above_stays hℓ_pos hℓ_sum hG_in hG_out hA_nonneg hK_pos
+    nonparametric_above_stays hℓ_sum hG_in hG_out hA_nonneg hK_pos
       h0_strict h0_weak h0_out hstep_strict hstep_weak T
   set x : I → ℝ := fun i => A T i / ∑ k, A T k
   have hmaj : 1 / 2 < ∑ i ∈ G, x i := hw_work.trans_lt (sum_lt_sum_of_nonempty hG_in habove)

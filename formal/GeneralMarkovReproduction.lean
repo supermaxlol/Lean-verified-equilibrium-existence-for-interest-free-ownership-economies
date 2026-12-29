@@ -193,7 +193,7 @@ theorem core_state_only_voteEq {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500)
     exact min_le_left K q
   refine ⟨K, q, hK, hq, z, a, Γ, s0, hv, hl, hsafe, fun n => ?_⟩
   have hK0 : W.P.K0 = K := rfl
-  have hcap0 : CompleteLoopRationed.capTot W.P = q := hcq.symm
+  have hcap0 : CompleteLoopRationed.capTot W.P = q := hcq
   have hain : (fun j => ain (W.house q) j (a j) n) = fun j => W.x0 j * K := by
     funext j
     unfold ain

@@ -265,10 +265,10 @@ theorem complete_loop_embeds_in_general_theory [Nonempty I]
       s 0 0 0 = D.P.K0 ∧
       y 0 = out 0 - inv 0 ∧
       ∀ t : Fin T, s 0 t.succ 0 ≤ (1 - D.P.δ) * s 0 t.castSucc 0 + inv 0 t 0 := by
-  intro E
+  dsimp only
   refine ⟨fun i x hx => Finset.sum_congr rfl fun t _ => by
-    show D.P.β i ^ t.val * tangentExt (D.σ i) d (x t 0) = _
     rw [tangentExt_eq (hx t)], ?_⟩
+  let E := coreToGeneral b d hd T
   obtain ⟨p, _lam, _spot, x, y, q, div, s, inv, out, hp0, hpsum, -, -, -, -, -,
     hy, hq, hdiv, hdiv_sum, -, hbud, hopt, hclear, -, hstock⟩ :=
     E.general_ownership_equilibrium_exists
@@ -312,10 +312,12 @@ theorem yearly_core_embedding_witness :
     ∃ (p : Fin 2 → Fin 1 → ℝ) (x : Fin 2 → Fin 2 → Fin 1 → ℝ)
       (y : Fin 1 → Fin 2 → Fin 1 → ℝ) (q : Fin 1 → ℝ)
       (div : Fin 2 → Fin 1 → ℝ) (s : Fin 1 → Fin 3 → Fin 1 → ℝ),
-      0 < q 0 ∧ (∑ i, div i 0) = q 0 ∧ s 0 0 0 = yearD.P.K0 := by
-  obtain ⟨hU, p, x, y, q, div, s, _inv, _out, hq, -, -, -, hdiv_sum, -, -, -, hs0, -, -⟩ :=
+      0 < q 0 ∧ (∑ t, p t 0) = 1 ∧ (∑ i, div i 0) = q 0 ∧
+      (∀ t, ∑ i, x i t 0 ≤ ∑ i, E.ω i t 0 + y 0 t 0) ∧
+      s 0 0 0 = yearD.P.K0 := by
+  obtain ⟨hU, p, x, y, q, div, s, _inv, _out, hq, -, hpsum1, -, hdiv_sum, -, -, hclear, hs0, -, -⟩ :=
     complete_loop_embeds_in_general_theory yearD_base (d := 1 / 100) (by norm_num) 2
-  exact ⟨hU, p, x, y, q, div, s, hq, hdiv_sum, hs0⟩
+  exact ⟨hU, p, x, y, q, div, s, hq, hpsum1, hdiv_sum, hclear, hs0⟩
 
 end Embedding
 
