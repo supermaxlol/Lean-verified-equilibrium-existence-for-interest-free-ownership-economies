@@ -122,8 +122,11 @@ theorem proportional_spanning_iff [Nonempty I]
     have hscale : α i • ((α i)⁻¹ • x') = x' := by
       funext s
       simp only [Pi.smul_apply, smul_eq_mul, mul_inv_cancel_left₀ (hα i).ne']
-    have hUx' : U i x' = c i * (α i * U0 ((α i)⁻¹ • x')) := by
-      rw [← hscale, hrep i _ (by rw [hscale]; exact hx'.1), hhom (α i) (hα i) _ hmem.1]
+    have hUx' : U i x' = c i * (α i * U0 ((α i)⁻¹ • x')) :=
+      calc U i x' = U i (α i • ((α i)⁻¹ • x')) := by rw [hscale]
+        _ = c i * U0 (α i • ((α i)⁻¹ • x')) :=
+            hrep i _ (fun s => mul_nonneg (hα i).le (hmem.1 s))
+        _ = c i * (α i * U0 ((α i)⁻¹ • x')) := by rw [hhom (α i) (hα i) _ hmem.1]
     have hUZ : U i (α i • Z) = c i * (α i * U0 Z) := by
       rw [hrep i _ (hαZ i), hhom (α i) (hα i) Z hZ]
     rw [hUx', hUZ]
@@ -159,9 +162,11 @@ theorem proportional_ray_unique
   have hscale : α i • ((α i)⁻¹ • x i) = x i := by
     funext s
     simp only [Pi.smul_apply, smul_eq_mul, mul_inv_cancel_left₀ (hα i).ne']
-  have h1 : U i (x i) = c i * (α i * U0 ((α i)⁻¹ • x i)) := by
-    nth_rewrite 1 [← hscale]
-    rw [hrep i _ (by rw [hscale]; exact (hx i).1.1), hhom (α i) (hα i) _ hmem.1]
+  have h1 : U i (x i) = c i * (α i * U0 ((α i)⁻¹ • x i)) :=
+    calc U i (x i) = U i (α i • ((α i)⁻¹ • x i)) := by rw [hscale]
+      _ = c i * U0 (α i • ((α i)⁻¹ • x i)) :=
+          hrep i _ (fun s => mul_nonneg (hα i).le (hmem.1 s))
+      _ = c i * (α i * U0 ((α i)⁻¹ • x i)) := by rw [hhom (α i) (hα i) _ hmem.1]
   have h2 : U i (α i • Z) = c i * (α i * U0 Z) := by
     rw [hrep i _ hαZ_mem.1, hhom (α i) (hα i) Z hZ]
   rw [h1, h2] at hge
@@ -238,7 +243,11 @@ theorem fixed_claim_trades_under_mrs_gap
       U1 x1 < U1 x1' ∧ U2 x2 < U2 x2' := by
   refine ⟨δ, -δ, hδ.ne', by ring, hpos1, ?_, by ring, by ring, by ring, hg1, ?_⟩
   · refine ⟨by linarith [hpos2.1], by linarith [hpos2.2.1], by linarith [hpos2.2.2]⟩
-  · convert hg2 using 2 <;> ring
+  · have heq : (x2.1 - q * -δ, x2.2.1 + -δ, x2.2.2 + -δ) =
+        (x2.1 + q * δ, x2.2.1 - δ, x2.2.2 - δ) :=
+      Prod.ext (by ring) (Prod.ext (by ring) (by ring))
+    rw [heq]
+    exact hg2
 
 end DebtDichotomy
 
@@ -266,7 +275,7 @@ theorem ad_debt_overhang_NEGATIVE
 /-- **General sequential single-date fixed-debt overhang non-existence (NEGATIVE).**
 In a credit-free sequential economy with date-by-date budgets, unpayable fixed obligations at a single date `d0` eliminate all sequential equilibria even when the debtor holds arbitrarily large endowments at other dates. -/
 theorem seq_date_debt_overhang_NEGATIVE
-    {I J D G : Type*} [Fintype I] [Fintype J] [Fintype D] [Fintype G]
+    {I J D G : Type*} [Fintype I] [Fintype J] [Fintype D] [Fintype G] [DecidableEq D]
     (E : SeqEconomy I J D G) (d0 : D) (liab_d : I → G → ℝ) {i0 : I}
     (hover : ∀ p ∈ Pset D G, ∀ y : J → D × G → ℝ, (∀ j, y j ∈ E.Y j) →
       vd p d0 (E.ω i0) + ∑ j, E.θ i0 j * vd p d0 (y j) < val (block p d0) (liab_d i0)) :
@@ -439,7 +448,8 @@ theorem general_dichotomy_witness :
     have hpnn0 : 0 ≤ p (0, 0) := hp0.1 0
     have hpnn1 : 0 ≤ p (0, 1) := hp0.1 1
     have hy0 : ∀ j, vd p 0 (y j) ≤ 0 := fun j => by
-      obtain ⟨t, ht, rfl⟩ := hy j
+      obtain ⟨t, ht, hyt⟩ := hy j
+      rw [← hyt]
       unfold SequentialEconomy.vd
       rw [Fin.sum_univ_two]
       simp only [Pi.smul_apply, smul_eq_mul, investDir]
@@ -465,7 +475,8 @@ theorem general_dichotomy_witness :
   · refine ad_debt_overhang_NEGATIVE witnessSeq.toEconomy liab_all (i0 := 0) ?_
     intro p hp y hy
     have hy_le : ∀ j, val p (y j) ≤ 1 := fun j => by
-      obtain ⟨t, ht, rfl⟩ := hy j
+      obtain ⟨t, ht, hyt⟩ := hy j
+      rw [← hyt]
       have h1 : ∀ s, (t • investDir) s ≤ 1 := fun s => by
         rcases s with ⟨d, g⟩
         fin_cases d <;> fin_cases g <;> simp [investDir, Pi.smul_apply, smul_eq_mul] <;> linarith [ht.1, ht.2]

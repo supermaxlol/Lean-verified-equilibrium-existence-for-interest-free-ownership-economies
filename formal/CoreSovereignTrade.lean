@@ -39,10 +39,10 @@ open Finset
 open OWRV.RecursiveViability
 open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure CompleteLoopProduction
   CompleteLoopRationed CompleteLoopTree CompleteLoopTreeInf CompleteLoopNodeRange
-  CompleteLoopVoteTreeHouse CompleteLoopVoteTree CompleteLoopVoteTreeRange CompleteLoopVoteNode
-  CompleteLoopVoteTreeCut CompleteLoopWitness CrraGeneralSigma
-  CoreRuleKeepsItself CoreFirstCharter CoreAboveStays CoreBothKeep CoreLockCost CoreLaterVotes
-  CoreStartsThatLast CoreMixedRegime CompleteLoopDebtOverhang
+  CompleteLoopVoteTreeHouse CompleteLoopVoteTree CompleteLoopVoteTreeChain
+  CompleteLoopVoteTreeRange CompleteLoopVoteNode CompleteLoopVoteTreeCut CompleteLoopWitness
+  CrraGeneralSigma CoreRuleKeepsItself CoreFirstCharter CoreAboveStays CoreBothKeep CoreLockCost
+  CoreLaterVotes CoreStartsThatLast CoreMixedRegime CompleteLoopDebtOverhang
 open CompleteLoopTreeRangeInfinite (ich)
 open VotingRulesOnMenu (VotingRule majorityRule)
 
