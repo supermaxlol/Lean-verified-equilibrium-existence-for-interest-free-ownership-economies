@@ -1502,7 +1502,7 @@ theorem rest_or_two_date_eventually [W.Plain] (S : Steady W lbar k lam Kb e) {τ
   refine rest_or_two_date S (by omega) hτ hτ' h0 hc hrest hc' S' h hs hD hD2 hd_pre hd_post ?_
   linarith
 
-/-- **Below its part of the work, with a sunset (PROVED conditional on the step bound `hstep`; PARTIAL as a game).** As `foresight_below`, but the split is `τ'` at dates before `T` and the rest split `τ` from `T` on, given by the explicit sunset sequence `hs`. No second vote is claimed: `hs` is a hypothesis on the outcome, and that such an outcome exists is **OPEN**. The bounds are now proved, not assumed: capital stays between the two rests (`seq_barrier_below` below, `seq_barrier_above_of_step` above, the latter conditional on the named step bound `hstep`), and the share stays below the work part (`CoreAboveStays.above_stays`). Before `T` each later date gains at most the same `D` as the permanent motion, at the envelope of `Steady.date_le`, which is an upper bound on the gain at the prices of the rest, not the gain itself. From `T` on it gains at most `D + D2`, where `D2` is uniform: it does not depend on `T` or on the outcome, only on the town numbers through `hpost`. When `D` for ever and the discounted `D2` are together worth less than the first date, the household loses over its life. The levy taken at each date has no named receiver in this account. -/
+/-- **Below its part of the work, with a sunset (PROVED conditional on the step bound `hstep`; PARTIAL as a game).** As `foresight_below`, but the split is `τ'` at dates before `T` and the rest split `τ` from `T` on, given by the explicit sunset sequence `hs`. No second vote is claimed: `hs` is a hypothesis on the outcome, and that such an outcome exists is **OPEN**. The bounds are now proved, not assumed: capital stays between the two rests (`seq_barrier_below` below, `seq_barrier_above_of_step` above, the latter conditional on the named step bound `hstep`; the eventual wage step `hwage` it also needs is proved inside, not assumed), and the share stays below the work part (`CoreAboveStays.above_stays`). Before `T` each later date gains at most the same `D` as the permanent motion, at the envelope of `Steady.date_le`, which is an upper bound on the gain at the prices of the rest, not the gain itself. From `T` on it gains at most `D + D2`, where `D2` is uniform: it does not depend on `T` or on the outcome, only on the town numbers through `hpost`. When `D` for ever and the discounted `D2` are together worth less than the first date, the household loses over its life. The levy taken at each date has no named receiver in this account. -/
 theorem foresight_below_two_date [W.Plain] (S : Steady W lbar k lam Kb e) (hlam : 0 < lam) {G : Finset I} (hC : CoreAboveStays.Classes W.toVData G)
     {τ τ' K1 dw D2 : ℝ} {T : ℕ} (hT : 0 < T) (hτ : τ ∈ Set.Icc W.tlo W.thi) (hτ' : τ' ∈ Set.Icc W.tlo W.thi)
     (hττ : τ' < τ) (hθ : W.prod.α / (W.prod.α + W.prod.ω) ≤ τ)
@@ -1599,7 +1599,7 @@ theorem foresight_below_two_date [W.Plain] (S : Steady W lbar k lam Kb e) (hlam 
       linarith
     linarith
 
-/-- **Above its part of the work, with a sunset (PROVED; PARTIAL as a game).** As `foresight_above`, but the split is `τ'` at dates before `T` and the rest split `τ` from `T` on, given by the explicit sunset sequence `hs`. No second vote is claimed: `hs` is a hypothesis on the outcome, and that such an outcome exists is **OPEN**. Here the split never rises, so both barriers are proved with no step hypothesis (`seq_barrier_below`, `seq_barrier_above`), and the share stays above the work part (`CoreAboveStays.above_stays`). Before `T` each later date gains at most the same `D` as the permanent motion, at the envelope of `Steady.date_le`, not the gain itself. From `T` on at most `D + D2`, with `D2` uniform in `T` and in the outcome through `hpost`. The levy taken at each date has no named receiver in this account. -/
+/-- **Above its part of the work, with a sunset (PROVED; PARTIAL as a game).** As `foresight_above`, but the split is `τ'` at dates before `T` and the rest split `τ` from `T` on, given by the explicit sunset sequence `hs`. No second vote is claimed: `hs` is a hypothesis on the outcome, and that such an outcome exists is **OPEN**. Here the split never rises, so both barriers are proved with no step hypothesis (`seq_barrier_below`, `seq_barrier_above`; the eventual wage step `hwage` the latter needs is proved inside from `T` on, not assumed), and the share stays above the work part (`CoreAboveStays.above_stays`). Before `T` each later date gains at most the same `D` as the permanent motion, at the envelope of `Steady.date_le`, not the gain itself. From `T` on at most `D + D2`, with `D2` uniform in `T` and in the outcome through `hpost`. The levy taken at each date has no named receiver in this account. -/
 theorem foresight_above_two_date [W.Plain] (S : Steady W lbar k lam Kb e) (hlam : 0 < lam) {G : Finset I} (hC : CoreAboveStays.Classes W.toVData G)
     {τ τ' K1 dw D2 : ℝ} {T : ℕ} (hT : 0 < T) (hτ : τ ∈ Set.Icc W.tlo W.thi) (hτ' : τ' ∈ Set.Icc W.tlo W.thi)
     (hττ : τ < τ') (hθ : τ ≤ W.prod.α / (W.prod.α + W.prod.ω))
@@ -1739,7 +1739,7 @@ theorem step_iff_slack (S : Steady W lbar k lam Kb e) {τ0 τ1 Ka Kb : ℝ}
     have h1 := (le_max_left _ _).trans h
     linarith
   · intro h
-    exact max_le.2 ⟨by linarith, hres⟩
+    exact max_le (by linarith) hres
 
 /-- **The step bound at a split that does not rise (PROVED).** This is the step proved inside `seq_barrier_above`, named on its own: if `τ1 ≤ τ0` the wage jump is not positive and the slack is not negative, so `step_iff_slack` gives the bound. The claims direction needs no `hstep` hypothesis for this reason. -/
 theorem step_of_not_rise (S : Steady W lbar k lam Kb e) {τ0 τ1 Ka Kb : ℝ}
@@ -1808,7 +1808,8 @@ def SunsetOutcome (W : VInf Unit I κ J) (r : VotingRulesOnMenu.VotingRule I)
 theorem pinned_split {r : VotingRulesOnMenu.VotingRule I} {τ0 c' : ℝ}
     {z : Plan (IHist Unit)} {a : I → IHist Unit → ℝ}
     (h : (other W r τ0 τ0).VoteEq c' z a) (t : ℕ) : z (at' t) 2 = τ0 := by
-  have hmem := ((other W r τ0 τ0).full c').wide (h.split_mem (at' t))
+  have hmem : z (at' t) 2 ∈ Set.Icc (other W r τ0 τ0).tlo (other W r τ0 τ0).thi :=
+    ((other W r τ0 τ0).full c').wide (n := at' t) (h.split_mem (at' t))
   obtain ⟨h1, h2⟩ := hmem
   have e1 : (other W r τ0 τ0).tlo = τ0 := rfl
   have e2 : (other W r τ0 τ0).thi = τ0 := rfl
@@ -1818,7 +1819,7 @@ theorem pinned_split {r : VotingRulesOnMenu.VotingRule I} {τ0 c' : ℝ}
 
 /-- **No sunset outcome in a pinned ballot (NEGATIVE).** If `τ' ≠ τ` and `0 < T`, there is no `SunsetOutcome` in the setting whose ballot is pinned at `τ'`: the split at `T` would have to be both. So a sunset cannot be forced by pinning the ballot in one fixed setting; it needs a ballot containing both splits and voters who choose them in that order, or a second vote that rebases the ballot or the rule at `T`. Neither is constructed, and both remain **OPEN**. -/
 theorem sunsetOutcome_pinned_NEGATIVE {r : VotingRulesOnMenu.VotingRule I}
-    {τ' τ : ℝ} {T : ℕ} (hττ : τ' ≠ τ) (hT : 0 < T) :
+    {τ' τ : ℝ} {T : ℕ} (hττ : τ' ≠ τ) (_hT : 0 < T) :
     ¬ SunsetOutcome W r τ' τ' τ' τ T := by
   rintro ⟨c', z, a, -, h, hs⟩
   have h1 := pinned_split h T
@@ -1832,7 +1833,8 @@ theorem sunsetOutcome_ballot {r : VotingRulesOnMenu.VotingRule I}
     (h : SunsetOutcome W r lo hi τ' τ T) : τ' ∈ Set.Icc lo hi ∧ τ ∈ Set.Icc lo hi := by
   obtain ⟨c', z, a, -, hv, hs⟩ := h
   have hmem : ∀ t, z (at' t) 2 ∈ Set.Icc lo hi := fun t => by
-    have hm := ((other W r lo hi).full c').wide (hv.split_mem (at' t))
+    have hm : z (at' t) 2 ∈ Set.Icc (other W r lo hi).tlo (other W r lo hi).thi :=
+      ((other W r lo hi).full c').wide (n := at' t) (hv.split_mem (at' t))
     have e1 : (other W r lo hi).tlo = lo := rfl
     have e2 : (other W r lo hi).thi = hi := rfl
     rwa [e1, e2] at hm
