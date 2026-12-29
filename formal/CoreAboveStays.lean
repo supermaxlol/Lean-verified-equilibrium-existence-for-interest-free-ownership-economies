@@ -12,7 +12,7 @@ import CoreFirstCharter
 
 ## PROVED
 
-- `above_stays`: two classes. The upper class starts with more claims for each unit of work. Then at every node everybody in it holds a larger part of all claims than of all work, and everybody else a
+- `above_stays`: two classes. It, `order_kept` and `step_strict` hold in an economy plain but for its ballot (`VInf.PlainButBallot`): only that labour does not differ by node is used, through `VInf.PlainButBallot.y`; the ballot's limits may differ by node. `claims_vote` and `heads_vote` still need the plain ballot, since they name its ends. The upper class starts with more claims for each unit of work. Then at every node everybody in it holds a larger part of all claims than of all work, and everybody else a
   smaller one. Real shocks, closures that shut financing, and the limit of no debt.
 - `first_charter_working`, the main result. The upper class does at least half of the work and is less than half of the heads. Under votes by claims every vote leaves the levy on work, at every node, in every
   outcome that keeps the accounts. Under votes by heads every vote puts it on claims. The people, the technology, the shocks and the first claims are the same.
@@ -94,7 +94,7 @@ variable {S : Type u} [Fintype S] {I κ J : Type*} [Fintype I] [DecidableEq I] [
   {W : VInf S I κ J} {lbar c : ℝ} {k : ℕ} {z : Plan (IHist S)} {a : I → IHist S → ℝ}
 
 /-- `i` holds at least as many claims for each unit of work as `j`: coming in, and carried out. -/
-theorem step_order [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (h : W.VoteEq c z a) {i j : I} (hi : 0 < W.ℓ i) (hj : 0 < W.ℓ j)
+theorem step_order [W.PlainButBallot] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (h : W.VoteEq c z a) {i j : I} (hi : 0 < W.ℓ i) (hj : 0 < W.ℓ j)
     (hβ : W.P.β i = W.P.β j) (hσ : W.σ i = W.σ j) (hr : ∀ n, 0 ≤ W.r c z n) {n : IHist S}
     (hin : ain (W.house c) j (a j) n * W.ℓ i ≤ ain (W.house c) i (a i) n * W.ℓ j) : a j n * W.ℓ i ≤ a i n * W.ℓ j := by
   classical
@@ -114,7 +114,7 @@ theorem step_order [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
     have h1 := (hne x hx).ne'
     simp only [hC, hA, hp, hw]
     unfold cN
-    rw [VInf.Plain.y]
+    rw [VInf.PlainButBallot.y]
     field_simp
   have hC0 : ∀ x, x = i ∨ x = j → ∀ m, 0 < C x m := fun x hx m => div_pos (h.pos x m) (hne x hx)
   have p1 : p i n < p j n := by
@@ -184,7 +184,7 @@ theorem step_order [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
   have hcB : ∀ x, x = i ∨ x = j → ∀ m, cN (W.house c) (W.r c z) (W.y c z) x (B x) m = W.ℓ x * D x m := fun x hx m => by
     have hx0 := (hne x hx).ne'
     unfold cN
-    rw [hBin x hx, VInf.Plain.y]
+    rw [hBin x hx, VInf.PlainButBallot.y]
     simp only [hB, hD]
     by_cases h1 : Below (itree S) n m
     · rw [ite_eq_left h1, ite_eq_left h1]
@@ -194,7 +194,7 @@ theorem step_order [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
         rw [e]; ring
       · rw [ite_eq_left ⟨h1, h2⟩, ite_eq_right h2, hCe i (Or.inl rfl), hCe j (Or.inr rfl)]
         simp only [hav]; ring
-    · rw [ite_eq_right h1, ite_eq_right h1, ite_eq_right fun h3 => h1 h3.1, ← VInf.Plain.y]
+    · rw [ite_eq_right h1, ite_eq_right h1, ite_eq_right fun h3 => h1 h3.1, ← VInf.PlainButBallot.y]
       show cN (W.house c) (W.r c z) (W.y c z) x (a x) m = _
       simp only [hC]; field_simp
   have ci := hCe i (Or.inl rfl) n
@@ -282,7 +282,7 @@ theorem step_order [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
   linarith
 
 /-- **Whoever has more claims for each unit of work never has fewer (PROVED)**, through shocks, closures and the limit of no debt. -/
-theorem order_kept [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (h : W.VoteEq c z a) {i j : I} (hi : 0 < W.ℓ i) (hj : 0 < W.ℓ j)
+theorem order_kept [W.PlainButBallot] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (h : W.VoteEq c z a) {i j : I} (hi : 0 < W.ℓ i) (hj : 0 < W.ℓ j)
     (hβ : W.P.β i = W.P.β j) (hσ : W.σ i = W.σ j) (hr : ∀ n, 0 ≤ W.r c z n) (h0 : W.x0 j * W.ℓ i ≤ W.x0 i * W.ℓ j) (n : IHist S) :
     ain (W.house c) j (a j) n * W.ℓ i ≤ ain (W.house c) i (a i) n * W.ℓ j := by
   refine (itree S).induction (fun n => ain (W.house c) j (a j) n * W.ℓ i ≤ ain (W.house c) i (a i) n * W.ℓ j) (fun n hn => ?_) (fun n m hn ih => ?_) n
@@ -362,7 +362,7 @@ theorem left_is_worth (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (h : W
   linarith
 
 /-- **Whoever has strictly more claims for each unit of work keeps strictly more (PROVED)**, as long as it carries any. -/
-theorem step_strict [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (h : W.VoteEq c z a) {i j : I} (hi : 0 < W.ℓ i) (hj : 0 < W.ℓ j)
+theorem step_strict [W.PlainButBallot] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (h : W.VoteEq c z a) {i j : I} (hi : 0 < W.ℓ i) (hj : 0 < W.ℓ j)
     (hβ : W.P.β i = W.P.β j) (hσ : W.σ i = W.σ j) (hr : ∀ n, 0 < W.r c z n) {n : IHist S}
     (hin : ain (W.house c) j (a j) n * W.ℓ i < ain (W.house c) i (a i) n * W.ℓ j) (ha : 0 < a i n) : a j n * W.ℓ i < a i n * W.ℓ j := by
   have hr0 := fun n => (hr n).le
@@ -392,7 +392,7 @@ theorem step_strict [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k
     have h2 := h2 hne
     rw [hl]
     unfold eatN cN
-    rw [VInf.Plain.y, VInf.Plain.y]
+    rw [VInf.PlainButBallot.y, VInf.PlainButBallot.y]
     field_simp
     linear_combination W.r c z m * h2 - h1
   have full : ∀ m, Below (itree S) n m → m ≠ n → (Full W c a j m ↔ Full W c a i m) := fun m hm hne => by
@@ -447,7 +447,7 @@ theorem step_strict [W.Plain] (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k
   have g6 : eatN W c z a j n < l * eatN W c z a i n := by
     rw [hl, div_mul_eq_mul_div, lt_div_iff₀ hi]
     unfold eatN cN
-    rw [VInf.Plain.y, VInf.Plain.y]
+    rw [VInf.PlainButBallot.y, VInf.PlainButBallot.y]
     have := mul_lt_mul_of_pos_left hin (hr n)
     linarith
   have hσ1 := b.σ_gt_one i
@@ -471,7 +471,7 @@ structure Classes {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fin
 section Both
 
 variable {S : Type u} [Fintype S] [Nonempty S] {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
-  {W : VInf S I κ J} [W.Plain] {lbar c : ℝ} {k : ℕ} {z : Plan (IHist S)} {a : I → IHist S → ℝ} {G : Finset I}
+  {W : VInf S I κ J} [W.PlainButBallot] {lbar c : ℝ} {k : ℕ} {z : Plan (IHist S)} {a : I → IHist S → ℝ} {G : Finset I}
   (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (h : W.VoteEq c z a) (hl : ∀ n, NodeLinks (W.full c) z a n) (hC : Classes W.toVData G)
 include b ho h hl hC
 
@@ -530,7 +530,7 @@ theorem above_stays (n : IHist S) : (∀ i ∈ G, W.ℓ i < xN (W.full c) plain 
     rw [e, div_lt_iff₀ hK]; linarith
 
 /-- **Votes by claims (PROVED).** The upper class does at least half of the work. Then its claims are more than half at every node, and every vote leaves the levy on work as far as the ballot allows. -/
-theorem claims_vote (hr : W.rule = VotingRulesOnMenu.majorityRule) (hw : 1 / 2 ≤ ∑ i ∈ G, W.ℓ i) (n : IHist S) :
+theorem claims_vote [W.Plain] (hr : W.rule = VotingRulesOnMenu.majorityRule) (hw : 1 / 2 ≤ ∑ i ∈ G, W.ℓ i) (n : IHist S) :
     1 / 2 < ∑ i ∈ G, xN (W.full c) plain z a n i ∧ (0 < W.lam n → z n 2 = W.tlo) := by
   obtain ⟨h1, -⟩ := above_stays b ho h hl hC n
   have h2 : 1 / 2 < ∑ i ∈ G, xN (W.full c) plain z a n i := hw.trans_lt (sum_lt_sum_of_nonempty hC.some_in h1)
@@ -551,7 +551,7 @@ theorem claims_vote (hr : W.rule = VotingRulesOnMenu.majorityRule) (hw : 1 / 2 �
     exact mul_pos_of_neg_of_neg (by linarith) (by linarith [h1 i hi])
 
 /-- **Votes by heads (PROVED).** The lower class has more than half of the heads. Then every vote puts the levy on claims as far as the ballot allows. -/
-theorem heads_vote (hr : W.rule = headsRule I) (hm : 2 * G.card < Fintype.card I) (n : IHist S) (hn : 0 < W.lam n) : z n 2 = W.thi := by
+theorem heads_vote [W.Plain] (hr : W.rule = headsRule I) (hm : 2 * G.card < Fintype.card I) (n : IHist S) (hn : 0 < W.lam n) : z n 2 = W.thi := by
   classical
   obtain ⟨-, h1⟩ := above_stays b ho h hl hC n
   by_contra hne

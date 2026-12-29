@@ -41,6 +41,9 @@ plans are `VInf.Alloc`; the ballots use the original `ySplit` and `yInv`.
   set serves every ballot on the split inside the economy's own, too.
 - Labour, the ballot's limits and the voting rule may differ by node, within
   `CompleteLoopVoteTree.NodeData`. `VInf.Plain` names the case where they do not.
+  `VInf.PlainButBallot` names the wider case where labour and the voting rule do
+  not differ by node but the ballot's limits may: a ballot that is one split
+  before a date and another from that date on is of this kind, and is not plain.
 - The steps, each PROVED:
   - `cut_ok`, `votes_consumption_floor`: every cut of the tree at date `T` has a
     vote equilibrium, with bounds that do not depend on `T`.
@@ -151,6 +154,32 @@ theorem VInf.Plain.out (W : VInf S I κ J) [hW : W.Plain] :
   obtain rfl : hi = fun _ => D.thi := h4
   obtain rfl : rl = fun _ => D.rule := h5
   exact ⟨D, lam, kap, pr, rfl⟩
+
+/-- **Nothing but the levy, the gate, the chances and the ballot's limits differs
+by history.** Labour is the one amount `ℓ` at every node and the voting rule is
+the same at every node, but the ballot's limits `lo` and `hi` may differ by
+node, so a charter clause that pins the split to one value before a date and
+another from that date on is of this kind. Every plain economy is of this kind.
+Results that use only that labour does not differ by node are stated for this
+class, not for `VInf.Plain`. -/
+class VInf.PlainButBallot (W : VInf S I κ J) : Prop where
+  lq : W.lq = 1
+  lab : W.lab = fun j _ => W.ℓ j
+  rl_const : ∀ n m, W.rl n = W.rl m
+
+instance (W : VInf S I κ J) [hW : W.Plain] : W.PlainButBallot :=
+  ⟨hW.lq, hW.lab, fun n m => by rw [hW.rl]⟩
+
+theorem VInf.PlainButBallot.out (W : VInf S I κ J) [hW : W.PlainButBallot] :
+    ∃ (D : VData I κ J) (lam kap pr lo hi : IHist S → ℝ)
+      (rl : IHist S → VotingRulesOnMenu.VotingRule I)
+      (keep : NodeData D.ℓ D.tlo D.thi D.rule (itree S) kap 1 (fun j _ => D.ℓ j) lo hi rl),
+      W = { D with lam := lam, kap := kap, pr := pr, lo := lo, hi := hi, rl := rl, keep := keep } := by
+  obtain ⟨D, lam, kap, pr, lq, lab, lo, hi, rl, keep⟩ := W
+  obtain ⟨h1, h2, -⟩ := hW
+  obtain rfl : lq = 1 := h1
+  obtain rfl : lab = fun j _ => D.ℓ j := h2
+  exact ⟨D, lam, kap, pr, lo, hi, rl, keep, rfl⟩
 
 /-- **The economy cut at date `T`**, with the least capacity `c` to carry out
 of every node. -/
@@ -335,6 +364,15 @@ omit [Fintype S] in
 /-- In a plain economy a household earns its one amount of labour times the wage. -/
 theorem VInf.Plain.y {W : VInf S I κ J} [hW : W.Plain] {c : ℝ} {z : Plan (IHist S)} (j : I)
     (n : IHist S) : W.y c z j n = W.ℓ j * wgN (W.full c) plain z n := by
+  show W.lab j n * _ = _; rw [hW.lab]
+
+omit [Fintype S] in
+/-- In an economy plain but for its ballot a household earns its one amount of
+labour times the wage, as in a plain economy: only that labour does not differ
+by node is used. -/
+theorem VInf.PlainButBallot.y {W : VInf S I κ J} [hW : W.PlainButBallot] {c : ℝ}
+    {z : Plan (IHist S)} (j : I) (n : IHist S) :
+    W.y c z j n = W.ℓ j * wgN (W.full c) plain z n := by
   show W.lab j n * _ = _; rw [hW.lab]
 
 /-- The economy a household faces, at incomes `y'`. -/
@@ -2194,3 +2232,5 @@ end CompleteLoopVoteTreeCut
 #print axioms CompleteLoopVoteTreeCut.VInf.keep_cut
 #print axioms CompleteLoopVoteTreeCut.VInf.Plain.out
 #print axioms CompleteLoopVoteTreeCut.VInf.Plain.y
+#print axioms CompleteLoopVoteTreeCut.VInf.PlainButBallot.out
+#print axioms CompleteLoopVoteTreeCut.VInf.PlainButBallot.y

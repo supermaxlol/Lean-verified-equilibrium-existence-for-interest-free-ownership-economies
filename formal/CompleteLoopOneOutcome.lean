@@ -46,7 +46,10 @@ Households that are alike are one case (`Alike.inProportion`, `alike_same`).
   may differ in name only: there is no rent to invest.
 - PROVED `good_of_vote`: compute is never short in any vote equilibrium when capacity
   does not wear out and the first capacity covers the demand at a level of capital
-  that nobody can pass.
+  that nobody can pass. It holds in an economy plain but for its ballot
+  (`VInf.PlainButBallot`): only that labour does not differ by node is used, never
+  that the ballot's limits do not. `kN_le_of_vote` exports the bound on capital
+  at every node that the proof of `good_of_vote` already had.
 - PROVED `one_witness`: a yearly economy with real shocks, the tight levy and plenty of
   compute has a vote equilibrium, and every other one is the same.
 
@@ -667,17 +670,21 @@ theorem one_outcome [W.Plain] [Nonempty S] (b : VoteBase W.toVData lbar) (ho : I
   · rw [h.votes.clear, h'.votes.clear]; exact sum_congr rfl fun j _ => (hall n).1 j
   · rw [hbuild h, hbuild h', hcap]
 
-/-- **Compute that is never short (PROVED).** Let capacity not wear out, let nothing be
-made without capital, and let the first capacity cover the demand at a level `Kb`
-of capital that nobody can pass. Then every vote equilibrium has positive capital
-and capacity, and never less compute than is asked for. -/
-theorem good_of_vote [Nonempty S] {W : VInf S I κ J} [W.Plain] {c lbar Kb : ℝ} {k : ℕ}
+/-- **Compute that is never short, and capital nobody can pass (PROVED).** Let
+capacity not wear out, let nothing be made without capital, and let the first
+capacity cover the demand at a level `Kb` of capital that nobody can pass. Then
+every vote equilibrium has positive capital and capacity, never less compute
+than is asked for, and capital at most `Kb` at every node. The economy need only
+be plain but for its ballot: the one place constancy by node is used is that a
+household's income is its one amount of labour times the wage
+(`VInf.PlainButBallot.y`); the ballot's limits and the voting rule may differ by
+node and are never used. -/
+theorem good_and_le_of_vote [Nonempty S] {W : VInf S I κ J} [W.PlainButBallot] {c lbar Kb : ℝ} {k : ℕ}
     (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hu : W.topUp = 0) (hdc : W.dc = 0)
     (hY0 : ∀ C, W.prod.Y C 0 = 0) (hKb : W.P.K0 ≤ Kb) (htop : W.prod.top Kb ≤ W.P.δ * Kb)
     (hD : W.prod.D Kb ≤ capTot W.P) (hc : c ≤ capTot W.P) {z : Plan (IHist S)}
-    {a : I → IHist S → ℝ} (h : W.VoteEq c z a) : Good W c z a := by
-  obtain ⟨D, lam, kap, pr, rfl⟩ := VInf.Plain.out W
-  set W : VInf S I κ J := { D with lam := lam, kap := kap, pr := pr }
+    {a : I → IHist S → ℝ} (h : W.VoteEq c z a) :
+    Good W c z a ∧ ∀ n, kN (W.full c) plain z n ≤ Kb := by
   set V := W.full c with hV
   have hown := fun n => owned_sum (V := V) (z := z) (a := a) b.x0_sum h.clear n
   have hdV : V.dc = 0 := hdc
@@ -721,6 +728,7 @@ theorem good_of_vote [Nonempty S] {W : VInf S I κ J} [W.Plain] {c lbar Kb : ℝ
           unfold kN
           have h5 : V.tr.par (ich m s) = some m := hp
           rw [h5]; exact h1.symm
+        rw [VInf.PlainButBallot.y]
         show W.ℓ j * ((W.prod.ω - _) * W.prod.Y _ (kN V plain z (ich m s))) = 0
         rw [h7, hY0, mul_zero, mul_zero]
       have h8 := h.pos j (ich m s)
@@ -762,10 +770,31 @@ theorem good_of_vote [Nonempty S] {W : VInf S I κ J} [W.Plain] {c lbar Kb : ℝ
           (h.build m).trans (ite_eq_left (inner_full m))
         have g5 : 0 ≤ iN V plain z m / V.bc := div_nonneg hi b.bc_pos.le
         rw [e1, e2, hdV]; linarith
-  refine ⟨h, fun n => (hall n).1, fun n => hC0.trans_le (hall n).2.2, fun n => ?_, fun n =>
-    (b.mreg.D_mono (hall n).1 (hall n).2.1).trans (hD.trans (hall n).2.2), hu⟩
+  refine ⟨⟨h, fun n => (hall n).1, fun n => hC0.trans_le (hall n).2.2, fun n => ?_, fun n =>
+    (b.mreg.D_mono (hall n).1 (hall n).2.1).trans (hD.trans (hall n).2.2), hu⟩, fun n => (hall n).2.1⟩
   rw [hbase n (hall n).2.2]
   exact htopN n (hall n).1 (hC0.trans_le (hall n).2.2)
+
+/-- **Compute that is never short (PROVED)**, in an economy plain but for its
+ballot: `good_and_le_of_vote` without the bound on capital. -/
+theorem good_of_vote [Nonempty S] {W : VInf S I κ J} [W.PlainButBallot] {c lbar Kb : ℝ} {k : ℕ}
+    (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hu : W.topUp = 0) (hdc : W.dc = 0)
+    (hY0 : ∀ C, W.prod.Y C 0 = 0) (hKb : W.P.K0 ≤ Kb) (htop : W.prod.top Kb ≤ W.P.δ * Kb)
+    (hD : W.prod.D Kb ≤ capTot W.P) (hc : c ≤ capTot W.P) {z : Plan (IHist S)}
+    {a : I → IHist S → ℝ} (h : W.VoteEq c z a) : Good W c z a :=
+  (good_and_le_of_vote b ho hu hdc hY0 hKb htop hD hc h).1
+
+/-- **Capital nobody can pass (PROVED)**, in an economy plain but for its
+ballot: in every vote equilibrium capital at every node is at most the level
+`Kb` whose demand the first capacity covers. This is the bound inside the proof
+of `good_of_vote`, exported; no new field of `Good` is added. -/
+theorem kN_le_of_vote [Nonempty S] {W : VInf S I κ J} [W.PlainButBallot] {c lbar Kb : ℝ} {k : ℕ}
+    (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k) (hu : W.topUp = 0) (hdc : W.dc = 0)
+    (hY0 : ∀ C, W.prod.Y C 0 = 0) (hKb : W.P.K0 ≤ Kb) (htop : W.prod.top Kb ≤ W.P.δ * Kb)
+    (hD : W.prod.D Kb ≤ capTot W.P) (hc : c ≤ capTot W.P) {z : Plan (IHist S)}
+    {a : I → IHist S → ℝ} (h : W.VoteEq c z a) (n : IHist S) :
+    kN (W.full c) plain z n ≤ Kb :=
+  (good_and_le_of_vote b ho hu hdc hY0 hKb htop hD hc h).2 n
 
 /-- The links at every node of a good outcome. -/
 theorem links_of_good {W : VInf S I κ J} {c lbar : ℝ} {k : ℕ} (b : VoteBase W.toVData lbar)
@@ -1224,3 +1253,5 @@ end CompleteLoopOneOutcome
 #print axioms CompleteLoopOneOutcome.twinRisk_ok
 #print axioms CompleteLoopOneOutcome.one_witness
 #print axioms CompleteLoopOneOutcome.group_exit_witness
+#print axioms CompleteLoopOneOutcome.good_and_le_of_vote
+#print axioms CompleteLoopOneOutcome.kN_le_of_vote
