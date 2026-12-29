@@ -2215,6 +2215,7 @@ theorem xN_nonnegA (n : Nd) (j : I) : 0 ≤ xN V (hold ψ M) z a n j := by
 
 include hz
 
+omit [DecidableEq Nd] in
 /-- More capacity at a next node adds at most its marginal income there. -/
 theorem inc_leA (hcap : ∀ n, z n 1 = capOut V (hold ψ M) z n) {n k : Nd}
     (hk : V.tr.par k = some n) (hJ : 0 < topN V (hold ψ M) z n - baseN V z n) {θ : ℝ}
@@ -2329,9 +2330,13 @@ theorem invest_gainA (hcap : ∀ n, z n 1 = capOut V (hold ψ M) z n) {j : I} {n
       rw [sum_add_distrib, sum_ite_eq' univ n, ite_eq_left (mem_univ n), ← mul_sum] at h3
       refine h3.trans_le (le_of_eq ?_)
       unfold dInv
-      set S : ℝ := ∑ k, if V.tr.par k = some n then
-        mu V (hold ψ M) z a j k * mInc V (hold ψ M) z a k j / V.bc else 0 with hS
-      ring
+      have hS : (∑ k, if V.tr.par k = some n then
+            mu V (hold ψ M) z a j k * mInc V (hold ψ M) z a k j / V.bc else 0)
+          = ∑ k, if V.tr.par k = some n then
+            mu V (hold ψ M) z a j k * mInc V (hold ψ M) z a k j * V.bc⁻¹ else 0 :=
+        Finset.sum_congr rfl fun k _ => by
+          by_cases hk : V.tr.par k = some n <;> simp [hk, div_eq_mul_inv]
+      rw [hS]; ring
   · exfalso
     have hs : ∀ t, spN V (hold ψ M) z n t = 0 := fun t => by unfold spN; exact ite_eq_right hi
     refine absurd h1 (not_lt.mpr (le_of_eq (sum_eq_zero fun k _ => ?_)))
@@ -2564,9 +2569,9 @@ theorem held_exists_workersA (h : VHypTA V lbar M ch ψ) (hσ : ∀ j, V.σ j < 
     · exact continuousOn_finsetSum _ fun j _ => ha j n
     · exact capOut_contA h n
     · exact (hcl _ _).comp_continuousOn ((zcA n 2).add (continuousOn_finsetSum _ fun j _ =>
-        (hwc n j).mul ((sg_cont N).comp_continuousOn (dSplit_contA h ha hpos n j))))
+        (hwc n j).mul ((CompleteLoopVoteBallot.sg_cont N).comp_continuousOn (dSplit_contA h ha hpos n j))))
     · exact (hcl _ _).comp_continuousOn ((zcA n 3).add (continuousOn_finsetSum _ fun j _ =>
-        (hwc n j).mul ((sg_cont N).comp_continuousOn (dInv_contA h ha hpos n j))))
+        (hwc n j).mul ((CompleteLoopVoteBallot.sg_cont N).comp_continuousOn (dInv_contA h ha hpos n j))))
   have hmaps : ∀ N, ∀ z ∈ ZBox V MM ch, step V (hold ψ M) a N z ∈ ZBox V MM ch := by
     intro N z hz n
     exact ⟨⟨sum_nonneg fun j _ => clm_nonneg H (hnum hz) hRb hYb j n,
@@ -3002,7 +3007,10 @@ theorem bands_sigA.{u} [Nonempty I] (b : VoteBaseA D lbar)
               show q * D.prod.D (m * (1 - D.P.δ) ^ k) ≤ V.cl n
               rw [hcl, ← hm0eq, ← hcTeq])
       intro z a hv n hn
-      have hle := hr0 z a hv n hn
+      have hv' : VoteEq V (hold (fun _ => m * (1 - V.P.δ) ^ k) M) z a := by
+        show VoteEq V (hold (fun _ => m * (1 - D.P.δ) ^ k) M) z a
+        rw [← hm0eq]; exact hv
+      have hle := hr0 z a hv' n hn
       exact ⟨by show m0 ≤ z n 0; rw [hm0eq]; exact hle.1, hle.2⟩
     refine ⟨h, vote_equilibrium_on_treeA h hσV hℓV hrange,
       fun z a hv hr n => ?_⟩
@@ -3020,7 +3028,10 @@ with a vote equilibrium, slopes, capital in the band and
 theorem bandsA_of_voteBaseA.{u} [Nonempty I] (b : VoteBaseA D lbar)
     (hℓ : ∀ j, 0 < D.ℓ j) (hσ : ∀ j, D.σ j < 1) (k : ℕ) :
     ∃ m0 M c cT ch, BandsA.{u} D lbar k m0 M c cT ch := by
-  obtain ⟨m0, M, c, cT, ch, h⟩ := bands_sigA.{u} (D := D) (lbar := lbar) b hℓ k
+  have hband : ∃ m0 M c cT ch, ∀ s : I → ℝ,
+      (∀ j, 0 < s j ∧ s j < 1 ∧ s j ≤ D.σ j) →
+      BandsA.{u} (sigD D s) lbar k m0 M c cT ch := bands_sigA b hℓ k
+  obtain ⟨m0, M, c, cT, ch, h⟩ := hband
   exact ⟨m0, M, c, cT, ch,
     h D.σ (fun j => ⟨b.σ_pos j, hσ j, le_rfl⟩)⟩
 
