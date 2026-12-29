@@ -423,9 +423,7 @@ theorem prod_sequential_equilibrium
         = vd p t' (x i) + (if t' = t then eps else 0) := by
       intro t'
       by_cases h : t' = t
-      · split_ifs with h2
-        swap
-        · exact absurd h h2
+      · split_ifs
         have hpsum : ∑ g, p (t', g) = 1 := (hp t').2
         unfold vd
         have hterm : ∀ g : G, p (t', g) * x' (t', g)
@@ -434,9 +432,8 @@ theorem prod_sequential_equilibrium
           show p (t', g) * (x i (t', g)
               + (if (t', g).1 = t then eps else 0))
             = p (t', g) * x i (t', g) + p (t', g) * eps
-          split_ifs with h2
-          · rw [mul_add]
-          · exact absurd h h2
+          split_ifs
+          rw [mul_add]
         rw [Finset.sum_congr rfl (fun g _ => hterm g),
           Finset.sum_add_distrib, ← Finset.sum_mul, hpsum, one_mul]
       · split_ifs with h2
@@ -456,9 +453,7 @@ theorem prod_sequential_equilibrium
       intro t'
       rw [hvd t']
       by_cases h : t' = t
-      · split_ifs with h2
-        swap
-        · exact absurd h h2
+      · split_ifs
         rw [heps]
         have hbud_t := (hx i).2.1 t
         rw [← h] at hbud_t
@@ -467,8 +462,7 @@ theorem prod_sequential_equilibrium
               + ∑ k, nodeDividend P.θ p y i k t' := by
           rw [hwealth, h]
         linarith
-      · split_ifs with h2
-        · exact absurd h2 h
+      · split_ifs
         rw [add_zero]
         exact (hx i).2.1 t'
     have hopt := (hx i).2.2 x' hx'0 hbud
@@ -676,8 +670,8 @@ def witnessEconomy : SeqEconomy (Fin 2) Unit Bool Unit where
   Y_convex := fun _ =>
     convex_pi (fun _ _ => convex_Icc (0 : ℝ) 1)
   Y_zero := by
-    intro _
-    simp
+    intro _ s _
+    constructor <;> norm_num
   M := 1
   M_nonneg := by norm_num
   c := fun _ _ => 0
@@ -713,11 +707,12 @@ theorem witness_output_forced {p : Bool × Unit -> ℝ}
   have hval : val p z = z (false, ()) + z (true, ()) := by
     unfold val
     rw [Fintype.sum_prod_type]
-    simp [Fintype.sum_bool, hp1]
+    simp [hp1]
+    ring
   have hval1 : val p (fun _ => (1 : ℝ)) = 2 := by
     unfold val
     rw [Fintype.sum_prod_type]
-    simp [Fintype.sum_bool, hp1]
+    simp [hp1]
   have hge := hmax _ hones
   rw [hval, hval1] at hge
   intro d
