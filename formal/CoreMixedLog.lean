@@ -306,8 +306,8 @@ theorem hypTA_two_any {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
   x0_sum := h.x0_sum
   work_nonneg := h.work_nonneg
   work_sum := h.work_sum
-  σ_pos := fun _ => by norm_num
-  σ_ne_one := fun _ => by norm_num
+  σ_pos := fun _ => by show (0 : ℝ) < 2; norm_num
+  σ_ne_one := fun _ => by show (2 : ℝ) ≠ 1; norm_num
   ℓ_nonneg := h.ℓ_nonneg
   able := h.able
   ℓ_sum := h.ℓ_sum
@@ -410,6 +410,7 @@ def BestAny (E : TreeEcon Nd I) (σ : ℝ) (r : Nd → ℝ) (y : I → Nd → �
   Limits E j a ∧ (∀ n, 0 < cN E r y j a n) ∧
     ∀ b, Limits E j b → (∀ n, 0 < cN E r y j b n) → uNAny E σ r y j b ≤ uNAny E σ r y j a
 
+omit [Fintype I] [DecidableEq I] [DecidableEq Nd] in
 /-- Away from log, best for `uAny` is best for the core utility. -/
 theorem bestAny_iff_bestN (hσ : σ ≠ 1) :
     BestAny E σ r y j a ↔ BestN E σ r y j a := by
@@ -422,6 +423,18 @@ theorem bestAny_iff_bestN (hσ : σ ≠ 1) :
     forall_congr' fun p => imp_congr_right fun _ => imp_congr_right fun _ => by rw [he p]
 
 end DefsAny
+
+omit [Fintype I] [DecidableEq I] [Fintype Nd] [DecidableEq Nd] in
+/-- Consumption does not see the utility in the frame. -/
+theorem frame_cN (V : VTree Nd I κ J) (ut₁ ut₂ : I → ℝ → ℝ) (r : Nd → ℝ)
+    (y : I → Nd → ℝ) (j : I) (a : Nd → ℝ) (n : Nd) :
+    cN (frame V ut₁) r y j a n = cN (frame V ut₂) r y j a n := rfl
+
+omit [Fintype I] [DecidableEq I] [Fintype Nd] [DecidableEq Nd] in
+/-- Weights do not see the utility in the frame. -/
+theorem frame_pi (V : VTree Nd I κ J) (ut₁ ut₂ : I → ℝ → ℝ) (j : I) (n : Nd) :
+    (frame V ut₁).π j n = (frame V ut₂).π j n := rfl
+
 
 section VoteAny
 variable (V : VTree Nd I κ J) (ρ : Nd → ℝ → ℝ) (z : Plan Nd) (a : I → Nd → ℝ)
@@ -474,7 +487,8 @@ theorem voteEqAny_iff (hσ : ∀ j, V.σ j ≠ 1) :
         uN (frame V fun j => crraUtility (V.σ j)) (V.σ j) (nums V ρ z).1 yy j p :=
       fun yy p => by
         unfold uNAny uN uAny
-        exact sum_congr rfl fun m _ => by rw [ite_eq_right (hσ j)]
+        exact sum_congr rfl fun m _ => by
+          rw [ite_eq_right (hσ j), frame_pi, frame_cN]
     rw [he, he]
   have hmove : ∀ (n : Nd) (y' : I → Nd → ℝ),
       MovesAny V ρ z a n y' ↔ Moves V ρ z a n y' := fun n y' => by
@@ -498,46 +512,57 @@ end VoteAny
 section Transfers
 variable {V : VTree Nd I κ J} {lbar M ch MM : ℝ} {ψ : Nd → ℝ} {z : Plan Nd}
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem lab_nonneg_any (h : VHypTAny V lbar M ch ψ) (j : I) (n : Nd) :
     0 ≤ V.lab j n :=
   lab_nonnegA (hypTA_two_any h) j n
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem kFl_pos_any (h : VHypTAny V lbar M ch ψ) (n : Nd) : 0 < kFl V ψ n :=
   kFl_posA (hypTA_two_any h) n
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem cFl_pos_any (h : VHypTAny V lbar M ch ψ) (n : Nd) : 0 < cFl V n :=
   cFl_posA (hypTA_two_any h) n
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem kN_mem_any (h : VHypTAny V lbar M ch ψ) (z : Plan Nd) (n : Nd) :
     kFl V ψ n ≤ kN V (hold ψ M) z n ∧ kN V (hold ψ M) z n ≤ M :=
   kN_memA (hypTA_two_any h) z n
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem kN_pos_any (h : VHypTAny V lbar M ch ψ) (z : Plan Nd) (n : Nd) :
     0 < kN V (hold ψ M) z n :=
   kN_posA (hypTA_two_any h) z n
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem cap_mem_any (h : VHypTAny V lbar M ch ψ) (hz : z ∈ ZBox V MM ch) (n : Nd) :
     cFl V n ≤ cap V z n ∧ cap V z n ≤ ch :=
   cap_memA (hypTA_two_any h) hz n
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem cap_pos_any (h : VHypTAny V lbar M ch ψ) (hz : z ∈ ZBox V MM ch) (n : Nd) :
     0 < cap V z n :=
   cap_posA (hypTA_two_any h) hz n
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem yN_pos_any (h : VHypTAny V lbar M ch ψ) (hz : z ∈ ZBox V MM ch) (n : Nd) :
     0 < yN V (hold ψ M) z n :=
   yN_posA (hypTA_two_any h) hz n
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem split_pos_any (h : VHypTAny V lbar M ch ψ) (hz : z ∈ ZBox V MM ch) (n : Nd) :
     V.prod.α - V.thi * lbar ≤ V.prod.α - z n 2 * V.lam n ∧
     V.prod.ω - (1 - V.tlo) * lbar ≤ V.prod.ω - (1 - z n 2) * V.lam n ∧
     0 < V.prod.α - z n 2 * V.lam n ∧ 0 < V.prod.ω - (1 - z n 2) * V.lam n :=
   split_posA (hypTA_two_any h) hz n
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem base_le_top_any (h : VHypTAny V lbar M ch ψ) (hz : z ∈ ZBox V MM ch) (n : Nd) :
     baseN V z n ≤ topN V (hold ψ M) z n :=
   base_le_topA (hypTA_two_any h) hz n
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem spN_bounds_any (h : VHypTAny V lbar M ch ψ) (hz : z ∈ ZBox V MM ch) (n : Nd)
     {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
     0 ≤ spN V (hold ψ M) z n θ ∧
@@ -546,16 +571,19 @@ theorem spN_bounds_any (h : VHypTAny V lbar M ch ψ) (hz : z ∈ ZBox V MM ch) (
       spN V (hold ψ M) z n θ ≤ topN V (hold ψ M) z n) :=
   spN_boundsA (hypTA_two_any h) hz n hθ
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem pay_pos_any (h : VHypTAny V lbar M ch ψ) (hz : z ∈ ZBox V MM ch) (n : Nd)
     {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
     0 < (V.prod.α - z n 2 * V.lam n) * yN V (hold ψ M) z n +
       (rnN V (hold ψ M) z n - spN V (hold ψ M) z n θ) :=
   pay_posA (hypTA_two_any h) hz n hθ
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem capOut_mem_any (h : VHypTAny V lbar M ch ψ) (hz : z ∈ ZBox V MM ch) (n : Nd) :
     V.cl n ≤ capOut V (hold ψ M) z n ∧ capOut V (hold ψ M) z n ≤ ch :=
   capOut_memA (hypTA_two_any h) hz n
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem capTh_dem_any (h : VHypTAny V lbar M ch ψ) (hz : z ∈ ZBox V MM ch)
     {n : Nd} (hi : Inner V n)
     (hJ : 0 < topN V (hold ψ M) z n - baseN V z n) {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
@@ -563,10 +591,12 @@ theorem capTh_dem_any (h : VHypTAny V lbar M ch ψ) (hz : z ∈ ZBox V MM ch)
       capTh V (hold ψ M) z n θ ≤ V.prod.D (hold ψ M n (z n 0)) :=
   capTh_demA (hypTA_two_any h) hz hi hJ hθ
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem yN_le_top_any (h : VHypTAny V lbar M ch ψ) (hz : z ∈ ZBox V MM ch) (n : Nd) :
     yN V (hold ψ M) z n ≤ V.prod.top M :=
   yN_le_topA (hypTA_two_any h) hz n
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem nums_mem_any (h : VHypTAny V lbar M ch ψ) {mm ybar : ℝ} (hmm : 0 < mm)
     (hm : ∀ n, mm ≤ kFl V ψ n)
     (hy : ∀ j n, ybar ≤ V.lab j n * ((V.prod.ω - (1 - V.tlo) * lbar)
@@ -577,16 +607,19 @@ theorem nums_mem_any (h : VHypTAny V lbar M ch ψ) {mm ybar : ℝ} (hmm : 0 < mm
 
 theorem nums_cont_any (h : VHypTAny V lbar M ch ψ) :
     ContinuousOn (fun z => nums V (hold ψ M) z) (ZBox V MM ch) :=
-  nums_contA (hypTA_two_any h)
+  nums_contA (V := sigV V fun _ => 2) (hypTA_two_any h)
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem capOut_cont_any (h : VHypTAny V lbar M ch ψ) (n : Nd) :
     ContinuousOn (fun z => capOut V (hold ψ M) z n) (ZBox V MM ch) :=
-  capOut_contA (hypTA_two_any h) n
+  capOut_contA (V := sigV V fun _ => 2) (hypTA_two_any h) n
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem kN_cont_any (n : Nd) {S : Set (Plan Nd)} :
     ContinuousOn (fun z => kN V (hold ψ M) z n) S :=
   kN_contA n
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem cap_cont_any (n : Nd) {S : Set (Plan Nd)} :
     ContinuousOn (fun z => cap V z n) S :=
   cap_contA n
@@ -600,6 +633,7 @@ variable {E : TreeEcon Nd I} {r : Nd → ℝ} {y : I → Nd → ℝ} {j : I} {a 
 variable {σ : ℝ} (hσ : 0 < σ) (hπ : ∀ n, 0 < E.π j n)
 include hσ hπ
 
+omit [Fintype I] [DecidableEq I] [DecidableEq Nd] in
 /-- **The first-order inequality at a best plan, log allowed
 (PROVED).** `first_order` with `uAny_support` in place of the
 supergradient away from log; only `0 < σ` is spent. -/
@@ -679,7 +713,7 @@ theorem gains_pos_any {j : I} {n : Nd} {y' : I → Nd → ℝ}
     (fun k => mul_pos (pow_pos (h.reg.β_pos j) _) (h.pr_pos k)) (hb j) hbl hbc
   refine lt_of_lt_of_le (sub_pos.mpr hlt) (h1.trans (le_of_eq (sum_congr rfl fun k _ => ?_)))
   unfold mu
-  show V.P.β j ^ V.tr.rank k * V.pr k * _ = _
+  rw [frame_cN V (fun j => uAny (V.σ j)) (fun j => crraUtility (V.σ j))]
   ring
 
 /-- **Who gains from another split, log allowed (PROVED).** -/
@@ -698,6 +732,7 @@ theorem split_gain_any {j : I} {n : Nd} {τ : ℝ}
     · intro hn; exact absurd (mem_univ n) hn
   rwa [e] at h1
 
+omit [DecidableEq Nd] in
 theorem mu_pos_any (j : I) (n : Nd) : 0 < mu V (hold ψ M) z a j n :=
   mul_pos (mul_pos (pow_pos (h.reg.β_pos j) _) (h.pr_pos n))
     (Real.rpow_pos_of_pos ((hb j).2.1 n) _)
@@ -816,7 +851,7 @@ theorem invest_gain_any (hcap : ∀ n, z n 1 = capOut V (hold ψ M) z n) {j : I}
               * xN V (hold ψ M) z a n j)) else 0)
             + (θ - z n 3) * Jn * (if V.tr.par k = some n then
               mu V (hold ψ M) z a j k * mInc V (hold ψ M) z a k j / V.bc else 0) := fun k => by
-        have hm := (mu_posA h hb j k).le
+        have hm := (mu_pos_any h hb j k).le
         have e : yInv V (hold ψ M) z a n θ j k - (nums V (hold ψ M) z).2 j k
             = (if k = n then xN V (hold ψ M) z a n j
                 * (iN V (hold ψ M) z n - spN V (hold ψ M) z n θ) else 0)
@@ -855,10 +890,6 @@ theorem invest_gain_any (hcap : ∀ n, z n 1 = capOut V (hold ψ M) z n) {j : I}
       unfold yInv iN
       rw [hs, hs, ite_eq_right (fun hk => hi ⟨k, hk⟩)]; simp
     rw [e, sub_self, mul_zero]
-
-end GainsA
-
-/-- **From slopes to ballots (PROVED).** Best plans, clearing, the rule for
 
 end InvestAny
 
