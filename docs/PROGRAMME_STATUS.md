@@ -2,7 +2,7 @@
 
 As of 29 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,108 modules and 23,384 audited declarations. Historical capstones (including Stages 1656 and 1665)
+manifest holds 2,109 modules and 23,406 audited declarations. Historical capstones (including Stages 1656 and 1665)
 retain their original PARTIAL labels, while `CoreJointTuple`, `CoreMargins` and `CoreStartsThatLast` settle
 their derived saving, dividend income, scarcity compute price and initial-state viability legs beside them
 (and `CoreJointTuple.unit_cost_pin_NEGATIVE` refutes Stage 1656's fixed unit-cost price pin when compute is scarce). Every audited declaration uses only the
@@ -270,7 +270,8 @@ read from the core with no last date. Each has its limits in its header.
   claims, and the first household 0.94% to 0.97% less. The levy on claims lowers capital, and wages fall with it. When capital's part of output is below labour's, a household without claims ends with less than under a levy on work
   (`rest_shifts_all`). That such a levy falls on wages in the long run is old (Chamley 1986, Judd 1985). One bound holds for every household between two rests (`rest_bound`), and at given prices on any path (`little_to_lose`). Both shrink
   with the width of the ballot. A narrower ballot also makes a lock easier to hold (`narrow_range`). The way from one rest to the other is **OPEN**.
-- **The locks survive foresight, for a small levy** (`CoreForesight.foresight_keeps_heads_rule`, `foresight_keeps_claims_rule`): voters foresee the full path of capital, wages and returns after a change. At yearly numbers, for any levy up to 0.2% of output, motions to move the levy or to change the voting rule itself fail in both towns. A voter who foresees later votes on the rule itself is **OPEN**.
+- **The locks survive foresight, for a small levy** (`CoreForesight.foresight_keeps_heads_rule`, `foresight_keeps_claims_rule`): voters foresee the full path of capital, wages and returns after a change. At yearly numbers, for any levy up to 0.2% of output, motions to move the levy or to change the voting rule itself fail in both towns. Two foreseen vote dates on the rule are proved next (`CoreLaterVotes`), while re-voting at every date stays **OPEN**.
+- **Two foreseen vote dates on the rule** (`CoreLaterVotes.two_votes_keep_heads_rule`, `two_votes_keep_claims_rule`): the charter is voted at date `0` and again at any later date `T`. Class ordering between claims and work holds under any node-varying schedule of voting rules (`above_stays_withRules`). Switching to votes by claims at date `0` leaves the rich household with more than half of all claims at every node of date `T` (`no_undo_claims_at_T`), so the head-majority cannot vote the rule back at date `T`. Keeping either initial charter defeats switching at date `T` under continuation foresight for any levy up to 0.2%. At a 1% levy (`promise_overturned_at_T_NEGATIVE`), all three households eat more at rest with the levy on work, yet `headsRule` from date `T` onward always puts the levy back on claims.
 - **A clause that wealth can't close** (`CoreOpenClause.clause_open`): a clause on changing the rule that counts heads, or anything else that claims don't move, stays open to every group above its quota. A
   clause by claims is open to nobody but all together. No clause is open to two groups with no member in common (`no_neutral_clause_NEGATIVE`). That people obey the clause is assumed.
 - **A lock is not a law of rising concentration** (`CoreShareFormula.share_formula`): with one patience, no risk and claims for all, everybody's part of all claims moves away from or back to its part of the

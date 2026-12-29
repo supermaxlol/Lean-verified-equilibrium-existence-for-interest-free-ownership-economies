@@ -38,7 +38,7 @@ Before and alongside the general axiomatic lift, four targeted closures complete
 
 ## Part II: Six-Module General Economic Theory (`GeneralOwnershipTheory`)
 
-To remove dependence on CRRA functional forms, Cobb-Douglas production, scalar goods, and two-slider ballots, six flagship modules establish the general non-parametric theory and embed the existing 2,108-module library as its calibrated canonical instance.
+To remove dependence on CRRA functional forms, Cobb-Douglas production, scalar goods, and two-slider ballots, six flagship modules establish the general non-parametric theory and embed the existing 2,109-module library as its calibrated canonical instance.
 
 ### Module 1: `formal/GeneralOwnershipEconomy.lean`
 **Axiomatic Multi-Good, Multi-Sector Dynamic Productive-Ownership Existence**

@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,108 modules and 23,384 audited declarations.
+2,109 modules and 23,406 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for exchange and dynamic productive-ownership economies, together with
@@ -295,7 +295,8 @@ read from the core with no last date. Each has its limits in its header.
   claims, and the first household 0.94% to 0.97% less. The levy on claims lowers capital, and wages fall with it. When capital's part of output is below labour's, a household without claims ends with less than under a levy on work
   (`rest_shifts_all`). That such a levy falls on wages in the long run is old (Chamley 1986, Judd 1985). One bound holds for every household between two rests (`rest_bound`), and at given prices on any path (`little_to_lose`). Both shrink
   with the width of the ballot. A narrower ballot also makes a lock easier to hold (`narrow_range`). The way from one rest to the other is **OPEN**.
-- **The locks survive foresight, for a small levy** (`CoreForesight.foresight_keeps_heads_rule`, `foresight_keeps_claims_rule`): voters foresee the full path of capital, wages and returns after a change. At yearly numbers, for any levy up to 0.2% of output, motions to move the levy or to change the voting rule itself fail in both towns. A voter who foresees later votes on the rule itself is **OPEN**.
+- **The locks survive foresight, for a small levy** (`CoreForesight.foresight_keeps_heads_rule`, `foresight_keeps_claims_rule`): voters foresee the full path of capital, wages and returns after a change. At yearly numbers, for any levy up to 0.2% of output, motions to move the levy or to change the voting rule itself fail in both towns. Two foreseen vote dates on the rule are proved next (`CoreLaterVotes`), while re-voting at every date stays **OPEN**.
+- **Two foreseen vote dates on the rule** (`CoreLaterVotes.two_votes_keep_heads_rule`, `two_votes_keep_claims_rule`): the charter is voted at date `0` and again at any later date `T`. Class ordering between claims and work holds under any node-varying schedule of voting rules (`above_stays_withRules`). Switching to votes by claims at date `0` leaves the rich household with more than half of all claims at every node of date `T` (`no_undo_claims_at_T`), so the head-majority cannot vote the rule back at date `T`. Keeping either initial charter defeats switching at date `T` under continuation foresight for any levy up to 0.2%. At a 1% levy (`promise_overturned_at_T_NEGATIVE`), all three households eat more at rest with the levy on work, yet `headsRule` from date `T` onward always puts the levy back on claims.
 - **A clause that wealth can't close** (`CoreOpenClause.clause_open`): a clause on changing the rule that counts heads, or anything else that claims don't move, stays open to every group above its quota. A
   clause by claims is open to nobody but all together. No clause is open to two groups with no member in common (`no_neutral_clause_NEGATIVE`). That people obey the clause is assumed.
 - **A lock is not a law of rising concentration** (`CoreShareFormula.share_formula`): with one patience, no risk and claims for all, everybody's part of all claims moves away from or back to its part of the
@@ -388,7 +389,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,108 Lean modules and 23,384 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,109 Lean modules and 23,406 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -444,7 +445,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,108 Lean modules and 23,384 audited
+- **Every step is machine-checked.** Main has 2,109 Lean modules and 23,406 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
