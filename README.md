@@ -9,16 +9,17 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,106 modules and 23,302 audited declarations.
+2,108 modules and 23,384 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
-competitive equilibrium for a two-date exchange economy, and many results about production,
-reproduction, growth and ownership dynamics that rest on supplied inputs. The joint endogenous
-equilibrium that would close the whole loop (events, evidence, recognition, contracts, financing,
-production, income, saving, ownership, governance and settlement) is **PARTIAL**. Its named open
-gaps are per-date clearing prices in the dynamic economy, settlement equal to investment, the
-level of the saving weights κ, worker optimality with δ < 1, and a common fixed point of the
-joint map.
+competitive equilibrium for exchange and dynamic productive-ownership economies, together with
+results on production, reproduction, growth, ownership distribution and institutional voting.
+In the earlier Stage 1024–1665 capstones, the joint endogenous equilibrium remained **PARTIAL**
+(leaving per-date scarcity prices, saving fractions `κ`, and corner supergradients partly supplied);
+beside them, the newer complete core (`CompleteLoopVoteTreeJoin` and `CoreJointTuple`) derives household
+saving shares, claims income, moving compute scarcity prices, and corner margins inside one stochastic
+infinite-horizon equilibrium, and [`docs/roadmap/GENERAL_OWNERSHIP_THEORY.md`](docs/roadmap/GENERAL_OWNERSHIP_THEORY.md)
+maps the lift to non-parametric preferences, technologies and open-world trade.
 
 **The complete core (new in v2.36).** Beside those stages, the library holds a core built
 from primitives in which the loop is one economy, within the limits named here. With no last date and
@@ -177,10 +178,9 @@ the formula repository, and 138 of the audited declarations on main are its own,
   claims earn, below one, may be added. There is still an equilibrium with votes and no last date. `old_cap_test` says exactly when an old equilibrium stays one.
   `rent_only_NEGATIVE` is a yearly example in which the old limit holds a majority of workers back. `no_limit_NEGATIVE` has two dates: if a majority may charge
   the owners any amount, there may be no equilibrium. Who sets the part is **OPEN**.
-- **The complete loop with log utility** (`CoreAnyCurvature.loop_any_curvature`, `loop_log`): the core asked for curvature above one. Now each household may have any curvature of one
-  and above, log among them, with votes, real shocks, failed repairs and no last date as before. With log nothing is asked of an owner who never works beyond `β < 1`.
-  The yearly town holds for every pair of such curvatures. Curvature zero fails where a unit saved is worth more than a unit eaten (`linear_NEGATIVE`). Curvature
-  between zero and one is **OPEN**.
+- **The complete loop with log utility and below log** (`CoreAnyCurvature.loop_any_curvature`, `loop_log`, `CoreBelowLogForever.loop_below_log`): the core first asked for curvature above one. Each household may now have any curvature of one
+  and above, log among them, with votes, real shocks, failed repairs and no last date (`CoreAnyCurvature`), and any curvature between zero and one (`0 < σ < 1`) with no last date when every household works (`CoreBelowLog`, `CoreBelowLogForever`). With log nothing is asked of an owner who never works beyond `β < 1`.
+  Curvature zero fails where a unit saved is worth more than a unit eaten (`linear_NEGATIVE`). Non-working owners below log and mixed profiles straddling one stay **OPEN**.
 - **One outcome when compute is short and financing is shut** (`CoreShortAndShut.one_outcome_short_shut`): people in proportion, one split of the levy and one
   path of compute. Compute may be short and financing may shut, a bounded number of times in a row. Two outcomes in one band of capital are then the
   same. In the yearly example short and shut meet at the first node only. The vote need not settle the path of compute (next point).
@@ -388,13 +388,11 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,106 Lean modules and 23,302 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,108 Lean modules and 23,384 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
-- **It removes the loan.** The classical existence theorems of Arrow, Debreu and McKenzie always
-  kept the loan contract. This work takes it out and still gets equilibrium in the exchange
-  economy. Its growth and capital reproduction results rest on supplied inputs and are PARTIAL.
+- **Productive-ownership equilibrium.** Arrow and Debreu (1954) price dated and state-contingent commodities without requiring a primitive loan contract, and equity-only macro models go back to Metzler (1951) and Khan and Mirakhor (1988). Our contribution joins capital reproduction, endogenous ownership distribution and collective institutional governance inside one machine-checked dynamic equilibrium, and shows (`CoreJointTuple.unit_cost_pin_NEGATIVE`) where Stage 1656's unit-cost price pin must be replaced by endogenous scarcity rent.
 - **It proves its own limits.** Each positive result comes with a proved failure case: where debt
   appears, where date-by-date budgets lose efficiency, where reproduction fails, where no fixed
   issuance rule works. A reviewer can see exactly where the claims stop.
@@ -446,7 +444,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,106 Lean modules and 23,302 audited
+- **Every step is machine-checked.** Main has 2,108 Lean modules and 23,384 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
@@ -458,8 +456,7 @@ Shariah ruling.
   rule on. Product designers get a foundation to build on.
 - **For an automated economy.** If machines earn more of the income, people live from what
   they own. This proves an economy of owners can clear.
-- **For economics.** The classical existence theorems never removed the loan contract.
-  This work removes it and still finds equilibrium.
+- **For economics.** Arrow-Debreu general equilibrium prices dated and contingent claims, equity macroeconomics goes back to Metzler (1951) and Khan and Mirakhor (1988), and self-stable voting rules go back to Barbera and Jackson (2004). This programme joins productive-ownership financing, capital reproduction, wealth dynamics and foreseen constitutional governance inside one verified equilibrium architecture.
 - **For builders.** The settlement rules come with proofs. A platform can implement them
   and know the arithmetic is right.
 - **For formal methods.** To our knowledge, one of the largest machine-checked bodies of
