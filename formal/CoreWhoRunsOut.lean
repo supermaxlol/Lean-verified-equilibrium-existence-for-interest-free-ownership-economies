@@ -5798,34 +5798,32 @@ theorem come_back_segment_sigma_nonpos [W.Plain]
     | succ s =>
       rw [CompleteLoopLongShare.ain_succ,
         CompleteLoopLongShare.ain_succ, hg_at s,
-        if_neg (by omega : ¬ (T < s ∧ s < S))]
+        ite_eq_right (by omega : ¬ (T < s ∧ s < S))]
   have hain_g_zero : ∀ t, T < t → t ≤ S →
       ain (W.house c) j g (at' t) = 0 := by
     intro t ht1 ht2
     obtain ⟨s, rfl⟩ : ∃ s, t = s + 1 := ⟨t - 1, by omega⟩
     rw [CompleteLoopLongShare.ain_succ, hg_at s]
     by_cases hs : s = T
-    · subst hs
-      rw [if_neg (by omega : ¬ (T < T ∧ T < S))]
+    · rw [ite_eq_right (by omega : ¬ (T < s ∧ s < S)), hs]
       exact houtT
-    · rw [if_pos ⟨by omega, by omega⟩]
+    · rw [ite_eq_left ⟨by omega, by omega⟩]
   have hcNg_pay : ∀ t, T < t → t ≤ S →
       cN (W.house c) (W.r c z) (W.y c z) j g (at' t)
         = W.y c z j (at' t) := by
     intro t ht1 ht2
     rw [hcN, hain_g_zero t ht1 ht2, hg_at t]
     by_cases htS : t = S
-    · subst htS
-      rw [if_neg (by omega : ¬ (T < S ∧ S < S)), houtS]
+    · rw [ite_eq_right (by omega : ¬ (T < t ∧ t < S)), htS, houtS]
       ring
-    · rw [if_pos ⟨ht1, by omega⟩]
+    · rw [ite_eq_left ⟨ht1, by omega⟩]
       ring
   have hcNg_eq : ∀ t, t ≤ T ∨ S < t →
       cN (W.house c) (W.r c z) (W.y c z) j g (at' t)
         = cN (W.house c) (W.r c z) (W.y c z) j (a j) (at' t) := by
     intro t ht
     rw [hcN, hcN, hain_eq t ht, hg_at t,
-      if_neg (by omega : ¬ (T < t ∧ t < S))]
+      ite_eq_right (by omega : ¬ (T < t ∧ t < S))]
   have hdiff : ∀ t,
       cN (W.house c) (W.r c z) (W.y c z) j (a j) (at' t)
         - cN (W.house c) (W.r c z) (W.y c z) j g (at' t)
@@ -5843,16 +5841,16 @@ theorem come_back_segment_sigma_nonpos [W.Plain]
           CompleteLoopLongShare.ain_succ, hinn_succ, hg_at s,
           hf_at s]
         by_cases hs : T < s ∧ s < S
-        · rw [if_pos hs, if_pos hs]
+        · rw [ite_eq_left hs, ite_eq_left hs]
           ring
-        · rw [if_neg hs, if_neg hs]
+        · rw [ite_eq_right hs, ite_eq_right hs]
           ring
     have hag : a j (at' t) - g (at' t) = f (at' t) := by
       rw [hg_at t, hf_at t]
       by_cases ht : T < t ∧ t < S
-      · rw [if_pos ht, if_pos ht]
+      · rw [ite_eq_left ht, ite_eq_left ht]
         ring
-      · rw [if_neg ht, if_neg ht]
+      · rw [ite_eq_right ht, ite_eq_right ht]
         ring
     rw [hcN, hcN]
     have e : (W.r c z (at' t) * ain (W.house c) j (a j) (at' t)
@@ -5867,12 +5865,12 @@ theorem come_back_segment_sigma_nonpos [W.Plain]
   have hzero_out : ∀ t, t ≤ T ∨ S < t →
       W.r c z (at' t) * inn f (at' t) - f (at' t) = 0 := by
     intro t ht
-    rw [hf_at t, if_neg (by omega : ¬ (T < t ∧ t < S))]
+    rw [hf_at t, ite_eq_right (by omega : ¬ (T < t ∧ t < S))]
     cases t with
     | zero => rw [hinn0]; ring
     | succ s =>
       rw [hinn_succ, hf_at s,
-        if_neg (by omega : ¬ (T < s ∧ s < S))]
+        ite_eq_right (by omega : ¬ (T < s ∧ s < S))]
       ring
   have hain_g_nonneg : ∀ t, 0 ≤ ain (W.house c) j g (at' t) := by
     intro t
@@ -5892,18 +5890,18 @@ theorem come_back_segment_sigma_nonpos [W.Plain]
     rw [CompleteLoopLongShare.at_eq n]
     by_cases hin : T < n.1 ∧ n.1 < S
     · refine ⟨hg_nonneg _, fun _ => ?_⟩
-      rw [hg_at n.1, if_pos hin]
+      rw [hg_at n.1, ite_eq_left hin]
       exact mul_nonneg (by linarith [G.base.δ_lt_one] : (0:ℝ) ≤ 1 - W.P.δ)
         (hain_g_nonneg n.1)
     · by_cases hnS : n.1 = S
       · refine ⟨hg_nonneg _, fun _ => ?_⟩
-        rw [hg_at n.1, if_neg hin, hnS, houtS]
+        rw [hg_at n.1, ite_eq_right hin, hnS, houtS]
         exact mul_nonneg (by linarith [G.base.δ_lt_one] : (0:ℝ) ≤ 1 - W.P.δ)
-          (hain_g_nonneg n.1)
+          (hain_g_nonneg S)
       · have ht : n.1 ≤ T ∨ S < n.1 := by omega
         have hown := h.votes.limits j (at' n.1)
         refine ⟨hg_nonneg _, fun hκ => ?_⟩
-        rw [hg_at n.1, if_neg hin, hain_eq n.1 ht]
+        rw [hg_at n.1, ite_eq_right hin, hain_eq n.1 ht]
         exact hown.2 hκ
   have hgpos : ∀ n, 0 < cN (W.house c) (W.r c z) (W.y c z) j g n := by
     intro n
@@ -5942,7 +5940,7 @@ theorem come_back_segment_sigma_nonpos [W.Plain]
       unfold dat
       refine sum_eq_zero fun v _ => ?_
       show gfun ⟨N, v⟩ * (if T < N ∧ N < S then a j ⟨N, v⟩ else 0) = 0
-      rw [if_neg (by omega : ¬ (T < N ∧ N < S)), mul_zero]
+      rw [ite_eq_right (by omega : ¬ (T < N ∧ N < S)), mul_zero]
     have hdsum : dsum N (fun n => wfun n * f n) = Sig := by
       rw [CompleteLoopLongShare.dsum_line]
       rw [hSig_def]
@@ -5953,7 +5951,7 @@ theorem come_back_segment_sigma_nonpos [W.Plain]
         exact Finset.mem_range.2 (by omega)
       · intro t _ htIoo
         rw [Finset.mem_Ioo] at htIoo
-        rw [hf_at t, if_neg (by omega : ¬ (T < t ∧ t < S)),
+        rw [hf_at t, ite_eq_right (by omega : ¬ (T < t ∧ t < S)),
           mul_zero]
       · rw [Finset.mem_Ioo] at ht
         have hw : wfun (at' t)
@@ -5973,6 +5971,8 @@ theorem come_back_segment_sigma_nonpos [W.Plain]
           rw [CompleteLoopLongShare.chance_one G.ok t,
             CompleteLoopLongShare.chance_one G.ok (t + 1),
             mul_one, mul_one]
+          dsimp only [at']
+          rw [Nat.add_comm 1 t]
           ring
         have hkey : W.y c z j (at' t) ^ (-W.σ j)
               * (W.y c z j (at' t) / W.y c z j (at' (t + 1)))
@@ -5981,7 +5981,7 @@ theorem come_back_segment_sigma_nonpos [W.Plain]
           rw [Real.div_rpow (hy _).le (hy _).le,
             Real.rpow_neg (hy _).le, Real.rpow_neg (hy _).le]
           field_simp [(Real.rpow_pos_of_pos (hy _) (W.σ j)).ne']
-        rw [hf_at t, if_pos ht, hw, pow_succ]
+        rw [hf_at t, ite_eq_left ht, hw, pow_succ]
         have hXZ : (W.P.β j ^ t * W.y c z j (at' t) ^ (-W.σ j))
               * (W.y c z j (at' t) / W.y c z j (at' (t + 1)))
                 ^ W.σ j
@@ -6017,7 +6017,7 @@ theorem come_back_segment_sigma_nonpos [W.Plain]
           rw [← CompleteLoopLongShare.at_eq n] at e1
           have e2 := hdiff n.1
           rw [← CompleteLoopLongShare.at_eq n] at e2
-          rw [e1, ← e2]
+          rw [e1, ← e2, e1]
         · have e1 := hcNg_eq n.1 (by omega)
           rw [← CompleteLoopLongShare.at_eq n] at e1
           have e2 := hzero_out n.1 (by omega)
@@ -6087,7 +6087,6 @@ theorem come_back_segment_sigma_witness :
   · have hIoo : Finset.Ioo 0 2 = {1} := by decide
     rw [hIoo]
     simp
-    norm_num
 
 /-- **The segment sum need not be positive at the accounts
 level (NEGATIVE, accounts-level only).** The less patient's
