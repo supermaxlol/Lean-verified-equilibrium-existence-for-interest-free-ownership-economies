@@ -29,17 +29,18 @@ new branch, not a deleted hypothesis.
   `uAny_support`, which needs only `0 < σ`.
 - PROVED `best_floor_at_node_any`: the consumption floor at one
   node for `0 < σ ≤ 1`, log included, against a safe rival.
-- PROVED `best_floor_first_order_any` and
-  `best_floor_uniform_near_log`: a floor at every positive
-  curvature from the first-order sum, uniform for curvature in
-  `[1, 2]`, where the above-log utility cap `1 / (σ - 1)` of
-  `mix_floor_mixed` blows up as `σ` falls to one. The uniform
-  floor is paid by the goods cap and the rival floor, not by that
-  cap.
+- PROVED `best_floor_ge_one_any` and
+  `best_floor_uniform_near_log`: a floor at or above log by
+  utility comparison against a rival consuming at least `low`
+  at every node, uniform for curvature in `[1, 2]`, where the
+  above-log utility cap `1 / (σ - 1)` of `mix_floor_mixed`
+  blows up as `σ` falls to one. The uniform floor is paid by
+  `uAny_le_log`, the goods cap and the rival floor, not by that
+  cap. Below log the floor is `best_floor_at_node_any`.
 - PROVED `bandsAny_of_voteBaseAny`: one band serves every nonempty
   finite tree at mixed curvature with log allowed, a household may
   not work. The route perturbs log households from above,
-  `1 + (1 / 2) / (q + 1)`, inside one envelope band found at
+  `1 + 1 / (q + 2)`, inside one envelope band found at
   curvature `3 / 2` for them, and takes a diagonal limit. Best
   plans pass by the first-order inequality, slopes by continuity
   of marginal utility at the uniform floor, ballots by
@@ -55,8 +56,8 @@ new branch, not a deleted hypothesis.
   bands on cuts, then the cut diagonal of `limitM_from` with a
   third branch at log: positivity by `best_floor_at_node_any`,
   bestness by the stopped rival mixed with a small weight of the
-  safe rival, the log chord bound and the goods cap, tail
-  `β j < 1`. Below log and above log are the branches of
+  safe rival, the head cost `|log (1 - θ)| / (1 - β j)`, the `Qlog`
+  tail and the goods cap, tail `β j < 1`. Below log and above log are the branches of
   `bestM_of_limit`, restated at `VoteBaseAny`.
 - PROVED `witness_mixed_log_owner`: the yearly town, household `0`
   works at curvature `1 / 2` with no claims, household `1` does
@@ -90,7 +91,7 @@ new branch, not a deleted hypothesis.
 | Quantity | Paid by |
 | --- | --- |
 | Envelope band | PAID: `bands_sigM` at `VoteBaseA (sigD D t)`, `t j = 3 / 2` at log and `σ j` else; one set of constants serves every approximating curvature at most `t` |
-| Uniform floor near log | PAID: `best_floor_uniform_near_log`; first-order sum against the carry rival at `lowAble`, goods cap `gTop`, weights `1 / (1 - β j)`; not the cap `1 / (σ - 1)`, which dies at one |
+| Uniform floor near log | PAID: `best_floor_uniform_near_log`; utility comparison against the carry rival at the least `lowAble` over the finite tree, `uAny_le_log`, goods cap `gTop`, weights `1 / (1 - β j)`; not the cap `1 / (σ - 1)`, which dies at one |
 | Rival floor `lowAble` | PAID: `able`; worker by labour income at the wage floor, non-worker by carried starting claims; at `ℓ j = x0 j = 0` it is zero, `no_able_no_floor_NEGATIVE` |
 | Best plans in the finite limit | PAID: `first_order_any` at each approximating curvature, passed to the limit at the uniform floor, then `uAny_support` at the limit curvature |
 | Ballots in the finite limit | PAID: slopes pass by continuity of `c ^ (-σ)` at positive consumption, ballots close by `voteEqAny_of_slopes` |
@@ -98,9 +99,9 @@ new branch, not a deleted hypothesis.
 | Owner and log floor inside `NodeBoundsM` | NOWHERE: the bounds floor stays worker-conditional and below-log-conditional; PARTIAL in that named respect |
 | Empty tree | NOWHERE: `[Nonempty Nd]` is in the bands; excluded, not proved |
 | Patience above log | PAID: `PatientOrWork`, a hypothesis with no last date; at `σ j ≤ 1` it CANCELS, automatic by `patient_automatic_le`; above log it can fail |
-| Safe rival with no last date | PAID: `safe_plan_any`; worker by least income, non-worker by carrying `q` close to `1 - δ` of starting claims; at log the summability exponent is zero and `β j < 1` pays |
+| Safe rival with no last date | PAID: `safe_plan_any`; worker by least income, non-worker by carrying `q` close to `1 - δ` of starting claims; at log the discounted absolute log of the floor adds up by `dsum_abs_log_tendsto`, a discount between `β j` and one paying for the rank; the exponent-zero sum alone does not pay it |
 | Limit positivity at log | PAID: `best_floor_at_node_any` against the safe rival on each cut |
-| Bestness at log with no last date | PAID: stopped rival mixed with weight `θ` of the safe rival, log chord bound, goods cap, tail `β j < 1` |
+| Bestness at log with no last date | PAID: stopped rival mixed with weight `θ` of the safe rival, head cost `|log (1 - θ)| / (1 - β j)`, `Qlog` tail, goods cap, tail `β j < 1` |
 | Uniqueness, long-run shares, levy choice | NOWHERE: not claimed |
 -/
 namespace CoreMixedLog
@@ -466,6 +467,7 @@ structure VoteEqAny : Prop where
 
 variable {V ρ z a}
 
+omit [DecidableEq Nd] in
 /-- **Where no curvature is one it is the old equilibrium
 (PROVED).** -/
 theorem voteEqAny_iff (hσ : ∀ j, V.σ j ≠ 1) :
@@ -705,6 +707,7 @@ variable {V : VTree Nd I κ J} {lbar M ch MM : ℝ} {ψ : Nd → ℝ}
     (nums V (hold ψ M) z).2 j (a j))
 include h hb
 
+omit [DecidableEq Nd] in
 /-- **A household that gains has a positive income gain at its own
 marginal utility, log allowed (PROVED).** -/
 theorem gains_pos_any {j : I} {n : Nd} {y' : I → Nd → ℝ}
@@ -1189,171 +1192,201 @@ theorem best_floor_at_node_any {Nd' I' : Type*} [Fintype Nd']
 
 end FloorsAny
 
-/-- **A consumption floor at every positive curvature (PROVED).**
-The first-order sum against a rival consuming at least `low` at
-node `n0` bounds `π n0 * low * c n0 ^ (-σ)` by
-`cap ^ (1 - σ) / (1 - β)`, and `cap ^ (1 - σ)` is at most
-`(max cap cap⁻¹) ^ |1 - σ|`. Above log this replaces the utility
-cap `1 / (σ - 1)`, which blows up as `σ` falls to one. -/
-theorem best_floor_first_order_any {Nd' I' : Type*} [Fintype Nd']
+/-- **Utility at or above log is at most `log` (PROVED).** For
+`1 ≤ σ` and `x > 0`, `uAny σ x ≤ log x`: at one equality, above
+one `(1 - exp (-t)) / (σ - 1) ≤ t / (σ - 1)` with
+`t = (σ - 1) * log x`. -/
+theorem uAny_le_log {σ x : ℝ} (hσ : 1 ≤ σ) (hx : 0 < x) :
+    uAny σ x ≤ Real.log x := by
+  unfold uAny
+  by_cases h : σ = 1
+  · rw [ite_eq_left h]
+  · rw [ite_eq_right h]
+    have hσ1 : 1 < σ := lt_of_le_of_ne hσ (Ne.symm h)
+    unfold crraUtility
+    have he : x ^ (1 - σ) = Real.exp ((1 - σ) * Real.log x) :=
+      Real.rpow_def_of_pos hx _
+    rw [he]
+    have h1 : Real.exp ((1 - σ) * Real.log x)
+        ≥ 1 + (1 - σ) * Real.log x :=
+      Real.add_one_le_exp _
+    rw [div_le_iff_of_neg (by linarith : (1 : ℝ) - σ < 0)]
+    nlinarith [h1]
+
+/-- **A consumption floor at or above log (PROVED).** By utility
+comparison against a rival consuming at least `low` at every
+node: the rival's utility is at least `-low ^ (-σ)` a node by
+`uAny_support` at one, the best plan's utility at other nodes
+is at most `|log cap|` by `uAny_le_log` and the goods cap, and
+`uAny σ x ≤ log x` turns the resulting bound at `n0` into an
+exponential floor. No cap `1 / (σ - 1)` is spent, so the floor
+does not die as `σ` falls to one. -/
+theorem best_floor_ge_one_any {Nd' I' : Type*} [Fintype Nd']
     {E : TreeEcon Nd' I'} {σ : ℝ} {r : Nd' → ℝ} {y : I' → Nd' → ℝ}
     {j : I'} {a b : Nd' → ℝ} {β low cap : ℝ}
-    (hσ0 : 0 < σ) (hπ : ∀ n, 0 < E.π j n) (hβ : β < 1)
+    (hσ : 1 ≤ σ) (hπ : ∀ n, 0 < E.π j n) (hβ : β < 1)
     (hsum : ∑ n, E.π j n ≤ 1 / (1 - β))
     (hBest : BestAny E σ r y j a) (hb : Limits E j b)
-    (n0 : Nd') (hlow0 : 0 < low) (hlow : low ≤ cN E r y j b n0)
-    (hbnn : ∀ n, 0 ≤ cN E r y j b n)
+    (n0 : Nd') (hlow0 : 0 < low)
+    (hlow : ∀ n, low ≤ cN E r y j b n)
     (hcap0 : 0 < cap) (hcap : ∀ n, cN E r y j a n ≤ cap) :
-    (E.π j n0 * low * (1 - β) / (max cap cap⁻¹) ^ |1 - σ|) ^ (1 / σ)
+    Real.exp (-(low ^ (-σ) + |Real.log cap|)
+        / ((1 - β) * E.π j n0))
       ≤ cN E r y j a n0 := by
+  have hσ0 : 0 < σ := one_pos.trans_le hσ
   have hca : ∀ n, 0 < cN E r y j a n := hBest.2.1
-  have hfo := first_order_any hσ0 hπ hBest hb
-  have hdir : ∀ n, dir E r j a b n = cN E r y j b n - cN E r y j a n :=
-    fun n => by unfold dir cN; ring
-  have h1 : (∑ n, E.π j n * (cN E r y j a n ^ (-σ) * cN E r y j b n))
-      ≤ ∑ n, E.π j n * (cN E r y j a n ^ (-σ) * cN E r y j a n) := by
-    have h2 : (∑ n, E.π j n * (cN E r y j a n ^ (-σ) * dir E r j a b n))
-        = (∑ n, E.π j n * (cN E r y j a n ^ (-σ) * cN E r y j b n))
-          - ∑ n, E.π j n * (cN E r y j a n ^ (-σ) * cN E r y j a n) := by
-      rw [← Finset.sum_sub_distrib]
-      exact Finset.sum_congr rfl fun n _ => by rw [hdir n]; ring
-    linarith [hfo, h2.le]
-  have h2 : (∑ n, E.π j n * (cN E r y j a n ^ (-σ) * cN E r y j a n))
-      = ∑ n, E.π j n * cN E r y j a n ^ (1 - σ) :=
-    Finset.sum_congr rfl fun n _ => by
-      have hpow : cN E r y j a n ^ (1 - σ)
-          = cN E r y j a n ^ (-σ) * cN E r y j a n := by
-        rw [show (1 : ℝ) - σ = -σ + 1 by ring,
-          Real.rpow_add_one (hca n).ne']
-      rw [hpow]
-  set B : ℝ := max cap cap⁻¹ with hBdef
-  have hB1 : 1 ≤ B := by
-    rcases le_total cap 1 with h | h
-    · exact le_trans (one_le_inv₀ hcap0 |>.mpr h) (le_max_right _ _)
-    · exact le_trans h (le_max_left _ _)
-  have hcapB : cap ^ (1 - σ) ≤ B ^ |1 - σ| := by
-    rcases le_total σ 1 with hσ1 | hσ1
-    · have he : |1 - σ| = 1 - σ := abs_of_nonneg (by linarith)
-      rw [he]
-      exact Real.rpow_le_rpow hcap0.le (le_max_left _ _) (by linarith)
-    · have he : |1 - σ| = σ - 1 := by
-        rw [abs_of_nonpos (by linarith)]; ring
-      have h1 : cap ^ (1 - σ) = (cap⁻¹) ^ (σ - 1) := by
-        rw [Real.inv_rpow hcap0.le, ← Real.rpow_neg hcap0.le]
-        congr 1; ring
-      rw [he, h1]
-      exact Real.rpow_le_rpow (inv_nonneg.mpr hcap0.le) (le_max_right _ _) (by linarith)
-  have h3 : (∑ n, E.π j n * cN E r y j a n ^ (1 - σ))
-      ≤ B ^ |1 - σ| / (1 - β) := by
-    have h4 : (∑ n, E.π j n * cN E r y j a n ^ (1 - σ))
-        ≤ (∑ n, E.π j n) * cap ^ (1 - σ) := by
+  have hcb : ∀ n, 0 < cN E r y j b n :=
+    fun n => hlow0.trans_le (hlow n)
+  have hbest := hBest.2.2 b hb hcb
+  have hub : ∀ n, -(low ^ (-σ)) ≤ uAny σ (cN E r y j b n) := by
+    intro n
+    have h1 := uAny_support hσ0 (hcb n) (x := (1 : ℝ)) one_pos
+    have h2 : uAny σ (1 : ℝ) = 0 := by
+      unfold uAny
+      by_cases h : σ = 1
+      · rw [ite_eq_left h, Real.log_one]
+      · rw [ite_eq_right h]
+        unfold crraUtility
+        simp
+    rw [h2] at h1
+    have h3 : cN E r y j b n ^ (-σ) ≤ low ^ (-σ) :=
+      Real.rpow_le_rpow_of_nonpos hlow0 (hlow n) (by linarith)
+    have h4 : cN E r y j b n ^ (-σ) * (1 - cN E r y j b n)
+        ≤ low ^ (-σ) := by
+      by_cases hx : cN E r y j b n ≤ 1
+      · calc cN E r y j b n ^ (-σ) * (1 - cN E r y j b n)
+            ≤ cN E r y j b n ^ (-σ) * 1 :=
+              mul_le_mul_of_nonneg_left (by linarith)
+                (Real.rpow_nonneg (hcb n).le _)
+          _ ≤ low ^ (-σ) := by rw [mul_one]; exact h3
+      · have h5 : (0 : ℝ) ≤ cN E r y j b n ^ (-σ) :=
+          Real.rpow_nonneg (hcb n).le _
+        have h6 : (0 : ℝ) < low ^ (-σ) :=
+          Real.rpow_pos_of_pos hlow0 _
+        nlinarith [mul_nonneg h5 (sub_nonneg.mpr (le_of_not_ge hx))]
+    linarith [h1, h4]
+  have hua : ∀ n, n ≠ n0 →
+      uAny σ (cN E r y j a n) ≤ |Real.log cap| := by
+    intro n _
+    refine le_trans (uAny_le_log hσ (hca n)) ?_
+    by_cases hg : 1 ≤ cap
+    · exact le_trans (Real.log_le_log (hca n) (hcap n))
+        (le_abs_self _)
+    · have h1 : Real.log (cN E r y j a n) < 0 :=
+        Real.log_neg (hca n)
+          (lt_of_le_of_lt (hcap n) (lt_of_not_ge hg))
+      linarith [abs_nonneg (Real.log cap)]
+  have hsumpos : (0 : ℝ) ≤ ∑ n, E.π j n :=
+    sum_nonneg fun n _ => (hπ n).le
+  have hβ' : (0 : ℝ) < 1 - β := sub_pos.mpr hβ
+  have hlb : -(low ^ (-σ)) / (1 - β)
+      ≤ ∑ n, E.π j n * uAny σ (cN E r y j b n) := by
+    have h1 : (∑ n, E.π j n) * (-(low ^ (-σ)))
+        ≤ ∑ n, E.π j n * uAny σ (cN E r y j b n) := by
       rw [Finset.sum_mul]
-      refine Finset.sum_le_sum fun n _ => mul_le_mul_of_nonneg_left ?_ (hπ n).le
-      rcases le_total σ 1 with hσ1 | hσ1
-      · exact Real.rpow_le_rpow (hca n).le (hcap n) (by linarith)
-      · exact Real.rpow_le_rpow_of_nonpos (hca n) (hcap n) (by linarith)
-    have h5 : (∑ n, E.π j n) * cap ^ (1 - σ)
-        ≤ (1 / (1 - β)) * B ^ |1 - σ| :=
-      mul_le_mul hsum hcapB (Real.rpow_nonneg hcap0.le _)
-        (by positivity)
-    have h6 : (1 / (1 - β)) * B ^ |1 - σ| = B ^ |1 - σ| / (1 - β) := by
-      field_simp
-    linarith [h4, h5, h6.le]
-  have hsingle : E.π j n0 * (cN E r y j a n0 ^ (-σ) * cN E r y j b n0)
-      ≤ ∑ n, E.π j n * (cN E r y j a n ^ (-σ) * cN E r y j b n) :=
-    Finset.single_le_sum (f := fun n => E.π j n
-        * (cN E r y j a n ^ (-σ) * cN E r y j b n))
-      (fun n _ => mul_nonneg (hπ n).le (mul_nonneg
-        (Real.rpow_nonneg (hca n).le _) (hbnn n)))
-      (Finset.mem_univ n0)
-  have hlowterm : E.π j n0 * low * cN E r y j a n0 ^ (-σ)
-      ≤ E.π j n0 * (cN E r y j a n0 ^ (-σ) * cN E r y j b n0) := by
-    have h7 : low * cN E r y j a n0 ^ (-σ)
-        ≤ cN E r y j a n0 ^ (-σ) * cN E r y j b n0 := by
-      rw [mul_comm low]
-      exact mul_le_mul_of_nonneg_left hlow
-        (Real.rpow_nonneg (hca n0).le _)
-    calc E.π j n0 * low * cN E r y j a n0 ^ (-σ)
-        = E.π j n0 * (low * cN E r y j a n0 ^ (-σ)) := by ring
-      _ ≤ E.π j n0 * (cN E r y j a n0 ^ (-σ) * cN E r y j b n0) :=
-          mul_le_mul_of_nonneg_left h7 (hπ n0).le
-  have hkey : E.π j n0 * low * cN E r y j a n0 ^ (-σ)
-      ≤ B ^ |1 - σ| / (1 - β) := by
-    linarith [hlowterm, hsingle, h1, h2.le, h3]
-  set x : ℝ := cN E r y j a n0 with hx
-  have hx0 : 0 < x := hca n0
-  have hBpos : 0 < B ^ |1 - σ| := Real.rpow_pos_of_pos (lt_of_lt_of_le one_pos hB1) _
-  have hK : E.π j n0 * low * (1 - β) / B ^ |1 - σ| ≤ x ^ σ := by
-    rw [div_le_iff₀ hBpos]
-    have h8 := mul_le_mul_of_nonneg_right hkey
-      (mul_nonneg (sub_nonneg.mpr hβ.le) (Real.rpow_nonneg hx0.le σ))
-    have hpow : x ^ (-σ) * x ^ σ = 1 := by
-      rw [← Real.rpow_add hx0, show -σ + σ = (0 : ℝ) by ring, Real.rpow_zero]
-    have he1 : E.π j n0 * low * x ^ (-σ) * ((1 - β) * x ^ σ)
-        = E.π j n0 * low * (1 - β) := by
-      have hh : E.π j n0 * low * x ^ (-σ) * ((1 - β) * x ^ σ)
-          = (E.π j n0 * low * (1 - β)) * (x ^ (-σ) * x ^ σ) := by ring
-      rw [hh, hpow, mul_one]
-    have he2 : B ^ |1 - σ| / (1 - β) * ((1 - β) * x ^ σ)
-        = x ^ σ * B ^ |1 - σ| := by
-      field_simp
-    rw [he1, he2] at h8
-    linarith [h8]
-  have h9 := Real.rpow_le_rpow
-    (div_nonneg (mul_nonneg (mul_nonneg (hπ n0).le hlow0.le)
-      (sub_nonneg.mpr hβ.le)) hBpos.le)
-    hK (by positivity : (0 : ℝ) ≤ 1 / σ)
-  rwa [← Real.rpow_mul hx0.le, mul_one_div_cancel hσ0.ne', Real.rpow_one] at h9
+      exact sum_le_sum fun n _ =>
+        mul_le_mul_of_nonneg_left (hub n) (hπ n).le
+    have h2 : -(low ^ (-σ)) / (1 - β)
+        ≤ (∑ n, E.π j n) * (-(low ^ (-σ))) := by
+      have h3 := mul_le_mul_of_nonpos_right hsum
+        (neg_nonpos.mpr (Real.rpow_nonneg hlow0.le _))
+      rwa [one_div, inv_mul_eq_div] at h3
+    linarith [h1, h2]
+  have hub2 : ∑ n, E.π j n * uAny σ (cN E r y j a n)
+      ≤ E.π j n0 * uAny σ (cN E r y j a n0)
+        + |Real.log cap| / (1 - β) := by
+    have h1 : ∑ n, E.π j n * uAny σ (cN E r y j a n)
+        = E.π j n0 * uAny σ (cN E r y j a n0)
+          + ∑ n ∈ univ \ {n0}, E.π j n * uAny σ (cN E r y j a n) := by
+      rw [← Finset.add_sum_erase univ _ (mem_univ n0)]
+      congr 1
+      rw [Finset.sum_sdiff_eq_sub (Finset.singleton_subset_iff.mpr
+        (mem_univ n0))]
+      simp
+    have h2 : ∑ n ∈ univ \ {n0}, E.π j n * uAny σ (cN E r y j a n)
+        ≤ |Real.log cap| / (1 - β) := by
+      have h3 : ∑ n ∈ univ \ {n0}, E.π j n * uAny σ (cN E r y j a n)
+          ≤ (∑ n ∈ univ \ {n0}, E.π j n) * |Real.log cap| := by
+        rw [Finset.sum_mul]
+        refine sum_le_sum fun n hn => ?_
+        have hn0 : n ≠ n0 := by
+          simpa using (Finset.mem_sdiff.1 hn).2
+        exact mul_le_mul_of_nonneg_left (hua n hn0) (hπ n).le
+      have h4 : ∑ n ∈ univ \ {n0}, E.π j n ≤ 1 / (1 - β) :=
+        le_trans (Finset.sum_le_sum_of_subset_of_nonneg
+          (Finset.sdiff_subset)
+          (fun n _ _ => (hπ n).le)) hsum
+      refine le_trans h3 ?_
+      have h5 := mul_le_mul_of_nonneg_right h4 (abs_nonneg _)
+      rwa [one_div, inv_mul_eq_div] at h5
+    linarith [h1.le, h2]
+  have hkey : -(low ^ (-σ) + |Real.log cap|) / (1 - β)
+      ≤ E.π j n0 * uAny σ (cN E r y j a n0) := by
+    unfold uNAny at hbest
+    have h1 : -(low ^ (-σ) + |Real.log cap|) / (1 - β)
+        = -(low ^ (-σ)) / (1 - β) - |Real.log cap| / (1 - β) := by
+      ring
+    linarith [hlb, hub2, hbest, h1.le]
+  have hlog : -(low ^ (-σ) + |Real.log cap|)
+        / ((1 - β) * E.π j n0)
+      ≤ Real.log (cN E r y j a n0) := by
+    have h1 : E.π j n0 * uAny σ (cN E r y j a n0)
+        ≤ E.π j n0 * Real.log (cN E r y j a n0) :=
+      mul_le_mul_of_nonneg_left (uAny_le_log hσ (hca n0)) (hπ n0).le
+    rw [div_le_iff₀ (mul_pos hβ' (hπ n0))]
+    have h2 : -(low ^ (-σ) + |Real.log cap|) / (1 - β)
+        ≤ E.π j n0 * Real.log (cN E r y j a n0) :=
+      le_trans hkey h1
+    have h3 := mul_le_mul_of_nonneg_right h2 hβ'.le
+    rw [div_mul_cancel₀ _ hβ'.ne'] at h3
+    linarith [h3]
+  calc Real.exp (-(low ^ (-σ) + |Real.log cap|)
+        / ((1 - β) * E.π j n0))
+      ≤ Real.exp (Real.log (cN E r y j a n0)) :=
+        Real.exp_le_exp.mpr hlog
+    _ = cN E r y j a n0 := Real.exp_log (hca n0)
 
-/-- **One floor near log (PROVED).** For curvature in `[1, 2]` the
-floor of `best_floor_first_order_any` is at least
-`min (π n0 * low * (1 - β) / max cap cap⁻¹) 1`, independent of
-curvature. This is the uniform floor the finite diagonal spends
-at log households perturbed from above. -/
+/-- **One floor near log (PROVED).** For curvature in `[1, 2]`
+the floor of `best_floor_ge_one_any` is at least the same
+exponential with `low ^ (-σ)` read at `1 + low ^ (-2)`,
+independent of curvature. This is the uniform floor the finite
+diagonal spends at log households perturbed from above. -/
 theorem best_floor_uniform_near_log {Nd' I' : Type*} [Fintype Nd']
     {E : TreeEcon Nd' I'} {σ : ℝ} {r : Nd' → ℝ} {y : I' → Nd' → ℝ}
     {j : I'} {a b : Nd' → ℝ} {β low cap : ℝ}
     (hσ1 : 1 ≤ σ) (hσ2 : σ ≤ 2) (hπ : ∀ n, 0 < E.π j n) (hβ : β < 1)
     (hsum : ∑ n, E.π j n ≤ 1 / (1 - β))
     (hBest : BestAny E σ r y j a) (hb : Limits E j b)
-    (n0 : Nd') (hlow0 : 0 < low) (hlow : low ≤ cN E r y j b n0)
-    (hbnn : ∀ n, 0 ≤ cN E r y j b n)
+    (n0 : Nd') (hlow0 : 0 < low)
+    (hlow : ∀ n, low ≤ cN E r y j b n)
     (hcap0 : 0 < cap) (hcap : ∀ n, cN E r y j a n ≤ cap) :
-    min (E.π j n0 * low * (1 - β) / max cap cap⁻¹) 1
+    Real.exp (-(1 + low ^ (-2 : ℝ) + |Real.log cap|)
+        / ((1 - β) * E.π j n0))
       ≤ cN E r y j a n0 := by
-  have hσ0 : 0 < σ := one_pos.trans_le hσ1
-  have hfl := best_floor_first_order_any hσ0 hπ hβ hsum hBest hb n0 hlow0 hlow
-    hbnn hcap0 hcap
-  set B : ℝ := max cap cap⁻¹ with hBdef
-  have hB1 : 1 ≤ B := by
-    rcases le_total cap 1 with h | h
-    · exact le_trans (one_le_inv₀ hcap0 |>.mpr h) (le_max_right _ _)
-    · exact le_trans h (le_max_left _ _)
-  have hBpos : 0 < B := one_pos.trans_le hB1
-  have hpow : B ^ |1 - σ| ≤ B := by
-    have h1 : B ^ |1 - σ| ≤ B ^ (1 : ℝ) :=
-      Real.rpow_le_rpow_of_exponent_le hB1 (by
-        rw [abs_le]; constructor <;> linarith)
-    rwa [Real.rpow_one] at h1
-  set K : ℝ := E.π j n0 * low * (1 - β) / B ^ |1 - σ| with hKdef
-  set K1 : ℝ := E.π j n0 * low * (1 - β) / B with hK1def
-  have hnum : 0 < E.π j n0 * low * (1 - β) :=
-    mul_pos (mul_pos (hπ n0) hlow0) (sub_pos.mpr hβ)
-  have hKpos : 0 < K := div_pos hnum (Real.rpow_pos_of_pos hBpos _)
-  have hK1pos : 0 < K1 := div_pos hnum hBpos
-  have hKK : K1 ≤ K :=
-    div_le_div_of_nonneg_left hnum.le (Real.rpow_pos_of_pos hBpos _) hpow
+  have hfl := best_floor_ge_one_any hσ1 hπ hβ hsum hBest hb n0
+    hlow0 hlow hcap0 hcap
   refine le_trans ?_ hfl
-  rcases le_total K 1 with hK1le | hK1le
-  · have h1 : K ≤ K ^ (1 / σ) := by
-      have h2 := Real.rpow_le_rpow_of_exponent_ge hKpos hK1le
-        (show (1 / σ) ≤ 1 by
-          rw [div_le_one hσ0]; linarith)
-      rwa [Real.rpow_one] at h2
-    exact le_trans (min_le_left _ _) (le_trans hKK h1)
-  · have h1 : (1 : ℝ) ≤ K ^ (1 / σ) :=
-      Real.one_le_rpow hK1le (by positivity)
-    exact le_trans (min_le_right _ _) h1
+  apply Real.exp_le_exp.mpr
+  have hlowσ : low ^ (-σ) ≤ 1 + low ^ (-2 : ℝ) := by
+    by_cases hl : 1 ≤ low
+    · have h1 : low ^ (-σ) ≤ 1 := by
+        have h2 := Real.rpow_le_one hl (by linarith : -σ ≤ 0)
+        exact h2
+      have h3 : (0 : ℝ) ≤ low ^ (-2 : ℝ) :=
+        Real.rpow_nonneg hlow0.le _
+      linarith
+    · have h1 : low ^ (-σ) ≤ low ^ (-2 : ℝ) := by
+        have h2 : (0 : ℝ) < low⁻¹ := inv_pos.mpr hlow0
+        have h3 : (1 : ℝ) ≤ low⁻¹ := by
+          rw [one_le_inv₀ hlow0]; exact le_of_not_ge hl
+        have h4 : (low⁻¹) ^ σ ≤ (low⁻¹) ^ (2 : ℝ) :=
+          Real.rpow_le_rpow_of_exponent_le h3 hσ2
+        rwa [Real.inv_rpow hlow0.le, Real.inv_rpow hlow0.le,
+          ← Real.rpow_neg hlow0.le, ← Real.rpow_neg hlow0.le] at h4
+      linarith [Real.rpow_nonneg hlow0.le (-2 : ℝ)]
+  have hden : (0 : ℝ) < (1 - β) * E.π j n0 :=
+    mul_pos (sub_pos.mpr hβ) (hπ n0)
+  exact (div_le_div_right hden).mpr (by linarith [hlowσ])
 
 section GoodsAny
 variable {V : VTree Nd I κ J} {z : Plan Nd} {a : I → Nd → ℝ}
@@ -1930,31 +1963,49 @@ theorem bandsAny_of_voteBaseAny [Nonempty I] {D : VData I κ J} {lbar : ℝ}
     show cN (frame V fun j => uAny (V.σ j))
         (nums V (hold (fun _ => m0) M) (Z q)).1
         (nums V (hold (fun _ => m0) M) (Z q)).2 j (A q j) n ≤ gTop D M
-    rw [nums_plain (hbandq (φ q))]
+    rw [nums_plain (V := V) (ψ := fun _ => m0) (M := M) (z := Z q)
+      (hbandq (φ q))]
     exact h1
   -- the uniform floor
+  choose mJ hmJ using fun j =>
+    Finset.exists_min_image univ (lowAble V lbar (fun _ => m0) j)
+      ⟨n0, mem_univ n0⟩
+  set lowMin : I → ℝ := fun j => lowAble V lbar (fun _ => m0) j (mJ j)
+    with hlowMindef
+  have hlowMinPos : ∀ j, 0 < lowMin j := fun j => hlowPos j (mJ j)
+  have hlowMinLe : ∀ j m, lowMin j ≤ lowAble V lbar (fun _ => m0) j m :=
+    fun j m => hmJ j m (mem_univ m)
   set fl : I → Nd → ℝ := fun j n =>
     if D.σ j = 1 then
-      min ((frame V fun j => uAny (V.σ j)).π j n * lowAble V lbar (fun _ => m0) j n
-        * (1 - V.P.β j) / max (gTop D M) (gTop D M)⁻¹) 1
+      Real.exp (-(1 + (lowMin j) ^ (-2 : ℝ)
+          + |Real.log (gTop D M)|)
+        / ((1 - V.P.β j)
+          * (frame V fun j => uAny (V.σ j)).π j n))
+    else if D.σ j < 1 then
+      cLowA (D.σ j) ((frame V fun j => uAny (V.σ j)).π j n)
+        ((gTop D M) ^ (1 - D.σ j)
+          / (2 ^ D.σ j * (1 - V.P.β j)
+            * lowAble V lbar (fun _ => m0) j n))
     else
-      ((frame V fun j => uAny (V.σ j)).π j n * lowAble V lbar (fun _ => m0) j n
-        * (1 - V.P.β j) / (max (gTop D M) (gTop D M)⁻¹) ^ |1 - D.σ j|) ^ (1 / D.σ j)
+      Real.exp (-((lowMin j) ^ (-D.σ j)
+          + |Real.log (gTop D M)|)
+        / ((1 - V.P.β j)
+          * (frame V fun j => uAny (V.σ j)).π j n))
     with hfldef
   have hflPos : ∀ j n, 0 < fl j n := by
     intro j n
-    have hnum : 0 < (frame V fun j => uAny (V.σ j)).π j n
-        * lowAble V lbar (fun _ => m0) j n * (1 - V.P.β j) :=
-      mul_pos (mul_pos (hπpos j n) (hlowPos j n))
-        (sub_pos.mpr (by rw [hPV]; exact b.β_lt_one j))
     simp only [hfldef]
     by_cases h : D.σ j = 1
-    · rw [ite_eq_left h]
-      exact lt_min (div_pos hnum (lt_of_lt_of_le hgTop (le_max_left _ _))) one_pos
+    · rw [ite_eq_left h]; exact Real.exp_pos _
     · rw [ite_eq_right h]
-      exact Real.rpow_pos_of_pos
-        (div_pos hnum (Real.rpow_pos_of_pos
-          (lt_of_lt_of_le hgTop (le_max_left _ _)) _)) _
+      by_cases h2 : D.σ j < 1
+      · rw [ite_eq_left h2]
+        exact cLowA_pos (b.σ_pos j) (hπpos j n)
+          (div_pos (Real.rpow_pos_of_pos hgTop _)
+            (mul_pos (mul_pos (Real.rpow_pos_of_pos two_pos _)
+              (sub_pos.mpr (by rw [hPV]; exact b.β_lt_one j)))
+              (hlowPos j n)))
+      · rw [ite_eq_right h2]; exact Real.exp_pos _
   have hfloorQ : ∀ q j n, fl j n ≤ consQ q j n := by
     intro q j n
     by_cases h : D.σ j = 1
@@ -1970,20 +2021,34 @@ theorem bandsAny_of_voteBaseAny [Nonempty I] {D : VData I κ J} {lbar : ℝ}
             linarith)
         (by rw [hs1]; linarith [hq2])
         (hπpos j) (by rw [hPV]; exact b.β_lt_one j) (hπsum j)
-        (hbestQ q j) (hplLim j) n (hlowPos j n) (hrival q j n)
-        (fun m => (hlowPos j m).le.trans (hrival q j m)) hgTop (hcapQ q j)
+        (hbestQ q j) (hplLim j) n (hlowMinPos j)
+        (fun m => (hlowMinLe j m).trans (hrival q j m))
+        hgTop (hcapQ q j)
       simp only [hfldef]
       rw [ite_eq_left h]
       exact h1
     · have hs1 : s (φ q) j = D.σ j := by rw [hsdef]; simp [h]
-      have h1 := best_floor_first_order_any (σ := s (φ q) j)
-        (by rw [hs1]; exact b.σ_pos j) (hπpos j)
-        (by rw [hPV]; exact b.β_lt_one j) (hπsum j)
-        (hbestQ q j) (hplLim j) n (hlowPos j n) (hrival q j n)
-        (fun m => (hlowPos j m).le.trans (hrival q j m)) hgTop (hcapQ q j)
-      simp only [hfldef]
-      rw [ite_eq_right h, ← hs1]
-      exact h1
+      by_cases h2 : D.σ j < 1
+      · have h1 := best_floor_at_node_any (σ := s (φ q) j)
+          (by rw [hs1]; exact b.σ_pos j)
+          (by rw [hs1]; exact h2.le) (hπpos j)
+          (by rw [hPV]; exact b.β_lt_one j) (hπsum j)
+          (hbestQ q j) (hplLim j) n (hlowPos j n) (hrival q j n)
+          (fun m => (hlowPos j m).le.trans (hrival q j m))
+          hgTop (hcapQ q j)
+        simp only [hfldef]
+        rw [ite_eq_right h, ite_eq_left h2, ← hs1]
+        exact h1
+      · have hσ1 : 1 ≤ D.σ j := le_of_not_gt h2
+        have h1 := best_floor_ge_one_any (σ := s (φ q) j)
+          (by rw [hs1]; exact hσ1) (hπpos j)
+          (by rw [hPV]; exact b.β_lt_one j) (hπsum j)
+          (hbestQ q j) (hplLim j) n (hlowMinPos j)
+          (fun m => (hlowMinLe j m).trans (hrival q j m))
+          hgTop (hcapQ q j)
+        simp only [hfldef]
+        rw [ite_eq_right h, ite_eq_right h2, ← hs1]
+        exact h1
   have hconsPos : ∀ j n, 0 < consLim j n := fun j n =>
     (hflPos j n).trans_le (ge_of_tendsto' (hconsLim j n) fun q => hfloorQ q j n)
   -- limits, clearing, build
@@ -2007,10 +2072,14 @@ theorem bandsAny_of_voteBaseAny [Nonempty I] {D : VData I κ J} {lbar : ℝ}
     have h1 := (hvq (φ q)).build n
     have h2 : capOut (sigV V (s (φ q))) plain (Z q) n
         = capOut V (hold (fun _ => m0) M) (Z q) n := by
+      show capOut V plain (Z q) n = capOut V (hold (fun _ => m0) M) (Z q) n
       unfold capOut iN
-      rw [← spN_plain (hbandq (φ q))]
+      rw [← spN_plain (V := V) (ψ := fun _ => m0) (M := M) (z := Z q)
+        (hbandq (φ q))]
     rw [h2] at h1
     exact h1.symm
+  have hσposV : ∀ j, 0 < V.σ j := fun j => by
+    rw [hσV j]; exact b.σ_pos j
   -- best plans in the limit, by the first-order inequality
   have hbestLim : ∀ j, BestAny (frame V fun j => uAny (V.σ j)) (V.σ j)
       (nums V (hold (fun _ => m0) M) z).1
@@ -2027,6 +2096,7 @@ theorem bandsAny_of_voteBaseAny [Nonempty I] {D : VData I κ J} {lbar : ℝ}
       refine le_trans (le_of_eq (sum_congr rfl fun n _ => ?_)) h1
       congr 1
       congr 1
+      simp only [hconsQdef]
       unfold dir cN
       ring
     have htermLim : ∀ n, Tendsto (fun q =>
@@ -2077,7 +2147,7 @@ theorem bandsAny_of_voteBaseAny [Nonempty I] {D : VData I κ J} {lbar : ℝ}
         (x := cN (frame V fun j => uAny (V.σ j))
           (nums V (hold (fun _ => m0) M) z).1
           (nums V (hold (fun _ => m0) M) z).2 j b n)
-        (by rw [hσV j]; exact b.σ_pos j) (hconsPos j n) (hbPos n)
+        (hσposV j) (hconsPos j n) (hbPos n)
       have h2 := mul_le_mul_of_nonneg_left h1 (hπpos j n).le
       linarith
     have h3 := sum_le_sum fun n (_ : n ∈ univ) => hsup n
@@ -2122,11 +2192,28 @@ theorem bandsAny_of_voteBaseAny [Nonempty I] {D : VData I κ J} {lbar : ℝ}
       (tendsto_const_nhds.mul (((tendsto_const_nhds.sub
         ((tendsto_const_nhds.sub (hzLim n 2)).mul tendsto_const_nhds)).mul
         (hmpcLim n))))
-  have hdILim : ∀ n j, Tendsto (fun q => dInv V
+  have hmIncSig : ∀ q k j,
+      mInc (sigV V (s (φ q))) (hold (fun _ => m0) M) (Z q) (A q) k j
+        = mInc V (hold (fun _ => m0) M) (Z q) (A q) k j :=
+    fun q k j => rfl
+  have hdILim : ∀ n j, Tendsto
+      (fun q => dInv (sigV V (s (φ q)))
         (hold (fun _ => m0) M) (Z q) (A q) n j) atTop
       (𝓝 (dInv V (hold (fun _ => m0) M) z a n j)) := by
     intro n j
-    unfold dInv
+    have heq : ∀ q, dInv (sigV V (s (φ q)))
+          (hold (fun _ => m0) M) (Z q) (A q) n j
+        = -(mu (sigV V (s (φ q))) (hold (fun _ => m0) M)
+              (Z q) (A q) j n * xN V (hold (fun _ => m0) M) (Z q) (A q) n j)
+          + ∑ k, if V.tr.par k = some n then
+              mu (sigV V (s (φ q))) (hold (fun _ => m0) M)
+                  (Z q) (A q) j k
+                * mInc V (hold (fun _ => m0) M) (Z q) (A q) k j / V.bc
+            else 0 := fun q => by
+      unfold dInv
+      simp only [hmIncSig]
+      rfl
+    refine Tendsto.congr heq ?_
     refine (((hmuLim j n).mul (hxNLim n j)).neg).add ?_
     refine tendsto_finsetSum _ fun k _ => ?_
     by_cases hk : V.tr.par k = some n
@@ -2214,6 +2301,8 @@ end CoreMixedLog
 #print axioms CoreMixedLog.gain_le_any
 #print axioms CoreMixedLog.voteEqAny_of_slopes
 #print axioms CoreMixedLog.best_floor_at_node_any
+#print axioms CoreMixedLog.uAny_le_log
+#print axioms CoreMixedLog.best_floor_ge_one_any
 #print axioms CoreMixedLog.best_floor_uniform_near_log
 #print axioms CoreMixedLog.node_bounds_any
 #print axioms CoreMixedLog.bandsAny_of_voteBaseAny
