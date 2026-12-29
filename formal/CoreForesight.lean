@@ -26,7 +26,7 @@ In general:
 
 - All four hold in **every** outcome after the change, so nothing hangs on which path people foresee. `path_exists` says that there is one.
 - `foresight_below`, `foresight_above`: the losers in any economy of the setting `Steady`, with one inequality that says how small the levy must be. Claims may be divided in any way between two classes.
-- `Steady.seq_path`, `loses_two_date`, `rest_or_seq`, `rest_or_two_date`, `rest_or_two_date_eventually` (**PARTIAL** as a game, see Limits): the split may change with the date. An outcome is read at the split of each date. A household loses over its life against the rest when the first date costs it, dates before a second date `T` gain at most `D` at the prices of the rest, and dates from `T` on gain at most `D + D2`, with `D` for ever and the discounted extra part together worth less than the first date. If `D` alone leaves a strict margin, some `T0 ≥ 1` exists and every `T ≥ T0` works. Not every `T` is claimed: `two_date_zero_NEGATIVE` shows `T = 0` at the rest outcome has no loser. The two bounds, the existence of such an outcome, and the second vote on the rule are not proved.
+- `Steady.seq_path_full`, `SeqPath`, `seq_never_below`, `seq_never_above`, `seq_barrier_below`, `seq_barrier_above`, `seq_barrier_above_of_step`, `loses_two_date`, `rest_or_two_date`, `foresight_below_two_date`, `foresight_above_two_date`, `heads_two_date`, `claims_two_date` (**PARTIAL** as a game, see Limits): the split may change with the date, and an outcome is read at the split of each date, with its Euler conditions, ownership and consumption floor. Capital never falls below the lower of the two rests, whoever owns what, because what all together have does not depend on the split. Capital never passes the higher rest when the split never rises; when the split rises, as in the town that votes by heads, that barrier is conditional on the named step bound `hstep` and is **PARTIAL** without it. The share bound along a changing split is `CoreAboveStays.above_stays`. With those, the two-date bounds are proved in both directions: before a second date `T` each later date gains at most the permanent motion's `D`, and from `T` on at most `D + D2`, at the envelope of `Steady.date_le`, which bounds the gain at the prices of the rest and is not the gain itself. `D2` is uniform in `T` and in the outcome. In both towns some `T0 ≥ 1`, not claimed sharp, exists and every `T ≥ T0` works, conditional on the explicit sunset sequence `hs` and, in the heads town, on `hstep`; those who gain cannot carry the motion, with no gain conclusion needed. Not every `T` is claimed: `two_date_zero_NEGATIVE` is only the rest outcome at `T = 0`, where nobody loses against itself. The existence of an outcome with the sunset sequence, and the second vote on the rule, are not proved.
 - `account`: what a household gains against its meal at rest, valued at the prices of the rest. It is exact. `by_parts` writes it with the wage weighed by what the household has more of the work than of the claims.
 - `never_above`, `never_below`: with a certain future, capital never passes the rest it goes to, **whoever owns what**, also when some run out of claims. `CoreForgetsStart.order_kept` has shocks, but needs everybody in proportion.
 
@@ -45,7 +45,7 @@ Votes over taxes with foresight are an old subject. That a tax on capital falls 
 
 ## Limits
 
-- **One vote on the rule.** The votes on the levy after it are in. Later votes on the **rule** are not. A voter who foresees those is **OPEN**. A majority may accept a loss now if the change can be undone. What is proved below toward that question is only conditional (**PARTIAL** as a game): `Steady.seq_path` reads any outcome date by date when the split may change with the date, and `rest_or_two_date_eventually` gives a `T0 ≥ 1` such that at every second date `T ≥ T0`, split `τ'` before `T` and the rest split `τ` from `T` on, a household loses over its life against the rest **if** dates before `T` gain at most `D` and dates from `T` on gain at most `D + D2` at the prices of the rest. Those bounds are hypotheses, not proved here. The permanent motion's `D` is second order in the levy and does not serve after the undo, where the wage term is first order; that is why the extra part `D2` and a far enough `T` are needed, and why no claim is made for small `T`. Also **OPEN**: a capital barrier between the two rests and the share bound along a changing split, that an outcome with the two-date split sequence exists (no splice of two outcomes and no ballot that forces the second vote is constructed), the second vote on the rule itself and its rebasing at `T`, a sharp `T0`, `LifeGain` and decisiveness for the two-date motion in either town, and the town instantiation of the bounds. The levy taken at each date has no named receiver in this account. `first_date_gain_NEGATIVE` is only the sign of the first date when the claims part is above the work part; it is not a life gain.
+- **One vote on the rule.** The votes on the levy after it are in. Later votes on the **rule** are not. A voter who foresees those is **OPEN**. A majority may accept a loss now if the change can be undone. What is proved below toward that question is conditional (**PARTIAL** as a game): `Steady.seq_path_full` reads any outcome date by date when the split may change with the date, as a `SeqPath` with Euler conditions, ownership and floor, and `heads_two_date` and `claims_two_date` give a `T0 ≥ 1`, not claimed sharp, such that at every second date `T ≥ T0` the losers of the permanent motion still lose over their lives against the rest in every outcome with the explicit sunset sequence `hs` — split on the other side before `T`, back at the rest split from `T` on — and in the heads town also satisfying the named step bound `hstep` above the higher rest. Those who gain cannot carry the motion in either town. The bounds are proved from the barriers between the two rests and the share bound, at the envelope of `Steady.date_le`, not as gains themselves; `D2` after the undo is uniform in `T` and in the outcome. The permanent motion's `D` is second order in the levy and does not serve after the undo, where the wage term is first order; that is why the extra part `D2` and a far enough `T` are needed, and why no claim is made for small `T`. Still **OPEN**: the upper capital barrier in the heads direction without `hstep` (the failing step is the wage jump at the sunset against the drop in capital income; a comparison or transversality argument is not proved), that an outcome with the two-date split sequence exists (no splice of two outcomes and no ballot that forces the second vote is constructed), the second vote on the rule itself and its rebasing at `T`, a sharp `T0`, `LifeGain` for the two-date motion, and a bound `K t ≤ Kb` along a changing split. The levy taken at each date has no named receiver in this account: the receiver is **NOWHERE** here. `first_date_gain_NEGATIVE` is only the sign of the first date when the claims part is above the work part; it is not a life gain.
 - `CoreRuleKeepsItself.KeepsItself` asks for no gain at any date, against every path of splits, at given prices. Here the motion comes at the first date, from the rest, and is for good.
 - **The two rests are not compared here.** At a levy of 1% `CoreLockCost.heads_keep_costs_NEGATIVE` shows that the small owners eat less at the rest they keep than at the other.
 - **A small levy.** At 1% there are numbers from a solver only, and no proof. They say the same.
@@ -132,6 +132,202 @@ theorem Path.one (h : Path σ β l R w K A e) : Nonempty I := by
   have := not_nonempty_iff.1 hn
   have := h.work_all
   simp at this
+
+/-- **A path when the split may change with the date**: as `Path`, but the return `Rs t` and the pay for all the work `ws t` are read at each date. Everybody plans rightly at those prices. Nobody owes. Claims are divided in any way, and may reach zero. The Euler conditions `save_ge` and `save`, who owns the capital `own`, and the consumption floor `floor` are all here, as in `Path`. -/
+structure SeqPath {I : Type*} [Fintype I] (σ β : ℝ) (l : I → ℝ) (Rs ws : ℕ → ℝ) (K : ℕ → ℝ) (A e : I → ℕ → ℝ) : Prop where
+  own : ∀ t, ∑ j, A j t = K t
+  cap : ∀ t, 0 < K t
+  nonneg : ∀ j t, 0 ≤ A j t
+  eat : ∀ j t, e j t = Rs t * A j t + l j * ws t - A j (t + 1)
+  pos : ∀ j t, 0 < e j t
+  save_ge : ∀ j t, β * Rs (t + 1) * e j (t + 1) ^ (-σ) ≤ e j t ^ (-σ)
+  save : ∀ j t, 0 < A j (t + 1) → e j t ^ (-σ) = β * Rs (t + 1) * e j (t + 1) ^ (-σ)
+  works : ∀ j, 0 < l j
+  work_all : ∑ j, l j = 1
+  floor : ∀ j T {g : ℝ}, 0 < g → (∀ s, T ≤ s → g ≤ l j * ws s) → ∃ fl > 0, ∀ s, fl ≤ e j s
+
+variable {Rs ws : ℕ → ℝ}
+
+theorem SeqPath.all_eat (h : SeqPath σ β l Rs ws K A e) (t : ℕ) : ∑ j, e j t = Rs t * K t + ws t - K (t + 1) := by
+  rw [sum_congr rfl fun j _ => h.eat j t, sum_sub_distrib, sum_add_distrib, ← mul_sum, ← sum_mul, h.own, h.own, h.work_all, one_mul]
+
+theorem SeqPath.one (h : SeqPath σ β l Rs ws K A e) : Nonempty I := by
+  by_contra hn
+  have := not_nonempty_iff.1 hn
+  have := h.work_all
+  simp at this
+
+/-- **Capital never falls below a lower barrier when the split changes (PROVED)**, whoever owns what. `G` is what all together have at the barrier, the same from either side: at or below the barrier the resources `Rs t * K t + ws t` are at most `G`, at or above it at least `G`. At or below the barrier saving pays at least patience, `1 ≤ β * Rs t`, and a fixed amount below it saving pays a fixed amount more. This is `never_below` read date by date. -/
+theorem seq_never_below (hσ : 0 < σ) (hβ : 0 < β) (h : SeqPath σ β l Rs ws K A e) {Klo G : ℝ} (hlo : 0 < Klo) (h0 : Klo ≤ K 0)
+    (hRes_le : ∀ t, K t ≤ Klo → Rs t * K t + ws t ≤ G) (hRes_ge : ∀ t, Klo ≤ K t → G ≤ Rs t * K t + ws t)
+    (hRge : ∀ t, K t ≤ Klo → 1 ≤ β * Rs t)
+    (hq : ∀ ε : ℝ, 0 < ε → ε < Klo → ∃ q : ℝ, 1 < q ∧ ∀ t, K t ≤ Klo - ε → q ≤ β * Rs t) (t : ℕ) :
+    Klo ≤ K t := by
+  obtain ⟨i⟩ := h.one
+  induction t with
+  | zero => exact h0
+  | succ t ih =>
+    by_contra hlt
+    push Not at hlt
+    have hε0 : 0 < ∑ j, e j t - (G - Klo) := by rw [h.all_eat]; have := hRes_ge t ih; linarith
+    set ε := ∑ j, e j t - (G - Klo) with hε
+    have up : ∀ s, K (s + 1) ≤ Klo → ∀ j, e j s ≤ e j (s + 1) := fun s hs j => by
+      have k1 : 1 ≤ β * Rs (s + 1) := hRge _ hs
+      have k2 := eats_more hσ one_pos (h.pos j s) (h.pos j (s + 1)) (by
+        rw [one_mul]
+        refine le_trans ?_ (h.save_ge j s)
+        exact le_mul_of_one_le_left (Real.rpow_nonneg (h.pos j _).le _) k1)
+      rwa [Real.one_rpow, one_mul] at k2
+    have key : ∀ s, K (t + 1 + s) < Klo ∧ ∑ j, e j t ≤ ∑ j, e j (t + 1 + s) := fun s => by
+      induction s with
+      | zero => exact ⟨hlt, sum_le_sum fun j _ => up t hlt.le j⟩
+      | succ s ih2 =>
+        have k1 := h.all_eat (t + 1 + s)
+        have k2 := hRes_le _ ih2.1.le
+        have k3 : K (t + 1 + s + 1) < Klo := by linarith
+        exact ⟨k3, ih2.2.trans (sum_le_sum fun j _ => up _ k3.le j)⟩
+    have low : ∀ s, K (t + 1 + s + 1) ≤ Klo - ε := fun s => by
+      have k1 := h.all_eat (t + 1 + s)
+      have k2 := hRes_le _ (key s).1.le
+      linarith [(key s).2]
+    have hKε : 0 < Klo - ε := (h.cap _).trans_le (low 0)
+    obtain ⟨q, hq1, hqle⟩ := hq ε hε0 (by linarith)
+    have hθ : 1 < q ^ (1 / σ) := Real.one_lt_rpow hq1 (by positivity)
+    have grow : ∀ s, (q ^ (1 / σ)) ^ s * e i (t + 1) ≤ e i (t + 1 + s) := fun s => by
+      induction s with
+      | zero => simp
+      | succ s ih2 =>
+        have k1 : q ≤ β * Rs (t + 1 + s + 1) := hqle _ (low s)
+        have k2 := eats_more hσ (by linarith : 0 < q) (h.pos i (t + 1 + s)) (h.pos i (t + 1 + s + 1))
+          ((mul_le_mul_of_nonneg_right k1 (Real.rpow_nonneg (h.pos i _).le _)).trans (h.save_ge i _))
+        rw [pow_succ']
+        have := mul_le_mul_of_nonneg_left ih2 (by linarith : 0 ≤ q ^ (1 / σ))
+        show _ ≤ e i (t + 1 + s + 1)
+        linarith
+    have hinf : Tendsto (fun s => (q ^ (1 / σ)) ^ s * e i (t + 1)) atTop atTop := (tendsto_pow_atTop_atTop_of_one_lt hθ).atTop_mul_const (h.pos i _)
+    obtain ⟨s, hs⟩ := (hinf.eventually_gt_atTop G).exists
+    have k1 := h.all_eat (t + 1 + s)
+    have k2 := hRes_le _ (key s).1.le
+    have k3 := single_le_sum (fun j _ => (h.pos j (t + 1 + s)).le) (mem_univ i)
+    linarith [grow s, h.cap (t + 1 + s + 1)]
+
+/-- **Capital never passes an upper barrier when the split changes (PROVED, conditional on the step bound `hstep`)**, whoever owns what. Above the barrier saving pays a fixed amount less than patience once capital is a fixed amount above it, and the pay for all the work stays above a fixed positive amount. The one step that a changing split can break is `hstep`: when capital rises above the barrier, the rise in the pay for all the work, if it rises, is at most the rise in all resources `Rs t * K t + ws t`. With a split that never rises this step is proved below (`seq_barrier_above`); with a split that rises it is a named hypothesis, and the barrier is then **PARTIAL**. This is `never_above` read date by date. -/
+theorem seq_never_above (hσ : 0 < σ) (hβ : 0 < β) (h : SeqPath σ β l Rs ws K A e) {Khi : ℝ} (hhi : 0 < Khi) (h0 : K 0 ≤ Khi)
+    (hRpos : ∀ t, 0 < Rs t)
+    (hq : ∀ K2 : ℝ, Khi < K2 → ∃ q : ℝ, 0 < q ∧ q < 1 ∧ ∀ t, K2 ≤ K t → β * Rs t ≤ q)
+    (hwmin : ∃ wmin : ℝ, 0 < wmin ∧ ∀ t, Khi < K t → wmin ≤ ws t)
+    (hstep : ∀ t, K t ≤ K (t + 1) → Khi < K (t + 1) →
+      max (ws (t + 1) - ws t) 0 ≤ (Rs (t + 1) * K (t + 1) + ws (t + 1)) - (Rs t * K t + ws t))
+    (hwage : ∃ T0 : ℕ, ∀ t, T0 ≤ t → K t ≤ K (t + 1) → Khi < K (t + 1) → ws t ≤ ws (t + 1)) (t : ℕ) :
+    K t ≤ Khi := by
+  obtain ⟨wmin, hwmin0, hwmin⟩ := hwmin
+  obtain ⟨T0, hwage⟩ := hwage
+  induction t with
+  | zero => exact h0
+  | succ t ih =>
+    by_contra hlt
+    push Not at hlt
+    obtain ⟨q, hq0, hq1, hqle⟩ := hq _ hlt
+    set θ := q ^ (1 / σ) with hθ
+    have hθ0 : 0 < θ := Real.rpow_pos_of_pos hq0 _
+    have hθ1 : θ < 1 := Real.rpow_lt_one hq0.le hq1 (by positivity)
+    -- capital rises for ever
+    have rise : ∀ s, K (t + s) ≤ K (t + s + 1) ∧ Khi < K (t + s + 1) ∧ K (t + 1) ≤ K (t + s + 1) := fun s => by
+      induction s with
+      | zero => exact ⟨ih.trans hlt.le, hlt, le_rfl⟩
+      | succ s ih2 =>
+        obtain ⟨u1, u2, u3⟩ := ih2
+        have k0 : β * Rs (t + s + 1) ≤ 1 := (hqle _ u3).trans hq1.le
+        have k1 : ∀ j, e j (t + s + 1) - e j (t + s) ≤ max (l j * (ws (t + s + 1) - ws (t + s))) 0 := fun j => by
+          rcases (h.nonneg j (t + s + 1)).eq_or_lt with g | g
+          · have g1 := h.eat j (t + s + 1)
+            have g2 := h.eat j (t + s)
+            rw [← g] at g1 g2
+            have g3 := h.nonneg j (t + s + 1 + 1)
+            have g4 := mul_nonneg (hRpos (t + s)).le (h.nonneg j (t + s))
+            have g5 : e j (t + s + 1) - e j (t + s) ≤ l j * (ws (t + s + 1) - ws (t + s)) := by linarith
+            exact g5.trans (le_max_left _ _)
+          · have g1 := eats_less (y := e j (t + s + 1)) hσ one_pos (h.pos j (t + s)) (by
+              rw [h.save j _ g]
+              exact mul_le_mul_of_nonneg_right k0 (Real.rpow_nonneg (h.pos j _).le _))
+            rw [Real.one_rpow, one_mul] at g1
+            have g2 : e j (t + s + 1) - e j (t + s) ≤ 0 := by linarith
+            exact g2.trans (le_max_right _ _)
+        have hsum : ∑ j, max (l j * (ws (t + s + 1) - ws (t + s))) 0 = max (ws (t + s + 1) - ws (t + s)) 0 := by
+          by_cases hΔ : 0 ≤ ws (t + s + 1) - ws (t + s)
+          · rw [max_eq_left hΔ, sum_congr rfl (fun j _ => max_eq_left (mul_nonneg (h.works j).le hΔ)), ← sum_mul, h.work_all, one_mul]
+          · rw [max_eq_right (le_of_not_ge hΔ)]
+            exact sum_eq_zero fun j _ => max_eq_right (mul_nonpos_of_nonneg_of_nonpos (h.works j).le (le_of_not_ge hΔ))
+        have k2 := (sum_le_sum fun j (_ : j ∈ univ) => k1 j).trans hsum.le
+        rw [sum_sub_distrib, h.all_eat, h.all_eat] at k2
+        have k3 := hstep (t + s) u1 u2
+        have k4 : K (t + s + 1) ≤ K (t + s + 1 + 1) := by linarith
+        exact ⟨k4, u2.trans_le k4, u3.trans k4⟩
+    have mono : ∀ s s', s ≤ s' → K (t + s) ≤ K (t + s') := fun s s' hs => by
+      induction s', hs using Nat.le_induction with
+      | base => exact le_rfl
+      | succ n _ ih2 => exact ih2.trans (rise n).1
+    have fall : ∀ s, 1 ≤ s → ∀ j, 0 < A j (t + s + 1) → e j (t + s + 1) ≤ θ * e j (t + s) := fun s hs j g =>
+      eats_less hσ hq0 (h.pos j _) (by
+        rw [h.save j _ g]
+        exact mul_le_mul_of_nonneg_right (hqle _ (mono 1 (s + 1) (by omega))) (Real.rpow_nonneg (h.pos j _).le _))
+    -- nobody holds for ever
+    have out : ∀ j s, 1 ≤ s → ∃ s', s ≤ s' ∧ A j (t + s' + 1) = 0 := fun j s hs => by
+      by_contra hno
+      push Not at hno
+      have g0 : ∀ s', s ≤ s' → 0 < A j (t + s' + 1) := fun s' hs' => lt_of_le_of_ne (h.nonneg j _) (hno s' hs').symm
+      obtain ⟨fl, f0, f1⟩ := h.floor j (t + s) (mul_pos (h.works j) hwmin0) fun s' hs' => by
+        obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le (show t ≤ s' by omega)
+        exact mul_le_mul_of_nonneg_left (hwmin _ ((rise 0).2.trans_le (mono 1 r (by omega)))) (h.works j).le
+      have g1 : ∀ d, e j (t + s + d) ≤ θ ^ d * e j (t + s) := fun d => by
+        induction d with
+        | zero => simp
+        | succ d ih2 =>
+          have g2 := fall (s + d) (by omega) j (g0 _ (by omega))
+          simp only [← Nat.add_assoc] at g2
+          rw [pow_succ', mul_assoc]
+          exact g2.trans (mul_le_mul_of_nonneg_left ih2 hθ0.le)
+      have g2 : Tendsto (fun d => θ ^ d * e j (t + s)) atTop (𝓝 0) := by
+        simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hθ0.le hθ1).mul_const (e j (t + s))
+      obtain ⟨d, hd⟩ := (g2.eventually_lt_const f0).exists
+      exact absurd (f1 (t + s + d)) (not_le.2 ((g1 d).trans_lt hd))
+    -- and who has run out never comes back
+    have stay : ∀ j s, 1 ≤ s → T0 ≤ t + s → A j (t + s + 1) = 0 → A j (t + s + 1 + 1) = 0 := fun j s hs hsT g => by
+      by_contra hne
+      have g0 : 0 < A j (t + s + 1 + 1) := lt_of_le_of_ne (h.nonneg j _) (Ne.symm hne)
+      have g1 : ∀ d, 0 < A j (t + (s + 1 + d) + 1) ∧ e j (t + (s + 1 + d)) < l j * ws (t + (s + 1 + d)) := fun d => by
+        induction d with
+        | zero =>
+          refine ⟨g0, ?_⟩
+          have := h.eat j (t + s + 1)
+          rw [g, mul_zero, zero_add] at this
+          show e j (t + s + 1) < l j * ws (t + s + 1)
+          linarith
+        | succ d ih2 =>
+          obtain ⟨v1, v2⟩ := ih2
+          have v3 := fall (s + 1 + d) (by omega) j v1
+          have v4 : e j (t + (s + 1 + d) + 1) < l j * ws (t + (s + 1 + d) + 1) := by
+            have v5 : ws (t + (s + 1 + d)) ≤ ws (t + (s + 1 + d) + 1) :=
+              hwage _ (by omega) (by have := (rise (s + 1 + d)).1; rwa [show t + (s + 1 + d) = t + (s + 1 + d) from rfl] at this ⊢; exact this) (rise (s + 1 + d)).2
+            have v6 : θ * e j (t + (s + 1 + d)) ≤ 1 * e j (t + (s + 1 + d)) := mul_le_mul_of_nonneg_right hθ1.le (h.pos j _).le
+            have v7 := mul_le_mul_of_nonneg_left v5 (h.works j).le
+            linarith
+          have v7 := h.eat j (t + (s + 1 + d) + 1)
+          have v8 := mul_nonneg (hRpos (t + (s + 1 + d) + 1)).le (h.nonneg j (t + (s + 1 + d) + 1))
+          exact ⟨by show 0 < A j (t + (s + 1 + d) + 1 + 1); linarith, v4⟩
+      obtain ⟨s', v1, v2⟩ := out j (s + 1) (by omega)
+      obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le v1
+      exact (g1 d).1.ne' v2
+    have gone : ∀ j, ∃ s, 1 ≤ s ∧ ∀ s', s ≤ s' → A j (t + s' + 1) = 0 := fun j => by
+      obtain ⟨s, v1, v2⟩ := out j (max 1 T0) (le_max_left _ _)
+      refine ⟨s, (le_max_left _ _).trans v1, fun s' hs' => ?_⟩
+      induction s', hs' using Nat.le_induction with
+      | base => exact v2
+      | succ n hn ih2 => exact stay j n ((le_max_left _ _).trans (v1.trans hn)) (by have := (le_max_right 1 T0).trans (v1.trans hn); omega) ih2
+    choose s v1 v2 using gone
+    have v3 := h.own (t + univ.sup s + 1)
+    rw [sum_eq_zero fun j _ => v2 j _ (le_sup (mem_univ j))] at v3
+    exact (h.cap _).ne v3
 
 /-- **Capital that starts above its rest never falls below it (PROVED)**, whoever owns what. -/
 theorem never_below (hσ : 0 < σ) (hβ : 0 < β) (T : Tech R w) (h : Path σ β l R w K A e) {K1 : ℝ} (h1 : 0 < K1) (hR : β * R K1 = 1) (h0 : K1 ≤ K 0) (t : ℕ) :
@@ -922,7 +1118,255 @@ theorem Steady.seq_path [W.Plain] (S : Steady W lbar k lam Kb e) (hc : c ≤ cap
   · show W.r c z (at' t) * ain (W.house c) j (a j) (at' t) + W.y c z j (at' t) - a j (at' t) = _
     rw [hr, hy, hx]
 
-/-- **A split sequence against the rest it leaves (PROVED, conditional; PARTIAL as a game).** The economy rests at the split `τ`. From the first date on the split is `τseq t` at date `t`, and everybody foresees the whole path. This is `rest_or_path` with the split allowed to change with the date. The later-date bound `hd` and the smallness `hgD` are hypotheses: no bound for a changing split is proved here, and no outcome with a given sequence is shown to exist. Reuses `loses`, `Steady.first_date`, `Steady.date_le`, `Steady.path` for the rest and `Steady.seq_path` for the sequence. -/
+/-- What all together have at capital `K`, whichever way the levy is split: the return on all capital and the pay for all the work together do not depend on the split. The levy taken has no named receiver in this account; it is simply not in either part. -/
+noncomputable def resAt (W : VInf Unit I κ J) (lam K : ℝ) : ℝ := (W.prod.α + W.prod.ω - lam) * W.prod.top K + (1 - W.P.δ) * K
+
+namespace Steady
+
+variable (S : Steady W lbar k lam Kb e)
+include S
+
+/-- The return on all capital and the pay for all the work add to `resAt`, at any split (PROVED). -/
+theorem resAt_eq {τ K : ℝ} (hK : 0 < K) : retAt W lam τ K * K + payAt W lam τ K = resAt W lam K := by
+  unfold retAt payAt resAt; field_simp; ring
+
+/-- The return on all capital, written out (PROVED). -/
+theorem retAt_mul {τ K : ℝ} (hK : 0 < K) : retAt W lam τ K * K = (W.prod.α - τ * lam) * W.prod.top K + (1 - W.P.δ) * K := by
+  unfold retAt; field_simp
+
+/-- More capital, more in all (PROVED). -/
+theorem resAt_mono {τ K K' : ℝ} (hτ : τ ∈ Set.Icc W.tlo W.thi) (hK : 0 < K) (h : K ≤ K') : resAt W lam K ≤ resAt W lam K' := by
+  obtain ⟨c1, c2⟩ := S.covers hτ
+  unfold resAt
+  have h1 := mul_le_mul_of_nonneg_left (S.base.mreg.top_mono hK h) (by linarith : 0 ≤ W.prod.α + W.prod.ω - lam)
+  have h2 := mul_le_mul_of_nonneg_left h (by linarith [S.base.δ_lt_one] : 0 ≤ 1 - W.P.δ)
+  linarith
+
+/-- The return does not rise with capital, at a fixed split (PROVED). -/
+theorem retAt_le_of_le {τ K K' : ℝ} (hτ : τ ∈ Set.Icc W.tlo W.thi) (hK : 0 < K) (h : K ≤ K') : retAt W lam τ K' ≤ retAt W lam τ K := by
+  rcases h.eq_or_lt with h1 | h1
+  · rw [← h1]
+  · exact ((S.tech hτ).falls hK h1).le
+
+/-- The pay for all the work does not fall with capital, at a fixed split (PROVED). -/
+theorem payAt_mono {τ K K' : ℝ} (hτ : τ ∈ Set.Icc W.tlo W.thi) (hK : 0 < K) (h : K ≤ K') : payAt W lam τ K ≤ payAt W lam τ K' :=
+  (S.tech hτ).wage_up hK h
+
+/-- **Every equilibrium of the setting, read date by date in full (PROVED)**, when the split may change with the date: it is a `SeqPath`, with the Euler conditions, who owns the capital, and the consumption floor, and compute is never short. This extends `Steady.seq_path`, which had the prices and the budgets but not the Euler conditions, ownership or the floor. No claim is made that a given sequence `τseq` occurs, and no bound `K t ≤ Kb` is claimed: that bound is inside `good_of_vote` and is not exported, so it stays **OPEN** here. -/
+theorem seq_path_full [W.Plain] {σ β : ℝ} (hσ : ∀ j, W.σ j = σ) (hβ : ∀ j, W.P.β j = β) (hc : c ≤ capTot W.P) (h : W.VoteEq c z a) {τseq : ℕ → ℝ} (hs : ∀ t, z (at' t) 2 = τseq t) :
+    (∀ n, NodeLinks (W.full c) z a n) ∧ (∀ t, W.r c z (at' t) = retAt W lam (τseq t) (kN (W.full c) plain z (at' t))) ∧
+    (∀ j t, W.y c z j (at' t) = W.ℓ j * payAt W lam (τseq t) (kN (W.full c) plain z (at' t))) ∧
+    SeqPath σ β W.ℓ (fun t => retAt W lam (τseq t) (kN (W.full c) plain z (at' t))) (fun t => payAt W lam (τseq t) (kN (W.full c) plain z (at' t)))
+      (fun t => kN (W.full c) plain z (at' t)) (fun j t => ain (W.house c) j (a j) (at' t)) (fun j t => eat W c z a j t) ∧
+    (∀ t, W.prod.D (kN (W.full c) plain z (at' t)) ≤ cap (W.full c) z (at' t)) := by
+  have b := S.base
+  have hg := good_of_vote b S.ok S.rent_only S.lasts S.none S.start S.high S.room hc h
+  have hl := links_of_good b S.ok hg
+  have flat := plenty_flat b hg.plenty hg.K_pos hg.C_pos hg.floor hg.rent_only
+  have hK := hg.K_pos
+  have hY : ∀ n, yN (W.full c) plain z n = W.prod.top (kN (W.full c) plain z n) := fun n => S.full (hK n) (hg.plenty n)
+  have hr : ∀ t, W.r c z (at' t) = retAt W lam (τseq t) (kN (W.full c) plain z (at' t)) := fun t => by
+    have h1 := CoreOneWhenUnlike.all_ret (hl (at' t))
+    rw [(flat (at' t)).1, (flat (at' t)).2, hY, hs t, S.levy] at h1
+    refine mul_right_cancel₀ (hK _).ne' (h1.trans ?_)
+    have := (hK (at' t)).ne'
+    unfold retAt; field_simp; ring
+  have hy : ∀ j t, W.y c z j (at' t) = W.ℓ j * payAt W lam (τseq t) (kN (W.full c) plain z (at' t)) := fun j t => by
+    rw [VInf.Plain.y]
+    show W.ℓ j * ((W.prod.ω - (1 - z (at' t) 2) * W.lam (at' t)) * yN (W.full c) plain z (at' t)) = _
+    rw [hY, hs t, S.levy]; rfl
+  have hτseq : ∀ t, τseq t ∈ Set.Icc W.tlo W.thi := fun t => hs t ▸ (W.full c).wide (h.split_mem (at' t))
+  have hx : ∀ j t, ain (W.house c) j (a j) (at' (t + 1)) = a j (at' t) := fun j t => ain_succ j (a j) t
+  refine ⟨hl, hr, hy, ⟨fun t => CoreReads.ain_sum b h.clear _, fun t => hK _, fun j t => ?_, fun j t => ?_, fun j t => h.pos j _, fun j t => ?_, fun j t g => ?_, S.works, b.ℓ_sum,
+    fun j t0 g hg0 hw => ?_⟩, fun t => hg.plenty _⟩
+  · rcases t with _ | t
+    · show 0 ≤ ain (W.house c) j (a j) (at' 0)
+      rw [ain_zero]; exact mul_nonneg (b.x0_nonneg j) b.reg.K0_pos.le
+    · show 0 ≤ ain (W.house c) j (a j) (at' (t + 1))
+      rw [hx]; exact (h.limits j _).1
+  · show eat W c z a j t = retAt W lam (τseq t) (kN (W.full c) plain z (at' t)) * ain (W.house c) j (a j) (at' t)
+      + W.ℓ j * payAt W lam (τseq t) (kN (W.full c) plain z (at' t)) - ain (W.house c) j (a j) (at' (t + 1))
+    show W.r c z (at' t) * ain (W.house c) j (a j) (at' t) + W.y c z j (at' t) - a j (at' t) = _
+    rw [hr, hy, hx]
+  · have := euler_ge b S.ok S.opened h j t
+    rwa [hr, hσ, hβ] at this
+  · have := euler_line b S.ok S.opened h (j := j) (t := t) (by rw [← hx]; exact g)
+    rwa [hr, hσ, hβ] at this
+  · have hp : ∀ t, 0 < W.ℓ j * payAt W lam (τseq t) (kN (W.full c) plain z (at' t)) :=
+      fun t => mul_pos (S.works j) ((S.tech (hτseq t)).wage_pos (hK _))
+    have h1 : ∀ N, ∃ g' > 0, ∀ t < N, g' ≤ W.ℓ j * payAt W lam (τseq t) (kN (W.full c) plain z (at' t)) := fun N => by
+      induction N with
+      | zero => exact ⟨1, one_pos, fun t ht => absurd ht (Nat.not_lt_zero t)⟩
+      | succ N ih =>
+        obtain ⟨g', h2, h3⟩ := ih
+        refine ⟨min g' (W.ℓ j * payAt W lam (τseq N) (kN (W.full c) plain z (at' N))), lt_min h2 (hp N), fun t ht => ?_⟩
+        rcases Nat.lt_succ_iff_lt_or_eq.1 ht with h4 | h4
+        · exact (min_le_left _ _).trans (h3 t h4)
+        · rw [h4]; exact min_le_right _ _
+    obtain ⟨g', h2, h3⟩ := h1 t0
+    have h5 : ∀ n, min g g' ≤ W.y c z j n := fun n => by
+      rw [at_eq n, hy]
+      rcases lt_or_ge n.1 t0 with h6 | h6
+      · exact (min_le_right _ _).trans (h3 _ h6)
+      · exact (min_le_left _ _).trans (hw _ h6)
+    exact ⟨_, mul_pos (lt_min hg0 h2) (Real.rpow_pos_of_pos (by linarith [b.β_lt_one j] : 0 < 1 - W.P.β j) (1 / (W.σ j - 1))),
+      fun t => even_floor b S.ok h (fun n => by
+        rw [at_eq n, hr]
+        exact ((S.tech (hτseq n.1)).ret_pos (hK _)).le) (lt_min hg0 h2) h5 (at' t)⟩
+
+end Steady
+
+/-- **There is an outcome, read date by date (PROVED, witness).** Some outcome exists, and at the split sequence it itself chooses it is a `SeqPath`. This is the non-vacuity witness for `SeqPath`. It does not say that a named sequence, such as a sunset sequence, occurs: that is **OPEN**. -/
+theorem seq_path_exists [W.Plain] (S : Steady W lbar k lam Kb e) :
+    ∃ (c : ℝ) (z : Plan (IHist Unit)) (a : I → IHist Unit → ℝ) (τseq : ℕ → ℝ) (σ β : ℝ), c ≤ capTot W.P ∧ W.VoteEq c z a ∧ (∀ t, z (at' t) 2 = τseq t) ∧
+      SeqPath σ β W.ℓ
+        (fun t => retAt W lam (τseq t) (kN (W.full c) plain z (at' t))) (fun t => payAt W lam (τseq t) (kN (W.full c) plain z (at' t)))
+        (fun t => kN (W.full c) plain z (at' t)) (fun j t => ain (W.house c) j (a j) (at' t)) (fun j t => eat W c z a j t) := by
+  obtain ⟨c, z, a, hc, h⟩ := path_exists S
+  have hne : Nonempty I := by
+    by_contra hn
+    have := not_nonempty_iff.1 hn
+    have := S.base.ℓ_sum
+    simp at this
+  obtain ⟨j0⟩ := hne
+  exact ⟨c, z, a, fun t => z (at' t) 2, W.σ j0, W.P.β j0, hc, h, fun t => rfl,
+    (S.seq_path_full (fun j => S.σ j j0) (fun j => S.β j j0) hc h (fun t => rfl)).2.2.2.1⟩
+
+/-- **Capital never falls below the lower of the two rests (PROVED)**, in every outcome whose split at each date is one of the two splits `τ` and `τ'`, whoever owns what. The resources `resAt` do not depend on the split, and below either rest saving pays more than patience at either split. Reuses `seq_never_below` and `Steady.seq_path_full`. -/
+theorem seq_barrier_below [W.Plain] (S : Steady W lbar k lam Kb e) {σ β τ τ' K0 K1 : ℝ} {τseq : ℕ → ℝ}
+    (hσ : ∀ j, W.σ j = σ) (hβ : ∀ j, W.P.β j = β) (hβpos : 0 < β)
+    (hτ : τ ∈ Set.Icc W.tlo W.thi) (hτ' : τ' ∈ Set.Icc W.tlo W.thi) (hK0 : 0 < K0) (hK1 : 0 < K1)
+    (hrest0 : β * retAt W lam τ K0 = 1) (hrest1 : β * retAt W lam τ' K1 = 1)
+    {c' : ℝ} (hc' : c' ≤ capTot W.P) {r : VotingRulesOnMenu.VotingRule I} {lo hi : ℝ} (S' : Steady (other W r lo hi) lbar k lam Kb e)
+    (h : (other W r lo hi).VoteEq c' z a) (hs : ∀ t, z (at' t) 2 = τseq t) (hseq : ∀ t, τseq t = τ ∨ τseq t = τ')
+    (hstart : min K0 K1 ≤ W.P.K0) (t : ℕ) :
+    min K0 K1 ≤ kN ((other W r lo hi).full c') plain z (at' t) := by
+  obtain ⟨-, -, -, P, -⟩ := S'.seq_path_full hσ hβ hc' h hs
+  obtain ⟨j0⟩ := P.one
+  have hσpos : 0 < σ := by rw [← hσ j0]; linarith [S.base.σ_gt_one j0]
+  set K : ℕ → ℝ := fun t => kN ((other W r lo hi).full c') plain z (at' t) with hKd
+  have hRes : ∀ t, retAt W lam (τseq t) (K t) * K t + payAt W lam (τseq t) (K t) = resAt W lam (K t) :=
+    fun t => S.resAt_eq (P.cap t)
+  refine seq_never_below hσpos hβpos P (lt_min hK0 hK1) hstart (G := resAt W lam (min K0 K1)) (fun t ht => ?_) (fun t ht => ?_) (fun t ht => ?_) (fun ε hε hεK => ?_) t
+  · show retAt W lam (τseq t) (K t) * K t + payAt W lam (τseq t) (K t) ≤ resAt W lam (min K0 K1)
+    rw [hRes]; exact S.resAt_mono hτ (P.cap t) ht
+  · show resAt W lam (min K0 K1) ≤ retAt W lam (τseq t) (K t) * K t + payAt W lam (τseq t) (K t)
+    rw [hRes]; exact S.resAt_mono hτ (lt_min hK0 hK1) ht
+  · show 1 ≤ β * retAt W lam (τseq t) (K t)
+    rcases hseq t with rfl | rfl
+    · have := mul_le_mul_of_nonneg_left (S.retAt_le_of_le hτ (P.cap t) (ht.trans (min_le_left _ _))) hβpos.le
+      linarith
+    · have := mul_le_mul_of_nonneg_left (S.retAt_le_of_le hτ' (P.cap t) (ht.trans (min_le_right _ _))) hβpos.le
+      linarith
+  · refine ⟨min (β * retAt W lam τ (min K0 K1 - ε)) (β * retAt W lam τ' (min K0 K1 - ε)), ?_, fun t ht => ?_⟩
+    · have g1 : 1 < β * retAt W lam τ (min K0 K1 - ε) := by
+        have := mul_lt_mul_of_pos_left ((S.tech hτ).falls (by linarith : 0 < min K0 K1 - ε) (by have := min_le_left K0 K1; linarith)) hβpos
+        linarith
+      have g2 : 1 < β * retAt W lam τ' (min K0 K1 - ε) := by
+        have := mul_lt_mul_of_pos_left ((S.tech hτ').falls (by linarith : 0 < min K0 K1 - ε) (by have := min_le_right K0 K1; linarith)) hβpos
+        linarith
+      exact lt_min g1 g2
+    · show min (β * retAt W lam τ (min K0 K1 - ε)) (β * retAt W lam τ' (min K0 K1 - ε)) ≤ β * retAt W lam (τseq t) (K t)
+      rcases hseq t with rfl | rfl
+      · exact (min_le_left _ _).trans (mul_le_mul_of_nonneg_left (S.retAt_le_of_le hτ (P.cap t) ht) hβpos.le)
+      · exact (min_le_right _ _).trans (mul_le_mul_of_nonneg_left (S.retAt_le_of_le hτ' (P.cap t) ht) hβpos.le)
+
+/-- **Capital never passes the higher of the two rests, given the step bound (PROVED conditional; PARTIAL without it)**, in every outcome whose split at each date is one of `τ` and `τ'`. The named hypothesis `hstep` is the one step a rising split can break: when capital rises above the higher rest, the rise in the pay for all the work is at most the rise in all resources. `hwage` says the pay for all the work eventually does not fall when capital rises above the barrier. Reuses `seq_never_above` and `Steady.seq_path_full`. -/
+theorem seq_barrier_above_of_step [W.Plain] (S : Steady W lbar k lam Kb e) {σ β τ τ' K0 K1 : ℝ} {τseq : ℕ → ℝ}
+    (hσ : ∀ j, W.σ j = σ) (hβ : ∀ j, W.P.β j = β) (hβpos : 0 < β)
+    (hτ : τ ∈ Set.Icc W.tlo W.thi) (hτ' : τ' ∈ Set.Icc W.tlo W.thi) (hK0 : 0 < K0) (hK1 : 0 < K1)
+    (hrest0 : β * retAt W lam τ K0 = 1) (hrest1 : β * retAt W lam τ' K1 = 1)
+    {c' : ℝ} (hc' : c' ≤ capTot W.P) {r : VotingRulesOnMenu.VotingRule I} {lo hi : ℝ} (S' : Steady (other W r lo hi) lbar k lam Kb e)
+    (h : (other W r lo hi).VoteEq c' z a) (hs : ∀ t, z (at' t) 2 = τseq t) (hseq : ∀ t, τseq t = τ ∨ τseq t = τ')
+    (hstart : W.P.K0 ≤ max K0 K1)
+    (hstep : ∀ t, kN ((other W r lo hi).full c') plain z (at' t) ≤ kN ((other W r lo hi).full c') plain z (at' (t + 1)) →
+      max K0 K1 < kN ((other W r lo hi).full c') plain z (at' (t + 1)) →
+      max (payAt W lam (τseq (t + 1)) (kN ((other W r lo hi).full c') plain z (at' (t + 1))) - payAt W lam (τseq t) (kN ((other W r lo hi).full c') plain z (at' t))) 0
+        ≤ resAt W lam (kN ((other W r lo hi).full c') plain z (at' (t + 1))) - resAt W lam (kN ((other W r lo hi).full c') plain z (at' t)))
+    (hwage : ∃ T0 : ℕ, ∀ t, T0 ≤ t → kN ((other W r lo hi).full c') plain z (at' t) ≤ kN ((other W r lo hi).full c') plain z (at' (t + 1)) →
+      max K0 K1 < kN ((other W r lo hi).full c') plain z (at' (t + 1)) →
+      payAt W lam (τseq t) (kN ((other W r lo hi).full c') plain z (at' t)) ≤ payAt W lam (τseq (t + 1)) (kN ((other W r lo hi).full c') plain z (at' (t + 1)))) (t : ℕ) :
+    kN ((other W r lo hi).full c') plain z (at' t) ≤ max K0 K1 := by
+  obtain ⟨-, -, -, P, -⟩ := S'.seq_path_full hσ hβ hc' h hs
+  obtain ⟨j0⟩ := P.one
+  have hσpos : 0 < σ := by rw [← hσ j0]; linarith [S.base.σ_gt_one j0]
+  set K : ℕ → ℝ := fun t => kN ((other W r lo hi).full c') plain z (at' t) with hKd
+  have hRes : ∀ t, retAt W lam (τseq t) (K t) * K t + payAt W lam (τseq t) (K t) = resAt W lam (K t) :=
+    fun t => S.resAt_eq (P.cap t)
+  obtain ⟨T0, hwage⟩ := hwage
+  refine seq_never_above hσpos hβpos P (hK0.trans_le (le_max_left _ _)) hstart (fun t => ?_) (fun K2 hK2 => ?_) ⟨min (payAt W lam τ (max K0 K1)) (payAt W lam τ' (max K0 K1)), ?_, fun t ht => ?_⟩
+    (fun t h1 h2 => ?_) ⟨T0, fun t ht h1 h2 => ?_⟩ t
+  · show 0 < retAt W lam (τseq t) (K t)
+    rcases hseq t with rfl | rfl
+    · exact (S.tech hτ).ret_pos (P.cap t)
+    · exact (S.tech hτ').ret_pos (P.cap t)
+  · refine ⟨max (β * retAt W lam τ K2) (β * retAt W lam τ' K2), ?_, ?_, fun t ht => ?_⟩
+    · have := mul_pos hβpos ((S.tech hτ).ret_pos (hK0.trans_le ((le_max_left K0 K1).trans hK2.le)))
+      exact this.trans_le (le_max_left _ _)
+    · have g1 : β * retAt W lam τ K2 < 1 := by
+        have := mul_lt_mul_of_pos_left ((S.tech hτ).falls hK0 ((le_max_left K0 K1).trans_lt hK2)) hβpos
+        linarith
+      have g2 : β * retAt W lam τ' K2 < 1 := by
+        have := mul_lt_mul_of_pos_left ((S.tech hτ').falls hK1 ((le_max_right K0 K1).trans_lt hK2)) hβpos
+        linarith
+      exact max_lt g1 g2
+    · show β * retAt W lam (τseq t) (K t) ≤ max (β * retAt W lam τ K2) (β * retAt W lam τ' K2)
+      rcases hseq t with rfl | rfl
+      · exact (mul_le_mul_of_nonneg_left (S.retAt_le_of_le hτ (hK0.trans_le ((le_max_left K0 K1).trans hK2.le)) ht) hβpos.le).trans (le_max_left _ _)
+      · exact (mul_le_mul_of_nonneg_left (S.retAt_le_of_le hτ' (hK0.trans_le ((le_max_left K0 K1).trans hK2.le)) ht) hβpos.le).trans (le_max_right _ _)
+  · exact lt_min ((S.tech hτ).wage_pos (hK0.trans_le (le_max_left _ _))) ((S.tech hτ').wage_pos (hK0.trans_le (le_max_left _ _)))
+  · show min (payAt W lam τ (max K0 K1)) (payAt W lam τ' (max K0 K1)) ≤ payAt W lam (τseq t) (K t)
+    rcases hseq t with rfl | rfl
+    · exact (min_le_left _ _).trans (S.payAt_mono hτ (hK0.trans_le (le_max_left _ _)) ht.le)
+    · exact (min_le_right _ _).trans (S.payAt_mono hτ' (hK0.trans_le (le_max_left _ _)) ht.le)
+  · show max (payAt W lam (τseq (t + 1)) (K (t + 1)) - payAt W lam (τseq t) (K t)) 0
+      ≤ (retAt W lam (τseq (t + 1)) (K (t + 1)) * K (t + 1) + payAt W lam (τseq (t + 1)) (K (t + 1)))
+        - (retAt W lam (τseq t) (K t) * K t + payAt W lam (τseq t) (K t))
+    rw [hRes, hRes]
+    exact hstep t h1 h2
+  · show payAt W lam (τseq t) (K t) ≤ payAt W lam (τseq (t + 1)) (K (t + 1))
+    exact hwage t ht h1 h2
+
+/-- **Capital never passes the higher of the two rests when the split never rises (PROVED)**, in every outcome whose split at each date is one of `τ` and `τ'` and never rises, given only the eventual wage step `hwage`. The step bound of `seq_barrier_above_of_step` is proved here: if the pay for all the work falls there is nothing to show, and if it rises the return on all capital has risen too, because a split that does not rise does not cut capital's part. This is the claims direction. -/
+theorem seq_barrier_above [W.Plain] (S : Steady W lbar k lam Kb e) {σ β τ τ' K0 K1 : ℝ} {τseq : ℕ → ℝ}
+    (hσ : ∀ j, W.σ j = σ) (hβ : ∀ j, W.P.β j = β) (hβpos : 0 < β)
+    (hτ : τ ∈ Set.Icc W.tlo W.thi) (hτ' : τ' ∈ Set.Icc W.tlo W.thi) (hK0 : 0 < K0) (hK1 : 0 < K1)
+    (hrest0 : β * retAt W lam τ K0 = 1) (hrest1 : β * retAt W lam τ' K1 = 1)
+    {c' : ℝ} (hc' : c' ≤ capTot W.P) {r : VotingRulesOnMenu.VotingRule I} {lo hi : ℝ} (S' : Steady (other W r lo hi) lbar k lam Kb e)
+    (h : (other W r lo hi).VoteEq c' z a) (hs : ∀ t, z (at' t) 2 = τseq t) (hseq : ∀ t, τseq t = τ ∨ τseq t = τ')
+    (hτseq : ∀ t, τseq t ∈ Set.Icc W.tlo W.thi) (hanti : ∀ t, τseq (t + 1) ≤ τseq t)
+    (hstart : W.P.K0 ≤ max K0 K1)
+    (hwage : ∃ T0 : ℕ, ∀ t, T0 ≤ t → kN ((other W r lo hi).full c') plain z (at' t) ≤ kN ((other W r lo hi).full c') plain z (at' (t + 1)) →
+      max K0 K1 < kN ((other W r lo hi).full c') plain z (at' (t + 1)) →
+      payAt W lam (τseq t) (kN ((other W r lo hi).full c') plain z (at' t)) ≤ payAt W lam (τseq (t + 1)) (kN ((other W r lo hi).full c') plain z (at' (t + 1)))) (t : ℕ) :
+    kN ((other W r lo hi).full c') plain z (at' t) ≤ max K0 K1 := by
+  obtain ⟨-, -, -, P, -⟩ := S'.seq_path_full hσ hβ hc' h hs
+  refine seq_barrier_above_of_step S hσ hβ hβpos hτ hτ' hK0 hK1 hrest0 hrest1 hc' S' h hs hseq hstart (fun t h1 h2 => ?_) hwage t
+  set K : ℕ → ℝ := fun t => kN ((other W r lo hi).full c') plain z (at' t) with hKd
+  have hRes : ∀ t, retAt W lam (τseq t) (K t) * K t + payAt W lam (τseq t) (K t) = resAt W lam (K t) :=
+    fun t => S.resAt_eq (P.cap t)
+  by_cases hΔ : 0 ≤ payAt W lam (τseq (t + 1)) (K (t + 1)) - payAt W lam (τseq t) (K t)
+  · rw [max_eq_left hΔ]
+    have hRK : retAt W lam (τseq t) (K t) * K t ≤ retAt W lam (τseq (t + 1)) (K (t + 1)) * K (t + 1) := by
+      rw [S.retAt_mul (P.cap t), S.retAt_mul (P.cap (t + 1))]
+      obtain ⟨c1, -⟩ := S.covers (hτseq t)
+      have hlam := S.levy_in.1
+      have htop := S.base.mreg.top_mono (P.cap t) h1
+      have g1 := mul_le_mul_of_nonneg_left htop c1.le
+      have g2 : (W.prod.α - τseq t * lam) * W.prod.top (K (t + 1)) ≤ (W.prod.α - τseq (t + 1) * lam) * W.prod.top (K (t + 1)) := by
+        refine mul_le_mul_of_nonneg_right ?_ (S.top_pos (P.cap (t + 1))).le
+        have := mul_le_mul_of_nonneg_right (hanti t) hlam
+        linarith
+      have g3 := mul_le_mul_of_nonneg_left h1 (by linarith [S.base.δ_lt_one] : 0 ≤ 1 - W.P.δ)
+      linarith
+    have e1 := hRes t
+    have e2 := hRes (t + 1)
+    linarith
+  · rw [max_eq_right (le_of_not_ge hΔ)]
+    have := S.resAt_mono hτ (P.cap t) h1
+    linarith
+
+/-- **A split sequence against the rest it leaves (PROVED, conditional; PARTIAL as a game).** The economy rests at the split `τ`. From the first date on the split is `τseq t` at date `t`, and everybody foresees the whole path. This is `rest_or_path` with the split allowed to change with the date. The later-date bound `hd` and the smallness `hgD` are hypotheses: no bound for a changing split is proved here, and no outcome with a given sequence is shown to exist. This is the one-bound form and is not used by the two-date results, where the bound changes at `T` and `loses_two_date` is used directly; the proved bounds for a sunset sequence are in `foresight_below_two_date` and `foresight_above_two_date`. Reuses `loses`, `Steady.first_date`, `Steady.date_le`, `Steady.path` for the rest and `Steady.seq_path` for the sequence. -/
 theorem rest_or_seq [W.Plain] (S : Steady W lbar k lam Kb e) {τ D : ℝ} {τseq : ℕ → ℝ} (hτseq : ∀ t, τseq t ∈ Set.Icc W.tlo W.thi)
     (h0 : W.VoteEq c (still W.P.K0 (capTot W.P) τ) fun j _ => W.x0 j * W.P.K0) (hc : c ≤ capTot W.P) {j : I} (hrest : W.P.β j * retAt W lam τ W.P.K0 = 1)
     {c' : ℝ} (hc' : c' ≤ capTot W.P) {r : VotingRulesOnMenu.VotingRule I} {lo hi : ℝ} (S' : Steady (other W r lo hi) lbar k lam Kb e) (h : (other W r lo hi).VoteEq c' z a)
@@ -970,7 +1414,7 @@ theorem rest_or_seq [W.Plain] (S : Steady W lbar k lam Kb e) {τ D : ℝ} {τseq
     exact congrArg (fun x => W.P.β j ^ t * crraUtility (W.σ j) x) (heat j t)
   · exact sum_congr rfl fun t _ => by rw [m0]
 
-/-- **Two dates, far enough apart (PROVED, conditional; PARTIAL as a game).** The economy rests at the split `τ`. The split is `τ'` at dates before `T` and the rest split `τ` from `T` on, with `0 < T` so the first date is under `τ'`. Before `T` each later date gains at most `D` at the prices of the rest (`hd_pre`); from `T` on it gains at most `D + D2` (`hd_post`), where `D2` may be of first order in the levy. When `D` for ever and the discounted extra part are together worth less than the first date, the household loses over its life against the rest, in every outcome with that split sequence, whatever ballot and voting rule bring it there. **OPEN**: the bounds `hd_pre` and `hd_post` themselves, in particular a capital barrier between the two rests along a changing split and the share bound at every date; that such an outcome exists, since no splice of the two segments and no ballot forcing the second vote is constructed; the second vote on the rule and its rebasing at `T`; small `T`; and any gain or decisiveness conclusion. The capital and claims at `T` are the outcome's own, identified once in the bounds through `kN` and `xN`, not counted twice. The levy taken at each date has no named receiver in this account. -/
+/-- **Two dates, far enough apart (PROVED, conditional; PARTIAL as a game).** The economy rests at the split `τ`. The split is `τ'` at dates before `T` and the rest split `τ` from `T` on, with `0 < T` so the first date is under `τ'`. Before `T` each later date gains at most `D` at the prices of the rest (`hd_pre`); from `T` on it gains at most `D + D2` (`hd_post`), where `D2` may be of first order in the levy. When `D` for ever and the discounted extra part are together worth less than the first date, the household loses over its life against the rest, in every outcome with that split sequence, whatever ballot and voting rule bring it there. Here `hd_pre` and `hd_post` are hypotheses; they are proved for a sunset sequence in `foresight_below_two_date` (conditional on the step bound `hstep`) and `foresight_above_two_date`, from the barriers between the two rests and the share bound. Still **OPEN**: that such an outcome exists, since no splice of the two segments and no ballot forcing the second vote is constructed; the second vote on the rule and its rebasing at `T`; small `T`; and any gain conclusion. Decisiveness in the two towns is in `heads_two_date` and `claims_two_date`. The capital and claims at `T` are the outcome's own, identified once in the bounds through `kN` and `xN`, not counted twice. The levy taken at each date has no named receiver in this account. -/
 theorem rest_or_two_date [W.Plain] (S : Steady W lbar k lam Kb e) {τ τ' D D2 : ℝ} {T : ℕ} (hT : 0 < T)
     (hτ : τ ∈ Set.Icc W.tlo W.thi) (hτ' : τ' ∈ Set.Icc W.tlo W.thi)
     (h0 : W.VoteEq c (still W.P.K0 (capTot W.P) τ) fun j _ => W.x0 j * W.P.K0) (hc : c ≤ capTot W.P) {j : I} (hrest : W.P.β j * retAt W lam τ W.P.K0 = 1)
@@ -1030,7 +1474,7 @@ theorem rest_or_two_date [W.Plain] (S : Steady W lbar k lam Kb e) {τ τ' D D2 :
     exact congrArg (fun x => W.P.β j ^ t * crraUtility (W.σ j) x) (heat j t)
   · exact sum_congr rfl fun t _ => by rw [m0]
 
-/-- **A far enough second date exists (PROVED, conditional; PARTIAL as a game).** If the permanent bound `D` leaves a strict margin against the first date, then there is a `T0 ≥ 1` such that at every `T ≥ T0` the discounted extra part `D2` after the undo fits in the margin, and `rest_or_two_date` applies to every outcome with that split sequence satisfying the two bounds. The bounds, the existence of the outcome, the second vote on the rule, small `T`, a sharp `T0`, and gain or decisiveness remain **OPEN** as in `rest_or_two_date`. Not every `T` is claimed. -/
+/-- **A far enough second date exists (PROVED, conditional; PARTIAL as a game).** If the permanent bound `D` leaves a strict margin against the first date, then there is a `T0 ≥ 1` such that at every `T ≥ T0` the discounted extra part `D2` after the undo fits in the margin, and `rest_or_two_date` applies to every outcome with that split sequence satisfying the two bounds. The bounds are proved for a sunset sequence in the two direction theorems; the existence of the outcome, the second vote on the rule, small `T`, a sharp `T0`, and any gain conclusion remain **OPEN** as in `rest_or_two_date`. Not every `T` is claimed. -/
 theorem rest_or_two_date_eventually [W.Plain] (S : Steady W lbar k lam Kb e) {τ τ' D D2 : ℝ}
     (hτ : τ ∈ Set.Icc W.tlo W.thi) (hτ' : τ' ∈ Set.Icc W.tlo W.thi)
     (h0 : W.VoteEq c (still W.P.K0 (capTot W.P) τ) fun j _ => W.x0 j * W.P.K0) (hc : c ≤ capTot W.P) {j : I} (hrest : W.P.β j * retAt W lam τ W.P.K0 = 1)
@@ -1054,13 +1498,208 @@ theorem rest_or_two_date_eventually [W.Plain] (S : Steady W lbar k lam Kb e) {τ
   refine rest_or_two_date S (by omega) hτ hτ' h0 hc hrest hc' S' h hs hD hD2 hd_pre hd_post ?_
   linarith
 
+/-- **Below its part of the work, with a sunset (PROVED conditional on the step bound `hstep`; PARTIAL as a game).** As `foresight_below`, but the split is `τ'` at dates before `T` and the rest split `τ` from `T` on, given by the explicit sunset sequence `hs`. No second vote is claimed: `hs` is a hypothesis on the outcome, and that such an outcome exists is **OPEN**. The bounds are now proved, not assumed: capital stays between the two rests (`seq_barrier_below` below, `seq_barrier_above_of_step` above, the latter conditional on the named step bound `hstep`), and the share stays below the work part (`CoreAboveStays.above_stays`). Before `T` each later date gains at most the same `D` as the permanent motion, at the envelope of `Steady.date_le`, which is an upper bound on the gain at the prices of the rest, not the gain itself. From `T` on it gains at most `D + D2`, where `D2` is uniform: it does not depend on `T` or on the outcome, only on the town numbers through `hpost`. When `D` for ever and the discounted `D2` are together worth less than the first date, the household loses over its life. The levy taken at each date has no named receiver in this account. -/
+theorem foresight_below_two_date [W.Plain] (S : Steady W lbar k lam Kb e) (hlam : 0 < lam) {G : Finset I} (hC : CoreAboveStays.Classes W.toVData G)
+    {τ τ' K1 dw D2 : ℝ} {T : ℕ} (hT : 0 < T) (hτ : τ ∈ Set.Icc W.tlo W.thi) (hτ' : τ' ∈ Set.Icc W.tlo W.thi)
+    (hττ : τ' < τ) (hθ : W.prod.α / (W.prod.α + W.prod.ω) ≤ τ)
+    (h0 : W.VoteEq c (still W.P.K0 (capTot W.P) τ) fun j _ => W.x0 j * W.P.K0) (hc : c ≤ capTot W.P) {j : I} (hj : j ∉ G) (hrest : W.P.β j * retAt W lam τ W.P.K0 = 1)
+    (hK1 : 0 < K1) (hrest1 : W.P.β j * retAt W lam τ' K1 = 1) (hdw0 : 0 ≤ dw) (hdw : payAt W lam τ' K1 - payAt W lam τ W.P.K0 ≤ dw)
+    (hpost : W.ℓ j * (payAt W lam τ K1 - payAt W lam τ W.P.K0) ≤ W.ℓ j * dw + D2) (hD2 : 0 ≤ D2)
+    (hgD : (W.ℓ j * (dw + lam * (τ - W.prod.α / (W.prod.α + W.prod.ω)) * (W.prod.top W.P.K0 / W.P.K0) * (K1 - W.P.K0))) * W.P.β j
+      + D2 * W.P.β j ^ T < (τ - τ') * lam * W.prod.top W.P.K0 * (W.ℓ j - W.x0 j) * (1 - W.P.β j))
+    {c' : ℝ} (hc' : c' ≤ capTot W.P) {r : VotingRulesOnMenu.VotingRule I} {lo hi : ℝ} (S' : Steady (other W r lo hi) lbar k lam Kb e) (h : (other W r lo hi).VoteEq c' z a)
+    (hs : ∀ t, z (at' t) 2 = if t < T then τ' else τ)
+    (hstep : ∀ t, kN ((other W r lo hi).full c') plain z (at' t) ≤ kN ((other W r lo hi).full c') plain z (at' (t + 1)) →
+      K1 < kN ((other W r lo hi).full c') plain z (at' (t + 1)) →
+      max (payAt W lam (if t + 1 < T then τ' else τ) (kN ((other W r lo hi).full c') plain z (at' (t + 1)))
+        - payAt W lam (if t < T then τ' else τ) (kN ((other W r lo hi).full c') plain z (at' t))) 0
+        ≤ resAt W lam (kN ((other W r lo hi).full c') plain z (at' (t + 1))) - resAt W lam (kN ((other W r lo hi).full c') plain z (at' t))) :
+    LifeLoss W c (still W.P.K0 (capTot W.P) τ) (fun j _ => W.x0 j * W.P.K0) (other W r lo hi) c' z a j := by
+  have hβ := S.base.reg.β_pos j
+  have hK0 := S.base.reg.K0_pos
+  have T' := S.tech hτ'
+  have hv := div_pos (S.top_pos hK0) hK0
+  have h01 : W.P.K0 ≤ K1 := by
+    by_contra hlt
+    push Not at hlt
+    have g1 := T'.falls hK1 hlt
+    have g2 : retAt W lam τ W.P.K0 < retAt W lam τ' W.P.K0 := by
+      unfold retAt
+      have := mul_pos (mul_pos (sub_pos.2 hττ) hlam) hv
+      linarith
+    have := mul_lt_mul_of_pos_left (g2.trans g1) hβ
+    linarith
+  obtain ⟨hl, -, -, P, -⟩ := S'.seq_path_full (fun i => S.σ i j) (fun i => S.β i j) hc' h hs
+  have hA := CoreAboveStays.above_stays S'.base S'.ok h hl (G := G) ⟨hC.works, hC.β, hC.σ, hC.inside, hC.apart, hC.some_in, hC.some_out⟩
+  have hseq : ∀ t, (if t < T then τ' else τ) = τ ∨ (if t < T then τ' else τ) = τ' := fun t => by
+    by_cases ht : t < T <;> simp [ht]
+  have hlow : ∀ t, W.P.K0 ≤ kN ((other W r lo hi).full c') plain z (at' t) := fun t => by
+    have := seq_barrier_below S (fun i => S.σ i j) (fun i => S.β i j) hβ hτ hτ' hK0 hK1 hrest hrest1 hc' S' h hs hseq (min_le_left _ _) t
+    rwa [min_eq_left h01] at this
+  have hwage : ∃ T0 : ℕ, ∀ t, T0 ≤ t → kN ((other W r lo hi).full c') plain z (at' t) ≤ kN ((other W r lo hi).full c') plain z (at' (t + 1)) →
+      max W.P.K0 K1 < kN ((other W r lo hi).full c') plain z (at' (t + 1)) →
+      payAt W lam (if t < T then τ' else τ) (kN ((other W r lo hi).full c') plain z (at' t))
+        ≤ payAt W lam (if t + 1 < T then τ' else τ) (kN ((other W r lo hi).full c') plain z (at' (t + 1))) := by
+    refine ⟨0, fun t _ h1 _ => ?_⟩
+    have hmono : (if t < T then τ' else τ) ≤ (if t + 1 < T then τ' else τ) := by
+      by_cases ht : t + 1 < T
+      · rw [if_pos (by omega), if_pos ht]
+      · rw [if_neg ht]
+        by_cases ht2 : t < T
+        · rw [if_pos ht2]; exact hττ.le
+        · rw [if_neg ht2]
+    have hτt : (if t < T then τ' else τ) ∈ Set.Icc W.tlo W.thi := by by_cases ht : t < T <;> simp [ht, hτ, hτ']
+    have g1 := S.payAt_mono hτt (P.cap t) h1
+    have g2 : payAt W lam (if t < T then τ' else τ) (kN ((other W r lo hi).full c') plain z (at' (t + 1)))
+        ≤ payAt W lam (if t + 1 < T then τ' else τ) (kN ((other W r lo hi).full c') plain z (at' (t + 1))) := by
+      unfold payAt
+      refine mul_le_mul_of_nonneg_right ?_ (S.top_pos (P.cap (t + 1))).le
+      have := mul_le_mul_of_nonneg_right hmono hlam.le
+      linarith
+    exact g1.trans g2
+  have hup : ∀ t, kN ((other W r lo hi).full c') plain z (at' t) ≤ K1 := fun t => by
+    have := seq_barrier_above_of_step S (fun i => S.σ i j) (fun i => S.β i j) hβ hτ hτ' hK0 hK1 hrest hrest1 hc' S' h hs hseq (le_max_left _ _)
+      (fun t h1 h2 => hstep t h1 (by rwa [max_eq_right h01] at h2)) hwage t
+    rwa [max_eq_right h01] at this
+  have hcf : 0 ≤ lam * (τ - W.prod.α / (W.prod.α + W.prod.ω)) * (W.prod.top W.P.K0 / W.P.K0) := mul_nonneg (mul_nonneg hlam.le (sub_nonneg.2 hθ)) hv.le
+  have hs0 := mul_nonneg hcf (sub_nonneg.2 h01)
+  refine rest_or_two_date S hT hτ hτ' h0 hc hrest hc' S' h hs
+    (D := W.ℓ j * (dw + lam * (τ - W.prod.α / (W.prod.α + W.prod.ω)) * (W.prod.top W.P.K0 / W.P.K0) * (K1 - W.P.K0))) (D2 := D2)
+    (mul_nonneg (S.works j).le (add_nonneg hdw0 hs0)) hD2 (fun t _ => ?_) (fun t _ => ?_) hgD
+  · intro K x
+    have hK : 0 < K := P.cap (t + 1)
+    have hupK : K ≤ K1 := hup (t + 1)
+    have hx0 : 0 ≤ x := div_nonneg (P.nonneg j (t + 1)) hK.le
+    have hx1 : x < W.ℓ j := (hA (at' (t + 1))).2 j hj
+    have g1 := (sub_le_sub_right (T'.wage_up hK hupK) (payAt W lam τ W.P.K0)).trans hdw
+    have g2 := mul_le_mul_of_nonneg_left g1 (sub_pos.2 hx1).le
+    have g3 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (sub_le_sub_right hupK W.P.K0) hcf) hx0
+    have g4 := mul_le_mul_of_nonneg_right hx1.le hs0
+    have g5 := mul_nonneg hx0 hdw0
+    linarith
+  · intro K x
+    have hK : 0 < K := P.cap (t + 1)
+    have hupK : K ≤ K1 := hup (t + 1)
+    have hlowK : W.P.K0 ≤ K := hlow (t + 1)
+    have hx0 : 0 ≤ x := div_nonneg (P.nonneg j (t + 1)) hK.le
+    have hx1 : x < W.ℓ j := (hA (at' (t + 1))).2 j hj
+    have g1 : payAt W lam τ K - payAt W lam τ W.P.K0 ≤ payAt W lam τ K1 - payAt W lam τ W.P.K0 :=
+      sub_le_sub_right (S.payAt_mono hτ hK hupK) _
+    have g2 := mul_le_mul_of_nonneg_left g1 (sub_pos.2 hx1).le
+    have g3 : x * (lam * (τ - W.prod.α / (W.prod.α + W.prod.ω)) * (W.prod.top W.P.K0 / W.P.K0) * (K - W.P.K0))
+        ≤ W.ℓ j * (lam * (τ - W.prod.α / (W.prod.α + W.prod.ω)) * (W.prod.top W.P.K0 / W.P.K0) * (K1 - W.P.K0)) := by
+      refine mul_le_mul hx1.le (mul_le_mul_of_nonneg_left (sub_le_sub_right hupK W.P.K0) hcf) (mul_nonneg hcf (sub_nonneg.2 hlowK)) (S.works j).le
+    have g4 : (W.ℓ j - x) * (payAt W lam τ K1 - payAt W lam τ W.P.K0) ≤ W.ℓ j * (payAt W lam τ K1 - payAt W lam τ W.P.K0) := by
+      refine mul_le_mul_of_nonneg_right (by linarith) ?_
+      have := S.payAt_mono hτ hK0 h01
+      linarith
+    linarith
+
+/-- **Above its part of the work, with a sunset (PROVED; PARTIAL as a game).** As `foresight_above`, but the split is `τ'` at dates before `T` and the rest split `τ` from `T` on, given by the explicit sunset sequence `hs`. No second vote is claimed: `hs` is a hypothesis on the outcome, and that such an outcome exists is **OPEN**. Here the split never rises, so both barriers are proved with no step hypothesis (`seq_barrier_below`, `seq_barrier_above`), and the share stays above the work part (`CoreAboveStays.above_stays`). Before `T` each later date gains at most the same `D` as the permanent motion, at the envelope of `Steady.date_le`, not the gain itself. From `T` on at most `D + D2`, with `D2` uniform in `T` and in the outcome through `hpost`. The levy taken at each date has no named receiver in this account. -/
+theorem foresight_above_two_date [W.Plain] (S : Steady W lbar k lam Kb e) (hlam : 0 < lam) {G : Finset I} (hC : CoreAboveStays.Classes W.toVData G)
+    {τ τ' K1 dw D2 : ℝ} {T : ℕ} (hT : 0 < T) (hτ : τ ∈ Set.Icc W.tlo W.thi) (hτ' : τ' ∈ Set.Icc W.tlo W.thi)
+    (hττ : τ < τ') (hθ : τ ≤ W.prod.α / (W.prod.α + W.prod.ω))
+    (h0 : W.VoteEq c (still W.P.K0 (capTot W.P) τ) fun j _ => W.x0 j * W.P.K0) (hc : c ≤ capTot W.P) {j : I} (hj : j ∈ G) (hrest : W.P.β j * retAt W lam τ W.P.K0 = 1)
+    (hK1 : 0 < K1) (hrest1 : W.P.β j * retAt W lam τ' K1 = 1) (hdw0 : 0 ≤ dw) (hdw : payAt W lam τ W.P.K0 - payAt W lam τ' K1 ≤ dw)
+    (hpost : (1 - W.ℓ j) * (payAt W lam τ W.P.K0 - payAt W lam τ K1) ≤ (1 - W.ℓ j) * dw + D2) (hD2 : 0 ≤ D2)
+    (hgD : ((1 - W.ℓ j) * dw + lam * (W.prod.α / (W.prod.α + W.prod.ω) - τ) * (W.prod.top W.P.K0 / W.P.K0) * (W.P.K0 - K1)) * W.P.β j
+      + D2 * W.P.β j ^ T < (τ' - τ) * lam * W.prod.top W.P.K0 * (W.x0 j - W.ℓ j) * (1 - W.P.β j))
+    {c' : ℝ} (hc' : c' ≤ capTot W.P) {r : VotingRulesOnMenu.VotingRule I} {lo hi : ℝ} (S' : Steady (other W r lo hi) lbar k lam Kb e) (h : (other W r lo hi).VoteEq c' z a)
+    (hs : ∀ t, z (at' t) 2 = if t < T then τ' else τ) :
+    LifeLoss W c (still W.P.K0 (capTot W.P) τ) (fun j _ => W.x0 j * W.P.K0) (other W r lo hi) c' z a j := by
+  have hβ := S.base.reg.β_pos j
+  have hK0 := S.base.reg.K0_pos
+  have T' := S.tech hτ'
+  have hv := div_pos (S.top_pos hK0) hK0
+  have h01 : K1 ≤ W.P.K0 := by
+    by_contra hlt
+    push Not at hlt
+    have g1 := T'.falls hK0 hlt
+    have g2 : retAt W lam τ' W.P.K0 < retAt W lam τ W.P.K0 := by
+      unfold retAt
+      have := mul_pos (mul_pos (sub_pos.2 hττ) hlam) hv
+      linarith
+    have := mul_lt_mul_of_pos_left (g1.trans g2) hβ
+    linarith
+  obtain ⟨hl, -, -, P, -⟩ := S'.seq_path_full (fun i => S.σ i j) (fun i => S.β i j) hc' h hs
+  have hA := CoreAboveStays.above_stays S'.base S'.ok h hl (G := G) ⟨hC.works, hC.β, hC.σ, hC.inside, hC.apart, hC.some_in, hC.some_out⟩
+  have hseq : ∀ t, (if t < T then τ' else τ) = τ ∨ (if t < T then τ' else τ) = τ' := fun t => by
+    by_cases ht : t < T <;> simp [ht]
+  have hlow : ∀ t, K1 ≤ kN ((other W r lo hi).full c') plain z (at' t) := fun t => by
+    have := seq_barrier_below S (fun i => S.σ i j) (fun i => S.β i j) hβ hτ hτ' hK0 hK1 hrest hrest1 hc' S' h hs hseq (min_le_right _ _) t
+    rwa [min_eq_right h01] at this
+  have hwage : ∃ T0 : ℕ, ∀ t, T0 ≤ t → kN ((other W r lo hi).full c') plain z (at' t) ≤ kN ((other W r lo hi).full c') plain z (at' (t + 1)) →
+      max W.P.K0 K1 < kN ((other W r lo hi).full c') plain z (at' (t + 1)) →
+      payAt W lam (if t < T then τ' else τ) (kN ((other W r lo hi).full c') plain z (at' t))
+        ≤ payAt W lam (if t + 1 < T then τ' else τ) (kN ((other W r lo hi).full c') plain z (at' (t + 1))) := by
+    refine ⟨T, fun t ht h1 _ => ?_⟩
+    rw [if_neg (by omega : ¬ t < T), if_neg (by omega : ¬ t + 1 < T)]
+    exact S.payAt_mono hτ (P.cap t) h1
+  have hup : ∀ t, kN ((other W r lo hi).full c') plain z (at' t) ≤ W.P.K0 := fun t => by
+    have hanti : ∀ t, (if t + 1 < T then τ' else τ) ≤ (if t < T then τ' else τ) := fun t => by
+      by_cases ht : t < T
+      · rw [if_pos ht]
+        by_cases ht2 : t + 1 < T
+        · rw [if_pos ht2]
+        · rw [if_neg ht2]; exact hττ.le
+      · rw [if_neg ht, if_neg (by omega : ¬ t + 1 < T)]
+    have hτseq : ∀ t, (if t < T then τ' else τ) ∈ Set.Icc W.tlo W.thi := fun t => by
+      by_cases ht : t < T <;> simp [ht, hτ, hτ']
+    have := seq_barrier_above S (fun i => S.σ i j) (fun i => S.β i j) hβ hτ hτ' hK0 hK1 hrest hrest1 hc' S' h hs hseq hτseq hanti (le_max_left _ _) hwage t
+    rwa [max_eq_left h01] at this
+  have hcf : 0 ≤ lam * (W.prod.α / (W.prod.α + W.prod.ω) - τ) * (W.prod.top W.P.K0 / W.P.K0) := mul_nonneg (mul_nonneg hlam.le (sub_nonneg.2 hθ)) hv.le
+  have hs0 := mul_nonneg hcf (sub_nonneg.2 h01)
+  have hℓ1 : W.ℓ j ≤ 1 := by rw [← S.base.ℓ_sum]; exact single_le_sum (fun i _ => S.base.ℓ_nonneg i) (mem_univ j)
+  refine rest_or_two_date S hT hτ hτ' h0 hc hrest hc' S' h hs
+    (D := (1 - W.ℓ j) * dw + lam * (W.prod.α / (W.prod.α + W.prod.ω) - τ) * (W.prod.top W.P.K0 / W.P.K0) * (W.P.K0 - K1)) (D2 := D2)
+    (add_nonneg (mul_nonneg (sub_nonneg.2 hℓ1) hdw0) hs0) hD2 (fun t _ => ?_) (fun t _ => ?_) hgD
+  · intro K x
+    have hK : 0 < K := P.cap (t + 1)
+    have hlowK : K1 ≤ K := hlow (t + 1)
+    have hx1 : W.ℓ j < x := (hA (at' (t + 1))).1 j hj
+    have hx2 : x ≤ 1 := (div_le_one hK).2 ((single_le_sum (fun i _ => P.nonneg i (t + 1)) (mem_univ j)).trans (P.own (t + 1)).le)
+    have hx0 : 0 ≤ x := (S.works j).le.trans hx1.le
+    have g1 := (sub_le_sub_left (T'.wage_up hK1 hlowK) (payAt W lam τ W.P.K0)).trans hdw
+    have g2 := mul_le_mul_of_nonneg_left g1 (sub_pos.2 hx1).le
+    have g3 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (sub_le_sub_left hlowK W.P.K0) hcf) hx0
+    have g4 := mul_le_mul_of_nonneg_right hx2 hs0
+    have g5 := mul_le_mul_of_nonneg_right (sub_le_sub_right hx2 (W.ℓ j)) hdw0
+    linarith
+  · intro K x
+    have hK : 0 < K := P.cap (t + 1)
+    have hlowK : K1 ≤ K := hlow (t + 1)
+    have hupK : K ≤ W.P.K0 := hup (t + 1)
+    have hx1 : W.ℓ j < x := (hA (at' (t + 1))).1 j hj
+    have hx2 : x ≤ 1 := (div_le_one hK).2 ((single_le_sum (fun i _ => P.nonneg i (t + 1)) (mem_univ j)).trans (P.own (t + 1)).le)
+    have hx0 : 0 ≤ x := (S.works j).le.trans hx1.le
+    have g1 : payAt W lam τ W.P.K0 - payAt W lam τ K ≤ payAt W lam τ W.P.K0 - payAt W lam τ K1 :=
+      sub_le_sub_left (S.payAt_mono hτ hK1 hlowK) _
+    have g2 : (x - W.ℓ j) * (payAt W lam τ W.P.K0 - payAt W lam τ K) ≤ (1 - W.ℓ j) * (payAt W lam τ W.P.K0 - payAt W lam τ K1) := by
+      refine mul_le_mul (by linarith) g1 ?_ (by linarith)
+      have := S.payAt_mono hτ hK hupK
+      linarith
+    have g3 : x * (lam * (W.prod.α / (W.prod.α + W.prod.ω) - τ) * (W.prod.top W.P.K0 / W.P.K0) * (W.P.K0 - K))
+        ≤ lam * (W.prod.α / (W.prod.α + W.prod.ω) - τ) * (W.prod.top W.P.K0 / W.P.K0) * (W.P.K0 - K1) := by
+      have h1 : lam * (W.prod.α / (W.prod.α + W.prod.ω) - τ) * (W.prod.top W.P.K0 / W.P.K0) * (W.P.K0 - K)
+          ≤ lam * (W.prod.α / (W.prod.α + W.prod.ω) - τ) * (W.prod.top W.P.K0 / W.P.K0) * (W.P.K0 - K1) :=
+        mul_le_mul_of_nonneg_left (by linarith) hcf
+      calc x * (lam * (W.prod.α / (W.prod.α + W.prod.ω) - τ) * (W.prod.top W.P.K0 / W.P.K0) * (W.P.K0 - K))
+          ≤ 1 * (lam * (W.prod.α / (W.prod.α + W.prod.ω) - τ) * (W.prod.top W.P.K0 / W.P.K0) * (W.P.K0 - K1)) :=
+            mul_le_mul hx2 h1 (mul_nonneg hcf (by linarith)) zero_le_one
+        _ = _ := one_mul _
+    rw [show (W.ℓ j - x) * (payAt W lam τ K - payAt W lam τ W.P.K0)
+        + x * (lam * (τ - W.prod.α / (W.prod.α + W.prod.ω)) * (W.prod.top W.P.K0 / W.P.K0) * (K - W.P.K0))
+      = (x - W.ℓ j) * (payAt W lam τ W.P.K0 - payAt W lam τ K)
+        + x * (lam * (W.prod.α / (W.prod.α + W.prod.ω) - τ) * (W.prod.top W.P.K0 / W.P.K0) * (W.P.K0 - K)) by ring]
+    linarith
+
 /-- **No outcome is worse than itself (NEGATIVE).** -/
 theorem LifeLoss_self_NEGATIVE {j : I} : ¬ LifeLoss W c z a W c z a j := by
   rintro ⟨η, hη, hev⟩
   obtain ⟨N, hN⟩ := hev.exists
   linarith
 
-/-- **The second date cannot be the first (NEGATIVE).** Dropping `T ≥ 1` to `T = 0` makes the split the rest split at every date, and at the rest outcome itself nobody loses over their life. So a far enough second date, as in `rest_or_two_date_eventually`, cannot be replaced by every `T`. -/
+/-- **The second date cannot be the first, at the rest outcome (NEGATIVE, witness only).** Dropping `T ≥ 1` to `T = 0` makes the split the rest split at every date, and at the rest outcome itself nobody loses over their life against itself: this is `LifeLoss_self_NEGATIVE` at that outcome, nothing more. It does not show what happens in other outcomes at `T = 0`, and it is not a proof that small `T` fails in general; it only shows the far enough second date cannot be replaced by every `T` including `0` at the rest outcome. -/
 theorem two_date_zero_NEGATIVE {τ : ℝ} {j : I} :
     ¬ LifeLoss W c (still W.P.K0 (capTot W.P) τ) (fun j _ => W.x0 j * W.P.K0) W c (still W.P.K0 (capTot W.P) τ) (fun j _ => W.x0 j * W.P.K0) j :=
   LifeLoss_self_NEGATIVE
@@ -1475,6 +2114,251 @@ theorem below_needed_NEGATIVE {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500) 
   obtain ⟨-, g, -⟩ := hall c' hc' z' a' h'
   exact ⟨K, q, c', z', a', hK, hq, hv, h', by show (1 / 2 : ℝ) < 7 / 10; norm_num, g, fun hl => hl.no_gain g⟩
 
+/-- **The town that votes by heads, with a sunset far enough away (PROVED conditional on the step bound; PARTIAL as a game).** Any levy up to 0.2% of output. The town rests with the levy on claims at capital `K`; `K'` is the rest with the levy on work. There is a `T0 ≥ 1`, not claimed sharp, such that at every second date `T ≥ T0`, in every outcome whose split is on work before `T` and back on claims from `T` on — the explicit sunset sequence `hs`, with no second vote claimed and the existence of such an outcome **OPEN** — and which satisfies the named step bound `hstep` above `K'`, both small owners lose over their lives against the rest, so those who gain cannot carry the motion. No gain conclusion is needed or claimed. The extra bound after the sunset is `D2 = lam * Y / 4` with `Y` output at the rest, uniform in `T` and in the outcome; the bound before `T` is the permanent motion's `D`. -/
+theorem heads_two_date {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500) : ∃ K K' q Kb : ℝ, ∃ T0 : ℕ, 0 < K ∧ 0 < K' ∧ 0 < q ∧ 1 ≤ T0 ∧
+    let W := smallW (headsRule (Fin 3)) K q lam
+    let z := still K q 1
+    let a : Fin 3 → IHist Unit → ℝ := fun j _ => W.x0 j * K
+    Steady W (1 / 50) 0 lam Kb (62 / 95) ∧ capTot W.P = q ∧ W.VoteEq q z a ∧
+      ∀ T ≥ T0, ∀ r lo hi, Steady (other W r lo hi) (1 / 50) 0 lam Kb (62 / 95) → ∀ c' ≤ q, ∀ z' a', (other W r lo hi).VoteEq c' z' a' →
+        (∀ t, z' (at' t) 2 = if t < T then 0 else 1) →
+        (∀ t, kN ((other W r lo hi).full c') plain z' (at' t) ≤ kN ((other W r lo hi).full c') plain z' (at' (t + 1)) →
+          K' < kN ((other W r lo hi).full c') plain z' (at' (t + 1)) →
+          max (payAt W lam (if t + 1 < T then 0 else 1) (kN ((other W r lo hi).full c') plain z' (at' (t + 1)))
+            - payAt W lam (if t < T then 0 else 1) (kN ((other W r lo hi).full c') plain z' (at' t))) 0
+            ≤ resAt W lam (kN ((other W r lo hi).full c') plain z' (at' (t + 1))) - resAt W lam (kN ((other W r lo hi).full c') plain z' (at' t))) →
+        (∀ j, j ≠ 0 → LifeLoss W q z a (other W r lo hi) c' z' a' j) ∧
+        ¬ VotingPower.Decisive (W.rule.weights W.x0) W.rule.quota (@Finset.filter _ (fun j => LifeGain W q z a (other W r lo hi) c' z' a' j) (Classical.decPred _) univ) := by
+  classical
+  obtain ⟨K, K', u1, w1, u2, w2, l1, l2, l3⟩ := small_levels h0 h1
+  obtain ⟨Kb, -, b1, b2⟩ := town_top K
+  set q := computeAt (townP 1 1) Kb with hqd
+  set W := smallW (headsRule (Fin 3)) K q lam with hWd
+  have S : Steady W (1 / 50) 0 lam Kb (62 / 95) := small_steady (r := headsRule (Fin 3)) le_rfl (fun _ => continuous_const) u1 b1 b2 h0 h1
+  have hq : 0 < q := computeAt_pos (townP_regular one_pos one_pos) (u1.trans_le b1)
+  have hcq : capTot W.P = q := by show ∑ _j : Fin 1, q = q; simp
+  have eα : W.prod.α = 33 / 100 := by show scarceP.α = _; norm_num [scarceP, ordP]
+  have eω : W.prod.ω = 62 / 100 := by show 1 - scarceP.α - scarceP.γ = _; norm_num [scarceP, ordP]
+  have eδ : W.P.δ = 2 / 25 := by show scarceP.δ = _; norm_num [scarceP, ordP]
+  have t0 : W.prod.top K = 73 / 600 / (33 / 100 - lam) * K := u2
+  have hd : 0 < 33 / 100 - lam := by linarith
+  have hd1 : 33 / 100 - lam ≠ 0 := hd.ne'
+  have hd2 : 33 - 100 * lam ≠ 0 := by intro h; linarith
+  have hd3 : 33 - lam * 100 ≠ 0 := by intro h; linarith
+  have hr0 : ∀ j, W.P.β j * retAt W lam 1 W.P.K0 = 1 := fun j => by
+    show 24 / 25 * ((W.prod.α - 1 * lam) * (W.prod.top K / K) + (1 - W.P.δ)) = 1
+    rw [t0, eα, eδ, mul_div_assoc, div_self u1.ne']; field_simp; ring
+  have hr1 : ∀ j, W.P.β j * retAt W lam 0 K' = 1 := fun j => by
+    show 24 / 25 * ((W.prod.α - 0 * lam) * (W.prod.top K' / K') + (1 - W.P.δ)) = 1
+    rw [show W.prod.top K' = 73 / 198 * K' from w2, eα, eδ, mul_div_assoc, div_self w1.ne']; norm_num
+  have h := division_lasts_at (W := W) (c := q) S.base S.ok S.opened (l := lam) S.levy S.lasts (S.base.mreg.D_mono u1 b1 |>.trans S.room) hcq.ge (τ := 1) ⟨zero_le_one, le_rfl⟩ heads_unmoved fun j => by
+    rw [show W.prod.Y (capTot W.P) W.P.K0 = W.prod.top K from S.full u1 ((S.base.mreg.D_mono u1 b1).trans S.room), mul_div_assoc]; exact hr0 j
+  have hv := h.1
+  have h00 : (0 : ℝ) ∈ Set.Icc W.tlo W.thi := ⟨le_rfl, zero_le_one⟩
+  have h11 : (1 : ℝ) ∈ Set.Icc W.tlo W.thi := ⟨zero_le_one, le_rfl⟩
+  rw [hcq] at hv
+  set s : ℝ := lam / (33 / 100 - lam) with hsd
+  have hspos : 0 < s := by rw [hsd]; positivity
+  have hsle : s ≤ 1 / 164 := by rw [hsd, div_le_iff₀ hd]; linarith
+  have hY : 0 < W.prod.top K := S.top_pos u1
+  have hdw : payAt W lam 0 K' - payAt W lam 1 W.P.K0 ≤ lam * s * W.prod.top K := by
+    show (W.prod.ω - (1 - 0) * lam) * W.prod.top K' - (W.prod.ω - (1 - 1) * lam) * W.prod.top K ≤ _
+    rw [eω]
+    have g1 := mul_le_mul_of_nonneg_left (show W.prod.top K' ≤ (1 + 33 / 62 * s) * W.prod.top K from l2) (by linarith : 0 ≤ 62 / 100 - lam)
+    have g3 : (62 / 100 - lam) * (1 + 33 / 62 * s) - 62 / 100 ≤ lam * s := by
+      have g4 : 33 / 100 * s - lam = lam * s := by rw [hsd]; field_simp; ring
+      have g5 : 0 ≤ lam * s := by positivity
+      linarith
+    have := mul_le_mul_of_nonneg_right g3 hY.le
+    linarith
+  have hpost : (1 / 4 : ℝ) * (payAt W lam 1 K' - payAt W lam 1 K) ≤ (1 / 4) * (lam * s * W.prod.top K) + lam * W.prod.top K / 4 := by
+    show (1 / 4 : ℝ) * ((W.prod.ω - (1 - 1) * lam) * W.prod.top K' - (W.prod.ω - (1 - 1) * lam) * W.prod.top K) ≤ _
+    rw [eω]
+    have g1 : W.prod.top K' - W.prod.top K ≤ 33 / 62 * s * W.prod.top K := by
+      have := show W.prod.top K' ≤ (1 + 33 / 62 * s) * W.prod.top K from l2
+      linarith
+    have g2 : (62 / 100 : ℝ) * (W.prod.top K' - W.prod.top K) ≤ 33 / 100 * s * W.prod.top K := by
+      have := mul_le_mul_of_nonneg_left g1 (by norm_num : (0 : ℝ) ≤ 62 / 100)
+      linarith
+    have g3 : 33 / 100 * s = lam + lam * s := by rw [hsd]; field_simp; ring
+    have g4 := mul_le_mul_of_nonneg_right (le_of_eq g3) hY.le
+    linarith
+  have hsmall : (1 / 4 : ℝ) * (lam * s * W.prod.top K + lam * (62 / 95) * (W.prod.top K / K) * (K' - K)) * (24 / 25)
+      < (1 - 0) * lam * W.prod.top K * (1 / 4 - 3 / 20) * (1 - 24 / 25) := by
+    have g2 : 0 < W.prod.top K := hY
+    have g3 : W.prod.top K / K * (K' - K) ≤ W.prod.top K * ((1 + s) ^ 2 - 1) := by
+      rw [div_mul_eq_mul_div, div_le_iff₀ u1, mul_assoc]
+      exact mul_le_mul_of_nonneg_left (by have := l1; linarith) g2.le
+    have g6 : (1 + s) ^ 2 - 1 ≤ 1 / 81 := by nlinarith
+    have g7 := mul_le_mul_of_nonneg_left (g3.trans (mul_le_mul_of_nonneg_left g6 g2.le)) h0.le
+    have g8 := mul_le_mul_of_nonneg_left hsle (mul_pos h0 g2).le
+    have g9 := mul_pos h0 g2
+    linarith
+  have hlim : Tendsto (fun T : ℕ => (lam * W.prod.top K / 4) * (24 / 25 : ℝ) ^ T) atTop (𝓝 0) := by
+    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 24 / 25) (by norm_num : (24 / 25 : ℝ) < 1)).const_mul (lam * W.prod.top K / 4)
+  obtain ⟨T0, hT0⟩ := eventually_atTop.1 (hlim.eventually_lt_const (show 0 < (1 - 0) * lam * W.prod.top K * (1 / 4 - 3 / 20) * (1 - 24 / 25)
+      - (1 / 4 : ℝ) * (lam * s * W.prod.top K + lam * (62 / 95) * (W.prod.top K / K) * (K' - K)) * (24 / 25) by linarith))
+  refine ⟨K, K', q, Kb, max T0 1, u1, w1, hq, le_max_right _ _, ?_⟩
+  intro W' z a
+  refine ⟨S, hcq, hv, fun T hT r lo hi S' c' hc' z' a' h' hs hstep => ?_⟩
+  have lose : ∀ j, j ≠ 0 → LifeLoss W q z a (other W r lo hi) c' z' a' j := fun j hj => by
+    have x1 : W.ℓ j = 1 / 4 := by
+      show (![1 / 2, 1 / 4, 1 / 4] : Fin 3 → ℝ) j = _
+      fin_cases j <;> simp_all
+    have x2 : W.x0 j = 3 / 20 := by
+      show (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ) j = _
+      fin_cases j <;> simp_all
+    have hTbound := hT0 T ((le_max_left _ _).trans hT)
+    have key := foresight_below_two_date S h0 (small_classes _ K q lam) (τ := 1) (τ' := 0) (K1 := K') (dw := lam * s * W.prod.top K)
+      (D2 := lam * W.prod.top K / 4) (T := T) (by omega) h11 h00 one_pos (by rw [eα, eω]; norm_num) (by rw [hcq]; exact hv) hcq.ge (j := j) (by simpa using hj) (hr0 j) w1 (hr1 j)
+      (by positivity) hdw (by rw [x1]; exact hpost) (by positivity) (by
+        rw [x1, x2, eα, eω]
+        show (1 / 4 : ℝ) * (lam * s * W.prod.top K + lam * (1 - 33 / 100 / (33 / 100 + 62 / 100)) * (W.prod.top K / K) * (K' - K)) * (24 / 25)
+          + (lam * W.prod.top K / 4) * (24 / 25 : ℝ) ^ T < (1 - 0) * lam * W.prod.top K * (1 / 4 - 3 / 20) * (1 - 24 / 25)
+        have e1 : (1 : ℝ) - 33 / 100 / (33 / 100 + 62 / 100) = 62 / 95 := by norm_num
+        rw [e1]
+        linarith) (hc'.trans hcq.ge) S' h' hs hstep
+    rw [hcq] at key
+    exact key
+  refine ⟨lose, fun hdec => heads_unmoved 0 ⟨le_rfl, zero_le_one⟩ (VotingPower.decisive_mono (fun _ => zero_le_one) (fun j hj => ?_) hdec)⟩
+  have hj' := (mem_filter.1 hj).2
+  have : j = 0 := by
+    by_contra hne
+    exact (lose j hne).no_gain hj'
+  rw [this]
+  simp; norm_num
+
+/-- **The town that votes by claims, with a sunset far enough away (PROVED; PARTIAL as a game).** Any levy up to 0.2% of output. The town rests with the levy on work at capital `K`; `K'` is the rest with the levy on claims. There is a `T0 ≥ 1`, not claimed sharp, such that at every second date `T ≥ T0`, in every outcome whose split is on claims before `T` and back on work from `T` on — the explicit sunset sequence `hs`, with no second vote claimed and the existence of such an outcome **OPEN** — the first household loses over its life against the rest, so those who gain cannot carry the motion. No step hypothesis is needed here: the split never rises, so both barriers are proved. The extra bound after the sunset is `D2 = lam * Y / 2` with `Y` output at the rest, uniform in `T` and in the outcome. -/
+theorem claims_two_date {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500) : ∃ K K' q Kb : ℝ, ∃ T0 : ℕ, 0 < K ∧ 0 < K' ∧ 0 < q ∧ 1 ≤ T0 ∧
+    let W := smallW VotingRulesOnMenu.majorityRule K q lam
+    let z := still K q 0
+    let a : Fin 3 → IHist Unit → ℝ := fun j _ => W.x0 j * K
+    Steady W (1 / 50) 0 lam Kb (62 / 95) ∧ capTot W.P = q ∧ W.VoteEq q z a ∧
+      ∀ T ≥ T0, ∀ r lo hi, Steady (other W r lo hi) (1 / 50) 0 lam Kb (62 / 95) → ∀ c' ≤ q, ∀ z' a', (other W r lo hi).VoteEq c' z' a' →
+        (∀ t, z' (at' t) 2 = if t < T then 1 else 0) →
+        LifeLoss W q z a (other W r lo hi) c' z' a' 0 ∧
+        ¬ VotingPower.Decisive (W.rule.weights W.x0) W.rule.quota (@Finset.filter _ (fun j => LifeGain W q z a (other W r lo hi) c' z' a' j) (Classical.decPred _) univ) := by
+  classical
+  obtain ⟨K', K, w1, u1, w2, u2, l1, l2, -⟩ := small_levels h0 h1
+  obtain ⟨Kb, -, b1, b2⟩ := town_top K
+  set q := computeAt (townP 1 1) Kb with hqd
+  set W := smallW VotingRulesOnMenu.majorityRule K q lam with hWd
+  have S : Steady W (1 / 50) 0 lam Kb (62 / 95) := small_steady (r := VotingRulesOnMenu.majorityRule) le_rfl (fun j => continuous_apply j) u1 b1 b2 h0 h1
+  have hq : 0 < q := computeAt_pos (townP_regular one_pos one_pos) (u1.trans_le b1)
+  have hcq : capTot W.P = q := by show ∑ _j : Fin 1, q = q; simp
+  have eα : W.prod.α = 33 / 100 := by show scarceP.α = _; norm_num [scarceP, ordP]
+  have eω : W.prod.ω = 62 / 100 := by show 1 - scarceP.α - scarceP.γ = _; norm_num [scarceP, ordP]
+  have eδ : W.P.δ = 2 / 25 := by show scarceP.δ = _; norm_num [scarceP, ordP]
+  have t0 : W.prod.top K = 73 / 198 * K := u2
+  have hd : 0 < 33 / 100 - lam := by linarith
+  have hd1 : 33 / 100 - lam ≠ 0 := hd.ne'
+  have hd2 : 33 - 100 * lam ≠ 0 := by intro h; linarith
+  have hd3 : 33 - lam * 100 ≠ 0 := by intro h; linarith
+  have hr0 : ∀ j, W.P.β j * retAt W lam 0 W.P.K0 = 1 := fun j => by
+    show 24 / 25 * ((W.prod.α - 0 * lam) * (W.prod.top K / K) + (1 - W.P.δ)) = 1
+    rw [t0, eα, eδ, mul_div_assoc, div_self u1.ne']; norm_num
+  have hr1 : ∀ j, W.P.β j * retAt W lam 1 K' = 1 := fun j => by
+    show 24 / 25 * ((W.prod.α - 1 * lam) * (W.prod.top K' / K') + (1 - W.P.δ)) = 1
+    rw [show W.prod.top K' = 73 / 600 / (33 / 100 - lam) * K' from w2, eα, eδ, mul_div_assoc, div_self w1.ne']; field_simp; ring
+  have h := division_lasts_at (W := W) (c := q) S.base S.ok S.opened (l := lam) S.levy S.lasts (S.base.mreg.D_mono u1 b1 |>.trans S.room) hcq.ge (τ := 0) ⟨le_rfl, zero_le_one⟩ claims_unmoved fun j => by
+    rw [show W.prod.Y (capTot W.P) W.P.K0 = W.prod.top K from S.full u1 ((S.base.mreg.D_mono u1 b1).trans S.room), mul_div_assoc]; exact hr0 j
+  have hv := h.1
+  have h00 : (0 : ℝ) ∈ Set.Icc W.tlo W.thi := ⟨le_rfl, zero_le_one⟩
+  have h11 : (1 : ℝ) ∈ Set.Icc W.tlo W.thi := ⟨zero_le_one, le_rfl⟩
+  rw [hcq] at hv
+  set s : ℝ := lam / (33 / 100 - lam) with hsd
+  have hspos : 0 < s := by rw [hsd]; positivity
+  have hsle : s ≤ 1 / 164 := by rw [hsd, div_le_iff₀ hd]; linarith
+  have hY : 0 < W.prod.top K := S.top_pos u1
+  have hY' : 0 < W.prod.top K' := S.top_pos w1
+  have hle : W.prod.top K' ≤ W.prod.top K := S.base.mreg.top_mono w1 (by
+    have T' := S.tech h11
+    by_contra hlt
+    push Not at hlt
+    have v1 := T'.falls u1 hlt
+    have v2 : retAt W lam 1 K < retAt W lam 0 K := by
+      unfold retAt
+      have := mul_pos h0 (div_pos hY u1)
+      linarith
+    have v3 := hr0 0
+    have v4 := hr1 0
+    have v5 := mul_lt_mul_of_pos_left (v1.trans v2) (S.base.reg.β_pos 0)
+    have v6 : W.P.β 0 * retAt W lam 0 K = 1 := v3
+    linarith)
+  have hdw : payAt W lam 0 W.P.K0 - payAt W lam 1 K' ≤ lam * s * W.prod.top K := by
+    show (W.prod.ω - (1 - 0) * lam) * W.prod.top K - (W.prod.ω - (1 - 1) * lam) * W.prod.top K' ≤ _
+    rw [eω]
+    have v1 : 33 / 100 * s - lam = lam * s := by rw [hsd]; field_simp; ring
+    have v2 := mul_le_mul_of_nonneg_left hle (by positivity : 0 ≤ 33 / 100 * s)
+    have v3 : lam * s * W.prod.top K = 33 / 100 * s * W.prod.top K - lam * W.prod.top K := by rw [← v1]; ring
+    rw [v3]
+    linarith
+  have hpost : (1 - 1 / 2 : ℝ) * (payAt W lam 0 K - payAt W lam 0 K') ≤ (1 - 1 / 2) * (lam * s * W.prod.top K) + lam * W.prod.top K / 2 := by
+    show (1 - 1 / 2 : ℝ) * ((W.prod.ω - (1 - 0) * lam) * W.prod.top K - (W.prod.ω - (1 - 0) * lam) * W.prod.top K') ≤ _
+    rw [eω]
+    have g1 : W.prod.top K - W.prod.top K' ≤ 33 / 62 * s * W.prod.top K := by
+      have h2 : W.prod.top K ≤ (1 + 33 / 62 * s) * W.prod.top K' := l2
+      have h3 := mul_le_mul_of_nonneg_left hle (by positivity : 0 ≤ 33 / 62 * s)
+      linarith
+    have g2 : (62 / 100 - lam) * (W.prod.top K - W.prod.top K') ≤ 33 / 100 * s * W.prod.top K := by
+      have h2 := mul_le_mul_of_nonneg_left g1 (by linarith : (0 : ℝ) ≤ 62 / 100 - lam)
+      have h3 : (62 / 100 - lam) * (33 / 62 * s * W.prod.top K) ≤ 33 / 100 * s * W.prod.top K := by
+        have h4 := mul_le_mul_of_nonneg_right (show (62 / 100 - lam) * (33 / 62) ≤ 33 / 100 by linarith) (mul_nonneg hspos.le hY.le)
+        linarith
+      linarith
+    have g3 : 33 / 100 * s = lam + lam * s := by rw [hsd]; field_simp; ring
+    have g4 := mul_le_mul_of_nonneg_right (le_of_eq g3) hY.le
+    linarith
+  have hsmall : ((1 - 1 / 2 : ℝ) * (lam * s * W.prod.top K) + lam * (33 / 95) * (W.prod.top K / K) * (K - K')) * (24 / 25)
+      < (1 - 0) * lam * W.prod.top K * (7 / 10 - 1 / 2) * (1 - 24 / 25) := by
+    have v1 : K - K' ≤ 2 * s * K := by
+      have v2 := mul_le_mul_of_nonneg_left l1 (by linarith : 0 ≤ 1 - 2 * s)
+      have v3 : (1 - 2 * s) * ((1 + s) ^ 2 * K') ≤ K' := by
+        rw [← mul_assoc]
+        refine mul_le_of_le_one_left w1.le ?_
+        have := mul_pos hspos hspos
+        have := mul_pos this hspos
+        nlinarith
+      linarith
+    have g3 : W.prod.top K / K * (K - K') ≤ W.prod.top K * (2 * s) := by
+      rw [div_mul_eq_mul_div, div_le_iff₀ u1, mul_assoc]
+      exact mul_le_mul_of_nonneg_left v1 hY.le
+    have g9 := mul_pos h0 hY
+    have g7 := mul_le_mul_of_nonneg_left g3 h0.le
+    have g8 := mul_le_mul_of_nonneg_left hsle g9.le
+    linarith
+  have hlim : Tendsto (fun T : ℕ => (lam * W.prod.top K / 2) * (24 / 25 : ℝ) ^ T) atTop (𝓝 0) := by
+    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 24 / 25) (by norm_num : (24 / 25 : ℝ) < 1)).const_mul (lam * W.prod.top K / 2)
+  obtain ⟨T0, hT0⟩ := eventually_atTop.1 (hlim.eventually_lt_const (show 0 < (1 - 0) * lam * W.prod.top K * (7 / 10 - 1 / 2) * (1 - 24 / 25)
+      - ((1 - 1 / 2 : ℝ) * (lam * s * W.prod.top K) + lam * (33 / 95) * (W.prod.top K / K) * (K - K')) * (24 / 25) by linarith))
+  refine ⟨K, K', q, Kb, max T0 1, u1, w1, hq, le_max_right _ _, ?_⟩
+  intro W' z a
+  refine ⟨S, hcq, hv, fun T hT r lo hi S' c' hc' z' a' h' hs => ?_⟩
+  have hTbound := hT0 T ((le_max_left _ _).trans hT)
+  have lose : LifeLoss W q z a (other W r lo hi) c' z' a' 0 := by
+    have key := foresight_above_two_date S h0 (small_classes _ K q lam) (τ := 0) (τ' := 1) (K1 := K') (dw := lam * s * W.prod.top K)
+      (D2 := lam * W.prod.top K / 2) (T := T) (by omega) h00 h11 one_pos (by rw [eα, eω]; norm_num) (by rw [hcq]; exact hv) hcq.ge (j := 0) (by simp) (hr0 0) w1 (hr1 0)
+      (by positivity) hdw (by show (1 - W.ℓ 0) * (payAt W lam 0 W.P.K0 - payAt W lam 0 K') ≤ (1 - W.ℓ 0) * (lam * s * W.prod.top K) + lam * W.prod.top K / 2; exact hpost)
+      (by positivity) (by
+        show ((1 - W.ℓ 0) * (lam * s * W.prod.top K) + lam * (W.prod.α / (W.prod.α + W.prod.ω) - 0) * (W.prod.top W.P.K0 / W.P.K0) * (W.P.K0 - K')) * (24 / 25)
+          + (lam * W.prod.top K / 2) * (24 / 25 : ℝ) ^ T < (1 - 0) * lam * W.prod.top W.P.K0 * (W.x0 0 - W.ℓ 0) * (1 - 24 / 25)
+        rw [eα, eω]
+        have e1 : 33 / 100 / (33 / 100 + 62 / 100) - 0 = 33 / 95 := by norm_num
+        rw [e1]
+        show ((1 - 1 / 2 : ℝ) * (lam * s * W.prod.top K) + lam * (33 / 95) * (W.prod.top K / K) * (K - K')) * (24 / 25)
+          + (lam * W.prod.top K / 2) * (24 / 25 : ℝ) ^ T < (1 - 0) * lam * W.prod.top K * (7 / 10 - 1 / 2) * (1 - 24 / 25)
+        linarith) (hc'.trans hcq.ge) S' h' hs
+    rw [hcq] at key
+    exact key
+  refine ⟨lose, fun hdec => claims_unmoved 1 ⟨zero_le_one, le_rfl⟩ (VotingPower.decisive_mono (fun i => by show 0 ≤ (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ) i; fin_cases i <;> norm_num) (fun j hj => ?_) hdec)⟩
+  have hj' := (mem_filter.1 hj).2
+  have : j ≠ 0 := fun hh => lose.no_gain (hh ▸ hj')
+  fin_cases j
+  · exact absurd rfl this
+  · simp; norm_num
+  · simp; norm_num
+
+
 end Towns
 
 end CoreForesight
@@ -1525,3 +2409,21 @@ end CoreForesight
 #print axioms CoreForesight.LifeLoss_self_NEGATIVE
 #print axioms CoreForesight.two_date_zero_NEGATIVE
 #print axioms CoreForesight.first_date_gain_NEGATIVE
+#print axioms CoreForesight.SeqPath.all_eat
+#print axioms CoreForesight.SeqPath.one
+#print axioms CoreForesight.seq_never_below
+#print axioms CoreForesight.seq_never_above
+#print axioms CoreForesight.Steady.resAt_eq
+#print axioms CoreForesight.Steady.retAt_mul
+#print axioms CoreForesight.Steady.resAt_mono
+#print axioms CoreForesight.Steady.retAt_le_of_le
+#print axioms CoreForesight.Steady.payAt_mono
+#print axioms CoreForesight.Steady.seq_path_full
+#print axioms CoreForesight.seq_path_exists
+#print axioms CoreForesight.seq_barrier_below
+#print axioms CoreForesight.seq_barrier_above_of_step
+#print axioms CoreForesight.seq_barrier_above
+#print axioms CoreForesight.foresight_below_two_date
+#print axioms CoreForesight.foresight_above_two_date
+#print axioms CoreForesight.heads_two_date
+#print axioms CoreForesight.claims_two_date
