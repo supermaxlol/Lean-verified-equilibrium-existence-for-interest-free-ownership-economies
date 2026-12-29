@@ -830,7 +830,8 @@ theorem deterrence_finite_iff {c : Cutoff} {π : Partner} {M κ0 Dx r : ℝ}
     dsimp only []
     rw [hbill]
     refine ⟨h1, ?_, h2⟩
-    linarith
+    show L * (drainR c + (π.k * π.q + π.alt)) ≤ c.R0
+    linarith [h2, hcrit]
 
 /-- **Cutoff equilibrium exits in finite time.** If cutoff is a best response
 and either drain is positive, some finite cutoff length is not survived, by
