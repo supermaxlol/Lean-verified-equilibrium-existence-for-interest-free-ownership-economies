@@ -2180,6 +2180,7 @@ theorem gains_posA {j : I} {n : Nd} {y' : I → Nd → ℝ}
   show V.P.β j ^ V.tr.rank k * V.pr k * _ = _
   ring
 
+omit [DecidableEq Nd] in
 /-- **Who gains from another split (PROVED).** -/
 theorem split_gainA {j : I} {n : Nd} {τ : ℝ}
     (hg : Gains V a j n (nums V (hold ψ M) z).1 (nums V (hold ψ M) z).2
@@ -2201,6 +2202,7 @@ theorem mu_posA (j : I) (n : Nd) : 0 < mu V (hold ψ M) z a j n :=
   mul_pos (mul_pos (pow_pos (h.reg.β_pos j) _) (h.pr_pos n))
     (Real.rpow_pos_of_pos ((hb j).2.1 n) _)
 
+omit [DecidableEq Nd] in
 theorem xN_nonnegA (n : Nd) (j : I) : 0 ≤ xN V (hold ψ M) z a n j := by
   refine div_nonneg ?_ (kN_posA h z n).le
   unfold ain
@@ -2326,7 +2328,10 @@ theorem invest_gainA (hcap : ∀ n, z n 1 = capOut V (hold ψ M) z n) {j : I} {n
       have h3 := h1.trans_le (sum_le_sum fun k (_ : k ∈ univ) => h2 k)
       rw [sum_add_distrib, sum_ite_eq' univ n, ite_eq_left (mem_univ n), ← mul_sum] at h3
       refine h3.trans_le (le_of_eq ?_)
-      unfold dInv; ring
+      unfold dInv
+      set S : ℝ := ∑ k, if V.tr.par k = some n then
+        mu V (hold ψ M) z a j k * mInc V (hold ψ M) z a k j / V.bc else 0 with hS
+      ring
   · exfalso
     have hs : ∀ t, spN V (hold ψ M) z n t = 0 := fun t => by unfold spN; exact ite_eq_right hi
     refine absurd h1 (not_lt.mpr (le_of_eq (sum_eq_zero fun k _ => ?_)))
@@ -2399,7 +2404,7 @@ omit [Fintype Nd] [DecidableEq Nd] in
 theorem topUpN_contA (n : Nd) : ContinuousOn (fun z => topUpN V (hold ψ M) z n) (ZBox V MM ch) :=
   continuousOn_const.mul (continuousOn_const.mul (yN_contA h n))
 
-omit h [Fintype Nd] in
+omit h [Fintype Nd] [DecidableEq Nd] in
 theorem baseN_contA (n : Nd) {S : Set (Plan Nd)} : ContinuousOn (fun z => baseN V z n) S :=
   continuousOn_const.mul (continuousOn_const.sup
     (continuousOn_const.sub (continuousOn_const.mul (cap_contA n))))
@@ -2551,7 +2556,7 @@ theorem held_exists_workersA (h : VHypTA V lbar M ch ψ) (hσ : ∀ j, V.σ j < 
   have hwc : ∀ n j, ContinuousOn (fun z => (V.rl n).weights (xN V (hold ψ M) z (a z) n) j)
       (ZBox V MM ch) := fun n j =>
     (V.keep.cont h.weights_cont n j).comp_continuousOn (continuousOn_pi.mpr fun i => xN_contA h ha n i)
-  have hcl : ∀ lo hi : ℝ, Continuous (clamp lo hi) := fun lo hi =>
+  have hcl : ∀ lo hi : ℝ, Continuous (CompleteLoopVoteBallot.clamp lo hi) := fun lo hi =>
     continuous_const.max (continuous_const.min continuous_id)
   have hstep : ∀ N n i, ContinuousOn (fun z => step V (hold ψ M) a N z n i) (ZBox V MM ch) := by
     intro N n i
@@ -2565,8 +2570,8 @@ theorem held_exists_workersA (h : VHypTA V lbar M ch ψ) (hσ : ∀ j, V.σ j < 
   have hmaps : ∀ N, ∀ z ∈ ZBox V MM ch, step V (hold ψ M) a N z ∈ ZBox V MM ch := by
     intro N z hz n
     exact ⟨⟨sum_nonneg fun j _ => clm_nonneg H (hnum hz) hRb hYb j n,
-      clm_sum_le H (hnum hz) hRb hYb n⟩, capOut_memA h hz n, clamp_mem (V.keep.lo_le h.tlo_le n) _,
-      clamp_mem zero_le_one _⟩
+      clm_sum_le H (hnum hz) hRb hYb n⟩, capOut_memA h hz n, CompleteLoopVoteBallot.clamp_mem (V.keep.lo_le h.tlo_le n) _,
+      CompleteLoopVoteBallot.clamp_mem zero_le_one _⟩
   have hcomp : IsCompact (ZBox V MM ch) := by
     rw [zbox_eqA]; exact isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_Icc
   have hconv : Convex ℝ (ZBox V MM ch) := by
@@ -2634,6 +2639,7 @@ variable {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
   (h : VHypTA V lbar M ch ψ) {z : Plan Nd} {a : I → Nd → ℝ}
 include h
 
+omit [DecidableEq Nd] in
 /-- The capacity, the split and the share are in the box, whatever carried
 capital does. -/
 theorem in_boxA (hv : VoteEq V (hold ψ M) z a) : ∃ MM, z ∈ ZBox V MM ch := by
@@ -2908,6 +2914,7 @@ section BandsRound4
 
 variable {D : VData I κ J} {lbar : ℝ}
 
+omit [Fintype Nd] [DecidableEq Nd] in
 /-- **The consumption floor in `NodeBoundsA` is positive (PROVED)**
 for a working household below log, by `cLowA_pos` and `KbA_pos`
 applied by name: the floor is not hollow. Patience below one is
@@ -2985,21 +2992,24 @@ theorem bands_sigA.{u} [Nonempty I] (b : VoteBaseA D lbar)
         have h2 := h
         rw [hm0eq] at h2
         exact h2
-      refine ballot_range_fromA hbV.toBaseA le_rfl le_rfl hbV.cap_ok
-        hbV.wage_ok hq0 hq1 e_m hmpos le_rfl h' (fun _ _ => Or.inl hmK0)
-        t.rows t.pr_sum ?_ ?_
-      · show q * D.prod.D (m * (1 - D.P.δ) ^ k) ≤ capTot D.P
-        rw [← hm0eq]
-        exact hqcap
-      · intro n
-        show q * D.prod.D (m * (1 - D.P.δ) ^ k) ≤ cl n
-        rw [hcl, ← hm0eq, ← hcTeq]
+      have hr0 : RangeIn V (fun _ => m * (1 - V.P.δ) ^ k) M :=
+        ballot_range_fromA hbV.toBaseA le_rfl le_rfl hbV.cap_ok
+          hbV.wage_ok hq0 hq1 e_m hmpos le_rfl h' (fun _ _ => Or.inl hmK0)
+          t.rows t.pr_sum
+          (by show q * D.prod.D (m * (1 - D.P.δ) ^ k) ≤ capTot D.P
+              rw [← hm0eq]; exact hqcap)
+          (by intro n
+              show q * D.prod.D (m * (1 - D.P.δ) ^ k) ≤ V.cl n
+              rw [hcl, ← hm0eq, ← hcTeq])
+      intro z a hv n hn
+      have hle := hr0 z a hv n hn
+      exact ⟨by show m0 ≤ z n 0; rw [hm0eq]; exact hle.1, hle.2⟩
     refine ⟨h, vote_equilibrium_on_treeA h hσV hℓV hrange,
       fun z a hv hr n => ?_⟩
     exact node_boundsA h hm hmK (fun _ => le_rfl) hc
       (hccT.trans (by show cT ≤ capTot D.P; rw [hcTeq]; exact hqcap))
-      (fun n => by show c ≤ cl n; rw [hcl]; exact hccT)
-      hbV.β_lt_one t.pr_sum hroot hσV hv hr n
+      (fun n => by show c ≤ V.cl n; rw [hcl]; exact hccT)
+      hbV.β_lt_one hσV t.pr_sum hroot hv hr n
 
 /-- **The band below log at the economy's own curvatures
 (PROVED)**, composed from `bands_sigA` at `s = D.σ`: from
@@ -3010,7 +3020,7 @@ with a vote equilibrium, slopes, capital in the band and
 theorem bandsA_of_voteBaseA.{u} [Nonempty I] (b : VoteBaseA D lbar)
     (hℓ : ∀ j, 0 < D.ℓ j) (hσ : ∀ j, D.σ j < 1) (k : ℕ) :
     ∃ m0 M c cT ch, BandsA.{u} D lbar k m0 M c cT ch := by
-  obtain ⟨m0, M, c, cT, ch, h⟩ := bands_sigA.{u} b hℓ k
+  obtain ⟨m0, M, c, cT, ch, h⟩ := bands_sigA.{u} (D := D) (lbar := lbar) b hℓ k
   exact ⟨m0, M, c, cT, ch,
     h D.σ (fun j => ⟨b.σ_pos j, hσ j, le_rfl⟩)⟩
 
