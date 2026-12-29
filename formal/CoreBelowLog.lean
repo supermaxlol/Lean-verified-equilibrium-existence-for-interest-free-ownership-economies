@@ -232,6 +232,7 @@ open CrraGeneralSigma
 
 variable {σ : ℝ}
 
+omit [Fintype Nd] [DecidableEq Nd] in
 /-- Utility at zero consumption is finite below log: the floor
 value `-1 / (1 - σ)`. -/
 theorem u_zero (hσ : σ < 1) : crraUtility σ 0 = -1 / (1 - σ) := by
@@ -1052,9 +1053,9 @@ noncomputable def KbA (V : VTree Nd I κ J) (lbar m0 c M : ℝ) (j : I) : ℝ :=
   gTop V.toVData M ^ (1 - V.σ j)
     / (2 ^ (V.σ j) * (1 - V.P.β j) * (V.lq * yLow V.toVData lbar m0 c j))
 
+omit [Fintype Nd] [DecidableEq Nd] in
 /-- The pinned bound is positive for a working household at a
 positive goods cap and patience below one. -/
-omit [Fintype Nd] [DecidableEq Nd] in
 theorem KbA_pos {V : VTree Nd I κ J} {lbar m0 c M : ℝ} {j : I}
     (hg : 0 < gTop V.toVData M) (hβ : V.P.β j < 1) (hlq : 0 < V.lq)
     (hy : 0 < yLow V.toVData lbar m0 c j) :
@@ -1233,9 +1234,9 @@ theorem crra_chord (hσ0 : 0 < σ) (hσ : σ < 1) {x z ε : ℝ} (hx : 0 ≤ x)
       (mul_nonneg hε0 hz))] at h
   exact h
 
+omit [Fintype Nd] in
 /-- Consumption of a mixed plan is the mix of consumptions, composed
 from `CompleteLoopVoteTreeHouse.cN_mix`. -/
-omit [Fintype Nd] in
 theorem cN_mix_eq (ε : ℝ) (n : Nd) :
     cN E r y j (fun m => a m + ε * (b m - a m)) n
       = (1 - ε) * cN E r y j a n + ε * cN E r y j b n := by
@@ -1352,15 +1353,13 @@ theorem best_pos_of_safe (hσ0 : 0 < σ) (hσ : σ < 1) (hπ : ∀ n, 0 < E.π j
         ≤ (ε ^ (1 - σ) - ε) * z ^ (1 - σ) := by
       have he : (ε ^ (1 - σ) - ε) * z ^ (1 - σ)
           = ε ^ (1 - σ) * ((1 - ε ^ σ) * z ^ (1 - σ)) := by
-        rw [← hpow]
-        ring
+        linear_combination z ^ (1 - σ) * hpow
       rw [he]
       exact mul_le_mul_of_nonneg_left h1 (Real.rpow_nonneg hε.le _)
     rw [div_le_iff₀ (mul_pos two_pos hd1)]
     have h3 : (ε ^ (1 - σ) - ε) * z ^ (1 - σ) / (1 - σ) * (2 * (1 - σ))
         = 2 * ((ε ^ (1 - σ) - ε) * z ^ (1 - σ)) := by
       field_simp
-      ring
     rw [show (1 - ε) * crraUtility σ 0 + ε * crraUtility σ z
         + (ε ^ (1 - σ) - ε) * z ^ (1 - σ) / (1 - σ)
         - ((1 - ε) * crraUtility σ 0 + ε * crraUtility σ z)
@@ -1371,7 +1370,7 @@ theorem best_pos_of_safe (hσ0 : 0 < σ) (hσ : σ < 1) (hπ : ∀ n, 0 < E.π j
       < (E.π j n0 * low ^ (1 - σ) / (2 * (1 - σ))) * ε ^ (1 - σ) := by
     have h1 : ε ^ σ * (|Δ| + 1)
         < E.π j n0 * low ^ (1 - σ) / (2 * (1 - σ)) := by
-      rwa [div_lt_iff₀ (by positivity : (0 : ℝ) < |Δ| + 1)] at hεσ3
+      rwa [lt_div_iff₀ (by positivity : (0 : ℝ) < |Δ| + 1)] at hεσ3
     have h2 := mul_lt_mul_of_pos_left h1 (Real.rpow_pos_of_pos hε (1 - σ))
     have he : ε ^ (1 - σ) * (ε ^ σ * (|Δ| + 1)) = ε * (|Δ| + 1) := by
       rw [← mul_assoc, hpow]
@@ -1387,11 +1386,11 @@ theorem best_pos_of_safe (hσ0 : 0 < σ) (hσ : σ < 1) (hπ : ∀ n, 0 < E.π j
     have he : E.π j n0 * (low ^ (1 - σ) * ε ^ (1 - σ) / (2 * (1 - σ)))
         = (E.π j n0 * low ^ (1 - σ) / (2 * (1 - σ))) * ε ^ (1 - σ) := by
       field_simp
-      ring
     rw [he]
     exact hkey
+  rw [hd, ← hz] at hexcess
   have hπexcess2 := mul_le_mul_of_nonneg_left hexcess (hπ n0).le
-  rw [hd] at hbestd hmix
+  rw [hd] at hbestd
   nlinarith [hbestd, hmix, hπexcess, hπexcess2, hΔle, hε,
     show (1 - ε) * uN E σ r y j a + ε * uN E σ r y j b
       = uN E σ r y j a + ε * Δ by rw [hΔ]; ring]
@@ -1403,8 +1402,8 @@ section BestBelow
 variable {Nd I : Type*} [Fintype Nd] [Fintype I] {E : TreeEcon Nd I}
   {r : Nd → ℝ} {y : I → Nd → ℝ} {j : I} {a : Nd → ℝ}
 
-/-- Claims brought into a node under the zero plan are never negative. -/
 omit [Fintype Nd] [Fintype I] in
+/-- Claims brought into a node under the zero plan are never negative. -/
 theorem ain_zero_nonneg (hF : 0 ≤ E.F0 j) (n : Nd) :
     0 ≤ ain E j (0 : Nd → ℝ) n := by
   unfold ain
@@ -1412,6 +1411,7 @@ theorem ain_zero_nonneg (hF : 0 ≤ E.F0 j) (n : Nd) :
   · exact hF
   · exact le_rfl
 
+omit [Fintype Nd] [Fintype I] in
 /-- **The zero-claims plan keeps the limits (PROVED)**, closed nodes
 included, when depreciation is at most one. -/
 theorem limits_zero (hF : 0 ≤ E.F0 j) (hdep : E.dep ≤ 1) :
@@ -1419,6 +1419,7 @@ theorem limits_zero (hF : 0 ≤ E.F0 j) (hdep : E.dep ≤ 1) :
   fun n => ⟨le_rfl, fun _ => mul_nonneg (sub_nonneg.mpr hdep)
     (ain_zero_nonneg hF n)⟩
 
+omit [Fintype Nd] [Fintype I] in
 /-- **The zero-claims plan consumes at least its income (PROVED)** at
 nonnegative returns. This is the safe rival: `low` is the income
 floor, paid by wages, not by utility. -/
@@ -1428,9 +1429,9 @@ theorem cN_zero_ge (hF : 0 ≤ E.F0 j) {ybar : ℝ} (hr : 0 ≤ r n)
   simp only [Pi.zero_apply, sub_zero]
   linarith [mul_nonneg hr (ain_zero_nonneg hF n), hy]
 
+omit [Fintype Nd] [Fintype I] in
 /-- A feasible plan keeps the limits, with no positivity needed:
 at a closed node the cap is at most the undepreciated claims. -/
-omit [Fintype Nd] [Fintype I] in
 theorem limits_of_feasible (_hκ : ∀ n, E.κ n = 0 ∨ E.κ n = 1)
     (h : Feasible (atNum E r y) 0 j a) : Limits E j a :=
   fun n => ⟨(h n).1, fun hk => by
@@ -1443,9 +1444,9 @@ theorem limits_of_feasible (_hκ : ∀ n, E.κ n = 0 ∨ E.κ n = 1)
     have h4 := le_trans h3 (min_le_left _ _)
     simpa using h4⟩
 
+omit [Fintype Nd] [Fintype I] in
 /-- A plan inside the limits consuming at least zero is feasible,
 with no positivity needed. -/
-omit [Fintype Nd] [Fintype I] in
 theorem feasible_of_limits_nonneg (hκ : ∀ n, E.κ n = 0 ∨ E.κ n = 1)
     (hb : Limits E j a) (hc : ∀ n, 0 ≤ cN E r y j a n) :
     Feasible (atNum E r y) 0 j a :=
@@ -1464,10 +1465,10 @@ theorem feasible_of_limits_nonneg (hκ : ∀ n, E.κ n = 0 ∨ E.κ n = 1)
     · rw [hk]
       simpa using hwealth⟩
 
+omit [Fintype I] in
 /-- With flat level at zero, the value in fractions is the true
 expected utility at every plan consuming at least zero, because
 `flatA` is utility itself there. -/
-omit [Fintype I] in
 theorem valA_flatA_eq_uN {τ : I → ℝ} (hu : E.u j = flatA (τ j))
     (hc : ∀ n, 0 ≤ cN E r y j a n) :
     valA (atNum E r y) 0 j a = uN E (τ j) r y j a := by
@@ -1517,6 +1518,7 @@ section TreeBest
 variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
 variable {Nd : Type*} [Fintype Nd] [DecidableEq Nd]
 
+omit [DecidableEq Nd] in
 /-- **A `BestN` plan at given numbers below log (PROVED).** Under
 `VHypTA`, every curvature below one and every household working, at
 returns and incomes in the range each household has a plan that is
@@ -1524,7 +1526,6 @@ best for true utility inside `Limits` and consumes a positive amount
 at every node: the `best` field shape of `VoteEq`, at given numbers.
 Composed from `house_hypA` and `clm_bestN_below`. The held
 equilibrium that produces the numbers is not proved here. -/
-omit [DecidableEq Nd] in
 theorem exists_bestN_below {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
     (h : VHypTA V lbar M ch ψ) (hσ : ∀ j, V.σ j < 1) (hℓ : ∀ j, 0 < V.ℓ j)
     {r : Nd → ℝ} {y : I → Nd → ℝ} {Rb Yb : ℝ} (hRb : 0 ≤ Rb) (hYb : 0 ≤ Yb)
