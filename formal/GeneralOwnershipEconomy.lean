@@ -167,6 +167,10 @@ def toArrow : ArrowDebreu.Economy I K (Fin T × G) where
     have hx2 : c ≤ E.U i (unflatten x) := hx.2
     have hy2 : c ≤ E.U i (unflatten y) := hy.2
     show c ≤ E.U i (unflatten (a • x + b • y))
+    have h1 : a * c ≤ a * E.U i (unflatten x) :=
+      mul_le_mul_of_nonneg_left hx2 ha
+    have h2 : b * c ≤ b * E.U i (unflatten y) :=
+      mul_le_mul_of_nonneg_left hy2 hb
     linarith
   ω := fun i => flatten (E.ω i)
   ω_pos := fun i s => E.ω_pos i s.1 s.2
