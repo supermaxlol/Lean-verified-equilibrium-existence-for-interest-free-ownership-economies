@@ -10,8 +10,21 @@ import CompleteLoopLongShare
 # Who runs out of claims, and whether they stay out
 
 `CoreUnlikeCurvature.somebody_runs_out_unlike_curvature` proves that when
-patience differs, somebody holds no claims at some date, whatever the
-curvatures are. It does not say who, and it does not say they stay out.
+patience differs, somebody holds no claims at some date. The two
+curvatures are not asked equal and no upper bound is asked, but they
+are above one: `Base.σ_gt_one` in `CompleteLoopVoteTreeRange`, carried
+by `VoteBase` (which extends `Base`) and by `Givens.base`, so log
+utility at curvature one and curvature below one are excluded wherever
+`Givens` or `VoteBase` is assumed. It does not say who, and it does
+not say they stay out.
+
+Levy accounting, file-wide: return and pay enter net of the levy. The
+levy counts as used up and no receiver's budget is followed, so the
+levy part is NOWHERE in this accounting, never paid to a levy
+receiver. A return floor below is a lower bound net of the levy.
+Where a docstring says nothing is received from nowhere, that is
+about the quantities named there, with the levy already netted inside
+the return and the pay and its own destination NOWHERE as here.
 This file is the exact attempt at the two outcomes question through that
 door: who runs out, whether they stay out, and what that leaves for a
 second outcome with differing savers.
@@ -32,24 +45,30 @@ second outcome with differing savers.
 - `less_patient_runs_out_unlike_curvature`: so it is the less patient
   household that runs out, and it runs out again and again. In the
   setting of `CoreOneWhenUnlike`, a certain future with financing open,
-  two households of unlike patience, curvatures anything, and the less
+  two distinguished households of unlike patience in a general
+  household set (other households may exist; no two-household
+  hypothesis is assumed), curvatures above one as `VoteBase`
+  requires, not asked equal and with no upper bound, and the less
   patient doing some of the work: after every date there is a later date
   at which the less patient holds no claims. This names the somebody of
   `somebody_runs_out_unlike_curvature` and makes it infinitely often,
-  with no equality of curvatures asked. The floor under what the less
+  with no equality of curvatures asked, above one as above. The floor under what the less
   patient eats is paid for by its pay
   (`CompleteLoopAmendForever.income_floor` and `even_floor`, with its
   own curvature). The top on what the more patient eats is paid for by
   the band (`Givens.eat_top`, with the claims added up by
-  `CoreReads.ain_sum`). No other quantity is received, so nothing is
-  left unpaid. Reuse, not re-proof: with one curvature this is the
+  `CoreReads.ain_sum`). No other quantity named here is received,
+  pay and return already net of the levy, whose part is NOWHERE
+  as file-wide. Reuse, not re-proof: with one curvature this is the
   who of `CompleteLoopLongShareWorkers.runs_out`, whose step is
   `loses_ground`; here the step is weighted, so unlike curvature is
   allowed, and the floor is the band floor above rather than an assumed
   income floor.
 - `pair_less_patient_runs_out`: the same read on two outcomes at once.
   Two outcomes in one band, with the same split and the same path of
-  compute, savers differing in patience, the less patient doing some of
+  compute, two distinguished savers in a general household set
+  differing in patience, curvatures above one, not asked equal,
+  the less patient doing some of
   the work. In each outcome the less patient holds no claims at dates
   that never stop coming. So a second outcome, if there is one, is not
   an outcome in which the less patient eventually holds claims for
@@ -61,7 +80,7 @@ second outcome with differing savers.
   multiplied by at least the ratio of the patiences at the next date,
   the less patient holding or not; when both hold it is multiplied by
   exactly that ratio. This is `weighted_step_le` with the equality
-  and the inequality swapped between the two households, reusing
+  and the inequality swapped between the two distinguished households, reusing
   `CompleteLoopLongShare.euler_line` and `euler_ge`; the return
   cancels the same way. So the ratio falls by the full factor on
   dates the less patient holds, and can climb back only on dates the
@@ -69,7 +88,9 @@ second outcome with differing savers.
 - `somebody_holds` and `two_person_out_step_ge`: somebody holds
   claims at every date of an outcome in the band, paid for by
   clearing (`VoteEq.clear`) against the floor of the band
-  (`Out.band`, `Givens.m0_pos`); nothing is received from nowhere.
+  (`Out.band`, `Givens.m0_pos`); nothing named here is received
+  from nowhere, the levy netted inside return and pay and
+  NOWHERE as file-wide.
   With only the two households, a date the less patient is out is a
   date the more patient holds, so the reverse step applies there.
 - `come_back_eats_below_pay`: coming back has an exact price. If the
@@ -108,7 +129,8 @@ second outcome with differing savers.
   at them need not agree.
 - `tail_side`, `tail_gap` and `tail_one_outcome`: the stays-out
   shape, settled from the date it starts, at one exact price. Two
-  households of unlike patience, curvatures anything, the more
+  households of unlike patience (exactly two, by the two-household
+  hypothesis), curvatures above one, not asked equal, the more
   patient doing some of the work, two outcomes in one band with the
   same split and the same path of compute, the less patient out
   from date `T` on in both. If the capital carried out of date `T`
@@ -120,7 +142,8 @@ second outcome with differing savers.
   `Pair.more_made` and `Pair.ret_falls`), and it saves rightly at
   the margin there (`tail_side`, reusing `euler_line`, which needs
   only that date's holding). The floor under what it eats is paid
-  for by its pay, the top by the band; nothing is left unpaid. The
+  for by its pay, the top by the band; nothing named here is left
+  unpaid, the levy netted and NOWHERE as file-wide. The
   capital agreement at `T` is exactly the one start `one_path`
   needs. No agreement before `T`, and none about what is eaten at
   `T` itself, is claimed. With capital at `T` only ordered, not
@@ -147,7 +170,8 @@ second outcome with differing savers.
   what the other sole holder eats, by that factor at every date
   (`holder_return_eq`; the patience cancels), and that eating
   ratio would fall below one, against the ordering
-  `tail_ordered` proves. No quantity is received from nowhere:
+  `tail_ordered` proves. No quantity named here is received from
+  nowhere, return and pay net of the levy, NOWHERE as file-wide:
   the return gap is paid for by `Pair.ret_falls`, the eating
   order by `tail_ordered`, the sole holding by
   `two_person_out_holds_all` against the band. So two stays-out
@@ -201,8 +225,8 @@ second outcome with differing savers.
   again and again, at the outcome's own comeback dates. This is
   necessary, not sufficient: whether capital in the band can keep
   meeting it, and whether meeting it gives a comeback outcome,
-  are OPEN. The pay and return are the outcome's own; nothing is
-  received from nowhere.
+  are OPEN. The pay and return are the outcome's own, already
+  net of the levy, whose part is NOWHERE as file-wide.
 - `come_back_often_pay_bound`: the comeback bound read on pay. At
   the comeback dates of `come_back_often_return_bound`, patience
   times the return into the comeback date is below the pay ratio
@@ -227,9 +251,12 @@ second outcome with differing savers.
   band spread over the most capital in the band
   (`ret_ge_band`, reusing `all_ret`, `NodeLinks.capacity`, the
   levy caps, `Y_mono` and `K_in`; the `1 - δ` term is paid by
-  the undepreciated capital stock carried in, the second by
-  capital's kept share of output after the levy part goes to
-  the levy receiver, the rent not invested dropped only as a
+  the undepreciated capital stock carried in, not by output, the
+  second by capital's kept share of output, that is capital's
+  share net of its part of the levy, so this floor is a lower
+  bound net of the levy. The levy part itself is NOWHERE in this
+  accounting: the levy counts as used up and no receiver's budget
+  is followed. The rent not invested is dropped only as a
   non-negative term paid to claims). So one comeback by a
   household doing some of the work, financing open, already
   forces patience times that return floor below (highest pay
@@ -267,6 +294,30 @@ second outcome with differing savers.
   there: the jump from holding nothing is paid out of that
   date's pay alone. Necessary only; sufficiency is OPEN, for the
   cross-date reason in `band_capital_comeback_NEGATIVE`.
+- `come_back_often_own_capital`: the composition of
+  `come_back_often_return_bound` with
+  `come_back_capital_necessary`, at exactly their hypotheses:
+  `Givens`, an outcome in the band, financing open, two
+  distinguished households of unlike patience in a general
+  household set (no two-household hypothesis), the less patient
+  doing some of the work and holding claims at dates that never
+  stop coming. Then after every date there is a comeback date at
+  which it holds nothing, holds claims at the next date, eats
+  below its pay there, its patience times the return into that
+  date is at most its eating ratio there to its curvature, and
+  the own-capital floor binds at that same date: patience times
+  the band return floor is at most patience times the own floor,
+  output at the comeback date over capital carried out of the
+  out date, which is below (highest pay over lowest pay) to its
+  curvature and below its own pay ratio into the comeback date
+  to its curvature, and the claims carried out of the comeback
+  date are below its pay there. Necessary, not sufficient; a
+  comeback outcome in the middle window is OPEN. PAID: the own
+  floor as in `ret_ge_own_capital`, a lower bound net of the
+  levy; the pay bounds by the wage in the band; the jump by that
+  date's pay, no claims coming in. NOWHERE: the levy part, which
+  counts as used up with no receiver followed; the comeback
+  shape itself is a hypothesis, not derived.
 - `tail_gap_summable`: stays out in both, the capital gap is
   summable and tends to zero. Sharper than `tail_capital_close`:
   the eating-ratio step read at the gap standing at each date
@@ -276,15 +327,35 @@ second outcome with differing savers.
   `fall * gap` each date and the falls telescope. The gap tends
   to zero along every late date, not only a subsequence. Still
   not finite agreement: `summable_gap_not_exact_NEGATIVE`.
+- `tail_agree_or_gap_positive_summable`: the composition of
+  `tail_agree_or_gap_positive_close` with `tail_gap_summable`, at
+  exactly their hypotheses: `Givens`, financing open, exactly two
+  households of unlike patience, the more patient doing some of
+  the work, two outcomes in one band with the same split and the
+  same path of compute, the less patient out from date `T` on in
+  both. Either capital, both households' claims and, after the
+  meeting date, what each eats agree exactly from some date on,
+  or the capital gap is nonzero at every date from `T` on, the
+  shifted gaps are summable, the gap tends to zero along every
+  late date, and it is arbitrarily small at dates that never
+  stop coming. That second shape is the whole of what is left of
+  the capital agreement, at its sharpest proved form; whether
+  it occurs is OPEN, and summability alone does not close it
+  (`summable_gap_not_exact_NEGATIVE`). PAID as in
+  `tail_gap_summable`. This classifies a pair; it does not give
+  one.
 - `global_gap`: the gap half of the bridge, from the first date,
   with no staying out asked. Read in aggregate, capital coming
   in, capital carried out, everybody's eating added up and the
   return beside wear, two outcomes in one band with the same
   split and compute path are a `Gap` of `one_path` at every date,
-  comeback shape included: budgets added up (`CoreReads.ain_sum`,
+  comeback shape included, aggregating over all households in
+  the general household set: budgets added up (`CoreReads.ain_sum`,
   `VInf.Plain.y`, clearing) with `Pair.more_made` pay for `more`,
-  and `Pair.ret_falls` pays for `less`. Every quantity is paid by
-  a named line; nothing is received from nowhere. The side half
+  and `Pair.ret_falls` pays for `less`. Every quantity in the
+  `Gap` is paid by a named line, the return and the wage already
+  entering net of the levy, whose own destination is NOWHERE as
+  in `ret_ge_band`. The side half
   is what is missing globally: aggregate eating has no one
   patience or curvature. `global_one_outcome_of_side` is the
   composition at that exact price, PARTIAL: if aggregate eating
@@ -357,12 +428,64 @@ second outcome with differing savers.
   the fields themselves, and the aggregate receiver; no
   outcome, and no two outcomes, are claimed from these
   steps, so the outcome claim through a comeback is
-  PARTIAL. The witnesses for the (Ge, Le) steps and for
-  both-directions are equal-sides constants and show only
-  that those hypotheses are not empty, with no strict
-  order; `next_le_le_ge_witness` is strict and pure,
+  PARTIAL. `sideGe_of_side` and `sideLe_of_side` are the two
+  plumbing steps from a `Side` to its weakenings; in this file
+  `sideGe_of_side` is used in
+  `worth_le_ge_le_NEGATIVE_ge_only` and `sideLe_of_side` has no
+  caller. The witnesses `eat_le_ge_le_witness`,
+  `worth_le_ge_le_witness` and
+  `carried_out_le_of_ge_le_both_witness` for the (Ge, Le) steps
+  and for both-directions are equal-sides constants at curvature
+  one and show only that those hypotheses are not empty, with
+  no strict order; the abstract `Side`/`SideGe`/`SideLe`
+  theorems ask only positive curvature, so no above-one claim
+  is made for them or for these witnesses.
+  `next_le_le_ge_witness` is strict and pure,
   neither missing direction holding there.
-
+- `come_back_segment_sigma_nonpos`: a finite segment between two
+  out dates, priced at the worth of pay. One household doing
+  some of the work in an outcome in the band, out at dates `T`
+  and `S` with `T < S`; no pair, no two-household hypothesis,
+  no financing-open hypothesis and no band condition on patience
+  is needed, and curvature is above one by `Givens.base` as
+  file-wide. The carried-weighted sum over the interior dates
+  strictly between `T` and `S` of claims carried times patience
+  to the date times pay to minus the curvature times one minus
+  patience times the return into the next date times the pay
+  ratio into that date to the curvature is at most zero. So a
+  comeback segment between out dates must have that sum
+  non-positive; eating relative to pay must rise,
+  carried-weighted, over the segment. The proof reuses
+  `CoreOneWhenUnlike.carried_loss` by name with loss rate one
+  and the signed weight at each node equal to the worth of pay
+  there minus the next date's worth of pay times the return,
+  so no new varying-rate lemma is needed; the rival plan holds
+  nothing strictly inside the segment and rejoins the
+  household's own plan from `S` on, which the out date at `S`
+  pays for, and the terminal term is zero by that out date, not
+  dropped unpaid. This inequality is PROVED. It does not decide
+  the middle window: whether the sum is positive, which would
+  rule a comeback segment out, is not implied by band,
+  clearing, budgets and margins
+  (`come_back_segment_sigma_NEGATIVE_accounts`, accounts-level
+  only, the `band_capital_comeback_NEGATIVE` numbers on the
+  segment from date `1` to date `3`, where the interior term is
+  negative), and the cross-date production link that might
+  imply it is OPEN, so the middle window stays PARTIAL/OPEN in
+  Limits below. `come_back_segment_sigma_witness` is a
+  condition witness in numbers only, a positive sum and the
+  equality case; no outcome meeting the headline hypotheses is
+  constructed, so headline non-vacuity is OPEN. PAID: pay
+  inside the segment and at `S` by holding nothing at `T` and
+  inside the segment; rejoining after `S` by holding nothing
+  at `S`; the terminal term by the out date at `S`. CANCELS:
+  the chance weights, one at each date in a certain future by
+  `CompleteLoopLongShare.chance_one`, and patience inside each
+  date's worth-of-pay term. NOWHERE: the levy part, netted
+  inside return and pay as file-wide; the rival plan's
+  uncarried claims inside the segment have no receiver, which
+  is the splice itself, and no aggregate side or one-household
+  `Gap` through a comeback is paid by this.
 ## NEGATIVE
 
 - `stays_out_NEGATIVE`: infinitely often cannot be upgraded to stays
@@ -515,7 +638,16 @@ second outcome with differing savers.
   claims carried out below that date's pay. With stays out in
   both outcomes the capital gap is summable and tends to zero
   (`tail_gap_summable`), which still does not give finite
-  agreement. Band capital with clearing, both budgets and both
+  agreement, at its sharpest form
+  `tail_agree_or_gap_positive_summable`. A comeback segment
+  between two out dates must meet the non-positive
+  carried-weighted worth-of-pay sum of
+  `come_back_segment_sigma_nonpos` (PROVED as an inequality,
+  reusing `CoreOneWhenUnlike.carried_loss` at a signed weight), and a comeback again and again must
+  meet the own-capital floor again and again
+  (`come_back_often_own_capital`); neither decides the middle
+  window, which is PARTIAL/OPEN at exactly the cross-date step
+  below. Band capital with clearing, both budgets and both
   margins can meet the bound again and again
   (`band_capital_comeback_NEGATIVE`), with the return moving the
   wrong way against capital; whether capital in the band, tied to
@@ -563,7 +695,8 @@ second outcome with differing savers.
 
 ## OPEN
 
-- Whether savers who differ in patience, or in curvature, can give two
+- Whether savers who differ in patience, or in curvature above
+  one (curvature one and below are excluded by `VoteBase`), can give two
   outcomes with the split fixed, in a certain future or under real
   risk. By `pair_out_for_good_or_back`, in a certain future any such
   pair has the less patient out of claims at dates that never stop
@@ -599,9 +732,11 @@ second outcome with differing savers.
   that never stop coming (`tail_capital_close`), by the return
   falling with capital. Whether that capital must ever agree
   exactly is OPEN, narrowed by
-  `tail_agree_or_gap_positive_close` to one shape: a gap
-  positive at every date, arbitrarily small again and again, and
-  by `tail_gap_summable` summable and tending to zero. By
+  `tail_agree_or_gap_positive_summable`, the composition of
+  `tail_agree_or_gap_positive_close` with `tail_gap_summable`,
+  to one shape: a gap nonzero at every date from `T` on,
+  summable, tending to zero along every late date, and
+  arbitrarily small at dates that never stop coming. By
   `gap_close_not_exact_NEGATIVE` that shape meets the
   eating-ratio step and the ordering, by
   `summable_gap_not_exact_NEGATIVE` summability alone does not
@@ -628,7 +763,13 @@ second outcome with differing savers.
   fields do not carry: the return and the pay tied to
   capital across dates, clearing beyond the `Gap`, or the
   vote. That is the same cross-date link the comeback
-  shape above is narrowed to, and it is OPEN.
+  shape above is narrowed to, and it is OPEN. The
+  finite segment inequality `come_back_segment_sigma_nonpos`
+  does not close this receiver either: it is a one-household
+  optimality condition, supplies no aggregate side at common
+  curvature and patience and no one-household `Gap` outside the
+  sole-saver tail, and headline non-vacuity for it, an outcome
+  meeting its hypotheses, is OPEN.
 -/
 
 namespace CoreWhoRunsOut
@@ -648,7 +789,9 @@ variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
   {z z' : Plan (IHist Unit)} {a a' : I → IHist Unit → ℝ}
 
 /-- **The weighted ratio falls while the less patient holds (PROVED).**
-Two households, unlike patience and unlike curvature allowed. The less
+Two distinguished households in a general household set, unlike
+patience and unlike curvature allowed, curvatures above one as
+`VoteBase` requires and not asked equal. The less
 patient `j` holds claims at date `t`; the more patient `i` need not
 hold anything. What `j` eats, to the power of its own curvature, over
 what `i` eats, to the power of its own, is multiplied by at most the
@@ -718,7 +861,9 @@ theorem weighted_step_le (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
 
 /-- **The less patient runs out of claims, again and again (PROVED).**
 The setting of `CoreOneWhenUnlike`, a certain future with financing
-open. Two households have unlike patience, curvatures anything, and
+open. Two distinguished households in a general household set have
+unlike patience, curvatures above one as `VoteBase` requires, not
+asked equal and with no upper bound, and
 the less patient does some of the work. In every outcome in the band,
 after every date there is a later date at which the less patient
 holds no claims. This is who the somebody of
@@ -817,7 +962,8 @@ theorem less_patient_runs_out_unlike_curvature [W.Plain]
 
 /-- **In two outcomes, the less patient runs out in both (PROVED).**
 Two outcomes in one band, with the same split and the same path of
-compute, savers differing in patience, curvatures anything, the less
+compute, two distinguished savers in a general household set
+differing in patience, curvatures above one, not asked equal, the less
 patient doing some of the work. After every date, in each outcome
 there is a later date at which the less patient holds no claims. A
 second outcome in which the less patient eventually holds claims for
@@ -935,7 +1081,9 @@ theorem stays_out_NEGATIVE :
     simp [ht]
 
 /-- **The weighted ratio falls by at least the patience ratio while
-the more patient holds (PROVED).** The reverse of `weighted_step_le`:
+the more patient holds (PROVED).** The reverse of `weighted_step_le`,
+for two distinguished households in a general household set,
+curvatures above one as `VoteBase` requires and not asked equal:
 the more patient `i` holds claims at date `t`; the less patient `j`
 need not hold anything. What `j` eats, to the power of its own
 curvature, over what `i` eats, to the power of its own, is multiplied
@@ -1003,7 +1151,9 @@ theorem weighted_step_ge (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
           / eatN W c z a i (at' (t + 1)) ^ W.σ i := by rw [gi]
 
 /-- **Both holding, the weighted ratio falls by exactly the patience
-ratio (PROVED).** `weighted_step_le` and `weighted_step_ge` together.
+ratio (PROVED).** `weighted_step_le` and `weighted_step_ge` together,
+for two distinguished households in a general household set,
+curvatures above one as `VoteBase` requires and not asked equal.
 The ratio can climb back only on dates the more patient holds and the
 less patient does not. -/
 theorem weighted_step_eq (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
@@ -1017,7 +1167,9 @@ theorem weighted_step_eq (b : VoteBase W.toVData lbar) (ho : InfOK W lbar k)
 /-- **Somebody holds claims at every date (PROVED).** In an outcome in
 the band, the claims carried out at a date add up to a number at
 least the floor of the band, by clearing, so they are not all zero.
-The floor is paid for by the band; nothing is received from nowhere. -/
+The floor is paid for by the band; nothing named here is received
+from nowhere, the levy netted inside return and pay, NOWHERE as
+in `ret_ge_band`. -/
 theorem somebody_holds (G : Givens W lbar k m0 M cT e)
     (h : Out W c z a m0 M cT) (t : ℕ) : ∃ m, 0 < a m (at' t) := by
   by_contra hno
@@ -1085,8 +1237,9 @@ theorem come_back_eats_below_pay (b : VoteBase W.toVData lbar)
 
 /-- **In two outcomes, out for good or back again and again, in each
 (PROVED).** Two outcomes in one band, with the same split and the
-same path of compute, savers differing in patience, curvatures
-anything, the less patient doing some of the work. In each outcome
+same path of compute, two distinguished savers in a general
+household set differing in patience, curvatures above one, not
+asked equal, the less patient doing some of the work. In each outcome
 the less patient holds no claims at dates that never stop coming,
 and in each it either stays out from some date on or comes back at
 dates that never stop coming. There is no third shape, and which
@@ -1275,7 +1428,8 @@ pay (`CompleteLoopAmendForever.income_floor` and `even_floor`, with
 its own curvature), which is why the more patient is asked to do
 some of the work. The top is paid for by the band
 (`Givens.eat_top`, with the claims added up by `CoreReads.ain_sum`).
-No other quantity is received, so nothing is left unpaid. Reuse, not
+No other quantity named here is received, pay and return net of
+the levy, whose part is NOWHERE as in `ret_ge_band`. Reuse, not
 re-proof: the margin equation is `euler_line`, the floor and top are
 the ones `less_patient_runs_out_unlike_curvature` already pays for. -/
 theorem tail_side [W.Plain] (G : Givens W lbar k m0 M cT e)
@@ -1473,8 +1627,9 @@ theorem tail_gap [W.Plain] (G : Givens W lbar k m0 M cT e)
 
 /-- **Two outcomes that stay out agree from then on, if capital
 agrees when the staying out starts (PROVED).** A certain future
-with financing open, two households of unlike patience, curvatures
-anything, the more patient doing some of the work. Two outcomes in
+with financing open, exactly two households of unlike patience,
+curvatures above one, not asked equal, the more patient doing
+some of the work. Two outcomes in
 one band, with the same split and the same path of compute. In both
 the less patient holds no claims from date `T` on, and the capital
 carried out of date `T` is the same in both. Then capital and both
@@ -1764,8 +1919,9 @@ theorem sole_holder_capital_not_pinned_NEGATIVE :
 
 /-- **Two outcomes that stay out have capital arbitrarily close
 again and again (PROVED).** As `tail_ordered`: a certain future
-with financing open, two households of unlike patience, curvatures
-anything, the more patient doing some of the work, two outcomes in
+with financing open, exactly two households of unlike patience,
+curvatures above one, not asked equal, the more patient doing
+some of the work, two outcomes in
 one band with the same split and the same path of compute, the
 less patient out from date `T` on in both. No capital agreement
 is assumed. Then for every positive size and every date there is
@@ -1780,8 +1936,9 @@ patience cancelling; and that eating ratio, to the curvature,
 would fall below one, against the ordering `tail_ordered`
 proves. The return gap is paid for by `Pair.ret_falls`, the
 eating order by `tail_ordered`, the sole holding by
-`two_person_out_holds_all` against the band; nothing is received
-from nowhere, and the size is only the test the gap is measured
+`two_person_out_holds_all` against the band; nothing named here
+is received from nowhere, return and pay net of the levy,
+NOWHERE as in `ret_ge_band`, and the size is only the test the gap is measured
 against. Exact agreement is not claimed: see
 `tail_agree_or_gap_positive_close` for the shape that is left,
 and `gap_close_not_exact_NEGATIVE` for why this step alone does
@@ -2126,7 +2283,9 @@ condition alone, against the band, keeps it out. The floor and
 top on pay and the top on the return are paid for by the band
 (`Givens.wage_in`, `Givens.ret_le`, through `Givens.impatient`);
 the eating after `T` is paid for by pay alone, no claims coming
-in. Nothing is received from nowhere. Dropping the condition,
+in. Nothing named here is received from nowhere, pay and return
+net of the levy, whose part is NOWHERE as in `ret_ge_band`.
+Dropping the condition,
 coming back occurs at the margin level (`stays_out_NEGATIVE`:
 patience `25 / 32`, returns up to `2`, fixed pay, so patience
 times the highest return is above one there, and it is out and
@@ -2456,8 +2615,9 @@ theorem pair_impatient_agree_or_gap_close [W.Plain]
     (impatient_out_stays_out G h.two hℓj hβcond houtT')
 
 /-- **Coming back again and again needs the return held down again
-and again (PROVED).** Two households of unlike patience, curvatures
-anything, the less patient doing some of the work, an outcome in
+and again (PROVED).** Two distinguished households in a general
+household set, unlike patience, curvatures above one, not asked
+equal, the less patient doing some of the work, an outcome in
 the band, and the less patient holding claims at dates that never
 stop coming. Then comeback dates never stop coming either: after
 every date `T` there is a date `t` at which it holds nothing,
@@ -2469,8 +2629,9 @@ the first date from then on at which it holds claims at the next
 date, so it holds nothing at that date itself; the two bounds are
 `come_back_eats_below_pay`. This is the exact sequence condition a
 comeback shape must meet, at the outcome's own dates, with the
-outcome's own pay and return: nothing is assumed and nothing is
-received from nowhere. It is necessary, not sufficient. Whether
+outcome's own pay and return, already net of the levy, whose
+part is NOWHERE as in `ret_ge_band`: nothing is assumed. It is
+necessary, not sufficient. Whether
 capital in the band can keep holding the return down this way,
 again and again, and whether a comeback outcome exists without
 the impatience condition, remain OPEN. -/
@@ -2540,8 +2701,9 @@ is below the pay ratio to its curvature. In particular, at a comeback
 date where the return is at least one over its patience, its pay
 must rise into the comeback date. The pay is the outcome's own, paid
 for by the wage in the band (`Givens.wage_in`, `Givens.pay_bounds`,
-labour share positive); the return is the outcome's own; nothing is
-received from nowhere. This is necessary, not sufficient. Whether
+labour share positive); the return is the outcome's own, both
+already net of the levy, whose part is NOWHERE as in
+`ret_ge_band`. This is necessary, not sufficient. Whether
 capital in the band, tied to the return and the pay by production,
 can keep making the pay jump this way, again and again, is OPEN:
 `band_capital_comeback_NEGATIVE` shows the band, clearing, both
@@ -2745,11 +2907,13 @@ coming in is at most `M`, so spreading the same earnings over it
 cannot pay less per unit than spreading them over `M`. The
 `1 - δ` term is paid by the undepreciated capital stock carried
 in, not by output; the second term is paid by capital's kept
-share of output in the band, after the levy part of that share
-goes to the levy receiver and the rest of output goes to its
-other receivers (wages and rent, the rent not invested being
-dropped here only as a non-negative term in `all_ret`, paid to
-claims). Nothing is received from nowhere. This is the floor under the return that
+share of output in the band, that is capital's share net of its
+part of the levy, so this floor is a lower bound net of the levy.
+The levy part itself is NOWHERE in this accounting: the levy
+counts as used up and no receiver's budget is followed. The rest
+of output goes to its other receivers (wages and rent, the rent
+not invested being dropped here only as a non-negative term in
+`all_ret`, paid to claims). This is the floor under the return that
 `come_back_often_return_bound` needs tested: capital in the band
 cannot hold the return below it, at any date. -/
 theorem ret_ge_band (G : Givens W lbar k m0 M cT e)
@@ -2808,7 +2972,8 @@ bounds are paid by the wage in the band (`Givens.wage_in`); the
 return floor is paid as in `ret_ge_band` (undepreciated stock
 plus capital's kept share of output); the eating below pay at
 the comeback date is paid for by holding nothing at `t`, so no
-claims come in. Nothing is received from nowhere. The condition is
+claims come in. The return floor is a lower bound net of the
+levy, whose part is NOWHERE as in `ret_ge_band`. The condition is
 necessary, not sufficient: meeting it does not give a comeback,
 in one outcome or again and again, and that remains OPEN. -/
 theorem come_back_band_necessary [W.Plain]
@@ -3035,9 +3200,10 @@ Sharper than `ret_ge_band`: at every node the return is at least
 over the capital carried into that node, not the least output in
 the band spread over the most capital in the band. The `1 - δ`
 term is paid by the undepreciated capital stock carried in, the
-second by capital's kept share of output after the levy part goes
-to the levy receiver, the rent not invested dropped only as a
-non-negative term paid to claims, exactly as in `ret_ge_band`;
+second by capital's kept share of output net of its part of the
+levy, so this floor is a lower bound net of the levy, the levy
+part NOWHERE as in `ret_ge_band`, the rent not invested dropped
+only as a non-negative term paid to claims, exactly as there;
 the only change is that neither the output nor the capital is
 replaced by its band extreme. So `ret_ge_band` is this floor with
 both quantities worsened to the band, and wherever output is above
@@ -3094,7 +3260,8 @@ no claims come into that date and what it eats there is positive:
 the jump from holding nothing to holding claims in one date is
 paid for out of that date's pay alone. The pay bounds are paid by
 the wage in the band (`Givens.wage_in`); the own floor is paid as
-in `ret_ge_own_capital`; nothing is received from nowhere.
+in `ret_ge_own_capital`, a lower bound net of the levy, whose
+part is NOWHERE as there.
 Meeting any of these does not give a comeback: sufficiency, once
 or again and again, is OPEN, for the cross-date reason in
 `band_capital_comeback_NEGATIVE`. -/
@@ -3235,7 +3402,8 @@ of compute) and the sole holder's margin equation
 the patience cancelling. So `X` falls at each date by at least
 `fall * gap`, since `X` stays at least one; the falls telescope
 against the starting value of `X`, and the gaps are summable.
-Nothing is received from nowhere: the return gap is paid by
+Nothing named here is received from nowhere, return and pay net
+of the levy, NOWHERE as in `ret_ge_band`: the return gap is paid by
 `Pair.ret_falls`, the eating order by `tail_ordered`, the sole
 holding by `two_person_out_holds_all` against the band. Summable
 is still not finite agreement: a gap positive at every date can
@@ -3484,11 +3652,13 @@ and the claims carried out adding up to capital by clearing. Then
 `Pair.more_made` pays for the return part and the wage part when
 capital coming in is ordered, the same split and the same path of
 compute being what those are paid by. The `less` field is
-`Pair.ret_falls` at the same ordered capital. Nothing is received
-from nowhere: every quantity is the outcome's own, and the only
+`Pair.ret_falls` at the same ordered capital. Every quantity in the `Gap` is the outcome's own, return and
+wage already net of the levy, whose part is NOWHERE as in
+`ret_ge_band`, and the only
 ordering asked is capital coming in at that date. What this does
-not give is a `Side`: aggregate eating has no one patience and no
-one curvature, and `aggregate_euler_NEGATIVE` below shows the two
+not give is a `Side`: aggregate eating, over all households in
+the general household set, has no one patience and no
+one curvature, and `aggregate_euler_NEGATIVE` below shows the
 households' own margin equations do not add up to one. In the tail
 that missing side is the sole saver's (`tail_side`), which is why
 the tail bridge needs the staying out and this gap does not. -/
@@ -3570,9 +3740,10 @@ out, and from a common root both orders give equality date by
 date. Exactly one hypothesis is doing the work that the economy
 has not paid for: the aggregate `Side`, above all its margin
 equation with one patience and one curvature for eating that is
-two households' eating added up. By
+all households' eating added up, over the general household
+set. By
 `aggregate_euler_NEGATIVE` that equation does not follow from the
-two households' own margin equations, so this is PARTIAL, not
+households' own margin equations, so this is PARTIAL, not
 uniqueness. The other fields of that side are not the obstacle in
 the same way: claims coming in next date are capital carried out
 here by `CoreForgetsStart.kN_ich`, the price is one and the shut
@@ -4487,7 +4658,8 @@ theorem euler_ge_only_NEGATIVE :
 /-- **Stays out in both: agree exactly, or a positive gap that
 is summable (PROVED).** The composition of
 `tail_agree_or_gap_positive_close` with `tail_gap_summable`, at
-the same hypotheses: two households of unlike patience, the more
+the same hypotheses: exactly two households of unlike patience,
+curvatures above one, not asked equal, the more
 patient doing some of the work, two outcomes in one band with
 the same split and the same path of compute, the less patient
 out from date `T` on in both. Either capital, both households'
@@ -4503,7 +4675,8 @@ outcomes are claimed: this classifies a pair, it does not give
 one. PAID: every quantity is the two outcomes' own, paid as in
 `tail_gap_summable` by `Pair.ret_falls`, `tail_ordered` and sole
 holding against the band. CANCELS: the patience in the eating
-ratio step, there. NOWHERE: nothing new; the staying out in both
+ratio step, there. NOWHERE: nothing new beyond the levy part,
+netted inside return and pay as in `ret_ge_band`; the staying out in both
 outcomes is a hypothesis, not derived here. -/
 theorem tail_agree_or_gap_positive_summable [W.Plain]
     (G : Givens W lbar k m0 M cT e) (hk : ∀ n, W.kap n = 1)
@@ -4557,10 +4730,12 @@ outcome in the middle window exists, are OPEN, for the
 cross-date reason in `band_capital_comeback_NEGATIVE`. No
 outcome is constructed here. PAID: the own floor as in
 `ret_ge_own_capital`, undepreciated capital plus capital's kept
-share of output after the levy part goes to the levy receiver;
+share of output net of its part of the levy, a lower bound net
+of the levy;
 the pay bounds by the wage in the band; the jump by that date's
-pay, no claims coming in. CANCELS: nothing. NOWHERE: nothing;
-the comeback shape itself is a hypothesis, not derived. -/
+pay, no claims coming in. CANCELS: nothing. NOWHERE: the levy
+part, which counts as used up with no receiver followed; the
+comeback shape itself is a hypothesis, not derived. -/
 theorem come_back_often_own_capital [W.Plain]
     (G : Givens W lbar k m0 M cT e) (h : Out W c z a m0 M cT)
     (hk : ∀ n, W.kap n = 1) {i j : I} (hβ : W.P.β j < W.P.β i)
@@ -5517,6 +5692,446 @@ theorem next_le_NEGATIVE_larger_side :
   rw [hchild default] at h1
   norm_num at h1
 
+/-- **A comeback segment between out dates has non-positive
+carried-weighted gain (PROVED).** One household `j` doing some
+of the work, in an outcome in the band, out at dates `T` and
+`S` with `T < S`. No pair, no two-household hypothesis, no
+financing-open hypothesis and no band condition on patience is
+needed; curvature is above one by `Givens.base`
+(`Base.σ_gt_one` in `CompleteLoopVoteTreeRange`, carried by
+`VoteBase` and `Givens.base`), not asked equal to anyone's.
+The sum over interior dates strictly between `T` and `S` of
+claims carried, times patience to the date, times pay to minus
+the curvature, times one minus patience times the return into
+the next date times the pay ratio into that date to the
+curvature, is at most zero. So eating relative to pay must
+rise, carried-weighted, over any comeback segment between out
+dates. Overlap audit: this reuses
+`CoreOneWhenUnlike.carried_loss` by name with loss rate one
+and the signed weight at each node equal to the worth of pay
+there minus the next date's worth of pay times the return, so
+no new varying-rate lemma is proved;
+`CoreOneWhenUnlike.Givens.impatient` is not used, since its
+uniform positive rate is exactly what the middle window
+denies. The rival plan holds nothing strictly inside the
+segment and rejoins the household's own plan from `S` on;
+`crra_supergradient_general` prices the difference at the
+worth of pay as in `impatient_out_stays_out`, the best-plan
+field `h.votes.best` compares the plans, and
+`CompleteLoopLongShare.dsum_line` and `chance_one` read the
+sum on dates with chance one. PAID: pay inside the segment
+and at `S` by holding nothing at `T` and inside the segment;
+rejoining after `S` and the terminal term by holding nothing
+at `S`, the terminal term being zero, not dropped unpaid.
+CANCELS: the chance weights and patience inside each date's
+worth-of-pay term. NOWHERE: the levy part, netted inside
+return and pay as in `ret_ge_band`; the rival plan's uncarried
+claims inside the segment have no receiver, which is the
+splice itself. This does not decide the middle window, does
+not pay an aggregate side or a one-household `Gap` through a
+comeback, and no outcome meeting these hypotheses is
+constructed here: middle window, receiver and headline
+non-vacuity are OPEN. -/
+theorem come_back_segment_sigma_nonpos [W.Plain]
+    (G : Givens W lbar k m0 M cT e) (h : Out W c z a m0 M cT)
+    {j : I} (hℓj : 0 < W.ℓ j) {T S : ℕ} (hTS : T < S)
+    (houtT : a j (at' T) = 0) (houtS : a j (at' S) = 0) :
+    ∑ t ∈ Finset.Ioo T S, a j (at' t)
+        * (W.P.β j ^ t * W.y c z j (at' t) ^ (-W.σ j)
+          * (1 - W.P.β j * W.r c z (at' (t + 1))
+            * (W.y c z j (at' t) / W.y c z j (at' (t + 1)))
+              ^ W.σ j)) ≤ 0 := by
+  classical
+  set Sig : ℝ := ∑ t ∈ Finset.Ioo T S, a j (at' t)
+      * (W.P.β j ^ t * W.y c z j (at' t) ^ (-W.σ j)
+        * (1 - W.P.β j * W.r c z (at' (t + 1))
+          * (W.y c z j (at' t) / W.y c z j (at' (t + 1)))
+            ^ W.σ j)) with hSig_def
+  have hy : ∀ n, 0 < W.y c z j n := by
+    intro n
+    rw [VInf.Plain.y]
+    exact mul_pos hℓj (G.pay_bounds.1.trans_le (G.wage_in h n).1)
+  have hσ : 0 < W.σ j := by linarith [G.base.σ_gt_one j]
+  have hσ1 : W.σ j ≠ 1 := by linarith [G.base.σ_gt_one j]
+  have hπ : ∀ n, 0 < odds W j n := fun n =>
+    mul_pos (pow_pos (G.base.reg.β_pos j) _) (G.ok.pr_pos n)
+  -- the rival plan: nothing strictly inside the segment, the
+  -- household's own plan from `S` on; `f` is the difference
+  set g : IHist Unit → ℝ := fun n =>
+    if T < n.1 ∧ n.1 < S then 0 else a j n with hg_def
+  set f : IHist Unit → ℝ := fun n =>
+    if T < n.1 ∧ n.1 < S then a j n else 0 with hf_def
+  have hg_at : ∀ t, g (at' t)
+      = if T < t ∧ t < S then 0 else a j (at' t) := fun t => rfl
+  have hf_at : ∀ t, f (at' t)
+      = if T < t ∧ t < S then a j (at' t) else 0 := fun t => rfl
+  have hg_nonneg : ∀ n, 0 ≤ g n := fun n => by
+    show 0 ≤ if T < n.1 ∧ n.1 < S then 0 else a j n
+    split_ifs
+    · exact le_rfl
+    · exact (h.votes.limits j n).1
+  have hf_nonneg : ∀ n, 0 ≤ f n := fun n => by
+    show 0 ≤ if T < n.1 ∧ n.1 < S then a j n else 0
+    split_ifs
+    · exact (h.votes.limits j n).1
+    · exact le_rfl
+  have hcN : ∀ (q : IHist Unit → ℝ) t,
+      cN (W.house c) (W.r c z) (W.y c z) j q (at' t)
+        = W.r c z (at' t) * ain (W.house c) j q (at' t)
+          + W.y c z j (at' t) - q (at' t) := fun q t => rfl
+  have hinn0 : inn f (at' 0) = 0 := by
+    rw [show at' 0 = (⟨0, fun _ => ()⟩ : IHist Unit) from rfl]
+    unfold inn ipar
+    simp
+  have hinn_succ : ∀ s, inn f (at' (s + 1)) = f (at' s) :=
+    fun s => by rw [← CompleteLoopLongShare.at_succ, inn_ich]
+  -- claims coming into the rival plan agree with the household's
+  -- own outside the segment and at its closing date's next date
+  have hain_eq : ∀ t, t ≤ T ∨ S < t →
+      ain (W.house c) j g (at' t)
+        = ain (W.house c) j (a j) (at' t) := by
+    intro t ht
+    cases t with
+    | zero =>
+      rw [CompleteLoopLongShare.ain_zero,
+        CompleteLoopLongShare.ain_zero]
+    | succ s =>
+      rw [CompleteLoopLongShare.ain_succ,
+        CompleteLoopLongShare.ain_succ, hg_at s,
+        if_neg (by omega : ¬ (T < s ∧ s < S))]
+  have hain_g_zero : ∀ t, T < t → t ≤ S →
+      ain (W.house c) j g (at' t) = 0 := by
+    intro t ht1 ht2
+    obtain ⟨s, rfl⟩ : ∃ s, t = s + 1 := ⟨t - 1, by omega⟩
+    rw [CompleteLoopLongShare.ain_succ, hg_at s]
+    by_cases hs : s = T
+    · subst hs
+      rw [if_neg (by omega : ¬ (T < T ∧ T < S))]
+      exact houtT
+    · rw [if_pos ⟨by omega, by omega⟩]
+  have hcNg_pay : ∀ t, T < t → t ≤ S →
+      cN (W.house c) (W.r c z) (W.y c z) j g (at' t)
+        = W.y c z j (at' t) := by
+    intro t ht1 ht2
+    rw [hcN, hain_g_zero t ht1 ht2, hg_at t]
+    by_cases htS : t = S
+    · subst htS
+      rw [if_neg (by omega : ¬ (T < S ∧ S < S)), houtS]
+      ring
+    · rw [if_pos ⟨ht1, by omega⟩]
+      ring
+  have hcNg_eq : ∀ t, t ≤ T ∨ S < t →
+      cN (W.house c) (W.r c z) (W.y c z) j g (at' t)
+        = cN (W.house c) (W.r c z) (W.y c z) j (a j) (at' t) := by
+    intro t ht
+    rw [hcN, hcN, hain_eq t ht, hg_at t,
+      if_neg (by omega : ¬ (T < t ∧ t < S))]
+  have hdiff : ∀ t,
+      cN (W.house c) (W.r c z) (W.y c z) j (a j) (at' t)
+        - cN (W.house c) (W.r c z) (W.y c z) j g (at' t)
+        = W.r c z (at' t) * inn f (at' t) - f (at' t) := by
+    intro t
+    have hain_diff : ain (W.house c) j (a j) (at' t)
+        - ain (W.house c) j g (at' t) = inn f (at' t) := by
+      cases t with
+      | zero =>
+        rw [CompleteLoopLongShare.ain_zero,
+          CompleteLoopLongShare.ain_zero, hinn0]
+        ring
+      | succ s =>
+        rw [CompleteLoopLongShare.ain_succ,
+          CompleteLoopLongShare.ain_succ, hinn_succ, hg_at s,
+          hf_at s]
+        by_cases hs : T < s ∧ s < S
+        · rw [if_pos hs, if_pos hs]
+          ring
+        · rw [if_neg hs, if_neg hs]
+          ring
+    have hag : a j (at' t) - g (at' t) = f (at' t) := by
+      rw [hg_at t, hf_at t]
+      by_cases ht : T < t ∧ t < S
+      · rw [if_pos ht, if_pos ht]
+        ring
+      · rw [if_neg ht, if_neg ht]
+        ring
+    rw [hcN, hcN]
+    have e : (W.r c z (at' t) * ain (W.house c) j (a j) (at' t)
+          + W.y c z j (at' t) - a j (at' t))
+        - (W.r c z (at' t) * ain (W.house c) j g (at' t)
+          + W.y c z j (at' t) - g (at' t))
+        = W.r c z (at' t)
+            * (ain (W.house c) j (a j) (at' t)
+              - ain (W.house c) j g (at' t))
+          - (a j (at' t) - g (at' t)) := by ring
+    rw [e, hain_diff, hag]
+  have hzero_out : ∀ t, t ≤ T ∨ S < t →
+      W.r c z (at' t) * inn f (at' t) - f (at' t) = 0 := by
+    intro t ht
+    rw [hf_at t, if_neg (by omega : ¬ (T < t ∧ t < S))]
+    cases t with
+    | zero => rw [hinn0]; ring
+    | succ s =>
+      rw [hinn_succ, hf_at s,
+        if_neg (by omega : ¬ (T < s ∧ s < S))]
+      ring
+  have hain_g_nonneg : ∀ t, 0 ≤ ain (W.house c) j g (at' t) := by
+    intro t
+    cases t with
+    | zero =>
+      rw [CompleteLoopLongShare.ain_zero]
+      exact mul_nonneg (G.base.x0_nonneg j)
+        (G.m0_pos.le.trans G.start.1)
+    | succ s =>
+      rw [CompleteLoopLongShare.ain_succ]
+      exact hg_nonneg _
+  -- the rival plan keeps the limits: inside the segment it
+  -- holds nothing, at `S` it holds nothing, elsewhere it is the
+  -- household's own plan with the same claims coming in
+  have hl : Limits (W.house c) j g := by
+    intro n
+    rw [CompleteLoopLongShare.at_eq n]
+    by_cases hin : T < n.1 ∧ n.1 < S
+    · refine ⟨hg_nonneg _, fun _ => ?_⟩
+      rw [hg_at n.1, if_pos hin]
+      exact mul_nonneg (by linarith [G.base.δ_lt_one] : (0:ℝ) ≤ 1 - W.P.δ)
+        (hain_g_nonneg n.1)
+    · by_cases hnS : n.1 = S
+      · refine ⟨hg_nonneg _, fun _ => ?_⟩
+        rw [hg_at n.1, if_neg hin, hnS, houtS]
+        exact mul_nonneg (by linarith [G.base.δ_lt_one] : (0:ℝ) ≤ 1 - W.P.δ)
+          (hain_g_nonneg n.1)
+      · have ht : n.1 ≤ T ∨ S < n.1 := by omega
+        have hown := h.votes.limits j (at' n.1)
+        refine ⟨hg_nonneg _, fun hκ => ?_⟩
+        rw [hg_at n.1, if_neg hin, hain_eq n.1 ht]
+        exact hown.2 hκ
+  have hgpos : ∀ n, 0 < cN (W.house c) (W.r c z) (W.y c z) j g n := by
+    intro n
+    rw [CompleteLoopLongShare.at_eq n]
+    by_cases ht : T < n.1 ∧ n.1 ≤ S
+    · rw [hcNg_pay n.1 ht.1 ht.2]
+      exact hy _
+    · rw [hcNg_eq n.1 (by omega)]
+      exact h.votes.pos j _
+  have hval : ∀ q, (∀ m, 0 < cN (W.house c) (W.r c z) (W.y c z) j q m)
+      → ∀ N, valN (W.at c z (W.y c z)) 0 j q N
+        = dsum N fun m => odds W j m
+          * crraUtility (W.σ j)
+            (cN (W.house c) (W.r c z) (W.y c z) j q m) :=
+    fun q hq N => dsum_congr fun m _ => by
+      show odds W j m * crraE (W.σ j)
+          (cN (W.house c) (W.r c z) (W.y c z) j q m) = _
+      rw [crraE_eq (hq m)]
+  -- the worth of pay at a node, and its signed one-date gain
+  set gfun : IHist Unit → ℝ := fun n =>
+    odds W j n * W.y c z j n ^ (-W.σ j) with hgfun_def
+  set wfun : IHist Unit → ℝ := fun n =>
+    gfun n - ∑ s, gfun (ich n s) * W.r c z (ich n s) with hwfun_def
+  have hsave : ∀ N, S ≤ N →
+      valN (W.at c z (W.y c z)) 0 j (a j) (N + 1) + Sig
+        ≤ valN (W.at c z (W.y c z)) 0 j g (N + 1) := by
+    intro N hN
+    have key := carried_loss (g := gfun) (R := W.r c z)
+      (w := wfun) (ε := 1) hf_nonneg (fun n => by
+        show (∑ s, gfun (ich n s) * W.r c z (ich n s))
+            + 1 * (gfun n
+              - ∑ s, gfun (ich n s) * W.r c z (ich n s))
+          ≤ gfun n
+        rw [one_mul, add_sub_cancel]) N
+    have hdat : dat N (fun n => gfun n * f n) = 0 := by
+      unfold dat
+      refine sum_eq_zero fun v _ => ?_
+      show gfun ⟨N, v⟩ * (if T < N ∧ N < S then a j ⟨N, v⟩ else 0) = 0
+      rw [if_neg (by omega : ¬ (T < N ∧ N < S)), mul_zero]
+    have hdsum : dsum N (fun n => wfun n * f n) = Sig := by
+      rw [CompleteLoopLongShare.dsum_line]
+      rw [hSig_def]
+      refine (Finset.sum_subset ?_ ?_).symm.trans
+        (Finset.sum_congr rfl fun t ht => ?_)
+      · intro t ht
+        rw [Finset.mem_Ioo] at ht
+        exact Finset.mem_range.2 (by omega)
+      · intro t _ htIoo
+        rw [Finset.mem_Ioo] at htIoo
+        rw [hf_at t, if_neg (by omega : ¬ (T < t ∧ t < S)),
+          mul_zero]
+      · rw [Finset.mem_Ioo] at ht
+        have hw : wfun (at' t)
+            = W.P.β j ^ t * W.y c z j (at' t) ^ (-W.σ j)
+              - W.P.β j ^ (t + 1)
+                * W.y c z j (at' (t + 1)) ^ (-W.σ j)
+                * W.r c z (at' (t + 1)) := by
+          show gfun (at' t)
+              - ∑ s, gfun (ich (at' t) s) * W.r c z (ich (at' t) s)
+            = _
+          rw [Fintype.sum_unique, CompleteLoopLongShare.at_succ]
+          show odds W j (at' t) * W.y c z j (at' t) ^ (-W.σ j)
+              - odds W j (at' (t + 1))
+                * W.y c z j (at' (t + 1)) ^ (-W.σ j)
+                * W.r c z (at' (t + 1)) = _
+          unfold odds
+          rw [CompleteLoopLongShare.chance_one G.ok t,
+            CompleteLoopLongShare.chance_one G.ok (t + 1),
+            mul_one, mul_one]
+          ring
+        have hkey : W.y c z j (at' t) ^ (-W.σ j)
+              * (W.y c z j (at' t) / W.y c z j (at' (t + 1)))
+                ^ W.σ j
+            = W.y c z j (at' (t + 1)) ^ (-W.σ j) := by
+          rw [Real.div_rpow (hy _).le (hy _).le,
+            Real.rpow_neg (hy _).le, Real.rpow_neg (hy _).le]
+          field_simp [(Real.rpow_pos_of_pos (hy _) (W.σ j)).ne']
+        rw [hf_at t, if_pos ht, hw, pow_succ]
+        have hXZ : (W.P.β j ^ t * W.y c z j (at' t) ^ (-W.σ j))
+              * (W.y c z j (at' t) / W.y c z j (at' (t + 1)))
+                ^ W.σ j
+            = W.P.β j ^ t * W.y c z j (at' (t + 1)) ^ (-W.σ j) := by
+          rw [mul_assoc, hkey]
+        linear_combination
+          (a j (at' t) * W.P.β j * W.r c z (at' (t + 1))) * hXZ
+    have h2 : dsum (N + 1) (fun m => odds W j m
+          * crraUtility (W.σ j)
+            (cN (W.house c) (W.r c z) (W.y c z) j (a j) m))
+        ≤ dsum (N + 1) (fun m => odds W j m
+            * crraUtility (W.σ j)
+              (cN (W.house c) (W.r c z) (W.y c z) j g m))
+          + dsum (N + 1) (fun n => gfun n
+              * (W.r c z n * inn f n - f n)) := by
+      unfold dsum
+      rw [← sum_add_distrib]
+      refine sum_le_sum fun t _ => ?_
+      rw [← sum_add_distrib]
+      refine sum_le_sum fun v _ => ?_
+      set n : IHist Unit := ⟨t, v⟩
+      dsimp only
+      have hsg := (crra_supergradient_general hσ hσ1 (hgpos n)).2
+        _ (h.votes.pos j n)
+      have hcoef : (cN (W.house c) (W.r c z) (W.y c z) j g n)
+            ^ (-W.σ j)
+          * (cN (W.house c) (W.r c z) (W.y c z) j (a j) n
+            - cN (W.house c) (W.r c z) (W.y c z) j g n)
+          ≤ W.y c z j n ^ (-W.σ j)
+            * (W.r c z n * inn f n - f n) := by
+        by_cases ht : T < n.1 ∧ n.1 ≤ S
+        · have e1 := hcNg_pay n.1 ht.1 ht.2
+          rw [← CompleteLoopLongShare.at_eq n] at e1
+          have e2 := hdiff n.1
+          rw [← CompleteLoopLongShare.at_eq n] at e2
+          rw [e1, ← e2]
+        · have e1 := hcNg_eq n.1 (by omega)
+          rw [← CompleteLoopLongShare.at_eq n] at e1
+          have e2 := hzero_out n.1 (by omega)
+          rw [← CompleteLoopLongShare.at_eq n] at e2
+          rw [show cN (W.house c) (W.r c z) (W.y c z) j (a j) n
+              - cN (W.house c) (W.r c z) (W.y c z) j g n = 0 by
+            linarith [e1], mul_zero, e2, mul_zero]
+      have h3 := mul_le_mul_of_nonneg_left hsg (hπ n).le
+      have h4 := mul_le_mul_of_nonneg_left hcoef (hπ n).le
+      rw [mul_add] at h3
+      refine h3.trans ?_
+      have h5 : odds W j n
+            * (cN (W.house c) (W.r c z) (W.y c z) j g n
+                ^ (-W.σ j)
+              * (cN (W.house c) (W.r c z) (W.y c z) j (a j) n
+                - cN (W.house c) (W.r c z) (W.y c z) j g n))
+          ≤ gfun n * (W.r c z n * inn f n - f n) := by
+        show odds W j n * _ ≤ (odds W j n * W.y c z j n ^ (-W.σ j)) * _
+        convert h4 using 1
+        ring
+      exact add_le_add le_rfl h5
+    rw [hval (a j) (h.votes.pos j), hval g hgpos]
+    simp only [one_mul] at key
+    linarith
+  by_contra hpos
+  push Not at hpos
+  obtain ⟨M, hbest, hM⟩ := ((h.votes.best j g hl hgpos
+    (Sig / 2) (by linarith)).and
+    (eventually_ge_atTop (S + 1))).exists
+  obtain ⟨N, rfl⟩ : ∃ N, M = N + 1 := ⟨M - 1, by omega⟩
+  have hN : S ≤ N := by omega
+  have hsaveN := hsave N hN
+  linarith
+
+/-- **The segment sum can be positive, and can be exactly zero
+(condition witness).** Numbers only: patience `1 / 2`,
+curvature `2`, pay `1` at every date, claims `1 / 4` at date
+`1` and nothing at dates `0` and `2`, on the segment from date
+`0` to date `2`. At return `1` the interior term is `1 / 16`,
+positive; at return `2` patience times return is one, the
+equality case, and the term is zero. These are numbers meeting
+the shape of the sum in `come_back_segment_sigma_nonpos`, not
+an outcome of the core and not a `Givens` economy; headline
+non-vacuity, an outcome meeting its hypotheses, is OPEN.
+PAID: nothing. CANCELS: nothing. NOWHERE: the constants are
+assumed, which is the point of a condition witness. -/
+theorem come_back_segment_sigma_witness :
+    ∃ β σ : ℝ, ∃ y r r' a : ℕ → ℝ,
+      0 < β ∧ β < 1 ∧ 1 < σ ∧ (∀ t, y t = 1)
+      ∧ a 0 = 0 ∧ 0 < a 1 ∧ a 2 = 0
+      ∧ (∑ t ∈ Finset.Ioo 0 2, a t
+          * (β ^ t * y t ^ (-σ)
+            * (1 - β * r (t + 1) * (y t / y (t + 1)) ^ σ)))
+        = 1 / 16
+      ∧ (∑ t ∈ Finset.Ioo 0 2, a t
+          * (β ^ t * y t ^ (-σ)
+            * (1 - β * r' (t + 1) * (y t / y (t + 1)) ^ σ)))
+        = 0 := by
+  refine ⟨1 / 2, 2, fun _ => 1, fun _ => 1, fun _ => 2,
+    fun t => if t = 1 then 1 / 4 else 0,
+    by norm_num, by norm_num, by norm_num, fun _ => rfl,
+    by norm_num, by norm_num, by norm_num, ?_, ?_⟩
+  · have hIoo : Finset.Ioo 0 2 = {1} := by decide
+    rw [hIoo]
+    simp
+    norm_num
+  · have hIoo : Finset.Ioo 0 2 = {1} := by decide
+    rw [hIoo]
+    simp
+    norm_num
+
+/-- **The segment sum need not be positive at the accounts
+level (NEGATIVE, accounts-level only).** The less patient's
+numbers of `band_capital_comeback_NEGATIVE`, restated on the
+segment from date `1` to date `3`, not extracted from its
+existential: patience `25 / 32`, curvature `2`, fixed pay
+`13 / 3`, claims `1 / 3` at even dates and nothing at odd
+dates, return `81 / 128` at even dates and `2` at odd dates.
+Out at dates `1` and `3`, holding at date `2`, and the
+interior term is patience squared times `-27 / 2704`, negative,
+because at the holding date patience times the return into
+the next date is `25 / 16`, above one. So band, clearing, both
+budgets and both margins together do not force the segment
+sum of `come_back_segment_sigma_nonpos` positive, and the
+positive-sum condition cannot be dropped from any
+no-holding-inside conclusion at this level. Paths meeting the
+accounts, not an outcome of the core; a full outcome-level
+NEGATIVE, and the middle window itself, are OPEN. PAID: the
+accounts as in `band_capital_comeback_NEGATIVE`. CANCELS: the
+fixed pay in the pay ratio. NOWHERE: the cross-date link from
+capital to return and pay, as there. -/
+theorem come_back_segment_sigma_NEGATIVE_accounts :
+    ∃ β σ : ℝ, ∃ y r a : ℕ → ℝ,
+      0 < β ∧ β < 1 ∧ 1 < σ ∧ a 1 = 0 ∧ 0 < a 2 ∧ a 3 = 0
+      ∧ (∑ t ∈ Finset.Ioo 1 3, a t
+          * (β ^ t * y t ^ (-σ)
+            * (1 - β * r (t + 1) * (y t / y (t + 1)) ^ σ)))
+        = β ^ 2 * (-27 / 2704)
+      ∧ β * r 3 * (y 2 / y 3) ^ σ = 25 / 16 := by
+  have he : ∀ x : ℝ, 0 < x → x ^ (-(2 : ℝ)) = 1 / (x * x) :=
+    fun x hx => by
+      rw [show (-(2 : ℝ)) = -((2 : ℕ) : ℝ) by norm_num,
+        Real.rpow_neg hx.le, Real.rpow_natCast, pow_two, one_div]
+  refine ⟨25 / 32, 2, fun _ => 13 / 3,
+    fun t => if Even t then 81 / 128 else 2,
+    fun t => if Even t then 1 / 3 else 0,
+    by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num, by norm_num, ?_, ?_⟩
+  · have hIoo : Finset.Ioo 1 3 = {2} := by decide
+    rw [hIoo]
+    simp only [Finset.sum_singleton]
+    norm_num [he (13 / 3) (by norm_num)]
+  · norm_num
+
 end CoreWhoRunsOut
 
 #print axioms CoreWhoRunsOut.weighted_step_le
@@ -5586,3 +6201,6 @@ end CoreWhoRunsOut
 #print axioms CoreWhoRunsOut.next_le_ge_le_NEGATIVE
 #print axioms CoreWhoRunsOut.next_le_NEGATIVE_smaller_side
 #print axioms CoreWhoRunsOut.next_le_NEGATIVE_larger_side
+#print axioms CoreWhoRunsOut.come_back_segment_sigma_nonpos
+#print axioms CoreWhoRunsOut.come_back_segment_sigma_witness
+#print axioms CoreWhoRunsOut.come_back_segment_sigma_NEGATIVE_accounts
