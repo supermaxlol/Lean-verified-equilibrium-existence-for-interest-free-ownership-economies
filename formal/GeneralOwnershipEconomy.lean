@@ -113,11 +113,11 @@ theorem value_zero (p : Fin T -> G -> ℝ) : value p 0 = 0 := by
 
 theorem val_unflatten (z w : Fin T × G -> ℝ) :
     MaximumTheorem.val z w = value (unflatten z) (unflatten w) := by
-  rw [← value_eq_val, flatten_unflatten, flatten_unflatten]
+  rw [value_eq_val, flatten_unflatten, flatten_unflatten]
 
 theorem val_flatten_right (z : Fin T × G -> ℝ) (x : Fin T -> G -> ℝ) :
     MaximumTheorem.val z (flatten x) = value (unflatten z) x := by
-  rw [← value_eq_val, flatten_unflatten]
+  rw [value_eq_val, flatten_unflatten]
 
 /-- A general finite-horizon productive-ownership economy. -/
 structure Economy (G I K : Type*) [Fintype G] [Fintype I] [Fintype K] (T : ℕ) where
@@ -166,6 +166,7 @@ def toArrow : ArrowDebreu.Economy I K (Fin T × G) where
     simp only [smul_eq_mul] at hconc
     have hx2 : c ≤ E.U i (unflatten x) := hx.2
     have hy2 : c ≤ E.U i (unflatten y) := hy.2
+    show c ≤ E.U i (unflatten (a • x + b • y))
     linarith
   ω := fun i => flatten (E.ω i)
   ω_pos := fun i s => E.ω_pos i s.1 s.2
@@ -283,8 +284,11 @@ theorem general_ownership_equilibrium_exists :
       val_flatten_right pD (E.ω i)
     have e3 : ∀ k, MaximumTheorem.val pD (yD k) = q k :=
       fun k => val_unflatten pD (yD k)
-    rw [e1, e2] at h
-    refine h.trans_eq ?_
+    have h' : MaximumTheorem.val pD (xD i)
+        ≤ MaximumTheorem.val pD (flatten (E.ω i)) +
+          ∑ k, E.θ i k * MaximumTheorem.val pD (yD k) := h
+    rw [e1, e2] at h'
+    refine h'.trans_eq ?_
     congr 1
     exact Finset.sum_congr rfl fun k _ => by rw [e3 k]
   have hopt : ∀ i (x' : Fin T -> G -> ℝ), (∀ t g, 0 ≤ x' t g) ->
@@ -630,6 +634,7 @@ theorem nonconvex_technology_NEGATIVE :
         = 2 * a + b := by
       rw [value_fin_one_two]
       norm_num [ha_def, hb_def]
+      ring
     rcases hy_cases with rfl | rfl
     · -- Firm shuts: profit maximisation forces `b ≤ 2a`, so `a ≥ 1/3`.
       have hprofit := hy_max (fun _ g => if g = 0 then (-2 : ℝ) else 1)
@@ -666,18 +671,20 @@ theorem nonconvex_technology_NEGATIVE :
         linarith [hx_nonneg 0 0]
       have hx1_le : x 0 1 ≤ 2 := by
         have h := hclear 0 1
-        simpa using h
+        simp at h
+        linarith
       -- Balanced bundle `(b, b)` is affordable and strictly better.
       set x' : Fin 1 -> Fin 2 -> ℝ := fun _ _ => b with hx'_def
       have hx'_budget : value p x'
           ≤ value p (fun _ g => if g = 0 then (2 : ℝ) else 1) +
             value p (fun _ g => if g = 0 then (-2 : ℝ) else 1) := by
-        rw [value_fin_one_two, value_fin_one_two, hval_ω]
-        simp [hx'_def]
+        rw [hval_ω, value_fin_one_two, value_fin_one_two]
+        simp [hx'_def, ha_def, hb_def]
         nlinarith [hab, hb]
       have hle := hopt x' (fun t g => by simp [hx'_def, hb]) hx'_budget
       simp [hx'_def, hx0_eq] at hle
-      nlinarith [hx_nonneg 0 1, hb23]
+      have hmin : min (0 : ℝ) (x 0 1) ≤ 0 := min_le_left _ _
+      nlinarith [hx_nonneg 0 1, hb23, hmin]
 
 /-- **NEGATIVE, zero survival endowment.** Dropping positive endowment
 and inaction-only production, clearing forces consumption to zero:
