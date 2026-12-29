@@ -724,6 +724,7 @@ theorem gains_pos_any {j : I} {n : Nd} {y' : I → Nd → ℝ}
     (fun j => crraUtility (V.σ j))]
   ring
 
+omit [DecidableEq Nd] in
 /-- **Who gains from another split, log allowed (PROVED).** -/
 theorem split_gain_any {j : I} {n : Nd} {τ : ℝ}
     (hg : GainsAny V a j n (nums V (hold ψ M) z).1 (nums V (hold ψ M) z).2
@@ -1204,11 +1205,11 @@ theorem uAny_le_log {σ x : ℝ} (hσ : 1 ≤ σ) (hx : 0 < x) :
   · rw [ite_eq_right h]
     have hσ1 : 1 < σ := lt_of_le_of_ne hσ (Ne.symm h)
     unfold crraUtility
-    have he : x ^ (1 - σ) = Real.exp ((1 - σ) * Real.log x) :=
+    have he : x ^ (1 - σ) = Real.exp (Real.log x * (1 - σ)) :=
       Real.rpow_def_of_pos hx _
     rw [he]
-    have h1 : Real.exp ((1 - σ) * Real.log x)
-        ≥ 1 + (1 - σ) * Real.log x :=
+    have h1 : Real.exp (Real.log x * (1 - σ))
+        ≥ 1 + Real.log x * (1 - σ) :=
       Real.add_one_le_exp _
     rw [div_le_iff_of_neg (by linarith : (1 : ℝ) - σ < 0)]
     nlinarith [h1]
@@ -1221,7 +1222,7 @@ is at most `|log cap|` by `uAny_le_log` and the goods cap, and
 `uAny σ x ≤ log x` turns the resulting bound at `n0` into an
 exponential floor. No cap `1 / (σ - 1)` is spent, so the floor
 does not die as `σ` falls to one. -/
-theorem best_floor_ge_one_any {Nd' I' : Type*} [Fintype Nd']
+theorem best_floor_ge_one_any {Nd' I' : Type*} [Fintype Nd'] [DecidableEq Nd']
     {E : TreeEcon Nd' I'} {σ : ℝ} {r : Nd' → ℝ} {y : I' → Nd' → ℝ}
     {j : I'} {a b : Nd' → ℝ} {β low cap : ℝ}
     (hσ : 1 ≤ σ) (hπ : ∀ n, 0 < E.π j n) (hβ : β < 1)
@@ -1256,7 +1257,7 @@ theorem best_floor_ge_one_any {Nd' I' : Type*} [Fintype Nd']
       by_cases hx : cN E r y j b n ≤ 1
       · calc cN E r y j b n ^ (-σ) * (1 - cN E r y j b n)
             ≤ cN E r y j b n ^ (-σ) * 1 :=
-              mul_le_mul_of_nonneg_left (by linarith)
+              mul_le_mul_of_nonneg_left (by linarith [hcb n])
                 (Real.rpow_nonneg (hcb n).le _)
           _ ≤ low ^ (-σ) := by rw [mul_one]; exact h3
       · have h5 : (0 : ℝ) ≤ cN E r y j b n ^ (-σ) :=
@@ -1351,7 +1352,7 @@ the floor of `best_floor_ge_one_any` is at least the same
 exponential with `low ^ (-σ)` read at `1 + low ^ (-2)`,
 independent of curvature. This is the uniform floor the finite
 diagonal spends at log households perturbed from above. -/
-theorem best_floor_uniform_near_log {Nd' I' : Type*} [Fintype Nd']
+theorem best_floor_uniform_near_log {Nd' I' : Type*} [Fintype Nd'] [DecidableEq Nd']
     {E : TreeEcon Nd' I'} {σ : ℝ} {r : Nd' → ℝ} {y : I' → Nd' → ℝ}
     {j : I'} {a b : Nd' → ℝ} {β low cap : ℝ}
     (hσ1 : 1 ≤ σ) (hσ2 : σ ≤ 2) (hπ : ∀ n, 0 < E.π j n) (hβ : β < 1)
@@ -1370,7 +1371,7 @@ theorem best_floor_uniform_near_log {Nd' I' : Type*} [Fintype Nd']
   have hlowσ : low ^ (-σ) ≤ 1 + low ^ (-2 : ℝ) := by
     by_cases hl : 1 ≤ low
     · have h1 : low ^ (-σ) ≤ 1 := by
-        have h2 := Real.rpow_le_one hl (by linarith : -σ ≤ 0)
+        have h2 := Real.rpow_le_one_of_one_le_of_nonpos hl (by linarith : -σ ≤ 0)
         exact h2
       have h3 : (0 : ℝ) ≤ low ^ (-2 : ℝ) :=
         Real.rpow_nonneg hlow0.le _
@@ -1386,7 +1387,8 @@ theorem best_floor_uniform_near_log {Nd' I' : Type*} [Fintype Nd']
       linarith [Real.rpow_nonneg hlow0.le (-2 : ℝ)]
   have hden : (0 : ℝ) < (1 - β) * E.π j n0 :=
     mul_pos (sub_pos.mpr hβ) (hπ n0)
-  exact (div_le_div_right hden).mpr (by linarith [hlowσ])
+  rw [div_le_div_iff hden hden]
+  nlinarith [hlowσ, hden]
 
 section GoodsAny
 variable {V : VTree Nd I κ J} {z : Plan Nd} {a : I → Nd → ℝ}
@@ -1974,7 +1976,7 @@ theorem bandsAny_of_voteBaseAny [Nonempty I] {D : VData I κ J} {lbar : ℝ}
     with hlowMindef
   have hlowMinPos : ∀ j, 0 < lowMin j := fun j => hlowPos j (mJ j)
   have hlowMinLe : ∀ j m, lowMin j ≤ lowAble V lbar (fun _ => m0) j m :=
-    fun j m => hmJ j m (mem_univ m)
+    fun j m => (hmJ j).2 m (mem_univ m)
   set fl : I → Nd → ℝ := fun j n =>
     if D.σ j = 1 then
       Real.exp (-(1 + (lowMin j) ^ (-2 : ℝ)
@@ -2213,7 +2215,7 @@ theorem bandsAny_of_voteBaseAny [Nonempty I] {D : VData I κ J} {lbar : ℝ}
       unfold dInv
       simp only [hmIncSig]
       rfl
-    refine Tendsto.congr heq ?_
+    refine Tendsto.congr (fun q => (heq q).symm) ?_
     refine (((hmuLim j n).mul (hxNLim n j)).neg).add ?_
     refine tendsto_finsetSum _ fun k _ => ?_
     by_cases hk : V.tr.par k = some n
