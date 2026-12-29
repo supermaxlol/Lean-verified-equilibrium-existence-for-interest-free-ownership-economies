@@ -592,9 +592,13 @@ theorem held_ableA [Nonempty I] {V : VTree Nd I κ J} {lbar M ch : ℝ}
     refine ((hmu j n).mul (hx n j)).neg.add
       (tendsto_finsetSum _ fun k _ => ?_)
     by_cases hk : V.tr.par k = some n
-    · refine Tendsto.congr (fun N => if_pos hk) ?_
+    · simp only [show ∀ ε (h0 : 0 < ε) (h1 : ε ≤ 1 / 2),
+          (mix V ε h0 h1).tr = V.tr from fun _ _ _ => rfl,
+        ite_eq_left hk]
       exact ((hmu j k).mul (hmi k j)).div_const _
-    · refine Tendsto.congr (fun N => if_neg hk) ?_
+    · simp only [show ∀ ε (h0 : 0 < ε) (h1 : ε ≤ 1 / 2),
+          (mix V ε h0 h1).tr = V.tr from fun _ _ _ => rfl,
+        ite_eq_right hk]
       exact tendsto_const_nhds
   have hdec : ∀ n G, VotingPower.Decisive
         ((V.rl n).weights (xN V (hold ψ M) z a n)) (V.rl n).quota G →
@@ -850,8 +854,8 @@ prices, incomes, labour and the ballots do not see it. -/
 def sigV (V : VTree Nd I κ J) (s : I → ℝ) : VTree Nd I κ J :=
   { V with σ := s }
 
-/-- Changing curvatures keeps `VHypTA`, at any curvature but log. -/
 omit [Fintype Nd] [DecidableEq Nd] in
+/-- Changing curvatures keeps `VHypTA`, at any curvature but log. -/
 theorem hypTA_sigV {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
     (h : VHypTA V lbar M ch ψ) {s : I → ℝ}
     (hs : ∀ j, 0 < s j ∧ s j ≠ 1) :
@@ -860,9 +864,9 @@ theorem hypTA_sigV {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
     σ_pos := fun j => (hs j).1
     σ_ne_one := fun j => (hs j).2 }
 
+omit [Fintype Nd] [DecidableEq Nd] in
 /-- Above log, the parallel conditions give the old ones at the
 same tree with curvatures `s` above one. -/
-omit [Fintype Nd] [DecidableEq Nd] in
 theorem hypT_sigV {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
     (h : VHypTA V lbar M ch ψ) {s : I → ℝ} (hs : ∀ j, 1 < s j) :
     VHypT (sigV V s) lbar M ch ψ where
@@ -901,6 +905,7 @@ theorem hypT_sigV {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
   cl_demand := h.cl_demand
   floor_rent := h.floor_rent
 
+omit [DecidableEq Nd] in
 /-- **One household's problem at mixed curvature (PROVED).** When
 everybody works, household `j` has a well posed problem at its
 own curvature, on whichever side of log it sits: below log by
@@ -913,6 +918,8 @@ theorem house_data_mixed {V : VTree Nd I κ J} {lbar M ch : ℝ}
     {ψ : Nd → ℝ} (h : VHypTA V lbar M ch ψ)
     (hℓ : ∀ j, 0 < V.ℓ j) (j : I) :
     ∃ (E : TreeEcon Nd I) (δ Λ ybar : ℝ) (H : NHyp E δ Λ ybar),
+      E.tr = V.tr ∧ E.K0 = V.P.K0 ∧
+      (∀ i, E.F0 i = V.x0 i * V.P.K0) ∧ E.dep = V.P.δ ∧
       0 < ybar ∧
       (∀ i n, ybar ≤ V.lab i n * ((V.prod.ω - (1 - V.tlo) * lbar)
         * V.prod.Y (cFl V n) (kFl V ψ n))) ∧
@@ -928,7 +935,8 @@ theorem house_data_mixed {V : VTree Nd I κ J} {lbar M ch : ℝ}
       (hypTA_sigV h (s := fun _ => V.σ j)
         fun _ => ⟨h.σ_pos j, h.σ_ne_one j⟩)
       (fun _ => hσj) hℓ
-    refine ⟨_, 0, 0, ybar, H, hy0, hy, fun Rb Yb hRb hYb =>
+    refine ⟨_, 0, 0, ybar, H, rfl, rfl, fun _ => rfl, rfl, hy0, hy,
+      fun Rb Yb hRb hYb =>
       ⟨fun p hp => ⟨?_, clm_feas H hp hRb hYb j⟩,
         fun n => clm_cont H hRb hYb j n⟩⟩
     exact clm_bestN_below H (fun _ => h.σ_pos j) (fun _ => hσj)
@@ -937,7 +945,8 @@ theorem house_data_mixed {V : VTree Nd I κ J} {lbar M ch : ℝ}
       lt_of_le_of_ne (le_of_not_gt hσj) (Ne.symm (h.σ_ne_one j))
     obtain ⟨δ, Λ, ybar, hδ, hy, H⟩ := house_hyp
       (h := hypT_sigV h (s := fun _ => V.σ j) fun _ => hσj1) hℓ
-    refine ⟨_, δ, Λ, ybar, H, H.ybar_pos, hy, fun Rb Yb hRb hYb =>
+    refine ⟨_, δ, Λ, ybar, H, rfl, rfl, fun _ => rfl, rfl,
+      H.ybar_pos, hy, fun Rb Yb hRb hYb =>
       ⟨fun p hp => ⟨?_, clm_feas H hp hRb hYb j⟩,
         fun n => clm_cont H hRb hYb j n⟩⟩
     exact clm_bestN H hδ h.kap_open (fun _ => h.σ_pos j)
@@ -957,7 +966,7 @@ theorem held_exists_workers_mixed [Nonempty I]
     ∃ z a, z ∈ ZBox V (claimTop V mm M) ch ∧ VoteEq V (hold ψ M) z a ∧
       Slopes V (hold ψ M) z a := by
   classical
-  choose E δ Λ ybar H hy0 hy hdata using
+  choose E δ Λ ybar H hEtr hEK0 hEF0 hEdep hy0 hy hdata using
     fun j => house_data_mixed h hℓ j
   have hRb := RbV_nonnegA h hmm
   have hYb := YbV_nonnegA h
@@ -1009,7 +1018,11 @@ theorem held_exists_workers_mixed [Nonempty I]
     obtain ⟨j0⟩ := ‹Nonempty I›
     have hfeas : ∀ j, Feasible (atNum (E j0)
         (nums V (hold ψ M) z).1 (nums V (hold ψ M) z).2) 0 j (a z j) :=
-      fun j => ((hdata j _ _ hRb hYb).1 _ (hnum j hz)).2
+      fun j n => by
+        have h2 := ((hdata j _ _ hRb hYb).1 _ (hnum j hz)).2 n
+        refine ⟨h2.1, le_trans h2.2 ?_⟩
+        unfold capA capOf ain
+        rw [hEtr j, hEtr j0, hEF0 j, hEF0 j0, hEdep j, hEdep j0]
     have hTH := num_hyp (H j0) (hnum j0 hz) hRb hYb
     have hle : ∑ j, a z j n ≤ topM (E j0) (RbV V mm M) (YbV V M) :=
       le_trans (sum_le_sum fun j _ => by
@@ -1018,7 +1031,9 @@ theorem held_exists_workers_mixed [Nonempty I]
         exact le_trans h2 (min_le_right _ _))
         (le_trans (tot_bound hTH (zero_box (H j0) (hnum j0 hz) hRb hYb)
           hfeas n) (hTH.top n))
-    exact hle
+    refine hle.trans_eq ?_
+    unfold topM claimTop
+    rw [hEK0 j0, hEtr j0]
   have hmaps : ∀ N, ∀ z ∈ ZBox V MM ch,
       step V (hold ψ M) a N z ∈ ZBox V MM ch := by
     intro N z hz n
@@ -1325,11 +1340,11 @@ theorem mix_floor_mixed [Nonempty I] {V : VTree Nd I κ J}
       intro m _
       by_cases hmn : m = n
       · subst hmn
-        rw [if_pos rfl]
-        have hpos1 : (0 : ℝ) ≤ πw n / (V.σ j - 1) :=
-          div_nonneg (hπ n).le (by linarith)
+        rw [ite_eq_left rfl]
+        have hpos1 : (0 : ℝ) ≤ πw m / (V.σ j - 1) :=
+          div_nonneg (hπ m).le (by linarith)
         linarith
-      · rw [if_neg hmn, add_zero]
+      · rw [ite_eq_right hmn, add_zero]
         have h1 := mul_le_mul_of_nonneg_left
           (crra_le_inv hσj1 (hb.2.1 m)) (hπ m).le
         rwa [mul_div_assoc] at h1
@@ -1340,7 +1355,7 @@ theorem mix_floor_mixed [Nonempty I] {V : VTree Nd I κ J}
         (cN (frame V fun j => crraUtility (V.σ j))
           (nums (mix V ε h0 h1) (hold ψ M) z).1
           (nums (mix V ε h0 h1) (hold ψ M) z).2 j b n)),
-      Finset.sum_div]
+      ← Finset.sum_div]
     simp [add_comm]
   set L : ℝ := (L0 - (∑ m, πw m) / (V.σ j - 1)) / πw n with hL
   have hU : L ≤ crraUtility (V.σ j)
@@ -1348,6 +1363,7 @@ theorem mix_floor_mixed [Nonempty I] {V : VTree Nd I κ J}
         (nums (mix V ε h0 h1) (hold ψ M) z).1
         (nums (mix V ε h0 h1) (hold ψ M) z).2 j b n) := by
     rw [hL, div_le_iff₀ (hπ n)]
+    have hπw : πw n = (frame V fun j => crraUtility (V.σ j)).π j n := rfl
     linarith [hlowU, hbest, hupU]
   have hcn : 0 < cN (frame V fun j => crraUtility (V.σ j))
       (nums (mix V ε h0 h1) (hold ψ M) z).1
@@ -1359,8 +1375,8 @@ theorem mix_floor_mixed [Nonempty I] {V : VTree Nd I κ J}
     unfold crraUtility at hU
     rw [le_div_iff_of_neg (by linarith : (1 : ℝ) - V.σ j < 0)] at hU
     linarith
-  have hmax : (max (1 + (1 - V.σ j) * L + 1) 1)
-      ^ (1 / (1 - V.σ j)) ^ (1 - V.σ j)
+  have hmax : ((max (1 + (1 - V.σ j) * L + 1) 1)
+      ^ (1 / (1 - V.σ j))) ^ (1 - V.σ j)
       = max (1 + (1 - V.σ j) * L + 1) 1 := by
     rw [one_div, Real.rpow_inv_rpow
       (le_trans zero_le_one (le_max_right _ _))
@@ -1368,8 +1384,8 @@ theorem mix_floor_mixed [Nonempty I] {V : VTree Nd I κ J}
   have hlt : cN (frame V fun j => crraUtility (V.σ j))
         (nums (mix V ε h0 h1) (hold ψ M) z).1
         (nums (mix V ε h0 h1) (hold ψ M) z).2 j b n ^ (1 - V.σ j)
-      < (max (1 + (1 - V.σ j) * L + 1) 1)
-        ^ (1 / (1 - V.σ j)) ^ (1 - V.σ j) := by
+      < ((max (1 + (1 - V.σ j) * L + 1) 1)
+        ^ (1 / (1 - V.σ j))) ^ (1 - V.σ j) := by
     rw [hmax]
     exact lt_of_le_of_lt hR (lt_of_lt_of_le (by linarith)
       (le_max_left _ _))
@@ -1543,9 +1559,13 @@ theorem held_mixed_able [Nonempty I] {V : VTree Nd I κ J} {lbar M ch : ℝ}
     refine ((hmu j n).mul (hx n j)).neg.add
       (tendsto_finsetSum _ fun k _ => ?_)
     by_cases hk : V.tr.par k = some n
-    · refine Tendsto.congr (fun N => if_pos hk) ?_
+    · simp only [show ∀ ε (h0 : 0 < ε) (h1 : ε ≤ 1 / 2),
+          (mix V ε h0 h1).tr = V.tr from fun _ _ _ => rfl,
+        ite_eq_left hk]
       exact ((hmu j k).mul (hmi k j)).div_const _
-    · refine Tendsto.congr (fun N => if_neg hk) ?_
+    · simp only [show ∀ ε (h0 : 0 < ε) (h1 : ε ≤ 1 / 2),
+          (mix V ε h0 h1).tr = V.tr from fun _ _ _ => rfl,
+        ite_eq_right hk]
       exact tendsto_const_nhds
   have hdec : ∀ n G, VotingPower.Decisive
         ((V.rl n).weights (xN V (hold ψ M) z a n)) (V.rl n).quota G →
@@ -1627,7 +1647,7 @@ structure NodeBoundsM (V : VTree Nd I κ J) (lbar m0 M c ch : ℝ)
     (nums V plain z).2 j n ≤ YbV V M
   consumption : ∀ j, (0 < V.ℓ j → V.σ j < 1 →
       cLowA (V.σ j) (V.P.β j ^ V.tr.rank n * V.pr n) (KbA V lbar m0 c M j)
-        ≤ cons V z a j n) ∧ cons V z a j n ≤ gTop V.toVData M
+        ≤ CompleteLoopVoteTreeChain.cons V z a j n) ∧ CompleteLoopVoteTreeChain.cons V z a j n ≤ gTop V.toVData M
   claims : ∀ j, 0 ≤ a j n ∧ a j n ≤ gTop V.toVData M
 
 /-- **Every vote equilibrium in the band has these bounds at
@@ -1680,10 +1700,10 @@ theorem node_boundsM (h : VHypTA V lbar M ch ψ) (hm : 0 < m0) (hmK : m0 ≤ V.P
   rw [ek] at hK
   have hK0 : 0 < kN V plain z n := by rw [← ek]; exact kN_posA h z n
   have hclaim : ∀ j n, 0 ≤ a j n := fun j n => ((hv.best j).1 n).1
-  have hcons : ∀ j n, 0 < cons V z a j n := fun j n => (hv.best j).2.1 n
+  have hcons : ∀ j n, 0 < CompleteLoopVoteTreeChain.cons V z a j n := fun j n => (hv.best j).2.1 n
   -- all consumption and all claims carried out are at most the goods
   -- there, at every node: the cap `cons_floor_worker` spends
-  have hgoods : ∀ n, ∑ j, cons V z a j n + ∑ j, a j n ≤ gTop V.toVData M := fun n => by
+  have hgoods : ∀ n, ∑ j, CompleteLoopVoteTreeChain.cons V z a j n + ∑ j, a j n ≤ gTop V.toVData M := fun n => by
     have hK := kN_memA h z n
     rw [ek] at hK
     have hK0 : 0 < kN V plain z n := by rw [← ek]; exact kN_posA h z n
@@ -1701,12 +1721,12 @@ theorem node_boundsM (h : VHypTA V lbar M ch ψ) (hm : 0 < m0) (hmK : m0 ≤ V.P
     rw [← hv.clear n]
     unfold gTop
     linarith
-  have hScons : ∀ n, 0 ≤ ∑ j, cons V z a j n :=
+  have hScons : ∀ n, 0 ≤ ∑ j, CompleteLoopVoteTreeChain.cons V z a j n :=
     fun n => sum_nonneg fun i _ => (hcons i n).le
   have hSclaim : ∀ n, 0 ≤ ∑ j, a j n :=
     fun n => sum_nonneg fun i _ => hclaim i n
-  have hcapCons : ∀ j n, cons V z a j n ≤ gTop V.toVData M := fun j n =>
-    le_trans (single_le_sum (f := fun j => cons V z a j n)
+  have hcapCons : ∀ j n, CompleteLoopVoteTreeChain.cons V z a j n ≤ gTop V.toVData M := fun j n =>
+    le_trans (single_le_sum (f := fun j => CompleteLoopVoteTreeChain.cons V z a j n)
       (fun i _ => (hcons i n).le) (mem_univ j))
       (by linarith [hgoods n, hSclaim n])
   have hcapClaim : ∀ j n, a j n ≤ gTop V.toVData M := fun j n =>
@@ -1828,6 +1848,7 @@ section ForeverMixed
 variable {S : Type u} [Fintype S] [DecidableEq S] [Nonempty S]
   {W : VInf S I κ J} {lbar m0 M c cT ch : ℝ} {k : ℕ}
 
+omit [DecidableEq S] [Nonempty S] in
 /-- **A safe plan for every household at mixed curvature
 (PROVED).** `CompleteLoopVoteTreeCut.safe_plan` with
 `VoteBaseA` in place of `VoteBase`: with some labour it carries
@@ -1935,8 +1956,9 @@ theorem best_floor_at_node {Nd' I' : Type*} [Fintype Nd']
     (hπ : ∀ n, 0 < E.π j n) (hβ : β < 1)
     (hsum : ∑ n, E.π j n ≤ 1 / (1 - β))
     (hBest : BestN E σ r y j a) (hb : Limits E j b)
-    (hlow0 : 0 < low) (hlow : low ≤ cN E r y j b n0) (hbnn : ∀ n, 0 ≤ cN E r y j b n)
-    (hcap0 : 0 < cap) (hcap : ∀ n, cN E r y j a n ≤ cap) (n0 : Nd') :
+    (n0 : Nd') (hlow0 : 0 < low) (hlow : low ≤ cN E r y j b n0)
+    (hbnn : ∀ n, 0 ≤ cN E r y j b n)
+    (hcap0 : 0 < cap) (hcap : ∀ n, cN E r y j a n ≤ cap) :
     cLowA σ (E.π j n0) (cap ^ (1 - σ) / (2 ^ σ * (1 - β) * low))
       ≤ cN E r y j a n0 := by
   have hca : ∀ n, 0 < cN E r y j a n := hBest.2.1
@@ -2104,7 +2126,7 @@ theorem best_below_of_limit_mixed (h : InfOK W lbar k)
     have hheadA : Tendsto (fun q => dsum Mm (Fa q)) atTop (𝓝 (dsum Mm (fun n => π n * crraUtility σ (cN (houseA W cT) (W.r cT z) (W.y cT z) j (a j) n)))) := by
       unfold dsum; refine tendsto_finsetSum _ fun t _ => tendsto_finsetSum _ fun hh _ => ?_
       exact tendsto_const_nhds.mul (((continuousOn_Ici hσ1).continuousAt (Ici_mem_nhds (hpos j ⟨t, hh⟩))).tendsto.comp (hcaTend ⟨t, hh⟩))
-    refine le_of_tendsto_of_tendsto hheadB (hheadA.add tendsto_const_nhds) ?_
+    refine le_of_tendsto_of_tendsto hheadB (hheadA.add (tendsto_const_nhds (a := C * β ^ Mm / (1 - β) + ε / 2))) ?_
     have hevM : ∀ᶠ q in atTop, Mm < φ q := eventually_atTop.2 ⟨Mm + 1, fun q hq => lt_of_lt_of_le (show Mm < q by omega) (hφ.id_le q)⟩
     have hposHead : ∀ᶠ q in atTop, ∀ n : IHist S, n.1 < Mm → 0 < ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).1 n * ain (houseA W cT) j b n
           + ext (φ q) ((nums (W.cut (φ q) cT) plain (zT (φ q))).2 j) n - b n := by
@@ -2425,6 +2447,7 @@ theorem limitM_from [Nonempty I] (h : InfOK W lbar k)
     obtain ⟨e1, e2⟩ := (hnb 0 ⟨⟨0, Nat.succ_pos 0⟩, Fin.elim0⟩).claims (Classical.arbitrary I); exact e1.trans e2
   have hg0pos : 0 < gTop W.toVData M := by
     obtain ⟨j0⟩ := ‹Nonempty I›
+    haveI : Nonempty (Hist S 0) := ⟨⟨⟨0, Nat.succ_pos 0⟩, Fin.elim0⟩⟩
     have hcons := (hnb 0 ⟨⟨0, Nat.succ_pos 0⟩, Fin.elim0⟩).consumption j0
     exact ((hv 0).best j0).2.1 _ |>.trans_le hcons.2
   have hab : ∀ T j n, ext T (aT T j) n ∈ Set.Icc 0 (gTop W.toVData M) := fun T j n => by
@@ -2585,8 +2608,8 @@ theorem limitM_from [Nonempty I] (h : InfOK W lbar k)
         (weights_le (hb.reg.β_pos j) (hb.β_lt_one j)
           (hyp (φ q)).pr_pos (cut_ok h (φ q) cT).pr_sum
           (root_sum h (φ q) cT))
-        ((hv (φ q)).best j) ?_ (hl0 j n) ?_ ?_ hg0pos ?_
-        (cutN (φ q) n hq.le)
+        ((hv (φ q)).best j) ?_ (cutN (φ q) n hq.le) (hl0 j n) ?_ ?_
+        hg0pos ?_
       · exact hfloor
       · intro m
         refine ⟨(hpl j (emb (φ q) m)).1, fun hk => ?_⟩
@@ -2621,7 +2644,7 @@ theorem limitM_from [Nonempty I] (h : InfOK W lbar k)
         exact ((hnb (φ q) m).consumption j).2
     · have hσ1 : 1 < W.σ j :=
         lt_of_le_of_ne (le_of_not_gt hσj) (Ne.symm (hb.σ_ne_one j))
-      have hcatch := catch_limit (E := houseA W cT) (σ := W.σ j)
+      have hcatch := CompleteLoopTreeCatch.catch_limit (E := houseA W cT) (σ := W.σ j)
         rfl hσ1
         (fun m => mul_pos (pow_pos (hb.reg.β_pos j) _) (h.pr_pos m))
         (mul_nonneg (hb.x0_nonneg j) hb.reg.K0_pos.le)
@@ -2804,7 +2827,7 @@ theorem bestM_of_limit [Nonempty I] (h : InfOK W lbar k)
   · have hσ1 : 1 < W.σ j :=
       lt_of_le_of_ne (le_of_not_gt hσj) (Ne.symm (hb.σ_ne_one j))
     obtain ⟨Q, hQj⟩ := hQ j
-    have hcatch := catch_limit (E := houseA W cT) (σ := W.σ j)
+    have hcatch := CompleteLoopTreeCatch.catch_limit (E := houseA W cT) (σ := W.σ j)
       rfl hσ1
       (fun m => mul_pos (pow_pos (hb.reg.β_pos j) _) (h.pr_pos m))
       (mul_nonneg (hb.x0_nonneg j) hb.reg.K0_pos.le)
@@ -3011,10 +3034,10 @@ theorem witness_mixed_owner :
           * (1 - mixedOwnerYearD.P.δ) ^ (1 - mixedOwnerYearD.σ 1) < 1
       have hβ : mixedOwnerYearD.P.β 1 = 47 / 50 := by
         simp [mixedOwnerYearD, sigD,
-          CompleteLoopVoteTreeWitness.yearD, scarceP, ordP]
+          CompleteLoopVoteTreeWitness.yearD, scarceP, CompleteLoopCapitalRange.ordP]
       have hδ : mixedOwnerYearD.P.δ = 2 / 25 := by
         simp [mixedOwnerYearD, sigD,
-          CompleteLoopVoteTreeWitness.yearD, scarceP, ordP]
+          CompleteLoopVoteTreeWitness.yearD, scarceP, CompleteLoopCapitalRange.ordP]
       have hσ : mixedOwnerYearD.σ 1 = 3 / 2 := by
         simp [mixedOwnerYearD, sigD]
       rw [hβ, hδ, hσ]
@@ -3023,7 +3046,7 @@ theorem witness_mixed_owner :
         rw [show (1 - 2 / 25 : ℝ) = 23 / 25 by norm_num,
           show (1 - 3 / 2 : ℝ) = -(1 / 2) by norm_num,
           Real.rpow_neg (by norm_num : (0:ℝ) ≤ 23 / 25),
-          Real.rpow_natCast, ← Real.sqrt_eq_rpow]
+          ← Real.sqrt_eq_rpow]
         field_simp
       rw [h1, div_lt_one (Real.sqrt_pos.mpr (by norm_num))]
       rw [Real.lt_sqrt (by norm_num : (0:ℝ) ≤ 47 / 50)]
