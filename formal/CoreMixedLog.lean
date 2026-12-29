@@ -3045,7 +3045,10 @@ theorem best_log_of_limit (h : InfOK W lbar k)
     have hdiff : Tendsto (fun Mm => Qlog - dsum Mm fun n =>
           (houseA W cT).π j n * |Real.log (low j n)|)
         atTop (𝓝 0) := by
-      have h1 := tendsto_const_nhds.sub hQlogj
+      have h1 : Tendsto (fun Mm => Qlog - dsum Mm fun n =>
+            (houseA W cT).π j n * |Real.log (low j n)|)
+          atTop (𝓝 (Qlog - Qlog)) :=
+        tendsto_const_nhds.sub hQlogj
       simpa using h1
     simpa using ((hpow.const_mul
         |Real.log (gTop W.toVData M)|).add
