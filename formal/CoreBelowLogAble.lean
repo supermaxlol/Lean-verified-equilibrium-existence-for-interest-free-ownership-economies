@@ -1380,7 +1380,13 @@ theorem mix_floor_mixed [Nonempty I] {V : VTree Nd I κ J}
       ≤ 1 + (1 - V.σ j) * L := by
     unfold crraUtility at hU
     rw [le_div_iff_of_neg (by linarith : (1 : ℝ) - V.σ j < 0)] at hU
-    nlinarith [hU]
+    have hU2 : (1 - V.σ j) * L
+        ≤ cN (frame V fun j => crraUtility (V.σ j))
+            (nums (mix V ε h0 h1) (hold ψ M) z).1
+            (nums (mix V ε h0 h1) (hold ψ M) z).2 j b n
+          ^ (1 - V.σ j) - 1 := by
+      rw [mul_comm]; exact hU
+    linarith
   have hmax : ((max (1 + (1 - V.σ j) * L + 1) 1)
       ^ (1 / (1 - V.σ j))) ^ (1 - V.σ j)
       = max (1 + (1 - V.σ j) * L + 1) 1 := by
@@ -2058,6 +2064,7 @@ theorem best_floor_at_node {Nd' I' : Type*} [Fintype Nd']
     hkey3 (by positivity : (0 : ℝ) ≤ 1 / σ)
   rwa [← Real.rpow_mul hx0.le, mul_one_div_cancel hσ0.ne', Real.rpow_one] at h9
 
+omit [DecidableEq S] [Nonempty S] in
 /-- **Best plans pass to the limit below log, a household may
 not work (PROVED).** `bestA_of_limit` with everybody working
 removed: the stopped rival is mixed with a small weight `θ` of
@@ -2184,6 +2191,7 @@ theorem best_below_of_limit_mixed (h : InfOK W lbar k)
           have hmT : m.1.val ≤ T := Nat.lt_succ_iff.mp m.1.isLt; omega
         show p pp = CompleteLoopTreeInf.ext T (fun ν => p (emb T ν)) pp
         rw [ext_cut _ hple]
+        rfl
     have hlimPlT : Limits (frame (W.cut T cT)
         fun j => crraUtility ((W.cut T cT).σ j)) j
         (fun m => pl j (emb T m)) := fun m =>
@@ -2316,7 +2324,9 @@ theorem best_below_of_limit_mixed (h : InfOK W lbar k)
         have h4 := mul_le_mul_of_nonneg_left huPl hθ0.le
         have h5 : θ * (1 / ((1 - β) * (1 - σ)))
             = θ / ((1 - β) * (1 - σ)) := by ring
-        linarith [hchord, hbestT, h4, h5.le]
+        have h6 : θ * (-(1 / ((1 - β) * (1 - σ))))
+            = -(θ / ((1 - β) * (1 - σ))) := by ring
+        linarith [hchord, hbestT, h4, h5.le, h6.le]
       have h2 : uN (frame (W.cut T cT)
             fun j => crraUtility ((W.cut T cT).σ j)) σ
             (nums (W.cut T cT) plain (zT T)).1
@@ -2325,14 +2335,25 @@ theorem best_below_of_limit_mixed (h : InfOK W lbar k)
             σ (nums (W.cut T cT) plain (zT T)).1
             (nums (W.cut T cT) plain (zT T)).2 j (aT T j)
             + θ * C2 / (1 - θ) := by
-        rw [le_add_iff_sub_le, ← sub_div' _ _ (by linarith : (1:ℝ) - θ ≠ 0),
-          div_le_iff₀ (by linarith : (0:ℝ) < 1 - θ)]
+        have hθ' : (0 : ℝ) < 1 - θ := by linarith
         have h3 : θ * C2 = θ * (|crraUtility σ (gTop W.toVData M)| / (1 - β))
             + θ / ((1 - β) * (1 - σ)) := by
           rw [hC2def]; field_simp; ring
         have h4 := mul_le_mul_of_nonneg_left huA hθ0.le
-        nlinarith [h1, h4, h3.le, hθ0.le, hθ1]
-      refine h2.trans (add_le_add_left ?_ _)
+        have h6 : (uN (frame (W.cut T cT)
+              fun j => crraUtility ((W.cut T cT).σ j)) σ
+              (nums (W.cut T cT) plain (zT T)).1
+              (nums (W.cut T cT) plain (zT T)).2 j bT
+            - uN (frame (W.cut T cT)
+              fun j => crraUtility ((W.cut T cT).σ j)) σ
+              (nums (W.cut T cT) plain (zT T)).1
+              (nums (W.cut T cT) plain (zT T)).2 j (aT T j))
+            * (1 - θ) ≤ θ * C2 := by
+          nlinarith [h1, h4, h3.le, hθ0.le, hθ1]
+        have h7 := (le_div_iff₀ hθ').mpr h6
+        linarith [h7]
+      refine h2.trans ?_
+      gcongr
       rw [div_le_iff₀ (by linarith : (0:ℝ) < 1 - θ)]
       nlinarith [hθerr, hC2, hθ0.le, hθ1, hε.le]
     rw [huN bT, huN (aT T j), dsum_split (by omega : Mm ≤ T + 1), dsum_split (by omega : Mm ≤ T + 1)] at hbestT'
@@ -3026,9 +3047,7 @@ theorem witness_mixed_owner :
       σ_pos := fun j => by
         fin_cases j <;> simp [mixedOwnerYearD, sigD]
       σ_ne_one := fun j => by
-        fin_cases j <;>
-          simp only [mixedOwnerYearD, sigD, Matrix.cons_val_zero,
-            Matrix.cons_val_one, Matrix.head_cons] <;> norm_num
+        fin_cases j <;> norm_num [mixedOwnerYearD, sigD]
       ℓ_nonneg := fun j => by
         fin_cases j <;> simp [mixedOwnerYearD]
       ℓ_sum := by simp [mixedOwnerYearD, Fin.sum_univ_two]
