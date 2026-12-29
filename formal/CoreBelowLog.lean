@@ -536,11 +536,14 @@ theorem best_posA (hσ0 : 0 < σ) (hσ : σ < 1) (hπ : 0 < π n) {K : ℝ}
   exfalso
   have hcn : c n = 0 := hzero.symm
   have hd : (0 : ℝ) < 1 - σ := by linarith
+  have hε1ev : ∀ᶠ x in 𝓝[>] (0 : ℝ), x < 1 := by
+    filter_upwards [nhdsWithin_le_nhds (Iio_mem_nhds (show (0 : ℝ) < 1 by norm_num))]
+      with x hx
+    exact hx
   obtain ⟨ε, hbig, hε1, hε⟩ :=
     (((tendsto_rpow_neg_nhdsGT_zero (by linarith : -σ < 0)).eventually
       (eventually_gt_atTop ((1 - σ) * K / π n))).and
-      ((nhdsWithin_le_nhds (Iio_mem_nhds (by norm_num : (0 : ℝ) < 1))).and
-        self_mem_nhdsWithin)).exists
+      (hε1ev.and self_mem_nhdsWithin)).exists
   obtain ⟨d, hd0, hdn, hloss⟩ := hpert ε hε hε1.le
   have hgain : π n * crraUtility σ (d n) ≤ π n * crraUtility σ (c n) + K * ε := by
     have := hbest d hd0
@@ -600,12 +603,13 @@ theorem best_floorA (hσ0 : 0 < σ) (hσ : σ < 1) (hπ : 0 < π n) {K : ℝ} (h
       _ = K * c n := by rw [hAE, hBD]; ring
   have hkey : π n / (2 ^ σ * K) ≤ c n ^ σ := by
     rw [div_le_iff₀ (mul_pos h2σ hK)]
-    refine le_of_mul_le_mul_right (a := π n) (b := c n ^ σ * (2 ^ σ * K))
-      (c := 2 ^ (-σ) * c n ^ (1 - σ)) ?_
+    have hmul : π n * (2 ^ (-σ) * c n ^ (1 - σ))
+        ≤ (c n ^ σ * (2 ^ σ * K)) * (2 ^ (-σ) * c n ^ (1 - σ)) := by
+      rw [hprod]
+      exact hle
+    exact le_of_mul_le_mul_right hmul
       (mul_pos (Real.rpow_pos_of_pos two_pos (-σ))
         (Real.rpow_pos_of_pos hcn (1 - σ)))
-    rw [hprod]
-    exact hle
   unfold cLowA
   have h := Real.rpow_le_rpow
     (div_nonneg hπ.le (mul_pos h2σ hK).le) hkey (by positivity : (0 : ℝ) ≤ 1 / σ)
@@ -902,6 +906,7 @@ theorem hyp_of_baseA {V : VTree Nd I κ J} {lbar m0 M c ch : ℝ} {k : ℕ}
       · exact hmK
       · exact le_rfl
 
+omit [DecidableEq Nd] in
 /-- **The households' problem is well posed below log (PROVED)**
 when every household works and every curvature is below one: one
 least income serves every reading on the box, with flat level
@@ -909,7 +914,6 @@ zero. The `floor` field of `NHyp` is `Or.inl rfl`; no flattening
 above log, no `exists_low`, no upper bound on utility is used.
 Per-household flat levels are `flatA (V.σ j)`, value
 `-1 / (1 - V.σ j)` at zero. -/
-omit [DecidableEq Nd] in
 theorem house_hypA {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
     (h : VHypTA V lbar M ch ψ) (hσ : ∀ j, V.σ j < 1) (hℓ : ∀ j, 0 < V.ℓ j) :
     ∃ ybar : ℝ, 0 < ybar ∧
@@ -957,6 +961,7 @@ theorem house_hypA {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
       dep_nonneg := h.δ_nonneg
       dep_le := h.reg.δ_le_one }
 
+omit [DecidableEq Nd] in
 /-- **A best plan at given numbers below log (PROVED, PARTIAL).**
 At returns and incomes in the range, each household has a best
 plan in saved fractions for the flat-level utility `flatA`, and
@@ -966,7 +971,6 @@ it consumes at least zero everywhere. Composed from
 Converting consumption at least zero into the positive
 consumption `BestN` asks for is OPEN: it is `best_posA` with the
 perturbation rival paid in the tree. -/
-omit [DecidableEq Nd] in
 theorem exists_bestA_flat {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
     (h : VHypTA V lbar M ch ψ) (hσ : ∀ j, V.σ j < 1) (hℓ : ∀ j, 0 < V.ℓ j)
     {r : Nd → ℝ} {y : I → Nd → ℝ} {Rb Yb : ℝ} (hRb : 0 ≤ Rb) (hYb : 0 ≤ Yb)
