@@ -244,7 +244,7 @@ theorem limitA_from [Nonempty I] (h : InfOK W lbar k)
         atTop (𝓝 (W.y cT z j n))) ∧
       (∀ j, Limits (houseA W cT) j (a j)) ∧
       ∀ j n, 0 < cN (houseA W cT) (W.r cT z) (W.y cT z) j (a j) n := by
-  obtain ⟨hb, hℓ, hσ, h1, h2, h3, h4, h5, h6
+  obtain ⟨hb, hℓ, hσ, h1, h2, h3, h4, h5, h6,
   hV⟩ := B
   have hT := fun T => hV (Hist S T) (W.cut T cT) rfl rfl (cut_ok h T cT) (root_sum h T cT)
   have hyp := fun T => (hT T).1
@@ -261,7 +261,7 @@ theorem limitA_from [Nonempty I] (h : InfOK W lbar k)
     · exact W.keep.lo_le hb.tlo_le n
     · show (0 : ℝ) ≤ 1; norm_num
   have hg0 : 0 ≤ gTop W.toVData M := by
-    obtain ⟨e1
+    obtain ⟨e1,
   e2⟩ := (hnb 0 ⟨⟨0, Nat.succ_pos 0⟩, Fin.elim0⟩).claims
       (Classical.arbitrary I)
     exact e1.trans e2
@@ -275,7 +275,7 @@ theorem limitA_from [Nonempty I] (h : InfOK W lbar k)
         fun i : Fin 4 => Set.Icc (lo n i) (hi n i)) :=
     (isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_Icc).prod
       (isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_Icc)
-  obtain ⟨⟨a, z⟩, ⟨-, hzbox⟩, φ, hφ
+  obtain ⟨⟨a, z⟩, ⟨-, hzbox⟩, φ, hφ,
   hl⟩ := hK.tendsto_subseq (x := fun T =>
       ((fun j => ext T (aT T j)),
         fun n i => clampR (lo n i) (hi n i) (ext T (fun m => zT T m i) n)))
@@ -303,7 +303,7 @@ theorem limitA_from [Nonempty I] (h : InfOK W lbar k)
     intro T m hm i
     fin_cases i
     · exact hbd T m (inner_cut hm)
-    · obtain ⟨MM
+    · obtain ⟨MM,
   hbox⟩ := in_boxA (hyp T) ((voteEq_hold_iff (hbd T)).1.mpr (hv T))
       exact (hbox m).2.1
     · exact (hv T).split_mem m
@@ -329,7 +329,7 @@ theorem limitA_from [Nonempty I] (h : InfOK W lbar k)
   have hzw : Tendsto zc atTop (𝓝[ZBox (W.full cT) M ch] z) :=
     tendsto_nhdsWithin_iff.2 ⟨hzct, Eventually.of_forall hzcB⟩
   have hnums := ((nums_contA (MM := M) hfull).continuousWithinAt hzB).tendsto.comp hzw
-  obtain ⟨hnp
+  obtain ⟨hnp,
   hcp⟩ := nums_hold_plain (V := W.full cT) (ψ := fun _ => m0) (M := M)
     (z := z) fun n _ => hband n
   have hrTend : ∀ n, Tendsto
@@ -616,9 +616,14 @@ theorem bestA_of_limit (h : InfOK W lbar k) (hb : VoteBaseA W.toVData lbar)
             (nums (W.cut T cT) plain (zT T)).1
             (nums (W.cut T cT) plain (zT T)).2 j bT m))) = dsum Mm (Fb q) :=
       dsum_congr fun n hn => by
-        rw [ext_cut _ (hn.le.trans hq.le), hconsB, ain_stop rfl hn.le,
+        have hemb : emb T (cutN T n (hn.le.trans hq.le)) = n := rfl
+        rw [ext_cut _ (hn.le.trans hq.le), hconsB, hemb, ain_stop rfl hn.le,
           show stopAt Mm b n = b n from ite_eq_left hn,
-          ← ext_cut _ (hn.le.trans hq.le), ← ext_cut _ (hn.le.trans hq.le)]
+          show (frame (W.cut T cT)
+              fun j => crraUtility ((W.cut T cT).σ j)).π j
+              (cutN T n (hn.le.trans hq.le)) = π n from rfl,
+          ← ext_cut (nums (W.cut T cT) plain (zT T)).1 (hn.le.trans hq.le),
+          ← ext_cut ((nums (W.cut T cT) plain (zT T)).2 j) (hn.le.trans hq.le)]
         simp only [hFb]
     have hheadAeq : dsum Mm (ext T (fun m =>
           (frame (W.cut T cT) fun j => crraUtility ((W.cut T cT).σ j)).π j m
@@ -638,8 +643,10 @@ theorem bestA_of_limit (h : InfOK W lbar k) (hb : VoteBaseA W.toVData lbar)
           j (aT T j) (cutN T n (hn.le.trans hq.le))) = Fa q n
         unfold cN
         simp only [hFa]
-        rw [← hain, ← ext_cut _ (hn.le.trans hq.le),
-          ← ext_cut _ (hn.le.trans hq.le), ← ext_cut _ (hn.le.trans hq.le)]
+        rw [← hain,
+          ← ext_cut (nums (W.cut T cT) plain (zT T)).1 (hn.le.trans hq.le),
+          ← ext_cut ((nums (W.cut T cT) plain (zT T)).2 j) (hn.le.trans hq.le),
+          ← ext_cut (aT T j) (hn.le.trans hq.le)]
     have htailW : dIco Mm (T + 1) π ≤ β ^ Mm / (1 - β) :=
       tail_weight_le h hβ0 hβ1 Mm (T + 1)
     have htailB : -(1 / (1 - σ)) * (β ^ Mm / (1 - β))
@@ -813,7 +820,7 @@ theorem slopesA_of_limit {zT : ∀ T, Plan (Hist S T)} {aT : ∀ T, I → Hist S
   have hxNρ : ∀ m j, Tendsto (fun q => xN (W.full cT) ρ (zc q) (ac q) m j)
       atTop (𝓝 (xN (W.full cT) ρ z a m j)) := fun m j =>
     (hain _ j m).div (hkN m) (hKp m).ne'
-  obtain ⟨ex, emu, eds
+  obtain ⟨ex, emu, eds,
   edi⟩ := marg_hold_plain (W := W) (c := cT) (a := a) hband
   have hxN : ∀ m j, Tendsto (fun q => xN (W.full cT) plain (zc q) (ac q) m j)
       atTop (𝓝 (xN (W.full cT) plain z a m j)) := fun m j => by
@@ -907,7 +914,7 @@ theorem slopesA_of_limit {zT : ∀ T, Plan (Hist S T)} {aT : ∀ T, I → Hist S
       (eventually_all_finset G).2 fun i hi =>
         (hdS n i).eventually (lt_mem_nhds (hp i hi))] with q hq hd hgain
     have hq' : n.1 < φ q := by omega
-    obtain ⟨e1
+    obtain ⟨e1,
   e2⟩ := hcut n q hq'
     refine Eq.trans (hhere q (cutN (φ q) n hq'.le) hq' 2) ?_
     rw [e1] at hd
@@ -917,7 +924,7 @@ theorem slopesA_of_limit {zT : ∀ T, Plan (Hist S T)} {aT : ∀ T, I → Hist S
       (eventually_all_finset G).2 fun i hi =>
         (hdS n i).eventually (gt_mem_nhds (hp i hi))] with q hq hd hgain
     have hq' : n.1 < φ q := by omega
-    obtain ⟨e1
+    obtain ⟨e1,
   e2⟩ := hcut n q hq'
     refine Eq.trans (hhere q (cutN (φ q) n hq'.le) hq' 2) ?_
     rw [e1] at hd
@@ -1052,7 +1059,7 @@ theorem below_log_in_band [Nonempty I] (b : VoteBaseA D lbar)
   subst hW
   obtain ⟨zT, aT, φ, z, a, hφ, hT, hzext, ha, hband, hcapband, hzB, hfull,
     hmem, hlohi, hzbox, hclear, hbuild, hsplit, hshare, hrTend, hyTend,
-    hlim
+    hlim,
   hpos⟩ := limitA_from h B
   have hyl : ∀ j, 0 < W.lq * yLow W.toVData lbar m0 c j := fun j =>
     mul_pos W.keep.lq_pos (B.2.2.2.2.2.2.2.2.1 j)
@@ -1095,7 +1102,7 @@ theorem loop_below_log [DecidableEq St] [Nonempty St] [Nonempty I]
       0 < m0 ∧ 0 < cT ∧ CompleteA e x0 f P D u cT z a ∧
       (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧ ∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch := by
   obtain ⟨m0, M, cT, ch, hm0, hcT, H⟩ := below_log_in_band b hℓ hσ k
-  obtain ⟨z, a, hv, hband, hcap
+  obtain ⟨z, a, hv, hband, hcap,
   hbase⟩ := H St (onTree e x0 f P D u) rfl
     (onTree_ok hu hP hP1 hlev hrow)
   set V' := voteOn (itree St) ihl e x0 f P (sigD D fun _ => 2) u fun _ => cT
@@ -1115,12 +1122,12 @@ theorem loop_below_log [DecidableEq St] [Nonempty St] [Nonempty I]
     ⟨hv.limits, hv.pos, hv.clear, hv.build, hv.split_mem, hv.share_mem⟩
   have hn := node_links hb2 (fun n => mul_nonneg (Nat.cast_nonneg _) hu) hlev
     hkept hK hC fun n _ => hbase n
-  obtain ⟨hch
+  obtain ⟨hch,
   hsp⟩ := node_chain (D := D) (cl := fun _ => cT)
     (infinite_follows hP) hx0
     ⟨hv.limits, hv.pos, hv.clear, hv.build, hv.split_mem, hv.share_mem⟩
     fun n => by
-      obtain ⟨e1, e2, e3, e4, e5, e6, e7, e8, e9, e10
+      obtain ⟨e1, e2, e3, e4, e5, e6, e7, e8, e9, e10,
   e11⟩ := hn n
       exact ⟨e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11⟩
   exact ⟨m0, M, cT, ch, z, a, hm0, hcT, ⟨hv, hch, hsp⟩, hband, hcap⟩
