@@ -634,7 +634,6 @@ theorem min_price_bill {π : Partner} (hq : 0 < π.q) :
   constructor
   · exact (supplyEq_iff_price (π := { π with p := π.k + π.alt / π.q }) hq).mpr le_rfl
   · field_simp
-    ring
 
 /-- If the outside option strictly beats the supply margin, cutoff is the
 unique best response: supply is not an equilibrium action. -/
@@ -652,8 +651,9 @@ theorem supplied_input_account (c : Cutoff) (π : Partner) (L : ℕ) :
     L * need c =
       L * c.sbar + L * π.q + (c.H0 - stockAt (supplied c π) L) := by
   have hstock : stockAt (supplied c π) L = c.H0 - L * (drainH c - π.q) := by
-    unfold stockAt
+    show (supplied c π).H0 - L * drainH (supplied c π) = _
     rw [(supplied_drains c π).1]
+    rfl
   rw [hstock]
   unfold drainH
   ring
@@ -668,8 +668,9 @@ theorem supplied_fx_account (c : Cutoff) (π : Partner) (L : ℕ) :
       L * c.xbar + (c.R0 - reserveAt (supplied c π) L) := by
   have hres : reserveAt (supplied c π) L =
       c.R0 - L * (drainR c + π.p * π.q) := by
-    unfold reserveAt
+    show (supplied c π).R0 - L * drainR (supplied c π) = _
     rw [(supplied_drains c π).2]
+    rfl
   rw [hres]
   unfold drainR
   ring
@@ -703,7 +704,7 @@ theorem extViable_iff {c : Cutoff} {π : Partner}
     ExtViable c π ↔
       SupplyEq π ∧ drainH c ≤ π.q ∧ drainR c + π.p * π.q ≤ 0 := by
   unfold ExtViable
-  rw [indefinite_iff hH hR]
+  rw [indefinite_iff (c := supplied c π) hH hR]
   obtain ⟨hH', hR'⟩ := supplied_drains c π
   rw [hH', hR']
   constructor
@@ -717,7 +718,7 @@ theorem supplied_cover_iff {c : Cutoff} {π : Partner}
     (hH : 0 ≤ c.H0) (hR : 0 ≤ c.R0) (L : ℕ) :
     survives (supplied c π) L ↔
       L * (drainH c - π.q) ≤ c.H0 ∧ L * (drainR c + π.p * π.q) ≤ c.R0 := by
-  rw [cover_iff hH hR]
+  rw [cover_iff (c := supplied c π) hH hR]
   obtain ⟨hH', hR'⟩ := supplied_drains c π
   rw [hH', hR']
 
@@ -735,7 +736,7 @@ theorem deterrence_window_indefinite {c : Cutoff} {π : Partner}
     (∃ p, 0 ≤ p ∧ ExtViable c { π with p := p }) ↔
       π.k * π.q + π.alt + drainR c ≤ 0 := by
   constructor
-  · rintro ⟨p, -, hEq, -⟩
+  · rintro ⟨p, -, hEq⟩
     rw [extViable_iff hH hR] at hEq
     obtain ⟨hsup, -, hres⟩ := hEq
     unfold SupplyEq cutoffPayoff supplyPayoff at hsup
@@ -793,11 +794,13 @@ theorem deterrence_finite_iff {c : Cutoff} {π : Partner} {M κ0 Dx r : ℝ}
           (supplied_drains c { π with p := π.k + π.alt / π.q }).2]
         dsimp only []
         rw [hbill]
+        show c.R0 - L * (drainR c + p * π.q) ≤
+          c.R0 - L * (drainR c + (π.k * π.q + π.alt))
         have hmul : (L : ℝ) * (π.k * π.q + π.alt) ≤ L * (p * π.q) :=
           mul_le_mul_of_nonneg_left hbillge hLr.le
         linarith
-      linarith
-    have h := (cover_and_no_default_iff hH hR hr hdRp hdenp).mp
+      linarith [hden, hres]
+    have h := (cover_and_no_default_iff (c := supplied c { π with p := p }) hH hR hr hdRp hdenp).mp
       ⟨hsurv, hnodef⟩
     obtain ⟨h1, -, h3⟩ := h
     rw [(supplied_drains c { π with p := p }).1] at h1
@@ -815,7 +818,7 @@ theorem deterrence_finite_iff {c : Cutoff} {π : Partner} {M κ0 Dx r : ℝ}
       dsimp only []
       rw [hbill]
       exact hdRmin
-    have h := (cover_and_no_default_iff hH hR hr hdR hden).mpr
+    have h := (cover_and_no_default_iff (c := supplied c { π with p := π.k + π.alt / π.q }) hH hR hr hdR hden).mpr
     apply h
     rw [(supplied_drains c { π with p := π.k + π.alt / π.q }).1,
       (supplied_drains c { π with p := π.k + π.alt / π.q }).2]
@@ -842,7 +845,7 @@ theorem cutoff_eq_finite_exit {c : Cutoff} {π : Partner}
 /-- Partner for the witness economy: supplies the whole stockpile drain,
 `q = 6`, at unit cost `k = 1/4`, outside option `alt = 3/2` a date. The
 minimum deterring price is `1/4 + (3/2)/6 = 1/2`, bill `3` a date. -/
-def partnerW : Partner := ⟨6, 1 / 2, 1 / 4, 3 / 2⟩
+noncomputable def partnerW : Partner := ⟨6, 1 / 2, 1 / 4, 3 / 2⟩
 
 /-- At the minimum price the partner is exactly indifferent and supplies:
 margin `(1/2 - 1/4) * 6 = 3/2` equals the outside option. -/
@@ -907,7 +910,7 @@ theorem witness25_deterrence_defaults_NEGATIVE :
 
 /-- A partner whose outside option beats the margin: `alt = 4` against margin
 `3/2` at price `1/2`. Cutoff is the unique best response. -/
-def partnerC : Partner := ⟨6, 1 / 2, 1 / 4, 4⟩
+noncomputable def partnerC : Partner := ⟨6, 1 / 2, 1 / 4, 4⟩
 
 /-- **NEGATIVE.** Dropping the participation bound flips the equilibrium to
 cutoff, and then viability exits even though no foreign-currency default
