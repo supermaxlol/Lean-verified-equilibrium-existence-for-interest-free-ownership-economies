@@ -2961,6 +2961,7 @@ theorem best_below_any (h : InfOK W lbar k)
   rw [hval b hbpos N, hval (a j) (hpos j) N]
   linarith [key N, hN.le]
 
+omit [DecidableEq S] [Nonempty S] in
 /-- **Best plans pass to the limit at log (PROVED).** The third
 branch beside `best_below_any` and `catch_limit`. On a cut the
 stopped rival is mixed with a small weight `θ` of the safe
