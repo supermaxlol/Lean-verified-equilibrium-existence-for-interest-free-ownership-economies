@@ -389,8 +389,10 @@ theorem loses_two_date {β σ c g D D2 : ℝ} {T : ℕ} (hσ : 0 < σ) (hσ1 : �
     rw [hrest, account hβ.ne', sum_range_succ', pow_zero, one_mul]
   rw [k0] at k1
   have hgeom : ∑ u ∈ range (N + 1), β ^ u ≤ 1 / (1 - β) := by
-    rw [geom_sum_eq hβ1.ne, show (β ^ (N + 1) - 1) / (β - 1) = (1 - β ^ (N + 1)) / (1 - β) by
-      rw [div_eq_div_iff (sub_ne_zero.2 hβ1.ne) (sub_ne_zero.2 (ne_of_gt h1β))]; ring, div_le_div_right h1β]
+    have hb1 : β - 1 ≠ 0 := sub_ne_zero.2 hβ1.ne
+    have hb2 : (1 : ℝ) - β ≠ 0 := ne_of_gt h1β
+    rw [geom_sum_eq hβ1.ne, show (β ^ (N + 1) - 1) / (β - 1) = (1 - β ^ (N + 1)) / (1 - β) by field_simp; ring,
+      div_le_iff₀ h1β, one_div, inv_mul_cancel₀ hb2]
     linarith [pow_pos hβ (N + 1)]
   have hite : ∑ t ∈ range N, (if T ≤ t + 1 then β ^ (t + 1) else 0) ≤ β ^ T / (1 - β) := by
     rw [← sum_filter]
@@ -432,7 +434,7 @@ theorem loses_two_date {β σ c g D D2 : ℝ} {T : ℕ} (hσ : 0 < σ) (hσ1 : �
       rwa [mul_one_div] at this
     have g4 : D2 * ∑ t ∈ range N, (if T ≤ t + 1 then β ^ (t + 1) else 0) ≤ D2 * β ^ T / (1 - β) := by
       have := mul_le_mul_of_nonneg_left hite hD2
-      rwa [mul_div_assoc] at this
+      rwa [← mul_div_assoc] at this
     have e1 : (D * β + D2 * β ^ T) / (1 - β) = D * β / (1 - β) + D2 * β ^ T / (1 - β) := by rw [add_div]
     linarith
   have k4 := mul_nonneg (pow_pos hβ N).le (hA (N + 1))
@@ -904,6 +906,7 @@ theorem Steady.seq_path [W.Plain] (S : Steady W lbar k lam Kb e) (hc : c ≤ cap
     have h1 := CoreOneWhenUnlike.all_ret (hl (at' t))
     rw [(flat (at' t)).1, (flat (at' t)).2, hY, hs t, S.levy] at h1
     refine mul_right_cancel₀ (hK _).ne' (h1.trans ?_)
+    have := (hK (at' t)).ne'
     unfold retAt; field_simp; ring
   have hy : ∀ j t, W.y c z j (at' t) = W.ℓ j * payAt W lam (τseq t) (kN (W.full c) plain z (at' t)) := fun j t => by
     rw [VInf.Plain.y]
@@ -992,7 +995,7 @@ theorem rest_or_two_date [W.Plain] (S : Steady W lbar k lam Kb e) {τ τ' D D2 :
     rw [hA, r0, y0, kst, eR]; ring
   have hA0 : ain ((other W r lo hi).house c') j (a j) (at' 0) = W.x0 j * W.P.K0 := ain_zero j (a j)
   have hKz : kN ((other W r lo hi).full c') plain z (at' 0) = W.P.K0 := rfl
-  have hseq0 : (if 0 < T then τ' else τ) = τ' := if_pos hT
+  have hseq0 : (if 0 < T then τ' else τ) = τ' := ite_eq_left hT
   have key := loses_two_date (T := T) (σ := W.σ j) (g := (τ - τ') * lam * W.prod.top W.P.K0 * (W.ℓ j - W.x0 j)) (D := D) (D2 := D2)
     (by linarith [S.base.σ_gt_one j]) (S.base.σ_gt_one j).ne' hβ (S.base.β_lt_one j) (l := W.ℓ j) (w0 := payAt W lam τ W.P.K0)
     (R := fun t => retAt W lam (if t < T then τ' else τ) (kN ((other W r lo hi).full c') plain z (at' t)))
@@ -1010,14 +1013,14 @@ theorem rest_or_two_date [W.Plain] (S : Steady W lbar k lam Kb e) {τ τ' D D2 :
         (div_mul_cancel₀ _ hK.ne').symm
       by_cases ht : T ≤ t + 1
       · have g1 := hd_post t ht
-        have hseq : (if t + 1 < T then τ' else τ) = τ := if_neg (by omega)
+        have hseq : (if t + 1 < T then τ' else τ) = τ := ite_eq_right (by omega)
         show W.ℓ j * (payAt W lam (if t + 1 < T then τ' else τ) _ - _) + ain ((other W r lo hi).house c') j (a j) (at' (t + 1)) * (retAt W lam (if t + 1 < T then τ' else τ) _ - _) ≤ D + (if T ≤ t + 1 then D2 else 0)
-        rw [hseq, if_pos ht, g2, ← eR]
+        rw [hseq, ite_eq_left ht, g2, ← eR]
         exact (S.date_le hτ hK0 hK (div_nonneg (hnonneg j (t + 1)) hK.le)).trans g1
       · have g1 := hd_pre t (by omega)
-        have hseq : (if t + 1 < T then τ' else τ) = τ' := if_pos (by omega)
+        have hseq : (if t + 1 < T then τ' else τ) = τ' := ite_eq_left (by omega)
         show W.ℓ j * (payAt W lam (if t + 1 < T then τ' else τ) _ - _) + ain ((other W r lo hi).house c') j (a j) (at' (t + 1)) * (retAt W lam (if t + 1 < T then τ' else τ) _ - _) ≤ D + (if T ≤ t + 1 then D2 else 0)
-        rw [hseq, if_neg ht, add_zero, g2, ← eR]
+        rw [hseq, ite_eq_right ht, add_zero, g2, ← eR]
         exact (S.date_le hτ' hK0 hK (div_nonneg (hnonneg j (t + 1)) hK.le)).trans g1) hD hD2 hgD
   obtain ⟨η, u1, u2⟩ := key
   refine ⟨η, u1, u2.mono fun N hN => ?_⟩
