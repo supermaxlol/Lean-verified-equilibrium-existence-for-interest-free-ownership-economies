@@ -124,7 +124,8 @@ theorem limitA_from [Nonempty I] (h : InfOK W lbar k) (B : BandsA.{u} W.toVData 
     · exact hmM
     · exact hcch
     · exact W.keep.lo_le hb.tlo_le n
-    · show (0 : ℝ) ≤ 1; norm_num; have hg0 : 0 ≤ gTop W.toVData M := by
+    · show (0 : ℝ) ≤ 1; norm_num
+  have hg0 : 0 ≤ gTop W.toVData M := by
     obtain ⟨e1, e2⟩ := (hnb 0 ⟨⟨0, Nat.succ_pos 0⟩, Fin.elim0⟩).claims (Classical.arbitrary I); exact e1.trans e2
   have hab : ∀ T j n, ext T (aT T j) n ∈ Set.Icc 0 (gTop W.toVData M) := fun T j n => by
     unfold CompleteLoopTreeInf.ext; split_ifs
@@ -527,7 +528,7 @@ theorem voteEqA_of_slopes (hb : VoteBaseA W.toVData lbar) (h : InfOK W lbar k)
     exact ain_nonneg (E := houseA W cT) rfl (hF j) (fun m => (hlim j m).1) n
   have hvw : ∀ n, vw (U.full cT) plain z a n = xN (W.full cT) plain z a n := fun n => funext fun j => max_eq_right (hx0 n j)
   have hgain := fun {i n y' N0} => gain_posA (W := W) (c := cT) (z := z) (a := a) (y' := y') (N0 := N0) (n := n) hb.σ_pos hπ h.open_or (hlim i) (hpos i) (hbest i)
-  have hl0 : LoanOK (U.full cT) lbar M m0 4 (fun _ => m0) (fun _ _ => 0) := { nonneg := fun _ _ => le_rfl
+  have hl0 : LoanOK (U.full cT) lbar M m0 4 (fun _ => m0) (fun _ _ => 0) := { nonneg := fun _ _ => le_rfl,
       carry := fun j n => by
         have hbef : bef (U.full cT).tr (fun (_ : I) (_ : IHist S) => (0 : ℝ)) j n = 0 := by unfold bef; split <;> rfl
         rw [hbef, mul_zero, mul_zero]
