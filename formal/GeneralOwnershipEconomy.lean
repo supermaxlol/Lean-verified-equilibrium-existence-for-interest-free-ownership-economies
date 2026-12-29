@@ -5,6 +5,8 @@ Authors: Shehzad Ahmed
 -/
 import ArrowDebreuGeneral
 
+set_option linter.unusedSectionVars false
+
 /-!
 # General productive-ownership economy, finite horizon (Module 1)
 
@@ -109,6 +111,14 @@ theorem value_eq_val (p x : Fin T -> G -> ℝ) :
 theorem value_zero (p : Fin T -> G -> ℝ) : value p 0 = 0 := by
   simp [value]
 
+theorem val_unflatten (z w : Fin T × G -> ℝ) :
+    MaximumTheorem.val z w = value (unflatten z) (unflatten w) := by
+  rw [← value_eq_val, flatten_unflatten, flatten_unflatten]
+
+theorem val_flatten_right (z : Fin T × G -> ℝ) (x : Fin T -> G -> ℝ) :
+    MaximumTheorem.val z (flatten x) = value (unflatten z) x := by
+  rw [← value_eq_val, flatten_unflatten]
+
 /-- A general finite-horizon productive-ownership economy. -/
 structure Economy (G I K : Type*) [Fintype G] [Fintype I] [Fintype K] (T : ℕ) where
   U : I -> (Fin T -> G -> ℝ) -> ℝ
@@ -154,7 +164,9 @@ def toArrow : ArrowDebreu.Economy I K (Fin T × G) where
     rw [← unflatten_smul, ← unflatten_smul, ← unflatten_add] at hconc
     have hc : c = a * c + b * c := by rw [← add_mul, hab, one_mul]
     simp only [smul_eq_mul] at hconc
-    linarith [hx.2, hy.2]
+    have hx2 : c ≤ E.U i (unflatten x) := hx.2
+    have hy2 : c ≤ E.U i (unflatten y) := hy.2
+    linarith
   ω := fun i => flatten (E.ω i)
   ω_pos := fun i s => E.ω_pos i s.1 s.2
   θ := E.θ
@@ -192,7 +204,7 @@ theorem toArrow_hns :
     ∀ (i : I) (x : Fin T × G -> ℝ), (∀ s, 0 ≤ x s) ->
       ∃ x' : Fin T × G -> ℝ, (∀ s, 0 ≤ x' s) ∧ E.toArrow.U i x < E.toArrow.U i x' := by
   intro i x hx
-  refine ⟨x + fun _ => 1, fun s => by simp [hx s], ?_⟩
+  refine ⟨x + fun _ => 1, fun s => by simp only [Pi.add_apply]; linarith [hx s], ?_⟩
   apply E.U_mono i
   · intro t g
     simp [unflatten]
@@ -248,11 +260,8 @@ theorem general_ownership_equilibrium_exists :
   have hy_max : ∀ k, ∀ y' ∈ E.Y k, value p y' ≤ value p (y k) := by
     intro k y' hy'
     have h := (hy k).2 (flatten y') ⟨y', hy', rfl⟩
-    rw [← value_eq_val, ← value_eq_val] at h
-    have hpflat : flatten p = pD := flatten_unflatten pD
-    have hyflat : flatten (y k) = yD k := flatten_unflatten (yD k)
-    rw [hpflat] at h
-    rwa [hyflat] at h
+    rw [val_flatten_right, val_unflatten] at h
+    exact h
   -- Claim prices and dividends.
   set q : K -> ℝ := fun k => value p (y k) with hq_def
   have hq_nonneg : ∀ k, 0 ≤ q k := by
@@ -269,14 +278,11 @@ theorem general_ownership_equilibrium_exists :
   have hbudget_le : ∀ i, value p (x i) ≤ value p (E.ω i) + ∑ k, d i k := by
     intro i
     have h := (hx i).1.2
-    have e1 : MaximumTheorem.val pD (xD i) = value p (x i) := by
-      rw [← value_eq_val, flatten_unflatten, flatten_unflatten]
-    have e2 : MaximumTheorem.val pD (flatten (E.ω i)) = value p (E.ω i) := by
-      rw [← value_eq_val, flatten_unflatten]
-    have e3 : ∀ k, MaximumTheorem.val pD (yD k) = q k := by
-      intro k
-      show MaximumTheorem.val pD (yD k) = value p (y k)
-      rw [← value_eq_val, flatten_unflatten, flatten_unflatten]
+    have e1 : MaximumTheorem.val pD (xD i) = value p (x i) := val_unflatten pD (xD i)
+    have e2 : MaximumTheorem.val pD (flatten (E.ω i)) = value p (E.ω i) :=
+      val_flatten_right pD (E.ω i)
+    have e3 : ∀ k, MaximumTheorem.val pD (yD k) = q k :=
+      fun k => val_unflatten pD (yD k)
     rw [e1, e2] at h
     refine h.trans_eq ?_
     congr 1
@@ -288,14 +294,12 @@ theorem general_ownership_equilibrium_exists :
         (MaximumTheorem.val pD (flatten (E.ω i)) +
           ∑ k, E.θ i k * MaximumTheorem.val pD (yD k)) := by
       refine ⟨fun s => hx'0 s.1 s.2, ?_⟩
-      have e1 : MaximumTheorem.val pD (flatten x') = value p x' := by
-        rw [← value_eq_val, flatten_unflatten]
-      have e2 : MaximumTheorem.val pD (flatten (E.ω i)) = value p (E.ω i) := by
-        rw [← value_eq_val, flatten_unflatten]
-      have e3 : ∀ k, MaximumTheorem.val pD (yD k) = q k := by
-        intro k
-        show MaximumTheorem.val pD (yD k) = value p (y k)
-        rw [← value_eq_val, flatten_unflatten, flatten_unflatten]
+      have e1 : MaximumTheorem.val pD (flatten x') = value p x' :=
+        val_flatten_right pD x'
+      have e2 : MaximumTheorem.val pD (flatten (E.ω i)) = value p (E.ω i) :=
+        val_flatten_right pD (E.ω i)
+      have e3 : ∀ k, MaximumTheorem.val pD (yD k) = q k :=
+        fun k => val_unflatten pD (yD k)
       rw [e1, e2]
       refine hx'budget.trans_eq ?_
       congr 1
@@ -315,12 +319,14 @@ theorem general_ownership_equilibrium_exists :
     have hεpos : 0 < ε := by linarith
     set x' : Fin T -> G -> ℝ := fun t g => x i t g + ε with hx'
     have hval' : value p x' = value p (x i) + ε := by
+      have step : ∀ t, (∑ g, p t g * x' t g)
+          = (∑ g, p t g * x i t g) + ε * ∑ g, p t g := by
+        intro t
+        rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun g _ => by simp [hx']; ring
       unfold value
-      rw [Finset.sum_congr rfl (g := fun t => ∑ g, p t g * x i t g + ε * ∑ g, p t g)
-        (fun t _ => by
-          rw [Finset.mul_sum]
-          exact Finset.sum_congr rfl fun g _ => by ring)]
-      rw [Finset.sum_add_distrib, ← Finset.mul_sum, hp_sum, mul_one]
+      rw [Finset.sum_congr rfl (fun t _ => step t), Finset.sum_add_distrib,
+        ← Finset.mul_sum, hp_sum, mul_one]
     have hle : E.U i x' ≤ E.U i (x i) :=
       hopt i x' (fun t g => add_nonneg (hx_nonneg i t g) hεpos.le) (by
         rw [hval']
@@ -379,12 +385,7 @@ def kinkU (w : Fin T -> G -> ℝ) (x : Fin T -> G -> ℝ) : ℝ :=
 
 theorem kinkU_continuous (w : Fin T -> G -> ℝ) : Continuous (kinkU w) := by
   unfold kinkU
-  apply continuous_finsetSum
-  intro t _
-  apply continuous_finsetSum
-  intro g _
-  exact (((continuous_apply g).comp (continuous_apply t)).min continuous_const).add
-    (continuous_const.mul ((continuous_apply g).comp (continuous_apply t)))
+  continuity
 
 theorem kinkU_concave (w : Fin T -> G -> ℝ) :
     ConcaveOn ℝ Set.univ (kinkU w) := by
@@ -628,14 +629,14 @@ theorem nonconvex_technology_NEGATIVE :
     have hval_ω : value p (fun _ g => if g = 0 then (2 : ℝ) else 1)
         = 2 * a + b := by
       rw [value_fin_one_two]
-      norm_num
+      norm_num [ha_def, hb_def]
     rcases hy_cases with rfl | rfl
     · -- Firm shuts: profit maximisation forces `b ≤ 2a`, so `a ≥ 1/3`.
       have hprofit := hy_max (fun _ g => if g = 0 then (-2 : ℝ) else 1)
         (Or.inr rfl)
       rw [value_fin_one_two, value_zero] at hprofit
       norm_num at hprofit
-      have ha13 : 1 / 3 ≤ a := by linarith
+      have ha13 : 1 / 3 ≤ a := by linarith [ha_def, hb_def]
       have hx0_le : x 0 0 ≤ 2 := by
         have h := hclear 0 0
         simpa using h
@@ -656,9 +657,9 @@ theorem nonconvex_technology_NEGATIVE :
     · -- Firm runs: profit maximisation forces `2a ≤ b`, so `b ≥ 2/3`,
       -- and clearing leaves no good zero.
       have hprofit := hy_max 0 (Or.inl rfl)
-      rw [value_fin_one_two, value_zero] at hprofit
+      rw [value_zero, value_fin_one_two] at hprofit
       norm_num at hprofit
-      have hb23 : 2 / 3 ≤ b := by linarith
+      have hb23 : 2 / 3 ≤ b := by linarith [ha_def, hb_def]
       have hx0_eq : x 0 0 = 0 := by
         have h := hclear 0 0
         simp at h
@@ -703,7 +704,7 @@ theorem flat_boundary_desirability_NEGATIVE :
       (∀ t g, 0 ≤ p t g) ∧ (∑ t, ∑ g, p t g) = 1 ∧
       y = 0 ∧ x = 0 ∧ (∀ t g, 0 ≤ x t g) ∧
       (∀ t g, x t g ≤ 1 + y t g) ∧
-      (∀ x' : Fin 1 -> Fin 2 -> ℝ, (0 : ℝ) ≤ 0) ∧
+      (∀ _x' : Fin 1 -> Fin 2 -> ℝ, (0 : ℝ) ≤ 0) ∧
       value p x < value p (fun _ _ => 1) := by
   refine ⟨fun _ _ => 1 / 2, 0, 0, fun _ _ => by norm_num, by
     norm_num [Fin.sum_univ_two], rfl, rfl, fun _ _ => le_rfl,
