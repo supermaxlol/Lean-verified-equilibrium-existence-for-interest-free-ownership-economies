@@ -26,13 +26,15 @@ In general:
 
 - All four hold in **every** outcome after the change, so nothing hangs on which path people foresee. `path_exists` says that there is one.
 - `foresight_below`, `foresight_above`: the losers in any economy of the setting `Steady`, with one inequality that says how small the levy must be. Claims may be divided in any way between two classes.
-- `Steady.seq_path_full`, `SeqPath`, `seq_never_below`, `seq_never_above`, `seq_barrier_below`, `seq_barrier_above`, `seq_barrier_above_of_step`, `loses_two_date`, `rest_or_two_date`, `foresight_below_two_date`, `foresight_above_two_date`, `heads_two_date`, `claims_two_date` (**PARTIAL** as a game, see Limits): the split may change with the date, and an outcome is read at the split of each date, with its Euler conditions, ownership and consumption floor. Capital never falls below the lower of the two rests, whoever owns what, because what all together have does not depend on the split. Capital never passes the higher rest when the split never rises; when the split rises, as in the town that votes by heads, that barrier is conditional on the named step bound `hstep` and is **PARTIAL** without it. The share bound along a changing split is `CoreAboveStays.above_stays`. With those, the two-date bounds are proved in both directions: before a second date `T` each later date gains at most the permanent motion's `D`, and from `T` on at most `D + D2`, at the envelope of `Steady.date_le`, which bounds the gain at the prices of the rest and is not the gain itself. `D2` is uniform in `T` and in the outcome. In both towns some `T0 ≥ 1`, not claimed sharp, exists and every `T ≥ T0` works, conditional on the explicit sunset sequence `hs` and, in the heads town, on `hstep`; those who gain cannot carry the motion, with no gain conclusion needed. Not every `T` is claimed: `two_date_zero_NEGATIVE` is only the rest outcome at `T = 0`, where nobody loses against itself. The existence of an outcome with the sunset sequence, and the second vote on the rule, are not proved.
+- `Steady.seq_path_full`, `SeqPath`, `seq_never_below`, `seq_never_above`, `seq_barrier_below`, `seq_barrier_above`, `seq_barrier_above_of_step`, `loses_two_date`, `rest_or_two_date`, `foresight_below_two_date`, `foresight_above_two_date`, `heads_two_date`, `claims_two_date` (**PARTIAL** as a game, see Limits): the split may change with the date, and an outcome is read at the split of each date, with its Euler conditions, ownership and consumption floor. Capital never falls below the lower of the two rests, whoever owns what, because what all together have does not depend on the split. Capital never passes the higher rest when the split never rises; when the split rises, as in the town that votes by heads, that barrier is conditional on the named step bound `hstep` and is **PARTIAL** without it. The share bound along a changing split is `CoreAboveStays.above_stays`. With those, the two-date bounds are proved in both directions: before a second date `T` each later date gains at most the permanent motion's `D`, and from `T` on at most `D + D2`, at the envelope of `Steady.date_le`, which bounds the gain at the prices of the rest and is not the gain itself. `D2` is uniform in `T` and in the outcome. In both towns some `T0 ≥ 1`, not claimed sharp, exists and every `T ≥ T0` works, conditional on the explicit sunset sequence `hs` and, in the heads town, on `hstep`; those who gain cannot carry the motion, with no gain conclusion needed. Not every `T` is claimed: `two_date_zero_NEGATIVE` is only the rest outcome at `T = 0`, where nobody loses against itself. The existence of an outcome with the sunset sequence, and the second vote on the rule, are not proved. `payAt_jump`, `step_iff_slack`, `step_of_not_rise`, `sunset_step_iff`: the step bound `hstep` at one step is exactly the wage jump paid by the slack in capital income at the old split, and for a sunset sequence it is that one payment at the sunset step only. `pinned_split`, `sunsetOutcome_ballot`: a pinned ballot pins the split, and a sunset outcome needs both splits on the ballot. `SunsetOutcome` and `RebasedAt` name the missing splice and second vote exactly; their existence is **OPEN**.
 - `account`: what a household gains against its meal at rest, valued at the prices of the rest. It is exact. `by_parts` writes it with the wage weighed by what the household has more of the work than of the claims.
 - `never_above`, `never_below`: with a certain future, capital never passes the rest it goes to, **whoever owns what**, also when some run out of claims. `CoreForgetsStart.order_kept` has shocks, but needs everybody in proportion.
 
 ## NEGATIVE
 
 - `below_needed_NEGATIVE`: in the town that votes by heads, the first household meets every condition of `foresight_below` but one. It holds more than its part of the work. It gains from the same motion, with the same foresight.
+- `step_fails_at_rise_NEGATIVE`: at a rising split with flat capital the step bound `hstep` is false as an inequality, since the pay for all the work jumps and all resources do not. It is not a counterexample to the upper barrier and no such outcome is constructed; it shows the heads barrier without `hstep` needs an argument inside an outcome, which is **OPEN**.
+- `sunsetOutcome_pinned_NEGATIVE`: no sunset outcome exists in a ballot pinned at the first split, so pinning one fixed ballot cannot force the sunset.
 
 ## How
 
@@ -45,7 +47,7 @@ Votes over taxes with foresight are an old subject. That a tax on capital falls 
 
 ## Limits
 
-- **One vote on the rule.** The votes on the levy after it are in. Later votes on the **rule** are not. A voter who foresees those is **OPEN**. A majority may accept a loss now if the change can be undone. What is proved below toward that question is conditional (**PARTIAL** as a game): `Steady.seq_path_full` reads any outcome date by date when the split may change with the date, as a `SeqPath` with Euler conditions, ownership and floor, and `heads_two_date` and `claims_two_date` give a `T0 ≥ 1`, not claimed sharp, such that at every second date `T ≥ T0` the losers of the permanent motion still lose over their lives against the rest in every outcome with the explicit sunset sequence `hs` — split on the other side before `T`, back at the rest split from `T` on — and in the heads town also satisfying the named step bound `hstep` above the higher rest. Those who gain cannot carry the motion in either town. The bounds are proved from the barriers between the two rests and the share bound, at the envelope of `Steady.date_le`, not as gains themselves; `D2` after the undo is uniform in `T` and in the outcome. The permanent motion's `D` is second order in the levy and does not serve after the undo, where the wage term is first order; that is why the extra part `D2` and a far enough `T` are needed, and why no claim is made for small `T`. Still **OPEN**: the upper capital barrier in the heads direction without `hstep` (the failing step is the wage jump at the sunset against the drop in capital income; a comparison or transversality argument is not proved), that an outcome with the two-date split sequence exists (no splice of two outcomes and no ballot that forces the second vote is constructed), the second vote on the rule itself and its rebasing at `T`, a sharp `T0`, `LifeGain` for the two-date motion, and a bound `K t ≤ Kb` along a changing split. The levy taken at each date has no named receiver in this account: the receiver is **NOWHERE** here. `first_date_gain_NEGATIVE` is only the sign of the first date when the claims part is above the work part; it is not a life gain.
+- **One vote on the rule.** The votes on the levy after it are in. Later votes on the **rule** are not. A voter who foresees those is **OPEN**. A majority may accept a loss now if the change can be undone. What is proved below toward that question is conditional (**PARTIAL** as a game): `Steady.seq_path_full` reads any outcome date by date when the split may change with the date, as a `SeqPath` with Euler conditions, ownership and floor, and `heads_two_date` and `claims_two_date` give a `T0 ≥ 1`, not claimed sharp, such that at every second date `T ≥ T0` the losers of the permanent motion still lose over their lives against the rest in every outcome with the explicit sunset sequence `hs` — split on the other side before `T`, back at the rest split from `T` on — and in the heads town also satisfying the named step bound `hstep` above the higher rest. Those who gain cannot carry the motion in either town. The bounds are proved from the barriers between the two rests and the share bound, at the envelope of `Steady.date_le`, not as gains themselves; `D2` after the undo is uniform in `T` and in the outcome. The permanent motion's `D` is second order in the levy and does not serve after the undo, where the wage term is first order; that is why the extra part `D2` and a far enough `T` are needed, and why no claim is made for small `T`. Still **OPEN**: the upper capital barrier in the heads direction without `hstep` (`step_iff_slack` and `sunset_step_iff` reduce `hstep` to the wage jump at the sunset paid by the slack in capital income, and `step_fails_at_rise_NEGATIVE` shows that payment fails at flat capital, so a comparison or transversality argument inside an outcome is still not proved), that a `SunsetOutcome` exists (no splice of two outcomes and no ballot that forces the second vote is constructed; `sunsetOutcome_pinned_NEGATIVE` rules out a pinned ballot and `sunsetOutcome_ballot` gives only the necessary condition that both splits are on the ballot), the second vote on the rule itself and its rebasing at `T` (`RebasedAt` is a definition only, with no theorem connecting `VoteEq` across settings or identifying capital and claims at `T`), a sharp `T0`, `LifeGain` for the two-date motion, and a bound `K t ≤ Kb` along a changing split. The levy taken at each date has no named receiver in this account: the receiver is **NOWHERE** here. `first_date_gain_NEGATIVE` is only the sign of the first date when the claims part is above the work part; it is not a life gain.
 - `CoreRuleKeepsItself.KeepsItself` asks for no gain at any date, against every path of splits, at given prices. Here the motion comes at the first date, from the rest, and is for good.
 - **The two rests are not compared here.** At a levy of 1% `CoreLockCost.heads_keep_costs_NEGATIVE` shows that the small owners eat less at the rest they keep than at the other.
 - **A small levy.** At 1% there are numbers from a solver only, and no proof. They say the same.
@@ -1715,6 +1717,143 @@ theorem first_date_gain_NEGATIVE (S : Steady W lbar k lam Kb e) (hlam : 0 < lam)
     mul_pos (mul_pos (mul_pos (sub_pos.2 hττ) hlam) (S.top_pos hK0)) (sub_pos.2 hx)
   linarith
 
+/-! ## The step bound at a rising split, and what a sunset outcome would need -/
+
+/-- **The wage jump when the split rises (PROVED, exact).** At fixed capital, moving the split from `τ0` to `τ1` raises the pay for all the work by `(τ1 - τ0) * lam * top K`, and lowers the return on all capital by the same amount, since `resAt` does not depend on the split (`Steady.resAt_eq`). The jump is **PAID** by capital income at the same capital; no other receiver is named, and the levy taken itself has receiver **NOWHERE** in this account. -/
+theorem payAt_jump {τ0 τ1 K : ℝ} :
+    payAt W lam τ1 K - payAt W lam τ0 K = (τ1 - τ0) * lam * W.prod.top K := by
+  unfold payAt; ring
+
+/-- **The step bound is exactly a slack inequality (PROVED).** For capital rising from `Ka` to `Kb` while the split moves from `τ0` to `τ1`, the step bound `hstep` of `seq_barrier_above_of_step` at that one step holds if and only if the wage jump `(τ1 - τ0) * lam * top Kb` is at most the slack: the rise in the return on all capital at the old split. The jump is **PAID** by that slack or it is paid **NOWHERE**; nothing else in the accounts can pay it, because `resAt` does not depend on the split. This does not prove the upper barrier in the heads direction: it names the one inequality that barrier still needs at the sunset step. -/
+theorem step_iff_slack (S : Steady W lbar k lam Kb e) {τ0 τ1 Ka Kb : ℝ}
+    (hτ0 : τ0 ∈ Set.Icc W.tlo W.thi) (hKa : 0 < Ka) (hKb : 0 < Kb) (hK : Ka ≤ Kb) :
+    max (payAt W lam τ1 Kb - payAt W lam τ0 Ka) 0 ≤ resAt W lam Kb - resAt W lam Ka
+      ↔ (τ1 - τ0) * lam * W.prod.top Kb ≤ retAt W lam τ0 Kb * Kb - retAt W lam τ0 Ka * Ka := by
+  have e_a := S.resAt_eq (τ := τ0) hKa
+  have e_b := S.resAt_eq (τ := τ0) hKb
+  have hj := payAt_jump (W := W) (lam := lam) (τ0 := τ0) (τ1 := τ1) (K := Kb)
+  have hres : 0 ≤ resAt W lam Kb - resAt W lam Ka :=
+    sub_nonneg.2 (S.resAt_mono hτ0 hKa hK)
+  constructor
+  · intro h
+    have h1 := (le_max_left _ _).trans h
+    linarith
+  · intro h
+    exact max_le.2 ⟨by linarith, hres⟩
+
+/-- **The step bound at a split that does not rise (PROVED).** This is the step proved inside `seq_barrier_above`, named on its own: if `τ1 ≤ τ0` the wage jump is not positive and the slack is not negative, so `step_iff_slack` gives the bound. The claims direction needs no `hstep` hypothesis for this reason. -/
+theorem step_of_not_rise (S : Steady W lbar k lam Kb e) {τ0 τ1 Ka Kb : ℝ}
+    (hτ0 : τ0 ∈ Set.Icc W.tlo W.thi) (hKa : 0 < Ka) (hKb : 0 < Kb) (hK : Ka ≤ Kb)
+    (hτ : τ1 ≤ τ0) :
+    max (payAt W lam τ1 Kb - payAt W lam τ0 Ka) 0 ≤ resAt W lam Kb - resAt W lam Ka := by
+  refine (step_iff_slack S hτ0 hKa hKb hK).2 ?_
+  obtain ⟨c1, -⟩ := S.covers hτ0
+  have hlam := S.levy_in.1
+  have hjump : (τ1 - τ0) * lam * W.prod.top Kb ≤ 0 :=
+    mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.2 hτ) hlam)
+      (S.top_pos hKb).le
+  have hslack : 0 ≤ retAt W lam τ0 Kb * Kb - retAt W lam τ0 Ka * Ka := by
+    rw [S.retAt_mul hKa, S.retAt_mul hKb]
+    have g1 := mul_le_mul_of_nonneg_left (S.base.mreg.top_mono hKa hK) c1.le
+    have g2 := mul_le_mul_of_nonneg_left hK (by linarith [S.base.δ_lt_one] : 0 ≤ 1 - W.P.δ)
+    linarith
+  linarith
+
+/-- **The step bound fails at a rising split with flat capital (NEGATIVE, exact failing step).** If the split rises, `τ0 < τ1`, the levy is positive and capital does not move, the pay for all the work rises by `(τ1 - τ0) * lam * top K > 0` while all resources `resAt` do not rise at all, so the step bound `hstep` is false at that step as an inequality. This is not a counterexample to the upper barrier itself, and no outcome with flat capital above the higher rest is constructed: it shows `hstep` cannot be proved from the accounts alone at a rising step, so the heads barrier without `hstep` needs an argument that rules this step out inside an outcome, or pays the jump from the slack of `step_iff_slack`. That argument is **OPEN**. -/
+theorem step_fails_at_rise_NEGATIVE (S : Steady W lbar k lam Kb e) (hlam : 0 < lam)
+    {τ0 τ1 K : ℝ} (hτ : τ0 < τ1) (hK : 0 < K) :
+    ¬ max (payAt W lam τ1 K - payAt W lam τ0 K) 0 ≤ resAt W lam K - resAt W lam K := by
+  have hj := payAt_jump (W := W) (lam := lam) (τ0 := τ0) (τ1 := τ1) (K := K)
+  have hpos : 0 < (τ1 - τ0) * lam * W.prod.top K :=
+    mul_pos (mul_pos (sub_pos.2 hτ) hlam) (S.top_pos hK)
+  intro h
+  have h1 := (le_max_left _ _).trans h
+  linarith
+
+/-- **For a sunset sequence, `hstep` is one inequality at one step (PROVED).** Along any positive capital sequence `Ka` that does not fall at the steps considered, with the split `τ'` before `T` and `τ` from `T` on and `τ' ≤ τ`, the step bound at every rising step is equivalent to the single slack inequality at the sunset step `t + 1 = T`: the wage jump `(τ - τ') * lam * top (Ka T)` paid by the rise in the return on all capital at the old split `τ'`. Every other step does not rise and is `step_of_not_rise`. So in `foresight_below_two_date` and `heads_two_date` the hypothesis `hstep` is exactly this one payment, neither more nor less; whether an outcome above the higher rest always makes it is **OPEN**, and `step_fails_at_rise_NEGATIVE` shows the accounts alone do not make it. -/
+theorem sunset_step_iff (S : Steady W lbar k lam Kb e) {τ τ' : ℝ} {T : ℕ} {Ka : ℕ → ℝ}
+    (hτ : τ ∈ Set.Icc W.tlo W.thi) (hτ' : τ' ∈ Set.Icc W.tlo W.thi) (hττ : τ' ≤ τ)
+    (hKa : ∀ t, 0 < Ka t) :
+    (∀ t, Ka t ≤ Ka (t + 1) →
+      max (payAt W lam (if t + 1 < T then τ' else τ) (Ka (t + 1))
+        - payAt W lam (if t < T then τ' else τ) (Ka t)) 0
+        ≤ resAt W lam (Ka (t + 1)) - resAt W lam (Ka t))
+    ↔ ∀ t, t + 1 = T → Ka t ≤ Ka (t + 1) →
+      (τ - τ') * lam * W.prod.top (Ka (t + 1))
+        ≤ retAt W lam τ' (Ka (t + 1)) * Ka (t + 1) - retAt W lam τ' (Ka t) * Ka t := by
+  constructor
+  · intro h t ht hK
+    have h1 := h t hK
+    rw [ite_eq_right (by omega : ¬ t + 1 < T), ite_eq_left (by omega : t < T)] at h1
+    exact (step_iff_slack S hτ' (hKa t) (hKa (t + 1)) hK).1 h1
+  · intro h t hK
+    by_cases h1 : t + 1 < T
+    · rw [ite_eq_left h1, ite_eq_left (by omega : t < T)]
+      exact step_of_not_rise S hτ' (hKa t) (hKa (t + 1)) hK le_rfl
+    · by_cases h2 : t < T
+      · have ht : t + 1 = T := by omega
+        rw [ite_eq_right h1, ite_eq_left h2]
+        exact (step_iff_slack S hτ' (hKa t) (hKa (t + 1)) hK).2 (h t ht hK)
+      · rw [ite_eq_right h1, ite_eq_right h2]
+        exact step_of_not_rise S hτ (hKa t) (hKa (t + 1)) hK le_rfl
+
+/-- **An outcome with a named sunset sequence (formalisation; existence OPEN).** Some outcome of the setting with voting rule `r` and ballot from `lo` to `hi` whose split is `τ'` at dates before `T` and `τ` from `T` on. `path_exists` and `seq_path_exists` give an outcome for some sequence, not this one. No splice of two outcomes and no ballot forcing the second vote is constructed, so existence here is **OPEN** in general, and the two-date results remain conditional on it (**PARTIAL** as a game). -/
+def SunsetOutcome (W : VInf Unit I κ J) (r : VotingRulesOnMenu.VotingRule I)
+    (lo hi τ' τ : ℝ) (T : ℕ) : Prop :=
+  ∃ (c' : ℝ) (z : Plan (IHist Unit)) (a : I → IHist Unit → ℝ),
+    c' ≤ capTot W.P ∧ (other W r lo hi).VoteEq c' z a
+      ∧ ∀ t, z (at' t) 2 = if t < T then τ' else τ
+
+/-- **A pinned ballot pins the split (PROVED).** In the setting with ballot from `τ0` to `τ0`, every outcome has split `τ0` at every date. -/
+theorem pinned_split {r : VotingRulesOnMenu.VotingRule I} {τ0 c' : ℝ}
+    {z : Plan (IHist Unit)} {a : I → IHist Unit → ℝ}
+    (h : (other W r τ0 τ0).VoteEq c' z a) (t : ℕ) : z (at' t) 2 = τ0 := by
+  have hmem := ((other W r τ0 τ0).full c').wide (h.split_mem (at' t))
+  obtain ⟨h1, h2⟩ := hmem
+  have e1 : (other W r τ0 τ0).tlo = τ0 := rfl
+  have e2 : (other W r τ0 τ0).thi = τ0 := rfl
+  rw [e1] at h1
+  rw [e2] at h2
+  linarith
+
+/-- **No sunset outcome in a pinned ballot (NEGATIVE).** If `τ' ≠ τ` and `0 < T`, there is no `SunsetOutcome` in the setting whose ballot is pinned at `τ'`: the split at `T` would have to be both. So a sunset cannot be forced by pinning the ballot in one fixed setting; it needs a ballot containing both splits and voters who choose them in that order, or a second vote that rebases the ballot or the rule at `T`. Neither is constructed, and both remain **OPEN**. -/
+theorem sunsetOutcome_pinned_NEGATIVE {r : VotingRulesOnMenu.VotingRule I}
+    {τ' τ : ℝ} {T : ℕ} (hττ : τ' ≠ τ) (hT : 0 < T) :
+    ¬ SunsetOutcome W r τ' τ' τ' τ T := by
+  rintro ⟨c', z, a, -, h, hs⟩
+  have h1 := pinned_split h T
+  have h2 := hs T
+  rw [ite_eq_right (by omega : ¬ T < T)] at h2
+  exact hττ (h1.symm.trans h2)
+
+/-- **A sunset outcome needs both splits on the ballot (PROVED, necessary condition).** If a `SunsetOutcome` with `0 < T` exists in the setting with ballot from `lo` to `hi`, then both `τ'` and `τ` lie on that ballot. This is only a necessary condition: it does not construct the outcome, and it does not say the voters choose the sunset order. Existence and the second vote on the rule, with its rebasing at `T`, remain **OPEN**. -/
+theorem sunsetOutcome_ballot {r : VotingRulesOnMenu.VotingRule I}
+    {lo hi τ' τ : ℝ} {T : ℕ} (hT : 0 < T)
+    (h : SunsetOutcome W r lo hi τ' τ T) : τ' ∈ Set.Icc lo hi ∧ τ ∈ Set.Icc lo hi := by
+  obtain ⟨c', z, a, -, hv, hs⟩ := h
+  have hmem : ∀ t, z (at' t) 2 ∈ Set.Icc lo hi := fun t => by
+    have hm := ((other W r lo hi).full c').wide (hv.split_mem (at' t))
+    have e1 : (other W r lo hi).tlo = lo := rfl
+    have e2 : (other W r lo hi).thi = hi := rfl
+    rwa [e1, e2] at hm
+  constructor
+  · have h0 := hmem 0
+    rw [hs 0, ite_eq_left hT] at h0
+    exact h0
+  · have hT' := hmem T
+    rw [hs T, ite_eq_right (by omega : ¬ T < T)] at hT'
+    exact hT'
+
+/-- **A second vote rebasing the rule or ballot at `T` (formalisation; OPEN).** An outcome before `T` in one setting and an outcome from `T` on in a possibly different setting, with the sunset splits on their own sides of `T`. No theorem here connects `VoteEq` across two settings, identifies the capital and claims at `T` between them, or says the voters at `T` choose the rebasing: all of that is **OPEN**, and this definition alone proves nothing about the two-date motion. It is stated so the missing splice has an exact name and shape. -/
+def RebasedAt (W : VInf Unit I κ J) (r : VotingRulesOnMenu.VotingRule I)
+    (lo hi τ' τ : ℝ) (T : ℕ) : Prop :=
+  ∃ (r2 : VotingRulesOnMenu.VotingRule I) (lo2 hi2 c1 c2 : ℝ)
+      (z1 z2 : Plan (IHist Unit)) (a1 a2 : I → IHist Unit → ℝ),
+    c1 ≤ capTot W.P ∧ c2 ≤ capTot W.P
+      ∧ (other W r lo hi).VoteEq c1 z1 a1 ∧ (other W r2 lo2 hi2).VoteEq c2 z2 a2
+      ∧ (∀ t, t < T → z1 (at' t) 2 = τ') ∧ (∀ t, T ≤ t → z2 (at' t) 2 = τ)
+
+
 end Economy
 
 /-! ## Two towns with a small levy -/
@@ -2429,3 +2568,11 @@ end CoreForesight
 #print axioms CoreForesight.foresight_above_two_date
 #print axioms CoreForesight.heads_two_date
 #print axioms CoreForesight.claims_two_date
+#print axioms CoreForesight.payAt_jump
+#print axioms CoreForesight.step_iff_slack
+#print axioms CoreForesight.step_of_not_rise
+#print axioms CoreForesight.step_fails_at_rise_NEGATIVE
+#print axioms CoreForesight.sunset_step_iff
+#print axioms CoreForesight.pinned_split
+#print axioms CoreForesight.sunsetOutcome_pinned_NEGATIVE
+#print axioms CoreForesight.sunsetOutcome_ballot
