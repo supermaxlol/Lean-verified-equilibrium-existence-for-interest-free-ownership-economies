@@ -26,14 +26,14 @@ In general:
 
 - All four hold in **every** outcome after the change, so nothing hangs on which path people foresee. `path_exists` says that there is one.
 - `foresight_below`, `foresight_above`: the losers in any economy of the setting `Steady`, with one inequality that says how small the levy must be. Claims may be divided in any way between two classes.
-- `Steady.seq_path_full`, `SeqPath`, `seq_never_below`, `seq_never_above`, `seq_above_window`, `seq_barrier_below`, `seq_barrier_above`, `seq_barrier_above_of_step`, `seq_barrier_above_window`, `loses_two_date`, `rest_or_two_date`, `rest_or_two_date_window`, `foresight_below_two_date`, `foresight_above_two_date`, `foresight_below_window`, `sunset`, `sunsetOutcome_exists`, `heads_two_date`, `claims_two_date`, `heads_charter_two_date`, `claims_charter_two_date` (**PARTIAL** as a game, see Limits): the split may change with the date, and an outcome is read at the split of each date, with its Euler conditions, ownership and consumption floor, in any setting plain but for its ballot with the same economy (`SameEconomy`). Capital never falls below the lower of the two rests, whoever owns what, because what all together have does not depend on the split, and never above `Kb` (`kN_le_of_vote`). Capital never passes the higher rest when the split never rises. When the split rises, as in the town that votes by heads, exact `K ≤ K1` is not claimed, but capital is within `δ` of the higher rest at dates at least two windows before the sunset (`seq_barrier_above_window`, from `seq_above_window`), with no step bound `hstep` and no wage step `hwage` assumed: both are proved before `T`, where the split does not rise, and the step into `T`, where the wage jump sits, is never invoked. `δ` and the window are chosen from pre-outcome data only, uniform in `T` and in the outcome. The share bound along a changing split is `CoreAboveStays.above_stays`. With those, the two-date bounds are proved in both directions at the envelope of `Steady.date_le`, valued at the prices of the rest and not the gain itself: before the threshold each later date gains at most `D + extra(δ)`, with `extra(δ)` explicit and linear in `δ`, paid by the strict margin of the permanent motion, and from the threshold on at most `D + extra(δ) + Dcrude`, with `Dcrude` uniform in `T` and in the outcome, paid by discounting. A charter sunset outcome exists (`sunsetOutcome_exists`): the ballot is pinned by the charter to one split before `T` and the other from `T` on, in one outcome whose capital and claims at `T` are identified once. The split is **PAID** by the charter clause and is **NOWHERE** the voters' choice at `T`. In both towns some `T0 ≥ 1`, not claimed sharp, exists and every `T ≥ T0` works in the charter outcome, with no `hstep` or `hwage` hypothesis; those who gain cannot carry the motion, with no gain conclusion needed. Not every `T` is claimed: `two_date_zero_NEGATIVE` is only the rest outcome at `T = 0`, where nobody loses against itself, and small `T` remains **OPEN**. `payAt_jump`, `step_iff_slack`, `step_of_not_rise`, `sunset_step_iff`: the step bound at every rising step, with no barrier condition, is the wage jump at the sunset paid by the slack in capital income at the old split, a stronger statement than the barrier hypothesis `hstep`; the wage jump is **PAID** by aggregate capital income, and the levy receiver is **NOWHERE** in this account. `pinned_split`, `sunsetOutcome_ballot`: a pinned ballot pins the split, and a sunset sequence in one fixed ballot needs both splits on the ballot, a necessary condition only. The earlier `RebasedAt` definition was hollow and is deleted, superseded for existence by the charter clause; rebasing by a second vote remains **OPEN**.
+- `Steady.seq_path_full`, `SeqPath`, `seq_never_below`, `seq_never_above`, `seq_above_window`, `seq_barrier_below`, `seq_barrier_above`, `seq_barrier_above_of_step`, `seq_barrier_above_window`, `loses_two_date`, `rest_or_two_date`, `rest_or_two_date_window`, `foresight_below_two_date`, `foresight_above_two_date`, `foresight_below_window`, `sunset`, `sunsetOutcome_exists`, `heads_two_date`, `claims_two_date`, `heads_charter_two_date`, `claims_charter_two_date` (**PARTIAL** as a game, see Limits): the split may change with the date, and an outcome is read at the split of each date, with its Euler conditions, ownership and consumption floor, in any setting plain but for its ballot with the same economy (`SameEconomy`). Capital never falls below the lower of the two rests, whoever owns what, because what all together have does not depend on the split, and, in a `Steady` setting with its named bound `Kb`, never above `Kb` in an outcome (`kN_le_of_vote`, from `good_of_vote`). Capital never passes the higher rest when the split never rises. When the split rises, as in the town that votes by heads, exact `K ≤ K1` is not claimed, but capital is within `δ` of the higher rest at dates at least two windows before the sunset (`seq_barrier_above_window`, from `seq_above_window`), with no step bound `hstep` and no wage step `hwage` assumed: `hstep` is needed only at steps with `u + 1 < T`, where the split does not rise, and is proved there; `hwage` is needed at steps with `u < T`, including `u = T - 1`, the step into `T`, and is proved there from the split not falling and capital rising. Only the sunset `hstep` slack inequality is never needed. In `seq_barrier_above_window` `δ` and the window are given, subject to the stated window inequality; in `foresight_below_window` `δ` is then chosen small from the strict margin and the window after it, both from pre-outcome data only, uniform in `T` and in the outcome. The share bound along a changing split is `CoreAboveStays.above_stays`. With those, the two-date bounds are proved in both directions at the envelope of `Steady.date_le`, valued at the prices of the rest and not the gain itself. The `extra(δ)` and `Dcrude` form is the heads direction only (`foresight_below_window`): before the threshold each later date gains at most `D + extra(δ)`, with `extra(δ)` explicit and linear in `δ`, paid by the strict margin of the permanent motion, and from the threshold on at most `D + extra(δ) + Dcrude`, with `Dcrude` uniform in `T` and in the outcome, paid by discounting. The claims direction uses `D` before `T` and `D + D2` from `T` on, with no `δ`. A charter sunset outcome exists (`sunsetOutcome_exists`): the ballot is pinned by the charter to one split before `T` and the other from `T` on, in one outcome whose capital and claims at `T` are identified once. The split is **PAID** by the charter clause and is **NOWHERE** the voters' choice at `T`. In both towns some `T0 ≥ 1`, not claimed sharp, exists and every `T ≥ T0` works in the charter outcome, with no `hstep` or `hwage` hypothesis; those who gain cannot carry the motion, with no gain conclusion needed. Not every `T` is claimed: `two_date_zero_NEGATIVE` is only the rest outcome at `T = 0`, where nobody loses against itself, and small `T` remains **OPEN**. `payAt_jump`, `step_iff_slack`, `step_of_not_rise`, `sunset_step_iff`: the step bound at every rising step, with no barrier condition, is the wage jump at the sunset paid by the slack in capital income at the old split, a stronger statement than the barrier hypothesis `hstep`; the wage jump is **PAID** by aggregate capital income, and the levy receiver is **NOWHERE** in this account. `pinned_split`, `sunsetOutcome_ballot`: a pinned ballot pins the split, and a sunset sequence in one fixed ballot needs both splits on the ballot, a necessary condition only. The earlier `RebasedAt` definition was hollow and is deleted, superseded for existence by the charter clause; rebasing by a second vote remains **OPEN**.
 - `account`: what a household gains against its meal at rest, valued at the prices of the rest. It is exact. `by_parts` writes it with the wage weighed by what the household has more of the work than of the claims.
 - `never_above`, `never_below`: with a certain future, capital never passes the rest it goes to, **whoever owns what**, also when some run out of claims. `CoreForgetsStart.order_kept` has shocks, but needs everybody in proportion.
 
 ## NEGATIVE
 
 - `below_needed_NEGATIVE`: in the town that votes by heads, the first household meets every condition of `foresight_below` but one. It holds more than its part of the work. It gains from the same motion, with the same foresight.
-- `step_fails_at_rise_NEGATIVE`: at a rising split with flat capital the step bound `hstep` is false as an inequality, since the pay for all the work jumps and all resources do not. It is not a counterexample to the upper barrier, not barrier sharpness, and no such outcome is constructed; the window barrier avoids the sunset step instead of paying the jump there.
+- `step_fails_at_rise_NEGATIVE`: at a rising split with flat capital the step bound `hstep` is false as an inequality, since the pay for all the work jumps and all resources do not. It is not a counterexample to the upper barrier, not barrier sharpness, and no such outcome is constructed; the window barrier needs no sunset `hstep` slack instead of paying the jump there; its `hwage` at `u = T - 1` is proved, not assumed.
 - `sunsetOutcome_pinned_NEGATIVE`: no outcome in a constant pinned ballot has the sunset sequence, dropping exactly the node-varying ballot of the charter clause, so pinning one fixed ballot cannot force the sunset.
 
 ## How
@@ -47,7 +47,7 @@ Votes over taxes with foresight are an old subject. That a tax on capital falls 
 
 ## Limits
 
-- **One vote on the rule.** The votes on the levy after it are in. Later votes on the **rule** are not. A voter who foresees those is **OPEN**. A majority may accept a loss now if the change can be undone. What is proved below toward that question is **PARTIAL** as a game: `Steady.seq_path_full` reads any outcome date by date when the split may change with the date, as a `SeqPath` with Euler conditions, ownership and floor, and `heads_charter_two_date` and `claims_charter_two_date` give a `T0 ≥ 1`, not claimed sharp, such that at every second date `T ≥ T0` a charter sunset outcome exists — split on the other side before `T`, back at the rest split from `T` on, the ballot pinned by the charter clause — and in it the losers of the permanent motion still lose over their lives against the rest, with no step bound `hstep` and no wage step `hwage` assumed in either town. Those who gain cannot carry the motion in either town. The bounds are proved from the barriers between the two rests, the window barrier within `δ` of the higher rest far enough before `T`, and the share bound, at the envelope of `Steady.date_le`, valued at the prices of the rest and not the gain itself; the early extra part `extra(δ)` is paid by the strict margin and the crude part after the threshold is uniform in `T` and in the outcome and paid by discounting. The permanent motion's `D` is second order in the levy and does not serve after the undo, where the wage term is first order; that is why the extra parts and a far enough `T` are needed, and why no claim is made for small `T`. The sunset split is **PAID** by the charter clause and is **NOWHERE** the voters' choice at `T`: still **OPEN** are the second vote on the rule itself, voters choosing or amending the sunset clause, rebasing at `T`, a sharp `T0`, small `T`, and `LifeGain` for the two-date motion. The capital and claims at `T` are the charter outcome's own, identified once, with no splice and no terminal double count. The levy taken at each date has no named receiver in this account: the receiver is **NOWHERE** here. `first_date_gain_NEGATIVE` is only the sign of the first date when the claims part is above the work part; it is not a life gain.
+- **One vote on the rule.** The votes on the levy after it are in. Later votes on the **rule** are not. A voter who foresees those is **OPEN**. A majority may accept a loss now if the change can be undone. What is proved below toward that question is **PARTIAL** as a game: `Steady.seq_path_full` reads any outcome date by date when the split may change with the date, as a `SeqPath` with Euler conditions, ownership and floor, and `heads_charter_two_date` and `claims_charter_two_date` give a `T0 ≥ 1`, not claimed sharp, such that at every second date `T ≥ T0` a charter sunset outcome exists — split on the other side before `T`, back at the rest split from `T` on, the ballot pinned by the charter clause — and in it the losers of the permanent motion still lose over their lives against the rest, with no step bound `hstep` and no wage step `hwage` assumed in either town. Those who gain cannot carry the motion in either town. Each charter sunset keeps that town's own voting rule at every node; only the ballot's pinned split changes at `T`. This stage is **PARTIAL**: there is no NEGATIVE or non-vacuity witness for the `δ` window itself, and no witness that the sunset slack can fail in an outcome; `step_fails_at_rise_NEGATIVE` is only the flat-capital inequality. The bounds are proved from the barriers between the two rests, the window barrier within `δ` of the higher rest far enough before `T`, and the share bound, at the envelope of `Steady.date_le`, valued at the prices of the rest and not the gain itself; in the heads direction the early extra part `extra(δ)` is paid by the strict margin and the crude part after the threshold is uniform in `T` and in the outcome and paid by discounting; the claims direction has no `δ` part. The permanent motion's `D` is second order in the levy and does not serve after the undo, where the wage term is first order; that is why the extra parts and a far enough `T` are needed, and why no claim is made for small `T`. The sunset split is **PAID** by the charter clause and is **NOWHERE** the voters' choice at `T`: still **OPEN** are the second vote on the rule itself, voters choosing or amending the sunset clause, rebasing at `T`, a sharp `T0`, small `T`, and `LifeGain` for the two-date motion. The capital and claims at `T` are the charter outcome's own, identified once, with no splice and no terminal double count. The levy taken at each date has no named receiver in this account: the receiver is **NOWHERE** here. `first_date_gain_NEGATIVE` is only the sign of the first date when the claims part is above the work part; it is not a life gain.
 - `CoreRuleKeepsItself.KeepsItself` asks for no gain at any date, against every path of splits, at given prices. Here the motion comes at the first date, from the rest, and is for good.
 - **The two rests are not compared here.** At a levy of 1% `CoreLockCost.heads_keep_costs_NEGATIVE` shows that the small owners eat less at the rest they keep than at the other.
 - **A small levy.** At 1% there are numbers from a solver only, and no proof. They say the same.
@@ -347,9 +347,10 @@ theorem exists_pos_le_all {ι : Type*} (s : Finset ι) (f : ι → ℝ) (hf : �
 date (PROVED).** This is the window form of `seq_never_above`. Capital starts at
 or below `Khi + δ`. At dates up to `T` where capital is at or above `Khi + δ`,
 saving pays at most the fixed `q < 1` of patience (`hR`). The step bound
-`hstep` and the wage step `hwage` are needed only at steps before `T`: the step
-into `T` itself, where a sunset wage jump would sit, is never invoked, so that
-jump is bypassed rather than paid. Everybody eats at least the uniform floor
+`hstep` is needed only at steps with `u + 1 < T`; the wage step `hwage` is
+needed at steps with `u < T`, including `u = T - 1`, the step into `T` itself.
+So the sunset `hstep` slack inequality is never needed, while `hwage` into
+`T` is used and must be proved by the caller. Everybody eats at least the uniform floor
 `fl` at every date (`hfloor`), and all together eat at most the uniform `Emax`
 at dates up to `T` (`hEmax`), both uniform in the date and in the outcome. When
 the window `W` is long enough that `(q ^ (1 / σ)) ^ W * Emax < fl`, capital at
@@ -1078,7 +1079,12 @@ with the same `toVData` parts that prices and shares use, and the same levy,
 gate and chances where the construction says so. Results about an outcome in
 such a setting are stated for an abstract `W'` with this hypothesis, not only
 for `other W r lo hi`, and are not weakened: the prices `retAt`, `payAt` and
-`resAt` and the two classes are identified exactly. -/
+`resAt` and the two classes are identified exactly. For an abstract `W'` only
+the five fields in the definition are pinned: the levy `lam` in the price
+statements is the ambient parameter common to both sides, not a field of
+`W'`, and the gate and chances are not pinned by `SameEconomy` itself; the
+constructions `other` and `sunset` preserve them, and a `Steady` hypothesis
+for `W'` is supplied separately where a result needs one. -/
 def SameEconomy (W W' : VInf Unit I κ J) : Prop :=
   W'.prod = W.prod ∧ W'.P = W.P ∧ W'.ℓ = W.ℓ ∧ W'.x0 = W.x0 ∧ W'.σ = W.σ
 
@@ -1443,6 +1449,10 @@ theorem Steady.seq_path [W.PlainButBallot] (S : Steady W lbar k lam Kb e) (hc : 
 /-- What all together have at capital `K`, whichever way the levy is split: the return on all capital and the pay for all the work together do not depend on the split. The levy taken has no named receiver in this account; it is simply not in either part. -/
 noncomputable def resAt (W : VInf Unit I κ J) (lam K : ℝ) : ℝ := (W.prod.α + W.prod.ω - lam) * W.prod.top K + (1 - W.P.δ) * K
 
+theorem resAt_same {W' : VInf Unit I κ J} (hsame : SameEconomy W W') {K : ℝ} :
+    resAt W' lam K = resAt W lam K := by
+  unfold resAt; rw [hsame.1, hsame.2.1]
+
 namespace Steady
 
 variable (S : Steady W lbar k lam Kb e)
@@ -1559,7 +1569,7 @@ theorem seq_path_full [W.PlainButBallot] {σ β : ℝ} (hσ : ∀ j, W.σ j = σ
 
 end Steady
 
-/-- **There is an outcome, read date by date (PROVED, witness).** Some outcome exists, and at the split sequence it itself chooses it is a `SeqPath`. This is the non-vacuity witness for `SeqPath`. It does not say that a named sequence, such as a sunset sequence, occurs: that is **OPEN**. -/
+/-- **There is an outcome, read date by date (PROVED, witness).** Some outcome exists, and at the split sequence it itself chooses it is a `SeqPath`. This is the non-vacuity witness for `SeqPath`. It does not say that a named sequence occurs in this setting; a sunset sequence occurs in the charter sunset setting by `sunsetOutcome_exists`, and a second vote forcing it remains **OPEN**. -/
 theorem seq_path_exists [W.PlainButBallot] (S : Steady W lbar k lam Kb e) :
     ∃ (c : ℝ) (z : Plan (IHist Unit)) (a : I → IHist Unit → ℝ) (τseq : ℕ → ℝ) (σ β : ℝ), c ≤ capTot W.P ∧ W.VoteEq c z a ∧ (∀ t, z (at' t) 2 = τseq t) ∧
       SeqPath σ β W.ℓ
@@ -1721,7 +1731,7 @@ theorem seq_barrier_above [W.PlainButBallot] (S : Steady W lbar k lam Kb e) {σ 
     have := S.resAt_mono hτ (P.cap t) h1
     linarith
 
-/-- **A split sequence against the rest it leaves (PROVED, conditional; PARTIAL as a game).** The economy rests at the split `τ`. From the first date on the split is `τseq t` at date `t`, and everybody foresees the whole path. This is `rest_or_path` with the split allowed to change with the date. The later-date bound `hd` and the smallness `hgD` are hypotheses: no bound for a changing split is proved here, and no outcome with a given sequence is shown to exist. This is the one-bound form and is not used by the two-date results, where the bound changes at `T` and `loses_two_date` is used directly; the proved bounds for a sunset sequence are in `foresight_below_two_date` and `foresight_above_two_date`. Reuses `loses`, `Steady.first_date`, `Steady.date_le`, `Steady.path` for the rest and `Steady.seq_path` for the sequence. -/
+/-- **A split sequence against the rest it leaves (PROVED, conditional; PARTIAL as a game).** The economy rests at the split `τ`. From the first date on the split is `τseq t` at date `t`, and everybody foresees the whole path. This is `rest_or_path` with the split allowed to change with the date. The later-date bound `hd` and the smallness `hgD` are hypotheses: no bound for a changing split is proved here, and no outcome with a given sequence is shown to exist in this setting (the charter sunset sequence exists in its own setting by `sunsetOutcome_exists`). This is the one-bound form and is not used by the two-date results, where the bound changes at `T` and `loses_two_date` is used directly; the proved bounds for a sunset sequence are in `foresight_below_two_date` and `foresight_above_two_date`. Reuses `loses`, `Steady.first_date`, `Steady.date_le`, `Steady.path` for the rest and `Steady.seq_path` for the sequence. -/
 theorem rest_or_seq [W.Plain] (S : Steady W lbar k lam Kb e) {τ D : ℝ} {τseq : ℕ → ℝ} (hτseq : ∀ t, τseq t ∈ Set.Icc W.tlo W.thi)
     (h0 : W.VoteEq c (still W.P.K0 (capTot W.P) τ) fun j _ => W.x0 j * W.P.K0) (hc : c ≤ capTot W.P) {j : I} (hrest : W.P.β j * retAt W lam τ W.P.K0 = 1)
     {c' : ℝ} (hc' : c' ≤ capTot W.P) {r : VotingRulesOnMenu.VotingRule I} {lo hi : ℝ} (S' : Steady (other W r lo hi) lbar k lam Kb e) (h : (other W r lo hi).VoteEq c' z a)
@@ -1769,7 +1779,7 @@ theorem rest_or_seq [W.Plain] (S : Steady W lbar k lam Kb e) {τ D : ℝ} {τseq
     exact congrArg (fun x => W.P.β j ^ t * crraUtility (W.σ j) x) (heat j t)
   · exact sum_congr rfl fun t _ => by rw [m0]
 
-/-- **Two dates, far enough apart (PROVED, conditional; PARTIAL as a game).** The economy rests at the split `τ`. The split is `τ'` at dates before `T` and the rest split `τ` from `T` on, with `0 < T` so the first date is under `τ'`. Before `T` each later date gains at most `D` at the prices of the rest (`hd_pre`); from `T` on it gains at most `D + D2` (`hd_post`), where `D2` may be of first order in the levy. When `D` for ever and the discounted extra part are together worth less than the first date, the household loses over its life against the rest, in every outcome with that split sequence, whatever ballot and voting rule bring it there. Here `hd_pre` and `hd_post` are hypotheses; they are proved for a sunset sequence in `foresight_below_two_date` (conditional on the step bound `hstep`) and `foresight_above_two_date`, from the barriers between the two rests and the share bound. Still **OPEN**: that such an outcome exists, since no splice of the two segments and no ballot forcing the second vote is constructed; the second vote on the rule and its rebasing at `T`; small `T`; and any gain conclusion. Decisiveness in the two towns is in `heads_two_date` and `claims_two_date`. The capital and claims at `T` are the outcome's own, identified once in the bounds through `kN` and `xN`, not counted twice. The levy taken at each date has no named receiver in this account. -/
+/-- **Two dates, far enough apart (PROVED, conditional; PARTIAL as a game).** The economy rests at the split `τ`. The split is `τ'` at dates before `T` and the rest split `τ` from `T` on, with `0 < T` so the first date is under `τ'`. Before `T` each later date gains at most `D` at the prices of the rest (`hd_pre`); from `T` on it gains at most `D + D2` (`hd_post`), where `D2` may be of first order in the levy. When `D` for ever and the discounted extra part are together worth less than the first date, the household loses over its life against the rest, in every outcome with that split sequence, whatever ballot and voting rule bring it there. Here `hd_pre` and `hd_post` are hypotheses; they are proved for a sunset sequence in `foresight_below_two_date` (conditional on the step bound `hstep`) and `foresight_above_two_date`, from the barriers between the two rests and the share bound. Existence of such an outcome is supplied for the charter sunset setting by `sunsetOutcome_exists`, with no splice of two segments. Still **OPEN**: a ballot forcing the second vote, the second vote on the rule and its rebasing at `T`; small `T`; and any gain conclusion. Decisiveness in the two towns is in `heads_two_date` and `claims_two_date`. The capital and claims at `T` are the outcome's own, identified once in the bounds through `kN` and `xN`, not counted twice. The levy taken at each date has no named receiver in this account. -/
 theorem rest_or_two_date [W.PlainButBallot] (S : Steady W lbar k lam Kb e) {τ τ' D D2 : ℝ} {T : ℕ} (hT : 0 < T)
     (hτ : τ ∈ Set.Icc W.tlo W.thi) (hτ' : τ' ∈ Set.Icc W.tlo W.thi)
     (h0 : W.VoteEq c (still W.P.K0 (capTot W.P) τ) fun j _ => W.x0 j * W.P.K0) (hc : c ≤ capTot W.P) {j : I} (hrest : W.P.β j * retAt W lam τ W.P.K0 = 1)
@@ -2147,13 +2157,13 @@ split is `τ'` before `T` and the rest split `τ` from `T` on, with `τ' ≤ τ`
 the heads direction, where the split rises at `T`. At every date `s` with
 `s + 2 * Wd ≤ T`, capital is at most `K1 + δ`, where `K1` is the rest at `τ'`.
 The step bound before `T` is proved, since the split does not rise there
-(`step_of_not_rise`); the wage step `hwage` before `T` is proved from the pay
-rising in the split and in capital; the step into `T`, where the wage jump
-sits, is never invoked. The uniform floor is `even_floor` at the wage income
+(`step_of_not_rise`); the wage step `hwage` at steps `u < T`, including
+`u = T - 1` into `T`, is proved from the pay rising in the split (the split
+does not fall) and in capital. Only the sunset `hstep` slack is never needed. The uniform floor is `even_floor` at the wage income
 `lmin * payAt W lam τ' K0`, with capital never below the lower rest `K0`
 (`seq_barrier_below`); the uniform bound on all that is eaten is `resAt W lam
 Kb`, with capital never above `Kb` (`kN_le_of_vote`, exported from
-`good_of_vote`). `δ` and the window `Wd` are chosen from pre-outcome data only:
+`good_of_vote`). `δ` and the window `Wd` are given here, subject to `hW`; where they are chosen, in `foresight_below_window`, it is from pre-outcome data only:
 `q = β * retAt W lam τ' (K1 + δ)`, the floor and `resAt W lam Kb` do not depend
 on `T` or on the outcome. No claim is made at dates after `T - 2 * Wd`, and
 exact `K ≤ K1` is not claimed. -/
@@ -2519,7 +2529,7 @@ theorem step_of_not_rise (S : Steady W lbar k lam Kb e) {τ0 τ1 Ka Kb : ℝ}
     linarith
   linarith
 
-/-- **The step bound fails at a rising split with flat capital (NEGATIVE, exact failing step).** If the split rises, `τ0 < τ1`, the levy is positive and capital does not move, the pay for all the work rises by `(τ1 - τ0) * lam * top K > 0` while all resources `resAt` do not rise at all, so the step bound `hstep` is false at that step as an inequality. This is not a counterexample to the upper barrier itself, and no outcome with flat capital above the higher rest is constructed: it shows `hstep` cannot be proved from the accounts alone at a rising step. It is not barrier sharpness. The window barrier `seq_barrier_above_window` avoids the sunset step altogether, so the heads barrier without `hstep` or `hwage` as hypotheses is proved there. -/
+/-- **The step bound fails at a rising split with flat capital (NEGATIVE, exact failing step).** If the split rises, `τ0 < τ1`, the levy is positive and capital does not move, the pay for all the work rises by `(τ1 - τ0) * lam * top K > 0` while all resources `resAt` do not rise at all, so the step bound `hstep` is false at that step as an inequality. This is not a counterexample to the upper barrier itself, and no outcome with flat capital above the higher rest is constructed: it shows `hstep` cannot be proved from the accounts alone at a rising step. It is not barrier sharpness. The window barrier `seq_barrier_above_window` never needs the sunset `hstep` slack (its `hwage` at `u = T - 1` is proved inside), so the heads barrier without `hstep` or `hwage` as hypotheses is proved there. -/
 theorem step_fails_at_rise_NEGATIVE (S : Steady W lbar k lam Kb e) (hlam : 0 < lam)
     {τ0 τ1 K : ℝ} (hτ : τ0 < τ1) (hK : 0 < K) :
     ¬ max (payAt W lam τ1 K - payAt W lam τ0 K) 0 ≤ resAt W lam K - resAt W lam K := by
@@ -2545,8 +2555,9 @@ slack in aggregate capital income, and the levy taken at each date has no
 named receiver in this account: the receiver is **NOWHERE** here.
 `step_fails_at_rise_NEGATIVE` shows the accounts alone do not make the
 payment at flat capital; it is not a counterexample to the barrier. The
-window barrier `seq_barrier_above_window` avoids the sunset step altogether,
-so the heads barrier and town headline no longer need `hstep` or `hwage` as
+window barrier `seq_barrier_above_window` never needs the sunset `hstep`
+slack (its `hwage` at `u = T - 1` is proved inside), so the heads barrier
+and town headline no longer need `hstep` or `hwage` as
 hypotheses. -/
 theorem sunset_step_iff (S : Steady W lbar k lam Kb e) {τ τ' : ℝ} {T : ℕ} {Ka : ℕ → ℝ}
     (hτ : τ ∈ Set.Icc W.tlo W.thi) (hτ' : τ' ∈ Set.Icc W.tlo W.thi)
@@ -3333,7 +3344,7 @@ with the levy on claims at capital `K`; `K'` is the rest with the levy on
 work. There is a `T0 ≥ 1`, not claimed sharp, such that at every second date
 `T ≥ T0` a charter sunset outcome exists (`sunsetOutcome_exists`): the ballot
 is pinned by the charter to work before `T` and back to claims from `T` on,
-the rule at date `0` is the majority rule, and in that outcome both small
+the rule at every node is the town's own heads rule, and in that outcome both small
 owners lose over their lives against the rest, so those who gain cannot
 carry the motion under the heads rule. No step bound `hstep` and no wage step
 `hwage` is assumed: capital is within `δ` of `K'` far enough before `T` by
@@ -3349,18 +3360,26 @@ theorem heads_charter_two_date {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500)
     let a : Fin 3 → IHist Unit → ℝ := fun j _ => W.x0 j * K
     Steady W (1 / 50) 0 lam Kb (62 / 95) ∧ capTot W.P = q ∧ W.VoteEq q z a ∧
       ∀ T ≥ T0, ∃ c' z' a', c' ≤ q ∧
-        (sunset W VotingRulesOnMenu.majorityRule 0 1 T ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩ le_rfl
-          (fun j => continuous_apply j)).VoteEq c' z' a' ∧
+        (sunset W (headsRule (Fin 3)) 0 1 T ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩ le_rfl
+          (fun _ => continuous_const)).VoteEq c' z' a' ∧
         (∀ t, z' (CompleteLoopLongShare.at' t) 2 = if t < T then 0 else 1) ∧
         (∀ j, j ≠ 0 → LifeLoss W q z a
-          (sunset W VotingRulesOnMenu.majorityRule 0 1 T ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩ le_rfl
-            (fun j => continuous_apply j)) c' z' a' j) ∧
+          (sunset W (headsRule (Fin 3)) 0 1 T ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩ le_rfl
+            (fun _ => continuous_const)) c' z' a' j) ∧
         ¬ VotingPower.Decisive (W.rule.weights W.x0) W.rule.quota
           (@Finset.filter _ (fun j => LifeGain W q z a
-            (sunset W VotingRulesOnMenu.majorityRule 0 1 T ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩ le_rfl
-              (fun j => continuous_apply j)) c' z' a' j) (Classical.decPred _) univ) ∧
-        (sunset W VotingRulesOnMenu.majorityRule 0 1 T ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩ le_rfl
-          (fun j => continuous_apply j)).rl (CompleteLoopLongShare.at' 0) = VotingRulesOnMenu.majorityRule := by
+            (sunset W (headsRule (Fin 3)) 0 1 T ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩ le_rfl
+              (fun _ => continuous_const)) c' z' a' j) (Classical.decPred _) univ) ∧
+        (sunset W (headsRule (Fin 3)) 0 1 T ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩ le_rfl
+          (fun _ => continuous_const)).rl (CompleteLoopLongShare.at' 0) = headsRule (Fin 3) := by
+  classical
+  obtain ⟨K, K', u1, w1, u2, w2, l1, l2, _l3⟩ := small_levels h0 h1
+  obtain ⟨Kb, -, b1, b2⟩ := town_top K
+  set q := computeAt (townP 1 1) Kb with hqd
+  set W := smallW (headsRule (Fin 3)) K q lam with hWd
+  have S : Steady W (1 / 50) 0 lam Kb (62 / 95) := small_steady (r := headsRule (Fin 3)) le_rfl (fun _ => continuous_const) u1 b1 b2 h0 h1
+  have hq : 0 < q := computeAt_pos (townP_regular one_pos one_pos) (u1.trans_le b1)
+  have hcq : capTot W.P = q := by show ∑ _j : Fin 1, q = q; simp
   have eα : W.prod.α = 33 / 100 := by show scarceP.α = _; norm_num [scarceP, ordP]
   have eω : W.prod.ω = 62 / 100 := by show 1 - scarceP.α - scarceP.γ = _; norm_num [scarceP, ordP]
   have eδ : W.P.δ = 2 / 25 := by show scarceP.δ = _; norm_num [scarceP, ordP]
@@ -3433,28 +3452,28 @@ theorem heads_charter_two_date {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500)
   intro W' z a
   refine ⟨S, hcq, hv, fun T hT => ?_⟩
   obtain ⟨c', z', a', hc', h', hs⟩ :=
-    sunsetOutcome_exists S (r := VotingRulesOnMenu.majorityRule) (τ' := 0) (τ := 1) (T := T)
-      h00 h11 le_rfl (fun j => continuous_apply j)
+    sunsetOutcome_exists S (r := headsRule (Fin 3)) (τ' := 0) (τ := 1) (T := T)
+      h00 h11 le_rfl (fun _ => continuous_const)
   have lose1 : LifeLoss W q z a
-      (sunset W VotingRulesOnMenu.majorityRule 0 1 T h00 h11 le_rfl (fun j => continuous_apply j))
+      (sunset W (headsRule (Fin 3)) 0 1 T h00 h11 le_rfl (fun _ => continuous_const))
       c' z' a' 1 := by
     have key := key1 T (le_trans (le_max_left _ _) (le_trans (le_max_left _ _) hT))
-      (sameEconomy_sunset VotingRulesOnMenu.majorityRule 0 1 T h00 h11 le_rfl
-        (fun j => continuous_apply j)) hc'
-      (S.sunset VotingRulesOnMenu.majorityRule 0 1 T h00 h11 le_rfl
-        (fun j => continuous_apply j)) z' a' h' hs
+      (sameEconomy_sunset (headsRule (Fin 3)) 0 1 T h00 h11 le_rfl
+        (fun _ => continuous_const)) hc'
+      (S.sunset (headsRule (Fin 3)) 0 1 T h00 h11 le_rfl
+        (fun _ => continuous_const)) z' a' h' hs
     rwa [hcq] at key
   have lose2 : LifeLoss W q z a
-      (sunset W VotingRulesOnMenu.majorityRule 0 1 T h00 h11 le_rfl (fun j => continuous_apply j))
+      (sunset W (headsRule (Fin 3)) 0 1 T h00 h11 le_rfl (fun _ => continuous_const))
       c' z' a' 2 := by
     have key := key2 T (le_trans (le_max_right _ _) (le_trans (le_max_left _ _) hT))
-      (sameEconomy_sunset VotingRulesOnMenu.majorityRule 0 1 T h00 h11 le_rfl
-        (fun j => continuous_apply j)) hc'
-      (S.sunset VotingRulesOnMenu.majorityRule 0 1 T h00 h11 le_rfl
-        (fun j => continuous_apply j)) z' a' h' hs
+      (sameEconomy_sunset (headsRule (Fin 3)) 0 1 T h00 h11 le_rfl
+        (fun _ => continuous_const)) hc'
+      (S.sunset (headsRule (Fin 3)) 0 1 T h00 h11 le_rfl
+        (fun _ => continuous_const)) z' a' h' hs
     rwa [hcq] at key
   have lose : ∀ j, j ≠ 0 → LifeLoss W q z a
-      (sunset W VotingRulesOnMenu.majorityRule 0 1 T h00 h11 le_rfl (fun j => continuous_apply j))
+      (sunset W (headsRule (Fin 3)) 0 1 T h00 h11 le_rfl (fun _ => continuous_const))
       c' z' a' j := fun j hj => by
     have hjj : j = 1 ∨ j = 2 := by
       fin_cases j
@@ -3480,7 +3499,7 @@ with the levy on work at capital `K`; `K'` is the rest with the levy on
 claims. There is a `T0 ≥ 1`, not claimed sharp, such that at every second
 date `T ≥ T0` a charter sunset outcome exists (`sunsetOutcome_exists`): the
 ballot is pinned by the charter to claims before `T` and back to work from
-`T` on, the rule at date `0` is the heads rule, and in that outcome the first
+`T` on, the rule at every node is the town's own majority rule, and in that outcome the first
 household loses over its life against the rest, so those who gain cannot
 carry the motion under the majority rule. No step hypothesis is needed: the
 split never rises, so both barriers are proved, and the extra bound after the
@@ -3495,18 +3514,23 @@ theorem claims_charter_two_date {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500
     let a : Fin 3 → IHist Unit → ℝ := fun j _ => W.x0 j * K
     Steady W (1 / 50) 0 lam Kb (62 / 95) ∧ capTot W.P = q ∧ W.VoteEq q z a ∧
       ∀ T ≥ T0, ∃ c' z' a', c' ≤ q ∧
-        (sunset W (headsRule (Fin 3)) 1 0 T ⟨zero_le_one, le_rfl⟩ ⟨le_rfl, zero_le_one⟩ le_rfl
-          (fun _ => continuous_const)).VoteEq c' z' a' ∧
+        (sunset W (VotingRulesOnMenu.majorityRule) 1 0 T ⟨zero_le_one, le_rfl⟩ ⟨le_rfl, zero_le_one⟩ le_rfl
+          (fun j => continuous_apply j)).VoteEq c' z' a' ∧
         (∀ t, z' (CompleteLoopLongShare.at' t) 2 = if t < T then 1 else 0) ∧
         LifeLoss W q z a
-          (sunset W (headsRule (Fin 3)) 1 0 T ⟨zero_le_one, le_rfl⟩ ⟨le_rfl, zero_le_one⟩ le_rfl
-            (fun _ => continuous_const)) c' z' a' 0 ∧
+          (sunset W (VotingRulesOnMenu.majorityRule) 1 0 T ⟨zero_le_one, le_rfl⟩ ⟨le_rfl, zero_le_one⟩ le_rfl
+            (fun j => continuous_apply j)) c' z' a' 0 ∧
         ¬ VotingPower.Decisive (W.rule.weights W.x0) W.rule.quota
           (@Finset.filter _ (fun j => LifeGain W q z a
-            (sunset W (headsRule (Fin 3)) 1 0 T ⟨zero_le_one, le_rfl⟩ ⟨le_rfl, zero_le_one⟩ le_rfl
-              (fun _ => continuous_const)) c' z' a' j) (Classical.decPred _) univ) ∧
-        (sunset W (headsRule (Fin 3)) 1 0 T ⟨zero_le_one, le_rfl⟩ ⟨le_rfl, zero_le_one⟩ le_rfl
-          (fun _ => continuous_const)).rl (CompleteLoopLongShare.at' 0) = headsRule (Fin 3) := by
+            (sunset W (VotingRulesOnMenu.majorityRule) 1 0 T ⟨zero_le_one, le_rfl⟩ ⟨le_rfl, zero_le_one⟩ le_rfl
+              (fun j => continuous_apply j)) c' z' a' j) (Classical.decPred _) univ) ∧
+        (sunset W (VotingRulesOnMenu.majorityRule) 1 0 T ⟨zero_le_one, le_rfl⟩ ⟨le_rfl, zero_le_one⟩ le_rfl
+          (fun j => continuous_apply j)).rl (CompleteLoopLongShare.at' 0) = VotingRulesOnMenu.majorityRule := by
+  classical
+  obtain ⟨K', K, w1, u1, w2, u2, l1, l2, -⟩ := small_levels h0 h1
+  obtain ⟨Kb, -, b1, b2⟩ := town_top K
+  set q := computeAt (townP 1 1) Kb with hqd
+  set W := smallW VotingRulesOnMenu.majorityRule K q lam with hWd
   have S : Steady W (1 / 50) 0 lam Kb (62 / 95) := small_steady (r := VotingRulesOnMenu.majorityRule) le_rfl (fun j => continuous_apply j) u1 b1 b2 h0 h1
   have hq : 0 < q := computeAt_pos (townP_regular one_pos one_pos) (u1.trans_le b1)
   have hcq : capTot W.P = q := by show ∑ _j : Fin 1, q = q; simp
@@ -3600,11 +3624,11 @@ theorem claims_charter_two_date {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500
   intro W' z a
   refine ⟨S, hcq, hv, fun T hT => ?_⟩
   obtain ⟨c', z', a', hc', h', hs⟩ :=
-    sunsetOutcome_exists S (r := headsRule (Fin 3)) (τ' := 1) (τ := 0) (T := T)
-      h11 h00 le_rfl (fun _ => continuous_const)
+    sunsetOutcome_exists S (r := VotingRulesOnMenu.majorityRule) (τ' := 1) (τ := 0) (T := T)
+      h11 h00 le_rfl (fun j => continuous_apply j)
   have hTbound := hT0 T ((le_max_left _ _).trans hT)
   have lose : LifeLoss W q z a
-      (sunset W (headsRule (Fin 3)) 1 0 T h11 h00 le_rfl (fun _ => continuous_const))
+      (sunset W (VotingRulesOnMenu.majorityRule) 1 0 T h11 h00 le_rfl (fun j => continuous_apply j))
       c' z' a' 0 := by
     have key := foresight_above_two_date S h0 (small_classes _ K q lam) (τ := 0) (τ' := 1) (K1 := K')
       (dw := lam * s * W.prod.top K) (D2 := lam * W.prod.top K / 2) (T := T) (by omega) h00 h11 one_pos
@@ -3624,8 +3648,8 @@ theorem claims_charter_two_date {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500
           + (lam * W.prod.top K / 2) * (24 / 25 : ℝ) ^ T
           < (1 - 0) * lam * W.prod.top K * (7 / 10 - 1 / 2) * (1 - 24 / 25)
         linarith) hc'
-      (sameEconomy_sunset (headsRule (Fin 3)) 1 0 T h11 h00 le_rfl (fun _ => continuous_const))
-      (S.sunset (headsRule (Fin 3)) 1 0 T h11 h00 le_rfl (fun _ => continuous_const)) h' hs
+      (sameEconomy_sunset (VotingRulesOnMenu.majorityRule) 1 0 T h11 h00 le_rfl (fun j => continuous_apply j))
+      (S.sunset (VotingRulesOnMenu.majorityRule) 1 0 T h11 h00 le_rfl (fun j => continuous_apply j)) h' hs
     rwa [hcq] at key
   refine ⟨c', z', a', by rwa [hcq] at hc', h', hs, lose,
     fun hdec => claims_unmoved 1 ⟨zero_le_one, le_rfl⟩
