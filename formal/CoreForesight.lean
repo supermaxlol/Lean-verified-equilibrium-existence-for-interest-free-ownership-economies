@@ -212,7 +212,7 @@ theorem seq_never_below (hσ : 0 < σ) (_hβ : 0 < β) (h : SeqPath σ β l Rs w
     linarith [grow s, h.cap (t + 1 + s + 1)]
 
 /-- **Capital never passes an upper barrier when the split changes (PROVED, conditional on the step bound `hstep`)**, whoever owns what. Above the barrier saving pays a fixed amount less than patience once capital is a fixed amount above it, and the pay for all the work stays above a fixed positive amount. The one step that a changing split can break is `hstep`: when capital rises above the barrier, the rise in the pay for all the work, if it rises, is at most the rise in all resources `Rs t * K t + ws t`. With a split that never rises this step is proved below (`seq_barrier_above`); with a split that rises it is a named hypothesis, and the barrier is then **PARTIAL**. This is `never_above` read date by date. -/
-theorem seq_never_above (hσ : 0 < σ) (hβ : 0 < β) (h : SeqPath σ β l Rs ws K A e) {Khi : ℝ} (hhi : 0 < Khi) (h0 : K 0 ≤ Khi)
+theorem seq_never_above (hσ : 0 < σ) (_hβ : 0 < β) (h : SeqPath σ β l Rs ws K A e) {Khi : ℝ} (_hhi : 0 < Khi) (h0 : K 0 ≤ Khi)
     (hRpos : ∀ t, 0 < Rs t)
     (hq : ∀ K2 : ℝ, Khi < K2 → ∃ q : ℝ, 0 < q ∧ q < 1 ∧ ∀ t, K2 ≤ K t → β * Rs t ≤ q)
     (hwmin : ∃ wmin : ℝ, 0 < wmin ∧ ∀ t, Khi < K t → wmin ≤ ws t)
