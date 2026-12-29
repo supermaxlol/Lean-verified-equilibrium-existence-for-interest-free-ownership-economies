@@ -432,12 +432,12 @@ theorem prod_sequential_equilibrium
           show p (t', g) * (x i (t', g)
               + (if (t', g).1 = t then eps else 0))
             = p (t', g) * x i (t', g) + p (t', g) * eps
-          split_ifs
-          rw [mul_add]
+          split_ifs with h2
+          · rw [mul_add]
+          · exact absurd h h2
         rw [Finset.sum_congr rfl (fun g _ => hterm g),
           Finset.sum_add_distrib, ← Finset.sum_mul, hpsum, one_mul]
-      · split_ifs with h2
-        · exact absurd h2 h
+      · split_ifs
         rw [add_zero]
         unfold vd
         refine Finset.sum_congr rfl (fun g _ => ?_)
@@ -461,6 +461,7 @@ theorem prod_sequential_equilibrium
             = vd p t' (GeneralOwnership.flatten (P.ω i))
               + ∑ k, nodeDividend P.θ p y i k t' := by
           rw [hwealth, h]
+        have hvd_eq : vd p t' (x i) = vd p t (x i) := by rw [h]
         linarith
       · split_ifs
         rw [add_zero]
