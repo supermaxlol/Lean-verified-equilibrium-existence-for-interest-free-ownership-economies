@@ -424,13 +424,13 @@ theorem bestAny_iff_bestN (hσ : σ ≠ 1) :
 
 end DefsAny
 
-omit [Fintype I] [DecidableEq I] [Fintype Nd] [DecidableEq Nd] in
+omit [DecidableEq I] [Fintype Nd] [DecidableEq Nd] in
 /-- Consumption does not see the utility in the frame. -/
 theorem frame_cN (V : VTree Nd I κ J) (ut₁ ut₂ : I → ℝ → ℝ) (r : Nd → ℝ)
     (y : I → Nd → ℝ) (j : I) (a : Nd → ℝ) (n : Nd) :
     cN (frame V ut₁) r y j a n = cN (frame V ut₂) r y j a n := rfl
 
-omit [Fintype I] [DecidableEq I] [Fintype Nd] [DecidableEq Nd] in
+omit [DecidableEq I] [Fintype Nd] [DecidableEq Nd] in
 /-- Weights do not see the utility in the frame. -/
 theorem frame_pi (V : VTree Nd I κ J) (ut₁ ut₂ : I → ℝ → ℝ) (j : I) (n : Nd) :
     (frame V ut₁).π j n = (frame V ut₂).π j n := rfl
@@ -605,6 +605,7 @@ theorem nums_mem_any (h : VHypTAny V lbar M ch ψ) {mm ybar : ℝ} (hmm : 0 < mm
     nums V (hold ψ M) z ∈ Num Nd I ybar (RbV V mm M) (YbV V M) :=
   nums_memA (hypTA_two_any h) hmm hm hy hz
 
+omit [Fintype Nd] [DecidableEq Nd] in
 theorem nums_cont_any (h : VHypTAny V lbar M ch ψ) :
     ContinuousOn (fun z => nums V (hold ψ M) z) (ZBox V MM ch) :=
   nums_contA (V := sigV V fun _ => 2) (hypTA_two_any h)
@@ -672,6 +673,7 @@ theorem first_order_any (h : BestAny E σ r y j a) (hb : Limits E j b) :
   push Not at hne
   linarith [mul_pos h0 hne]
 
+omit [Fintype I] [DecidableEq I] [DecidableEq Nd] in
 /-- **What a change in incomes is worth at most, log allowed
 (PROVED).** -/
 theorem gain_le_any (h : BestAny E σ r y j a) {y' : I → Nd → ℝ} (hb : Limits E j b)
@@ -713,7 +715,9 @@ theorem gains_pos_any {j : I} {n : Nd} {y' : I → Nd → ℝ}
     (fun k => mul_pos (pow_pos (h.reg.β_pos j) _) (h.pr_pos k)) (hb j) hbl hbc
   refine lt_of_lt_of_le (sub_pos.mpr hlt) (h1.trans (le_of_eq (sum_congr rfl fun k _ => ?_)))
   unfold mu
-  rw [frame_cN V (fun j => uAny (V.σ j)) (fun j => crraUtility (V.σ j))]
+  rw [frame_pi V (fun j => uAny (V.σ j)) (fun j => crraUtility (V.σ j)),
+    frame_cN V (fun j => uAny (V.σ j)) (fun j => crraUtility (V.σ j))]
+  show V.P.β j ^ V.tr.rank k * V.pr k * _ = _
   ring
 
 /-- **Who gains from another split, log allowed (PROVED).** -/
@@ -737,6 +741,7 @@ theorem mu_pos_any (j : I) (n : Nd) : 0 < mu V (hold ψ M) z a j n :=
   mul_pos (mul_pos (pow_pos (h.reg.β_pos j) _) (h.pr_pos n))
     (Real.rpow_pos_of_pos ((hb j).2.1 n) _)
 
+omit [DecidableEq Nd] in
 theorem xN_nonneg_any (n : Nd) (j : I) : 0 ≤ xN V (hold ψ M) z a n j := by
   refine div_nonneg ?_ (kN_pos_any h z n).le
   unfold ain
@@ -913,6 +918,7 @@ theorem voteEqAny_of_slopes {V : VTree Nd I κ J} {lbar M ch MM : ℝ} {ψ : Nd 
       (le_max_left _ _) (hs.invest_up n G hG) (hs.invest_down n G hG)
       fun i hi => invest_gain_any h hz hb hcap hθ (hg i hi)
 
+omit [DecidableEq Nd] in
 /-- **When capital stays in the band, the reading changes nothing,
 log allowed (PROVED).** `voteEq_hold_iff` with `MovesAny`. -/
 theorem voteEqAny_hold_iff {V : VTree Nd I κ J} {ψ : Nd → ℝ} {M : ℝ} {z : Plan Nd}
@@ -972,6 +978,7 @@ theorem voteEqAny_hold_iff {V : VTree Nd I κ J} {ψ : Nd → ℝ} {M : ℝ} {z 
 section FloorsAny
 variable {E : TreeEcon Nd I} {σ : ℝ} {r : Nd → ℝ} {y : I → Nd → ℝ} {j : I} {a b : Nd → ℝ} {β low cap : ℝ}
 
+omit [Fintype I] [DecidableEq I] [DecidableEq Nd] in
 theorem best_floor_of_safe_any (hσ0 : 0 < σ) (hσ : σ ≤ 1)
     (hπ : ∀ n, 0 < E.π j n) (hβ : β < 1)
     (hsum : ∑ n, E.π j n ≤ 1 / (1 - β))
@@ -1069,25 +1076,6 @@ theorem best_floor_of_safe_any (hσ0 : 0 < σ) (hσ : σ ≤ 1)
     (div_nonneg (hπ n0).le (mul_pos (Real.rpow_pos_of_pos two_pos σ) hK).le)
     hkey3 (by positivity : (0 : ℝ) ≤ 1 / σ)
   rwa [← Real.rpow_mul hx0.le, mul_one_div_cancel hσ0.ne', Real.rpow_one] at h9
-
-end FloorBelow
-
-section ConsFloor
-
-variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
-variable {Nd : Type*} [Fintype Nd] [DecidableEq Nd]
-
-/-- **The consumption floor of a working household in an equilibrium
-(PROVED).** In a vote equilibrium, given the income floor, nonnegative
-returns, the goods cap on consumption, and the chance accounting,
-a working household below log consumes at least
-`cLowA (V.σ j) (β ^ rank * pr) (KbA V lbar m0 c M j)` at every node:
-the consumption field of `NodeBoundsA`, proved from its other
-fields' bounds. Composed from `best_floor_of_safe_any` with the
-zero-claims rival and `weights_le`. -/
-
-  unfold capI iN
-  linarith
 
 /-- **The consumption floor at one node at or below log (PROVED).**
 `best_floor_of_safe_any` with the rival floor asked only at the
@@ -1197,17 +1185,6 @@ theorem best_floor_at_node_any {Nd' I' : Type*} [Fintype Nd']
     hkey3 (by positivity : (0 : ℝ) ≤ 1 / σ)
   rwa [← Real.rpow_mul hx0.le, mul_one_div_cancel hσ0.ne', Real.rpow_one] at h9
 
-omit [DecidableEq S] [Nonempty S] in
-/-- **Best plans pass to the limit below log, a household may
-not work (PROVED).** `bestA_of_limit` with everybody working
-removed: the stopped rival is mixed with a small weight `θ` of
-the safe plan `pl`, whose consumption is at least `low > 0` on
-every cut, so the rival is admissible where the stopped rival
-alone eats nothing. The mix loses at most `ε / 2` by the chord
-bound `crra_chord`, the utility floor below log and the goods
-cap; the rest is the two-sided tail bound of
-`bestA_of_limit`. -/
-
 end FloorsAny
 
 /-- **A consumption floor at every positive curvature (PROVED).**
@@ -1260,7 +1237,8 @@ theorem best_floor_first_order_any {Nd' I' : Type*} [Fintype Nd']
     · have he : |1 - σ| = σ - 1 := by
         rw [abs_of_nonpos (by linarith)]; ring
       have h1 : cap ^ (1 - σ) = (cap⁻¹) ^ (σ - 1) := by
-        rw [← Real.inv_rpow hcap0.le, show -(σ - 1) = 1 - σ by ring]
+        rw [Real.inv_rpow hcap0.le, ← Real.rpow_neg hcap0.le]
+        congr 1; ring
       rw [he, h1]
       exact Real.rpow_le_rpow (inv_nonneg.mpr hcap0.le) (le_max_right _ _) (by linarith)
   have h3 : (∑ n, E.π j n * cN E r y j a n ^ (1 - σ))
@@ -1271,7 +1249,7 @@ theorem best_floor_first_order_any {Nd' I' : Type*} [Fintype Nd']
       refine Finset.sum_le_sum fun n _ => mul_le_mul_of_nonneg_left ?_ (hπ n).le
       rcases le_total σ 1 with hσ1 | hσ1
       · exact Real.rpow_le_rpow (hca n).le (hcap n) (by linarith)
-      · exact Real.rpow_le_rpow_of_nonpos (hca n) (hcap n) (by linarith)
+      · exact Real.rpow_le_rpow_of_nonpos hcap0 (hcap n) (by linarith)
     have h5 : (∑ n, E.π j n) * cap ^ (1 - σ)
         ≤ (1 / (1 - β)) * B ^ |1 - σ| :=
       mul_le_mul hsum hcapB (Real.rpow_nonneg hcap0.le _)
@@ -1317,7 +1295,6 @@ theorem best_floor_first_order_any {Nd' I' : Type*} [Fintype Nd']
     have he2 : B ^ |1 - σ| / (1 - β) * ((1 - β) * x ^ σ)
         = x ^ σ * B ^ |1 - σ| := by
       field_simp
-      ring
     rw [he1, he2] at h8
     linarith [h8]
   have h9 := Real.rpow_le_rpow
@@ -1379,6 +1356,7 @@ theorem best_floor_uniform_near_log {Nd' I' : Type*} [Fintype Nd']
 section GoodsAny
 variable {V : VTree Nd I κ J} {z : Plan Nd} {a : I → Nd → ℝ}
 
+omit [DecidableEq Nd] in
 theorem owned_all_any (hx : ∑ j, V.x0 j = 1) (hv : VoteEqAny V plain z a) (n : Nd) :
     ∑ j, ain (frame V fun j => crraUtility (V.σ j)) j (a j) n = kN V plain z n := by
   show ∑ j, (match V.tr.par n with
@@ -1413,11 +1391,6 @@ theorem goods_cons_any (hx : ∑ j, V.x0 j = 1) (hℓ : ∑ j, V.ℓ j = 1) (hP 
   rw [h2]
   ring
 
-/-- **Goods balance at every node, with nothing left over (PROVED).** What the
-households use, the capital they carry out, the voted investment in capacity,
-the levy and the running cost of the compute in use are all of output and the
-undepreciated capital. The rent that is not invested is part of what
-households use or carry out, so no goods are lost when compute is scarce. -/
 end GoodsAny
 
 /-- **The consumption floor of a working household below log, in
@@ -1454,6 +1427,7 @@ variable {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
   (h : VHypTAny V lbar M ch ψ) {z : Plan Nd} {a : I → Nd → ℝ}
 include h
 
+omit [DecidableEq Nd] in
 /-- The capacity, the split and the share are in the box, whatever carried
 capital does. -/
 theorem in_box_any (hv : VoteEqAny V (hold ψ M) z a) : ∃ MM, z ∈ ZBox V MM ch := by
@@ -1509,7 +1483,7 @@ theorem node_bounds_any {V : VTree Nd I κ J} {lbar m0 M c ch : ℝ}
     {a : I → Nd → ℝ} (hv : VoteEqAny V plain z a)
     (hr : ∀ n, CompleteLoopVoteTree.Inner V n → ψ n ≤ z n 0 ∧ z n 0 ≤ M) (n : Nd) :
     NodeBoundsM V lbar m0 M c ch z a n := by
-  obtain ⟨MM, hz⟩ := in_box_any h ((voteEq_hold_iff hr).1.mpr hv)
+  obtain ⟨MM, hz⟩ := in_box_any h ((voteEqAny_hold_iff hr).1.mpr hv)
   have ek := kN_plain (V := V) hr
   have es := spN_plain (V := V) hr
   have hk : ∀ n, m0 ≤ kFl V ψ n := fun n => by
@@ -1539,7 +1513,7 @@ theorem node_bounds_any {V : VTree Nd I κ J} {lbar m0 M c ch : ℝ}
   have hnum : ∀ n, (0 ≤ (nums V plain z).1 n ∧ (nums V plain z).1 n ≤ RbV V m0 M) ∧
       ∑ j, (nums V plain z).2 j n ≤ YbV V M := fun n => by
     have h1 := nums_mem_any (ybar := 0) h hm hk (fun j n => mul_nonneg (lab_nonneg_any h j n) (mul_nonneg hw0.le
-      (h.mreg.Y_pos (cFl_posA h n) (kFl_posA h n)).le)) hz
+      (h.mreg.Y_pos (cFl_pos_any h n) (kFl_pos_any h n)).le)) hz
     rw [hn] at h1
     exact ⟨h1.1 n, h1.2.2 n⟩
   have hK := kN_mem_any h z n
@@ -1553,7 +1527,7 @@ theorem node_bounds_any {V : VTree Nd I κ J} {lbar m0 M c ch : ℝ}
     have hK := kN_mem_any h z n
     rw [ek] at hK
     have hK0 : 0 < kN V plain z n := by rw [← ek]; exact kN_pos_any h z n
-    have h1 := CompleteLoopVoteTreeChain.goods_cons_any h.x0_sum h.ℓ_sum h.mreg hv n hK0 (cap_pos_any h hz n)
+    have h1 := goods_cons_any h.x0_sum h.ℓ_sum h.mreg hv n hK0 (cap_pos_any h hz n)
     have h2 := spN_bounds_any h hz n (hz n).2.2.2
     rw [es] at h2
     have hY : 0 < yN V plain z n := h.mreg.Y_pos (cap_pos_any h hz n) hK0
@@ -1620,7 +1594,7 @@ def BandsAny (D : VData I κ J) (lbar : ℝ) (k : ℕ)
 
 /-- The envelope curvature: log households read at `3 / 2`, every
 other household at its own curvature. -/
-def capSig (D : VData I κ J) (j : I) : ℝ := if D.σ j = 1 then 3 / 2 else D.σ j
+noncomputable def capSig (D : VData I κ J) (j : I) : ℝ := if D.σ j = 1 then 3 / 2 else D.σ j
 
 theorem capSig_pos {D : VData I κ J} {lbar : ℝ} (b : VoteBaseAny D lbar) (j : I) :
     0 < capSig D j ∧ capSig D j ≠ 1 := by
@@ -1673,7 +1647,7 @@ theorem bandsAny_of_voteBaseAny [Nonempty I] {D : VData I κ J} {lbar : ℝ}
         apply one_div_le_one_div_of_le (by norm_num)
         have : (0 : ℝ) ≤ q := Nat.cast_nonneg q
         linarith
-      refine ⟨by rw [h1]; linarith, by rw [h1]; positivity, ?_⟩
+      refine ⟨by rw [h1]; linarith, by rw [h1]; exact ne_of_gt (by linarith), ?_⟩
       show s q j ≤ capSig D j
       unfold capSig
       rw [ite_eq_left h, h1]
@@ -1686,7 +1660,7 @@ theorem bandsAny_of_voteBaseAny [Nonempty I] {D : VData I κ J} {lbar : ℝ}
   have hslim : ∀ j, Tendsto (fun q => s q j) atTop (𝓝 (D.σ j)) := by
     intro j
     by_cases h : D.σ j = 1
-    · have he : (fun q => s q j) = fun q => 1 + 1 / (q + 2 : ℝ) := by
+    · have he : (fun q => s q j) = fun q : ℕ => 1 + 1 / (q + 2 : ℝ) := by
         funext q; rw [hsdef]; simp [h]
       rw [he, h]
       have h1 : Tendsto (fun q : ℕ => (1 : ℝ) / (q + 2 : ℝ)) atTop (𝓝 0) :=
@@ -1721,11 +1695,17 @@ theorem bandsAny_of_voteBaseAny [Nonempty I] {D : VData I κ J} {lbar : ℝ}
       rw [h1]; exact b.σ_pos j)
   have hσV : ∀ j, V.σ j = D.σ j := fun j => by rw [← hV]; rfl
   have hPV : V.P = D.P := by rw [← hV]; rfl
+  have hcTch : cT ≤ ch := by
+    have h1 := (hypq 0).cl_le n0
+    rwa [show (sigV V (s 0)).cl n0 = cT from congrFun hcl n0] at h1
+  have hgTopEq : ∀ q, gTop (sigV V (s q)).toVData M = gTop D M := fun q => by
+    unfold gTop; rw [← hV]
   obtain ⟨j0⟩ := ‹Nonempty I›
   obtain ⟨n0⟩ := ‹Nonempty Nd›
   have hgTop : 0 < gTop D M := by
     have h1 := (hvq 0).best j0 |>.2.1 n0
     have h2 := (hnbq 0 n0).consumption j0 |>.2
+    rw [hgTopEq 0] at h2
     exact h1.trans_le h2
   set MM : ℝ := (Fintype.card I : ℝ) * gTop D M + M + ch + 1 with hMMdef
   have hMM0 : 0 ≤ MM := by
@@ -1733,10 +1713,11 @@ theorem bandsAny_of_voteBaseAny [Nonempty I] {D : VData I κ J} {lbar : ℝ}
     have h1 : 0 ≤ (Fintype.card I : ℝ) * gTop D M :=
       mul_nonneg (Nat.cast_nonneg _) hgTop.le
     have h2 : 0 < M := hm0.trans_le (hmK.trans hKM)
-    have h3 : cT ≤ ch := (hypq 0).cl_le n0
+    have h3 : cT ≤ ch := hcTch
     linarith [hc, hccT]
-  have haq : ∀ q j n, aq q j n ∈ Set.Icc 0 (gTop D M) :=
-    fun q j n => (hnbq q n).claims j
+  have haq : ∀ q j n, aq q j n ∈ Set.Icc 0 (gTop D M) := fun q j n => by
+    have h1 := (hnbq q n).claims j
+    rwa [hgTopEq q] at h1
   have hzboxq : ∀ q, zq q ∈ ZBox V MM ch := by
     intro q
     obtain ⟨MMq, hbox⟩ := in_boxA (hypq q)
@@ -1753,7 +1734,7 @@ theorem bandsAny_of_voteBaseAny [Nonempty I] {D : VData I κ J} {lbar : ℝ}
         _ ≤ MM := by
             rw [hMMdef]
             have h2 : 0 < M := hm0.trans_le (hmK.trans hKM)
-            have h3 : cT ≤ ch := (hypq 0).cl_le n0
+            have h3 : cT ≤ ch := hcTch
             linarith [hc, hccT]
   -- diagonal subsequence
   set MM' : ℝ := MM + ch + 1 with hMM'def
@@ -1765,13 +1746,15 @@ theorem bandsAny_of_voteBaseAny [Nonempty I] {D : VData I κ J} {lbar : ℝ}
       (isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_Icc)
   have hboxMem : ∀ q n i, zq q n i ∈ Set.Icc (-MM') MM' := by
     intro q n i
-    have hch0 : 0 < ch := hc.trans_le (hccT.trans ((hypq 0).cl_le n0))
+    have hch0 : 0 < ch := hc.trans_le (hccT.trans hcTch)
     have hMM'1 : (1 : ℝ) ≤ MM' := by rw [hMM'def]; linarith [hMM0, hch0]
+    have hMM'ge : MM + ch + 1 ≤ MM' := le_of_eq hMM'def.symm
+    have hcln : V.cl n = cT := congrFun hcl n
     fin_cases i
-    · exact ⟨by linarith [(hzboxq q n).1.1, hMM0, hch0],
-        by linarith [(hzboxq q n).1.2, hch0]⟩
-    · exact ⟨by linarith [(hzboxq q n).2.1.1, hc, hccT, hMM0, hch0],
-        by linarith [(hzboxq q n).2.1.2, hMM0]⟩
+    · exact ⟨by linarith [(hzboxq q n).1.1, hMM0, hch0, hMM'ge],
+        by linarith [(hzboxq q n).1.2, hch0, hMM'ge]⟩
+    · exact ⟨by linarith [(hzboxq q n).2.1.1, hc, hccT, hMM0, hch0, hMM'ge, hcln.le],
+        by linarith [(hzboxq q n).2.1.2, hMM0, hMM'ge]⟩
     · have h1 := (hzboxq q n).2.2.1
       have h2 : V.tlo ≤ zq q n 2 := (V.keep.lo_ge n).trans h1.1
       have h3 : zq q n 2 ≤ V.thi := h1.2.trans (V.keep.hi_le n)
@@ -1783,409 +1766,409 @@ theorem bandsAny_of_voteBaseAny [Nonempty I] {D : VData I κ J} {lbar : ℝ}
     (x := fun q => (aq q, zq q))
     (fun q => ⟨fun j _ n _ => haq q j n, fun n _ i _ => hboxMem q n i⟩)
   -- pointwise convergence along the subsequence
-    set Z : ℕ → Plan Nd := fun q => zq (φ q) with hZdef
-    set A : ℕ → I → Nd → ℝ := fun q => aq (φ q) with hAdef
-    have haLim : ∀ j n, Tendsto (fun q => A q j n) atTop (𝓝 (a j n)) :=
-      fun j n => tendsto_pi_nhds.1 (tendsto_pi_nhds.1
-        ((continuous_fst.tendsto _).comp hl) j) n
-    have hzLim : ∀ n i, Tendsto (fun q => Z q n i) atTop (𝓝 (z n i)) :=
-      fun n i => tendsto_pi_nhds.1 (tendsto_pi_nhds.1
-        ((continuous_snd.tendsto _).comp hl) n) i
-    have hzPi : Tendsto Z atTop (𝓝 z) :=
-      tendsto_pi_nhds.2 fun n => tendsto_pi_nhds.2 fun i => hzLim n i
-    have hband : ∀ n, Inner V n → m0 ≤ z n 0 ∧ z n 0 ≤ M := fun n hn =>
-      ⟨ge_of_tendsto' (hzLim n 0) fun q => (hbandq (φ q) n hn).1,
-       le_of_tendsto' (hzLim n 0) fun q => (hbandq (φ q) n hn).2⟩
-    have haMem : ∀ j n, a j n ∈ Set.Icc 0 (gTop D M) :=
-      fun j n => haBox j trivial n trivial
-    have hzB : z ∈ ZBox V MM ch := by
-      intro n
-      have hclearq : ∀ q, Z q n 0 = ∑ j, A q j n := fun q => (hvq (φ q)).clear n
-      have hclearLim : z n 0 = ∑ j, a j n :=
-        tendsto_nhds_unique (hzLim n 0)
-          ((tendsto_finsetSum _ fun j _ => haLim j n).congr fun q => (hclearq q).symm)
-      refine ⟨⟨by rw [hclearLim]; exact sum_nonneg fun j _ => (haMem j n).1, ?_⟩,
-        ⟨ge_of_tendsto' (hzLim n 1) fun q => (hzboxq (φ q) n).2.1.1,
-         le_of_tendsto' (hzLim n 1) fun q => (hzboxq (φ q) n).2.1.2⟩,
-        ⟨ge_of_tendsto' (hzLim n 2) fun q => (hzboxq (φ q) n).2.2.1.1,
-         le_of_tendsto' (hzLim n 2) fun q => (hzboxq (φ q) n).2.2.1.2⟩,
-        ⟨ge_of_tendsto' (hzLim n 3) fun q => (hzboxq (φ q) n).2.2.2.1,
-         le_of_tendsto' (hzLim n 3) fun q => (hzboxq (φ q) n).2.2.2.2⟩⟩
-      rw [hclearLim]
-      calc ∑ j, a j n ≤ ∑ _j : I, gTop D M :=
-            sum_le_sum fun j _ => (haMem j n).2
-        _ = (Fintype.card I : ℝ) * gTop D M := by
-            rw [sum_const, card_univ, nsmul_eq_mul]
-        _ ≤ MM := by
-            rw [hMMdef]
-            have h2 : 0 < M := hm0.trans_le (hmK.trans hKM)
-            have h3 : cT ≤ ch := (hypq 0).cl_le n0
-            linarith [hc, hccT]
-    have hzw : Tendsto Z atTop (𝓝[ZBox V MM ch] z) :=
-      tendsto_nhdsWithin_iff.2 ⟨hzPi, Eventually.of_forall fun q => hzboxq (φ q)⟩
-    have hnums : Tendsto (fun q => nums V (hold (fun _ => m0) M) (Z q)) atTop
-        (𝓝 (nums V (hold (fun _ => m0) M) z)) :=
-      ((nums_cont_any hVany).continuousWithinAt hzB).tendsto.comp hzw
-    have hrLim : ∀ n, Tendsto (fun q => (nums V (hold (fun _ => m0) M) (Z q)).1 n)
-        atTop (𝓝 ((nums V (hold (fun _ => m0) M) z).1 n)) :=
-      fun n => tendsto_pi_nhds.1 ((continuous_fst.tendsto _).comp hnums) n
-    have hyLim : ∀ j n, Tendsto (fun q => (nums V (hold (fun _ => m0) M) (Z q)).2 j n)
-        atTop (𝓝 ((nums V (hold (fun _ => m0) M) z).2 j n)) :=
-      fun j n => tendsto_pi_nhds.1 (tendsto_pi_nhds.1
-        ((continuous_snd.tendsto _).comp hnums) j) n
-    have hainLim : ∀ (u : I → ℝ → ℝ) j n,
-        Tendsto (fun q => ain (frame V u) j (A q j) n) atTop
-          (𝓝 (ain (frame V u) j (a j) n)) := fun u j n => by
-      unfold ain
-      rcases (frame V u).tr.par n with _ | p
-      · exact tendsto_const_nhds
-      · exact haLim j p
-    -- consumption along the subsequence and in the limit
-    set consQ : ℕ → I → Nd → ℝ := fun q j n =>
-      cN (frame V fun j => uAny (V.σ j)) (nums V (hold (fun _ => m0) M) (Z q)).1
-        (nums V (hold (fun _ => m0) M) (Z q)).2 j (A q j) n with hconsQdef
-    set consLim : I → Nd → ℝ := fun j n =>
-      cN (frame V fun j => uAny (V.σ j)) (nums V (hold (fun _ => m0) M) z).1
-        (nums V (hold (fun _ => m0) M) z).2 j (a j) n with hconsLimdef
-    have hconsLim : ∀ j n, Tendsto (fun q => consQ q j n) atTop (𝓝 (consLim j n)) :=
-      fun j n => (((hrLim n).mul (hainLim _ j n)).add (hyLim j n)).sub (haLim j n)
-    -- the carry rival and its floor
-    set qq : ℝ := (1 - V.P.δ) / 2 with hqqdef
-    have hδ1 : V.P.δ < 1 := by rw [hPV]; exact b.δ_lt_one
-    have hqq0 : 0 ≤ qq := by rw [hqqdef]; linarith [hVany.reg.δ_le_one]
-    set pl : I → Nd → ℝ := fun j n => qq * (qq ^ V.tr.rank n * (V.x0 j * V.P.K0)) with hpldef
-    have hainPl : ∀ j n, ain (frame V fun j => uAny (V.σ j)) j (pl j) n
-        = qq ^ V.tr.rank n * (V.x0 j * V.P.K0) := fun j n => by
-      show (match V.tr.par n with
-        | none => V.x0 j * V.P.K0
-        | some m => pl j m) = _
-      rcases hp : V.tr.par n with _ | m
-      · simp [V.tr.rank_root n hp]
-      · rw [V.tr.rank_par n m hp, pow_succ]; simp only [hpldef]; ring
-    have hplLim : ∀ j, Limits (frame V fun j => uAny (V.σ j)) j (pl j) := by
-      intro j n
-      have hx : 0 ≤ qq ^ V.tr.rank n * (V.x0 j * V.P.K0) :=
-        mul_nonneg (pow_nonneg hqq0 _)
-          (mul_nonneg (hVany.x0_nonneg j) hVany.reg.K0_pos.le)
-      refine ⟨mul_nonneg hqq0 hx, fun _ => ?_⟩
-      rw [hainPl j n]
-      exact mul_le_mul_of_nonneg_right
-        (by show qq ≤ 1 - V.P.δ; rw [hqqdef]; linarith [hVany.reg.δ_le_one]) hx
-    have hlowPos : ∀ j n, 0 < lowAble V lbar (fun _ => m0) j n :=
-      fun j n => lowAble_pos (hypq 0) j n
-    have hrival : ∀ q j n, lowAble V lbar (fun _ => m0) j n ≤
-        cN (frame V fun j => uAny (V.σ j)) (nums V (hold (fun _ => m0) M) (Z q)).1
-          (nums V (hold (fun _ => m0) M) (Z q)).2 j (pl j) n := by
-      intro q j n
-      have hr : 1 - V.P.δ ≤ (nums V (hold (fun _ => m0) M) (Z q)).1 n := by
-        have h1 := return_ge_mixed (hypq (φ q)) (hvq (φ q)) (hbandq (φ q)) n
-        rwa [← nums_plain (hbandq (φ q))] at h1
-      have hy : V.lq * V.ℓ j / 2 * ((V.prod.ω - (1 - V.tlo) * lbar)
-            * V.prod.Y (cFl V n) (kFl V (fun _ => m0) n))
-          ≤ (nums V (hold (fun _ => m0) M) (Z q)).2 j n := by
-        have hY0 : 0 < V.prod.Y (cFl V n) (kFl V (fun _ => m0) n) :=
-          hVany.mreg.Y_pos (cFl_pos_any hVany n) (kFl_pos_any hVany n)
-        have hw0 : 0 < V.prod.ω - (1 - V.tlo) * lbar := sub_pos.mpr hVany.wage_ok
-        have hY : V.prod.Y (cFl V n) (kFl V (fun _ => m0) n)
-            ≤ yN V (hold (fun _ => m0) M) (Z q) n :=
-          hVany.mreg.Y_mono (cFl_pos_any hVany n)
-            (cap_mem_any hVany (hzboxq (φ q)) n).1 (kFl_pos_any hVany n)
-            (kN_mem_any hVany (Z q) n).1
-        have hwg : (V.prod.ω - (1 - V.tlo) * lbar)
-              * V.prod.Y (cFl V n) (kFl V (fun _ => m0) n)
-            ≤ wgN V (hold (fun _ => m0) M) (Z q) n := by
-          unfold wgN
-          exact mul_le_mul (split_pos_any hVany (hzboxq (φ q)) n).2.1 hY hY0.le
-            (split_pos_any hVany (hzboxq (φ q)) n).2.2.2.le
-        have hlab : V.lq * V.ℓ j ≤ V.lab j n := V.keep.lab_low j n
-        have hcoef : 0 ≤ V.lq * V.ℓ j / 2 :=
-          div_nonneg (mul_nonneg V.keep.lq_pos.le (hVany.ℓ_nonneg j)) zero_le_two
-        calc V.lq * V.ℓ j / 2 * ((V.prod.ω - (1 - V.tlo) * lbar)
-                * V.prod.Y (cFl V n) (kFl V (fun _ => m0) n))
-            ≤ V.lab j n * wgN V (hold (fun _ => m0) M) (Z q) n :=
-              mul_le_mul (by linarith [hlab, hcoef]) hwg
-                (mul_nonneg hw0.le hY0.le) (lab_nonneg_any hVany j n)
-          _ = (nums V (hold (fun _ => m0) M) (Z q)).2 j n := rfl
-      have hain0 : 0 ≤ ain (frame V fun j => uAny (V.σ j)) j (pl j) n := by
-        rw [hainPl j n]
-        exact mul_nonneg (pow_nonneg hqq0 _)
-          (mul_nonneg (hVany.x0_nonneg j) hVany.reg.K0_pos.le)
-      have h5 := mul_le_mul_of_nonneg_right hr hain0
-      unfold cN lowAble
-      rw [hainPl j n]
-      show qq * (qq ^ V.tr.rank n * (V.x0 j * V.P.K0))
-          + V.lq * V.ℓ j / 2 * ((V.prod.ω - (1 - V.tlo) * lbar)
-            * V.prod.Y (cFl V n) (kFl V (fun _ => m0) n))
-        ≤ _ * _ + _ - qq * (qq ^ V.tr.rank n * (V.x0 j * V.P.K0))
-      have h6 : (1 : ℝ) - V.P.δ = qq + qq := by rw [hqqdef]; ring
-      rw [h6] at h5
-      simp only [hpldef] at *
-      linarith
-    -- best plans along the subsequence, read with uAny
-    have hbestQ : ∀ q j, BestAny (frame V fun j => uAny (V.σ j)) (s (φ q) j)
-        (nums V (hold (fun _ => m0) M) (Z q)).1
-        (nums V (hold (fun _ => m0) M) (Z q)).2 j (A q j) := by
-      intro q j
-      have h1 := (bestAny_iff_bestN (hspos (φ q) j).2.1).2 ((hvq (φ q)).best j)
-      rwa [← nums_plain (hbandq (φ q))] at h1
-    have hπpos : ∀ j n, 0 < (frame V fun j => uAny (V.σ j)).π j n :=
-      fun j n => mul_pos (pow_pos (hVany.reg.β_pos j) _) (hVany.pr_pos n)
-    have hπsum : ∀ j, ∑ n, (frame V fun j => uAny (V.σ j)).π j n
-        ≤ 1 / (1 - V.P.β j) := fun j =>
-      weights_le (hVany.reg.β_pos j) (by rw [hPV]; exact b.β_lt_one j)
-        hVany.pr_pos t.pr_sum hroot
-    have hcapQ : ∀ q j n, consQ q j n ≤ gTop D M := by
-      intro q j n
-      have h1 := (hnbq (φ q) n).consumption j |>.2
-      rwa [← nums_plain (hbandq (φ q))] at h1
-    -- the uniform floor
-    set fl : I → Nd → ℝ := fun j n =>
-      if D.σ j = 1 then
-        min ((frame V fun j => uAny (V.σ j)).π j n * lowAble V lbar (fun _ => m0) j n
-          * (1 - V.P.β j) / max (gTop D M) (gTop D M)⁻¹) 1
-      else
-        ((frame V fun j => uAny (V.σ j)).π j n * lowAble V lbar (fun _ => m0) j n
-          * (1 - V.P.β j) / (max (gTop D M) (gTop D M)⁻¹) ^ |1 - D.σ j|) ^ (1 / D.σ j)
-      with hfldef
-    have hflPos : ∀ j n, 0 < fl j n := by
-      intro j n
-      have hnum : 0 < (frame V fun j => uAny (V.σ j)).π j n
-          * lowAble V lbar (fun _ => m0) j n * (1 - V.P.β j) :=
-        mul_pos (mul_pos (hπpos j n) (hlowPos j n))
-          (sub_pos.mpr (by rw [hPV]; exact b.β_lt_one j))
-      rw [hfldef]
-      by_cases h : D.σ j = 1
-      · rw [ite_eq_left h]
-        exact lt_min (div_pos hnum (lt_of_lt_of_le hgTop (le_max_left _ _))) one_pos
-      · rw [ite_eq_right h]
-        exact Real.rpow_pos_of_pos
-          (div_pos hnum (Real.rpow_pos_of_pos
-            (lt_of_lt_of_le hgTop (le_max_left _ _)) _)) _
-    have hfloorQ : ∀ q j n, fl j n ≤ consQ q j n := by
-      intro q j n
-      by_cases h : D.σ j = 1
-      · have hs1 : s (φ q) j = 1 + 1 / ((φ q : ℝ) + 2) := by
-          rw [hsdef]; simp [h]
-        have hq2 : 1 / ((φ q : ℝ) + 2) ≤ 1 / 2 := by
-          apply one_div_le_one_div_of_le (by norm_num)
-          have : (0 : ℝ) ≤ φ q := Nat.cast_nonneg _
-          linarith
-        have h1 := best_floor_uniform_near_log (σ := s (φ q) j)
-          (by rw [hs1]; positivity) (by rw [hs1]; linarith)
-          (hπpos j) (by rw [hPV]; exact b.β_lt_one j) (hπsum j)
-          (hbestQ q j) (hplLim j) n (hlowPos j n) (hrival q j n)
-          (fun m => (hlowPos j m).le.trans (hrival q j m)) hgTop (hcapQ q j)
-        rw [hfldef, ite_eq_left h]
-        exact h1
-      · have hs1 : s (φ q) j = D.σ j := by rw [hsdef]; simp [h]
-        have h1 := best_floor_first_order_any (σ := s (φ q) j)
-          (by rw [hs1]; exact b.σ_pos j) (hπpos j)
-          (by rw [hPV]; exact b.β_lt_one j) (hπsum j)
-          (hbestQ q j) (hplLim j) n (hlowPos j n) (hrival q j n)
-          (fun m => (hlowPos j m).le.trans (hrival q j m)) hgTop (hcapQ q j)
-        rw [hfldef, ite_eq_right h, ← hs1]
-        exact h1
-    have hconsPos : ∀ j n, 0 < consLim j n := fun j n =>
-      (hflPos j n).trans_le (ge_of_tendsto' (hconsLim j n) fun q => hfloorQ q j n)
-    -- limits, clearing, build
-    have hlimA : ∀ j, Limits (frame V fun j => uAny (V.σ j)) j (a j) := by
-      intro j n
-      refine ⟨ge_of_tendsto' (haLim j n) fun q => (haq (φ q) j n).1, fun hk => ?_⟩
-      refine le_of_tendsto_of_tendsto (haLim j n)
-        (tendsto_const_nhds.mul (hainLim _ j n)) ?_
-      filter_upwards with q
-      exact ((hvq (φ q)).best j).1 n |>.2 hk
-    have hclear : ∀ n, z n 0 = ∑ j, a j n := fun n =>
+  set Z : ℕ → Plan Nd := fun q => zq (φ q) with hZdef
+  set A : ℕ → I → Nd → ℝ := fun q => aq (φ q) with hAdef
+  have haLim : ∀ j n, Tendsto (fun q => A q j n) atTop (𝓝 (a j n)) :=
+    fun j n => tendsto_pi_nhds.1 (tendsto_pi_nhds.1
+      ((continuous_fst.tendsto _).comp hl) j) n
+  have hzLim : ∀ n i, Tendsto (fun q => Z q n i) atTop (𝓝 (z n i)) :=
+    fun n i => tendsto_pi_nhds.1 (tendsto_pi_nhds.1
+      ((continuous_snd.tendsto _).comp hl) n) i
+  have hzPi : Tendsto Z atTop (𝓝 z) :=
+    tendsto_pi_nhds.2 fun n => tendsto_pi_nhds.2 fun i => hzLim n i
+  have hband : ∀ n, Inner V n → m0 ≤ z n 0 ∧ z n 0 ≤ M := fun n hn =>
+    ⟨ge_of_tendsto' (hzLim n 0) fun q => (hbandq (φ q) n hn).1,
+     le_of_tendsto' (hzLim n 0) fun q => (hbandq (φ q) n hn).2⟩
+  have haMem : ∀ j n, a j n ∈ Set.Icc 0 (gTop D M) :=
+    fun j n => haBox j trivial n trivial
+  have hzB : z ∈ ZBox V MM ch := by
+    intro n
+    have hclearq : ∀ q, Z q n 0 = ∑ j, A q j n := fun q => (hvq (φ q)).clear n
+    have hclearLim : z n 0 = ∑ j, a j n :=
       tendsto_nhds_unique (hzLim n 0)
-        ((tendsto_finsetSum _ fun j _ => haLim j n).congr
-          fun q => ((hvq (φ q)).clear n).symm)
-    have hbuild : ∀ n, z n 1 = capOut V (hold (fun _ => m0) M) z n := by
-      intro n
-      have hco : Tendsto (fun q => capOut V (hold (fun _ => m0) M) (Z q) n) atTop
-          (𝓝 (capOut V (hold (fun _ => m0) M) z n)) :=
-        ((capOut_cont_any hVany n).continuousWithinAt hzB).tendsto.comp hzw
-      refine tendsto_nhds_unique (hzLim n 1) (hco.congr fun q => ?_)
-      have h1 := (hvq (φ q)).build n
-      have h2 : capOut (sigV V (s (φ q))) plain (Z q) n
-          = capOut V (hold (fun _ => m0) M) (Z q) n := by
-        unfold capOut iN
-        rw [spN_plain (hbandq (φ q))]
-      rw [h2] at h1
-      exact h1.symm
-    -- best plans in the limit, by the first-order inequality
-    have hbestLim : ∀ j, BestAny (frame V fun j => uAny (V.σ j)) (V.σ j)
-        (nums V (hold (fun _ => m0) M) z).1
-        (nums V (hold (fun _ => m0) M) z).2 j (a j) := by
-      intro j
-      refine ⟨hlimA j, hconsPos j, fun b hbLim hbPos => ?_⟩
-      have hfoQ : ∀ q, ∑ n, (frame V fun j => uAny (V.σ j)).π j n
-            * (consQ q j n ^ (-s (φ q) j)
-              * (cN (frame V fun j => uAny (V.σ j))
-                  (nums V (hold (fun _ => m0) M) (Z q)).1
-                  (nums V (hold (fun _ => m0) M) (Z q)).2 j b n - consQ q j n)) ≤ 0 := by
-        intro q
-        have h1 := first_order_any (hspos (φ q) j).1 (hπpos j) (hbestQ q j) hbLim
-        refine h1.trans_eq (sum_congr rfl fun n _ => ?_)
-        congr 1
-        congr 1
-        unfold dir cN
-        ring
-      have htermLim : ∀ n, Tendsto (fun q =>
-            (frame V fun j => uAny (V.σ j)).π j n
-            * (consQ q j n ^ (-s (φ q) j)
-              * (cN (frame V fun j => uAny (V.σ j))
-                  (nums V (hold (fun _ => m0) M) (Z q)).1
-                  (nums V (hold (fun _ => m0) M) (Z q)).2 j b n - consQ q j n))) atTop
-          (𝓝 ((frame V fun j => uAny (V.σ j)).π j n
-            * (consLim j n ^ (-V.σ j)
-              * (cN (frame V fun j => uAny (V.σ j))
-                  (nums V (hold (fun _ => m0) M) z).1
-                  (nums V (hold (fun _ => m0) M) z).2 j b n - consLim j n)))) := by
-        intro n
-        have hsqLim : Tendsto (fun q => -s (φ q) j) atTop (𝓝 (-V.σ j)) := by
-          rw [hσV j]
-          exact ((hslim j).comp hφ.tendsto_atTop).neg
-        have hpow : Tendsto (fun q => consQ q j n ^ (-s (φ q) j)) atTop
-            (𝓝 (consLim j n ^ (-V.σ j))) :=
-          (hconsLim j n).rpow hsqLim (Or.inl (hconsPos j n).ne')
-        have hcb : Tendsto (fun q => cN (frame V fun j => uAny (V.σ j))
-              (nums V (hold (fun _ => m0) M) (Z q)).1
-              (nums V (hold (fun _ => m0) M) (Z q)).2 j b n) atTop
-            (𝓝 (cN (frame V fun j => uAny (V.σ j))
-              (nums V (hold (fun _ => m0) M) z).1
-              (nums V (hold (fun _ => m0) M) z).2 j b n)) :=
-          (((hrLim n).mul tendsto_const_nhds).add (hyLim j n)).sub tendsto_const_nhds
-        exact tendsto_const_nhds.mul (hpow.mul (hcb.sub (hconsLim j n)))
-      have hfoLim : ∑ n, (frame V fun j => uAny (V.σ j)).π j n
-            * (consLim j n ^ (-V.σ j)
-              * (cN (frame V fun j => uAny (V.σ j))
-                  (nums V (hold (fun _ => m0) M) z).1
-                  (nums V (hold (fun _ => m0) M) z).2 j b n - consLim j n)) ≤ 0 :=
-        le_of_tendsto' (tendsto_finsetSum _ fun n _ => htermLim n) hfoQ
-      have hsup : ∀ n, (frame V fun j => uAny (V.σ j)).π j n
-            * uAny (V.σ j) (cN (frame V fun j => uAny (V.σ j))
-                (nums V (hold (fun _ => m0) M) z).1
-                (nums V (hold (fun _ => m0) M) z).2 j b n)
-          ≤ (frame V fun j => uAny (V.σ j)).π j n
-            * uAny (V.σ j) (consLim j n)
-            + (frame V fun j => uAny (V.σ j)).π j n
-            * (consLim j n ^ (-V.σ j)
-              * (cN (frame V fun j => uAny (V.σ j))
-                  (nums V (hold (fun _ => m0) M) z).1
-                  (nums V (hold (fun _ => m0) M) z).2 j b n - consLim j n)) := by
-        intro n
-        have h1 := uAny_support (by rw [hσV j]; exact b.σ_pos j)
-          (hconsPos j n) (hbPos n)
-        have h2 := mul_le_mul_of_nonneg_left h1 (hπpos j n).le
+        ((tendsto_finsetSum _ fun j _ => haLim j n).congr fun q => (hclearq q).symm)
+    refine ⟨⟨by rw [hclearLim]; exact sum_nonneg fun j _ => (haMem j n).1, ?_⟩,
+      ⟨ge_of_tendsto' (hzLim n 1) fun q => (hzboxq (φ q) n).2.1.1,
+       le_of_tendsto' (hzLim n 1) fun q => (hzboxq (φ q) n).2.1.2⟩,
+      ⟨ge_of_tendsto' (hzLim n 2) fun q => (hzboxq (φ q) n).2.2.1.1,
+       le_of_tendsto' (hzLim n 2) fun q => (hzboxq (φ q) n).2.2.1.2⟩,
+      ⟨ge_of_tendsto' (hzLim n 3) fun q => (hzboxq (φ q) n).2.2.2.1,
+       le_of_tendsto' (hzLim n 3) fun q => (hzboxq (φ q) n).2.2.2.2⟩⟩
+    rw [hclearLim]
+    calc ∑ j, a j n ≤ ∑ _j : I, gTop D M :=
+          sum_le_sum fun j _ => (haMem j n).2
+      _ = (Fintype.card I : ℝ) * gTop D M := by
+          rw [sum_const, card_univ, nsmul_eq_mul]
+      _ ≤ MM := by
+          rw [hMMdef]
+          have h2 : 0 < M := hm0.trans_le (hmK.trans hKM)
+          have h3 : cT ≤ ch := hcTch
+          linarith [hc, hccT]
+  have hzw : Tendsto Z atTop (𝓝[ZBox V MM ch] z) :=
+    tendsto_nhdsWithin_iff.2 ⟨hzPi, Eventually.of_forall fun q => hzboxq (φ q)⟩
+  have hnums : Tendsto (fun q => nums V (hold (fun _ => m0) M) (Z q)) atTop
+      (𝓝 (nums V (hold (fun _ => m0) M) z)) :=
+    ((nums_cont_any hVany).continuousWithinAt hzB).tendsto.comp hzw
+  have hrLim : ∀ n, Tendsto (fun q => (nums V (hold (fun _ => m0) M) (Z q)).1 n)
+      atTop (𝓝 ((nums V (hold (fun _ => m0) M) z).1 n)) :=
+    fun n => tendsto_pi_nhds.1 ((continuous_fst.tendsto _).comp hnums) n
+  have hyLim : ∀ j n, Tendsto (fun q => (nums V (hold (fun _ => m0) M) (Z q)).2 j n)
+      atTop (𝓝 ((nums V (hold (fun _ => m0) M) z).2 j n)) :=
+    fun j n => tendsto_pi_nhds.1 (tendsto_pi_nhds.1
+      ((continuous_snd.tendsto _).comp hnums) j) n
+  have hainLim : ∀ (u : I → ℝ → ℝ) j n,
+      Tendsto (fun q => ain (frame V u) j (A q j) n) atTop
+        (𝓝 (ain (frame V u) j (a j) n)) := fun u j n => by
+    unfold ain
+    rcases (frame V u).tr.par n with _ | p
+    · exact tendsto_const_nhds
+    · exact haLim j p
+  -- consumption along the subsequence and in the limit
+  set consQ : ℕ → I → Nd → ℝ := fun q j n =>
+    cN (frame V fun j => uAny (V.σ j)) (nums V (hold (fun _ => m0) M) (Z q)).1
+      (nums V (hold (fun _ => m0) M) (Z q)).2 j (A q j) n with hconsQdef
+  set consLim : I → Nd → ℝ := fun j n =>
+    cN (frame V fun j => uAny (V.σ j)) (nums V (hold (fun _ => m0) M) z).1
+      (nums V (hold (fun _ => m0) M) z).2 j (a j) n with hconsLimdef
+  have hconsLim : ∀ j n, Tendsto (fun q => consQ q j n) atTop (𝓝 (consLim j n)) :=
+    fun j n => (((hrLim n).mul (hainLim _ j n)).add (hyLim j n)).sub (haLim j n)
+  -- the carry rival and its floor
+  set qq : ℝ := (1 - V.P.δ) / 2 with hqqdef
+  have hδ1 : V.P.δ < 1 := by rw [hPV]; exact b.δ_lt_one
+  have hqq0 : 0 ≤ qq := by rw [hqqdef]; linarith [hVany.reg.δ_le_one]
+  set pl : I → Nd → ℝ := fun j n => qq * (qq ^ V.tr.rank n * (V.x0 j * V.P.K0)) with hpldef
+  have hainPl : ∀ j n, ain (frame V fun j => uAny (V.σ j)) j (pl j) n
+      = qq ^ V.tr.rank n * (V.x0 j * V.P.K0) := fun j n => by
+    show (match V.tr.par n with
+      | none => V.x0 j * V.P.K0
+      | some m => pl j m) = _
+    rcases hp : V.tr.par n with _ | m
+    · simp [V.tr.rank_root n hp]
+    · rw [V.tr.rank_par n m hp, pow_succ]; simp only [hpldef]; ring
+  have hplLim : ∀ j, Limits (frame V fun j => uAny (V.σ j)) j (pl j) := by
+    intro j n
+    have hx : 0 ≤ qq ^ V.tr.rank n * (V.x0 j * V.P.K0) :=
+      mul_nonneg (pow_nonneg hqq0 _)
+        (mul_nonneg (hVany.x0_nonneg j) hVany.reg.K0_pos.le)
+    refine ⟨mul_nonneg hqq0 hx, fun _ => ?_⟩
+    rw [hainPl j n]
+    exact mul_le_mul_of_nonneg_right
+      (by show qq ≤ 1 - V.P.δ; rw [hqqdef]; linarith [hVany.reg.δ_le_one]) hx
+  have hlowPos : ∀ j n, 0 < lowAble V lbar (fun _ => m0) j n :=
+    fun j n => lowAble_pos (hypq 0) j n
+  have hrival : ∀ q j n, lowAble V lbar (fun _ => m0) j n ≤
+      cN (frame V fun j => uAny (V.σ j)) (nums V (hold (fun _ => m0) M) (Z q)).1
+        (nums V (hold (fun _ => m0) M) (Z q)).2 j (pl j) n := by
+    intro q j n
+    have hr : 1 - V.P.δ ≤ (nums V (hold (fun _ => m0) M) (Z q)).1 n := by
+      have h1 := return_ge_mixed (hypq (φ q)) (hvq (φ q)) (hbandq (φ q)) n
+      rwa [← nums_plain (hbandq (φ q))] at h1
+    have hy : V.lq * V.ℓ j / 2 * ((V.prod.ω - (1 - V.tlo) * lbar)
+          * V.prod.Y (cFl V n) (kFl V (fun _ => m0) n))
+        ≤ (nums V (hold (fun _ => m0) M) (Z q)).2 j n := by
+      have hY0 : 0 < V.prod.Y (cFl V n) (kFl V (fun _ => m0) n) :=
+        hVany.mreg.Y_pos (cFl_pos_any hVany n) (kFl_pos_any hVany n)
+      have hw0 : 0 < V.prod.ω - (1 - V.tlo) * lbar := sub_pos.mpr hVany.wage_ok
+      have hY : V.prod.Y (cFl V n) (kFl V (fun _ => m0) n)
+          ≤ yN V (hold (fun _ => m0) M) (Z q) n :=
+        hVany.mreg.Y_mono (cFl_pos_any hVany n)
+          (cap_mem_any hVany (hzboxq (φ q)) n).1 (kFl_pos_any hVany n)
+          (kN_mem_any hVany (Z q) n).1
+      have hwg : (V.prod.ω - (1 - V.tlo) * lbar)
+            * V.prod.Y (cFl V n) (kFl V (fun _ => m0) n)
+          ≤ wgN V (hold (fun _ => m0) M) (Z q) n := by
+        unfold wgN
+        exact mul_le_mul (split_pos_any hVany (hzboxq (φ q)) n).2.1 hY hY0.le
+          (split_pos_any hVany (hzboxq (φ q)) n).2.2.2.le
+      have hlab : V.lq * V.ℓ j ≤ V.lab j n := V.keep.lab_low j n
+      have hcoef : 0 ≤ V.lq * V.ℓ j / 2 :=
+        div_nonneg (mul_nonneg V.keep.lq_pos.le (hVany.ℓ_nonneg j)) zero_le_two
+      calc V.lq * V.ℓ j / 2 * ((V.prod.ω - (1 - V.tlo) * lbar)
+              * V.prod.Y (cFl V n) (kFl V (fun _ => m0) n))
+          ≤ V.lab j n * wgN V (hold (fun _ => m0) M) (Z q) n :=
+            mul_le_mul (by linarith [hlab, hcoef]) hwg
+              (mul_nonneg hw0.le hY0.le) (lab_nonneg_any hVany j n)
+        _ = (nums V (hold (fun _ => m0) M) (Z q)).2 j n := rfl
+    have hain0 : 0 ≤ ain (frame V fun j => uAny (V.σ j)) j (pl j) n := by
+      rw [hainPl j n]
+      exact mul_nonneg (pow_nonneg hqq0 _)
+        (mul_nonneg (hVany.x0_nonneg j) hVany.reg.K0_pos.le)
+    have h5 := mul_le_mul_of_nonneg_right hr hain0
+    unfold cN lowAble
+    rw [hainPl j n]
+    show qq * (qq ^ V.tr.rank n * (V.x0 j * V.P.K0))
+        + V.lq * V.ℓ j / 2 * ((V.prod.ω - (1 - V.tlo) * lbar)
+          * V.prod.Y (cFl V n) (kFl V (fun _ => m0) n))
+      ≤ _ * _ + _ - qq * (qq ^ V.tr.rank n * (V.x0 j * V.P.K0))
+    have h6 : (1 : ℝ) - V.P.δ = qq + qq := by rw [hqqdef]; ring
+    rw [h6] at h5
+    simp only [hpldef] at *
+    linarith
+  -- best plans along the subsequence, read with uAny
+  have hbestQ : ∀ q j, BestAny (frame V fun j => uAny (V.σ j)) (s (φ q) j)
+      (nums V (hold (fun _ => m0) M) (Z q)).1
+      (nums V (hold (fun _ => m0) M) (Z q)).2 j (A q j) := by
+    intro q j
+    have h1 := (bestAny_iff_bestN (hspos (φ q) j).2.1).2 ((hvq (φ q)).best j)
+    rwa [← nums_plain (hbandq (φ q))] at h1
+  have hπpos : ∀ j n, 0 < (frame V fun j => uAny (V.σ j)).π j n :=
+    fun j n => mul_pos (pow_pos (hVany.reg.β_pos j) _) (hVany.pr_pos n)
+  have hπsum : ∀ j, ∑ n, (frame V fun j => uAny (V.σ j)).π j n
+      ≤ 1 / (1 - V.P.β j) := fun j =>
+    weights_le (hVany.reg.β_pos j) (by rw [hPV]; exact b.β_lt_one j)
+      hVany.pr_pos t.pr_sum hroot
+  have hcapQ : ∀ q j n, consQ q j n ≤ gTop D M := by
+    intro q j n
+    have h1 := (hnbq (φ q) n).consumption j |>.2
+    rwa [← nums_plain (hbandq (φ q))] at h1
+  -- the uniform floor
+  set fl : I → Nd → ℝ := fun j n =>
+    if D.σ j = 1 then
+      min ((frame V fun j => uAny (V.σ j)).π j n * lowAble V lbar (fun _ => m0) j n
+        * (1 - V.P.β j) / max (gTop D M) (gTop D M)⁻¹) 1
+    else
+      ((frame V fun j => uAny (V.σ j)).π j n * lowAble V lbar (fun _ => m0) j n
+        * (1 - V.P.β j) / (max (gTop D M) (gTop D M)⁻¹) ^ |1 - D.σ j|) ^ (1 / D.σ j)
+    with hfldef
+  have hflPos : ∀ j n, 0 < fl j n := by
+    intro j n
+    have hnum : 0 < (frame V fun j => uAny (V.σ j)).π j n
+        * lowAble V lbar (fun _ => m0) j n * (1 - V.P.β j) :=
+      mul_pos (mul_pos (hπpos j n) (hlowPos j n))
+        (sub_pos.mpr (by rw [hPV]; exact b.β_lt_one j))
+    rw [hfldef]
+    by_cases h : D.σ j = 1
+    · rw [ite_eq_left h]
+      exact lt_min (div_pos hnum (lt_of_lt_of_le hgTop (le_max_left _ _))) one_pos
+    · rw [ite_eq_right h]
+      exact Real.rpow_pos_of_pos
+        (div_pos hnum (Real.rpow_pos_of_pos
+          (lt_of_lt_of_le hgTop (le_max_left _ _)) _)) _
+  have hfloorQ : ∀ q j n, fl j n ≤ consQ q j n := by
+    intro q j n
+    by_cases h : D.σ j = 1
+    · have hs1 : s (φ q) j = 1 + 1 / ((φ q : ℝ) + 2) := by
+        rw [hsdef]; simp [h]
+      have hq2 : 1 / ((φ q : ℝ) + 2) ≤ 1 / 2 := by
+        apply one_div_le_one_div_of_le (by norm_num)
+        have : (0 : ℝ) ≤ φ q := Nat.cast_nonneg _
         linarith
-      have h3 := sum_le_sum fun n (_ : n ∈ univ) => hsup n
-      rw [sum_add_distrib] at h3
-      unfold uNAny
-      linarith [h3, hfoLim]
-    -- slopes in the limit
-    have hkNLim : ∀ n, Tendsto (fun q => kN V (hold (fun _ => m0) M) (Z q) n) atTop
-        (𝓝 (kN V (hold (fun _ => m0) M) z n)) := fun n =>
-      ((continuousOn_univ.1 (kN_cont_any (V := V) (ψ := fun _ => m0) (M := M) n)).tendsto z).comp hzPi
-    have hcapLim : ∀ n, Tendsto (fun q => cap V (Z q) n) atTop (𝓝 (cap V z n)) :=
-      fun n => ((continuousOn_univ.1 (cap_cont_any (V := V) n)).tendsto z).comp hzPi
-    have hxNLim : ∀ n j, Tendsto (fun q => xN V (hold (fun _ => m0) M) (Z q) (A q) n j)
-        atTop (𝓝 (xN V (hold (fun _ => m0) M) z a n j)) := fun n j =>
-      (hainLim _ j n).div (hkNLim n) (kN_pos_any hVany z n).ne'
-    have hmuLim : ∀ j n, Tendsto (fun q => mu (sigV V (s (φ q)))
-          (hold (fun _ => m0) M) (Z q) (A q) j n) atTop
-        (𝓝 (mu V (hold (fun _ => m0) M) z a j n)) := by
-      intro j n
+      have h1 := best_floor_uniform_near_log (σ := s (φ q) j)
+        (by rw [hs1]; positivity) (by rw [hs1]; linarith)
+        (hπpos j) (by rw [hPV]; exact b.β_lt_one j) (hπsum j)
+        (hbestQ q j) (hplLim j) n (hlowPos j n) (hrival q j n)
+        (fun m => (hlowPos j m).le.trans (hrival q j m)) hgTop (hcapQ q j)
+      rw [hfldef, ite_eq_left h]
+      exact h1
+    · have hs1 : s (φ q) j = D.σ j := by rw [hsdef]; simp [h]
+      have h1 := best_floor_first_order_any (σ := s (φ q) j)
+        (by rw [hs1]; exact b.σ_pos j) (hπpos j)
+        (by rw [hPV]; exact b.β_lt_one j) (hπsum j)
+        (hbestQ q j) (hplLim j) n (hlowPos j n) (hrival q j n)
+        (fun m => (hlowPos j m).le.trans (hrival q j m)) hgTop (hcapQ q j)
+      rw [hfldef, ite_eq_right h, ← hs1]
+      exact h1
+  have hconsPos : ∀ j n, 0 < consLim j n := fun j n =>
+    (hflPos j n).trans_le (ge_of_tendsto' (hconsLim j n) fun q => hfloorQ q j n)
+  -- limits, clearing, build
+  have hlimA : ∀ j, Limits (frame V fun j => uAny (V.σ j)) j (a j) := by
+    intro j n
+    refine ⟨ge_of_tendsto' (haLim j n) fun q => (haq (φ q) j n).1, fun hk => ?_⟩
+    refine le_of_tendsto_of_tendsto (haLim j n)
+      (tendsto_const_nhds.mul (hainLim _ j n)) ?_
+    filter_upwards with q
+    exact ((hvq (φ q)).best j).1 n |>.2 hk
+  have hclear : ∀ n, z n 0 = ∑ j, a j n := fun n =>
+    tendsto_nhds_unique (hzLim n 0)
+      ((tendsto_finsetSum _ fun j _ => haLim j n).congr
+        fun q => ((hvq (φ q)).clear n).symm)
+  have hbuild : ∀ n, z n 1 = capOut V (hold (fun _ => m0) M) z n := by
+    intro n
+    have hco : Tendsto (fun q => capOut V (hold (fun _ => m0) M) (Z q) n) atTop
+        (𝓝 (capOut V (hold (fun _ => m0) M) z n)) :=
+      ((capOut_cont_any hVany n).continuousWithinAt hzB).tendsto.comp hzw
+    refine tendsto_nhds_unique (hzLim n 1) (hco.congr fun q => ?_)
+    have h1 := (hvq (φ q)).build n
+    have h2 : capOut (sigV V (s (φ q))) plain (Z q) n
+        = capOut V (hold (fun _ => m0) M) (Z q) n := by
+      unfold capOut iN
+      rw [spN_plain (hbandq (φ q))]
+    rw [h2] at h1
+    exact h1.symm
+  -- best plans in the limit, by the first-order inequality
+  have hbestLim : ∀ j, BestAny (frame V fun j => uAny (V.σ j)) (V.σ j)
+      (nums V (hold (fun _ => m0) M) z).1
+      (nums V (hold (fun _ => m0) M) z).2 j (a j) := by
+    intro j
+    refine ⟨hlimA j, hconsPos j, fun b hbLim hbPos => ?_⟩
+    have hfoQ : ∀ q, ∑ n, (frame V fun j => uAny (V.σ j)).π j n
+          * (consQ q j n ^ (-s (φ q) j)
+            * (cN (frame V fun j => uAny (V.σ j))
+                (nums V (hold (fun _ => m0) M) (Z q)).1
+                (nums V (hold (fun _ => m0) M) (Z q)).2 j b n - consQ q j n)) ≤ 0 := by
+      intro q
+      have h1 := first_order_any (hspos (φ q) j).1 (hπpos j) (hbestQ q j) hbLim
+      refine h1.trans_eq (sum_congr rfl fun n _ => ?_)
+      congr 1
+      congr 1
+      unfold dir cN
+      ring
+    have htermLim : ∀ n, Tendsto (fun q =>
+          (frame V fun j => uAny (V.σ j)).π j n
+          * (consQ q j n ^ (-s (φ q) j)
+            * (cN (frame V fun j => uAny (V.σ j))
+                (nums V (hold (fun _ => m0) M) (Z q)).1
+                (nums V (hold (fun _ => m0) M) (Z q)).2 j b n - consQ q j n))) atTop
+        (𝓝 ((frame V fun j => uAny (V.σ j)).π j n
+          * (consLim j n ^ (-V.σ j)
+            * (cN (frame V fun j => uAny (V.σ j))
+                (nums V (hold (fun _ => m0) M) z).1
+                (nums V (hold (fun _ => m0) M) z).2 j b n - consLim j n)))) := by
+      intro n
       have hsqLim : Tendsto (fun q => -s (φ q) j) atTop (𝓝 (-V.σ j)) := by
         rw [hσV j]
         exact ((hslim j).comp hφ.tendsto_atTop).neg
       have hpow : Tendsto (fun q => consQ q j n ^ (-s (φ q) j)) atTop
           (𝓝 (consLim j n ^ (-V.σ j))) :=
         (hconsLim j n).rpow hsqLim (Or.inl (hconsPos j n).ne')
-      exact tendsto_const_nhds.mul hpow
-    have hdSLim : ∀ n j, Tendsto (fun q => dSplit (sigV V (s (φ q)))
-          (hold (fun _ => m0) M) (Z q) (A q) n j) atTop
-        (𝓝 (dSplit V (hold (fun _ => m0) M) z a n j)) := fun n j =>
-      (hmuLim j n).mul (tendsto_const_nhds.sub (hxNLim n j))
-    have hmpcLim : ∀ n, Tendsto (fun q => mpc V (hold (fun _ => m0) M) (Z q) n) atTop
-        (𝓝 (mpc V (hold (fun _ => m0) M) z n)) := fun n =>
-      tendsto_const_nhds.mul
-        (((hVany.mreg.bs_cont.continuousAt
-            (Ioi_mem_nhds (kN_pos_any hVany z n))).tendsto.comp (hkNLim n)).mul
-          ((hcapLim n).rpow_const (Or.inl (cap_pos_any hVany hzB n).ne')))
-    have hmIncLim : ∀ n j, Tendsto (fun q => mInc V (hold (fun _ => m0) M) (Z q) (A q) n j)
-        atTop (𝓝 (mInc V (hold (fun _ => m0) M) z a n j)) := fun n j =>
-      ((hxNLim n j).mul ((((tendsto_const_nhds.sub
-          ((hzLim n 2).mul tendsto_const_nhds)).mul (hmpcLim n)).add
-        ((tendsto_const_nhds.mul (hmpcLim n)).sub tendsto_const_nhds)))).add
-        (tendsto_const_nhds.mul (((tendsto_const_nhds.sub
-          ((tendsto_const_nhds.sub (hzLim n 2)).mul tendsto_const_nhds)).mul
-          (hmpcLim n))))
-    have hdILim : ∀ n j, Tendsto (fun q => dInv (sigV V (s (φ q)))
-          (hold (fun _ => m0) M) (Z q) (A q) n j) atTop
-        (𝓝 (dInv V (hold (fun _ => m0) M) z a n j)) := by
-      intro n j
-      unfold dInv
-      refine (((hmuLim j n).mul (hxNLim n j)).neg).add ?_
-      refine tendsto_finsetSum _ fun k _ => ?_
-      by_cases hk : V.tr.par k = some n
-      · simp only [ite_eq_left hk]
-        exact ((hmuLim j k).mul (hmIncLim k j)).div_const _
-      · simp only [ite_eq_right hk]
-        exact tendsto_const_nhds
-    have hwtLim : ∀ n j, Tendsto (fun q =>
-          (V.rl n).weights (xN V (hold (fun _ => m0) M) (Z q) (A q) n) j) atTop
-        (𝓝 ((V.rl n).weights (xN V (hold (fun _ => m0) M) z a n) j)) := fun n j =>
-      ((V.keep.cont hVany.weights_cont n j).tendsto _).comp
-        (tendsto_pi_nhds.2 fun j => hxNLim n j)
-    have hslopesQ : ∀ q, Slopes (sigV V (s (φ q))) (hold (fun _ => m0) M) (Z q) (A q) :=
-      fun q => (voteEq_hold_iff (hbandq (φ q))).2.1 (hsq (φ q))
-    have hslopes : Slopes V (hold (fun _ => m0) M) z a := by
-      refine ⟨fun n G hG hp => ?_, fun n G hG hp => ?_,
-        fun n G hG hp => ?_, fun n G hG hp => ?_⟩
-      · refine lim_of_ev (hzLim n 2) ?_
-        filter_upwards [decisive_ev (hwtLim n) hG,
-          (eventually_all_finset G).2 fun i hi =>
-            (hdSLim n i).eventually (lt_mem_nhds (hp i hi))] with q hd hgain
-        exact (hslopesQ q).split_up n G hd hgain
-      · refine lim_of_ev (hzLim n 2) ?_
-        filter_upwards [decisive_ev (hwtLim n) hG,
-          (eventually_all_finset G).2 fun i hi =>
-            (hdSLim n i).eventually (gt_mem_nhds (hp i hi))] with q hd hgain
-        exact (hslopesQ q).split_down n G hd hgain
-      · refine lim_of_ev (hzLim n 3) ?_
-        filter_upwards [decisive_ev (hwtLim n) hG,
-          (eventually_all_finset G).2 fun i hi =>
-            (hdILim n i).eventually (lt_mem_nhds (hp i hi))] with q hd hgain
-        exact (hslopesQ q).invest_up n G hd hgain
-      · refine lim_of_ev (hzLim n 3) ?_
-        filter_upwards [decisive_ev (hwtLim n) hG,
-          (eventually_all_finset G).2 fun i hi =>
-            (hdILim n i).eventually (gt_mem_nhds (hp i hi))] with q hd hgain
-        exact (hslopesQ q).invest_down n G hd hgain
-    have hvHold : VoteEqAny V (hold (fun _ => m0) M) z a :=
-      voteEqAny_of_slopes hVany hzB hbestLim hclear hbuild hslopes
-    have hvPlain : VoteEqAny V plain z a :=
-      (voteEqAny_hold_iff hband).1.1 hvHold
-    have hsPlain : Slopes V plain z a :=
-      (voteEqAny_hold_iff hband).2.1 hslopes
-    refine ⟨hVany, ⟨z, a, hvPlain, hsPlain, hband⟩, fun z' a' hv' hr' n => ?_⟩
-    obtain ⟨nR, -, hmin⟩ := Finset.exists_min_image univ (fun n => V.tr.rank n)
-      ⟨n0, mem_univ n0⟩
-    have hrootPar : V.tr.par nR = none := by
-      rcases hp : V.tr.par nR with _ | m
-      · rfl
-      · exfalso
-        have h1 := hmin m (mem_univ m)
-        rw [V.tr.rank_par nR m hp] at h1
-        omega
-    have hcCap : c ≤ capTot V.P := by
-      have h1 := (hnbq 0 nR).capacity.1
-      unfold cap at h1
-      rw [hrootPar] at h1
-      exact h1
-    exact node_bounds_any hVany hm0 hmK (fun _ => le_rfl) hc hcCap
-      (fun m => by rw [hcl]; exact hccT)
-      (by rw [hPV]; exact b.β_lt_one) t.pr_sum hroot hv' hr' n
+      have hcb : Tendsto (fun q => cN (frame V fun j => uAny (V.σ j))
+            (nums V (hold (fun _ => m0) M) (Z q)).1
+            (nums V (hold (fun _ => m0) M) (Z q)).2 j b n) atTop
+          (𝓝 (cN (frame V fun j => uAny (V.σ j))
+            (nums V (hold (fun _ => m0) M) z).1
+            (nums V (hold (fun _ => m0) M) z).2 j b n)) :=
+        (((hrLim n).mul tendsto_const_nhds).add (hyLim j n)).sub tendsto_const_nhds
+      exact tendsto_const_nhds.mul (hpow.mul (hcb.sub (hconsLim j n)))
+    have hfoLim : ∑ n, (frame V fun j => uAny (V.σ j)).π j n
+          * (consLim j n ^ (-V.σ j)
+            * (cN (frame V fun j => uAny (V.σ j))
+                (nums V (hold (fun _ => m0) M) z).1
+                (nums V (hold (fun _ => m0) M) z).2 j b n - consLim j n)) ≤ 0 :=
+      le_of_tendsto' (tendsto_finsetSum _ fun n _ => htermLim n) hfoQ
+    have hsup : ∀ n, (frame V fun j => uAny (V.σ j)).π j n
+          * uAny (V.σ j) (cN (frame V fun j => uAny (V.σ j))
+              (nums V (hold (fun _ => m0) M) z).1
+              (nums V (hold (fun _ => m0) M) z).2 j b n)
+        ≤ (frame V fun j => uAny (V.σ j)).π j n
+          * uAny (V.σ j) (consLim j n)
+          + (frame V fun j => uAny (V.σ j)).π j n
+          * (consLim j n ^ (-V.σ j)
+            * (cN (frame V fun j => uAny (V.σ j))
+                (nums V (hold (fun _ => m0) M) z).1
+                (nums V (hold (fun _ => m0) M) z).2 j b n - consLim j n)) := by
+      intro n
+      have h1 := uAny_support (by rw [hσV j]; exact b.σ_pos j)
+        (hconsPos j n) (hbPos n)
+      have h2 := mul_le_mul_of_nonneg_left h1 (hπpos j n).le
+      linarith
+    have h3 := sum_le_sum fun n (_ : n ∈ univ) => hsup n
+    rw [sum_add_distrib] at h3
+    unfold uNAny
+    linarith [h3, hfoLim]
+  -- slopes in the limit
+  have hkNLim : ∀ n, Tendsto (fun q => kN V (hold (fun _ => m0) M) (Z q) n) atTop
+      (𝓝 (kN V (hold (fun _ => m0) M) z n)) := fun n =>
+    ((continuousOn_univ.1 (kN_cont_any (V := V) (ψ := fun _ => m0) (M := M) n)).tendsto z).comp hzPi
+  have hcapLim : ∀ n, Tendsto (fun q => cap V (Z q) n) atTop (𝓝 (cap V z n)) :=
+    fun n => ((continuousOn_univ.1 (cap_cont_any (V := V) n)).tendsto z).comp hzPi
+  have hxNLim : ∀ n j, Tendsto (fun q => xN V (hold (fun _ => m0) M) (Z q) (A q) n j)
+      atTop (𝓝 (xN V (hold (fun _ => m0) M) z a n j)) := fun n j =>
+    (hainLim _ j n).div (hkNLim n) (kN_pos_any hVany z n).ne'
+  have hmuLim : ∀ j n, Tendsto (fun q => mu (sigV V (s (φ q)))
+        (hold (fun _ => m0) M) (Z q) (A q) j n) atTop
+      (𝓝 (mu V (hold (fun _ => m0) M) z a j n)) := by
+    intro j n
+    have hsqLim : Tendsto (fun q => -s (φ q) j) atTop (𝓝 (-V.σ j)) := by
+      rw [hσV j]
+      exact ((hslim j).comp hφ.tendsto_atTop).neg
+    have hpow : Tendsto (fun q => consQ q j n ^ (-s (φ q) j)) atTop
+        (𝓝 (consLim j n ^ (-V.σ j))) :=
+      (hconsLim j n).rpow hsqLim (Or.inl (hconsPos j n).ne')
+    exact tendsto_const_nhds.mul hpow
+  have hdSLim : ∀ n j, Tendsto (fun q => dSplit (sigV V (s (φ q)))
+        (hold (fun _ => m0) M) (Z q) (A q) n j) atTop
+      (𝓝 (dSplit V (hold (fun _ => m0) M) z a n j)) := fun n j =>
+    (hmuLim j n).mul (tendsto_const_nhds.sub (hxNLim n j))
+  have hmpcLim : ∀ n, Tendsto (fun q => mpc V (hold (fun _ => m0) M) (Z q) n) atTop
+      (𝓝 (mpc V (hold (fun _ => m0) M) z n)) := fun n =>
+    tendsto_const_nhds.mul
+      (((hVany.mreg.bs_cont.continuousAt
+          (Ioi_mem_nhds (kN_pos_any hVany z n))).tendsto.comp (hkNLim n)).mul
+        ((hcapLim n).rpow_const (Or.inl (cap_pos_any hVany hzB n).ne')))
+  have hmIncLim : ∀ n j, Tendsto (fun q => mInc V (hold (fun _ => m0) M) (Z q) (A q) n j)
+      atTop (𝓝 (mInc V (hold (fun _ => m0) M) z a n j)) := fun n j =>
+    ((hxNLim n j).mul ((((tendsto_const_nhds.sub
+        ((hzLim n 2).mul tendsto_const_nhds)).mul (hmpcLim n)).add
+      ((tendsto_const_nhds.mul (hmpcLim n)).sub tendsto_const_nhds)))).add
+      (tendsto_const_nhds.mul (((tendsto_const_nhds.sub
+        ((tendsto_const_nhds.sub (hzLim n 2)).mul tendsto_const_nhds)).mul
+        (hmpcLim n))))
+  have hdILim : ∀ n j, Tendsto (fun q => dInv (sigV V (s (φ q)))
+        (hold (fun _ => m0) M) (Z q) (A q) n j) atTop
+      (𝓝 (dInv V (hold (fun _ => m0) M) z a n j)) := by
+    intro n j
+    unfold dInv
+    refine (((hmuLim j n).mul (hxNLim n j)).neg).add ?_
+    refine tendsto_finsetSum _ fun k _ => ?_
+    by_cases hk : V.tr.par k = some n
+    · simp only [ite_eq_left hk]
+      exact ((hmuLim j k).mul (hmIncLim k j)).div_const _
+    · simp only [ite_eq_right hk]
+      exact tendsto_const_nhds
+  have hwtLim : ∀ n j, Tendsto (fun q =>
+        (V.rl n).weights (xN V (hold (fun _ => m0) M) (Z q) (A q) n) j) atTop
+      (𝓝 ((V.rl n).weights (xN V (hold (fun _ => m0) M) z a n) j)) := fun n j =>
+    ((V.keep.cont hVany.weights_cont n j).tendsto _).comp
+      (tendsto_pi_nhds.2 fun j => hxNLim n j)
+  have hslopesQ : ∀ q, Slopes (sigV V (s (φ q))) (hold (fun _ => m0) M) (Z q) (A q) :=
+    fun q => (voteEq_hold_iff (hbandq (φ q))).2.1 (hsq (φ q))
+  have hslopes : Slopes V (hold (fun _ => m0) M) z a := by
+    refine ⟨fun n G hG hp => ?_, fun n G hG hp => ?_,
+      fun n G hG hp => ?_, fun n G hG hp => ?_⟩
+    · refine lim_of_ev (hzLim n 2) ?_
+      filter_upwards [decisive_ev (hwtLim n) hG,
+        (eventually_all_finset G).2 fun i hi =>
+          (hdSLim n i).eventually (lt_mem_nhds (hp i hi))] with q hd hgain
+      exact (hslopesQ q).split_up n G hd hgain
+    · refine lim_of_ev (hzLim n 2) ?_
+      filter_upwards [decisive_ev (hwtLim n) hG,
+        (eventually_all_finset G).2 fun i hi =>
+          (hdSLim n i).eventually (gt_mem_nhds (hp i hi))] with q hd hgain
+      exact (hslopesQ q).split_down n G hd hgain
+    · refine lim_of_ev (hzLim n 3) ?_
+      filter_upwards [decisive_ev (hwtLim n) hG,
+        (eventually_all_finset G).2 fun i hi =>
+          (hdILim n i).eventually (lt_mem_nhds (hp i hi))] with q hd hgain
+      exact (hslopesQ q).invest_up n G hd hgain
+    · refine lim_of_ev (hzLim n 3) ?_
+      filter_upwards [decisive_ev (hwtLim n) hG,
+        (eventually_all_finset G).2 fun i hi =>
+          (hdILim n i).eventually (gt_mem_nhds (hp i hi))] with q hd hgain
+      exact (hslopesQ q).invest_down n G hd hgain
+  have hvHold : VoteEqAny V (hold (fun _ => m0) M) z a :=
+    voteEqAny_of_slopes hVany hzB hbestLim hclear hbuild hslopes
+  have hvPlain : VoteEqAny V plain z a :=
+    (voteEqAny_hold_iff hband).1.1 hvHold
+  have hsPlain : Slopes V plain z a :=
+    (voteEqAny_hold_iff hband).2.1 hslopes
+  refine ⟨hVany, ⟨z, a, hvPlain, hsPlain, hband⟩, fun z' a' hv' hr' n => ?_⟩
+  obtain ⟨nR, -, hmin⟩ := Finset.exists_min_image univ (fun n => V.tr.rank n)
+    ⟨n0, mem_univ n0⟩
+  have hrootPar : V.tr.par nR = none := by
+    rcases hp : V.tr.par nR with _ | m
+    · rfl
+    · exfalso
+      have h1 := hmin m (mem_univ m)
+      rw [V.tr.rank_par nR m hp] at h1
+      omega
+  have hcCap : c ≤ capTot V.P := by
+    have h1 := (hnbq 0 nR).capacity.1
+    unfold cap at h1
+    rw [hrootPar] at h1
+    exact h1
+  exact node_bounds_any hVany hm0 hmK (fun _ => le_rfl) hc hcCap
+    (fun m => by rw [hcl]; exact hccT)
+    (by rw [hPV]; exact b.β_lt_one) t.pr_sum hroot hv' hr' n
 
 /-- **NEGATIVE: deleting `σ ≠ 1` is hollow at log.** The core
 utility at curvature one is zero at every consumption, and no
