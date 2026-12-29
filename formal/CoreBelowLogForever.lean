@@ -93,14 +93,14 @@ log: only the curvature field changes. Prices and accounts do
 not see it, so the above-log ballot lemmas can be read there. -/
 theorem voteBase_two {D : VData I κ J} {lbar : ℝ} (b : VoteBaseA D lbar) :
     VoteBase (sigD D fun _ => 2) lbar where
-  reg := b.reg; mreg := b.mreg; top := b.top; β_lt_one := b.β_lt_one
-  σ_gt_one := fun _ => one_lt_two; ℓ_nonneg := b.ℓ_nonneg; ℓ_sum := b.ℓ_sum
-  δ_pos := b.δ_pos; δ_lt_one := b.δ_lt_one; lbar_nonneg := b.lbar_nonneg
-  tlo_nonneg := b.tlo_nonneg; tlo_le := b.tlo_le; thi_le_one := b.thi_le_one
-  cap_ok := b.cap_ok; wage_ok := b.wage_ok; x0_nonneg := b.x0_nonneg
-  able := b.able; x0_sum := b.x0_sum; work_nonneg := b.work_nonneg
-  work_sum := b.work_sum; dc_nonneg := b.dc_nonneg; dc_lt_one := b.dc_lt_one
-  bc_pos := b.bc_pos; quota := b.quota; weights_cont := b.weights_cont
+  reg := b.reg, mreg := b.mreg, top := b.top, β_lt_one := b.β_lt_one
+  σ_gt_one := fun _ => one_lt_two, ℓ_nonneg := b.ℓ_nonneg, ℓ_sum := b.ℓ_sum
+  δ_pos := b.δ_pos, δ_lt_one := b.δ_lt_one, lbar_nonneg := b.lbar_nonneg
+  tlo_nonneg := b.tlo_nonneg, tlo_le := b.tlo_le, thi_le_one := b.thi_le_one
+  cap_ok := b.cap_ok, wage_ok := b.wage_ok, x0_nonneg := b.x0_nonneg
+  able := b.able, x0_sum := b.x0_sum, work_nonneg := b.work_nonneg
+  work_sum := b.work_sum, dc_nonneg := b.dc_nonneg, dc_lt_one := b.dc_lt_one
+  bc_pos := b.bc_pos, quota := b.quota, weights_cont := b.weights_cont
 
 variable {S : Type u} [Fintype S] [DecidableEq S] [Nonempty S]
   {W : VInf S I κ J} {lbar m0 M c cT ch : ℝ} {k : ℕ}
@@ -113,39 +113,40 @@ theorem full_hypA (h : InfOK W lbar k)
   have h0 := hyp 0
   let r0 : Hist S 0 := ⟨⟨0, Nat.succ_pos 0⟩, Fin.elim0⟩
   exact
-  { reg := h0.reg; mreg := h0.mreg; x0_nonneg := h0.x0_nonneg; x0_sum := h0.x0_sum
-    work_nonneg := h0.work_nonneg; work_sum := h0.work_sum; σ_pos := h0.σ_pos
-    σ_ne_one := h0.σ_ne_one; ℓ_nonneg := h0.ℓ_nonneg; able := h0.able
-    ℓ_sum := h0.ℓ_sum; δ_nonneg := h0.δ_nonneg; lam_nonneg := h.lam_nonneg
-    lam_le := h.lam_le; kap_open := h.open_or; pr_pos := h.pr_pos
-    dc_nonneg := h0.dc_nonneg; dc_lt_one := h0.dc_lt_one; bc_pos := h0.bc_pos
-    tlo_nonneg := h0.tlo_nonneg; tlo_le := h0.tlo_le; thi_le_one := h0.thi_le_one
-    cap_ok := h0.cap_ok; wage_ok := h0.wage_ok; quota := h0.quota
-    weights_cont := h0.weights_cont; K0_le := h0.K0_le
-    ψ_pos := fun _ => h0.ψ_pos r0; ψ_le := fun _ => h0.ψ_le r0
-    le_ch := h0.le_ch; demand_ch := h0.demand_ch; cl_pos := fun _ => h0.cl_pos r0
-    cl_le := fun _ => h0.cl_le r0; cl_demand := fun _ => h0.cl_demand r0
+  { reg := h0.reg, mreg := h0.mreg, x0_nonneg := h0.x0_nonneg, x0_sum := h0.x0_sum
+    work_nonneg := h0.work_nonneg, work_sum := h0.work_sum, σ_pos := h0.σ_pos
+    σ_ne_one := h0.σ_ne_one, ℓ_nonneg := h0.ℓ_nonneg, able := h0.able
+    ℓ_sum := h0.ℓ_sum, δ_nonneg := h0.δ_nonneg, lam_nonneg := h.lam_nonneg
+    lam_le := h.lam_le, kap_open := h.open_or, pr_pos := h.pr_pos
+    dc_nonneg := h0.dc_nonneg, dc_lt_one := h0.dc_lt_one, bc_pos := h0.bc_pos
+    tlo_nonneg := h0.tlo_nonneg, tlo_le := h0.tlo_le, thi_le_one := h0.thi_le_one
+    cap_ok := h0.cap_ok, wage_ok := h0.wage_ok, quota := h0.quota
+    weights_cont := h0.weights_cont, K0_le := h0.K0_le
+    ψ_pos := fun _ => h0.ψ_pos r0, ψ_le := fun _ => h0.ψ_le r0
+    le_ch := h0.le_ch, demand_ch := h0.demand_ch, cl_pos := fun _ => h0.cl_pos r0
+    cl_le := fun _ => h0.cl_le r0, cl_demand := fun _ => h0.cl_demand r0
     floor_rent := fun n C K hC hC' hK hK' =>
       (hyp n.1).floor_rent ⟨⟨n.1, Nat.lt_succ_self _⟩, n.2⟩ C K
         (by rw [← cFl_loc]; exact hC) hC' (by rw [← kFl_loc]; exact hK) hK' }
 
 /-- The standing conditions at curvature two on the whole tree,
 from those below log. -/
+omit [Fintype S] [DecidableEq S] [Nonempty S] in
 theorem hypT_two (hfull : VHypTA (W.full cT) lbar M ch (fun _ => m0)) :
     VHypT ((sigW W fun _ => 2).full cT) lbar M ch (fun _ => m0) where
-  reg := hfull.reg; mreg := hfull.mreg; x0_nonneg := hfull.x0_nonneg
-  x0_sum := hfull.x0_sum; work_nonneg := hfull.work_nonneg
-  work_sum := hfull.work_sum; σ_gt_one := fun _ => one_lt_two
-  ℓ_nonneg := hfull.ℓ_nonneg; able := hfull.able; ℓ_sum := hfull.ℓ_sum
-  δ_nonneg := hfull.δ_nonneg; lam_nonneg := hfull.lam_nonneg
-  lam_le := hfull.lam_le; kap_open := hfull.kap_open; pr_pos := hfull.pr_pos
-  dc_nonneg := hfull.dc_nonneg; dc_lt_one := hfull.dc_lt_one; bc_pos := hfull.bc_pos
-  tlo_nonneg := hfull.tlo_nonneg; tlo_le := hfull.tlo_le
-  thi_le_one := hfull.thi_le_one; cap_ok := hfull.cap_ok; wage_ok := hfull.wage_ok
-  quota := hfull.quota; weights_cont := hfull.weights_cont; K0_le := hfull.K0_le
-  ψ_pos := hfull.ψ_pos; ψ_le := hfull.ψ_le; le_ch := hfull.le_ch
-  demand_ch := hfull.demand_ch; cl_pos := hfull.cl_pos; cl_le := hfull.cl_le
-  cl_demand := hfull.cl_demand; floor_rent := hfull.floor_rent
+  reg := hfull.reg, mreg := hfull.mreg, x0_nonneg := hfull.x0_nonneg
+  x0_sum := hfull.x0_sum, work_nonneg := hfull.work_nonneg
+  work_sum := hfull.work_sum, σ_gt_one := fun _ => one_lt_two
+  ℓ_nonneg := hfull.ℓ_nonneg, able := hfull.able, ℓ_sum := hfull.ℓ_sum
+  δ_nonneg := hfull.δ_nonneg, lam_nonneg := hfull.lam_nonneg
+  lam_le := hfull.lam_le, kap_open := hfull.kap_open, pr_pos := hfull.pr_pos
+  dc_nonneg := hfull.dc_nonneg, dc_lt_one := hfull.dc_lt_one, bc_pos := hfull.bc_pos
+  tlo_nonneg := hfull.tlo_nonneg, tlo_le := hfull.tlo_le
+  thi_le_one := hfull.thi_le_one, cap_ok := hfull.cap_ok, wage_ok := hfull.wage_ok
+  quota := hfull.quota, weights_cont := hfull.weights_cont, K0_le := hfull.K0_le
+  ψ_pos := hfull.ψ_pos, ψ_le := hfull.ψ_le, le_ch := hfull.le_ch
+  demand_ch := hfull.demand_ch, cl_pos := hfull.cl_pos, cl_le := hfull.cl_le
+  cl_demand := hfull.cl_demand, floor_rent := hfull.floor_rent
 
 /-- Discounted chances from date `N` on add to at most
 `β ^ N / (1 - β)`: at each date the chances add to one. -/
@@ -156,9 +157,9 @@ theorem tail_weight_le (h : InfOK W lbar k) {β : ℝ} (hβ : 0 < β) (hβ1 : β
     have e : dat t (fun n => β ^ (itree S).rank n * W.pr n)
         = β ^ t * dat t W.pr := by unfold dat; rw [mul_sum]; rfl
     rw [e, CompleteLoopTreeRangeInfinite.dat_p (chance_of h) t, mul_one]
-  unfold dIco
+  show ∑ t ∈ Finset.Ico N T, dat t (fun n => β ^ (itree S).rank n * W.pr n) ≤ _
   simp only [hdat]
-  rcases le_or_lt N T with hNT | hNT
+  by_cases hNT : N ≤ T
   · rw [Finset.sum_Ico_eq_sum_range]
     calc ∑ i ∈ Finset.range (T - N), β ^ (N + i)
           = β ^ N * ∑ i ∈ Finset.range (T - N), β ^ i := by
@@ -181,7 +182,7 @@ positive consumption pass to the limit, and returns and incomes
 on the cuts converge to those on the whole tree. Best plans are
 `bestA_of_limit`; slopes are `slopesA_of_limit`. -/
 theorem limitA_from [Nonempty I] (h : InfOK W lbar k)
-    (B : BandsA W.toVData lbar k m0 M c cT ch) :
+    (B : BandsA.{u} W.toVData lbar k m0 M c cT ch) :
     ∃ (zT : ∀ T, Plan (Hist S T)) (aT : ∀ T, I → Hist S T → ℝ) (φ : ℕ → ℕ)
       (z : Plan (IHist S)) (a : I → IHist S → ℝ), StrictMono φ ∧
       (∀ T, VHypTA (W.cut T cT) lbar M ch (fun _ => m0) ∧
@@ -199,7 +200,7 @@ theorem limitA_from [Nonempty I] (h : InfOK W lbar k)
       (∀ n, z n 2 ∈ Set.Icc (W.lo n) (W.hi n)) ∧ (∀ n, z n 3 ∈ Set.Icc (0 : ℝ) 1) ∧
       (∀ n, Tendsto (fun q => ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).1 n)
         atTop (𝓝 (W.r cT z n))) ∧
-      (∀ j n, Tendsto (fun q => ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).2 j n)
+      (∀ j n, Tendsto (fun q => ext (φ q) ((nums (W.cut (φ q) cT) plain (zT (φ q))).2 j) n)
         atTop (𝓝 (W.y cT z j n))) ∧
       (∀ j, Limits (houseA W cT) j (a j)) ∧
       ∀ j n, 0 < cN (houseA W cT) (W.r cT z) (W.y cT z) j (a j) n := by
@@ -297,7 +298,7 @@ theorem limitA_from [Nonempty I] (h : InfOK W lbar k)
     filter_upwards [hev n] with q hq
     exact (nums_loc (hAg q n hq) hq).1.trans (ext_cut _ hq.le).symm
   have hyTend : ∀ j n, Tendsto
-      (fun q => ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).2 j n)
+      (fun q => ext (φ q) ((nums (W.cut (φ q) cT) plain (zT (φ q))).2 j) n)
       atTop (𝓝 (W.y cT z j n)) := fun j n => by
     have t2 : Tendsto (fun q => (nums (W.full cT) (hold (fun _ => m0) M) (zc q)).2 j n)
         atTop (𝓝 (W.y cT z j n)) := by
@@ -329,7 +330,7 @@ theorem limitA_from [Nonempty I] (h : InfOK W lbar k)
   have hainTend : ∀ j n, Tendsto
       (fun q => ain (houseA W cT) j (ext (φ q) (aT (φ q) j)) n)
       atTop (𝓝 (ain (houseA W cT) j (a j) n)) := fun j n => by
-    rw [ain_eq rfl, ain_eq rfl]
+    simp only [ain_eq rfl]
     rcases ipar n with _ | p
     · exact tendsto_const_nhds
     · exact ha j p
@@ -353,7 +354,7 @@ theorem limitA_from [Nonempty I] (h : InfOK W lbar k)
       (hℓ j) (hb.β_lt_one j)
     have hE : Tendsto (fun q => ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).1 n
           * ain (houseA W cT) j (ext (φ q) (aT (φ q) j)) n
-          + ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).2 j n
+          + ext (φ q) ((nums (W.cut (φ q) cT) plain (zT (φ q))).2 j) n
           - ext (φ q) (aT (φ q) j) n)
         atTop (𝓝 (cN (houseA W cT) (W.r cT z) (W.y cT z) j (a j) n)) :=
       (((hrTend n).mul (hainTend j n)).add (hyTend j n)).sub (ha j n)
@@ -392,7 +393,7 @@ theorem bestA_of_limit (h : InfOK W lbar k) (hb : VoteBaseA W.toVData lbar)
       (fun q => ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).1 n)
       atTop (𝓝 (W.r cT z n)))
     (hyTend : ∀ j n, Tendsto
-      (fun q => ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).2 j n)
+      (fun q => ext (φ q) ((nums (W.cut (φ q) cT) plain (zT (φ q))).2 j) n)
       atTop (𝓝 (W.y cT z j n)))
     (ha : ∀ j n, Tendsto (fun q => ext (φ q) (aT (φ q) j) n) atTop (𝓝 (a j n)))
     (hpos : ∀ j n, 0 < cN (houseA W cT) (W.r cT z) (W.y cT z) j (a j) n) :
@@ -415,7 +416,7 @@ theorem bestA_of_limit (h : InfOK W lbar k) (hb : VoteBaseA W.toVData lbar)
   have hainTend : ∀ n, Tendsto
       (fun q => ain (houseA W cT) j (ext (φ q) (aT (φ q) j)) n)
       atTop (𝓝 (ain (houseA W cT) j (a j) n)) := fun n => by
-    rw [ain_eq rfl, ain_eq rfl]
+    simp only [ain_eq rfl]
     rcases ipar n with _ | p
     · exact tendsto_const_nhds
     · exact ha j p
@@ -437,22 +438,22 @@ theorem bestA_of_limit (h : InfOK W lbar k) (hb : VoteBaseA W.toVData lbar)
     set Fb : ℕ → IHist S → ℝ := fun q n => π n * crraUtility σ
       (ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).1 n
         * ain (houseA W cT) j b n
-        + ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).2 j n - b n) with hFb
+        + ext (φ q) ((nums (W.cut (φ q) cT) plain (zT (φ q))).2 j) n - b n) with hFb
     set Fa : ℕ → IHist S → ℝ := fun q n => π n * crraUtility σ
       (ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).1 n
         * ain (houseA W cT) j (ext (φ q) (aT (φ q) j)) n
-        + ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).2 j n
+        + ext (φ q) ((nums (W.cut (φ q) cT) plain (zT (φ q))).2 j) n
         - ext (φ q) (aT (φ q) j) n) with hFa
     have hcbTend : ∀ n, Tendsto (fun q =>
         ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).1 n
           * ain (houseA W cT) j b n
-          + ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).2 j n - b n)
+          + ext (φ q) ((nums (W.cut (φ q) cT) plain (zT (φ q))).2 j) n - b n)
         atTop (𝓝 (cN (houseA W cT) (W.r cT z) (W.y cT z) j b n)) := fun n =>
       (((hrTend n).mul tendsto_const_nhds).add (hyTend j n)).sub tendsto_const_nhds
     have hcaTend : ∀ n, Tendsto (fun q =>
         ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).1 n
           * ain (houseA W cT) j (ext (φ q) (aT (φ q) j)) n
-          + ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).2 j n
+          + ext (φ q) ((nums (W.cut (φ q) cT) plain (zT (φ q))).2 j) n
           - ext (φ q) (aT (φ q) j) n)
         atTop (𝓝 (cN (houseA W cT) (W.r cT z) (W.y cT z) j (a j) n)) := fun n =>
       (((hrTend n).mul (hainTend n)).add (hyTend j n)).sub (ha j n)
@@ -479,7 +480,7 @@ theorem bestA_of_limit (h : InfOK W lbar k) (hb : VoteBaseA W.toVData lbar)
     have hposHead : ∀ᶠ q in atTop, ∀ n : IHist S, n.1 < Mm →
         0 < ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).1 n
           * ain (houseA W cT) j b n
-          + ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).2 j n - b n := by
+          + ext (φ q) ((nums (W.cut (φ q) cT) plain (zT (φ q))).2 j) n - b n := by
       have hev := (eventually_all_finset (Finset.range Mm)).2 fun t ht =>
         (eventually_all_finset Finset.univ).2 fun hh _ =>
           (hcbTend ⟨t, hh⟩).eventually (lt_mem_nhds (hbpos ⟨t, hh⟩))
@@ -760,8 +761,9 @@ theorem slopesA_of_limit {zT : ∀ T, Plan (Hist S T)} {aT : ∀ T, I → Hist S
   have hxN : ∀ m j, Tendsto (fun q => xN (W.full cT) plain (zc q) (ac q) m j)
       atTop (𝓝 (xN (W.full cT) plain z a m j)) := fun m j => by
     have h1 := hxNρ m j
-    simp only [(marg_hold_plain (W := W) (c := cT) (a := ac _) (hbandq _)).1] at h1
-    rwa [ex] at h1
+    rw [ex] at h1
+    exact h1.congr fun q =>
+      (marg_hold_plain (W := W) (c := cT) (z := zc q) (a := ac q) (hbandq q)).1
   have hcN : ∀ j m, Tendsto (fun q => cN (frame (W.full cT)
         fun j => crraUtility ((W.full cT).σ j))
         (nums (W.full cT) ρ (zc q)).1 (nums (W.full cT) ρ (zc q)).2 j (ac q j) m)
@@ -779,8 +781,9 @@ theorem slopesA_of_limit {zT : ∀ T, Plan (Hist S T)} {aT : ∀ T, I → Hist S
     have h1 : Tendsto (fun q => mu (W.full cT) ρ (zc q) (ac q) j m)
         atTop (𝓝 (mu (W.full cT) ρ z a j m)) :=
       tendsto_const_nhds.mul ((hcN j m).rpow_const (Or.inl (hcNp j m).ne'))
-    simp only [(marg_hold_plain (W := W) (c := cT) (a := ac _) (hbandq _)).2.1] at h1
-    rwa [emu] at h1
+    rw [emu] at h1
+    exact h1.congr fun q =>
+      (marg_hold_plain (W := W) (c := cT) (z := zc q) (a := ac q) (hbandq q)).2.1
   have hdS : ∀ m j, Tendsto (fun q => dSplit (W.full cT) plain (zc q) (ac q) m j)
       atTop (𝓝 (dSplit (W.full cT) plain z a m j)) := fun m j =>
     (hmu j m).mul (tendsto_const_nhds.sub (hxN m j))
@@ -825,20 +828,21 @@ theorem slopesA_of_limit {zT : ∀ T, Plan (Hist S T)} {aT : ∀ T, I → Hist S
     fun n q hq => by
       have e1 := (marg_hold_plain (W := W) (c := cT) (a := ac q) (hbandq q)).1
       have e3 := (marg_hold_plain (W := W) (c := cT) (a := ac q) (hbandq q)).2.2.1
-      exact ⟨by rw [← e1]; exact xN_loc (hAg q n hq) _,
-        by rw [← e3]; exact dSplit_loc (hAg q n hq) hq _⟩
+      exact ⟨by rw [← e1]; funext j; exact xN_loc (hAg q n hq) j,
+        by rw [← e3]; funext j; exact dSplit_loc (hAg q n hq) hq j⟩
   have hcutI : ∀ (n : IHist S) q (hq : n.1 + 1 < φ q),
       W.dInv cT plain (zc q) (ac q) n
         = dInv (W.cut (φ q) cT) plain (zT (φ q)) (aT (φ q))
           (cutN (φ q) n (by omega)) := fun n q hq => by
     have e4 := (marg_hold_plain (W := W) (c := cT) (a := ac q) (hbandq q)).2.2.2
     rw [← e4]
+    funext j
     exact dInv_loc (n := cutN (φ q) n (by omega)) hq
       (hAg q n (by omega))
       (fun s => hAg' q _ (by
         show (CompleteLoopRepairRisk.child (cutN (φ q) n (by omega))
-          (by omega) s).1.val < φ q
-        exact hq)) _
+          (by show n.1 < φ q; omega) s).1.val < φ q
+        exact hq)) j
   refine ⟨fun n G hG hp => ?_, fun n G hG hp => ?_, fun n G hG hp => ?_,
     fun n G hG hp => ?_⟩
   · refine lim_of_ev (hzc n 2) ?_
@@ -971,7 +975,7 @@ plans, claims adding up to capital, compute built from the
 rent, and ballots no decisive group can better. Composed from
 `bandsA_of_voteBaseA`, `limitA_from`, `bestA_of_limit`,
 `slopesA_of_limit` and `voteEqA_of_slopes`, by name. -/
-theorem below_log_in_band.{u} [Nonempty I] (b : VoteBaseA D lbar)
+theorem below_log_in_band [Nonempty I] (b : VoteBaseA D lbar)
     (hℓ : ∀ j, 0 < D.ℓ j) (hσ : ∀ j, D.σ j < 1) (k : ℕ) :
     ∃ m0 M cT ch, 0 < m0 ∧ 0 < cT ∧
       ∀ (S : Type u) [Fintype S] [DecidableEq S] [Nonempty S] (W : VInf S I κ J),
@@ -1087,7 +1091,7 @@ theorem below_log_forever_witness :
   obtain ⟨m0, M, cT, ch, z, a, hm0, hcT, hcomp, hband, hcap⟩ :=
     loop_below_log (St := Bool) (e := shock)
       (x0 := canonicalInstitutionalState) (P := cutP) (u := 1 / 10000)
-      (k := 1) hbA hℓ (fun j => by norm_num) (by norm_num)
+      (k := 1) hbA hℓ (fun j => by show (1 / 2 : ℝ) < 1; norm_num) (by norm_num)
       canonical_institutional_viability
       (fun _ s => by cases s <;> norm_num [cutP])
       (fun _ => by norm_num [cutP]) tight_there.1 tight_there.2
