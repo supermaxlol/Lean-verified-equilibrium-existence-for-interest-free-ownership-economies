@@ -2285,7 +2285,7 @@ theorem best_below_of_limit_mixed (h : InfOK W lbar k)
           (le_trans hposc.le hcons.2) hcons.2) (le_abs_self _)
       refine le_trans (sum_le_sum hterm) ?_
       rw [← Finset.sum_mul]
-      have h1 := mul_le_mul_of_nonneg_right hπsum (abs_nonneg _)
+      have h1 := mul_le_mul_of_nonneg_right hπsum (abs_nonneg (crraUtility σ (gTop W.toVData M)))
       rwa [div_eq_inv_mul, mul_comm] at h1 ⊢
     have hchord : (1 - θ) * uN (frame (W.cut T cT)
           fun j => crraUtility ((W.cut T cT).σ j)) σ
@@ -2361,8 +2361,8 @@ theorem best_below_of_limit_mixed (h : InfOK W lbar k)
           nlinarith [h1, h4, h3.le, hθ0.le, hθ1]
         have h7 := (le_div_iff₀ hθ').mpr h6
         linarith [h7]
-      refine h2.trans ?_
-      gcongr
+      refine h2.trans (add_le_add_left ?_ _)
+      rw [div_le_iff₀ (by linarith : (0:ℝ) < 1 - θ)]
       nlinarith [hθerr, hC2, hθ0.le, hθ1, hε.le]
     rw [huN bT, huN (aT T j), dsum_split (by omega : Mm ≤ T + 1), dsum_split (by omega : Mm ≤ T + 1)] at hbestT'
     set hbestT := hbestT' with hbestTdef
