@@ -1020,10 +1020,14 @@ theorem held_exists_workers_mixed [Nonempty I]
         (nums V (hold ψ M) z).1 (nums V (hold ψ M) z).2) 0 j (a z j) :=
       fun j n => by
         have h2 := ((hdata j _ _ hRb hYb).1 _ (hnum j hz)).2 n
-        refine ⟨h2.1, le_trans h2.2 ?_⟩
-        unfold capA capOf Vof ain atNum
-        simp only [hEtr j, hEtr j0, hEF0 j, hEF0 j0, hEdep j,
-          hEdep j0, hEκ j, hEκ j0]
+        have heq : capA (atNum (E j) (nums V (hold ψ M) z).1
+              (nums V (hold ψ M) z).2) 0 j (a z j) n
+            = capA (atNum (E j0) (nums V (hold ψ M) z).1
+              (nums V (hold ψ M) z).2) 0 j (a z j) n := by
+          unfold capA capOf Vof ain atNum
+          simp [hEtr j, hEtr j0, hEF0 j, hEF0 j0, hEdep j,
+            hEdep j0, hEκ j, hEκ j0]
+        exact ⟨h2.1, heq ▸ h2.2⟩
     have hTH := num_hyp (H j0) (hnum j0 hz) hRb hYb
     have hle : ∑ j, a z j n ≤ topM (E j0) (RbV V mm M) (YbV V M) :=
       le_trans (sum_le_sum fun j _ => by
@@ -1376,8 +1380,7 @@ theorem mix_floor_mixed [Nonempty I] {V : VTree Nd I κ J}
       ≤ 1 + (1 - V.σ j) * L := by
     unfold crraUtility at hU
     rw [le_div_iff_of_neg (by linarith : (1 : ℝ) - V.σ j < 0)] at hU
-    rw [mul_comm] at hU
-    linarith
+    nlinarith [hU]
   have hmax : ((max (1 + (1 - V.σ j) * L + 1) 1)
       ^ (1 / (1 - V.σ j))) ^ (1 - V.σ j)
       = max (1 + (1 - V.σ j) * L + 1) 1 := by
@@ -1711,7 +1714,7 @@ theorem node_boundsM {V : VTree Nd I κ J} {lbar m0 M c ch : ℝ}
     have hK := kN_memA h z n
     rw [ek] at hK
     have hK0 : 0 < kN V plain z n := by rw [← ek]; exact kN_posA h z n
-    have h1 := goods_cons h.x0_sum h.ℓ_sum h.mreg hv n hK0 (cap_posA h hz n)
+    have h1 := CompleteLoopVoteTreeChain.goods_cons h.x0_sum h.ℓ_sum h.mreg hv n hK0 (cap_posA h hz n)
     have h2 := spN_boundsA h hz n (hz n).2.2.2
     rw [es] at h2
     have hY : 0 < yN V plain z n := h.mreg.Y_pos (cap_posA h hz n) hK0
@@ -2130,7 +2133,7 @@ theorem best_below_of_limit_mixed (h : InfOK W lbar k)
     have hheadA : Tendsto (fun q => dsum Mm (Fa q)) atTop (𝓝 (dsum Mm (fun n => π n * crraUtility σ (cN (houseA W cT) (W.r cT z) (W.y cT z) j (a j) n)))) := by
       unfold dsum; refine tendsto_finsetSum _ fun t _ => tendsto_finsetSum _ fun hh _ => ?_
       exact tendsto_const_nhds.mul (((continuousOn_Ici hσ1).continuousAt (Ici_mem_nhds (hpos j ⟨t, hh⟩))).tendsto.comp (hcaTend ⟨t, hh⟩))
-    refine le_of_tendsto_of_tendsto hheadB (hheadA.add (tendsto_const_nhds (x := C * β ^ Mm / (1 - β) + ε / 2))) ?_
+    refine le_of_tendsto_of_tendsto hheadB ((hheadA.add (tendsto_const_nhds (x := C * β ^ Mm / (1 - β)))).add (tendsto_const_nhds (x := ε / 2))) ?_
     have hevM : ∀ᶠ q in atTop, Mm < φ q := eventually_atTop.2 ⟨Mm + 1, fun q hq => lt_of_lt_of_le (show Mm < q by omega) (hφ.id_le q)⟩
     have hposHead : ∀ᶠ q in atTop, ∀ n : IHist S, n.1 < Mm → 0 < ext (φ q) (nums (W.cut (φ q) cT) plain (zT (φ q))).1 n * ain (houseA W cT) j b n
           + ext (φ q) ((nums (W.cut (φ q) cT) plain (zT (φ q))).2 j) n - b n := by
@@ -2453,7 +2456,7 @@ theorem limitM_from [Nonempty I] (h : InfOK W lbar k)
     obtain ⟨e1, e2⟩ := (hnb 0 ⟨⟨0, Nat.succ_pos 0⟩, Fin.elim0⟩).claims (Classical.arbitrary I); exact e1.trans e2
   have hg0pos : 0 < gTop W.toVData M := by
     obtain ⟨j0⟩ := ‹Nonempty I›
-    haveI : Nonempty (Hist S 0) := ⟨⟨⟨0, Nat.succ_pos 0⟩, Fin.elim0⟩⟩
+    have : Nonempty (Hist S 0) := ⟨⟨⟨0, Nat.succ_pos 0⟩, Fin.elim0⟩⟩
     have hcons := (hnb 0 ⟨⟨0, Nat.succ_pos 0⟩, Fin.elim0⟩).consumption j0
     exact ((hv 0).best j0).2.1 _ |>.trans_le hcons.2
   have hab : ∀ T j n, ext T (aT T j) n ∈ Set.Icc 0 (gTop W.toVData M) := fun T j n => by
@@ -2494,6 +2497,7 @@ theorem limitM_from [Nonempty I] (h : InfOK W lbar k)
           have hmT : n.1.val ≤ T := Nat.lt_succ_iff.mp n.1.isLt; omega
         show pl j pp = CompleteLoopTreeInf.ext T (fun m => pl j (emb T m)) pp
         rw [ext_cut _ hple]
+        rfl
     unfold cN
     rwa [← hain]
   have hlowR : ∀ j T n, low j (emb T n) ≤
@@ -2640,6 +2644,7 @@ theorem limitM_from [Nonempty I] (h : InfOK W lbar k)
               = CompleteLoopTreeInf.ext (φ q)
                   (fun ν => pl j (emb (φ q) ν)) pp
             rw [ext_cut _ hple]
+            rfl
         rw [← hain2]
         exact (hpl j (emb (φ q) m)).2 hk
       · have h1 := hlowcut j (φ q) (cutN (φ q) n hq.le)
@@ -3021,7 +3026,9 @@ theorem witness_mixed_owner :
       σ_pos := fun j => by
         fin_cases j <;> simp [mixedOwnerYearD, sigD]
       σ_ne_one := fun j => by
-        fin_cases j <;> simp [mixedOwnerYearD, sigD]
+        fin_cases j <;>
+          simp only [mixedOwnerYearD, sigD, Matrix.cons_val_zero,
+            Matrix.cons_val_one, Matrix.head_cons] <;> norm_num
       ℓ_nonneg := fun j => by
         fin_cases j <;> simp [mixedOwnerYearD]
       ℓ_sum := by simp [mixedOwnerYearD, Fin.sum_univ_two]
