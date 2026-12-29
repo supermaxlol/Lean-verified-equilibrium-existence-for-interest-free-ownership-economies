@@ -1380,13 +1380,13 @@ theorem mix_floor_mixed [Nonempty I] {V : VTree Nd I κ J}
       ≤ 1 + (1 - V.σ j) * L := by
     unfold crraUtility at hU
     rw [le_div_iff_of_neg (by linarith : (1 : ℝ) - V.σ j < 0)] at hU
-    have hU2 : (1 - V.σ j) * L
-        ≤ cN (frame V fun j => crraUtility (V.σ j))
-            (nums (mix V ε h0 h1) (hold ψ M) z).1
-            (nums (mix V ε h0 h1) (hold ψ M) z).2 j b n
-          ^ (1 - V.σ j) - 1 := by
-      rw [mul_comm]; exact hU
-    linarith
+    have hU2 := hU
+    rw [mul_comm L] at hU2
+    show cN (frame V fun j x => (x ^ (1 - V.σ j) - 1) / (1 - V.σ j))
+          (nums (mix V ε h0 h1) (hold ψ M) z).1
+          (nums (mix V ε h0 h1) (hold ψ M) z).2 j b n
+        ^ (1 - V.σ j) ≤ 1 + (1 - V.σ j) * L
+    linarith [hU2]
   have hmax : ((max (1 + (1 - V.σ j) * L + 1) 1)
       ^ (1 / (1 - V.σ j))) ^ (1 - V.σ j)
       = max (1 + (1 - V.σ j) * L + 1) 1 := by
@@ -2094,6 +2094,7 @@ theorem best_below_of_limit_mixed (h : InfOK W lbar k)
     (hyl0 : ∀ j, 0 ≤ W.lq * yLow W.toVData lbar m0 c j) :
     ∀ j, W.σ j < 1 → ∀ b, Limits (houseA W cT) j b → (∀ n, 0 < cN (houseA W cT) (W.r cT z) (W.y cT z) j b n) → ∀ ε > 0, ∀ᶠ N in atTop, valN (atNum (houseA W cT) (W.r cT z) (W.y cT z)) 0 j b N
         ≤ valN (atNum (houseA W cT) (W.r cT z) (W.y cT z)) 0 j (a j) N + ε := by
+  classical
   intro j hσj b hbl hbpos ε hε; set σ := W.σ j with hσdef; set β := W.P.β j with hβdef; set π : IHist S → ℝ := fun n => β ^ n.1 * W.pr n with hπdef
   set C := |crraUtility σ (gTop W.toVData M)| + 1 / (1 - σ) with hCdef; have hσ0 : 0 < σ := hb.σ_pos j; have hσ1 : σ < 1 := hσj; have hβ0 : 0 < β := hb.reg.β_pos j
   have hβ1 : β < 1 := hb.β_lt_one j; have hπpos : ∀ n, 0 < π n := fun n => mul_pos (pow_pos hβ0 _) (h.pr_pos n); have hF : 0 ≤ (houseA W cT).F0 j := mul_nonneg (hb.x0_nonneg j) hb.reg.K0_pos.le
@@ -2326,7 +2327,15 @@ theorem best_below_of_limit_mixed (h : InfOK W lbar k)
             = θ / ((1 - β) * (1 - σ)) := by ring
         have h6 : θ * (-(1 / ((1 - β) * (1 - σ))))
             = -(θ / ((1 - β) * (1 - σ))) := by ring
-        linarith [hchord, hbestT, h4, h5.le, h6.le]
+        have hbestT2 : uN (frame (W.cut T cT)
+              fun j => crraUtility ((W.cut T cT).σ j)) σ
+              (nums (W.cut T cT) plain (zT T)).1
+              (nums (W.cut T cT) plain (zT T)).2 j rT
+            ≤ uN (frame (W.cut T cT)
+              fun j => crraUtility ((W.cut T cT).σ j)) σ
+              (nums (W.cut T cT) plain (zT T)).1
+              (nums (W.cut T cT) plain (zT T)).2 j (aT T j) := hbestT
+        linarith [hchord, hbestT2, h4, h5.le, h6.le]
       have h2 : uN (frame (W.cut T cT)
             fun j => crraUtility ((W.cut T cT).σ j)) σ
             (nums (W.cut T cT) plain (zT T)).1
@@ -2338,7 +2347,7 @@ theorem best_below_of_limit_mixed (h : InfOK W lbar k)
         have hθ' : (0 : ℝ) < 1 - θ := by linarith
         have h3 : θ * C2 = θ * (|crraUtility σ (gTop W.toVData M)| / (1 - β))
             + θ / ((1 - β) * (1 - σ)) := by
-          rw [hC2def]; field_simp; ring
+          rw [hC2def]; field_simp
         have h4 := mul_le_mul_of_nonneg_left huA hθ0.le
         have h6 : (uN (frame (W.cut T cT)
               fun j => crraUtility ((W.cut T cT).σ j)) σ
@@ -2354,7 +2363,6 @@ theorem best_below_of_limit_mixed (h : InfOK W lbar k)
         linarith [h7]
       refine h2.trans ?_
       gcongr
-      rw [div_le_iff₀ (by linarith : (0:ℝ) < 1 - θ)]
       nlinarith [hθerr, hC2, hθ0.le, hθ1, hε.le]
     rw [huN bT, huN (aT T j), dsum_split (by omega : Mm ≤ T + 1), dsum_split (by omega : Mm ≤ T + 1)] at hbestT'
     set hbestT := hbestT' with hbestTdef
