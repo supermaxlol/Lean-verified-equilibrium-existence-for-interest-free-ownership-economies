@@ -28,8 +28,8 @@ the sum of half its carried claims and half the labour income floor.
 `lowAble` is positive exactly by `able`: a worker is paid by the
 labour term, a non-worker by the claims term `q ^ rank * (x0 j * K0)`.
 Best plans then pass to the limit by continuity of utility on
-`x ≥ 0` (`CoreBelowLog.continuousOn_Ici`), slopes by `slopes_limit`
-and the continuity facts of `CoreBelowLog`, and the ballots close by
+`x ≥ 0` (`CoreBelowLog.continuousOn_Ici`), slopes pass by hand
+from the continuity facts of `CoreBelowLog`, and the ballots close by
 `voteEq_of_slopesA`. The range and the node bounds are reused
 unchanged (`ballot_range_fromA`, `node_boundsA`): neither ever asked
 everybody to work.
@@ -40,7 +40,7 @@ everybody to work.
 - PROVED `mix_hypA`: the mixed economy meets `VHypTA` and everybody
   works there.
 - PROVED `mix_floorA`: one consumption floor `c n > 0` for every
-  `ε ≤ 1 / 2`, every plan in the box and every best plan at the mix
+  `0 < ε ≤ 1 / 2`, every plan in the box and every best plan at the mix
   numbers, at every curvature below one. Its one named extra
   hypothesis is `∀ n, b n ≤ claimTop V mm M` on the best plan's
   claims, which pays the consumption cap; `held_ableA` discharges it
@@ -50,7 +50,7 @@ everybody to work.
 - PROVED `vote_equilibrium_on_treeA_able`: the same read plain once
   `RangeIn` holds, as in `vote_equilibrium_on_treeA`.
 - PROVED `bands_sigA_able`, `bandsA_able_of_voteBaseA`: one band
-  serves every finite tree and every curvature vector below log,
+  serves every nonempty finite tree and every curvature below log,
   with no everybody-working hypothesis. Ability is carried by
   `VoteBaseA.able`; the income floor `yLow` is positive only
   conditionally, where `0 < ℓ j`.
@@ -100,7 +100,7 @@ everybody to work.
 | Uniform floor `c n > 0` | PAID: `best_floor_of_safe` against the carry rival at the constant `low0 ≤ lowAble` from `exists_pos_le`; independent of `ε`, the box plan and the best plan |
 | Positive consumption in the limit | PAID: the uniform floor `mix_floorA` at every `ε = 1 / (N + 2)`, passed by `ge_of_tendsto'`; not by `patient_automatic`, which is not spent |
 | Best plans in the limit | PAID: `continuousOn_Ici` below log, corner included, with the rival eventually positive at the mix numbers |
-| Ballots in the limit | PAID: `slopes_limit` with the `A` continuity facts and `voteEq_of_slopesA`; no ballot claim beyond the finite tree |
+| Ballots in the limit | PAID: slopes pass by hand with the `A` continuity facts and `voteEq_of_slopesA`; no ballot claim beyond the finite tree |
 | Capital band and node bounds | PAID: `bands_sigA_hyp`, `ballot_range_fromA`, `node_boundsA`, all already free of everybody working |
 | Owner floor inside `NodeBoundsA` | NOWHERE: the bounds floor stays worker-conditional and zero at `ℓ j = 0`; PARTIAL in that named respect |
 | Empty tree | NOWHERE: `[Nonempty Nd]` is in `BandsA_able`; excluded, not proved |
@@ -131,10 +131,10 @@ noncomputable def lowAble (V : VTree Nd I κ J) (lbar : ℝ) (ψ : Nd → ℝ)
     + V.lq * V.ℓ j / 2 * ((V.prod.ω - (1 - V.tlo) * lbar)
       * V.prod.Y (cFl V n) (kFl V ψ n))
 
+omit [Fintype Nd] [DecidableEq Nd] in
 /-- **The floor is positive from `able` alone (PROVED).** No
 everybody-working hypothesis: `VHypTA.able` says each household has
 some labour, or some starting claims that can be carried on. -/
-omit [Fintype Nd] [DecidableEq Nd] in
 theorem lowAble_pos {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
     (h : VHypTA V lbar M ch ψ) (j : I) (n : Nd) :
     0 < lowAble V lbar ψ j n := by
@@ -162,12 +162,12 @@ theorem lowAble_pos {V : VTree Nd I κ J} {lbar M ch : ℝ} {ψ : Nd → ℝ}
     exact add_pos_of_pos_of_nonneg
       (mul_pos hq1 (mul_pos (pow_pos hq1 _) (mul_pos h3 h.reg.K0_pos))) h2
 
+omit [Fintype Nd] [DecidableEq Nd] in
 /-- **NEGATIVE: neither labour nor claims, no floor.** Dropping
 `able` at household `j` kills `lowAble` exactly: both terms are
 zero. Positivity below log is paid by labour or by starting
 claims; compare `CoreBelowLog.no_income_no_positivity_NEGATIVE` and
 `CoreBelowLog.nonworker_floor_zero_NEGATIVE`. -/
-omit [Fintype Nd] [DecidableEq Nd] in
 theorem no_able_no_floor_NEGATIVE {V : VTree Nd I κ J} {lbar : ℝ}
     {ψ : Nd → ℝ} {j : I} {n : Nd} (hℓ : V.ℓ j = 0) (hx : V.x0 j = 0) :
     lowAble V lbar ψ j n = 0 := by
@@ -175,17 +175,17 @@ theorem no_able_no_floor_NEGATIVE {V : VTree Nd I κ J} {lbar : ℝ}
   rw [hℓ, hx]
   simp
 
+omit [Fintype Nd] [DecidableEq Nd] in
 /-- The household frame does not see the mix: `mix` changes only
 labour shares and labour by node, and the frame reads neither. -/
-omit [Fintype Nd] [DecidableEq Nd] in
 theorem frame_mix [Nonempty I] (V : VTree Nd I κ J) (ε : ℝ)
     (h0 : 0 < ε) (h1 : ε ≤ 1 / 2) (ut : I → ℝ → ℝ) :
     frame (mix V ε h0 h1) ut = frame V ut := rfl
 
+omit [Fintype Nd] [DecidableEq Nd] in
 /-- **The mixed economy meets the standing conditions (PROVED)**,
 and everybody works there: `mix_hyp` with `VHypTA` in place of
 `VHypT`. Only the labour fields change. -/
-omit [Fintype Nd] [DecidableEq Nd] in
 theorem mix_hypA [Nonempty I] {V : VTree Nd I κ J} {lbar M ch : ℝ}
     {ψ : Nd → ℝ} (h : VHypTA V lbar M ch ψ) {ε : ℝ} (h0 : 0 < ε)
     (h1 : ε ≤ 1 / 2) :
@@ -204,6 +204,7 @@ theorem mix_hypA [Nonempty I] {V : VTree Nd I κ J} {lbar M ch : ℝ}
     mul_div_cancel₀ _ hI.ne']
   ring
 
+omit [DecidableEq Nd] in
 /-- **One floor of consumption for every small `ε` below log
 (PROVED).** At the mix numbers, every best plan of household `j`
 consumes at least `c n > 0` at every node, with `c` independent of
@@ -359,7 +360,7 @@ theorem mix_floorA [Nonempty I] {V : VTree Nd I κ J} {lbar M ch : ℝ}
       show (match V.tr.par n with
         | none => V.x0 j * V.P.K0
         | some m => b m) ≤ claimTop V mm M
-      rcases hp : V.tr.par n with _ | m
+      rcases V.tr.par n with _ | m
       · have hx1 : V.x0 j ≤ 1 :=
           (single_le_sum (f := V.x0) (fun i _ => h.x0_nonneg i)
             (mem_univ j)).trans_eq h.x0_sum
@@ -370,7 +371,7 @@ theorem mix_floorA [Nonempty I] {V : VTree Nd I κ J} {lbar M ch : ℝ}
         unfold claimTop
         exact le_add_of_nonneg_right
           (sum_nonneg fun k _ =>
-            CompleteLoopTreeRange.Btop_nonneg hRb hYb h.reg.K0_pos.le k)
+            CompleteLoopTreeRange.Btop_nonneg hRb hYb h.reg.K0_pos.le _)
       · exact hbtop m
     have hain0 : 0 ≤ ain (frame V fun j => crraUtility (V.σ j)) j b n := by
       show 0 ≤ (match V.tr.par n with
@@ -395,8 +396,8 @@ when a household may not work (PROVED).** Capital is read in the
 band. That the band is never left is the separate input `RangeIn`.
 The all-working equilibria of the mixed economies converge along a
 diagonal; positive consumption in the limit is `mix_floorA`, best
-plans pass by `continuousOn_Ici`, and the ballots by `slopes_limit`
-and `voteEq_of_slopesA`. -/
+plans pass by `continuousOn_Ici`, slopes pass by hand, and the
+ballots close by `voteEq_of_slopesA`. -/
 theorem held_ableA [Nonempty I] {V : VTree Nd I κ J} {lbar M ch : ℝ}
     {ψ : Nd → ℝ} (h : VHypTA V lbar M ch ψ) (hσ : ∀ j, V.σ j < 1) :
     ∃ MM z a, z ∈ ZBox V MM ch ∧ VoteEq V (hold ψ M) z a
