@@ -583,15 +583,9 @@ theorem town_rests {r : VotingRulesOnMenu.VotingRule (Fin 3)} {K q v τ : ℝ} (
     have := mul_pos hℓ this
     positivity
 
-/-- The town that votes by claims, at rest with the levy on work. -/
-theorem claims_town {K q : ℝ} (hK : 0 < K) (hq : 0 < q) (hD : (fixedL (townP K q)).D K = q) (hY : (fixedL (townP K q)).Y q K = 73 / 198 * K) :
-    let W := townW VotingRulesOnMenu.majorityRule K q
-    let z := still K q 0
-    let a : Fin 3 → IHist Unit → ℝ := fun j _ => W.x0 j * K
-    VoteBase W.toVData (1 / 50) ∧ W.VoteEq q z a ∧ (∀ n, NodeLinks (W.full q) z a n) ∧ (∀ n j, xN (W.full q) plain z a n j = W.x0 j) ∧
-      (∀ n, yN (W.full q) plain z n = 73 / 198 * K) ∧
-      ∀ j, Rests W q z a j K (1 / 24) (W.x0 j * K) ((W.x0 j / 24 + W.ℓ j * ((62 / 100 - (1 - 0) * (1 / 100)) * (73 / 198))) * K) :=
-  town_rests (r := VotingRulesOnMenu.majorityRule) (τ := 0) hK hq le_rfl (fun j => continuous_apply j) hD hY ⟨le_rfl, zero_le_one⟩ (by norm_num) (fun τ' hτ' hd => by
+/-- In the town that votes by claims, nobody can carry the levy off work. -/
+theorem claims_unmoved : ∀ τ' ∈ Set.Icc (0 : ℝ) 1, ¬ VotingPower.Decisive (VotingRulesOnMenu.majorityRule.weights ![7 / 10, 3 / 20, 3 / 20]) (VotingRulesOnMenu.majorityRule (I := Fin 3)).quota
+    (univ.filter fun j => 0 < (τ' - 0) * ((![1 / 2, 1 / 4, 1 / 4] : Fin 3 → ℝ) j - (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ) j)) := fun τ' hτ' hd => by
   have h1 := VotingPower.decisive_mono (T := {1, 2}) (w := (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ)) (fun i => by fin_cases i <;> norm_num) (fun j hj => by
     have h2 := (mem_filter.1 hj).2
     fin_cases j
@@ -600,7 +594,29 @@ theorem claims_town {K q : ℝ} (hK : 0 < K) (hq : 0 < q) (hD : (fixedL (townP K
     · simp) hd
   have h3 : 1 / 2 * ∑ j, (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ) j < ∑ j ∈ ({1, 2} : Finset (Fin 3)), (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ) j := h1
   rw [Fin.sum_univ_three, sum_pair (by decide)] at h3
-  norm_num at h3)
+  norm_num at h3
+
+/-- In the town that votes by heads, nobody can carry the levy off claims. -/
+theorem heads_unmoved : ∀ τ' ∈ Set.Icc (0 : ℝ) 1, ¬ VotingPower.Decisive ((headsRule (Fin 3)).weights ![7 / 10, 3 / 20, 3 / 20]) (headsRule (Fin 3)).quota
+    (univ.filter fun j => 0 < (τ' - 1) * ((![1 / 2, 1 / 4, 1 / 4] : Fin 3 → ℝ) j - (![7 / 10, 3 / 20, 3 / 20] : Fin 3 → ℝ) j)) := fun τ' hτ' hd => by
+  have h1 := VotingPower.decisive_mono (T := {0}) (w := fun _ : Fin 3 => (1 : ℝ)) (fun _ => zero_le_one) (fun j hj => by
+    have h2 := (mem_filter.1 hj).2
+    fin_cases j
+    · simp
+    · exact absurd h2 (not_lt.2 (by show (τ' - 1) * (1 / 4 - 3 / 20) ≤ 0; linarith [hτ'.2]))
+    · exact absurd h2 (not_lt.2 (by show (τ' - 1) * (1 / 4 - 3 / 20) ≤ 0; linarith [hτ'.2]))) hd
+  have h3 : 1 / 2 * ∑ _j : Fin 3, (1 : ℝ) < ∑ _j ∈ ({0} : Finset (Fin 3)), (1 : ℝ) := h1
+  norm_num at h3
+
+/-- The town that votes by claims, at rest with the levy on work. -/
+theorem claims_town {K q : ℝ} (hK : 0 < K) (hq : 0 < q) (hD : (fixedL (townP K q)).D K = q) (hY : (fixedL (townP K q)).Y q K = 73 / 198 * K) :
+    let W := townW VotingRulesOnMenu.majorityRule K q
+    let z := still K q 0
+    let a : Fin 3 → IHist Unit → ℝ := fun j _ => W.x0 j * K
+    VoteBase W.toVData (1 / 50) ∧ W.VoteEq q z a ∧ (∀ n, NodeLinks (W.full q) z a n) ∧ (∀ n j, xN (W.full q) plain z a n j = W.x0 j) ∧
+      (∀ n, yN (W.full q) plain z n = 73 / 198 * K) ∧
+      ∀ j, Rests W q z a j K (1 / 24) (W.x0 j * K) ((W.x0 j / 24 + W.ℓ j * ((62 / 100 - (1 - 0) * (1 / 100)) * (73 / 198))) * K) :=
+  town_rests (r := VotingRulesOnMenu.majorityRule) (τ := 0) hK hq le_rfl (fun j => continuous_apply j) hD hY ⟨le_rfl, zero_le_one⟩ (by norm_num) claims_unmoved
 
 /-- The town that votes by heads, at rest with the levy on claims. -/
 theorem heads_town {K q : ℝ} (hK : 0 < K) (hq : 0 < q) (hD : (fixedL (townP K q)).D K = q) (hY : (fixedL (townP K q)).Y q K = 73 / 192 * K) :
@@ -610,15 +626,7 @@ theorem heads_town {K q : ℝ} (hK : 0 < K) (hq : 0 < q) (hD : (fixedL (townP K 
     VoteBase W.toVData (1 / 50) ∧ W.VoteEq q z a ∧ (∀ n, NodeLinks (W.full q) z a n) ∧ (∀ n j, xN (W.full q) plain z a n j = W.x0 j) ∧
       (∀ n, yN (W.full q) plain z n = 73 / 192 * K) ∧
       ∀ j, Rests W q z a j K (1 / 24) (W.x0 j * K) ((W.x0 j / 24 + W.ℓ j * ((62 / 100 - (1 - 1) * (1 / 100)) * (73 / 192))) * K) :=
-  town_rests (r := (headsRule (Fin 3))) (τ := 1) hK hq le_rfl (fun _ => continuous_const) hD hY ⟨zero_le_one, le_rfl⟩ (by norm_num) (fun τ' hτ' hd => by
-  have h1 := VotingPower.decisive_mono (T := {0}) (w := fun _ : Fin 3 => (1 : ℝ)) (fun _ => zero_le_one) (fun j hj => by
-    have h2 := (mem_filter.1 hj).2
-    fin_cases j
-    · simp
-    · exact absurd h2 (not_lt.2 (by show (τ' - 1) * (1 / 4 - 3 / 20) ≤ 0; linarith [hτ'.2]))
-    · exact absurd h2 (not_lt.2 (by show (τ' - 1) * (1 / 4 - 3 / 20) ≤ 0; linarith [hτ'.2]))) hd
-  have h3 : 1 / 2 * ∑ _j : Fin 3, (1 : ℝ) < ∑ _j ∈ ({0} : Finset (Fin 3)), (1 : ℝ) := h1
-  norm_num at h3)
+  town_rests (r := (headsRule (Fin 3))) (τ := 1) hK hq le_rfl (fun _ => continuous_const) hD hY ⟨zero_le_one, le_rfl⟩ (by norm_num) heads_unmoved
 
 /-- It keeps its rule. -/
 theorem claims_town_keeps {K q : ℝ} (hK : 0 < K) (hq : 0 < q) (hD : (fixedL (townP K q)).D K = q) (hY : (fixedL (townP K q)).Y q K = 73 / 198 * K) :
