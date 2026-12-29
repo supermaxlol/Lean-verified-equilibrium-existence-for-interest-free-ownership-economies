@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2103,
-  "audited_endpoints": 23232,
+  "module_count": 2105,
+  "audited_endpoints": 23264,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -47250,6 +47250,58 @@
         "CorePayFromReading.young_out",
         "CorePayFromReading.young_NEGATIVE",
         "CorePayFromReading.young_exact"
+      ]
+    },
+    "CoreLateMeals": {
+      "stage": "CORE",
+      "title": "Late meals are worth little, for all curvatures near one at once",
+      "source": "formal/CoreLateMeals.lean",
+      "source_sha256": "e26634ca87e9d9479202bdabce06ccce294ce1135dc1b7f4927e83544946e53f",
+      "audit_log": "evidence/axioms/CoreLateMeals.txt",
+      "audit_log_sha256": "adfe11f61dc6644e62929633c5e795b0513308980f4bdb1d00dc55f57cd97a3c",
+      "audited_declarations": [
+        "CoreLateMeals.uAny_support",
+        "CoreLateMeals.uE_eq",
+        "CoreLateMeals.uE_crra",
+        "CoreLateMeals.ain_eq",
+        "CoreLateMeals.ain_stop",
+        "CoreLateMeals.ain_nonneg",
+        "CoreLateMeals.stop_limits",
+        "CoreLateMeals.stop_eats",
+        "CoreLateMeals.mix_limits",
+        "CoreLateMeals.small_move",
+        "CoreLateMeals.tail_rival",
+        "CoreLateMeals.keep_eq",
+        "CoreLateMeals.ain_keep",
+        "CoreLateMeals.pow_le_top",
+        "CoreLateMeals.owner_tail",
+        "CoreLateMeals.late_small",
+        "CoreLateMeals.meal_floor",
+        "CoreLateMeals.best_limit"
+      ]
+    },
+    "CoreAnyCurvature": {
+      "stage": "CORE",
+      "title": "The complete loop with log utility, or any curvature of one and above",
+      "source": "formal/CoreAnyCurvature.lean",
+      "source_sha256": "931ade00548143b5a6ab6b2f601b6d99250c8978d6af3e3505457515bf1e0c24",
+      "audit_log": "evidence/axioms/CoreAnyCurvature.txt",
+      "audit_log_sha256": "81055fb8baea30c51eca744e11b2fd3409750911d0962ad1d71d12ad3bf09057",
+      "audited_declarations": [
+        "CoreAnyCurvature.base_sig",
+        "CoreAnyCurvature.edges_sig",
+        "CoreAnyCurvature.bands_sig",
+        "CoreAnyCurvature.voteEqA_iff",
+        "CoreAnyCurvature.gain_posA",
+        "CoreAnyCurvature.parts_tend",
+        "CoreAnyCurvature.curvature_closed",
+        "CoreAnyCurvature.any_curvature_in_band",
+        "CoreAnyCurvature.loop_any_curvature",
+        "CoreAnyCurvature.loop_log",
+        "CoreAnyCurvature.tight_there",
+        "CoreAnyCurvature.any_curvature_witness",
+        "CoreAnyCurvature.owner_log_witness",
+        "CoreAnyCurvature.linear_NEGATIVE"
       ]
     }
   },
