@@ -2333,9 +2333,11 @@ theorem invest_gainA (hcap : ∀ n, z n 1 = capOut V (hold ψ M) z n) {j : I} {n
       have hS : (∑ k, if V.tr.par k = some n then
             mu V (hold ψ M) z a j k * mInc V (hold ψ M) z a k j / V.bc else 0)
           = ∑ k, if V.tr.par k = some n then
-            mu V (hold ψ M) z a j k * mInc V (hold ψ M) z a k j * V.bc⁻¹ else 0 :=
+            V.bc⁻¹ * mu V (hold ψ M) z a j k * mInc V (hold ψ M) z a k j else 0 :=
         Finset.sum_congr rfl fun k _ => by
-          by_cases hk : V.tr.par k = some n <;> simp [hk, div_eq_mul_inv]
+          by_cases hk : V.tr.par k = some n
+          · rw [ite_eq_left hk, ite_eq_left hk]; ring
+          · rw [ite_eq_right hk, ite_eq_right hk]
       rw [hS]; ring
   · exfalso
     have hs : ∀ t, spN V (hold ψ M) z n t = 0 := fun t => by unfold spN; exact ite_eq_right hi
