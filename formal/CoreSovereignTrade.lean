@@ -114,6 +114,7 @@ theorem openEconomy_ok {W : VInf St I κ J} {lbar0 lbar : ℝ} {k : ℕ}
     InfOK (openEconomy W lam_dom lam_ext rl hq hc) lbar k :=
   ⟨fun n => add_nonneg (hdom n) (hext n), hcap, ho.open_or, ho.rows, ho.pr_pos, ho.pr_root, ho.pr_sum⟩
 
+omit [Fintype St] in
 /-- **Exact open-economy goods and dues accounting (PROVED).**
 Every unit of domestic institutional upkeep `lam_dom n * Y` and external trade settlement `lam_ext n * Y` is paid out of household dues, and total uses of output equal gross output plus undepreciated capital. -/
 theorem sovereign_goods_account {W : VInf St I κ J} {lam_dom lam_ext : IHist St → ℝ}

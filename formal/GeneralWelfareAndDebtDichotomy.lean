@@ -86,7 +86,7 @@ variable {I J S : Type*} [Fintype I] [Fintype J] [Fintype S]
 def aggSupply (E : Economy I J S) (y : J → S → ℝ) : S → ℝ :=
   fun s => ∑ i, E.ω i s + ∑ j, y j s
 
-omit [Fintype J] in
+omit [Fintype I] [Fintype J] in
 /-- **Necessary and sufficient proportional productive-ownership spanning (PROVED).**
 For arbitrary finite commodity/state space `S` and positive-ray-homogeneous utilities `U_i x = c_i * U_0 x` (`c_i > 0`), proportional ownership allocations `x_i = α_i • Z` (`α_i > 0`, `∑ i, α_i = 1`) are optimal on every household's ownership budget if and only if aggregate supply `Z` maximizes `U_0` on the aggregate budget `budgetU p (val p Z)`. -/
 theorem proportional_spanning_iff [Nonempty I]
@@ -133,6 +133,7 @@ theorem proportional_spanning_iff [Nonempty I]
     have hpos : 0 ≤ c i * α i := mul_nonneg (hc i).le (hα i).le
     nlinarith
 
+omit [Fintype I] [Fintype J] in
 /-- **Converse proportional ownership characterization (PROVED).**
 Whenever aggregate supply `Z` is the unique maximizer of `U_0` on `budgetU p (val p Z)`, every household's optimal bundle on `budgetU p (α_i * val p Z)` with `α_i > 0` must equal the proportional productive-ownership share `α_i • Z`. -/
 theorem proportional_ray_unique
@@ -140,7 +141,7 @@ theorem proportional_ray_unique
     (hc : ∀ i, 0 < c i)
     (hrep : ∀ i x, (∀ s, 0 ≤ x s) → U i x = c i * U0 x)
     (hhom : ∀ t : ℝ, 0 < t → ∀ z : S → ℝ, (∀ s, 0 ≤ z s) → U0 (t • z) = t * U0 z)
-    {p Z : S → ℝ} (hZ : ∀ s, 0 ≤ Z s) (hZmem : Z ∈ budgetU p (val p Z))
+    {p Z : S → ℝ} (hZ : ∀ s, 0 ≤ Z s)
     (huniq : ∀ z ∈ budgetU p (val p Z), U0 Z ≤ U0 z → z = Z)
     {α : I → ℝ} (hα : ∀ i, 0 < α i)
     {x : I → S → ℝ}
@@ -154,10 +155,8 @@ theorem proportional_ray_unique
     rw [DynamicEconomy.val_smul]
     have := mul_le_mul_of_nonneg_left (hx i).1.2 hinv.le
     rwa [inv_mul_cancel_left₀ (hα i).ne'] at this
-  have hαZ_mem : α i • Z ∈ budgetU p (α i * val p Z) := by
-    refine ⟨fun s => mul_nonneg (hα i).le (hZ s), ?_⟩
-    rw [DynamicEconomy.val_smul]
-    exact mul_le_mul_of_nonneg_left hZmem.2 (hα i).le
+  have hαZ_mem : α i • Z ∈ budgetU p (α i * val p Z) :=
+    ⟨fun s => mul_nonneg (hα i).le (hZ s), (DynamicEconomy.val_smul p Z (α i)).le⟩
   have hge : U i (α i • Z) ≤ U i (x i) := (hx i).2 (α i • Z) hαZ_mem
   have hscale : α i • ((α i)⁻¹ • x i) = x i := by
     funext s

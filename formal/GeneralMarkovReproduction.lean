@@ -33,8 +33,8 @@ open OWRV.RecursiveViability
 open EndogenousReproduction (System step path)
 open CompleteLoopTree CompleteLoopTreeInf CompleteLoopVoteTree CompleteLoopVoteNode
   CompleteLoopVoteTreeCut CompleteLoopLongShare CompleteLoopLongShareWorkers
-  InstitutionalAccessControl CoreStartsThatLast CoreThreeRepos CoreBothKeep CoreForesight
-  CoreTwoAnswersForever
+  InstitutionalAccessControl CoreStartsThatLast CoreThreeRepos CoreFirstCharter CoreBothKeep
+  CoreForesight CoreTwoAnswersForever
 
 /-! ## 1. General Non-Parametric State-Only Markov Equilibrium Kernel and Policy -/
 
@@ -99,7 +99,7 @@ theorem general_markov_equilibrium_policy [Nonempty W] [Nonempty A]
   have hΓ : ∀ x, (h : (x, True) ∈ Kern (eqSys F K EqAct)) →
       EqAct x (Γ x) ∧ ∀ w, (F x (Γ x) w, True) ∈ Kern (eqSys F K EqAct) := by
     intro x h
-    have hdef : Γ x = (kern_eqSys_step h).2.choose := dif_pos h
+    have hdef : Γ x = (kern_eqSys_step h).2.choose := dite_eq_left h
     rw [hdef]
     exact (kern_eqSys_step h).2.choose_spec
   refine ⟨Γ, fun x hx => ⟨(hΓ x hx).1, fun ω t => ?_⟩⟩
@@ -139,15 +139,15 @@ theorem markov_equilibrium_viable_iff [Nonempty W] [Nonempty A]
     let R : Set (X × Prop) :=
       {p | p.2 ∧ ∃ (ω : ℕ → W) (t : ℕ), p.1 = markovPath F Γ ω x t}
     refine ⟨R, ⟨?_, ?_⟩, ⟨trivial, fun _ => w0, 0, rfl⟩⟩
-    · rintro ⟨y, hy2⟩ ⟨_, ω, t, rfl⟩
-      exact ⟨hy2, (hΓ ω t).1⟩
-    · rintro ⟨y, hy2⟩ ⟨_, ω, t, rfl⟩
+    · rintro ⟨y, hy2⟩ ⟨hpy2, ω, t, rfl⟩
+      exact ⟨hpy2, (hΓ ω t).1⟩
+    · rintro ⟨y, hy2⟩ ⟨hpy2, ω, t, rfl⟩
       have hcur := hΓ ω t
       refine ⟨Γ (markovPath F Γ ω x t), fun w _ => ?_⟩
       let ω' : ℕ → W := fun s => if s < t then ω s else if s = t then w else w0
       have hpre : markovPath F Γ ω x t = markovPath F Γ ω' x t :=
-        markovPath_congr_prefix (fun s hs => (if_pos hs).symm)
-      refine ⟨⟨hy2, hcur.2⟩, ω', t + 1, ?_⟩
+        markovPath_congr_prefix (fun s hs => (ite_eq_left hs).symm)
+      refine ⟨⟨hpy2, hcur.2⟩, ω', t + 1, ?_⟩
       show F (markovPath F Γ ω x t) (Γ (markovPath F Γ ω x t)) w
         = F (markovPath F Γ ω' x t) (Γ (markovPath F Γ ω' x t)) (ω' t)
       have hωt : ω' t = w := by simp [ω']

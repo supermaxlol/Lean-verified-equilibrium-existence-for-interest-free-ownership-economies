@@ -26,7 +26,7 @@ noncomputable section
 
 open Finset BigOperators Topology
 open DatedJointExistence CompleteLoopProduction CompleteLoopRationed CompleteLoopVoteTree
-  CompleteLoopVoteTreeWitness CrraGeneralSigma GeneralOwnership
+  CompleteLoopVoteTreeRange CompleteLoopVoteTreeWitness CrraGeneralSigma GeneralOwnership
 
 namespace CanonicalCoreEmbedding
 
@@ -222,22 +222,25 @@ def coreToGeneral {D : VData I κ J} {lbar : ℝ} (b : VoteBase D lbar)
     mul_nonneg (by linarith [b.δ_lt_one]) (hs g)
   Δ_le := fun _ s hs g => by
     nlinarith [b.δ_pos, b.δ_lt_one, hs g]
+  Δ_concave := fun _ s s' a c _ _ _ g => by
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    linarith
   stock0 := fun _ _ => D.P.K0
   stock0_nonneg := fun _ _ => b.reg.K0_pos.le
-  Y_stock := fun _ y hy => by
-    refine ⟨fun n _ => (1 - D.P.δ) ^ n.val * D.P.K0, ?_, ?_, ?_⟩
+  Y_decomp := fun _ y hy => by
+    refine ⟨fun n _ => (1 - D.P.δ) ^ n.val * D.P.K0, 0, y, ?_, ?_,
+      fun _ _ => le_rfl, ?_, by simp, ?_⟩
     · funext _; simp
-    · intro t _
+    · intro n _
       exact mul_nonneg (pow_nonneg (by linarith [b.δ_lt_one]) _) b.reg.K0_pos.le
     · intro t g
       have hg : g = 0 := Subsingleton.elim g 0
       subst hg
-      have hy0 : 0 ≤ y t 0 := (hy t trivial 0 trivial).1
-      have hmax : max (-(y t 0)) 0 = 0 := max_eq_right (by linarith)
+      exact (hy t trivial 0 trivial).1
+    · intro t g
       show (1 - D.P.δ) ^ (t.val + 1) * D.P.K0
-        = (1 - D.P.δ) * ((1 - D.P.δ) ^ t.val * D.P.K0) + max (-(y t 0)) 0
-      rw [hmax, add_zero, pow_succ]
-      ring
+        ≤ (1 - D.P.δ) * ((1 - D.P.δ) ^ t.val * D.P.K0) + (0 : Fin T → Fin 1 → ℝ) t g
+      exact le_of_eq (by simp only [Pi.zero_apply, add_zero, pow_succ]; ring)
 
 /-- **Every `VoteBase` economy of the macro-compute core embeds into `GeneralOwnership.Economy` and admits a general productive-ownership equilibrium (PROVED).** -/
 theorem complete_loop_embeds_in_general_theory [Nonempty I]
@@ -248,7 +251,8 @@ theorem complete_loop_embeds_in_general_theory [Nonempty I]
       E.U i x = ∑ t : Fin T, D.P.β i ^ t.val * crraUtility (D.σ i) (x t 0)) ∧
     ∃ (p : Fin T → Fin 1 → ℝ) (x : I → Fin T → Fin 1 → ℝ)
       (y : Fin 1 → Fin T → Fin 1 → ℝ) (q : Fin 1 → ℝ)
-      (div : I → Fin 1 → ℝ) (s : Fin 1 → Fin (T + 1) → Fin 1 → ℝ),
+      (div : I → Fin 1 → ℝ) (s : Fin 1 → Fin (T + 1) → Fin 1 → ℝ)
+      (inv out : Fin 1 → Fin T → Fin 1 → ℝ),
       0 < q 0 ∧
       (∀ t, 0 ≤ p t 0) ∧ (∑ t, p t 0) = 1 ∧
       (∀ i, div i 0 = D.x0 i * q 0 ∧ 0 ≤ div i 0) ∧
@@ -259,12 +263,13 @@ theorem complete_loop_embeds_in_general_theory [Nonempty I]
         E.U i x' ≤ E.U i (x i)) ∧
       (∀ t, ∑ i, x i t 0 ≤ ∑ i, E.ω i t 0 + y 0 t 0) ∧
       s 0 0 0 = D.P.K0 ∧
-      ∀ t : Fin T, s 0 t.succ 0 = (1 - D.P.δ) * s 0 t.castSucc 0 := by
+      y 0 = out 0 - inv 0 ∧
+      ∀ t : Fin T, s 0 t.succ 0 ≤ (1 - D.P.δ) * s 0 t.castSucc 0 + inv 0 t 0 := by
   intro E
   refine ⟨fun i x hx => Finset.sum_congr rfl fun t _ => by
     show D.P.β i ^ t.val * tangentExt (D.σ i) d (x t 0) = _
     rw [tangentExt_eq (hx t)], ?_⟩
-  obtain ⟨p, _lam, _spot, x, y, q, div, s, hp0, hpsum, -, -, -, -, -,
+  obtain ⟨p, _lam, _spot, x, y, q, div, s, inv, out, hp0, hpsum, -, -, -, -, -,
     hy, hq, hdiv, hdiv_sum, -, hbud, hopt, hclear, -, hstock⟩ :=
     E.general_ownership_equilibrium_exists
   have hYpos : 0 < D.prod.Y (capTot D.P) D.P.K0 :=
@@ -283,8 +288,8 @@ theorem complete_loop_embeds_in_general_theory [Nonempty I]
     have hle := (hy 0).2 yFull hyFull
     rw [hvFull, ← (hq 0).2] at hle
     exact lt_of_lt_of_le hYpos hle
-  refine ⟨p, x, y, q, div, s, hq0_pos, fun t => hp0 t 0, hpsum1,
-    fun i => hdiv i 0, hdiv_sum 0, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨p, x, y, q, div, s, inv, out, hq0_pos, fun t => hp0 t 0, hpsum1,
+    fun i => hdiv i 0, hdiv_sum 0, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i
     have := hbud i
     simpa [Finset.univ_unique, Fin.default_eq_zero] using this
@@ -295,13 +300,9 @@ theorem complete_loop_embeds_in_general_theory [Nonempty I]
     have := hclear t 0
     simpa [Finset.univ_unique, Fin.default_eq_zero] using this
   · exact congrFun (hstock 0).1 0
+  · exact (hstock 0).2.2.2.2.1
   · intro t
-    have hrec := (hstock 0).2.2 t 0
-    have hy_nonneg : 0 ≤ y 0 t 0 := ((hy 0).1 t trivial 0 trivial).1
-    have hmax : max (-(y 0 t 0)) 0 = 0 := max_eq_right (by linarith)
-    change s 0 t.succ 0 = (1 - D.P.δ) * s 0 t.castSucc 0 + max (-(y 0 t 0)) 0 at hrec
-    rw [hmax, add_zero] at hrec
-    exact hrec
+    exact (hstock 0).2.2.2.2.2 t 0
 
 /-- **Calibrated yearly macro-compute witness embedded into `GeneralOwnership.Economy` (PROVED).** -/
 theorem yearly_core_embedding_witness :
@@ -312,7 +313,7 @@ theorem yearly_core_embedding_witness :
       (y : Fin 1 → Fin 2 → Fin 1 → ℝ) (q : Fin 1 → ℝ)
       (div : Fin 2 → Fin 1 → ℝ) (s : Fin 1 → Fin 3 → Fin 1 → ℝ),
       0 < q 0 ∧ (∑ i, div i 0) = q 0 ∧ s 0 0 0 = yearD.P.K0 := by
-  obtain ⟨hU, p, x, y, q, div, s, hq, -, -, -, hdiv_sum, -, -, -, hs0, -⟩ :=
+  obtain ⟨hU, p, x, y, q, div, s, _inv, _out, hq, -, -, -, hdiv_sum, -, -, -, hs0, -, -⟩ :=
     complete_loop_embeds_in_general_theory yearD_base (d := 1 / 100) (by norm_num) 2
   exact ⟨hU, p, x, y, q, div, s, hq, hdiv_sum, hs0⟩
 
