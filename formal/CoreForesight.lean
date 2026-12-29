@@ -158,7 +158,7 @@ theorem SeqPath.one (h : SeqPath σ β l Rs ws K A e) : Nonempty I := by
   simp at this
 
 /-- **Capital never falls below a lower barrier when the split changes (PROVED)**, whoever owns what. `G` is what all together have at the barrier, the same from either side: at or below the barrier the resources `Rs t * K t + ws t` are at most `G`, at or above it at least `G`. At or below the barrier saving pays at least patience, `1 ≤ β * Rs t`, and a fixed amount below it saving pays a fixed amount more. This is `never_below` read date by date. -/
-theorem seq_never_below (hσ : 0 < σ) (hβ : 0 < β) (h : SeqPath σ β l Rs ws K A e) {Klo G : ℝ} (hlo : 0 < Klo) (h0 : Klo ≤ K 0)
+theorem seq_never_below (hσ : 0 < σ) (_hβ : 0 < β) (h : SeqPath σ β l Rs ws K A e) {Klo G : ℝ} (_hlo : 0 < Klo) (h0 : Klo ≤ K 0)
     (hRes_le : ∀ t, K t ≤ Klo → Rs t * K t + ws t ≤ G) (hRes_ge : ∀ t, Klo ≤ K t → G ≤ Rs t * K t + ws t)
     (hRge : ∀ t, K t ≤ Klo → 1 ≤ β * Rs t)
     (hq : ∀ ε : ℝ, 0 < ε → ε < Klo → ∃ q : ℝ, 1 < q ∧ ∀ t, K t ≤ Klo - ε → q ≤ β * Rs t) (t : ℕ) :
@@ -278,7 +278,7 @@ theorem seq_never_above (hσ : 0 < σ) (hβ : 0 < β) (h : SeqPath σ β l Rs ws
       have g0 : ∀ s', s ≤ s' → 0 < A j (t + s' + 1) := fun s' hs' => lt_of_le_of_ne (h.nonneg j _) (hno s' hs').symm
       obtain ⟨fl, f0, f1⟩ := h.floor j (t + s) (mul_pos (h.works j) hwmin0) fun s' hs' => by
         obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le (show t ≤ s' by omega)
-        exact mul_le_mul_of_nonneg_left (hwmin _ ((rise 0).2.trans_le (mono 1 r (by omega)))) (h.works j).le
+        exact mul_le_mul_of_nonneg_left (hwmin _ ((rise 0).2.1.trans_le (mono 1 r (by omega)))) (h.works j).le
       have g1 : ∀ d, e j (t + s + d) ≤ θ ^ d * e j (t + s) := fun d => by
         induction d with
         | zero => simp
@@ -308,7 +308,7 @@ theorem seq_never_above (hσ : 0 < σ) (hβ : 0 < β) (h : SeqPath σ β l Rs ws
           have v3 := fall (s + 1 + d) (by omega) j v1
           have v4 : e j (t + (s + 1 + d) + 1) < l j * ws (t + (s + 1 + d) + 1) := by
             have v5 : ws (t + (s + 1 + d)) ≤ ws (t + (s + 1 + d) + 1) :=
-              hwage _ (by omega) (by have := (rise (s + 1 + d)).1; rwa [show t + (s + 1 + d) = t + (s + 1 + d) from rfl] at this ⊢; exact this) (rise (s + 1 + d)).2
+              hwage _ (by omega) (rise (s + 1 + d)).1 (rise (s + 1 + d)).2.1
             have v6 : θ * e j (t + (s + 1 + d)) ≤ 1 * e j (t + (s + 1 + d)) := mul_le_mul_of_nonneg_right hθ1.le (h.pos j _).le
             have v7 := mul_le_mul_of_nonneg_left v5 (h.works j).le
             linarith
@@ -1128,10 +1128,12 @@ include S
 
 /-- The return on all capital and the pay for all the work add to `resAt`, at any split (PROVED). -/
 theorem resAt_eq {τ K : ℝ} (hK : 0 < K) : retAt W lam τ K * K + payAt W lam τ K = resAt W lam K := by
+  have _hS := S.base
   unfold retAt payAt resAt; field_simp; ring
 
 /-- The return on all capital, written out (PROVED). -/
 theorem retAt_mul {τ K : ℝ} (hK : 0 < K) : retAt W lam τ K * K = (W.prod.α - τ * lam) * W.prod.top K + (1 - W.P.δ) * K := by
+  have _hS := S.base
   unfold retAt; field_simp
 
 /-- More capital, more in all (PROVED). -/
@@ -1260,10 +1262,10 @@ theorem seq_barrier_below [W.Plain] (S : Steady W lbar k lam Kb e) {σ β τ τ'
       linarith
   · refine ⟨min (β * retAt W lam τ (min K0 K1 - ε)) (β * retAt W lam τ' (min K0 K1 - ε)), ?_, fun t ht => ?_⟩
     · have g1 : 1 < β * retAt W lam τ (min K0 K1 - ε) := by
-        have := mul_lt_mul_of_pos_left ((S.tech hτ).falls (by linarith : 0 < min K0 K1 - ε) (by have := min_le_left K0 K1; linarith)) hβpos
+        have := mul_lt_mul_of_pos_left ((S.tech hτ).falls (K := min K0 K1 - ε) (K' := K0) (by linarith) (by have := min_le_left K0 K1; linarith)) hβpos
         linarith
       have g2 : 1 < β * retAt W lam τ' (min K0 K1 - ε) := by
-        have := mul_lt_mul_of_pos_left ((S.tech hτ').falls (by linarith : 0 < min K0 K1 - ε) (by have := min_le_right K0 K1; linarith)) hβpos
+        have := mul_lt_mul_of_pos_left ((S.tech hτ').falls (K := min K0 K1 - ε) (K' := K1) (by linarith) (by have := min_le_right K0 K1; linarith)) hβpos
         linarith
       exact lt_min g1 g2
     · show min (β * retAt W lam τ (min K0 K1 - ε)) (β * retAt W lam τ' (min K0 K1 - ε)) ≤ β * retAt W lam (τseq t) (K t)
@@ -1543,11 +1545,11 @@ theorem foresight_below_two_date [W.Plain] (S : Steady W lbar k lam Kb e) (hlam 
     refine ⟨0, fun t _ h1 _ => ?_⟩
     have hmono : (if t < T then τ' else τ) ≤ (if t + 1 < T then τ' else τ) := by
       by_cases ht : t + 1 < T
-      · rw [if_pos (by omega), if_pos ht]
-      · rw [if_neg ht]
+      · rw [ite_eq_left (by omega), ite_eq_left ht]
+      · rw [ite_eq_right ht]
         by_cases ht2 : t < T
-        · rw [if_pos ht2]; exact hττ.le
-        · rw [if_neg ht2]
+        · rw [ite_eq_left ht2]; exact hττ.le
+        · rw [ite_eq_right ht2]
     have hτt : (if t < T then τ' else τ) ∈ Set.Icc W.tlo W.thi := by by_cases ht : t < T <;> simp [ht, hτ, hτ']
     have g1 := S.payAt_mono hτt (P.cap t) h1
     have g2 : payAt W lam (if t < T then τ' else τ) (kN ((other W r lo hi).full c') plain z (at' (t + 1)))
@@ -1626,23 +1628,23 @@ theorem foresight_above_two_date [W.Plain] (S : Steady W lbar k lam Kb e) (hlam 
   have hseq : ∀ t, (if t < T then τ' else τ) = τ ∨ (if t < T then τ' else τ) = τ' := fun t => by
     by_cases ht : t < T <;> simp [ht]
   have hlow : ∀ t, K1 ≤ kN ((other W r lo hi).full c') plain z (at' t) := fun t => by
-    have := seq_barrier_below S (fun i => S.σ i j) (fun i => S.β i j) hβ hτ hτ' hK0 hK1 hrest hrest1 hc' S' h hs hseq (min_le_right _ _) t
+    have := seq_barrier_below S (fun i => S.σ i j) (fun i => S.β i j) hβ hτ hτ' hK0 hK1 hrest hrest1 hc' S' h hs hseq (min_le_left _ _) t
     rwa [min_eq_right h01] at this
   have hwage : ∃ T0 : ℕ, ∀ t, T0 ≤ t → kN ((other W r lo hi).full c') plain z (at' t) ≤ kN ((other W r lo hi).full c') plain z (at' (t + 1)) →
       max W.P.K0 K1 < kN ((other W r lo hi).full c') plain z (at' (t + 1)) →
       payAt W lam (if t < T then τ' else τ) (kN ((other W r lo hi).full c') plain z (at' t))
         ≤ payAt W lam (if t + 1 < T then τ' else τ) (kN ((other W r lo hi).full c') plain z (at' (t + 1))) := by
     refine ⟨T, fun t ht h1 _ => ?_⟩
-    rw [if_neg (by omega : ¬ t < T), if_neg (by omega : ¬ t + 1 < T)]
+    rw [ite_eq_right (by omega : ¬ t < T), ite_eq_right (by omega : ¬ t + 1 < T)]
     exact S.payAt_mono hτ (P.cap t) h1
   have hup : ∀ t, kN ((other W r lo hi).full c') plain z (at' t) ≤ W.P.K0 := fun t => by
     have hanti : ∀ t, (if t + 1 < T then τ' else τ) ≤ (if t < T then τ' else τ) := fun t => by
       by_cases ht : t < T
-      · rw [if_pos ht]
+      · rw [ite_eq_left ht]
         by_cases ht2 : t + 1 < T
-        · rw [if_pos ht2]
-        · rw [if_neg ht2]; exact hττ.le
-      · rw [if_neg ht, if_neg (by omega : ¬ t + 1 < T)]
+        · rw [ite_eq_left ht2]
+        · rw [ite_eq_right ht2]; exact hττ.le
+      · rw [ite_eq_right ht, ite_eq_right (by omega : ¬ t + 1 < T)]
     have hτseq : ∀ t, (if t < T then τ' else τ) ∈ Set.Icc W.tlo W.thi := fun t => by
       by_cases ht : t < T <;> simp [ht, hτ, hτ']
     have := seq_barrier_above S (fun i => S.σ i j) (fun i => S.β i j) hβ hτ hτ' hK0 hK1 hrest hrest1 hc' S' h hs hseq hτseq hanti (le_max_left _ _) hwage t
@@ -1652,7 +1654,7 @@ theorem foresight_above_two_date [W.Plain] (S : Steady W lbar k lam Kb e) (hlam 
   have hℓ1 : W.ℓ j ≤ 1 := by rw [← S.base.ℓ_sum]; exact single_le_sum (fun i _ => S.base.ℓ_nonneg i) (mem_univ j)
   refine rest_or_two_date S hT hτ hτ' h0 hc hrest hc' S' h hs
     (D := (1 - W.ℓ j) * dw + lam * (W.prod.α / (W.prod.α + W.prod.ω) - τ) * (W.prod.top W.P.K0 / W.P.K0) * (W.P.K0 - K1)) (D2 := D2)
-    (add_nonneg (mul_nonneg (sub_nonneg.2 hℓ1) hdw0) hs0) hD2 (fun t _ => ?_) (fun t _ => ?_) hgD
+    (add_nonneg (mul_nonneg (sub_nonneg.2 hℓ1) hdw0) hs0) hD2 (fun t _ => ?_) (fun t _ => ?_) (by linarith [hgD])
   · intro K x
     have hK : 0 < K := P.cap (t + 1)
     have hlowK : K1 ≤ K := hlow (t + 1)
@@ -2121,12 +2123,12 @@ theorem heads_two_date {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500) : ∃ K
     let a : Fin 3 → IHist Unit → ℝ := fun j _ => W.x0 j * K
     Steady W (1 / 50) 0 lam Kb (62 / 95) ∧ capTot W.P = q ∧ W.VoteEq q z a ∧
       ∀ T ≥ T0, ∀ r lo hi, Steady (other W r lo hi) (1 / 50) 0 lam Kb (62 / 95) → ∀ c' ≤ q, ∀ z' a', (other W r lo hi).VoteEq c' z' a' →
-        (∀ t, z' (at' t) 2 = if t < T then 0 else 1) →
-        (∀ t, kN ((other W r lo hi).full c') plain z' (at' t) ≤ kN ((other W r lo hi).full c') plain z' (at' (t + 1)) →
-          K' < kN ((other W r lo hi).full c') plain z' (at' (t + 1)) →
-          max (payAt W lam (if t + 1 < T then 0 else 1) (kN ((other W r lo hi).full c') plain z' (at' (t + 1)))
-            - payAt W lam (if t < T then 0 else 1) (kN ((other W r lo hi).full c') plain z' (at' t))) 0
-            ≤ resAt W lam (kN ((other W r lo hi).full c') plain z' (at' (t + 1))) - resAt W lam (kN ((other W r lo hi).full c') plain z' (at' t))) →
+        (∀ t, z' (CompleteLoopLongShare.at' t) 2 = if t < T then 0 else 1) →
+        (∀ t, kN ((other W r lo hi).full c') plain z' (CompleteLoopLongShare.at' t) ≤ kN ((other W r lo hi).full c') plain z' (CompleteLoopLongShare.at' (t + 1)) →
+          K' < kN ((other W r lo hi).full c') plain z' (CompleteLoopLongShare.at' (t + 1)) →
+          max (payAt W lam (if t + 1 < T then 0 else 1) (kN ((other W r lo hi).full c') plain z' (CompleteLoopLongShare.at' (t + 1)))
+            - payAt W lam (if t < T then 0 else 1) (kN ((other W r lo hi).full c') plain z' (CompleteLoopLongShare.at' t))) 0
+            ≤ resAt W lam (kN ((other W r lo hi).full c') plain z' (CompleteLoopLongShare.at' (t + 1))) - resAt W lam (kN ((other W r lo hi).full c') plain z' (CompleteLoopLongShare.at' t))) →
         (∀ j, j ≠ 0 → LifeLoss W q z a (other W r lo hi) c' z' a' j) ∧
         ¬ VotingPower.Decisive (W.rule.weights W.x0) W.rule.quota (@Finset.filter _ (fun j => LifeGain W q z a (other W r lo hi) c' z' a' j) (Classical.decPred _) univ) := by
   classical
@@ -2212,11 +2214,11 @@ theorem heads_two_date {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500) : ∃ K
     have key := foresight_below_two_date S h0 (small_classes _ K q lam) (τ := 1) (τ' := 0) (K1 := K') (dw := lam * s * W.prod.top K)
       (D2 := lam * W.prod.top K / 4) (T := T) (by omega) h11 h00 one_pos (by rw [eα, eω]; norm_num) (by rw [hcq]; exact hv) hcq.ge (j := j) (by simpa using hj) (hr0 j) w1 (hr1 j)
       (by positivity) hdw (by rw [x1]; exact hpost) (by positivity) (by
-        rw [x1, x2, eα, eω]
-        show (1 / 4 : ℝ) * (lam * s * W.prod.top K + lam * (1 - 33 / 100 / (33 / 100 + 62 / 100)) * (W.prod.top K / K) * (K' - K)) * (24 / 25)
+        rw [x1, x2]
+        show (1 / 4 : ℝ) * (lam * s * W.prod.top K + lam * (1 - W.prod.α / (W.prod.α + W.prod.ω)) * (W.prod.top K / K) * (K' - K)) * (24 / 25)
           + (lam * W.prod.top K / 4) * (24 / 25 : ℝ) ^ T < (1 - 0) * lam * W.prod.top K * (1 / 4 - 3 / 20) * (1 - 24 / 25)
-        have e1 : (1 : ℝ) - 33 / 100 / (33 / 100 + 62 / 100) = 62 / 95 := by norm_num
-        rw [e1]
+        have eθ : 1 - W.prod.α / (W.prod.α + W.prod.ω) = 62 / 95 := by rw [eα, eω]; norm_num
+        rw [eθ]
         linarith) (hc'.trans hcq.ge) S' h' hs hstep
     rw [hcq] at key
     exact key
@@ -2235,7 +2237,7 @@ theorem claims_two_date {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500) : ∃ 
     let a : Fin 3 → IHist Unit → ℝ := fun j _ => W.x0 j * K
     Steady W (1 / 50) 0 lam Kb (62 / 95) ∧ capTot W.P = q ∧ W.VoteEq q z a ∧
       ∀ T ≥ T0, ∀ r lo hi, Steady (other W r lo hi) (1 / 50) 0 lam Kb (62 / 95) → ∀ c' ≤ q, ∀ z' a', (other W r lo hi).VoteEq c' z' a' →
-        (∀ t, z' (at' t) 2 = if t < T then 1 else 0) →
+        (∀ t, z' (CompleteLoopLongShare.at' t) 2 = if t < T then 1 else 0) →
         LifeLoss W q z a (other W r lo hi) c' z' a' 0 ∧
         ¬ VotingPower.Decisive (W.rule.weights W.x0) W.rule.quota (@Finset.filter _ (fun j => LifeGain W q z a (other W r lo hi) c' z' a' j) (Classical.decPred _) univ) := by
   classical
@@ -2285,6 +2287,7 @@ theorem claims_two_date {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500) : ∃ 
     have v5 := mul_lt_mul_of_pos_left (v1.trans v2) (S.base.reg.β_pos 0)
     have v6 : W.P.β 0 * retAt W lam 0 K = 1 := v3
     linarith)
+  have l2' : W.prod.top K ≤ (1 + 33 / 62 * s) * W.prod.top K' := l2
   have hdw : payAt W lam 0 W.P.K0 - payAt W lam 1 K' ≤ lam * s * W.prod.top K := by
     show (W.prod.ω - (1 - 0) * lam) * W.prod.top K - (W.prod.ω - (1 - 1) * lam) * W.prod.top K' ≤ _
     rw [eω]
@@ -2342,9 +2345,8 @@ theorem claims_two_date {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1 / 500) : ∃ 
       (by positivity) (by
         show ((1 - W.ℓ 0) * (lam * s * W.prod.top K) + lam * (W.prod.α / (W.prod.α + W.prod.ω) - 0) * (W.prod.top W.P.K0 / W.P.K0) * (W.P.K0 - K')) * (24 / 25)
           + (lam * W.prod.top K / 2) * (24 / 25 : ℝ) ^ T < (1 - 0) * lam * W.prod.top W.P.K0 * (W.x0 0 - W.ℓ 0) * (1 - 24 / 25)
-        rw [eα, eω]
-        have e1 : 33 / 100 / (33 / 100 + 62 / 100) - 0 = 33 / 95 := by norm_num
-        rw [e1]
+        have eθ : W.prod.α / (W.prod.α + W.prod.ω) - 0 = 33 / 95 := by rw [eα, eω]; norm_num
+        rw [eθ]
         show ((1 - 1 / 2 : ℝ) * (lam * s * W.prod.top K) + lam * (33 / 95) * (W.prod.top K / K) * (K - K')) * (24 / 25)
           + (lam * W.prod.top K / 2) * (24 / 25 : ℝ) ^ T < (1 - 0) * lam * W.prod.top K * (7 / 10 - 1 / 2) * (1 - 24 / 25)
         linarith) (hc'.trans hcq.ge) S' h' hs
