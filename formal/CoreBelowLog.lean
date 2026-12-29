@@ -142,7 +142,7 @@ theorem floor_le (hσ : σ < 1) {x : ℝ} (hx : 0 ≤ x) :
   have hd : (0 : ℝ) < 1 - σ := by linarith
   have hnn : (0 : ℝ) ≤ x ^ (1 - σ) := Real.rpow_nonneg hx _
   unfold crraUtility
-  exact (div_le_div_right hd).mpr (by linarith)
+  exact (div_le_div_iff_of_pos_right hd).mpr (by linarith)
 
 /-- The floor is strict at every positive consumption. -/
 theorem floor_lt_of_pos (hσ : σ < 1) {x : ℝ} (hx : 0 < x) :
@@ -150,7 +150,7 @@ theorem floor_lt_of_pos (hσ : σ < 1) {x : ℝ} (hx : 0 < x) :
   have hd : (0 : ℝ) < 1 - σ := by linarith
   have hpos : (0 : ℝ) < x ^ (1 - σ) := Real.rpow_pos_of_pos hx _
   unfold crraUtility
-  exact (div_lt_div_right hd).mpr (by linarith)
+  exact (div_lt_div_iff_of_pos_right hd).mpr (by linarith)
 
 /-- The floor is reached only at zero consumption. -/
 theorem eq_floor_iff (hσ : σ < 1) {x : ℝ} (hx : 0 ≤ x) :
@@ -169,7 +169,7 @@ theorem monoOn (hσ : σ < 1) : MonotoneOn (crraUtility σ) (Set.Ici 0) := by
   have hd : (0 : ℝ) < 1 - σ := by linarith
   have h := Real.rpow_le_rpow hx hxy (by linarith : (0 : ℝ) ≤ 1 - σ)
   unfold crraUtility
-  exact (div_le_div_right hd).mpr (by linarith)
+  exact (div_le_div_iff_of_pos_right hd).mpr (by linarith)
 
 /-- Utility is strictly monotone on all of `x ≥ 0`. -/
 theorem strictMonoOn (hσ : σ < 1) :
@@ -178,7 +178,7 @@ theorem strictMonoOn (hσ : σ < 1) :
   have hd : (0 : ℝ) < 1 - σ := by linarith
   have h := Real.rpow_lt_rpow hx hxy hd
   unfold crraUtility
-  exact (div_lt_div_right hd).mpr (by linarith)
+  exact (div_lt_div_iff_of_pos_right hd).mpr (by linarith)
 
 /-- Utility is continuous on all of `x ≥ 0`, corner included.
 Above log this holds only on `x > 0`. -/
@@ -192,8 +192,10 @@ theorem continuousOn_Ici (hσ : σ < 1) :
 /-- Utility tends to the finite floor at zero consumption. -/
 theorem tendsto_zero_right (hσ : σ < 1) :
     Tendsto (crraUtility σ) (𝓝[>] 0) (𝓝 (-1 / (1 - σ))) := by
-  have h := (continuousOn_Ici hσ).continuousWithinAt
-    (show (0 : ℝ) ∈ Set.Ici 0 by simp)
+  have h : Tendsto (crraUtility σ) (𝓝[Set.Ici 0] 0)
+      (𝓝 (crraUtility σ 0)) :=
+    (continuousOn_Ici hσ).continuousWithinAt
+      (show (0 : ℝ) ∈ Set.Ici 0 by simp)
   rw [u_zero hσ] at h
   exact h.mono_left (nhdsWithin_mono 0 Set.Ioi_subset_Ici_self)
 
@@ -212,7 +214,8 @@ theorem tendsto_atTop (hσ : σ < 1) :
     Tendsto (crraUtility σ) atTop atTop := by
   have hd : (0 : ℝ) < 1 - σ := by linarith
   unfold crraUtility
-  exact ((tendsto_rpow_atTop hd).atTop_add_const (-1)).atTop_div_const hd
+  exact Filter.Tendsto.atTop_div_const hd
+    (tendsto_atTop_add_const_right atTop (-1) (tendsto_rpow_atTop hd))
 
 /-- Utility flattened below a floor, as in the core. -/
 noncomputable def flatBelow (σ d c : ℝ) : ℝ := crraUtility σ (max c d)
@@ -298,9 +301,8 @@ theorem discounted_floor (hσ : σ < 1) {β : ℝ} (hβ : 0 ≤ β) (hβ1 : β <
     linarith
   have hsum : ∑ t ∈ Finset.range N, β ^ t ≤ (1 - β)⁻¹ := by
     rw [← tsum_geometric_of_lt_one hβ hβ1]
-    exact sum_le_tsum (Finset.range N)
-      (fun t _ => pow_nonneg hβ t)
-      (summable_geometric_of_lt_one hβ hβ1)
+    exact (summable_geometric_of_lt_one hβ hβ1).sum_le_tsum
+      (Finset.range N) (fun t _ => pow_nonneg hβ t)
   calc (-1 / (1 - σ)) / (1 - β)
       = (-1 / (1 - σ)) * (1 - β)⁻¹ := by rw [div_eq_mul_inv]
     _ ≤ (-1 / (1 - σ)) * ∑ t ∈ Finset.range N, β ^ t :=
