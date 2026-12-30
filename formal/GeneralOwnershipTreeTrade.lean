@@ -3579,7 +3579,7 @@ theorem joint_witness_strong :
   · intro g
     have h := hclearRoot g
     have homega : (∑ i, witnessEconomy.omegaRoot i g) = 2 := by
-      simp [Fin.sum_univ_two, witnessEconomy]
+      simp [witnessEconomy]
     rw [homega] at h
     simp only [Finset.univ_unique, Finset.sum_singleton,
       witness_reqRoot, sub_zero] at h
@@ -3587,7 +3587,7 @@ theorem joint_witness_strong :
   · intro d g
     have h := hclearMid d g
     have homega : (∑ i, witnessEconomy.omegaMid i d g) = 2 := by
-      simp [Fin.sum_univ_two, witnessEconomy]
+      simp [witnessEconomy]
     rw [homega] at h
     simp only [Finset.univ_unique, Finset.sum_singleton,
       witness_reqMid, sub_zero] at h
@@ -3595,7 +3595,7 @@ theorem joint_witness_strong :
   · intro d g
     have h := haggMid d g
     have homega : (∑ i, witnessEconomy.omegaMid i d g) = 2 := by
-      simp [Fin.sum_univ_two, witnessEconomy]
+      simp [witnessEconomy]
     rw [homega] at h
     simp only [Finset.univ_unique, Finset.sum_singleton,
       witness_reqMid, witness_divMid, sub_zero] at h
@@ -3604,7 +3604,7 @@ theorem joint_witness_strong :
     have h := haggLeaf d e g
     have hendow : (∑ i, witnessEconomy.endowLeaf i d e g)
         = 0 := by
-      simp [Fin.sum_univ_two, witnessEconomy]
+      simp [witnessEconomy]
     rw [hendow] at h
     simp only [Finset.univ_unique, Finset.sum_singleton,
       witness_divLeaf, zero_add] at h
@@ -3657,7 +3657,7 @@ theorem joint_match_NEGATIVE :
       (z : TreeTuple Bool Bool Unit),
       jointWitnessTech.Δ = witnessEconomy.Δ ∧
       jointWitnessTech.stockRoot = witnessEconomy.stockRoot ∧
-      (∀ d e g, 0 ≤ (1 : ℝ)) ∧
+      (∀ (_ : Bool) (_ : Bool) (_ : Unit), 0 ≤ (1 : ℝ)) ∧
       (∀ g, 0 < pRoot g) ∧ (∀ d g, 0 < pMid d g) ∧
       (∀ k, 0 < q0 k) ∧ (∀ d k, 0 < q1 d k) ∧
       (∑ g, pRoot g) + (∑ d, ∑ g, pMid d g)
@@ -3960,9 +3960,9 @@ theorem sectorProfit_continuous_pair
   have hpM : ∀ d g, Continuous
       fun pr : ((G -> ℝ) × (D -> G -> ℝ))
           × TreeTuple D L G => pr.1.2 d g :=
-    fun d g => ((continuous_apply g).comp
-      (continuous_apply d)).comp
-        (continuous_snd.comp continuous_fst)
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
+        (continuous_snd.comp continuous_fst))
   have hcR : ∀ g, Continuous
       fun pr : ((G -> ℝ) × (D -> G -> ℝ))
           × TreeTuple D L G => pr.2.2.2.1 g :=
@@ -3973,33 +3973,33 @@ theorem sectorProfit_continuous_pair
   have hcM : ∀ d g, Continuous
       fun pr : ((G -> ℝ) × (D -> G -> ℝ))
           × TreeTuple D L G => pr.2.2.2.2.1 d g :=
-    fun d g => ((continuous_apply g).comp
-      (continuous_apply d)).comp
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
         (continuous_fst.comp
           (continuous_snd.comp
             (continuous_snd.comp
-              (continuous_snd.comp continuous_snd))))
+              (continuous_snd.comp continuous_snd)))))
   have hcOM : ∀ d g, Continuous
       fun pr : ((G -> ℝ) × (D -> G -> ℝ))
           × TreeTuple D L G => pr.2.2.2.2.2.1 d g :=
-    fun d g => ((continuous_apply g).comp
-      (continuous_apply d)).comp
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
         (continuous_fst.comp
           (continuous_snd.comp
             (continuous_snd.comp
               (continuous_snd.comp
-                (continuous_snd.comp continuous_snd)))))
+                (continuous_snd.comp continuous_snd))))))
   have hcOL : ∀ d e g, Continuous
       fun pr : ((G -> ℝ) × (D -> G -> ℝ))
           × TreeTuple D L G => pr.2.2.2.2.2.2 d e g :=
-    fun d e g => ((continuous_apply g).comp
+    fun d e g => (continuous_apply g).comp
       ((continuous_apply e).comp
-        (continuous_apply d))).comp
+        ((continuous_apply d).comp
           (continuous_snd.comp
             (continuous_snd.comp
               (continuous_snd.comp
                 (continuous_snd.comp
-                  (continuous_snd.comp continuous_snd)))))
+                  (continuous_snd.comp continuous_snd)))))))
   unfold sectorProfit
   refine Continuous.sub (Continuous.sub
     (Continuous.add ?_ ?_) ?_) ?_
@@ -4024,26 +4024,39 @@ theorem sectorProfit_mix (pRoot : G -> ℝ)
     sectorProfit pRoot pMid pLeaf (a • z + b • w)
       = a * sectorProfit pRoot pMid pLeaf z
         + b * sectorProfit pRoot pMid pLeaf w := by
-  have hsum1 : ∀ {ι : Type*} [Fintype ι] (p u v : ι -> ℝ),
-      (∑ i, p i * (a * u i + b * v i))
-        = a * (∑ i, p i * u i) + b * (∑ i, p i * v i) := by
-    intro ι _ p u v
+  have hsumG : ∀ (p u v : G -> ℝ),
+      (∑ g, p g * (a * u g + b * v g))
+        = a * (∑ g, p g * u g) + b * (∑ g, p g * v g) := by
+    intro p u v
     rw [Finset.mul_sum, Finset.mul_sum,
       ← Finset.sum_add_distrib]
-    exact Finset.sum_congr rfl fun i _ => by ring
-  have hsum2 : ∀ {ι κ : Type*} [Fintype ι] [Fintype κ]
-      (p : ι -> κ -> ℝ) (u v : ι -> κ -> ℝ),
+    exact Finset.sum_congr rfl fun g _ => by ring
+  have hsumDG : ∀ (p : D -> G -> ℝ) (u v : D -> G -> ℝ),
       (∑ d, ∑ g, p d g * (a * u d g + b * v d g))
         = a * (∑ d, ∑ g, p d g * u d g)
           + b * (∑ d, ∑ g, p d g * v d g) := by
-    intro ι κ _ _ p u v
+    intro p u v
     calc (∑ d, ∑ g, p d g * (a * u d g + b * v d g))
         = ∑ d, (a * (∑ g, p d g * u d g)
             + b * (∑ g, p d g * v d g)) :=
           Finset.sum_congr rfl fun d _ =>
-            hsum1 (p d) (u d) (v d)
+            hsumG (p d) (u d) (v d)
       _ = a * (∑ d, ∑ g, p d g * u d g)
             + b * (∑ d, ∑ g, p d g * v d g) := by
+          rw [Finset.sum_add_distrib, ← Finset.mul_sum,
+            ← Finset.mul_sum]
+  have hsumLG : ∀ (p : L -> G -> ℝ) (u v : L -> G -> ℝ),
+      (∑ e, ∑ g, p e g * (a * u e g + b * v e g))
+        = a * (∑ e, ∑ g, p e g * u e g)
+          + b * (∑ e, ∑ g, p e g * v e g) := by
+    intro p u v
+    calc (∑ e, ∑ g, p e g * (a * u e g + b * v e g))
+        = ∑ e, (a * (∑ g, p e g * u e g)
+            + b * (∑ g, p e g * v e g)) :=
+          Finset.sum_congr rfl fun e _ =>
+            hsumG (p e) (u e) (v e)
+      _ = a * (∑ e, ∑ g, p e g * u e g)
+            + b * (∑ e, ∑ g, p e g * v e g) := by
           rw [Finset.sum_add_distrib, ← Finset.mul_sum,
             ← Finset.mul_sum]
   have hsum3 : ∀ (p : D -> L -> G -> ℝ)
@@ -4056,7 +4069,7 @@ theorem sectorProfit_mix (pRoot : G -> ℝ)
         = ∑ d, (a * (∑ e, ∑ g, p d e g * u d e g)
             + b * (∑ e, ∑ g, p d e g * v d e g)) :=
           Finset.sum_congr rfl fun d _ =>
-            hsum2 (p d) (u d) (v d)
+            hsumLG (p d) (u d) (v d)
       _ = a * (∑ d, ∑ e, ∑ g, p d e g * u d e g)
             + b * (∑ d, ∑ e, ∑ g, p d e g * v d e g) := by
           rw [Finset.sum_add_distrib, ← Finset.mul_sum,
@@ -4064,7 +4077,7 @@ theorem sectorProfit_mix (pRoot : G -> ℝ)
   unfold sectorProfit
   simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
     Prod.smul_snd, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-  rw [hsum2, hsum3, hsum1, hsum2]
+  rw [hsumDG, hsum3, hsumG, hsumDG]
   ring
 
 theorem sectorBestResponseSet_nonempty
@@ -4380,24 +4393,27 @@ theorem demandObjective_continuous (E : TreeEconomy I K D L G)
             × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
             × ℝ // 0 < q.2.2.2}
           × (Commodity G D K -> ℝ) => q.1.1.2.1 k d g) :=
-    fun k d g => ((continuous_apply g).comp
-      ((continuous_apply d).comp (continuous_apply k))).comp
-        (continuous_fst.comp
-          (continuous_snd.comp
-            (continuous_subtype_val.comp continuous_fst)))
+    fun k d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
+        ((continuous_apply k).comp
+          (continuous_fst.comp
+            (continuous_snd.comp
+              (continuous_subtype_val.comp
+                continuous_fst)))))
   have hdivLeaf : ∀ k d e g, Continuous
       (fun q : {q : (Commodity G D K -> ℝ)
             × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
             × ℝ // 0 < q.2.2.2}
           × (Commodity G D K -> ℝ) => q.1.1.2.2.1 k d e g) :=
-    fun k d e g => ((continuous_apply g).comp
+    fun k d e g => (continuous_apply g).comp
       ((continuous_apply e).comp
         ((continuous_apply d).comp
-          (continuous_apply k)))).comp
-        (continuous_fst.comp
-          (continuous_snd.comp
-            (continuous_snd.comp
-              (continuous_subtype_val.comp continuous_fst))))
+          ((continuous_apply k).comp
+            (continuous_fst.comp
+              (continuous_snd.comp
+                (continuous_snd.comp
+                  (continuous_subtype_val.comp
+                    continuous_fst)))))))
   apply (E.U_cont i).comp
   apply continuous_pi
   intro n
@@ -4529,9 +4545,14 @@ theorem budgetWithDividends_lhc (M : ℝ)
             (qseq n).1.2.2.2) * y s, fun n => ⟨fun s => ⟨?_, ?_⟩,
       ?_⟩, ?_⟩
   · exact mul_nonneg (hscale_nonneg n) (hy.1 s).1
-  · exact le_trans
-      (mul_le_mul_of_nonneg_right (hscale_le_one n) (hy.1 s).1)
-      (hy.1 s).2
+  · calc ((qseq n).1.2.2.2
+          / max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2) * y s
+        ≤ 1 * y s :=
+          mul_le_mul_of_nonneg_right (hscale_le_one n)
+            (hy.1 s).1
+      _ = y s := one_mul _
+      _ ≤ M := (hy.1 s).2
   · have hval_eq : MaximumTheorem.val (qseq n).1.1
           (fun s => ((qseq n).1.2.2.2
             / max (MaximumTheorem.val (qseq n).1.1 y)
