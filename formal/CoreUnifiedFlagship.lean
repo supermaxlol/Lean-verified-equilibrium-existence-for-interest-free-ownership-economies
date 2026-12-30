@@ -47,8 +47,6 @@ open CoreSectors (Net NetReg mk lam sα sω sγ pK pL pC gross toFinal inter lvl
   twoN twoN_reg twoN_pos twoN_parts)
 open CoreFamilies (People PeopleOK)
 open CompleteLoopTreeRangeInfinite (ich ipar_ich crraE)
-open CompleteLoopVoteTreeWitness (ownD ownD_base yearD)
-open CompleteLoopTreeRangeWitness (raise_row_inf)
 
 universe u
 
@@ -408,7 +406,7 @@ end FlagshipTheorem
 
 section Witness
 
-open CompleteLoopVoteTight
+open CompleteLoopVoteTight CompleteLoopTreeRangeWitness CoreSectors CompleteLoopVoteTreeWitness CompleteLoopRepairLedger
 
 /-- **Calibrated yearly flagship witness (PROVED).**
 Two unlike input-output sectors (`twoN`), `8%` annual capital wear, `2%` annual skill growth (`51 / 50`), two families with `3 / 4` and `1 / 4` initial claims, 80-year overlapping generations (`CoreFamilies.yearly Bool (Fin 2) 80`), and annual `1 / 4` budget-cut shocks (`shock`, `cutP`) whose first cut shuts primary financing (`¬ FinancingOpen ... [true]`). At one infinite-horizon equilibrium tuple `(cT, z, v, a)`, secondary equity claims trade at strictly positive endogenous prices `claimPriceL > 0` across every shock history (including when primary financing is shut), physical capital is never disinvested in either sector, living individuals own 100% of every sector's equity capitalization, and both physical capital and equity market capitalization grow past every bound. -/

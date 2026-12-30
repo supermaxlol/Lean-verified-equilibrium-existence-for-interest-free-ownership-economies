@@ -43,7 +43,8 @@ open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure Comple
   CompleteLoopVoteTreeJoin CompleteLoopAmendMotion CompleteLoopAmendForever CompleteLoopAmendSize
   CompleteLoopLongShare CompleteLoopLongShareWorkers CoreFirstCharter CoreAboveStays CoreBothKeep
   CoreLockCost CoreForesight CoreLaterVotes
-open CompleteLoopVoteTight (shock cutP cutP_law canonical_tight first_cut_inf)
+open CompleteLoopAmend CompleteLoopVoteNode CorePriceWhenShut CoreRuleKeepsItself CompleteLoopRepairLedger CompleteLoopVoteTight CompleteLoopTreeRangeWitness CompleteLoopVoteTreeWitness
+open CompleteLoopVoteTreeJoin (first_cut_inf)
 
 universe u
 
@@ -71,8 +72,9 @@ theorem general_size_ballot_of_bears
     by_contra hlt
     have hl : l < W.lam n := lt_of_not_ge hlt
     refine hn ⟨univ, ?_, fun i _ => smaller_gain b ho hA hl hY (hB i)⟩
+    have h := mul_lt_mul_of_pos_right hq_lt hW_pos
     unfold VotingPower.Decisive VotingPower.weight
-    nlinarith
+    first | (simpa using h) | nlinarith [h] | linarith [h]
   · rintro hl ⟨G, hG, hg⟩
     obtain ⟨i, hi⟩ := decisive_nonempty (W.keep.quota b.quota n) hx hG
     exact larger_no_gain b ho hA hl hY.le (hB i).le (hg i hi)

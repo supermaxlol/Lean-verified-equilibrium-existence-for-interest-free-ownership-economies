@@ -265,10 +265,10 @@ theorem complete_loop_embeds_in_general_theory [Nonempty I]
       s 0 0 0 = D.P.K0 ∧
       y 0 = out 0 - inv 0 ∧
       ∀ t : Fin T, s 0 t.succ 0 ≤ (1 - D.P.δ) * s 0 t.castSucc 0 + inv 0 t 0 := by
-  dsimp only
-  refine ⟨fun i x hx => Finset.sum_congr rfl fun t _ => by
-    rw [tangentExt_eq (hx t)], ?_⟩
-  let E := coreToGeneral b d hd T
+  intro E
+  refine ⟨fun i x hx => ?_, ?_⟩
+  · show ∑ t : Fin T, D.P.β i ^ t.val * tangentExt (D.σ i) d (x t 0) = _
+    exact Finset.sum_congr rfl fun t _ => by rw [tangentExt_eq (hx t)]
   obtain ⟨p, _lam, _spot, x, y, q, div, s, inv, out, hp0, hpsum, -, -, -, -, -,
     hy, hq, hdiv, hdiv_sum, -, hbud, hopt, hclear, -, hstock⟩ :=
     E.general_ownership_equilibrium_exists
