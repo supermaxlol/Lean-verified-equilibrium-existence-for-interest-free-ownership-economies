@@ -266,26 +266,36 @@ theorem rootValue_indicator (p x : G -> ℝ) (g0 : G) (t : ℝ) :
     rootValue p (fun g => x g + if g = g0 then t else 0)
       = rootValue p x + p g0 * t := by
   unfold rootValue
-  rw [← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun g _ => ?_
-  by_cases h : g = g0
-  · subst h
-    simp
-    ring
-  · simp [h]
+  calc (∑ g, p g * (x g + if g = g0 then t else 0))
+      = ∑ g, (p g * x g + if g = g0 then p g0 * t else 0) := by
+        refine Finset.sum_congr rfl fun g _ => ?_
+        by_cases h : g = g0
+        · subst h
+          simp
+          ring
+        · simp [h]
+    _ = (∑ g, p g * x g)
+        + ∑ g, (if g = g0 then p g0 * t else 0) :=
+        Finset.sum_add_distrib
+    _ = (∑ g, p g * x g) + p g0 * t := by simp
 
 theorem claimPortfolioValue_indicator (q alpha : K -> ℝ)
     (k0 : K) (t : ℝ) :
     claimPortfolioValue q (fun k => alpha k + if k = k0 then t else 0)
       = claimPortfolioValue q alpha + q k0 * t := by
   unfold claimPortfolioValue
-  rw [← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  by_cases h : k = k0
-  · subst h
-    simp
-    ring
-  · simp [h]
+  calc (∑ k, q k * (alpha k + if k = k0 then t else 0))
+      = ∑ k, (q k * alpha k + if k = k0 then q k0 * t else 0) := by
+        refine Finset.sum_congr rfl fun k _ => ?_
+        by_cases h : k = k0
+        · subst h
+          simp
+          ring
+        · simp [h]
+    _ = (∑ k, q k * alpha k)
+        + ∑ k, (if k = k0 then q k0 * t else 0) :=
+        Finset.sum_add_distrib
+    _ = (∑ k, q k * alpha k) + q k0 * t := by simp
 
 namespace ClaimEconomy
 
@@ -339,14 +349,14 @@ theorem claim_trade_equilibrium_exists :
   have halpha_nonneg : ∀ i k, 0 ≤ alpha i k :=
     fun i k => (hz i).1.1 (Sum.inr k)
   -- Wealth and budget in root-goods plus claims form.
-  have hwealth : ∀ i, MaximumTheorem.val P (E.endowment i)
+  have hwealth : ∀ i, MaximumTheorem.val P (E.toArrow.ω i)
       + ∑ j : Empty, E.toArrow.θ i j
           * MaximumTheorem.val P (y j)
       = rootValue p (E.omega i)
         + claimPortfolioValue q (E.theta i) := by
     intro i
     simp only [Finset.univ_eq_empty, Finset.sum_empty, add_zero]
-    rw [val_extended P (E.endowment i)]
+    rw [val_extended P (E.toArrow.ω i)]
     rfl
   have hbudget_le : ∀ i, rootValue p (x i)
       + claimPortfolioValue q (alpha i)
@@ -365,7 +375,7 @@ theorem claim_trade_equilibrium_exists :
         ≤ E.U i (E.plan i (x i) (alpha i)) := by
     intro i x' alpha' hx' halpha' hbud
     have hmem : Sum.elim x' alpha' ∈ ArrowDebreu.budgetU P
-        (MaximumTheorem.val P (E.endowment i)
+        (MaximumTheorem.val P (E.toArrow.ω i)
           + ∑ j : Empty, E.toArrow.θ i j
               * MaximumTheorem.val P (y j)) := by
       refine ⟨fun s => ?_, ?_⟩
@@ -432,8 +442,7 @@ theorem claim_trade_equilibrium_exists :
         | none => simp [plan]
         | some d =>
             simp only [plan, childConsumption]
-            apply add_le_add_left
-            refine Finset.sum_le_sum fun k _ => ?_
+            refine add_le_add le_rfl (Finset.sum_le_sum fun k _ => ?_)
             by_cases h : k = k0
             · subst h
               simp only [if_pos rfl]
@@ -445,13 +454,21 @@ theorem claim_trade_equilibrium_exists :
         have hsum : (∑ k, (alpha i k + if k = k0 then (1 : ℝ) else 0)
               * E.div k d0 g0)
             = (∑ k, alpha i k * E.div k d0 g0) + E.div k0 d0 g0 := by
-          rw [← Finset.sum_add_distrib]
-          refine Finset.sum_congr rfl fun k _ => ?_
-          by_cases h : k = k0
-          · subst h
-            simp
-            ring
-          · simp [h]
+          calc (∑ k, (alpha i k + if k = k0 then (1 : ℝ) else 0)
+                * E.div k d0 g0)
+              = ∑ k, (alpha i k * E.div k d0 g0
+                  + if k = k0 then E.div k0 d0 g0 else 0) := by
+                refine Finset.sum_congr rfl fun k _ => ?_
+                by_cases h : k = k0
+                · subst h
+                  simp
+                  ring
+                · simp [h]
+            _ = (∑ k, alpha i k * E.div k d0 g0)
+                + ∑ k, (if k = k0 then E.div k0 d0 g0 else 0) :=
+                Finset.sum_add_distrib
+            _ = (∑ k, alpha i k * E.div k d0 g0)
+                + E.div k0 d0 g0 := by simp
         rw [hsum]
         linarith [hdiv]
     linarith
@@ -463,7 +480,7 @@ theorem claim_trade_equilibrium_exists :
     intro i
     have h := ArrowDebreu.budget_binds (E.utilityOf i)
       (E.utilityOf_semistrict i) (E.utilityOf_nonsatiation i) P
-      (MaximumTheorem.val P (E.endowment i)
+      (MaximumTheorem.val P (E.toArrow.ω i)
         + ∑ j : Empty, E.toArrow.θ i j
             * MaximumTheorem.val P (y j))
       (z i) (hz i).1 (hz i).2
