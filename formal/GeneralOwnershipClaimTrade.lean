@@ -445,9 +445,9 @@ theorem claim_trade_equilibrium_exists :
             refine add_le_add le_rfl (Finset.sum_le_sum fun k _ => ?_)
             by_cases h : k = k0
             · subst h
-              simp only [if_pos rfl]
-              have hdiv := E.div_nonneg k0 d g
-              nlinarith [halpha_nonneg i k0, hdiv]
+              simp only [ite_true]
+              have hdiv := E.div_nonneg k d g
+              nlinarith [halpha_nonneg i k, hdiv]
             · simp [h]
       · refine ⟨some d0, g0, ?_⟩
         simp only [plan, childConsumption]
