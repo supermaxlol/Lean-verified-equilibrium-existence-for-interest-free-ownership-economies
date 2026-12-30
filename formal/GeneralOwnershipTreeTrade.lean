@@ -10892,6 +10892,12 @@ theorem sum_strip_bump (a div : K -> ℝ) (k0 : K) (δ : ℝ) :
   congr 1
   simp
 
+/-- Decidable equality on the enlarged commodity space,
+from decidable equality on each coordinate type. -/
+instance jointLeafDecidableEq [DecidableEq L] :
+    DecidableEq (CommodityLeaf G D L K) :=
+  instDecidableEqSum
+
 /-- Value of a bumped bundle over any finite commodity
 space: value rises by price times bump size, exactly.
 Generalises `val_bump` to the enlarged commodity space. -/
@@ -13014,8 +13020,6 @@ theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
       (∀ d k, s = Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) ->
         ∃ e g, 0 < sectorOutLeaf z k d e g) -> False := by
     intro i s δ hδ hxδ hvalδ hpos0 hpos1
-    letI : DecidableEq (CommodityLeaf G D L K) :=
-      instDecidableEqSum
     have hbump_mem :
         (x i + fun t => if t = s then δ else 0)
           ∈ budgetLeafBox J.M p
@@ -14581,6 +14585,7 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.demandLeafWithDividends_convex
 #print axioms GeneralOwnershipTreeTrade.demandLeafWithDividends_compact
 #print axioms GeneralOwnershipTreeTrade.sum_strip_bump
+#print axioms GeneralOwnershipTreeTrade.jointLeafDecidableEq
 #print axioms GeneralOwnershipTreeTrade.val_bump_gen
 #print axioms GeneralOwnershipTreeTrade.planLeafWithDividends_bump_utility_strict
 #print axioms GeneralOwnershipTreeTrade.JointLeafEconomy
