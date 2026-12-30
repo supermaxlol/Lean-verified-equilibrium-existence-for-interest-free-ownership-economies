@@ -7892,7 +7892,8 @@ theorem treeFeasible_mix (S : SectorTech K D L G) (k : K)
     exact Finset.sum_nonneg fun d _ =>
       add_nonneg (hzM d g) (hwM d g)
   let S' : SectorTech K D L G :=
-    { S with cap := fun _ g => C g
+    { S with
+      cap := fun _ g => C g
       cap_nonneg := fun _ g => hCnn g }
   have hsum_nn : ∀ g,
       0 ≤ ∑ d, (z.2.2.2.1 d g + w.2.2.2.1 d g) :=
