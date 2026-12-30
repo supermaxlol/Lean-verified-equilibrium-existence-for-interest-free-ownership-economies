@@ -13014,7 +13014,7 @@ theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
       (∀ d k, s = Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) ->
         ∃ e g, 0 < sectorOutLeaf z k d e g) -> False := by
     intro i s δ hδ hxδ hvalδ hpos0 hpos1
-    haveI : DecidableEq (CommodityLeaf G D L K) :=
+    letI : DecidableEq (CommodityLeaf G D L K) :=
       instDecidableEqSum
     have hbump_mem :
         (x i + fun t => if t = s then δ else 0)
@@ -13041,7 +13041,7 @@ theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
     have hopt := (hhouse i).2.2 _ hbump_mem
     have hstrict := planLeafWithDividends_bump_utility_strict
       J.E i houtMid houtLeaf (x i) s hδ ⟨hpos0, hpos1⟩
-    linarith
+    exact absurd hstrict (not_lt.mpr hopt)
   obtain ⟨i0⟩ := ‹Nonempty I›
   have hprice_root : ∀ g, 0 < p (Sum.inl g) := by
     intro g
