@@ -6377,8 +6377,10 @@ theorem planWithDividends_bump_utility_strict
                       simp only [Pi.add_apply, ↓reduceIte]
                       ring
                     · have hne :
-                          Sum.inr (Sum.inr (Sum.inl k))
-                            ≠ Sum.inr (Sum.inr (Sum.inl k0)) := by
+                          (Sum.inr (Sum.inr (Sum.inl k))
+                            : Commodity G D K)
+                            ≠ (Sum.inr (Sum.inr (Sum.inl k0))
+                              : Commodity G D K) := by
                         intro h
                         apply hk
                         injection h with h1
@@ -6446,9 +6448,11 @@ theorem planWithDividends_bump_utility_strict
                       simp only [Pi.add_apply, ↓reduceIte]
                       ring
                     · have hne :
-                          Sum.inr (Sum.inr (Sum.inr (d0, k)))
-                            ≠ Sum.inr (Sum.inr
-                                (Sum.inr (d0, k0))) := by
+                          (Sum.inr (Sum.inr (Sum.inr (d0, k)))
+                            : Commodity G D K)
+                            ≠ (Sum.inr (Sum.inr
+                                (Sum.inr (d0, k0)))
+                              : Commodity G D K) := by
                         intro h
                         apply hk
                         injection h with h1
