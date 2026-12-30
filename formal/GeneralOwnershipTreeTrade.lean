@@ -5169,18 +5169,14 @@ theorem jointDomain_compact_convex_nonempty
         treeTupleSet_convex J.S k).prod
         (convex_pi fun _i _ =>
           convex_pi fun _s _ => convex_Icc (0 : ℝ) J.M))
-  · exact GEOverlap.priceSimplex_nonempty.prod
-      ((⟨fun k => ((fun _ _ => 0), (fun _ _ _ => 0),
+  · exact Set.Nonempty.prod GEOverlap.priceSimplex_nonempty
+      (Set.Nonempty.prod
+        ⟨fun k => ((fun _ _ => 0), (fun _ _ _ => 0),
             (fun _ => 0), (fun _ _ => 0), (fun _ _ => 0),
             (fun _ _ _ => 0)),
-          fun k _ => treeTupleSet_zero_mem J.S k⟩ :
-        (Set.pi Set.univ
-          fun k => treeTupleSet J.S k).Nonempty).prod
-        (⟨fun _i _s => 0, fun _i _ _s _ =>
-            ⟨le_refl 0, J.M_pos.le⟩⟩ :
-          (Set.pi Set.univ fun _i =>
-            Set.pi Set.univ
-              fun _s => Set.Icc (0 : ℝ) J.M).Nonempty))
+          fun k _ => treeTupleSet_zero_mem J.S k⟩
+        ⟨fun _i _s => 0, fun _i _ _s _ =>
+          ⟨le_refl 0, J.M_pos.le⟩⟩)
 
 /-- Household demand parameter at a joint domain point:
 prices, sector output as dividend bundles, and joint wealth,
@@ -5308,26 +5304,37 @@ theorem jointExcess_continuous (J : JointEconomy I K D L G) :
       (continuous_apply s).comp
         ((jointEndowment_continuous J i).comp continuous_snd))
 
+instance : TopologicalSpace (Commodity G D K -> ℝ) :=
+  Pi.topologicalSpace
+
+instance : TopologicalSpace (TreeTuple D L G) :=
+  instTopologicalSpaceProd
+
+instance : TopologicalSpace (K -> TreeTuple D L G) :=
+  Pi.topologicalSpace
+
+instance : TopologicalSpace (I -> Commodity G D K -> ℝ) :=
+  Pi.topologicalSpace
+
+instance : TopologicalSpace
+    ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
+      × (I -> Commodity G D K -> ℝ)) :=
+  instTopologicalSpaceProd
+
+instance (J : JointEconomy I K D L G) :
+    TopologicalSpace (jointDomain J) :=
+  instTopologicalSpaceSubtype
+
+instance (J : JointEconomy I K D L G) :
+    TopologicalSpace (jointDomain J
+      × ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
+        × (I -> Commodity G D K -> ℝ))) :=
+  instTopologicalSpaceProd
+
 set_option maxHeartbeats 800000 in
 theorem jointCorrespondence_closedGraph
     (J : JointEconomy I K D L G) :
     closedGraph (jointCorrespondence J) := by
-  letI : TopologicalSpace (Commodity G D K -> ℝ) :=
-    Pi.topologicalSpace
-  letI : TopologicalSpace (K -> TreeTuple D L G) :=
-    Pi.topologicalSpace
-  letI : TopologicalSpace (I -> Commodity G D K -> ℝ) :=
-    Pi.topologicalSpace
-  letI : TopologicalSpace
-      ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
-        × (I -> Commodity G D K -> ℝ)) :=
-    Prod.topologicalSpace
-  letI : TopologicalSpace (jointDomain J) :=
-    Subtype.topologicalSpace
-  letI : TopologicalSpace (jointDomain J
-      × ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
-        × (I -> Commodity G D K -> ℝ))) :=
-    Prod.topologicalSpace
   have hp : Continuous
       fun w : jointDomain J
           × ((Commodity G D K -> ℝ)
@@ -5611,6 +5618,7 @@ theorem jointCorrespondence_closedGraph
     ((isClosed_iInter hsector).inter
       (isClosed_iInter hdemand))
 
+set_option maxHeartbeats 800000 in
 /-- R5 headline, PROVED as stated and PARTIAL as a full joint
 equilibrium. There are simplex prices, capped feasible sector
 tuples and boxed household bundles such that every sector
@@ -5630,7 +5638,6 @@ plus sector output, respectively leaf endowment plus sector
 leaf output. Prices may be zero, the box may bind, budget
 exhaustion and exact clearing are not claimed, leaf prices
 are supplied, and sector profit receiver is NOWHERE. -/
-set_option maxHeartbeats 800000 in
 theorem joint_excess_demand_equilibrium_exists
     (J : JointEconomy I K D L G) :
     ∃ (p : Commodity G D K -> ℝ)
@@ -5683,10 +5690,13 @@ theorem joint_excess_demand_equilibrium_exists
           + ∑ k, sectorOutLeaf z k d e g) := by
   obtain ⟨hcompact, hconvex, hnonempty⟩ :=
     jointDomain_compact_convex_nonempty J
-  obtain ⟨w, hw⟩ := kakutani_fixed_point (jointDomain J)
-    hconvex hcompact hnonempty (jointCorrespondence J)
-    (jointCorrespondence_closedGraph J)
-    (jointCorrespondence_values J)
+  obtain ⟨w, hw⟩ :
+      ∃ w : jointDomain J,
+        w.1 ∈ jointCorrespondence J w :=
+    kakutani_fixed_point (jointDomain J)
+      hconvex hcompact hnonempty (jointCorrespondence J)
+      (jointCorrespondence_closedGraph J)
+      (jointCorrespondence_values J)
   have hsector : ∀ k, w.1.2.1 k ∈ treeTupleSet J.S k ∧
       (∀ z' : TreeTuple D L G,
         z' ∈ treeTupleSet J.S k ->
