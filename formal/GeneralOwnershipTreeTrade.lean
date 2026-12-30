@@ -181,7 +181,10 @@ theorem stockMid_le_reqRoot (Δ : K -> (G -> ℝ) -> G -> ℝ)
       ≤ reqRoot Δ stockRoot stockMid k g := by
     refine le_max_of_le_right ?_
     exact Finset.le_max' _ _
-      (Finset.mem_image.mpr ⟨d, Finset.mem_univ d, rfl⟩)
+      (Finset.mem_image.mpr ⟨d, Finset.mem_univ d, rfl⟩ :
+        stockMid k d g - Δ k (stockRoot k) g
+          ∈ Finset.univ.image
+            (fun d => stockMid k d g - Δ k (stockRoot k) g))
   linarith
 
 theorem stockLeaf_le_reqMid (Δ : K -> (G -> ℝ) -> G -> ℝ)
@@ -195,7 +198,11 @@ theorem stockLeaf_le_reqMid (Δ : K -> (G -> ℝ) -> G -> ℝ)
       ≤ reqMid Δ stockMid stockLeaf k d g := by
     refine le_max_of_le_right ?_
     exact Finset.le_max' _ _
-      (Finset.mem_image.mpr ⟨e, Finset.mem_univ e, rfl⟩)
+      (Finset.mem_image.mpr ⟨e, Finset.mem_univ e, rfl⟩ :
+        stockLeaf k d e g - Δ k (stockMid k d) g
+          ∈ Finset.univ.image
+            (fun e => stockLeaf k d e g
+              - Δ k (stockMid k d) g))
   linarith
 
 theorem reqRoot_le_of_feasible (Δ : K -> (G -> ℝ) -> G -> ℝ)
@@ -607,17 +614,10 @@ theorem claimSum_indicator (q1 : D -> K -> ℝ)
     intro d
     by_cases hd : d = d0
     · rw [hd]
-      simp only [eq_self_iff_true, ite_true]
-      have hfun : (fun k => alpha1 d0 k
-            + if d0 = d0 ∧ k = k0 then t else 0)
-          = fun k => alpha1 d0 k
-            + if k = k0 then t else 0 := by
-        funext k
-        by_cases hk : k = k0 <;> simp [hk]
-      rw [hfun]
+      simp only [true_and, ite_true]
       exact GeneralOwnershipClaimTrade.claimPortfolioValue_indicator
         (q1 d0) (alpha1 d0) k0 t
-    · simp only [hd, ite_false, add_zero]
+    · simp only [ite_false, add_zero]
       congr 1
       funext k
       simp [hd]
@@ -1066,9 +1066,9 @@ theorem tree_trade_equilibrium_exists :
       intro d e g
       by_cases hd : d = d0
       · rw [hd]
-        simp only [eq_self_iff_true, ite_true]
+        simp only [true_and, ite_true]
         calc (∑ k, (alpha1 i d0 k
-                + if d0 = d0 ∧ k = k0 then (1 : ℝ) else 0)
+                + if k = k0 then (1 : ℝ) else 0)
               * E.divLeaf k d0 e g)
             = ∑ k, (alpha1 i d0 k * E.divLeaf k d0 e g
                 + if k = k0 then E.divLeaf k0 d0 e g else 0) := by
@@ -1083,7 +1083,7 @@ theorem tree_trade_equilibrium_exists :
                   else 0) := Finset.sum_add_distrib
           _ = (∑ k, alpha1 i d0 k * E.divLeaf k d0 e g)
               + E.divLeaf k0 d0 e g := by simp
-      · simp only [hd, ite_false, add_zero]
+      · simp only [ite_false, add_zero]
         refine Finset.sum_congr rfl fun k _ => ?_
         simp [hd]
     have hgt : E.U i (E.plan i (xRoot i) (xMid i)
@@ -1108,8 +1108,9 @@ theorem tree_trade_equilibrium_exists :
                 · linarith
       · refine ⟨Sum.inr (Sum.inr (d0, e0)), g0, ?_⟩
         simp only [plan, true_and]
-        rw [hsum_eq d0 e0 g0]
-        simp only [eq_self_iff_true, ite_true]
+        have hsum0 := hsum_eq d0 e0 g0
+        simp only [true_and, ite_true] at hsum0
+        rw [hsum0]
         have hdiv' : 0 < E.divLeaf k0 d0 e0 g0 := hdiv
         linarith
     linarith
@@ -1470,7 +1471,7 @@ theorem witness_tree_trade :
     simp only [Finset.univ_unique, Finset.sum_singleton,
       witness_reqRoot, sub_zero] at h
     have homega : (∑ i, witnessEconomy.omegaRoot i ()) = 2 := by
-      simp [Fin.sum_univ_two]
+      simp [Fin.sum_univ_two, witnessEconomy]
     rw [homega] at h
     exact h
   have hmid2 : ∀ d, xMid 0 d () + xMid 1 d () = 2 := by
@@ -1480,7 +1481,7 @@ theorem witness_tree_trade :
     simp only [Finset.univ_unique, Finset.sum_singleton,
       witness_reqMid, sub_zero] at h
     have homega : (∑ i, witnessEconomy.omegaMid i d ()) = 2 := by
-      simp [Fin.sum_univ_two]
+      simp [Fin.sum_univ_two, witnessEconomy]
     rw [homega] at h
     exact h
   have ha0sum : alpha0 0 () + alpha0 1 () = 1 := by
@@ -1581,6 +1582,7 @@ theorem witness_tree_trade :
         rw [hval, hbudget i]
         linarith only [hchange])
     rw [hutil i, hutil i] at hle
+    simp only [↓reduceIte] at hle
     by_cases hi : i = 0 <;> simp only [hi, ite_true, ite_false]
       at hle ⊢ <;> linarith only [hle]
   have hpRne : pRoot () ≠ 0 := hpR'.ne'
@@ -1662,13 +1664,13 @@ theorem witness_tree_trade :
       (by simp [hxM0 1 true ()])
       (by simp [ha00 1 ()])
       (by
-        cases d <;> simp only [reduceIte, add_zero]
+        cases d <;> simp only [↓reduceIte, add_zero]
         · exact add_nonneg (ha10 1 false ())
             (div_nonneg (mul_nonneg hpR'.le hx.le)
               (by positivity))
         · exact ha10 1 false ())
       (by
-        cases d <;> simp only [reduceIte, add_zero]
+        cases d <;> simp only [↓reduceIte, add_zero]
         · exact ha10 1 true ()
         · exact add_nonneg (ha10 1 true ())
             (div_nonneg (mul_nonneg hpR'.le hx.le)
@@ -1685,7 +1687,8 @@ theorem witness_tree_trade :
       q1 d () * alpha1 1 d () ≤ pRoot () / 2 := by
     intro d
     by_cases ha : alpha1 1 d () = 0
-    · simp [ha, hpR'.le]
+    · simp only [ha, mul_zero]
+      linarith only [hpR']
     · have hapos : 0 < alpha1 1 d () :=
         lt_of_le_of_ne (ha10 1 d ()) (Ne.symm ha)
       have hchange := hperturb 1
@@ -1767,7 +1770,8 @@ theorem witness_tree_trade :
           pMid d () * xMid 0 d () ≤ pRoot () / 4 := by
         intro d
         by_cases hx : xMid 0 d () = 0
-        · simp [hx, hpR'.le]
+        · simp only [hx, mul_zero]
+          linarith only [hpR']
         · have hxpos : 0 < xMid 0 d () :=
             lt_of_le_of_ne (hxM0 0 d ()) (Ne.symm hx)
           have hchange := hperturb 0 0
@@ -1835,7 +1839,8 @@ theorem witness_tree_trade :
           pMid d' () * xMid 1 d' () ≤ pRoot () / 16 := by
         intro d'
         by_cases hx : xMid 1 d' () = 0
-        · simp [hx, hpR'.le]
+        · simp only [hx, mul_zero]
+          linarith only [hpR']
         · have hxpos : 0 < xMid 1 d' () :=
             lt_of_le_of_ne (hxM0 1 d' ()) (Ne.symm hx)
           have hchange := hperturb 1 0
@@ -1853,14 +1858,14 @@ theorem witness_tree_trade :
               linarith only [hxM0 1 true (), hxpos])
             (by simp [ha00 1 ()])
             (by
-              cases d <;> simp only [reduceIte, add_zero]
+              cases d <;> simp only [↓reduceIte, add_zero]
               · exact add_nonneg (ha10 1 false ())
                   (div_nonneg
                     (mul_nonneg (hpM' d').le (by linarith only [hxpos]))
                     hq1F.le)
               · exact ha10 1 false ())
             (by
-              cases d <;> simp only [reduceIte, add_zero]
+              cases d <;> simp only [↓reduceIte, add_zero]
               · exact ha10 1 true ()
               · exact add_nonneg (ha10 1 true ())
                   (div_nonneg
