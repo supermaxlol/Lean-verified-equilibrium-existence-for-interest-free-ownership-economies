@@ -617,7 +617,7 @@ theorem claimSum_indicator (q1 : D -> K -> ℝ)
       simp only [true_and, ite_true]
       exact GeneralOwnershipClaimTrade.claimPortfolioValue_indicator
         (q1 d0) (alpha1 d0) k0 t
-    · simp only [ite_false, add_zero]
+    · simp only [hd, ↓reduceIte, add_zero]
       congr 1
       funext k
       simp [hd]
@@ -1083,7 +1083,7 @@ theorem tree_trade_equilibrium_exists :
                   else 0) := Finset.sum_add_distrib
           _ = (∑ k, alpha1 i d0 k * E.divLeaf k d0 e g)
               + E.divLeaf k0 d0 e g := by simp
-      · simp only [ite_false, add_zero]
+      · simp only [hd, ↓reduceIte, add_zero]
         refine Finset.sum_congr rfl fun k _ => ?_
         simp [hd]
     have hgt : E.U i (E.plan i (xRoot i) (xMid i)
@@ -1471,7 +1471,7 @@ theorem witness_tree_trade :
     simp only [Finset.univ_unique, Finset.sum_singleton,
       witness_reqRoot, sub_zero] at h
     have homega : (∑ i, witnessEconomy.omegaRoot i ()) = 2 := by
-      simp [Fin.sum_univ_two, witnessEconomy]
+      simp [witnessEconomy]
     rw [homega] at h
     exact h
   have hmid2 : ∀ d, xMid 0 d () + xMid 1 d () = 2 := by
@@ -1481,7 +1481,7 @@ theorem witness_tree_trade :
     simp only [Finset.univ_unique, Finset.sum_singleton,
       witness_reqMid, sub_zero] at h
     have homega : (∑ i, witnessEconomy.omegaMid i d ()) = 2 := by
-      simp [Fin.sum_univ_two, witnessEconomy]
+      simp [witnessEconomy]
     rw [homega] at h
     exact h
   have ha0sum : alpha0 0 () + alpha0 1 () = 1 := by
@@ -1582,7 +1582,7 @@ theorem witness_tree_trade :
         rw [hval, hbudget i]
         linarith only [hchange])
     rw [hutil i, hutil i] at hle
-    simp only [↓reduceIte] at hle
+    simp only [Bool.true_eq_false_eq_False, ↓reduceIte] at hle
     by_cases hi : i = 0 <;> simp only [hi, ite_true, ite_false]
       at hle ⊢ <;> linarith only [hle]
   have hpRne : pRoot () ≠ 0 := hpR'.ne'
@@ -1664,13 +1664,13 @@ theorem witness_tree_trade :
       (by simp [hxM0 1 true ()])
       (by simp [ha00 1 ()])
       (by
-        cases d <;> simp only [↓reduceIte, add_zero]
+        cases d <;> simp
         · exact add_nonneg (ha10 1 false ())
             (div_nonneg (mul_nonneg hpR'.le hx.le)
               (by positivity))
         · exact ha10 1 false ())
       (by
-        cases d <;> simp only [↓reduceIte, add_zero]
+        cases d <;> simp
         · exact ha10 1 true ()
         · exact add_nonneg (ha10 1 true ())
             (div_nonneg (mul_nonneg hpR'.le hx.le)
@@ -1858,14 +1858,14 @@ theorem witness_tree_trade :
               linarith only [hxM0 1 true (), hxpos])
             (by simp [ha00 1 ()])
             (by
-              cases d <;> simp only [↓reduceIte, add_zero]
+              cases d <;> simp
               · exact add_nonneg (ha10 1 false ())
                   (div_nonneg
                     (mul_nonneg (hpM' d').le (by linarith only [hxpos]))
                     hq1F.le)
               · exact ha10 1 false ())
             (by
-              cases d <;> simp only [↓reduceIte, add_zero]
+              cases d <;> simp
               · exact ha10 1 true ()
               · exact add_nonneg (ha10 1 true ())
                   (div_nonneg
