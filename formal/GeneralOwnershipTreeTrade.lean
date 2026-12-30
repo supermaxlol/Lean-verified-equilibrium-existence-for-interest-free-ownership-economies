@@ -8,7 +8,7 @@ import GeneralOwnershipClaimTrade
 set_option linter.unusedSectionVars false
 
 /-!
-# Depth-two dated-commodity strip trade with definitional production dividends, and sector best response
+# Depth-two dated-commodity strip trade with definitional production dividends, sector best response, and joint same-price round
 
 Status: headline PROVED as stated, PARTIAL as general Module 1.
 The headline does not assert that holdings differ from initial
@@ -110,12 +110,45 @@ assumed. The sector witness has nonzero required investment at
 both legs and profit `7` at unit prices. The cap NEGATIVE shows
 only that dropping the cap destroys compactness of the feasible
 set in the witness technology; it does not show a maximiser
-fails to exist. Joint alpha and sector equilibrium remains
-OPEN: sector output would have to be the dividend bundle while
-alpha holdings multiply it, a bilinear term, and counting both
-sector profit and household dividends without a payment leg
-would double count. A firm equilibrium with sector choice inside
-the household economy (R3) is OPEN and not attempted here.
+fails to exist.
+
+Joint same-price round (R3), PARTIAL.
+`joint_household_sector_same_prices` composes
+`TreeEconomy.tree_trade_equilibrium_exists` and
+`sector_best_response` by name. Households jointly choose
+consumption and both alpha strips optimally and clear root
+goods, intermediate goods and both strips at positive Arrow
+prices, and at the same endogenous root and intermediate
+prices every sector tuple is capped feasible, maximises
+`sectorProfit`, has nonnegative profit and invests exactly the
+required minima for its chosen stocks. Compatibility of the
+depreciation operator and root stock is a named hypothesis.
+Leaf prices are supplied nonnegative, not derived, because
+leaf goods are unpriced in the headline. Sector choice does
+not feed back into dividends, stocks or clearing, so this is
+not a firm equilibrium: chosen stocks and outputs need not
+equal the primitive stock path and definitional dividends.
+`sectorProfit_eq_dividend_value_add_gaps` splits profit into
+dividend value less household-paid required investment value,
+counted once, plus exact output-less-dividend and
+sector-investment-less-paid-investment gap terms. Only under
+the assumed stock and output match in the final conditional
+conjunct do the gaps vanish, sector investment equal the
+household-paid leg and profit equal dividend value less paid
+investment. The match is assumed there, not derived. A fixed
+point in which sector output is the dividend bundle while
+alpha holdings multiply it, a bilinear term, remains OPEN,
+as do a firm equilibrium with sector choice inside the
+household economy, endogenous leaf prices, resale and
+rebalancing. `joint_witness` applies the R3 theorem by name
+to `witnessEconomy` and the compatible `jointWitnessTech`.
+`joint_consistency_NEGATIVE` drops compatibility and the
+match in the same witness types: sector best response at unit
+prices invests `1` and earns profit `7`, while household-paid
+required root investment is `0` and dividend value less paid
+investment at unit prices is `6`, so separate optima do not
+derive consistency and counting both without the match would
+double count.
 
 Leak table, headline.
 * Root and contingent intermediate strip purchases: PAID by
@@ -141,6 +174,23 @@ Leak table, R2 sector choice.
 * Investment cost in `sectorProfit`: investment supplier
   NOWHERE. Stock slack value, initial stock payment, terminal
   stock value and profit receiver: NOWHERE.
+
+Leak table, R3 joint same-price round.
+* Alpha strip purchases and household-paid required
+  investment: PAID as in the headline, receiver as an agent
+  NOWHERE. Dividends: PAID in kind to strip holders by
+  definition, production cost NOWHERE.
+* Sector output value and investment cost in `sectorProfit`:
+  output buyer NOWHERE, investment supplier NOWHERE, profit
+  receiver NOWHERE. The gap terms in
+  `sectorProfit_eq_dividend_value_add_gaps` are CANCELS only
+  under the assumed stock and output match; without it they
+  are unpaid differences, not payments.
+* Leaf price value, stock slack value, initial stock payment
+  and terminal stock value: NOWHERE. No quantity is counted
+  twice in the identity: profit is dividend value less paid
+  investment plus gaps, and the gaps are exactly the part
+  with no payer or receiver.
 
 Witness. Two households, one sector, shocks `Bool` at both
 levels, one good, initial holdings one half each, unit
@@ -2939,6 +2989,363 @@ theorem sector_cap_NEGATIVE :
   linarith
 
 
+/-- R3 accounting identity, pure algebra. Sector profit at node
+prices splits into the dividend value less the household-paid
+required investment value, counted once, plus four gap terms:
+output less dividend at intermediate and leaf nodes, and sector
+investment less household-paid required investment at root and
+intermediate nodes. The identity itself pays nobody: output
+buyer, investment supplier and profit receiver remain NOWHERE
+until the gap terms are zero and the dividend and investment
+legs are the household legs. -/
+theorem sectorProfit_eq_dividend_value_add_gaps
+    (E : TreeEconomy I K D L G) (k : K)
+    (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (pLeaf : D -> L -> G -> ℝ) (z : TreeTuple D L G) :
+    sectorProfit pRoot pMid pLeaf z
+      = ((∑ d, ∑ g, pMid d g * E.divMid k d g)
+          + (∑ d, ∑ e, ∑ g, pLeaf d e g * E.divLeaf k d e g)
+          - (∑ g, pRoot g
+              * reqRoot E.Δ E.stockRoot E.stockMid k g)
+          - (∑ d, ∑ g, pMid d g
+              * reqMid E.Δ E.stockMid E.stockLeaf k d g))
+        + ((∑ d, ∑ g, pMid d g
+              * (z.2.2.2.2.1 d g - E.divMid k d g))
+          + (∑ d, ∑ e, ∑ g, pLeaf d e g
+              * (z.2.2.2.2.2 d e g - E.divLeaf k d e g))
+          - (∑ g, pRoot g * (z.2.2.1 g
+              - reqRoot E.Δ E.stockRoot E.stockMid k g))
+          - (∑ d, ∑ g, pMid d g * (z.2.2.2.1 d g
+              - reqMid E.Δ E.stockMid E.stockLeaf k d g))) := by
+  unfold sectorProfit
+  simp only [mul_sub, Finset.sum_sub_distrib]
+  ring
+
+/-- R3 joint same-price round. PROVED as stated, PARTIAL as a
+joint alpha and sector equilibrium. Composing
+`TreeEconomy.tree_trade_equilibrium_exists` and
+`sector_best_response` by name: households jointly choose
+consumption and both alpha strips optimally and clear root
+goods, intermediate goods and both strips at positive Arrow
+prices, and at the same endogenous root and intermediate
+prices every sector tuple is capped feasible, maximises
+`sectorProfit`, has nonnegative profit and invests exactly the
+required minima for its chosen stocks. Compatibility of the
+depreciation operator and root stock between the household
+economy and the sector technology is a named hypothesis and is
+used to state sector investment with the household operator.
+Leaf prices are supplied nonnegative, not derived, because
+leaf goods are unpriced in the household headline. Sector
+choice does not feed back into dividends, stocks or clearing:
+the chosen stocks and outputs need not equal the primitive
+stock path and definitional dividends, and the profit identity
+names the resulting output and investment gaps exactly. The
+final conditional conjunct is the consistency payoff only: if
+chosen stocks and outputs do match the primitive path and
+dividends, then sector investment equals the household-paid
+required investment and profit equals dividend value less
+paid investment value, counted once. That match is assumed in
+the conditional, not derived. A fixed point in which sector
+output is the dividend bundle multiplying alpha holdings, a
+bilinear term, remains OPEN. -/
+theorem joint_household_sector_same_prices
+    (E : TreeEconomy I K D L G) (S : SectorTech K D L G)
+    (pLeaf : D -> L -> G -> ℝ)
+    (hpLeaf : ∀ d e g, 0 ≤ pLeaf d e g)
+    (hΔ : S.Δ = E.Δ) (hstock : S.stockRoot = E.stockRoot) :
+    ∃ (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+      (q0 : K -> ℝ) (q1 : D -> K -> ℝ)
+      (xRoot : I -> G -> ℝ) (xMid : I -> D -> G -> ℝ)
+      (alpha0 : I -> K -> ℝ) (alpha1 : I -> D -> K -> ℝ)
+      (z : K -> TreeTuple D L G),
+      (∀ g, 0 < pRoot g) ∧ (∀ d g, 0 < pMid d g) ∧
+      (∀ k, 0 < q0 k) ∧ (∀ d k, 0 < q1 d k) ∧
+      (∀ i, valueOf pRoot pMid q0 q1 (xRoot i) (xMid i)
+          (alpha0 i) (alpha1 i)
+        = wealthOf E pRoot pMid q0 q1 i) ∧
+      (∀ i (xRoot' : G -> ℝ) (xMid' : D -> G -> ℝ)
+          (alpha0' : K -> ℝ) (alpha1' : D -> K -> ℝ),
+        (∀ g, 0 ≤ xRoot' g) -> (∀ d g, 0 ≤ xMid' d g) ->
+        (∀ k, 0 ≤ alpha0' k) -> (∀ d k, 0 ≤ alpha1' d k) ->
+        valueOf pRoot pMid q0 q1 xRoot' xMid' alpha0' alpha1'
+          ≤ wealthOf E pRoot pMid q0 q1 i ->
+        E.U i (E.plan i xRoot' xMid' alpha0' alpha1')
+          ≤ E.U i (E.plan i (xRoot i) (xMid i)
+              (alpha0 i) (alpha1 i))) ∧
+      (∀ g, ∑ i, xRoot i g
+        = (∑ i, E.omegaRoot i g)
+          - ∑ k, reqRoot E.Δ E.stockRoot E.stockMid k g) ∧
+      (∀ d g, ∑ i, xMid i d g
+        = (∑ i, E.omegaMid i d g)
+          - ∑ k, reqMid E.Δ E.stockMid E.stockLeaf k d g) ∧
+      (∀ k, ∑ i, alpha0 i k = 1) ∧
+      (∀ d k, ∑ i, alpha1 i d k = 1) ∧
+      (∀ d g, ∑ i, E.plan i (xRoot i) (xMid i) (alpha0 i)
+            (alpha1 i) (Sum.inr (Sum.inl d)) g
+        = ((∑ i, E.omegaMid i d g)
+            - ∑ k, reqMid E.Δ E.stockMid E.stockLeaf k d g)
+          + ∑ k, E.divMid k d g) ∧
+      (∀ d e g, ∑ i, E.plan i (xRoot i) (xMid i) (alpha0 i)
+            (alpha1 i) (Sum.inr (Sum.inr (d, e))) g
+        = (∑ i, E.endowLeaf i d e g)
+          + ∑ k, E.divLeaf k d e g) ∧
+      (∀ k, z k ∈ treeTupleSet S k) ∧
+      (∀ k (z' : TreeTuple D L G), z' ∈ treeTupleSet S k ->
+        sectorProfit pRoot pMid pLeaf z'
+          ≤ sectorProfit pRoot pMid pLeaf (z k)) ∧
+      (∀ k, 0 ≤ sectorProfit pRoot pMid pLeaf (z k)) ∧
+      (∀ k g, (z k).2.2.1 g
+        = reqRoot E.Δ (fun _ => E.stockRoot k)
+            (fun _ => (z k).1) k g) ∧
+      (∀ k d g, (z k).2.2.2.1 d g
+        = reqMid E.Δ (fun _ => (z k).1)
+            (fun _ => (z k).2.1) k d g) ∧
+      (∀ k, sectorProfit pRoot pMid pLeaf (z k)
+        = ((∑ d, ∑ g, pMid d g * E.divMid k d g)
+            + (∑ d, ∑ e, ∑ g, pLeaf d e g * E.divLeaf k d e g)
+            - (∑ g, pRoot g
+                * reqRoot E.Δ E.stockRoot E.stockMid k g)
+            - (∑ d, ∑ g, pMid d g
+                * reqMid E.Δ E.stockMid E.stockLeaf k d g))
+          + ((∑ d, ∑ g, pMid d g
+                * ((z k).2.2.2.2.1 d g - E.divMid k d g))
+            + (∑ d, ∑ e, ∑ g, pLeaf d e g
+                * ((z k).2.2.2.2.2 d e g - E.divLeaf k d e g))
+            - (∑ g, pRoot g * ((z k).2.2.1 g
+                - reqRoot E.Δ E.stockRoot E.stockMid k g))
+            - (∑ d, ∑ g, pMid d g * ((z k).2.2.2.1 d g
+                - reqMid E.Δ E.stockMid E.stockLeaf k d g)))) ∧
+      (∀ k, (∀ d g, (z k).1 d g = E.stockMid k d g) ->
+        (∀ d e g, (z k).2.1 d e g = E.stockLeaf k d e g) ->
+        (∀ d g, (z k).2.2.2.2.1 d g = E.divMid k d g) ->
+        (∀ d e g, (z k).2.2.2.2.2 d e g = E.divLeaf k d e g) ->
+        (∀ g, (z k).2.2.1 g
+          = reqRoot E.Δ E.stockRoot E.stockMid k g) ∧
+        (∀ d g, (z k).2.2.2.1 d g
+          = reqMid E.Δ E.stockMid E.stockLeaf k d g) ∧
+        sectorProfit pRoot pMid pLeaf (z k)
+          = (∑ d, ∑ g, pMid d g * E.divMid k d g)
+            + (∑ d, ∑ e, ∑ g, pLeaf d e g * E.divLeaf k d e g)
+            - (∑ g, pRoot g
+                * reqRoot E.Δ E.stockRoot E.stockMid k g)
+            - (∑ d, ∑ g, pMid d g
+                * reqMid E.Δ E.stockMid E.stockLeaf k d g)) := by
+  obtain ⟨pRoot, pMid, q0, q1, xRoot, xMid, alpha0, alpha1,
+    hpRoot, hpMid, hq0, hq1, _hsum, _hxRoot, _hxMid, _ha0, _ha1,
+    hbudget, hopt, hclearRoot, hclearMid, hclearA0, hclearA1,
+    haggMid, haggLeaf, _hdivMid, _hdivLeaf, _hstockMidLe,
+    _hstockLeafLe, _hreqRootMin, _hreqMidMin, _hclaimNet⟩ :=
+    E.tree_trade_equilibrium_exists
+  have hsector : ∀ k, ∃ z : TreeTuple D L G,
+      z ∈ treeTupleSet S k ∧
+      (∀ z' : TreeTuple D L G, z' ∈ treeTupleSet S k ->
+        sectorProfit pRoot pMid pLeaf z'
+          ≤ sectorProfit pRoot pMid pLeaf z) ∧
+      0 ≤ sectorProfit pRoot pMid pLeaf z ∧
+      (∀ g, z.2.2.1 g
+        = reqRoot S.Δ (fun _ => S.stockRoot k)
+            (fun _ => z.1) k g) ∧
+      (∀ d g, z.2.2.2.1 d g
+        = reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g) :=
+    fun k => sector_best_response S k pRoot pMid pLeaf
+      hpRoot hpMid hpLeaf
+  choose z hzmem hzmax hzprofit hzreqR hzreqM using hsector
+  have hzreqR' : ∀ k g, (z k).2.2.1 g
+      = reqRoot E.Δ (fun _ => E.stockRoot k)
+          (fun _ => (z k).1) k g := by
+    intro k g
+    have h := hzreqR k g
+    rwa [hΔ, hstock] at h
+  have hzreqM' : ∀ k d g, (z k).2.2.2.1 d g
+      = reqMid E.Δ (fun _ => (z k).1)
+          (fun _ => (z k).2.1) k d g := by
+    intro k d g
+    have h := hzreqM k d g
+    rwa [hΔ] at h
+  refine ⟨pRoot, pMid, q0, q1, xRoot, xMid, alpha0, alpha1, z,
+    hpRoot, hpMid, hq0, hq1, hbudget, hopt, hclearRoot,
+    hclearMid, hclearA0, hclearA1, haggMid, haggLeaf, hzmem,
+    hzmax, hzprofit, hzreqR', hzreqM',
+    fun k => sectorProfit_eq_dividend_value_add_gaps E k
+      pRoot pMid pLeaf (z k), ?_⟩
+  intro k hmatchMid hmatchLeaf houtMid houtLeaf
+  have hinvR : ∀ g, (z k).2.2.1 g
+      = reqRoot E.Δ E.stockRoot E.stockMid k g := by
+    intro g
+    rw [hzreqR' k g]
+    apply le_antisymm
+    · refine reqRoot_le_of_feasible E.Δ (fun _ => E.stockRoot k)
+        (fun _ => (z k).1) k g
+        (reqRoot_nonneg E.Δ E.stockRoot E.stockMid k g) ?_
+      intro d
+      show (z k).1 d g
+        ≤ E.Δ k (E.stockRoot k) g
+          + reqRoot E.Δ E.stockRoot E.stockMid k g
+      rw [hmatchMid d g]
+      exact stockMid_le_reqRoot E.Δ E.stockRoot E.stockMid k d g
+    · refine reqRoot_le_of_feasible E.Δ E.stockRoot E.stockMid
+        k g
+        (reqRoot_nonneg E.Δ (fun _ => E.stockRoot k)
+          (fun _ => (z k).1) k g) ?_
+      intro d
+      show E.stockMid k d g
+        ≤ E.Δ k (E.stockRoot k) g
+          + reqRoot E.Δ (fun _ => E.stockRoot k)
+              (fun _ => (z k).1) k g
+      rw [← hmatchMid d g]
+      exact stockMid_le_reqRoot E.Δ (fun _ => E.stockRoot k)
+        (fun _ => (z k).1) k d g
+  have hinvM : ∀ d g, (z k).2.2.2.1 d g
+      = reqMid E.Δ E.stockMid E.stockLeaf k d g := by
+    intro d g
+    rw [hzreqM' k d g]
+    have hstockMidEq : (z k).1 d = E.stockMid k d :=
+      funext fun g' => hmatchMid d g'
+    apply le_antisymm
+    · refine reqMid_le_of_feasible E.Δ (fun _ => (z k).1)
+        (fun _ => (z k).2.1) k d g
+        (reqMid_nonneg E.Δ E.stockMid E.stockLeaf k d g) ?_
+      intro e
+      show (z k).2.1 d e g
+        ≤ E.Δ k ((z k).1 d) g
+          + reqMid E.Δ E.stockMid E.stockLeaf k d g
+      rw [hmatchLeaf d e g, hstockMidEq]
+      exact stockLeaf_le_reqMid E.Δ E.stockMid E.stockLeaf
+        k d e g
+    · refine reqMid_le_of_feasible E.Δ E.stockMid E.stockLeaf
+        k d g
+        (reqMid_nonneg E.Δ (fun _ => (z k).1)
+          (fun _ => (z k).2.1) k d g) ?_
+      intro e
+      show E.stockLeaf k d e g
+        ≤ E.Δ k (E.stockMid k d) g
+          + reqMid E.Δ (fun _ => (z k).1)
+              (fun _ => (z k).2.1) k d g
+      rw [← hmatchLeaf d e g, ← hstockMidEq]
+      exact stockLeaf_le_reqMid E.Δ (fun _ => (z k).1)
+        (fun _ => (z k).2.1) k d e g
+  refine ⟨hinvR, hinvM, ?_⟩
+  rw [sectorProfit_eq_dividend_value_add_gaps E k pRoot pMid
+    pLeaf (z k)]
+  simp only [houtMid, houtLeaf, hinvR, hinvM, sub_self, mul_zero,
+    Finset.sum_const_zero, add_zero]
+
+/-- Sector technology compatible with `witnessEconomy`: identity
+depreciation and unit root stock, with the output set, bound
+and cap of `sectorWitnessTech`. -/
+def jointWitnessTech : SectorTech Unit Bool Bool Unit :=
+  { sectorWitnessTech with
+    Δ := fun _ s => s
+    Δ_cont := fun _ => continuous_id
+    Δ_mono := fun _ _s _s' h g => h g
+    Δ_nonneg := fun _ _s hs g => hs g
+    Δ_le := fun _ _s _hs _g => le_refl _
+    Δ_concave := by
+      intro _k s s' a b _ha _hb _hab g
+      show a * s g + b * s' g ≤ (a • s + b • s') g
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      exact le_refl _ }
+
+/-- R3 witness: applying `joint_household_sector_same_prices`
+by name to `witnessEconomy` and `jointWitnessTech`, whose
+depreciation and root stock match the witness economy by
+definition, at supplied unit leaf prices. Households clear
+both alpha strips at positive prices and the sector tuple is
+capped feasible and profit maximising at the same endogenous
+root and intermediate prices, with investment equal to the
+required minimum for its chosen stocks. Dividends are one by
+definition and household-paid required investment is zero in
+the witness economy, so the consistency match is not asserted
+here. -/
+theorem joint_witness :
+    ∃ (pRoot : Unit -> ℝ) (pMid : Bool -> Unit -> ℝ)
+      (q0 : Unit -> ℝ) (q1 : Bool -> Unit -> ℝ)
+      (alpha0 : Fin 2 -> Unit -> ℝ)
+      (alpha1 : Fin 2 -> Bool -> Unit -> ℝ)
+      (z : TreeTuple Bool Bool Unit),
+      (∀ g, 0 < pRoot g) ∧ (∀ d g, 0 < pMid d g) ∧
+      (∀ k, 0 < q0 k) ∧ (∀ d k, 0 < q1 d k) ∧
+      (∀ k, ∑ i, alpha0 i k = 1) ∧
+      (∀ d k, ∑ i, alpha1 i d k = 1) ∧
+      z ∈ treeTupleSet jointWitnessTech () ∧
+      (∀ z' : TreeTuple Bool Bool Unit,
+        z' ∈ treeTupleSet jointWitnessTech () ->
+        sectorProfit pRoot pMid (fun _ _ _ => 1) z'
+          ≤ sectorProfit pRoot pMid (fun _ _ _ => 1) z) ∧
+      0 ≤ sectorProfit pRoot pMid (fun _ _ _ => 1) z ∧
+      (∀ g, z.2.2.1 g
+        = reqRoot witnessEconomy.Δ
+            (fun _ => witnessEconomy.stockRoot ())
+            (fun _ => z.1) () g) ∧
+      (∀ d, witnessEconomy.divMid () d () = 1) := by
+  obtain ⟨pRoot, pMid, q0, q1, _xRoot, _xMid, alpha0, alpha1, z,
+    hpRoot, hpMid, hq0, hq1, _hbudget, _hopt, _hclearRoot,
+    _hclearMid, hclearA0, hclearA1, _haggMid, _haggLeaf, hzmem,
+    hzmax, hzprofit, hzreqR, _hzreqM, _hidentity, _hcond⟩ :=
+    joint_household_sector_same_prices witnessEconomy
+      jointWitnessTech (fun _ _ _ => 1)
+      (fun _ _ _ => zero_le_one) rfl rfl
+  exact ⟨pRoot, pMid, q0, q1, alpha0, alpha1, z (), hpRoot,
+    hpMid, hq0, hq1, hclearA0, hclearA1, hzmem (), hzmax (),
+    hzprofit (), hzreqR (), fun d => witness_divMid () d ()⟩
+
+/-- NEGATIVE, compatibility and stock-output match dropped.
+In the same witness types, the sector best response of
+`sectorWitnessTech` at unit prices invests `1` at the root
+and earns profit `7`, while the household economy
+`witnessEconomy` pays required root investment `0` and its
+dividend value less paid investment value at unit prices is
+`6`. Separate household and sector optima therefore do not
+derive the consistency match: sector investment need not
+equal household-paid investment and sector profit need not
+equal dividend value less paid investment. Counting both
+without the match would double count. -/
+theorem joint_consistency_NEGATIVE :
+    ∃ z : TreeTuple Bool Bool Unit,
+      z ∈ treeTupleSet sectorWitnessTech () ∧
+      sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) z = 7 ∧
+      z.2.2.1 () = 1 ∧
+      reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+          witnessEconomy.stockMid () () = 0 ∧
+      z.2.2.1 ()
+        ≠ reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+            witnessEconomy.stockMid () () ∧
+      sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) z
+        ≠ ((∑ d, ∑ g, (1 : ℝ) * witnessEconomy.divMid () d g)
+          + (∑ d, ∑ e, ∑ g,
+              (1 : ℝ) * witnessEconomy.divLeaf () d e g)
+          - (∑ g, (1 : ℝ)
+              * reqRoot witnessEconomy.Δ
+                  witnessEconomy.stockRoot
+                  witnessEconomy.stockMid () g)
+          - (∑ d, ∑ g, (1 : ℝ)
+              * reqMid witnessEconomy.Δ
+                  witnessEconomy.stockMid
+                  witnessEconomy.stockLeaf () d g)) := by
+  obtain ⟨z, hz, hprofit, hinvR, _hinvM, _hreqR, _hreqM,
+    _hzero⟩ := sectorWitness_best_response
+  have hvalue : ((∑ d, ∑ g, (1 : ℝ)
+        * witnessEconomy.divMid () d g)
+      + (∑ d, ∑ e, ∑ g,
+          (1 : ℝ) * witnessEconomy.divLeaf () d e g)
+      - (∑ g, (1 : ℝ)
+          * reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+              witnessEconomy.stockMid () g)
+      - (∑ d, ∑ g, (1 : ℝ)
+          * reqMid witnessEconomy.Δ witnessEconomy.stockMid
+              witnessEconomy.stockLeaf () d g)) = 6 := by
+    simp only [witness_divMid, witness_divLeaf, witness_reqRoot,
+      witness_reqMid, mul_one, mul_zero, Finset.sum_const_zero,
+      sub_zero]
+    norm_num [Finset.sum_const, Finset.card_univ]
+  refine ⟨z, hz, hprofit, hinvR, witness_reqRoot () (), ?_, ?_⟩
+  · rw [hinvR, witness_reqRoot]
+    norm_num
+  · rw [hprofit, hvalue]
+    norm_num
+
 #print axioms reqRoot_nonneg
 #print axioms reqMid_nonneg
 #print axioms stockMid_le_reqRoot
@@ -2981,5 +3388,10 @@ theorem sector_cap_NEGATIVE :
 #print axioms sectorWitness_profit_le
 #print axioms sectorWitness_best_response
 #print axioms sector_cap_NEGATIVE
+#print axioms sectorProfit_eq_dividend_value_add_gaps
+#print axioms joint_household_sector_same_prices
+#print axioms jointWitnessTech
+#print axioms joint_witness
+#print axioms joint_consistency_NEGATIVE
 
 end GeneralOwnershipTreeTrade
