@@ -5652,6 +5652,23 @@ instance : NormedSpace ℝ
       × (I -> Commodity G D K -> ℝ)) :=
   Prod.normedSpace
 
+set_option synthInstance.maxHeartbeats 400000 in
+instance : Module.Finite ℝ (Commodity G D K -> ℝ) :=
+  inferInstance
+
+set_option synthInstance.maxHeartbeats 400000 in
+instance : Module.Finite ℝ (TreeTuple D L G) :=
+  inferInstance
+
+set_option synthInstance.maxHeartbeats 400000 in
+instance : Module.Finite ℝ (K -> TreeTuple D L G) :=
+  inferInstance
+
+set_option synthInstance.maxHeartbeats 400000 in
+instance : Module.Finite ℝ (I -> Commodity G D K -> ℝ) :=
+  inferInstance
+
+set_option synthInstance.maxHeartbeats 400000 in
 instance : FiniteDimensional ℝ
     ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
       × (I -> Commodity G D K -> ℝ)) :=
@@ -5899,7 +5916,7 @@ theorem joint_excess_demand_equilibrium_exists
       intro k
       have hfeas := (mem_treeTupleSet.mp
         (hsector k).1).1
-      exact J.S.Φ_nonneg k _ _ _ (hfeas.2.2.2.2.2 d e) g
+      exact J.S.Φ_nonneg k _ _ _ (hfeas.2.2.2.2.2.1 d e) g
     have hbound : (∑ k, (∑ i, w.1.2.2 i
           (Sum.inr (Sum.inr (Sum.inr (d, k)))))
         * sectorOutLeaf w.1.2.1 k d e g)
