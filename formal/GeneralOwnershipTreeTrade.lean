@@ -12769,19 +12769,19 @@ theorem strip1_price_le_dividend_value
               by_cases hd : d = d0
               · obtain rfl : d = d0 := hd
                 have hsum : (∑ k, alt (Sum.inr (Sum.inr
-                        (Sum.inr (Sum.inr (d0, k)))))
-                        * dl k d0 e g)
+                        (Sum.inr (Sum.inr (d, k)))))
+                        * dl k d e g)
                     = (∑ k, x (Sum.inr (Sum.inr
-                        (Sum.inr (Sum.inr (d0, k)))))
-                        * dl k d0 e g)
-                      - ε * dl k0 d0 e g := by
+                        (Sum.inr (Sum.inr (d, k)))))
+                        * dl k d e g)
+                      - ε * dl k0 d e g := by
                   have hterm : ∀ k, alt (Sum.inr (Sum.inr
-                        (Sum.inr (Sum.inr (d0, k)))))
+                        (Sum.inr (Sum.inr (d, k)))))
                       = x (Sum.inr (Sum.inr
-                          (Sum.inr (Sum.inr (d0, k)))))
+                          (Sum.inr (Sum.inr (d, k)))))
                         + (if k = k0 then -ε else 0) := by
                     intro k
-                    rw [halt_strip1 d0 k]
+                    rw [halt_strip1 d k]
                     by_cases hk : k = k0
                     · subst hk
                       simp
@@ -12790,11 +12790,11 @@ theorem strip1_price_le_dividend_value
                     (fun k _ => by rw [hterm k])]
                   have h := sum_strip_bump
                     (fun k => x (Sum.inr (Sum.inr
-                      (Sum.inr (Sum.inr (d0, k))))))
-                    (fun k => dl k d0 e g) k0 (-ε)
+                      (Sum.inr (Sum.inr (d, k))))))
+                    (fun k => dl k d e g) k0 (-ε)
                   rw [h]
                   ring
-                rw [halt_leaf d0 e g, hsum]
+                rw [halt_leaf d e g, hsum]
                 simp only [↓reduceIte]
                 linarith
               · have hsum : (∑ k, alt (Sum.inr (Sum.inr
@@ -13014,6 +13014,8 @@ theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
       (∀ d k, s = Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) ->
         ∃ e g, 0 < sectorOutLeaf z k d e g) -> False := by
     intro i s δ hδ hxδ hvalδ hpos0 hpos1
+    haveI : DecidableEq (CommodityLeaf G D L K) :=
+      instDecidableEqSum
     have hbump_mem :
         (x i + fun t => if t = s then δ else 0)
           ∈ budgetLeafBox J.M p
