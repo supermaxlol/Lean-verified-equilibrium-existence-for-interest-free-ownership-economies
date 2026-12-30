@@ -13115,23 +13115,23 @@ theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
       exact ⟨d, g, hg⟩
     · exact Or.inl (lt_of_le_of_ne (hp.1 _) (Ne.symm hp0))
   have hdich1 : ∀ d k,
-      0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))
+      0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
         ∨ ∀ e g, sectorOutLeaf z k d e g = 0 := by
     intro d k
-    by_cases hp0 : p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) = 0
+    by_cases hp0 : p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) = 0
     · refine Or.inr fun e g => ?_
       by_contra hne
       have hg : 0 < sectorOutLeaf z k d e g :=
         lt_of_le_of_ne (houtLeaf k d e g) (Ne.symm hne)
       refine hbump_contra i0
-        (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))
+        (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
         (δ := (J.M - x i0
-          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) / 2)
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))) / 2)
         (by have h := hx_lt i0
-              (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))
+              (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
             linarith)
         (by have h := hx_lt i0
-              (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))
+              (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
             linarith)
         (by rw [hp0]; simp [hx_val_le i0])
         (fun k' h => by simp at h)
@@ -13251,11 +13251,11 @@ theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
     rw [jointLeafExcess_strip0] at h
     linarith
   have hstrip1_exact_of_pos : ∀ d k,
-      0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) ->
-      (∑ i, x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) = 1 := by
+      0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) ->
+      (∑ i, x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))) = 1 := by
     intro d k hk
     have h := hexcess_zero_of_pos
-      (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) hk
+      (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) hk
     rw [jointLeafExcess_strip1] at h
     linarith
   have hunboxed : ∀ i (x' : CommodityLeaf G D L K -> ℝ),
@@ -13394,26 +13394,26 @@ theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
           (by rw [hexhaust i] at hval; exact hval))
         hprice_root k hi
   have hstrip1_le : ∀ d k,
-      p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))
+      p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
         ≤ ∑ e, ∑ g, (leafPrices p) d e g
             * sectorOutLeaf z k d e g := by
     intro d k
     by_cases hp0 :
-        p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) = 0
+        p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) = 0
     · rw [hp0]
       exact Finset.sum_nonneg fun e _ =>
         Finset.sum_nonneg fun g _ =>
           mul_nonneg (hprice_leaf d e g).le (houtLeaf k d e g)
     · have hppos :
-          0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) :=
+          0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) :=
         lt_of_le_of_ne (hp.1 _) (Ne.symm hp0)
       have hagg := hstrip1_exact_of_pos d k hppos
       have hex : ∃ i, 0 < x i
-          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) := by
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) := by
         by_contra hnone
         push Not at hnone
         have hsum_le : (∑ i, x i
-            (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+            (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
             ≤ 0 :=
           Finset.sum_nonpos fun i _ => hnone i
         rw [hagg] at hsum_le
@@ -13575,18 +13575,18 @@ theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
             show jointLeafReallocate J p x i
                   (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
                 + ∑ k, jointLeafReallocate J p x i
-                    (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                    (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
                     * sectorOutLeaf z k d e g
               = J.E.endowLeaf i d e g
-                + ∑ k, x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                + ∑ k, x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
                     * sectorOutLeaf z k d e g
             congr 1
             refine Finset.sum_congr rfl fun k _ => ?_
-            show (if p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))
+            show (if p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
                   = 0 then J.E.theta i k
-                  else x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+                  else x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
                 * sectorOutLeaf z k d e g
-              = x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))
+              = x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
                 * sectorOutLeaf z k d e g
             split_ifs with h
             · have hout : sectorOutLeaf z k d e g = 0 := by
@@ -13638,28 +13638,28 @@ theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
         (lt_of_le_of_ne (hp.1 _) (Ne.symm hp0))
   have hrealloc_strip1 : ∀ d k,
       (∑ i, jointLeafReallocate J p x i
-        (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) = 1 := by
+        (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))) = 1 := by
     intro d k
-    by_cases hp0 : p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) = 0
+    by_cases hp0 : p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) = 0
     · have hterm : ∀ i, jointLeafReallocate J p x i
-          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
           = J.E.theta i k := by
         intro i
-        show (if p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) = 0
+        show (if p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) = 0
             then J.E.theta i k
-            else x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+            else x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
           = J.E.theta i k
         rw [ite_eq_left hp0]
       rw [Finset.sum_congr rfl (fun i _ => hterm i)]
       exact J.E.theta_sum k
     · have hterm : ∀ i, jointLeafReallocate J p x i
-          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))
-          = x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) := by
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+          = x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) := by
         intro i
-        show (if p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) = 0
+        show (if p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) = 0
             then J.E.theta i k
-            else x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
-          = x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))
+            else x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+          = x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
         rw [ite_eq_right hp0]
       rw [Finset.sum_congr rfl (fun i _ => hterm i)]
       exact hstrip1_exact_of_pos d k
@@ -13776,7 +13776,7 @@ theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
         = (∑ i, jointLeafReallocate J p x i
               (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
           + ∑ k, (∑ i, jointLeafReallocate J p x i
-              (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+              (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
             * sectorOutLeaf z k d e g := by
       have h0 : (∑ i, planLeafWithDividends
             (sectorOutMid z) (sectorOutLeaf z)
@@ -13785,7 +13785,7 @@ theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
           = ∑ i, (jointLeafReallocate J p x i
                 (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
               + ∑ k, jointLeafReallocate J p x i
-                  (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                  (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
                 * sectorOutLeaf z k d e g) :=
         Finset.sum_congr rfl fun i _ => rfl
       rw [h0, Finset.sum_add_distrib]
@@ -13795,7 +13795,7 @@ theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
       exact (Finset.sum_mul _ _ _).symm
     rw [hplan]
     have hstrip : (∑ k, (∑ i, jointLeafReallocate J p x i
-          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
         * sectorOutLeaf z k d e g)
         = ∑ k, sectorOutLeaf z k d e g := by
       refine Finset.sum_congr rfl fun k _ => ?_
