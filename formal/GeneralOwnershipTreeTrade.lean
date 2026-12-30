@@ -3346,6 +3346,1440 @@ theorem joint_consistency_NEGATIVE :
   · rw [hprofit, hvalue]
     norm_num
 
+
+/-! ### R4: strong witness, match NEGATIVE, Kakutani ingredients
+
+Status: PARTIAL. This round strengthens the R3 witness so that
+budget exhaustion, joint household optimality, goods clearing,
+strip clearing, aggregate consumption, sector feasibility,
+sector maximality, the profit identity and the conditional
+match payoff are all retained together with concrete witness
+numbers. It then gives a NEGATIVE in which exactly one named
+item is dropped, the stock and output match, while
+compatibility, supplied leaf price nonnegativity, sector
+maximality, price normalisation, chosen bundle nonnegativity,
+budget exhaustion, joint optimality and every clearing
+equation are retained at endogenous normalised household
+prices. The consistency equalities fail there, so the match
+is load bearing and is not derived from separate household
+and sector optima at the same prices. The match is the
+antecedent of the conditional conjunct of
+`joint_household_sector_same_prices`, not a hypothesis of
+that theorem; the NEGATIVE is labelled accordingly.
+
+For the full joint fixed point this round proves Kakutani
+ingredients only: the sector best response correspondence in
+root and intermediate prices at supplied leaf prices, with
+nonempty convex compact values and closed graph jointly in
+prices and tuples; household demand parametric in the
+dividend bundles, prices and wealth, with nonempty convex
+compact values and closed graph jointly in all parameters
+and the chosen bundle; and a joint price and sector tuple
+domain that is compact, convex and nonempty. No excess
+demand correspondence is assembled, no Walras identity for
+the joint economy is proved, no fixed point is claimed, and
+sector output does not yet feed back into household
+dividends in any existence theorem. OPEN: assembling excess
+demand from these correspondences with wealth charged once
+to initial owners for sector investment, output paid in
+kind once through alpha holdings multiplying sector output,
+a box bound that does not bind at the fixed point, exact
+clearing from free disposal, strip prices positive or the
+corresponding output zero, endogenous leaf prices, resale
+and rebalancing, and receivers for sector profit, sector
+output buyers and investment suppliers.
+
+Leak table, R4. The strong witness and the NEGATIVE inherit
+the R3 leak table unchanged: alpha purchases and household
+paid required investment are PAID through the household
+budget with receiver as an agent NOWHERE, dividends are
+PAID in kind by definition, and sector output value,
+investment cost and profit in `sectorProfit` have output
+buyer, investment supplier and profit receiver NOWHERE. In
+the NEGATIVE the gap between sector profit and dividend
+value less paid investment is an unpaid difference with no
+payer and no receiver, not a payment. The correspondence
+ingredients move no quantity and pay nobody: they are
+regularity statements about argmax sets, and every receiver
+named OPEN above remains NOWHERE in this round. -/
+
+/-- R4 strong witness. Applying
+`joint_household_sector_same_prices` by name to
+`witnessEconomy` and `jointWitnessTech` at supplied unit
+leaf prices, retaining the full conclusion together: positive
+prices, budget exhaustion for every household, joint
+optimality over root goods, intermediate goods and both
+alpha strips, exact root and intermediate goods clearing,
+exact clearing of both strips, aggregate intermediate and
+leaf consumption naming the dividend bundles, sector
+feasibility, sector profit maximality at the same endogenous
+root and intermediate prices, nonnegative sector profit,
+sector investment equal to the required minima for the
+chosen stocks, the profit identity with gap terms, and the
+conditional match payoff. Concrete witness numbers are
+retained beside them: dividends are `1`, household paid
+required investment is `0`, aggregate root and intermediate
+goods consumption are `2`, aggregate intermediate plan
+consumption is `3`, aggregate leaf plan consumption is `1`,
+and each household budget expands with unit endowments and
+initial holdings one half. Price normalisation and chosen
+bundle nonnegativity are not conclusions of the R3 theorem
+and are not claimed here; they are retained in
+`joint_match_NEGATIVE`, which composes the household
+headline directly. The consistency match is not asserted. -/
+theorem joint_witness_strong :
+    ∃ (pRoot : Unit -> ℝ) (pMid : Bool -> Unit -> ℝ)
+      (q0 : Unit -> ℝ) (q1 : Bool -> Unit -> ℝ)
+      (xRoot : Fin 2 -> Unit -> ℝ)
+      (xMid : Fin 2 -> Bool -> Unit -> ℝ)
+      (alpha0 : Fin 2 -> Unit -> ℝ)
+      (alpha1 : Fin 2 -> Bool -> Unit -> ℝ)
+      (z : Unit -> TreeTuple Bool Bool Unit),
+      (∀ g, 0 < pRoot g) ∧ (∀ d g, 0 < pMid d g) ∧
+      (∀ k, 0 < q0 k) ∧ (∀ d k, 0 < q1 d k) ∧
+      (∀ i, valueOf pRoot pMid q0 q1 (xRoot i) (xMid i)
+          (alpha0 i) (alpha1 i)
+        = wealthOf witnessEconomy pRoot pMid q0 q1 i) ∧
+      (∀ i (xRoot' : Unit -> ℝ) (xMid' : Bool -> Unit -> ℝ)
+          (alpha0' : Unit -> ℝ) (alpha1' : Bool -> Unit -> ℝ),
+        (∀ g, 0 ≤ xRoot' g) -> (∀ d g, 0 ≤ xMid' d g) ->
+        (∀ k, 0 ≤ alpha0' k) -> (∀ d k, 0 ≤ alpha1' d k) ->
+        valueOf pRoot pMid q0 q1 xRoot' xMid' alpha0' alpha1'
+          ≤ wealthOf witnessEconomy pRoot pMid q0 q1 i ->
+        witnessEconomy.U i
+            (witnessEconomy.plan i xRoot' xMid' alpha0' alpha1')
+          ≤ witnessEconomy.U i
+            (witnessEconomy.plan i (xRoot i) (xMid i)
+              (alpha0 i) (alpha1 i))) ∧
+      (∀ g, ∑ i, xRoot i g
+        = (∑ i, witnessEconomy.omegaRoot i g)
+          - ∑ k, reqRoot witnessEconomy.Δ
+              witnessEconomy.stockRoot witnessEconomy.stockMid
+              k g) ∧
+      (∀ d g, ∑ i, xMid i d g
+        = (∑ i, witnessEconomy.omegaMid i d g)
+          - ∑ k, reqMid witnessEconomy.Δ
+              witnessEconomy.stockMid witnessEconomy.stockLeaf
+              k d g) ∧
+      (∀ k, ∑ i, alpha0 i k = 1) ∧
+      (∀ d k, ∑ i, alpha1 i d k = 1) ∧
+      (∀ d g, ∑ i, witnessEconomy.plan i (xRoot i) (xMid i)
+            (alpha0 i) (alpha1 i) (Sum.inr (Sum.inl d)) g
+        = ((∑ i, witnessEconomy.omegaMid i d g)
+            - ∑ k, reqMid witnessEconomy.Δ
+                witnessEconomy.stockMid
+                witnessEconomy.stockLeaf k d g)
+          + ∑ k, witnessEconomy.divMid k d g) ∧
+      (∀ d e g, ∑ i, witnessEconomy.plan i (xRoot i) (xMid i)
+            (alpha0 i) (alpha1 i) (Sum.inr (Sum.inr (d, e))) g
+        = (∑ i, witnessEconomy.endowLeaf i d e g)
+          + ∑ k, witnessEconomy.divLeaf k d e g) ∧
+      (∀ k, z k ∈ treeTupleSet jointWitnessTech k) ∧
+      (∀ k (z' : TreeTuple Bool Bool Unit),
+        z' ∈ treeTupleSet jointWitnessTech k ->
+        sectorProfit pRoot pMid (fun _ _ _ => 1) z'
+          ≤ sectorProfit pRoot pMid (fun _ _ _ => 1) (z k)) ∧
+      (∀ k, 0 ≤ sectorProfit pRoot pMid (fun _ _ _ => 1)
+        (z k)) ∧
+      (∀ k g, (z k).2.2.1 g
+        = reqRoot witnessEconomy.Δ
+            (fun _ => witnessEconomy.stockRoot k)
+            (fun _ => (z k).1) k g) ∧
+      (∀ k d g, (z k).2.2.2.1 d g
+        = reqMid witnessEconomy.Δ (fun _ => (z k).1)
+            (fun _ => (z k).2.1) k d g) ∧
+      (∀ k, sectorProfit pRoot pMid (fun _ _ _ => 1) (z k)
+        = ((∑ d, ∑ g, pMid d g * witnessEconomy.divMid k d g)
+            + (∑ d, ∑ e, ∑ g,
+                (1 : ℝ) * witnessEconomy.divLeaf k d e g)
+            - (∑ g, pRoot g
+                * reqRoot witnessEconomy.Δ
+                    witnessEconomy.stockRoot
+                    witnessEconomy.stockMid k g)
+            - (∑ d, ∑ g, pMid d g
+                * reqMid witnessEconomy.Δ
+                    witnessEconomy.stockMid
+                    witnessEconomy.stockLeaf k d g))
+          + ((∑ d, ∑ g, pMid d g
+                * ((z k).2.2.2.2.1 d g
+                  - witnessEconomy.divMid k d g))
+            + (∑ d, ∑ e, ∑ g, (1 : ℝ)
+                * ((z k).2.2.2.2.2 d e g
+                  - witnessEconomy.divLeaf k d e g))
+            - (∑ g, pRoot g * ((z k).2.2.1 g
+                - reqRoot witnessEconomy.Δ
+                    witnessEconomy.stockRoot
+                    witnessEconomy.stockMid k g))
+            - (∑ d, ∑ g, pMid d g * ((z k).2.2.2.1 d g
+                - reqMid witnessEconomy.Δ
+                    witnessEconomy.stockMid
+                    witnessEconomy.stockLeaf k d g)))) ∧
+      (∀ k, (∀ d g, (z k).1 d g
+            = witnessEconomy.stockMid k d g) ->
+        (∀ d e g, (z k).2.1 d e g
+            = witnessEconomy.stockLeaf k d e g) ->
+        (∀ d g, (z k).2.2.2.2.1 d g
+            = witnessEconomy.divMid k d g) ->
+        (∀ d e g, (z k).2.2.2.2.2 d e g
+            = witnessEconomy.divLeaf k d e g) ->
+        (∀ g, (z k).2.2.1 g
+          = reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+              witnessEconomy.stockMid k g) ∧
+        (∀ d g, (z k).2.2.2.1 d g
+          = reqMid witnessEconomy.Δ witnessEconomy.stockMid
+              witnessEconomy.stockLeaf k d g) ∧
+        sectorProfit pRoot pMid (fun _ _ _ => 1) (z k)
+          = (∑ d, ∑ g, pMid d g * witnessEconomy.divMid k d g)
+            + (∑ d, ∑ e, ∑ g,
+                (1 : ℝ) * witnessEconomy.divLeaf k d e g)
+            - (∑ g, pRoot g
+                * reqRoot witnessEconomy.Δ
+                    witnessEconomy.stockRoot
+                    witnessEconomy.stockMid k g)
+            - (∑ d, ∑ g, pMid d g
+                * reqMid witnessEconomy.Δ
+                    witnessEconomy.stockMid
+                    witnessEconomy.stockLeaf k d g)) ∧
+      (∀ d g, witnessEconomy.divMid () d g = 1) ∧
+      (∀ d e g, witnessEconomy.divLeaf () d e g = 1) ∧
+      (∀ g, reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+          witnessEconomy.stockMid () g = 0) ∧
+      (∀ d g, reqMid witnessEconomy.Δ witnessEconomy.stockMid
+          witnessEconomy.stockLeaf () d g = 0) ∧
+      (∀ g, ∑ i, xRoot i g = 2) ∧
+      (∀ d g, ∑ i, xMid i d g = 2) ∧
+      (∀ d g, ∑ i, witnessEconomy.plan i (xRoot i) (xMid i)
+          (alpha0 i) (alpha1 i) (Sum.inr (Sum.inl d)) g = 3) ∧
+      (∀ d e g, ∑ i, witnessEconomy.plan i (xRoot i) (xMid i)
+          (alpha0 i) (alpha1 i) (Sum.inr (Sum.inr (d, e))) g
+        = 1) ∧
+      (∀ i, pRoot () * xRoot i ()
+          + pMid false () * xMid i false ()
+          + pMid true () * xMid i true ()
+          + q0 () * alpha0 i ()
+          + q1 false () * alpha1 i false ()
+          + q1 true () * alpha1 i true ()
+        = pRoot () + pMid false () + pMid true ()
+          + (q0 () + q1 false () + q1 true ()) / 2) := by
+  obtain ⟨pRoot, pMid, q0, q1, xRoot, xMid, alpha0, alpha1, z,
+    hpRoot, hpMid, hq0, hq1, hbudget, hopt, hclearRoot,
+    hclearMid, hclearA0, hclearA1, haggMid, haggLeaf, hzmem,
+    hzmax, hzprofit, hzreqR, hzreqM, hidentity, hcond⟩ :=
+    joint_household_sector_same_prices witnessEconomy
+      jointWitnessTech (fun _ _ _ => 1)
+      (fun _ _ _ => zero_le_one) rfl rfl
+  refine ⟨pRoot, pMid, q0, q1, xRoot, xMid, alpha0, alpha1, z,
+    hpRoot, hpMid, hq0, hq1, hbudget, hopt, hclearRoot,
+    hclearMid, hclearA0, hclearA1, haggMid, haggLeaf, hzmem,
+    hzmax, hzprofit, hzreqR, hzreqM, hidentity, hcond,
+    fun d g => witness_divMid () d g,
+    fun d e g => witness_divLeaf () d e g,
+    fun g => witness_reqRoot () g,
+    fun d g => witness_reqMid () d g, ?_, ?_, ?_, ?_, ?_⟩
+  · intro g
+    have h := hclearRoot g
+    have homega : (∑ i, witnessEconomy.omegaRoot i g) = 2 := by
+      simp [Fin.sum_univ_two, witnessEconomy]
+    rw [homega] at h
+    simp only [Finset.univ_unique, Finset.sum_singleton,
+      witness_reqRoot, sub_zero] at h
+    exact h
+  · intro d g
+    have h := hclearMid d g
+    have homega : (∑ i, witnessEconomy.omegaMid i d g) = 2 := by
+      simp [Fin.sum_univ_two, witnessEconomy]
+    rw [homega] at h
+    simp only [Finset.univ_unique, Finset.sum_singleton,
+      witness_reqMid, sub_zero] at h
+    exact h
+  · intro d g
+    have h := haggMid d g
+    have homega : (∑ i, witnessEconomy.omegaMid i d g) = 2 := by
+      simp [Fin.sum_univ_two, witnessEconomy]
+    rw [homega] at h
+    simp only [Finset.univ_unique, Finset.sum_singleton,
+      witness_reqMid, witness_divMid, sub_zero] at h
+    linarith
+  · intro d e g
+    have h := haggLeaf d e g
+    have hendow : (∑ i, witnessEconomy.endowLeaf i d e g)
+        = 0 := by
+      simp [Fin.sum_univ_two, witnessEconomy]
+    rw [hendow] at h
+    simp only [Finset.univ_unique, Finset.sum_singleton,
+      witness_divLeaf, zero_add] at h
+    exact h
+  · intro i
+    have h := hbudget i
+    simp only [valueOf, wealthOf, rootValue, midValue,
+      claimPortfolioValue, Finset.univ_unique, Finset.sum_singleton,
+      Fintype.sum_bool, witness_reqRoot, witness_reqMid] at h
+    simp only [witnessEconomy] at h
+    linarith only [h]
+
+/-- NEGATIVE, exactly one named item dropped: the stock and
+output match. Everything else is retained in the same
+witness types. Compatibility holds by definition
+(`jointWitnessTech.Δ = witnessEconomy.Δ` and equal root
+stocks), supplied leaf prices are unit and nonnegative,
+household prices are endogenous and jointly normalised with
+chosen bundles nonnegative, budgets bind, joint optimality
+holds, root goods, intermediate goods and both strips clear
+exactly, aggregate consumption names the dividend bundles,
+and the sector tuple is capped feasible and profit
+maximising at the same endogenous root and intermediate
+prices with nonnegative profit and investment equal to the
+required minima for its chosen stocks. Composing
+`TreeEconomy.tree_trade_equilibrium_exists` and
+`sector_best_response` by name. The comparator tuple with
+intermediate stock and output `2`, leaf stock and output
+`3` and full investment `1` at both legs earns profit
+`pMid false () + pMid true () + 12 - pRoot ()`, while
+dividend value less household paid investment value is
+`pMid false () + pMid true () + 4`, since dividends are `1`
+and household paid required investment is `0`. Normalisation
+bounds `pRoot ()` by `1`, so the maximiser earns strictly
+more than dividend value less paid investment, its root
+investment is strictly positive and therefore differs from
+household paid required root investment `0`, and the stock
+and output match fails. Separate optima at the same
+endogenous prices do not derive consistency: counting sector
+profit and dividend value less paid investment as the same
+quantity without the match would double count, and the gap
+has no payer and no receiver. -/
+theorem joint_match_NEGATIVE :
+    ∃ (pRoot : Unit -> ℝ) (pMid : Bool -> Unit -> ℝ)
+      (q0 : Unit -> ℝ) (q1 : Bool -> Unit -> ℝ)
+      (xRoot : Fin 2 -> Unit -> ℝ)
+      (xMid : Fin 2 -> Bool -> Unit -> ℝ)
+      (alpha0 : Fin 2 -> Unit -> ℝ)
+      (alpha1 : Fin 2 -> Bool -> Unit -> ℝ)
+      (z : TreeTuple Bool Bool Unit),
+      jointWitnessTech.Δ = witnessEconomy.Δ ∧
+      jointWitnessTech.stockRoot = witnessEconomy.stockRoot ∧
+      (∀ d e g, 0 ≤ (1 : ℝ)) ∧
+      (∀ g, 0 < pRoot g) ∧ (∀ d g, 0 < pMid d g) ∧
+      (∀ k, 0 < q0 k) ∧ (∀ d k, 0 < q1 d k) ∧
+      (∑ g, pRoot g) + (∑ d, ∑ g, pMid d g)
+        + (∑ k, q0 k) + (∑ d, ∑ k, q1 d k) = 1 ∧
+      (∀ i g, 0 ≤ xRoot i g) ∧ (∀ i d g, 0 ≤ xMid i d g) ∧
+      (∀ i k, 0 ≤ alpha0 i k) ∧
+      (∀ i d k, 0 ≤ alpha1 i d k) ∧
+      (∀ i, valueOf pRoot pMid q0 q1 (xRoot i) (xMid i)
+          (alpha0 i) (alpha1 i)
+        = wealthOf witnessEconomy pRoot pMid q0 q1 i) ∧
+      (∀ i (xRoot' : Unit -> ℝ) (xMid' : Bool -> Unit -> ℝ)
+          (alpha0' : Unit -> ℝ) (alpha1' : Bool -> Unit -> ℝ),
+        (∀ g, 0 ≤ xRoot' g) -> (∀ d g, 0 ≤ xMid' d g) ->
+        (∀ k, 0 ≤ alpha0' k) -> (∀ d k, 0 ≤ alpha1' d k) ->
+        valueOf pRoot pMid q0 q1 xRoot' xMid' alpha0' alpha1'
+          ≤ wealthOf witnessEconomy pRoot pMid q0 q1 i ->
+        witnessEconomy.U i
+            (witnessEconomy.plan i xRoot' xMid' alpha0' alpha1')
+          ≤ witnessEconomy.U i
+            (witnessEconomy.plan i (xRoot i) (xMid i)
+              (alpha0 i) (alpha1 i))) ∧
+      (∀ g, ∑ i, xRoot i g
+        = (∑ i, witnessEconomy.omegaRoot i g)
+          - ∑ k, reqRoot witnessEconomy.Δ
+              witnessEconomy.stockRoot witnessEconomy.stockMid
+              k g) ∧
+      (∀ d g, ∑ i, xMid i d g
+        = (∑ i, witnessEconomy.omegaMid i d g)
+          - ∑ k, reqMid witnessEconomy.Δ
+              witnessEconomy.stockMid witnessEconomy.stockLeaf
+              k d g) ∧
+      (∀ k, ∑ i, alpha0 i k = 1) ∧
+      (∀ d k, ∑ i, alpha1 i d k = 1) ∧
+      (∀ d g, ∑ i, witnessEconomy.plan i (xRoot i) (xMid i)
+            (alpha0 i) (alpha1 i) (Sum.inr (Sum.inl d)) g
+        = ((∑ i, witnessEconomy.omegaMid i d g)
+            - ∑ k, reqMid witnessEconomy.Δ
+                witnessEconomy.stockMid
+                witnessEconomy.stockLeaf k d g)
+          + ∑ k, witnessEconomy.divMid k d g) ∧
+      (∀ d e g, ∑ i, witnessEconomy.plan i (xRoot i) (xMid i)
+            (alpha0 i) (alpha1 i) (Sum.inr (Sum.inr (d, e))) g
+        = (∑ i, witnessEconomy.endowLeaf i d e g)
+          + ∑ k, witnessEconomy.divLeaf k d e g) ∧
+      z ∈ treeTupleSet jointWitnessTech () ∧
+      (∀ z' : TreeTuple Bool Bool Unit,
+        z' ∈ treeTupleSet jointWitnessTech () ->
+        sectorProfit pRoot pMid (fun _ _ _ => 1) z'
+          ≤ sectorProfit pRoot pMid (fun _ _ _ => 1) z) ∧
+      0 ≤ sectorProfit pRoot pMid (fun _ _ _ => 1) z ∧
+      (∀ g, z.2.2.1 g
+        = reqRoot witnessEconomy.Δ
+            (fun _ => witnessEconomy.stockRoot ())
+            (fun _ => z.1) () g) ∧
+      (∀ d g, z.2.2.2.1 d g
+        = reqMid witnessEconomy.Δ (fun _ => z.1)
+            (fun _ => z.2.1) () d g) ∧
+      ¬ ((∀ d g, z.1 d g = witnessEconomy.stockMid () d g) ∧
+        (∀ d e g, z.2.1 d e g
+          = witnessEconomy.stockLeaf () d e g) ∧
+        (∀ d g, z.2.2.2.2.1 d g
+          = witnessEconomy.divMid () d g) ∧
+        (∀ d e g, z.2.2.2.2.2 d e g
+          = witnessEconomy.divLeaf () d e g)) ∧
+      0 < z.2.2.1 () ∧
+      z.2.2.1 ()
+        ≠ reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+            witnessEconomy.stockMid () () ∧
+      ((∑ d, ∑ g, pMid d g * witnessEconomy.divMid () d g)
+          + (∑ d, ∑ e, ∑ g,
+              (1 : ℝ) * witnessEconomy.divLeaf () d e g)
+          - (∑ g, pRoot g
+              * reqRoot witnessEconomy.Δ
+                  witnessEconomy.stockRoot
+                  witnessEconomy.stockMid () g)
+          - (∑ d, ∑ g, pMid d g
+              * reqMid witnessEconomy.Δ
+                  witnessEconomy.stockMid
+                  witnessEconomy.stockLeaf () d g))
+        < sectorProfit pRoot pMid (fun _ _ _ => 1) z ∧
+      sectorProfit pRoot pMid (fun _ _ _ => 1) z
+        ≠ ((∑ d, ∑ g, pMid d g * witnessEconomy.divMid () d g)
+          + (∑ d, ∑ e, ∑ g,
+              (1 : ℝ) * witnessEconomy.divLeaf () d e g)
+          - (∑ g, pRoot g
+              * reqRoot witnessEconomy.Δ
+                  witnessEconomy.stockRoot
+                  witnessEconomy.stockMid () g)
+          - (∑ d, ∑ g, pMid d g
+              * reqMid witnessEconomy.Δ
+                  witnessEconomy.stockMid
+                  witnessEconomy.stockLeaf () d g)) := by
+  obtain ⟨pRoot, pMid, q0, q1, xRoot, xMid, alpha0, alpha1,
+    hpRoot, hpMid, hq0, hq1, hnorm, hxRoot, hxMid, ha0, ha1,
+    hbudget, hopt, hclearRoot, hclearMid, hclearA0, hclearA1,
+    haggMid, haggLeaf, _hdivMid, _hdivLeaf, _hstockMidLe,
+    _hstockLeafLe, _hreqRootMin, _hreqMidMin, _hclaimNet⟩ :=
+    witnessEconomy.tree_trade_equilibrium_exists
+  obtain ⟨z, hzmem, hzmax, hzprofit, hzreqR, hzreqM⟩ :=
+    sector_best_response jointWitnessTech () pRoot pMid
+      (fun _ _ _ => 1) hpRoot hpMid (fun _ _ _ => zero_le_one)
+  have hnorm' : pRoot () + (pMid false () + pMid true ())
+      + q0 () + (q1 false () + q1 true ()) = 1 := by
+    have h := hnorm
+    simp only [Finset.univ_unique, Finset.sum_singleton,
+      Fintype.sum_bool] at h
+    linarith only [h]
+  have hpRoot_le : pRoot () ≤ 1 := by
+    linarith [hnorm', hpMid false (), hpMid true (), hq0 (),
+      hq1 false (), hq1 true ()]
+  have hcomp_mem : ((fun _ _ => 2), (fun _ _ _ => 3),
+      (fun _ => 1), (fun _ _ => 1), (fun _ _ => 2),
+      (fun _ _ _ => 3)) ∈ treeTupleSet jointWitnessTech () := by
+    rw [mem_treeTupleSet]
+    refine ⟨⟨fun d g => by norm_num, fun d e g => by norm_num,
+      fun g => zero_le_one, fun d g => zero_le_one,
+      fun d g => ⟨by norm_num, le_refl _, by norm_num⟩,
+      fun d e g => ⟨by norm_num, le_refl _, by norm_num⟩,
+      fun d g => by
+        show (2 : ℝ) ≤ 1 + 1
+        norm_num,
+      fun d e g => by
+        show (3 : ℝ) ≤ 2 + 1
+        norm_num⟩,
+      fun g => le_refl 1, fun d g => le_refl 1⟩
+  have hcomp_profit : sectorProfit pRoot pMid (fun _ _ _ => 1)
+        (((fun _ _ => 2), (fun _ _ _ => 3), (fun _ => 1),
+          (fun _ _ => 1), (fun _ _ => 2),
+          (fun _ _ _ => 3)) : TreeTuple Bool Bool Unit)
+      = pMid false () + pMid true () + 12 - pRoot () := by
+    simp only [sectorProfit, Finset.univ_unique,
+      Finset.sum_singleton, Fintype.sum_bool]
+    ring
+  have hprofit_ge : pMid false () + pMid true () + 12 - pRoot ()
+      ≤ sectorProfit pRoot pMid (fun _ _ _ => 1) z := by
+    have h := hzmax _ hcomp_mem
+    rwa [hcomp_profit] at h
+  have hdiv_value : ((∑ d, ∑ g, pMid d g
+        * witnessEconomy.divMid () d g)
+      + (∑ d, ∑ e, ∑ g,
+          (1 : ℝ) * witnessEconomy.divLeaf () d e g)
+      - (∑ g, pRoot g
+          * reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+              witnessEconomy.stockMid () g)
+      - (∑ d, ∑ g, pMid d g
+          * reqMid witnessEconomy.Δ witnessEconomy.stockMid
+              witnessEconomy.stockLeaf () d g))
+      = pMid false () + pMid true () + 4 := by
+    simp only [Finset.univ_unique, Finset.sum_singleton,
+      Fintype.sum_bool, witness_divMid, witness_divLeaf,
+      witness_reqRoot, witness_reqMid, mul_one, mul_zero,
+      add_zero, sub_zero]
+    ring
+  have hdiv_lt : ((∑ d, ∑ g, pMid d g
+        * witnessEconomy.divMid () d g)
+      + (∑ d, ∑ e, ∑ g,
+          (1 : ℝ) * witnessEconomy.divLeaf () d e g)
+      - (∑ g, pRoot g
+          * reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+              witnessEconomy.stockMid () g)
+      - (∑ d, ∑ g, pMid d g
+          * reqMid witnessEconomy.Δ witnessEconomy.stockMid
+              witnessEconomy.stockLeaf () d g))
+      < sectorProfit pRoot pMid (fun _ _ _ => 1) z := by
+    rw [hdiv_value]
+    linarith [hprofit_ge, hpRoot_le]
+  -- Upper bound on maximiser profit in terms of root
+  -- investment, from output at most stock and the stock
+  -- recursion with identity depreciation and unit root stock.
+  have hzfeas := (mem_treeTupleSet.mp hzmem).1
+  obtain ⟨_hsM, _hsL, hiR, hiM, hoM, hoL, hrecM, hrecL⟩ :=
+    hzfeas
+  have hcapM : ∀ d, z.2.2.2.1 d () ≤ 1 :=
+    fun d => (mem_treeTupleSet.mp hzmem).2.2 d ()
+  have houtM : ∀ d, z.2.2.2.2.1 d () ≤ 1 + z.2.2.1 () := by
+    intro d
+    have h1 : z.2.2.2.2.1 d () ≤ z.1 d () := (hoM d ()).2.1
+    have h2 : z.1 d () ≤ 1 + z.2.2.1 () := hrecM d ()
+    linarith
+  have houtL : ∀ d e, z.2.2.2.2.2 d e ()
+      ≤ 2 + z.2.2.1 () := by
+    intro d e
+    have h1 : z.2.2.2.2.2 d e () ≤ z.2.1 d e () :=
+      (hoL d e ()).2.1
+    have h2 : z.2.1 d e () ≤ z.1 d () + z.2.2.2.1 d () :=
+      hrecL d e ()
+    have h3 : z.1 d () ≤ 1 + z.2.2.1 () := hrecM d ()
+    have h4 := hcapM d
+    linarith
+  have hprofit_le : sectorProfit pRoot pMid (fun _ _ _ => 1) z
+      ≤ pMid false () + pMid true () + 8
+        + z.2.2.1 () * (pMid false () + pMid true () + 4) := by
+    have hexp : sectorProfit pRoot pMid (fun _ _ _ => 1) z
+        = pMid false () * z.2.2.2.2.1 false ()
+          + pMid true () * z.2.2.2.2.1 true ()
+          + (z.2.2.2.2.2 false false ()
+            + z.2.2.2.2.2 false true ()
+            + z.2.2.2.2.2 true false ()
+            + z.2.2.2.2.2 true true ())
+          - pRoot () * z.2.2.1 ()
+          - (pMid false () * z.2.2.2.1 false ()
+            + pMid true () * z.2.2.2.1 true ()) := by
+      simp only [sectorProfit, Finset.univ_unique,
+        Finset.sum_singleton, Fintype.sum_bool, one_mul]
+      ring
+    have hmF : pMid false () * z.2.2.2.2.1 false ()
+        ≤ pMid false () * (1 + z.2.2.1 ()) :=
+      mul_le_mul_of_nonneg_left (houtM false) (hpMid false ()).le
+    have hmT : pMid true () * z.2.2.2.2.1 true ()
+        ≤ pMid true () * (1 + z.2.2.1 ()) :=
+      mul_le_mul_of_nonneg_left (houtM true) (hpMid true ()).le
+    have hroot_nonneg : 0 ≤ pRoot () * z.2.2.1 () :=
+      mul_nonneg (hpRoot ()).le (hiR ())
+    have hmid_nonneg : 0 ≤ pMid false () * z.2.2.2.1 false ()
+        + pMid true () * z.2.2.2.1 true () :=
+      add_nonneg
+        (mul_nonneg (hpMid false ()).le (hiM false ()))
+        (mul_nonneg (hpMid true ()).le (hiM true ()))
+    rw [hexp]
+    nlinarith [hmF, hmT, houtL false false, houtL false true,
+      houtL true false, houtL true true, hroot_nonneg,
+      hmid_nonneg]
+  have hinv_pos : 0 < z.2.2.1 () := by
+    by_contra h
+    have hinv_eq : z.2.2.1 () = 0 :=
+      le_antisymm (le_of_not_gt h) (hiR ())
+    rw [hinv_eq] at hprofit_le
+    simp only [zero_mul, add_zero] at hprofit_le
+    linarith [hprofit_ge, hprofit_le, hpRoot_le]
+  have hmatch_fail : ¬ ((∀ d g, z.1 d g
+        = witnessEconomy.stockMid () d g) ∧
+      (∀ d e g, z.2.1 d e g
+        = witnessEconomy.stockLeaf () d e g) ∧
+      (∀ d g, z.2.2.2.2.1 d g
+        = witnessEconomy.divMid () d g) ∧
+      (∀ d e g, z.2.2.2.2.2 d e g
+        = witnessEconomy.divLeaf () d e g)) := by
+    rintro ⟨hmatchMid, -, -, -⟩
+    have hstock1 : ∀ d, z.1 d () = 1 := fun d => hmatchMid d ()
+    have hreq_zero : reqRoot witnessEconomy.Δ
+          (fun _ => witnessEconomy.stockRoot ())
+          (fun _ => z.1) () () = 0 := by
+      simp [reqRoot, witnessEconomy, hstock1]
+    have hinv_eq : z.2.2.1 () = 0 := by
+      rw [hzreqR ()]
+      exact hreq_zero
+    linarith [hinv_pos, hinv_eq]
+  refine ⟨pRoot, pMid, q0, q1, xRoot, xMid, alpha0, alpha1, z,
+    rfl, rfl, fun _ _ _ => zero_le_one, hpRoot, hpMid, hq0,
+    hq1, hnorm, hxRoot, hxMid, ha0, ha1, hbudget, hopt,
+    hclearRoot, hclearMid, hclearA0, hclearA1, haggMid,
+    haggLeaf, hzmem, hzmax, hzprofit, hzreqR, hzreqM,
+    hmatch_fail, hinv_pos, ?_, hdiv_lt, ne_of_gt hdiv_lt⟩
+  rw [witness_reqRoot]
+  exact ne_of_gt hinv_pos
+
+/-- Sector best response correspondence at supplied leaf
+prices: profit maximising capped feasible tuples as a
+function of root and intermediate prices, defined by
+composing `MaximumTheorem.argmax` by name over the constant
+constraint set `treeTupleSet S k`. Leaf prices are a fixed
+parameter here, not derived; deriving them is OPEN. -/
+def sectorBestResponseSet (S : SectorTech K D L G) (k : K)
+    (pLeaf : D -> L -> G -> ℝ)
+    (prices : (G -> ℝ) × (D -> G -> ℝ)) :
+    Set (TreeTuple D L G) :=
+  MaximumTheorem.argmax
+    (fun pr : ((G -> ℝ) × (D -> G -> ℝ))
+        × TreeTuple D L G =>
+      sectorProfit pr.1.1 pr.1.2 pLeaf pr.2)
+    (fun _ => treeTupleSet S k) prices
+
+theorem mem_sectorBestResponseSet (S : SectorTech K D L G)
+    (k : K) (pLeaf : D -> L -> G -> ℝ)
+    (prices : (G -> ℝ) × (D -> G -> ℝ))
+    (z : TreeTuple D L G) :
+    z ∈ sectorBestResponseSet S k pLeaf prices ↔
+      z ∈ treeTupleSet S k ∧
+      ∀ z' : TreeTuple D L G, z' ∈ treeTupleSet S k ->
+        sectorProfit prices.1 prices.2 pLeaf z'
+          ≤ sectorProfit prices.1 prices.2 pLeaf z :=
+  Iff.rfl
+
+/-- Sector profit is jointly continuous in root prices,
+intermediate prices and the sector tuple, at fixed supplied
+leaf prices. This is the joint continuity the closed graph
+of the sector correspondence needs; continuity in the tuple
+alone at fixed prices is `sectorProfit_continuous`. -/
+theorem sectorProfit_continuous_pair
+    (pLeaf : D -> L -> G -> ℝ) :
+    Continuous
+      (fun pr : ((G -> ℝ) × (D -> G -> ℝ))
+          × TreeTuple D L G =>
+        sectorProfit pr.1.1 pr.1.2 pLeaf pr.2) := by
+  have hpR : ∀ g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ))
+          × TreeTuple D L G => pr.1.1 g :=
+    fun g => (continuous_apply g).comp
+      (continuous_fst.comp continuous_fst)
+  have hpM : ∀ d g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ))
+          × TreeTuple D L G => pr.1.2 d g :=
+    fun d g => ((continuous_apply g).comp
+      (continuous_apply d)).comp
+        (continuous_snd.comp continuous_fst)
+  have hcR : ∀ g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ))
+          × TreeTuple D L G => pr.2.2.2.1 g :=
+    fun g => (continuous_apply g).comp
+      (continuous_fst.comp
+        (continuous_snd.comp
+          (continuous_snd.comp continuous_snd)))
+  have hcM : ∀ d g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ))
+          × TreeTuple D L G => pr.2.2.2.2.1 d g :=
+    fun d g => ((continuous_apply g).comp
+      (continuous_apply d)).comp
+        (continuous_fst.comp
+          (continuous_snd.comp
+            (continuous_snd.comp
+              (continuous_snd.comp continuous_snd))))
+  have hcOM : ∀ d g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ))
+          × TreeTuple D L G => pr.2.2.2.2.2.1 d g :=
+    fun d g => ((continuous_apply g).comp
+      (continuous_apply d)).comp
+        (continuous_fst.comp
+          (continuous_snd.comp
+            (continuous_snd.comp
+              (continuous_snd.comp
+                (continuous_snd.comp continuous_snd)))))
+  have hcOL : ∀ d e g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ))
+          × TreeTuple D L G => pr.2.2.2.2.2.2 d e g :=
+    fun d e g => ((continuous_apply g).comp
+      ((continuous_apply e).comp
+        (continuous_apply d))).comp
+          (continuous_snd.comp
+            (continuous_snd.comp
+              (continuous_snd.comp
+                (continuous_snd.comp
+                  (continuous_snd.comp continuous_snd)))))
+  unfold sectorProfit
+  refine Continuous.sub (Continuous.sub
+    (Continuous.add ?_ ?_) ?_) ?_
+  · exact continuous_finsetSum _ fun d _ =>
+      continuous_finsetSum _ fun g _ =>
+        (hpM d g).mul (hcOM d g)
+  · exact continuous_finsetSum _ fun d _ =>
+      continuous_finsetSum _ fun e _ =>
+        continuous_finsetSum _ fun g _ =>
+          continuous_const.mul (hcOL d e g)
+  · exact continuous_finsetSum _ fun g _ =>
+      (hpR g).mul (hcR g)
+  · exact continuous_finsetSum _ fun d _ =>
+      continuous_finsetSum _ fun g _ =>
+        (hpM d g).mul (hcM d g)
+
+/-- Sector profit is linear in the tuple: mixing tuples mixes
+profit with the same weights. No price sign is needed. -/
+theorem sectorProfit_mix (pRoot : G -> ℝ)
+    (pMid : D -> G -> ℝ) (pLeaf : D -> L -> G -> ℝ)
+    (z w : TreeTuple D L G) (a b : ℝ) :
+    sectorProfit pRoot pMid pLeaf (a • z + b • w)
+      = a * sectorProfit pRoot pMid pLeaf z
+        + b * sectorProfit pRoot pMid pLeaf w := by
+  have hsum1 : ∀ {ι : Type*} [Fintype ι] (p u v : ι -> ℝ),
+      (∑ i, p i * (a * u i + b * v i))
+        = a * (∑ i, p i * u i) + b * (∑ i, p i * v i) := by
+    intro ι _ p u v
+    rw [Finset.mul_sum, Finset.mul_sum,
+      ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have hsum2 : ∀ {ι κ : Type*} [Fintype ι] [Fintype κ]
+      (p : ι -> κ -> ℝ) (u v : ι -> κ -> ℝ),
+      (∑ d, ∑ g, p d g * (a * u d g + b * v d g))
+        = a * (∑ d, ∑ g, p d g * u d g)
+          + b * (∑ d, ∑ g, p d g * v d g) := by
+    intro ι κ _ _ p u v
+    calc (∑ d, ∑ g, p d g * (a * u d g + b * v d g))
+        = ∑ d, (a * (∑ g, p d g * u d g)
+            + b * (∑ g, p d g * v d g)) :=
+          Finset.sum_congr rfl fun d _ =>
+            hsum1 (p d) (u d) (v d)
+      _ = a * (∑ d, ∑ g, p d g * u d g)
+            + b * (∑ d, ∑ g, p d g * v d g) := by
+          rw [Finset.sum_add_distrib, ← Finset.mul_sum,
+            ← Finset.mul_sum]
+  have hsum3 : ∀ (p : D -> L -> G -> ℝ)
+      (u v : D -> L -> G -> ℝ),
+      (∑ d, ∑ e, ∑ g, p d e g * (a * u d e g + b * v d e g))
+        = a * (∑ d, ∑ e, ∑ g, p d e g * u d e g)
+          + b * (∑ d, ∑ e, ∑ g, p d e g * v d e g) := by
+    intro p u v
+    calc (∑ d, ∑ e, ∑ g, p d e g * (a * u d e g + b * v d e g))
+        = ∑ d, (a * (∑ e, ∑ g, p d e g * u d e g)
+            + b * (∑ e, ∑ g, p d e g * v d e g)) :=
+          Finset.sum_congr rfl fun d _ =>
+            hsum2 (p d) (u d) (v d)
+      _ = a * (∑ d, ∑ e, ∑ g, p d e g * u d e g)
+            + b * (∑ d, ∑ e, ∑ g, p d e g * v d e g) := by
+          rw [Finset.sum_add_distrib, ← Finset.mul_sum,
+            ← Finset.mul_sum]
+  unfold sectorProfit
+  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+    Prod.smul_snd, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  rw [hsum2, hsum3, hsum1, hsum2]
+  ring
+
+theorem sectorBestResponseSet_nonempty
+    (S : SectorTech K D L G) (k : K)
+    (pLeaf : D -> L -> G -> ℝ)
+    (prices : (G -> ℝ) × (D -> G -> ℝ)) :
+    (sectorBestResponseSet S k pLeaf prices).Nonempty :=
+  MaximumTheorem.argmax_nonempty _ _ prices
+    (treeTupleSet_compact S k) (treeTupleSet_nonempty S k)
+    (sectorProfit_continuous prices.1 prices.2 pLeaf)
+
+theorem sectorBestResponseSet_convex
+    (S : SectorTech K D L G) (k : K)
+    (pLeaf : D -> L -> G -> ℝ)
+    (prices : (G -> ℝ) × (D -> G -> ℝ)) :
+    Convex ℝ (sectorBestResponseSet S k pLeaf prices) := by
+  intro z hz w hw a b ha hb hab
+  rw [mem_sectorBestResponseSet] at hz hw ⊢
+  refine ⟨treeTupleSet_convex S k hz.1 hw.1 ha hb hab,
+    fun z' hz' => ?_⟩
+  rw [sectorProfit_mix]
+  have h1 := mul_le_mul_of_nonneg_left (hz.2 z' hz') ha
+  have h2 := mul_le_mul_of_nonneg_left (hw.2 z' hz') hb
+  have h3 : a * sectorProfit prices.1 prices.2 pLeaf z'
+      + b * sectorProfit prices.1 prices.2 pLeaf z'
+      = sectorProfit prices.1 prices.2 pLeaf z' := by
+    rw [← add_mul, hab, one_mul]
+  linarith
+
+/-- Closed graph of the sector best response correspondence
+jointly in root prices, intermediate prices and tuples, at
+fixed supplied leaf prices, composing
+`MaximumTheorem.argmax_closedGraph` by name. The constraint
+set does not depend on prices, so lower hemicontinuity is
+the constant sequence. No price positivity or normalisation
+is needed for this regularity statement, and none is
+claimed: at zero or negative prices the argmax set is still
+nonempty, convex, compact and closed graph, but investment
+need not equal the required minima there. -/
+theorem sectorBestResponseSet_closedGraph
+    (S : SectorTech K D L G) (k : K)
+    (pLeaf : D -> L -> G -> ℝ) :
+    IsClosed {pr : ((G -> ℝ) × (D -> G -> ℝ))
+        × TreeTuple D L G |
+      pr.2 ∈ sectorBestResponseSet S k pLeaf pr.1} :=
+  MaximumTheorem.argmax_closedGraph _
+    (sectorProfit_continuous_pair pLeaf) _
+    ((treeTupleSet_closed S k).preimage continuous_snd)
+    (fun _ y hy _ _ =>
+      ⟨fun _ => y, fun _ => hy, tendsto_const_nhds⟩)
+
+theorem sectorBestResponseSet_compact
+    (S : SectorTech K D L G) (k : K)
+    (pLeaf : D -> L -> G -> ℝ)
+    (prices : (G -> ℝ) × (D -> G -> ℝ)) :
+    IsCompact (sectorBestResponseSet S k pLeaf prices) := by
+  have hclosed : IsClosed
+      (sectorBestResponseSet S k pLeaf prices) := by
+    have h := (sectorBestResponseSet_closedGraph S k pLeaf).preimage
+      (continuous_const.prodMk continuous_id :
+        Continuous fun z : TreeTuple D L G => (prices, z))
+    exact h
+  exact (treeTupleSet_compact S k).of_isClosed_subset hclosed
+    (fun z hz => ((mem_sectorBestResponseSet S k pLeaf prices
+      z).mp hz).1)
+
+/-- Witness for the sector correspondence, composing
+`sectorWitness_best_response` by name: at unit prices the
+sector witness best response tuple, with profit `7`, lies in
+the correspondence value, which is nonempty, convex and
+compact there. -/
+theorem sectorBestResponseSet_witness :
+    ∃ z : TreeTuple Bool Bool Unit,
+      z ∈ sectorBestResponseSet sectorWitnessTech ()
+          (fun _ _ _ => 1) ((fun _ => 1), (fun _ _ => 1)) ∧
+      sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) z = 7 ∧
+      Convex ℝ (sectorBestResponseSet sectorWitnessTech ()
+        (fun _ _ _ => 1) ((fun _ => 1), (fun _ _ => 1))) ∧
+      IsCompact (sectorBestResponseSet sectorWitnessTech ()
+        (fun _ _ _ => 1) ((fun _ => 1), (fun _ _ => 1))) := by
+  obtain ⟨z, hz, hprofit, -, -, -, -, -⟩ :=
+    sectorWitness_best_response
+  obtain ⟨z', hz'mem, hz'max, -, -, -⟩ :=
+    sector_best_response sectorWitnessTech () (fun _ => 1)
+      (fun _ _ => 1) (fun _ _ _ => 1) (fun _ => one_pos)
+      (fun _ _ => one_pos) (fun _ _ _ => zero_le_one)
+  have hz'mem' : z' ∈ sectorBestResponseSet sectorWitnessTech ()
+        (fun _ _ _ => 1) ((fun _ => 1), (fun _ _ => 1)) :=
+    (mem_sectorBestResponseSet sectorWitnessTech ()
+      (fun _ _ _ => 1) ((fun _ => 1), (fun _ _ => 1)) z').mpr
+      ⟨hz'mem, hz'max⟩
+  have hprofit' : sectorProfit (fun _ => 1) (fun _ _ => 1)
+        (fun _ _ _ => 1) z' = 7 :=
+    le_antisymm ((sectorWitness_profit_le hz'mem).2)
+      (by
+        have h := hz'max z hz
+        rwa [hprofit] at h)
+  exact ⟨z', hz'mem', hprofit',
+    sectorBestResponseSet_convex sectorWitnessTech ()
+      (fun _ _ _ => 1) ((fun _ => 1), (fun _ _ => 1)),
+    sectorBestResponseSet_compact sectorWitnessTech ()
+      (fun _ _ _ => 1) ((fun _ => 1), (fun _ _ => 1))⟩
+
+/-- Consumption plan with dividend bundles as parameters
+instead of the definitional dividends of `E`: the root strip
+holdings in the extended bundle `z` multiply the parameter
+intermediate dividend bundle and the contingent strip
+holdings multiply the parameter leaf dividend bundle. This
+is the bilinear term of the full joint fixed point, here as
+a parameter of household demand. Leaf endowment is still
+unpriced and carries no budget charge. -/
+def planWithDividends (E : TreeEconomy I K D L G) (i : I)
+    (divMidParam : K -> D -> G -> ℝ)
+    (divLeafParam : K -> D -> L -> G -> ℝ)
+    (z : Commodity G D K -> ℝ) : Node D L -> G -> ℝ :=
+  fun n g => match n with
+    | Sum.inl _ => z (Sum.inl g)
+    | Sum.inr (Sum.inl d) =>
+        z (Sum.inr (Sum.inl (d, g)))
+          + ∑ k, z (Sum.inr (Sum.inr (Sum.inl k)))
+              * divMidParam k d g
+    | Sum.inr (Sum.inr (d, e)) =>
+        E.endowLeaf i d e g
+          + ∑ k, z (Sum.inr (Sum.inr (Sum.inr (d, k))))
+              * divLeafParam k d e g
+
+theorem planWithDividends_affine (E : TreeEconomy I K D L G)
+    (i : I) (divMidParam : K -> D -> G -> ℝ)
+    (divLeafParam : K -> D -> L -> G -> ℝ)
+    (z w : Commodity G D K -> ℝ) (a b : ℝ) (hab : a + b = 1) :
+    planWithDividends E i divMidParam divLeafParam
+        (a • z + b • w)
+      = a • planWithDividends E i divMidParam divLeafParam z
+        + b • planWithDividends E i divMidParam divLeafParam w := by
+  have hsum : ∀ (u v div : K -> ℝ),
+      (∑ k, (a * u k + b * v k) * div k)
+        = a * (∑ k, u k * div k) + b * (∑ k, v k * div k) := by
+    intro u v div
+    rw [Finset.mul_sum, Finset.mul_sum,
+      ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun k _ => by ring
+  funext n g
+  cases n with
+  | inl _ =>
+      simp [planWithDividends, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+  | inr n =>
+      cases n with
+      | inl d =>
+          simp only [planWithDividends, Pi.add_apply,
+            Pi.smul_apply, smul_eq_mul]
+          rw [hsum (fun k => z (Sum.inr (Sum.inr (Sum.inl k))))
+            (fun k => w (Sum.inr (Sum.inr (Sum.inl k))))
+            (fun k => divMidParam k d g)]
+          ring
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          simp only [planWithDividends, Pi.add_apply,
+            Pi.smul_apply, smul_eq_mul]
+          rw [hsum
+            (fun k => z (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+            (fun k => w (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+            (fun k => divLeafParam k d e g)]
+          have he : a * E.endowLeaf i d e g
+              + b * E.endowLeaf i d e g
+              = E.endowLeaf i d e g := by
+            rw [← add_mul, hab, one_mul]
+          linarith [he]
+
+theorem utilityWithDividends_concave
+    (E : TreeEconomy I K D L G) (i : I)
+    (divMidParam : K -> D -> G -> ℝ)
+    (divLeafParam : K -> D -> L -> G -> ℝ) :
+    ConcaveOn ℝ Set.univ
+      (fun z : Commodity G D K -> ℝ =>
+        E.U i (planWithDividends E i divMidParam
+          divLeafParam z)) := by
+  refine ⟨convex_univ, ?_⟩
+  intro z _ w _ a b ha hb hab
+  have h := (E.U_concave i).2
+    (x := planWithDividends E i divMidParam divLeafParam z)
+    (y := planWithDividends E i divMidParam divLeafParam w)
+    (Set.mem_univ _) (Set.mem_univ _) ha hb hab
+  rw [← planWithDividends_affine E i divMidParam divLeafParam
+    z w a b hab] at h
+  exact h
+
+/-- Household budget set in the extended commodity space at
+parameter prices and parameter wealth, inside the box
+`[0, M]`. Wealth is a parameter here: in the full joint
+economy it must be derived from endowments, initial
+holdings and investment charged once to initial owners, and
+that derivation is OPEN. -/
+def budgetWithDividends (M : ℝ)
+    (price : Commodity G D K -> ℝ) (wealth : ℝ) :
+    Set (Commodity G D K -> ℝ) :=
+  {z | (∀ s, 0 ≤ z s ∧ z s ≤ M)
+    ∧ MaximumTheorem.val price z ≤ wealth}
+
+theorem budgetWithDividends_convex (M : ℝ)
+    (price : Commodity G D K -> ℝ) (wealth : ℝ) :
+    Convex ℝ (budgetWithDividends M price wealth) := by
+  intro z hz w hw a b ha hb hab
+  refine ⟨fun s => ⟨?_, ?_⟩, ?_⟩
+  · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    exact add_nonneg (mul_nonneg ha (hz.1 s).1)
+      (mul_nonneg hb (hw.1 s).1)
+  · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    have h1 := mul_le_mul_of_nonneg_left (hz.1 s).2 ha
+    have h2 := mul_le_mul_of_nonneg_left (hw.1 s).2 hb
+    have h3 : a * M + b * M = M := by
+      rw [← add_mul, hab, one_mul]
+    linarith
+  · rw [MaximumTheorem.val_lin]
+    have h1 := mul_le_mul_of_nonneg_left hz.2 ha
+    have h2 := mul_le_mul_of_nonneg_left hw.2 hb
+    have h3 : a * wealth + b * wealth = wealth := by
+      rw [← add_mul, hab, one_mul]
+    linarith
+
+theorem budgetWithDividends_compact (M : ℝ)
+    (price : Commodity G D K -> ℝ) (wealth : ℝ) :
+    IsCompact (budgetWithDividends M price wealth) := by
+  have hclosed : IsClosed (budgetWithDividends M price wealth) := by
+    show IsClosed ({z : Commodity G D K -> ℝ |
+          ∀ s, 0 ≤ z s ∧ z s ≤ M}
+        ∩ {z : Commodity G D K -> ℝ |
+          MaximumTheorem.val price z ≤ wealth})
+    refine IsClosed.inter ?_
+      (isClosed_le (MaximumTheorem.val_continuous_right price)
+        continuous_const)
+    simp only [Set.ofPred_forall, Set.ofPred_and]
+    exact isClosed_iInter fun s =>
+      (isClosed_le continuous_const (continuous_apply s)).inter
+        (isClosed_le (continuous_apply s) continuous_const)
+  have hsub : budgetWithDividends M price wealth
+      ⊆ Set.pi Set.univ (fun _ : Commodity G D K =>
+          Set.Icc (0 : ℝ) M) :=
+    fun z hz s _ => hz.1 s
+  exact (isCompact_univ_pi fun _ =>
+    isCompact_Icc).of_isClosed_subset hclosed hsub
+
+theorem budgetWithDividends_nonempty (M wealth : ℝ)
+    (hM : 0 ≤ M) (hwealth : 0 ≤ wealth)
+    (price : Commodity G D K -> ℝ) :
+    (budgetWithDividends M price wealth).Nonempty := by
+  refine ⟨0, fun s => ⟨le_refl 0, ?_⟩, ?_⟩
+  · show (0 : Commodity G D K -> ℝ) s ≤ M
+    simp only [Pi.zero_apply]
+    exact hM
+  · simp only [MaximumTheorem.val, Pi.zero_apply, mul_zero,
+      Finset.sum_const_zero]
+    exact hwealth
+
+/-- Household demand parametric in prices, dividend bundles
+and wealth, composing `MaximumTheorem.argmax` by name.
+Wealth is restricted to be strictly positive in the
+parameter subtype: that positivity is what the lower
+hemicontinuity scaling argument uses, and
+`budgetWithDividends_NEGATIVE` shows the budget can be
+empty without it. The box bound `M` is a parameter: that it
+does not bind at a joint fixed point is OPEN. -/
+def demandWithDividends (E : TreeEconomy I K D L G) (i : I)
+    (M : ℝ)
+    (pr : {q : (Commodity G D K -> ℝ) × (K -> D -> G -> ℝ)
+        × (K -> D -> L -> G -> ℝ) × ℝ // 0 < q.2.2.2}) :
+    Set (Commodity G D K -> ℝ) :=
+  MaximumTheorem.argmax
+    (fun q : {q : (Commodity G D K -> ℝ) × (K -> D -> G -> ℝ)
+          × (K -> D -> L -> G -> ℝ) × ℝ // 0 < q.2.2.2}
+        × (Commodity G D K -> ℝ) =>
+      E.U i (planWithDividends E i q.1.1.2.1 q.1.1.2.2.1 q.2))
+    (fun q => budgetWithDividends M q.1.1 q.1.2.2.2) pr
+
+theorem mem_demandWithDividends (E : TreeEconomy I K D L G)
+    (i : I) (M : ℝ)
+    (pr : {q : (Commodity G D K -> ℝ) × (K -> D -> G -> ℝ)
+        × (K -> D -> L -> G -> ℝ) × ℝ // 0 < q.2.2.2})
+    (z : Commodity G D K -> ℝ) :
+    z ∈ demandWithDividends E i M pr ↔
+      z ∈ budgetWithDividends M pr.1.1 pr.1.2.2.2 ∧
+      ∀ z' : Commodity G D K -> ℝ,
+        z' ∈ budgetWithDividends M pr.1.1 pr.1.2.2.2 ->
+        E.U i (planWithDividends E i pr.1.2.1 pr.1.2.2.1 z')
+          ≤ E.U i (planWithDividends E i pr.1.2.1 pr.1.2.2.1
+              z) :=
+  Iff.rfl
+
+/-- The demand objective is jointly continuous in prices,
+dividend bundles, wealth and the chosen bundle. The
+dividend bundle coordinates enter through the bilinear
+terms holdings times dividend bundle in
+`planWithDividends`; this joint continuity is the part the
+black box household equilibrium theorem does not supply. -/
+theorem demandObjective_continuous (E : TreeEconomy I K D L G)
+    (i : I) :
+    Continuous
+      (fun q : {q : (Commodity G D K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (Commodity G D K -> ℝ) =>
+        E.U i (planWithDividends E i q.1.1.2.1 q.1.1.2.2.1
+          q.2)) := by
+  have hchoice : ∀ s : Commodity G D K, Continuous
+      (fun q : {q : (Commodity G D K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (Commodity G D K -> ℝ) => q.2 s) :=
+    fun s => (continuous_apply s).comp continuous_snd
+  have hdivMid : ∀ k d g, Continuous
+      (fun q : {q : (Commodity G D K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (Commodity G D K -> ℝ) => q.1.1.2.1 k d g) :=
+    fun k d g => ((continuous_apply g).comp
+      ((continuous_apply d).comp (continuous_apply k))).comp
+        (continuous_fst.comp
+          (continuous_snd.comp
+            (continuous_subtype_val.comp continuous_fst)))
+  have hdivLeaf : ∀ k d e g, Continuous
+      (fun q : {q : (Commodity G D K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (Commodity G D K -> ℝ) => q.1.1.2.2.1 k d e g) :=
+    fun k d e g => ((continuous_apply g).comp
+      ((continuous_apply e).comp
+        ((continuous_apply d).comp
+          (continuous_apply k)))).comp
+        (continuous_fst.comp
+          (continuous_snd.comp
+            (continuous_snd.comp
+              (continuous_subtype_val.comp continuous_fst))))
+  apply (E.U_cont i).comp
+  apply continuous_pi
+  intro n
+  apply continuous_pi
+  intro g
+  cases n with
+  | inl _ =>
+      show Continuous
+        (fun q : {q : (Commodity G D K -> ℝ)
+              × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+              × ℝ // 0 < q.2.2.2}
+            × (Commodity G D K -> ℝ) =>
+          q.2 (Sum.inl g))
+      exact hchoice (Sum.inl g)
+  | inr n =>
+      cases n with
+      | inl d =>
+          show Continuous
+            (fun q : {q : (Commodity G D K -> ℝ)
+                  × (K -> D -> G -> ℝ)
+                  × (K -> D -> L -> G -> ℝ) × ℝ
+                  // 0 < q.2.2.2}
+                × (Commodity G D K -> ℝ) =>
+              q.2 (Sum.inr (Sum.inl (d, g)))
+                + ∑ k, q.2 (Sum.inr (Sum.inr (Sum.inl k)))
+                    * q.1.1.2.1 k d g)
+          exact (hchoice (Sum.inr (Sum.inl (d, g)))).add
+            (continuous_finsetSum _ fun k _ =>
+              (hchoice (Sum.inr (Sum.inr (Sum.inl k)))).mul
+                (hdivMid k d g))
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          show Continuous
+            (fun q : {q : (Commodity G D K -> ℝ)
+                  × (K -> D -> G -> ℝ)
+                  × (K -> D -> L -> G -> ℝ) × ℝ
+                  // 0 < q.2.2.2}
+                × (Commodity G D K -> ℝ) =>
+              E.endowLeaf i d e g
+                + ∑ k, q.2 (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                    * q.1.1.2.2.1 k d e g)
+          exact continuous_const.add
+            (continuous_finsetSum _ fun k _ =>
+              (hchoice (Sum.inr (Sum.inr (Sum.inr (d, k))))).mul
+                (hdivLeaf k d e g))
+
+theorem budgetWithDividends_closedGraph (M : ℝ) :
+    IsClosed {q : {q : (Commodity G D K -> ℝ)
+          × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+          × ℝ // 0 < q.2.2.2}
+        × (Commodity G D K -> ℝ) |
+      q.2 ∈ budgetWithDividends M q.1.1.1 q.1.1.2.2.2} := by
+  have hprice : Continuous
+      (fun q : {q : (Commodity G D K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (Commodity G D K -> ℝ) => q.1.1.1) :=
+    continuous_fst.comp
+      (continuous_subtype_val.comp continuous_fst)
+  have hwealth : Continuous
+      (fun q : {q : (Commodity G D K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (Commodity G D K -> ℝ) => q.1.1.2.2.2) :=
+    continuous_snd.comp
+      (continuous_snd.comp
+        (continuous_snd.comp
+          (continuous_subtype_val.comp continuous_fst)))
+  have hval : Continuous
+      (fun q : {q : (Commodity G D K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (Commodity G D K -> ℝ) =>
+        MaximumTheorem.val q.1.1.1 q.2) :=
+    MaximumTheorem.val_continuous_pair.comp
+      (hprice.prodMk continuous_snd)
+  show IsClosed ({q : {q : (Commodity G D K -> ℝ)
+          × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+          × ℝ // 0 < q.2.2.2}
+        × (Commodity G D K -> ℝ) |
+        ∀ s, 0 ≤ q.2 s ∧ q.2 s ≤ M}
+      ∩ {q : {q : (Commodity G D K -> ℝ)
+          × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+          × ℝ // 0 < q.2.2.2}
+        × (Commodity G D K -> ℝ) |
+        MaximumTheorem.val q.1.1.1 q.2 ≤ q.1.1.2.2.2})
+  refine IsClosed.inter ?_ (isClosed_le hval hwealth)
+  simp only [Set.ofPred_forall, Set.ofPred_and]
+  exact isClosed_iInter fun s =>
+    (isClosed_le continuous_const
+      ((continuous_apply s).comp continuous_snd)).inter
+        (isClosed_le ((continuous_apply s).comp continuous_snd)
+          continuous_const)
+
+/-- Lower hemicontinuity of the parameter budget
+correspondence, by the scaling argument: a budget bundle at
+the limit parameter scaled by wealth over the maximum of
+its value and wealth is a budget bundle at each nearby
+parameter and converges back, using strictly positive
+wealth at the limit. Dividend bundles do not enter the
+budget, so only prices and wealth move here; dividend
+bundles move the objective, handled by
+`demandObjective_continuous`. -/
+theorem budgetWithDividends_lhc (M : ℝ)
+    (p : {q : (Commodity G D K -> ℝ) × (K -> D -> G -> ℝ)
+        × (K -> D -> L -> G -> ℝ) × ℝ // 0 < q.2.2.2})
+    (y : Commodity G D K -> ℝ)
+    (hy : y ∈ budgetWithDividends M p.1.1 p.1.2.2.2)
+    (qseq : ℕ -> {q : (Commodity G D K -> ℝ)
+        × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+        × ℝ // 0 < q.2.2.2})
+    (hq : Filter.Tendsto qseq Filter.atTop (nhds p)) :
+    ∃ w : ℕ -> Commodity G D K -> ℝ,
+      (∀ n, w n ∈ budgetWithDividends M (qseq n).1.1
+        (qseq n).1.2.2.2) ∧
+      Filter.Tendsto w Filter.atTop (nhds y) := by
+  have hscale_nonneg : ∀ n, 0 ≤ (qseq n).1.2.2.2
+      / max (MaximumTheorem.val (qseq n).1.1 y)
+          (qseq n).1.2.2.2 :=
+    fun n => div_nonneg (qseq n).2.le
+      (lt_max_of_lt_right (qseq n).2).le
+  have hscale_le_one : ∀ n, (qseq n).1.2.2.2
+        / max (MaximumTheorem.val (qseq n).1.1 y)
+            (qseq n).1.2.2.2 ≤ 1 :=
+    fun n => (div_le_one
+      (lt_max_of_lt_right (qseq n).2)).2 (le_max_right _ _)
+  refine ⟨fun n s => ((qseq n).1.2.2.2
+        / max (MaximumTheorem.val (qseq n).1.1 y)
+            (qseq n).1.2.2.2) * y s, fun n => ⟨fun s => ⟨?_, ?_⟩,
+      ?_⟩, ?_⟩
+  · exact mul_nonneg (hscale_nonneg n) (hy.1 s).1
+  · exact le_trans
+      (mul_le_mul_of_nonneg_right (hscale_le_one n) (hy.1 s).1)
+      (hy.1 s).2
+  · have hval_eq : MaximumTheorem.val (qseq n).1.1
+          (fun s => ((qseq n).1.2.2.2
+            / max (MaximumTheorem.val (qseq n).1.1 y)
+                (qseq n).1.2.2.2) * y s)
+        = ((qseq n).1.2.2.2
+            / max (MaximumTheorem.val (qseq n).1.1 y)
+                (qseq n).1.2.2.2)
+          * MaximumTheorem.val (qseq n).1.1 y := by
+      unfold MaximumTheorem.val
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun s _ => by ring
+    rw [hval_eq]
+    have h1 : ((qseq n).1.2.2.2
+          / max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2)
+        * MaximumTheorem.val (qseq n).1.1 y
+        ≤ ((qseq n).1.2.2.2
+          / max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2)
+          * max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2 :=
+      mul_le_mul_of_nonneg_left (le_max_left _ _)
+        (hscale_nonneg n)
+    have h2 : ((qseq n).1.2.2.2
+          / max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2)
+        * max (MaximumTheorem.val (qseq n).1.1 y)
+            (qseq n).1.2.2.2
+        = (qseq n).1.2.2.2 :=
+      div_mul_cancel₀ _
+        (lt_max_of_lt_right (qseq n).2).ne'
+    linarith
+  · have hwealth_tendsto : Filter.Tendsto
+        (fun n => (qseq n).1.2.2.2) Filter.atTop
+        (nhds p.1.2.2.2) :=
+      ((continuous_snd.comp
+        (continuous_snd.comp
+          (continuous_snd.comp
+            continuous_subtype_val))).tendsto p).comp hq
+    have hprice_tendsto : Filter.Tendsto
+        (fun n => (qseq n).1.1) Filter.atTop (nhds p.1.1) :=
+      ((continuous_fst.comp
+        continuous_subtype_val).tendsto p).comp hq
+    have hval_tendsto : Filter.Tendsto
+        (fun n => MaximumTheorem.val (qseq n).1.1 y)
+        Filter.atTop (nhds (MaximumTheorem.val p.1.1 y)) :=
+      ((MaximumTheorem.val_continuous y).tendsto p.1.1).comp
+        hprice_tendsto
+    have hmax_eq : max (MaximumTheorem.val p.1.1 y) p.1.2.2.2
+        = p.1.2.2.2 :=
+      max_eq_right hy.2
+    have hscale_tendsto : Filter.Tendsto
+        (fun n => (qseq n).1.2.2.2
+          / max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2)
+        Filter.atTop (nhds 1) := by
+      have h := hwealth_tendsto.div
+        (hval_tendsto.max hwealth_tendsto)
+        (by rw [hmax_eq]; exact p.2.ne')
+      rw [hmax_eq, div_self p.2.ne'] at h
+      exact h
+    rw [tendsto_pi_nhds]
+    intro s
+    have h := hscale_tendsto.mul_const (y s)
+    simpa using h
+
+/-- Closed graph of household demand jointly in prices,
+dividend bundles, wealth and the chosen bundle, composing
+`MaximumTheorem.argmax_closedGraph` by name with
+`demandObjective_continuous`, `budgetWithDividends_closedGraph`
+and `budgetWithDividends_lhc`. This is the parametric
+closed graph in the dividend bundle that the black box
+household equilibrium theorem does not supply. It is a
+regularity statement only: no clearing, no feedback from
+sector output to the dividend bundle parameters, and no
+fixed point is claimed here. -/
+theorem demandWithDividends_closedGraph
+    (E : TreeEconomy I K D L G) (i : I) (M : ℝ) :
+    IsClosed {q : {q : (Commodity G D K -> ℝ)
+          × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+          × ℝ // 0 < q.2.2.2}
+        × (Commodity G D K -> ℝ) |
+      q.2 ∈ demandWithDividends E i M q.1} :=
+  MaximumTheorem.argmax_closedGraph _
+    (demandObjective_continuous E i) _
+    (budgetWithDividends_closedGraph M)
+    (budgetWithDividends_lhc M)
+
+theorem demandWithDividends_nonempty
+    (E : TreeEconomy I K D L G) (i : I) (M : ℝ) (hM : 0 ≤ M)
+    (pr : {q : (Commodity G D K -> ℝ) × (K -> D -> G -> ℝ)
+        × (K -> D -> L -> G -> ℝ) × ℝ // 0 < q.2.2.2}) :
+    (demandWithDividends E i M pr).Nonempty :=
+  MaximumTheorem.argmax_nonempty _ _ pr
+    (budgetWithDividends_compact M pr.1.1 pr.1.2.2.2)
+    (budgetWithDividends_nonempty M pr.1.2.2.2 hM pr.2.le
+      pr.1.1)
+    ((demandObjective_continuous E i).comp
+      (continuous_const.prodMk continuous_id))
+
+theorem demandWithDividends_convex
+    (E : TreeEconomy I K D L G) (i : I) (M : ℝ)
+    (pr : {q : (Commodity G D K -> ℝ) × (K -> D -> G -> ℝ)
+        × (K -> D -> L -> G -> ℝ) × ℝ // 0 < q.2.2.2}) :
+    Convex ℝ (demandWithDividends E i M pr) := by
+  apply MaximumTheorem.argmax_convex
+  intro r z hz w hw a b ha hb hab
+  refine ⟨budgetWithDividends_convex M pr.1.1 pr.1.2.2.2
+      hz.1 hw.1 ha hb hab, ?_⟩
+  have hquasi := (utilityWithDividends_concave E i pr.1.2.1
+    pr.1.2.2.1).quasiconcaveOn
+  exact (hquasi r ⟨Set.mem_univ z, hz.2⟩
+    ⟨Set.mem_univ w, hw.2⟩ ha hb hab).2
+
+theorem demandWithDividends_compact
+    (E : TreeEconomy I K D L G) (i : I) (M : ℝ)
+    (pr : {q : (Commodity G D K -> ℝ) × (K -> D -> G -> ℝ)
+        × (K -> D -> L -> G -> ℝ) × ℝ // 0 < q.2.2.2}) :
+    IsCompact (demandWithDividends E i M pr) := by
+  have hclosed : IsClosed (demandWithDividends E i M pr) := by
+    have h := (demandWithDividends_closedGraph E i M).preimage
+      (continuous_const.prodMk continuous_id :
+        Continuous fun z : Commodity G D K -> ℝ => (pr, z))
+    exact h
+  exact (budgetWithDividends_compact M pr.1.1
+    pr.1.2.2.2).of_isClosed_subset hclosed
+    (fun z hz => ((mem_demandWithDividends E i M pr z).mp hz).1)
+
+/-- Witness for parametric demand: at unit prices, unit
+dividend bundles, unit wealth and box bound `1`, household
+zero of the witness economy has a demand bundle in the
+budget set, optimal against every budget bundle for the
+parameter plan, and the demand value is convex and compact.
+The dividend bundles here are parameters equal to `1`, not
+sector output; that identification is the OPEN feedback. -/
+theorem demandWithDividends_witness :
+    ∃ z : Commodity Unit Bool Unit -> ℝ,
+      z ∈ demandWithDividends witnessEconomy 0 1
+        ⟨((fun _ => 1), (fun _ _ _ => 1), (fun _ _ _ _ => 1),
+          (1 : ℝ)), one_pos⟩ ∧
+      z ∈ budgetWithDividends 1
+        (fun _ : Commodity Unit Bool Unit => (1 : ℝ)) 1 ∧
+      (∀ z' : Commodity Unit Bool Unit -> ℝ,
+        z' ∈ budgetWithDividends 1
+            (fun _ : Commodity Unit Bool Unit => (1 : ℝ)) 1 ->
+        witnessEconomy.U 0
+            (planWithDividends witnessEconomy 0
+              (fun _ _ _ => 1) (fun _ _ _ _ => 1) z')
+          ≤ witnessEconomy.U 0
+            (planWithDividends witnessEconomy 0
+              (fun _ _ _ => 1) (fun _ _ _ _ => 1) z)) ∧
+      Convex ℝ (demandWithDividends witnessEconomy 0 1
+        ⟨((fun _ => 1), (fun _ _ _ => 1), (fun _ _ _ _ => 1),
+          (1 : ℝ)), one_pos⟩) ∧
+      IsCompact (demandWithDividends witnessEconomy 0 1
+        ⟨((fun _ => 1), (fun _ _ _ => 1), (fun _ _ _ _ => 1),
+          (1 : ℝ)), one_pos⟩) := by
+  obtain ⟨z, hz⟩ := demandWithDividends_nonempty witnessEconomy
+    0 1 zero_le_one
+    ⟨((fun _ => 1), (fun _ _ _ => 1), (fun _ _ _ _ => 1),
+      (1 : ℝ)), one_pos⟩
+  have hmem := (mem_demandWithDividends witnessEconomy 0 1
+    ⟨((fun _ => 1), (fun _ _ _ => 1), (fun _ _ _ _ => 1),
+      (1 : ℝ)), one_pos⟩ z).mp hz
+  exact ⟨z, hz, hmem.1, hmem.2,
+    demandWithDividends_convex witnessEconomy 0 1 _,
+    demandWithDividends_compact witnessEconomy 0 1 _⟩
+
+/-- NEGATIVE, wealth positivity dropped: at unit prices and
+wealth `-1` the parameter budget set is empty, since every
+box bundle has nonnegative value at unit prices. Wealth
+positivity in the demand parameter subtype is therefore
+load bearing for nonempty demand and for the scaling lower
+hemicontinuity argument. -/
+theorem budgetWithDividends_NEGATIVE :
+    ¬ (budgetWithDividends 1
+      (fun _ : Commodity Unit Bool Unit => (1 : ℝ))
+      (-1)).Nonempty := by
+  rintro ⟨z, hz⟩
+  have hval : 0 ≤ MaximumTheorem.val
+      (fun _ : Commodity Unit Bool Unit => (1 : ℝ)) z := by
+    unfold MaximumTheorem.val
+    simp only [one_mul]
+    exact Finset.sum_nonneg fun s _ => (hz.1 s).1
+  linarith [hz.2, hval]
+
+/-- Joint Kakutani domain for the excess demand route:
+extended commodity prices on the simplex together with a
+capped feasible sector tuple for every sector. Household
+bundles are not in this domain; they are values of
+`demandWithDividends`. Leaf prices are not in this domain
+either, because leaf goods are unpriced in the household
+economy; deriving leaf prices, or valuing leaf output
+through contingent strip prices, is OPEN. -/
+def jointKakutaniDomain (S : SectorTech K D L G) :
+    Set ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)) :=
+  GEOverlap.priceSimplex (Commodity G D K)
+    ×ˢ Set.pi Set.univ (fun k => treeTupleSet S k)
+
+/-- The joint domain is compact, convex and nonempty,
+composing `GEOverlap.priceSimplex_compact`,
+`GEOverlap.priceSimplex_convex`,
+`GEOverlap.priceSimplex_nonempty`, `treeTupleSet_compact`,
+`treeTupleSet_convex` and `treeTupleSet_zero_mem` by name.
+This is a domain for a future fixed point argument only:
+no correspondence on it is assembled here, no excess demand
+or Walras identity is proved, and no fixed point, clearing
+or feedback from sector output to household dividends is
+claimed. -/
+theorem jointKakutaniDomain_compact_convex_nonempty
+    (S : SectorTech K D L G) :
+    IsCompact (jointKakutaniDomain S) ∧
+    Convex ℝ (jointKakutaniDomain S) ∧
+    (jointKakutaniDomain S).Nonempty := by
+  refine ⟨?_, ?_, ?_⟩
+  · exact GEOverlap.priceSimplex_compact.prod
+      (isCompact_univ_pi fun k => treeTupleSet_compact S k)
+  · exact GEOverlap.priceSimplex_convex.prod
+      (convex_pi fun k _ => treeTupleSet_convex S k)
+  · exact GEOverlap.priceSimplex_nonempty.prod
+      ⟨fun k => ((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 0),
+          (fun _ _ => 0), (fun _ _ => 0), (fun _ _ _ => 0)),
+        fun k _ => treeTupleSet_zero_mem S k⟩
+
+/-! R4 closing limits. Proved in this round: the strong
+witness with budget, optimality, clearing and sector
+maximality retained together; the match NEGATIVE with
+exactly the match dropped and compatibility, maximality,
+normalisation, nonnegativity, budget, optimality and
+clearing retained at endogenous prices; sector best
+response correspondence regularity jointly in prices and
+tuples at supplied leaf prices; household demand regularity
+jointly in prices, dividend bundles, wealth and chosen
+bundle at positive wealth inside a box; and compactness,
+convexity and nonemptiness of the joint price and sector
+tuple domain. PARTIAL as a joint equilibrium and OPEN as a
+full joint fixed point: excess demand assembly, wealth
+derived with investment charged once to initial owners and
+shown positive and continuous in prices and sector tuples,
+output paid in kind once through alpha holdings multiplying
+sector output at the fixed point, the box bound shown not
+to bind, exact clearing from free disposal, strip prices
+positive or corresponding output zero, endogenous leaf
+prices, resale and rebalancing, and receivers for profit,
+output and investment all remain to be proved or supplied.
+No quantity in this round is paid twice, and the receivers
+just named remain NOWHERE until that work is done. -/
+
 #print axioms reqRoot_nonneg
 #print axioms reqMid_nonneg
 #print axioms stockMid_le_reqRoot
@@ -3393,5 +4827,36 @@ theorem joint_consistency_NEGATIVE :
 #print axioms jointWitnessTech
 #print axioms joint_witness
 #print axioms joint_consistency_NEGATIVE
+#print axioms joint_witness_strong
+#print axioms joint_match_NEGATIVE
+#print axioms sectorBestResponseSet
+#print axioms mem_sectorBestResponseSet
+#print axioms sectorProfit_continuous_pair
+#print axioms sectorProfit_mix
+#print axioms sectorBestResponseSet_nonempty
+#print axioms sectorBestResponseSet_convex
+#print axioms sectorBestResponseSet_closedGraph
+#print axioms sectorBestResponseSet_compact
+#print axioms sectorBestResponseSet_witness
+#print axioms planWithDividends
+#print axioms planWithDividends_affine
+#print axioms utilityWithDividends_concave
+#print axioms budgetWithDividends
+#print axioms budgetWithDividends_convex
+#print axioms budgetWithDividends_compact
+#print axioms budgetWithDividends_nonempty
+#print axioms demandWithDividends
+#print axioms mem_demandWithDividends
+#print axioms demandObjective_continuous
+#print axioms budgetWithDividends_closedGraph
+#print axioms budgetWithDividends_lhc
+#print axioms demandWithDividends_closedGraph
+#print axioms demandWithDividends_nonempty
+#print axioms demandWithDividends_convex
+#print axioms demandWithDividends_compact
+#print axioms demandWithDividends_witness
+#print axioms budgetWithDividends_NEGATIVE
+#print axioms jointKakutaniDomain
+#print axioms jointKakutaniDomain_compact_convex_nonempty
 
 end GeneralOwnershipTreeTrade
