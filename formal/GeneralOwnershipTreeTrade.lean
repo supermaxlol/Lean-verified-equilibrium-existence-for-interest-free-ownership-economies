@@ -2436,7 +2436,7 @@ theorem sectorProfit_continuous (pRoot : G -> ℝ)
               (continuous_snd.comp
                 (continuous_snd.comp continuous_snd))))))
   unfold sectorProfit
-  refine ((?_.add ?_).sub ?_).sub ?_
+  refine Continuous.sub (Continuous.sub (Continuous.add ?_ ?_) ?_) ?_
   · exact continuous_finsetSum _ fun d _ =>
       continuous_finsetSum _ fun g _ =>
         continuous_const.mul (hcOM d g)
@@ -2714,8 +2714,33 @@ def sectorWitnessTech : SectorTech Unit Bool Bool Unit where
           w.2.2 g :=
       fun g => (continuous_apply g).comp
         (continuous_snd.comp continuous_snd)
-    unfold GeneralOwnership.productionGraph
-    simp only [Set.ofPred_and, Set.ofPred_forall]
+    show IsClosed (GeneralOwnership.productionGraph
+      (fun s _inv => {out : Unit -> ℝ | ∀ g, 0 ≤ out g ∧
+        out g ≤ s g ∧ out g ≤ 10}))
+    have hset : GeneralOwnership.productionGraph
+          (fun s _inv => {out : Unit -> ℝ | ∀ g, 0 ≤ out g ∧
+            out g ≤ s g ∧ out g ≤ 10})
+        = (⋂ g, {w : (Unit -> ℝ) × (Unit -> ℝ) × (Unit -> ℝ) |
+              0 ≤ w.1 g}) ∩
+          ((⋂ g, {w : (Unit -> ℝ) × (Unit -> ℝ) × (Unit -> ℝ) |
+              0 ≤ w.2.1 g}) ∩
+          (⋂ g, {w : (Unit -> ℝ) × (Unit -> ℝ) × (Unit -> ℝ) |
+              0 ≤ w.2.2 g} ∩
+            ({w : (Unit -> ℝ) × (Unit -> ℝ) × (Unit -> ℝ) |
+                w.2.2 g ≤ w.1 g} ∩
+              {w : (Unit -> ℝ) × (Unit -> ℝ) × (Unit -> ℝ) |
+                w.2.2 g ≤ 10}))) := by
+      ext w
+      simp only [GeneralOwnership.productionGraph,
+        Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter]
+      constructor
+      · rintro ⟨h1, h2, h3⟩
+        exact ⟨h1, h2, fun g =>
+          ⟨(h3 g).1, (h3 g).2.1, (h3 g).2.2⟩⟩
+      · rintro ⟨h1, h2, h3⟩
+        exact ⟨h1, h2, fun g =>
+          ⟨(h3 g).1, (h3 g).2.1, (h3 g).2.2⟩⟩
+    rw [hset]
     refine IsClosed.inter ?_ (IsClosed.inter ?_ ?_)
     · exact isClosed_iInter fun g =>
         isClosed_le continuous_const (hcFst g)
@@ -2838,7 +2863,7 @@ theorem sectorWitness_best_response :
           (fun _ => 1), (fun _ _ => 1), (fun _ _ => 3 / 2),
           (fun _ _ _ => 7 / 4)) : TreeTuple Bool Bool Unit)
         = 7 := by
-    simp [sectorProfit, Fintype.sum_bool]
+    simp [sectorProfit]
     norm_num
   have hge : (7 : ℝ) ≤ sectorProfit (fun _ => 1) (fun _ _ => 1)
       (fun _ _ _ => 1) z := by
