@@ -5427,7 +5427,7 @@ theorem jointCorrespondence_closedGraph
                 ≤ ∑ s, w.2.1 s
                     * jointExcess J w.1.1.2.2 w.1.1.2.1 s} := by
       ext w
-      simp only [Set.mem_iInter, Set.mem_setOf_eq]
+      simp only [Set.mem_iInter, Set.mem_ofPred_eq]
     rw [hrw]
     refine isClosed_iInter fun q' =>
       isClosed_iInter fun _ => isClosed_le ?_ ?_
@@ -5611,12 +5611,67 @@ theorem jointCorrespondence_closedGraph
     ext w
     simp only [jointCorrespondence, Set.mem_prod, Set.mem_pi,
       Set.mem_univ, forall_true_left, Set.mem_inter_iff,
-      Set.mem_iInter, Set.mem_setOf_eq]
-    tauto
+      Set.mem_iInter, Set.mem_ofPred_eq]
   rw [heq]
   exact hprice.inter
     ((isClosed_iInter hsector).inter
       (isClosed_iInter hdemand))
+
+instance : NormedAddCommGroup (Commodity G D K -> ℝ) :=
+  Pi.normedAddCommGroup
+
+instance : NormedSpace ℝ (Commodity G D K -> ℝ) :=
+  Pi.normedSpace
+
+instance : NormedAddCommGroup (TreeTuple D L G) :=
+  Prod.normedAddCommGroup
+
+instance : NormedSpace ℝ (TreeTuple D L G) :=
+  Prod.normedSpace
+
+instance : NormedAddCommGroup (K -> TreeTuple D L G) :=
+  Pi.normedAddCommGroup
+
+instance : NormedSpace ℝ (K -> TreeTuple D L G) :=
+  Pi.normedSpace
+
+instance : NormedAddCommGroup
+    (I -> Commodity G D K -> ℝ) :=
+  Pi.normedAddCommGroup
+
+instance : NormedSpace ℝ (I -> Commodity G D K -> ℝ) :=
+  Pi.normedSpace
+
+instance : NormedAddCommGroup
+    ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
+      × (I -> Commodity G D K -> ℝ)) :=
+  Prod.normedAddCommGroup
+
+instance : NormedSpace ℝ
+    ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
+      × (I -> Commodity G D K -> ℝ)) :=
+  Prod.normedSpace
+
+instance : FiniteDimensional ℝ
+    ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
+      × (I -> Commodity G D K -> ℝ)) :=
+  inferInstance
+
+/-- Fixed point of the assembled joint correspondence,
+composing `kakutani_fixed_point` by name with
+`jointDomain_compact_convex_nonempty`,
+`jointCorrespondence_closedGraph` and
+`jointCorrespondence_values`. -/
+theorem jointCorrespondence_fixed_point
+    (J : JointEconomy I K D L G) :
+    ∃ w : jointDomain J,
+      w.1 ∈ jointCorrespondence J w := by
+  obtain ⟨hcompact, hconvex, hnonempty⟩ :=
+    jointDomain_compact_convex_nonempty J
+  exact kakutani_fixed_point (jointDomain J)
+    hconvex hcompact hnonempty (jointCorrespondence J)
+    (jointCorrespondence_closedGraph J)
+    (jointCorrespondence_values J)
 
 set_option maxHeartbeats 800000 in
 /-- R5 headline, PROVED as stated and PARTIAL as a full joint
@@ -5688,15 +5743,7 @@ theorem joint_excess_demand_equilibrium_exists
             (Sum.inr (Sum.inr (d, e))) g)
         ≤ (∑ i, J.E.endowLeaf i d e g)
           + ∑ k, sectorOutLeaf z k d e g) := by
-  obtain ⟨hcompact, hconvex, hnonempty⟩ :=
-    jointDomain_compact_convex_nonempty J
-  obtain ⟨w, hw⟩ :
-      ∃ w : jointDomain J,
-        w.1 ∈ jointCorrespondence J w :=
-    kakutani_fixed_point (jointDomain J)
-      hconvex hcompact hnonempty (jointCorrespondence J)
-      (jointCorrespondence_closedGraph J)
-      (jointCorrespondence_values J)
+  obtain ⟨w, hw⟩ := jointCorrespondence_fixed_point J
   have hsector : ∀ k, w.1.2.1 k ∈ treeTupleSet J.S k ∧
       (∀ z' : TreeTuple D L G,
         z' ∈ treeTupleSet J.S k ->
@@ -6133,6 +6180,7 @@ sector profit is accounting only with receiver NOWHERE. -/
 #print axioms jointWealth_continuous
 #print axioms jointExcess_continuous
 #print axioms jointCorrespondence_closedGraph
+#print axioms jointCorrespondence_fixed_point
 #print axioms joint_excess_demand_equilibrium_exists
 #print axioms jointWitnessEconomy
 #print axioms joint_witness_excess
