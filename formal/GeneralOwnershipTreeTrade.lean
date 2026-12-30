@@ -5910,15 +5910,13 @@ theorem joint_excess_demand_equilibrium_exists
         (Commodity G D K) := by
       refine ⟨fun s => ?_, ?_⟩
       · by_cases h : s = t <;> simp [het_def, h]
-      · simp only [het_def]
-        rw [Finset.sum_ite_eq]
-        simp
+      · simp [het_def, Finset.sum_ite_eq']
     have hb := hw.1.2 et het
     have hetval : (∑ s, et s
         * jointExcess J w.1.2.2 w.1.2.1 s)
         = jointExcess J w.1.2.2 w.1.2.1 t := by
       simp only [het_def, ite_mul, one_mul, zero_mul]
-      rw [Finset.sum_ite_eq]
+      rw [Finset.sum_ite_eq']
       simp
     rw [hetval] at hb
     linarith
@@ -11119,10 +11117,8 @@ theorem planLeafWithDividends_bump_utility_strict [DecidableEq L]
                           injection h1 with h2
                           injection h2 with h3
                           injection h3 with h4
-                          exact h4
                         simp only [Pi.add_apply,
                           ite_eq_right hne, ite_eq_right hk]
-                        ring
                     have hsum : (∑ k, ((z + fun t =>
                             if t = Sum.inr (Sum.inr
                               (Sum.inr (Sum.inl k0)))
@@ -11202,7 +11198,6 @@ theorem planLeafWithDividends_bump_utility_strict [DecidableEq L]
                           exact congrArg Prod.snd h4
                         simp only [Pi.add_apply,
                           ite_eq_right hne, ite_eq_right hk]
-                        ring
                     have hsum : (∑ k, ((z + fun t =>
                             if t = Sum.inr (Sum.inr
                               (Sum.inr (Sum.inr (d0, k0))))
@@ -12173,14 +12168,21 @@ theorem jointLeaf_excess_demand_equilibrium_exists
         (CommodityLeaf G D L K) := by
       refine ⟨fun s => ?_, ?_⟩
       · by_cases h : s = t <;> simp [het_def, h]
-      · simp [het_def, Finset.sum_ite_eq']
+      · rw [Finset.sum_eq_single t]
+        · simp [het_def]
+        · intro s _ hs
+          simp [het_def, hs]
+        · simp
     have hb := hw.1.2 et het
     have hetval : (∑ s, et s
         * jointLeafExcess J w.1.2.2 w.1.2.1 s)
         = jointLeafExcess J w.1.2.2 w.1.2.1 t := by
       simp only [het_def, ite_mul, one_mul, zero_mul]
-      rw [Finset.sum_ite_eq']
-      simp
+      rw [Finset.sum_eq_single t]
+      · simp
+      · intro s _ hs
+        simp [hs]
+      · simp
     rw [hetval] at hb
     linarith
   have hstrip0 : ∀ k, (∑ i, w.1.2.2 i
@@ -12764,22 +12766,22 @@ theorem strip1_price_le_dividend_value
                   + ∑ k, alt (Sum.inr (Sum.inr
                       (Sum.inr (Sum.inr (d, k)))))
                       * dl k d e g
-              by_cases hd : d = d
-              · subst hd
+              by_cases hd : d = d0
+              · obtain rfl : d = d0 := hd
                 have hsum : (∑ k, alt (Sum.inr (Sum.inr
-                        (Sum.inr (Sum.inr (d, k)))))
-                        * dl k d e g)
+                        (Sum.inr (Sum.inr (d0, k)))))
+                        * dl k d0 e g)
                     = (∑ k, x (Sum.inr (Sum.inr
-                        (Sum.inr (Sum.inr (d, k)))))
-                        * dl k d e g)
-                      - ε * dl k0 d e g := by
+                        (Sum.inr (Sum.inr (d0, k)))))
+                        * dl k d0 e g)
+                      - ε * dl k0 d0 e g := by
                   have hterm : ∀ k, alt (Sum.inr (Sum.inr
-                        (Sum.inr (Sum.inr (d, k)))))
+                        (Sum.inr (Sum.inr (d0, k)))))
                       = x (Sum.inr (Sum.inr
-                          (Sum.inr (Sum.inr (d, k)))))
+                          (Sum.inr (Sum.inr (d0, k)))))
                         + (if k = k0 then -ε else 0) := by
                     intro k
-                    rw [halt_strip1 d k]
+                    rw [halt_strip1 d0 k]
                     by_cases hk : k = k0
                     · subst hk
                       simp
@@ -12788,11 +12790,11 @@ theorem strip1_price_le_dividend_value
                     (fun k _ => by rw [hterm k])]
                   have h := sum_strip_bump
                     (fun k => x (Sum.inr (Sum.inr
-                      (Sum.inr (Sum.inr (d, k))))))
-                    (fun k => dl k d e g) k0 (-ε)
+                      (Sum.inr (Sum.inr (d0, k))))))
+                    (fun k => dl k d0 e g) k0 (-ε)
                   rw [h]
                   ring
-                rw [halt_leaf d e g, hsum]
+                rw [halt_leaf d0 e g, hsum]
                 simp only [↓reduceIte]
                 linarith
               · have hsum : (∑ k, alt (Sum.inr (Sum.inr
@@ -13032,7 +13034,7 @@ theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
         · rw [ite_eq_right ht]
           have h := hx_lt i t
           linarith
-      · rw [val_bump_gen]
+      · rw [val_bump_gen p (x i) s δ]
         exact hvalδ
     have hopt := (hhouse i).2.2 _ hbump_mem
     have hstrict := planLeafWithDividends_bump_utility_strict
@@ -13577,7 +13579,7 @@ theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
                 + ∑ k, jointLeafReallocate J p x i
                     (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
                     * sectorOutLeaf z k d e g
-              = J.E.endowLeaf i d e g
+              = x i (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
                 + ∑ k, x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
                     * sectorOutLeaf z k d e g
             congr 1
@@ -13802,6 +13804,10 @@ theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
       rw [hrealloc_strip1 d k]
       ring
     rw [hstrip]
+    have hleafsum : (∑ i, jointLeafReallocate J p x i
+          (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+        = ∑ i, J.E.endowLeaf i d e g := hleaf_exact d e g
+    rw [hleafsum]
   have hinvestment_req : ∀ k,
       (∀ g, (z k).2.2.1 g
         = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
