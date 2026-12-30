@@ -79,6 +79,7 @@ namespace GeneralOwnershipClaimTrade
 
 variable {I K D G : Type*} [Fintype I] [Fintype K] [Fintype D]
   [Fintype G] [Nonempty I] [Nonempty D] [Nonempty G]
+  [DecidableEq G] [DecidableEq K]
 
 /-- Depth-one claim-trade economy. Utilities are over root and child
 consumption plans, with no functional form imposed. -/
@@ -149,17 +150,17 @@ theorem plan_affine (i : I) (z w : G ⊕ K -> ℝ) (a b : ℝ)
   | some d =>
       simp only [plan, childConsumption, Pi.add_apply, Pi.smul_apply,
         smul_eq_mul]
-      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-      have hterm : ∀ k ∈ Finset.univ,
-          a * (z (Sum.inr k) * E.div k d g)
-            + b * (w (Sum.inr k) * E.div k d g)
-          = (a * z (Sum.inr k) + b * w (Sum.inr k)) * E.div k d g := by
-        intro k _
+      have hsum : (∑ k, (a * z (Sum.inr k) + b * w (Sum.inr k))
+            * E.div k d g)
+          = a * (∑ k, z (Sum.inr k) * E.div k d g)
+            + b * (∑ k, w (Sum.inr k) * E.div k d g) := by
+        rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun k _ => ?_
         ring
-      rw [Finset.sum_congr rfl hterm]
       have he : a * E.childEndow i d g + b * E.childEndow i d g
           = E.childEndow i d g := by
         rw [← add_mul, hab, one_mul]
+      rw [hsum, mul_add, mul_add]
       linarith [he]
 
 theorem utilityOf_continuous (i : I) : Continuous (E.utilityOf i) := by
@@ -182,8 +183,10 @@ theorem utilityOf_concave (i : I) :
     ConcaveOn ℝ Set.univ (E.utilityOf i) := by
   refine ⟨convex_univ, ?_⟩
   intro z _ w _ a b ha hb hab
-  have h := (E.U_concave i).2 (Set.mem_univ _)
-    (Set.mem_univ _) ha hb hab
+  have h := (E.U_concave i).2
+    (x := E.plan i (fun g => z (Sum.inl g)) (fun k => z (Sum.inr k)))
+    (y := E.plan i (fun g => w (Sum.inl g)) (fun k => w (Sum.inr k)))
+    (Set.mem_univ _) (Set.mem_univ _) ha hb hab
   rw [← E.plan_affine i z w a b hab] at h
   exact h
 
@@ -225,15 +228,15 @@ def toArrow : ArrowDebreu.Economy I Empty (G ⊕ K) where
   U := E.utilityOf
   U_cont := E.utilityOf_continuous
   U_qc := fun i => (E.utilityOf_concave i).quasiconcaveOn
-  omega := E.endowment
-  omega_pos := by
+  ω := E.endowment
+  ω_pos := by
     intro i s
     cases s with
     | inl g => exact E.omega_pos i g
     | inr k => exact E.theta_pos i k
-  theta := fun _ j => Empty.elim j
-  theta_nonneg := fun _ j => Empty.elim j
-  theta_sum := fun j => Empty.elim j
+  θ := fun _ j => Empty.elim j
+  θ_nonneg := fun _ j => Empty.elim j
+  θ_sum := fun j => Empty.elim j
   Y := fun j => Empty.elim j
   Y_compact := fun j => Empty.elim j
   Y_convex := fun j => Empty.elim j
@@ -337,12 +340,14 @@ theorem claim_trade_equilibrium_exists :
     fun i k => (hz i).1.1 (Sum.inr k)
   -- Wealth and budget in root-goods plus claims form.
   have hwealth : ∀ i, MaximumTheorem.val P (E.endowment i)
-      + ∑ j : Empty, E.toArrow.theta i j
+      + ∑ j : Empty, E.toArrow.θ i j
           * MaximumTheorem.val P (y j)
       = rootValue p (E.omega i)
         + claimPortfolioValue q (E.theta i) := by
     intro i
-    simp [val_extended P (E.endowment i), endowment]
+    simp only [Finset.univ_eq_empty, Finset.sum_empty, add_zero]
+    rw [val_extended P (E.endowment i)]
+    rfl
   have hbudget_le : ∀ i, rootValue p (x i)
       + claimPortfolioValue q (alpha i)
       ≤ rootValue p (E.omega i)
@@ -361,7 +366,7 @@ theorem claim_trade_equilibrium_exists :
     intro i x' alpha' hx' halpha' hbud
     have hmem : Sum.elim x' alpha' ∈ ArrowDebreu.budgetU P
         (MaximumTheorem.val P (E.endowment i)
-          + ∑ j : Empty, E.toArrow.theta i j
+          + ∑ j : Empty, E.toArrow.θ i j
               * MaximumTheorem.val P (y j)) := by
       refine ⟨fun s => ?_, ?_⟩
       · cases s with
@@ -459,7 +464,7 @@ theorem claim_trade_equilibrium_exists :
     have h := ArrowDebreu.budget_binds (E.utilityOf i)
       (E.utilityOf_semistrict i) (E.utilityOf_nonsatiation i) P
       (MaximumTheorem.val P (E.endowment i)
-        + ∑ j : Empty, E.toArrow.theta i j
+        + ∑ j : Empty, E.toArrow.θ i j
             * MaximumTheorem.val P (y j))
       (z i) (hz i).1 (hz i).2
     rw [hwealth i, val_extended P (z i)] at h
@@ -468,7 +473,7 @@ theorem claim_trade_equilibrium_exists :
   have hclear_exact : ∀ s, ∑ i, z i s = ∑ i, E.endowment i s := by
     intro s
     have h := hcs s
-    simp only [Finset.sum_empty, add_zero] at h
+    simp only [Finset.univ_eq_empty, Finset.sum_empty, add_zero] at h
     have hPpos : 0 < P s := by
       cases s with
       | inl g => exact hp_pos g
@@ -532,13 +537,13 @@ def witnessEconomy : ClaimEconomy (Fin 2) Unit Bool Unit where
       c none () + 2 * c (some false) () + 2 * c (some true) ()
   U_cont := by
     intro i
-    by_cases h : i = 0 <;> simp only [h, if_true, if_false] <;> continuity
+    by_cases h : i = 0 <;> simp only [h, ite_true, ite_false] <;> continuity
   U_concave := by
     intro i
     refine ⟨convex_univ, ?_⟩
     intro c _ c' _ a b _ _ _
     by_cases h : i = 0 <;>
-      simp only [h, if_true, if_false, Pi.add_apply, Pi.smul_apply,
+      simp only [h, ite_true, ite_false, Pi.add_apply, Pi.smul_apply,
         smul_eq_mul] <;>
       apply le_of_eq <;> ring
   U_mono := by
@@ -556,7 +561,7 @@ def witnessEconomy : ClaimEconomy (Fin 2) Unit Bool Unit where
           cases d with
           | false => exact Or.inr (Or.inl hn)
           | true => exact Or.inr (Or.inr hn)
-    by_cases h : i = 0 <;> simp only [h, if_true, if_false] <;>
+    by_cases h : i = 0 <;> simp only [h, ite_true, ite_false] <;>
       rcases hstrict with hs | hs | hs <;> linarith
   omega := fun _ _ => 1
   omega_pos := fun _ _ => one_pos
@@ -566,8 +571,7 @@ def witnessEconomy : ClaimEconomy (Fin 2) Unit Bool Unit where
   theta_pos := fun _ _ => by norm_num
   theta_sum := by
     intro k
-    simp [Fin.sum_univ_two]
-    norm_num
+    norm_num [Fin.sum_univ_two]
   div := fun _ _ _ => 1
   div_nonneg := fun _ _ _ => zero_le_one
   div_pos_somewhere := fun _ => ⟨false, (), one_pos⟩
@@ -637,7 +641,7 @@ theorem witness_claim_trade :
         rw [mul_add, hmul]
         linarith [h])
     rw [hutil 0, hutil 0] at hle0
-    simp only [if_true] at hle0
+    simp only [ite_true] at hle0
     have hratio : q () ≤ p () / 2 := by
       have h1 : 4 * (q () * eps / p ()) ≤ 2 * eps := by
         linarith [hle0]
@@ -645,12 +649,10 @@ theorem witness_claim_trade :
       have h3 : q () * eps ≤ (eps / 2) * p () := by
         rw [div_le_iff₀ hpp] at h2
         linarith [h2]
-      have h4 : q () ≤ p () / 2 := by
-        have := (mul_le_mul_right hepspos).mp (by
-          calc q () * eps ≤ (eps / 2) * p () := h3
-            _ = (p () / 2) * eps := by ring)
-        exact this
-      exact h4
+      have h4 : q () * eps ≤ (p () / 2) * eps := by
+        calc q () * eps ≤ (eps / 2) * p () := h3
+          _ = (p () / 2) * eps := by ring
+      exact le_of_mul_le_mul_right h4 hepspos
     -- Household one therefore holds no root goods: otherwise it
     -- would buy more claims.
     have hx10 : x 1 () = 0 := by
@@ -665,7 +667,7 @@ theorem witness_claim_trade :
       have hcost : q () * eps1 / p () ≤ x 1 () / 2 := by
         have hle : eps1 ≤ p () * x 1 () / (2 * q ()) :=
           min_le_right _ _
-        rw [div_le_iff₀ (by positivity : (0:ℝ) < 2 * q ())] at hle
+        rw [le_div_iff₀ (by positivity : (0:ℝ) < 2 * q ())] at hle
         rw [div_le_iff₀ hpp]
         nlinarith [hle, hpp, hqq, hx1pos]
       have hle1 := hopt 1
@@ -686,7 +688,7 @@ theorem witness_claim_trade :
           linarith [h])
       rw [hutil 1, hutil 1] at hle1
       norm_num at hle1
-      have hgain : q () * eps1 / p () ≤ 4 * eps1 := by
+      have hgain : 4 * eps1 ≤ q () * eps1 / p () := by
         linarith [hle1]
       have hlt : q () * eps1 / p () < 4 * eps1 := by
         rw [div_lt_iff₀ hpp]
