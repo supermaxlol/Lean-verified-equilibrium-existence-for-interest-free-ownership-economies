@@ -1,8 +1,8 @@
 # What has been constructed, proved and tested
 
-As of 29 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
+As of 30 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,109 modules and 23,406 audited declarations. Historical capstones (including Stages 1656 and 1665)
+manifest holds 2,111 modules and 23,467 audited declarations. Historical capstones (including Stages 1656 and 1665)
 retain their original PARTIAL labels, while `CoreJointTuple`, `CoreMargins` and `CoreStartsThatLast` settle
 their derived saving, dividend income, scarcity compute price and initial-state viability legs beside them
 (and `CoreJointTuple.unit_cost_pin_NEGATIVE` refutes Stage 1656's fixed unit-cost price pin when compute is scarce). Every audited declaration uses only the
@@ -155,7 +155,7 @@ the formula repository, and 138 of the audited declarations on main are its own,
   the owners any amount, there may be no equilibrium. Who sets the part is **OPEN**.
 - **The complete loop with log utility and below log** (`CoreAnyCurvature.loop_any_curvature`, `loop_log`, `CoreBelowLogForever.loop_below_log`): the core first asked for curvature above one. Each household may now have any curvature of one
   and above, log among them, with votes, real shocks, failed repairs and no last date (`CoreAnyCurvature`), and any curvature between zero and one (`0 < σ < 1`) with no last date when every household works (`CoreBelowLog`, `CoreBelowLogForever`). With log nothing is asked of an owner who never works beyond `β < 1`.
-  Curvature zero fails where a unit saved is worth more than a unit eaten (`linear_NEGATIVE`). Non-working owners below log and mixed profiles straddling one stay **OPEN**.
+  Curvature zero fails where a unit saved is worth more than a unit eaten (`linear_NEGATIVE`). A household that does not work is now covered at every positive curvature, log included, finite and with no last date (`CoreBelowLogAble`, `CoreMixedLog`, both **PARTIAL** in named respects: the bounds floor stays worker-conditional and below-log-conditional, the bands need a nonempty tree, and `InfOK` is supplied with no last date).
 - **One outcome when compute is short and financing is shut** (`CoreShortAndShut.one_outcome_short_shut`): people in proportion, one split of the levy and one
   path of compute. Compute may be short and financing may shut, a bounded number of times in a row. Two outcomes in one band of capital are then the
   same. In the yearly example short and shut meet at the first node only. The vote need not settle the path of compute (next point).

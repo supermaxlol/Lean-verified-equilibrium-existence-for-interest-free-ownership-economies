@@ -222,7 +222,7 @@ theorem floor_of_band [Nonempty S] {W : VInf S I κ J} [W.Plain] {lbar m0 cT : �
 omit [Fintype S] in
 /-- In a vote equilibrium whose accounts hold, a unit of claims returns at least what
 does not wear out. -/
-theorem return_left {W : VInf S I κ J} {lbar cT : ℝ} (b : VoteBase W.toVData lbar)
+theorem return_left {W : VInf S I κ J} {lbar cT : ℝ} (_b : VoteBase W.toVData lbar)
     {z : Plan (IHist S)} {a : I → IHist S → ℝ} {n : IHist S} (h : NodeLinks (W.full cT) z a n) :
     1 - W.P.δ ≤ W.r cT z n := by
   show _ ≤ capI (W.full cT) plain z n / kN (W.full cT) plain z n

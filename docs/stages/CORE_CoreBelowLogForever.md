@@ -15,5 +15,5 @@ Because utility below log (`0 < σ < 1`) is bounded below by `-1 / (1 - σ)` on 
 
 ## Scope boundaries
 
-- Every household works (`0 < ℓ_j`) and has `0 < σ_j < 1`; log and `σ ≥ 1` are proved in `CoreAnyCurvature.lean`. Non-working owners below log and mixed profiles across `σ = 1` remain open.
+- Every household works (`0 < ℓ_j`) and has `0 < σ_j < 1`; log and `σ ≥ 1` are proved in `CoreAnyCurvature.lean`. Non-working owners and mixed profiles across `σ = 1`, log included, are proved in `CoreBelowLogAble.lean` and `CoreMixedLog.lean`, PARTIAL in the respects named there.
 - As in the core loop, ballots decide one node at a time taking continuation returns as given, and uniqueness is not claimed.
