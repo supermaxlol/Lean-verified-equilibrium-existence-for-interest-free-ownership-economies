@@ -8,117 +8,162 @@ import GeneralOwnershipClaimTrade
 set_option linter.unusedSectionVars false
 
 /-!
-# Depth-two tree claim trade with production-derived dividends
+# Depth-two dated-commodity strip trade with definitional production dividends, and sector best response
 
-Status: PROVED as stated, PARTIAL as general Module 1.
+Status: headline PROVED as stated, PARTIAL as general Module 1.
+The headline does not assert that holdings differ from initial
+holdings or that any trade occurs. It is vacuous as a trade
+statement when the sector set `K` is empty or a singleton with
+the single holding forced by clearing, and in general the
+equilibrium holdings may equal `theta`. The witness below is a
+specialisation in which the chosen root holdings do differ; that
+difference is a witness fact, not a headline conclusion.
 
 The tree has a root node, intermediate shock nodes `d`, and leaf
 nodes `(d, e)`. Households choose root consumption, intermediate
-consumption at every `d`, root holdings `alpha0 i k`, and contingent
-intermediate holdings `alpha1 i d k` jointly in one root budget.
-This is a dated-commodity reduction over tree nodes, labelled
-exactly: rebalancing at an intermediate node is a root-planned
-contingent holding `alpha1 i d k`, chosen before `d` is known in
-the root budget, not a sequential spot-market trade after `d` is
-known. There is no separate intermediate-node budget, no borrowing
-constraint at `d`, and no Euler equation. Root claim prices `q0 k`
-and contingent intermediate claim prices `q1 d k` are existential
-variables derived by composing
+consumption at every `d`, root holdings `alpha0 i k`, and
+contingent intermediate holdings `alpha1 i d k` jointly in one
+root budget. `alpha0` and `alpha1` are unlinked dividend strips
+chosen at the root: `alpha0` pays only the intermediate dividend
+and `alpha1 d` pays only the leaf dividend below `d`. There is no
+resale, no rebalancing trade after `d` is known, no link forcing
+`alpha1` to be bought out of `alpha0`, no separate
+intermediate-node budget, no borrowing constraint at `d`, and no
+Euler equation. Root claim prices `q0 k` and contingent
+intermediate claim prices `q1 d k` are existential Arrow prices
+for root-traded strips, derived by composing
 `ArrowDebreu.Economy.competitive_equilibrium` by name on the
-extended commodity space of root goods, intermediate goods, root
-claims and intermediate claims. They are not asserted to equal
-`GeneralOwnershipSequential.claimValue`, and no resale receiver at
-a sequential spot price is claimed.
+extended commodity space. They are not spot prices, are not
+asserted to equal `GeneralOwnershipSequential.claimValue`, and no
+resale receiver is claimed. Leaf goods are unpriced: leaf
+consumption is leaf endowment plus leaf dividends in kind, and
+the leaf endowment carries no budget charge. There is no
+terminal stock value and no root dividend.
 
-Dividends are production-derived, not supplied bundles. Sector `k`
-has a stock path `stockRoot`, `stockMid d`, `stockLeaf d e`, a
-depreciation operator `Δ`, and a deterministic production function
-`F`. The dividend bundle at an intermediate node is
-`divMid k d g = F k (stockMid k d) g`, and at a leaf it is
-`divLeaf k d e g = F k (stockLeaf k d e) g`. The investment needed
-to sustain the stock path is derived as the componentwise minimum
-`reqRoot` at the root and `reqMid d` at intermediate nodes:
-`stockMid k d g ≤ Δ k (stockRoot k) g + reqRoot k g` and
-`stockLeaf k d e g ≤ Δ k (stockMid k d) g + reqMid k d g`, and any
-other feasible investment is componentwise at least these minima,
-so they are cost-minimising at any nonnegative prices. Initial
-owners pay for this investment in proportion to `theta`: household
-goods endowments in the extended economy are root and intermediate
-endowments less the `theta`-share of required investment, under an
-explicit affordability hypothesis that the remainder is positive.
-Exact clearing therefore reads aggregate root consumption equals
-aggregate root endowment less total required root investment, and
-likewise at intermediate nodes. Aggregate intermediate consumption
-is endowment less required investment plus the whole production
-dividend bundle, and aggregate leaf consumption is leaf endowment
-plus the whole leaf dividend bundle.
+Dividends are definitional from a primitive stock path, not
+chosen production. Sector `k` has primitive stocks `stockRoot`,
+`stockMid d`, `stockLeaf d e`, an operator `Δ`, and a function
+`F`. The dividend at an intermediate node is defined as
+`divMid k d g = F k (stockMid k d) g`, and at a leaf as
+`divLeaf k d e g = F k (stockLeaf k d e) g`. `F` is unrestricted
+except nonnegativity on nonnegative stock and positivity
+somewhere at the primitive stocks; a constant `F` is allowed, so
+dividends need not respond to stock at all. No production input
+is deducted anywhere, so double counting is permitted: the same
+stock can pay a dividend at the intermediate node and again at
+the leaf with no input charged at either node. `Δ` is arbitrary
+with no hypotheses at all in `TreeEconomy`; depreciation is a
+label only, and `Δ` can create stock, since nothing bounds
+`Δ k s` by `s`. The required investment `reqRoot` and `reqMid`
+is the componentwise minimum formal leg sustaining the primitive
+stock path: one shared maximum over all branches below the node,
+so investment is sized for the worst branch and any excess stock
+on other branches is free disposal, not a chosen quantity.
+Initial owners pay this leg through reduced root and
+intermediate goods endowments in proportion to `theta`, under
+per-good per-household affordability hypotheses stronger than a
+value affordability condition. There is no sector agent and no
+sector budget in the headline: firms are `Empty` in `toArrow`,
+the investment receiver as an agent is NOWHERE, and sector
+profit is NOWHERE in the headline.
 
-Limits, named. The stock path and the deterministic production
-function `F` are primitives: output is not chosen from a set-valued
-production map `Φ` at endogenous leaf prices, there is no leaf spot
-market, and the stock path is not itself chosen by a profit
-maximising sector. Investment quantity is the derived minimum that
-sustains the primitive stock path, paid by initial owners; a sector
-choosing stock, investment and output jointly at node prices
-remains OPEN. Sequential spot budgets at intermediate nodes,
-resale and capital gains after the root, issuance, a deeper tree,
-infinite iteration, and `q = claimValue` with an Euler equation
-remain OPEN. This round closes depth-two contingent rebalancing
-with exact clearing at the root and at every intermediate node,
-positive root, intermediate and claim prices, joint optimality
-over consumption and both holdings, and dividends derived from
-stock and production function with investment paid for. It does
-not close the full sequential general theory.
+Strong hypotheses, named. `theta_pos` says every household owns
+every sector initially. Dividend positivity somewhere at every
+sector and node is load-bearing for positive claim prices `q0`
+and `q1`. Affordability is per good and per household, stronger
+than value affordability. Root and intermediate endowments are
+positive for every household and good. Utility is continuous,
+concave and strictly monotone over the whole plan space. There
+are no probabilities on shocks: nodes are dated commodities, not
+states weighted by a measure.
 
-Leak table.
-* Root claim purchases and contingent intermediate claim purchases:
-  PAID by buyers to selling households through the root budget;
-  aggregate net claim purchases are zero by exact claim clearing
-  at the root and at every intermediate node together with initial
+Closing claim of the headline, exactly: joint choice of
+consumption and both dividend strips in one root budget, exact
+clearing of root goods, intermediate goods and both strips,
+positive Arrow prices, budget exhaustion, and aggregate
+intermediate and leaf consumption naming the whole definitional
+dividend bundles. It is not sequential resale, not sector
+choice, and not a spot market at intermediate or leaf nodes.
+
+Sector choice round (R2), separate from the headline.
+`SectorTech` mirrors `GeneralOwnership.ProdEconomy` technology
+on the depth-two tree: `Δ` continuous, monotone, nonnegative,
+below stock and concave; set-valued output map `Φ` with
+nonnegative outputs, zero output feasible, zero stock allowing
+only zero output, convex closed graph through
+`GeneralOwnership.productionGraph`, output bound and investment
+cap. `treeFeasible` chooses intermediate and leaf stocks, root
+and intermediate investment, and intermediate and leaf outputs
+in `Φ k stock 0`. `sector_best_response` is PROVED as stated and
+PARTIAL as sector choice: at supplied node state prices with
+positive root and intermediate prices and nonnegative leaf
+prices, a capped feasible tuple maximises `sectorProfit`, profit
+is nonnegative, and investment equals the `reqRoot` and `reqMid`
+minima for the chosen stocks, reusing `reqRoot_le_of_feasible`,
+`stockMid_le_reqRoot`, `reqMid_le_of_feasible` and
+`stockLeaf_le_reqMid` by name. Prices are supplied, not derived
+from household equilibrium; there is no household equilibrium
+and no alpha trade in R2. Investment is stock-building only with
+no current production input, output is `Φ k stock 0`, the bound
+and cap are primitives, and no monotonicity of `Φ` in stock is
+assumed. The sector witness has nonzero required investment at
+both legs and profit `7` at unit prices. The cap NEGATIVE shows
+only that dropping the cap destroys compactness of the feasible
+set in the witness technology; it does not show a maximiser
+fails to exist. Joint alpha and sector equilibrium remains
+OPEN: sector output would have to be the dividend bundle while
+alpha holdings multiply it, a bilinear term, and counting both
+sector profit and household dividends without a payment leg
+would double count. A firm equilibrium with sector choice inside
+the household economy (R3) is OPEN and not attempted here.
+
+Leak table, headline.
+* Root and contingent intermediate strip purchases: PAID by
+  buyers to selling households through the root budget; aggregate
+  net purchases are zero by exact strip clearing with initial
   holdings summing to one.
-* Intermediate dividends `alpha0 i k * divMid k d g`: PAID in kind
-  by sector production `F k (stockMid k d)` to root holders;
-  aggregate intermediate consumption names the whole bundle.
-* Leaf dividends `alpha1 i d k * divLeaf k d e g`: PAID in kind by
-  sector production `F k (stockLeaf k d e)` to contingent
-  intermediate holders; aggregate leaf consumption names the
-  whole bundle.
-* Required investment `reqRoot` and `reqMid`: PAID by initial
-  owners in proportion to `theta` through reduced goods
-  endowments; the receiver is sector stock maintenance, and exact
-  goods clearing subtracts total required investment once.
-* Root and intermediate consumption: PAID from endowment value
-  plus the value of initial root and intermediate claims, less
-  the `theta`-share of required investment cost, by budget
-  exhaustion.
-* Resale proceeds at a sequential spot price, capital gains and
-  issuance proceeds: NOWHERE in this round, and none is claimed.
-  The contingent claim price `q1 d k` is a root budget price for
-  holdings at node `d`, not a spot resale price paid at `d`.
-* Leaf spot purchases: NOWHERE; leaf consumption is leaf
-  endowment plus dividends in kind.
+* Intermediate and leaf dividends: created in kind by the
+  definition `F k stock` and PAID in kind to strip holders;
+  production cost is NOWHERE, no input is deducted, and double
+  counting across nodes is permitted.
+* Required investment: PAID as a deduction from initial owners
+  goods endowments in proportion to `theta`; the receiver as an
+  agent is NOWHERE, and sector profit is NOWHERE.
+* Leaf endowment budget charge: NOWHERE. Initial stock payment,
+  terminal stock value and root dividend: NOWHERE. Excess stock
+  above the shared branch maximum, depreciation loss and
+  production input: NOWHERE.
+* Resale proceeds, capital gains, issuance proceeds and leaf
+  spot purchases: NOWHERE, and none is claimed.
 
-Witness. Two households, one sector, intermediate shocks `Bool`,
-leaf shocks `Bool`, one good, initial holdings one half each, unit
-root and intermediate endowments, unit stock at every node,
-identity depreciation and constant unit production function, so
-required investment is zero and every dividend bundle is one, by
-production. Household zero weights intermediate consumption
-heavily and leaf consumption lightly; household one weights leaf
-consumption heavily and intermediate consumption lightly. Applying
-the headline by name and then joint optimality forces root
-holdings `(1, 0)` and intermediate holdings `(0, 1)` at every
-intermediate node. Holdings therefore change at the intermediate
-node, trade against initial holdings is nonzero, and the dividend
-bundles are derived from the production function and stock, not
-supplied. The witness does not claim unique prices.
+Leak table, R2 sector choice.
+* Sector output value in `sectorProfit`: output buyer NOWHERE.
+* Investment cost in `sectorProfit`: investment supplier
+  NOWHERE. Stock slack value, initial stock payment, terminal
+  stock value and profit receiver: NOWHERE.
 
-NEGATIVE. In the scalar node accounting of the same model with
-zero required investment, if initial holdings sum to one half
-instead of one, exact goods clearing, exact root and intermediate
-claim clearing, budget exhaustion and positive claim prices cannot
-hold together: aggregate budgets leave half the claim value
-unpaid. The initial-holdings sum is load-bearing accounting.
+Witness. Two households, one sector, shocks `Bool` at both
+levels, one good, initial holdings one half each, unit
+endowments, unit stock at every node, identity `Δ` and constant
+unit `F`, so required investment is zero and every dividend is
+one by definition. This witness is a strip specialisation only:
+production and investment are vacuous in it, since constant `F`
+does not respond to stock and `req` is zero. Applying the
+headline by name and joint optimality forces chosen root
+holdings `(1, 0)` for the intermediate strip and `(0, 1)` for
+each leaf strip. Both strips are chosen at the root; there is
+no resale at the intermediate node. No unique price is claimed.
+
+NEGATIVE. A standalone scalar accounting analogue, not the same
+model: unit endowments, zero investment, initial holdings one
+quarter each summing to one half. Exact goods clearing, exact
+strip clearing, budget exhaustion and positive strip prices
+cannot hold together, since aggregate budgets leave half the
+strip value unpaid. Optimality is not assumed in the NEGATIVE.
+The headline cannot drop the holdings sum hypothesis because
+`theta_sum` is a structure field of `TreeEconomy`, not a
+hypothesis of the headline theorem; the scalar analogue is the
+available check that the accounting is load-bearing.
 -/
 
 noncomputable section
@@ -142,8 +187,11 @@ goods, root claims, and contingent intermediate claims. -/
 abbrev Commodity (G D K : Type*) :=
   G ⊕ ((D × G) ⊕ (K ⊕ (D × K)))
 
-/-- Minimum root investment that sustains every intermediate stock
-from the root stock under depreciation `Δ`. -/
+/-- Componentwise minimum formal investment leg sustaining every
+intermediate stock from the root stock under the arbitrary
+operator `Δ`: one shared maximum over all intermediate branches,
+so branches below the maximum carry excess stock by free
+disposal. `Δ` has no hypotheses here and can create stock. -/
 def reqRoot (Δ : K -> (G -> ℝ) -> G -> ℝ) (stockRoot : K -> G -> ℝ)
     (stockMid : K -> D -> G -> ℝ) (k : K) (g : G) : ℝ :=
   max 0 ((Finset.univ.image
@@ -151,8 +199,10 @@ def reqRoot (Δ : K -> (G -> ℝ) -> G -> ℝ) (stockRoot : K -> G -> ℝ)
     (Finset.image_nonempty.mpr
       ⟨Classical.arbitrary D, Finset.mem_univ _⟩))
 
-/-- Minimum intermediate investment at node `d` that sustains every
-leaf stock below `d` from the intermediate stock. -/
+/-- Componentwise minimum formal investment leg at node `d`
+sustaining every leaf stock below `d`: one shared maximum over
+all leaf branches, excess stock on other branches by free
+disposal. `Δ` is unconstrained and can create stock. -/
 def reqMid (Δ : K -> (G -> ℝ) -> G -> ℝ)
     (stockMid : K -> D -> G -> ℝ)
     (stockLeaf : K -> D -> L -> G -> ℝ) (k : K) (d : D) (g : G) : ℝ :=
@@ -231,11 +281,16 @@ theorem reqMid_le_of_feasible (Δ : K -> (G -> ℝ) -> G -> ℝ)
   have h := hfeas e
   linarith
 
-/-- Depth-two tree economy. Utilities are over consumption plans on
-tree nodes, with no functional form imposed. Sector dividends are
-derived from the production function `F` applied to the stock
-path; required investment is derived by `reqRoot` and `reqMid`
-and paid by initial owners under the affordability hypotheses. -/
+/-- Depth-two tree economy. Utilities are over consumption plans
+on tree nodes, continuous, concave and strictly monotone.
+Dividends are definitional: `F` applied to the primitive stock
+path, with `F` unrestricted except nonnegativity and positivity
+somewhere, constant `F` allowed, no input deducted. `Δ` is
+arbitrary with no hypotheses. Required investment is the
+componentwise minimum formal leg, deducted from initial owners
+endowments; there is no sector agent. `theta_pos` gives every
+household a positive initial holding in every sector, and
+affordability is per good and per household. -/
 structure TreeEconomy (I K D L G : Type*) [Fintype I] [Fintype K]
     [Fintype D] [Fintype L] [Fintype G] [Nonempty D] [Nonempty L]
     where
@@ -276,11 +331,13 @@ namespace TreeEconomy
 
 variable (E : TreeEconomy I K D L G)
 
-/-- Production-derived dividend bundle at an intermediate node. -/
+/-- Definitional dividend bundle at an intermediate node: `F`
+applied to the primitive intermediate stock, no input deducted. -/
 def divMid (k : K) (d : D) (g : G) : ℝ :=
   E.F k (E.stockMid k d) g
 
-/-- Production-derived dividend bundle at a leaf node. -/
+/-- Definitional dividend bundle at a leaf node: `F` applied to
+the primitive leaf stock, no input deducted. -/
 def divLeaf (k : K) (d : D) (e : L) (g : G) : ℝ :=
   E.F k (E.stockLeaf k d e) g
 
@@ -292,15 +349,17 @@ theorem divLeaf_nonneg (k : K) (d : D) (e : L) (g : G) :
     0 ≤ E.divLeaf k d e g :=
   E.F_nonneg k _ (fun g' => E.stockLeaf_nonneg k d e g') g
 
-/-- Root goods endowment after the initial-owner share of required
-root investment is paid. -/
+/-- Root goods endowment after deducting the initial-owner share
+of required root investment. The deduction is PAID by initial
+owners; the receiver as an agent is NOWHERE. -/
 def endowRoot (i : I) (g : G) : ℝ :=
   E.omegaRoot i g
     - ∑ k, E.theta i k
         * reqRoot E.Δ E.stockRoot E.stockMid k g
 
-/-- Intermediate goods endowment after the initial-owner share of
-required intermediate investment is paid. -/
+/-- Intermediate goods endowment after deducting the
+initial-owner share of required intermediate investment. The
+receiver as an agent is NOWHERE. -/
 def endowMid (i : I) (d : D) (g : G) : ℝ :=
   E.omegaMid i d g
     - ∑ k, E.theta i k
@@ -317,9 +376,12 @@ theorem endowMid_pos (i : I) (d : D) (g : G) :
   have h := E.affordMid i d g
   linarith
 
-/-- Consumption plan on the depth-two tree. Root holdings pay the
-intermediate dividend; contingent intermediate holdings pay the
-leaf dividend below their node. -/
+/-- Consumption plan on the depth-two tree. The unlinked root
+strip `alpha0` pays the intermediate dividend and the unlinked
+contingent strip `alpha1 d` pays the leaf dividend below `d`;
+both are chosen at the root, with no resale between them. Leaf
+consumption adds the leaf endowment, which is unpriced and
+carries no budget charge. -/
 def plan (i : I) (xRoot : G -> ℝ) (xMid : D -> G -> ℝ)
     (alpha0 : K -> ℝ) (alpha1 : D -> K -> ℝ) :
     Node D L -> G -> ℝ :=
@@ -337,8 +399,10 @@ def utilityOf (i : I) (z : Commodity G D K -> ℝ) : ℝ :=
     (fun k => z (Sum.inr (Sum.inr (Sum.inl k))))
     (fun d k => z (Sum.inr (Sum.inr (Sum.inr (d, k))))))
 
-/-- Extended endowment: goods after required investment is paid,
-together with initial root and contingent intermediate claims. -/
+/-- Extended endowment: root and intermediate goods after the
+investment deduction, together with initial holdings of both
+dividend strips. The leaf endowment is not in the extended
+endowment and is never charged in the budget. -/
 def endowment (i : I) : Commodity G D K -> ℝ :=
   fun s => match s with
     | Sum.inl g => E.endowRoot i g
@@ -486,9 +550,10 @@ theorem utilityOf_nonsatiation (i : I) :
     · exact ⟨Sum.inl (), g0, by simp [plan]⟩
 
 /-- The extended-commodity Arrow-Debreu economy underneath `E`.
-There are no firms in the extended economy: required investment
-is paid through reduced goods endowments, and root and contingent
-intermediate claims are traded commodities in the root budget. -/
+Firms are `Empty`: there is no sector agent, no sector budget
+and no sector profit. Required investment is a deduction from
+goods endowments with receiver NOWHERE as an agent, and the two
+dividend strips are root-traded commodities. -/
 def toArrow : ArrowDebreu.Economy I Empty (Commodity G D K) where
   U := E.utilityOf
   U_cont := E.utilityOf_continuous
@@ -535,9 +600,11 @@ def valueOf (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
     + claimPortfolioValue q0 alpha0
     + ∑ d, claimPortfolioValue (q1 d) (alpha1 d)
 
-/-- Household wealth in the root budget: endowment and initial
-claim value, less the initial-owner share of required investment
-cost at root and intermediate prices. -/
+/-- Household wealth in the root budget: root and intermediate
+endowment value and initial strip value, less the initial-owner
+share of required investment cost at Arrow prices. Leaf
+endowment value, terminal stock value and any root dividend are
+NOWHERE in wealth. -/
 def wealthOf (E : TreeEconomy I K D L G) (pRoot : G -> ℝ)
     (pMid : D -> G -> ℝ) (q0 : K -> ℝ) (q1 : D -> K -> ℝ)
     (i : I) : ℝ :=
@@ -702,15 +769,19 @@ namespace TreeEconomy
 
 variable (E : TreeEconomy I K D L G)
 
-/-- **Depth-two tree claim-trade equilibrium with
-production-derived dividends.** Root and intermediate spot prices
-and root and contingent intermediate claim prices are positive and
-jointly normalised; root and contingent intermediate holdings are
-chosen jointly with consumption and clear exactly; goods clear
-exactly after required investment is paid; budgets bind;
-optimality is joint; aggregate intermediate and leaf consumption
-name the whole production dividend bundles; stock feasibility and
-investment minimality hold at the derived required investment. -/
+/-- **Depth-two dated-commodity strip trade with definitional
+production dividends.** Root and intermediate Arrow prices and
+both strip prices are positive and jointly normalised; these are
+root budget Arrow prices, not spot prices. Both unlinked strips
+are chosen jointly with consumption at the root and clear
+exactly; there is no resale and no sector choice. The statement
+does not assert holdings differ from `theta` or that trade
+occurs, and is vacuous as a trade statement for empty or
+singleton `K`. Goods clear exactly after the investment
+deduction; budgets bind; optimality is joint; aggregate
+intermediate and leaf consumption name the whole definitional
+dividend bundles; the formal investment legs are componentwise
+minimal for the primitive stock path. -/
 theorem tree_trade_equilibrium_exists :
     ∃ (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
       (q0 : K -> ℝ) (q1 : D -> K -> ℝ)
@@ -1270,14 +1341,14 @@ theorem tree_trade_equilibrium_exists :
 
 end TreeEconomy
 
-/-! ### Witness: rebalancing actually happens -/
+/-! ### Witness: chosen root strips differ, no resale -/
 
 /-- Two households, one sector, intermediate and leaf shocks
 `Bool`, one good. Household zero weights intermediate consumption
 heavily; household one weights leaf consumption heavily. Stock is
-unit at every node, depreciation is identity, and the production
-function is constant unit, so dividends are one by production and
-required investment is zero. -/
+unit at every node, `Δ` is identity, and `F` is constant unit,
+so dividends are one by definition and required investment is
+zero: production and investment are vacuous in this witness. -/
 def witnessEconomy : TreeEconomy (Fin 2) Unit Bool Bool Unit where
   U := fun i c => if i = 0 then
       4 * c (Sum.inl ()) ()
@@ -1422,13 +1493,14 @@ theorem witness_divMid (k : Unit) (d : Bool) (g : Unit) :
 theorem witness_divLeaf (k : Unit) (d e : Bool) (g : Unit) :
     witnessEconomy.divLeaf k d e g = 1 := rfl
 
-/-- Applying the headline to the witness economy forces root
-holdings `(1, 0)` and intermediate holdings `(0, 1)` at every
-intermediate node: household zero holds the claim through the
-intermediate dividend, then household one holds it for the leaf
-dividend. Holdings change at the intermediate node and differ
-from initial holdings. Dividends are one by production and
-required investment is zero. No unique price is claimed. -/
+/-- Applying the headline to the witness economy forces the
+chosen root strips to `(1, 0)` for the intermediate dividend and
+`(0, 1)` for every leaf dividend strip. Both strips are chosen
+at the root in one budget; there is no resale at the
+intermediate node and no sequential holding period. Dividends
+are one by definition from constant `F` and required investment
+is zero, so production and investment are vacuous here. No
+unique price is claimed. -/
 theorem witness_tree_trade :
     ∃ (pRoot : Unit -> ℝ) (pMid : Bool -> Unit -> ℝ)
       (q0 : Unit -> ℝ) (q1 : Bool -> Unit -> ℝ)
@@ -1936,11 +2008,13 @@ theorem witness_tree_trade :
   rw [htheta] at h
   norm_num at h
 
-/-- NEGATIVE: initial holdings summing to one half cannot support
-exact goods clearing, exact root and intermediate claim clearing,
-budget exhaustion and positive claim prices in the scalar node
-accounting with zero required investment. Half the claim value
-is unpaid. -/
+/-- NEGATIVE: standalone scalar analogue, not the same model.
+Unit endowments, zero investment, initial holdings one quarter
+each summing to one half cannot support exact goods clearing,
+exact strip clearing, budget exhaustion and positive strip
+prices; half the strip value is unpaid. Optimality is not
+assumed. `theta_sum` is a structure field, so the headline
+itself cannot drop it; this analogue checks the accounting. -/
 theorem theta_sum_NEGATIVE :
     ¬ ∃ (pR pM q0 q1 xR0 xR1 xM0 xM1 a00 a01 a10 a11 : ℝ),
       0 < q0 ∧ 0 < q1 ∧
@@ -1958,6 +2032,863 @@ theorem theta_sum_NEGATIVE :
     linarith only [hb0, hb1]
   rw [hroot, hmid, ha0, ha1] at hsum
   linarith only [hsum, hq0, hq1]
+
+/-! ### Sector choice on the depth-two tree (R2) -/
+
+/-- Sector technology on the depth-two tree, mirroring
+`GeneralOwnership.ProdEconomy`: depreciation operator with
+continuity, monotonicity, nonnegativity, below-stock and
+concavity; primitive root stock; set-valued output map `Φ` with
+nonnegative outputs, zero output feasible, zero stock allowing
+only zero output, convex closed graph, output bound and
+investment cap. Output in `treeFeasible` is `Φ k stock 0`:
+investment builds stock only and is not a current input. -/
+structure SectorTech (K D L G : Type*) [Fintype K] [Fintype D]
+    [Fintype L] [Fintype G] [Nonempty D] [Nonempty L] where
+  Δ : K -> (G -> ℝ) -> G -> ℝ
+  Δ_cont : ∀ k, Continuous (Δ k)
+  Δ_mono : ∀ k (s s' : G -> ℝ), (∀ g, s g ≤ s' g) ->
+    ∀ g, Δ k s g ≤ Δ k s' g
+  Δ_nonneg : ∀ k (s : G -> ℝ), (∀ g, 0 ≤ s g) ->
+    ∀ g, 0 ≤ Δ k s g
+  Δ_le : ∀ k (s : G -> ℝ), (∀ g, 0 ≤ s g) -> ∀ g, Δ k s g ≤ s g
+  Δ_concave : ∀ k (s s' : G -> ℝ) (a b : ℝ), 0 ≤ a -> 0 ≤ b ->
+    a + b = 1 -> ∀ g,
+      a * Δ k s g + b * Δ k s' g ≤ Δ k (a • s + b • s') g
+  stockRoot : K -> G -> ℝ
+  stockRoot_nonneg : ∀ k g, 0 ≤ stockRoot k g
+  Φ : K -> (G -> ℝ) -> (G -> ℝ) -> Set (G -> ℝ)
+  Φ_nonneg : ∀ k (s inv out : G -> ℝ), out ∈ Φ k s inv ->
+    ∀ g, 0 ≤ out g
+  Φ_zero : ∀ k (s : G -> ℝ), (∀ g, 0 ≤ s g) -> (0 : G -> ℝ) ∈ Φ k s 0
+  Φ_zero_stock : ∀ k (inv out : G -> ℝ), out ∈ Φ k 0 inv ->
+    ∀ g, out g = 0
+  Φ_graph_convex : ∀ k,
+    Convex ℝ (GeneralOwnership.productionGraph (Φ k))
+  Φ_graph_closed : ∀ k,
+    IsClosed (GeneralOwnership.productionGraph (Φ k))
+  bound : K -> G -> ℝ
+  Φ_bound : ∀ k (s inv out : G -> ℝ), out ∈ Φ k s inv ->
+    ∀ g, out g ≤ bound k g
+  cap : K -> G -> ℝ
+  cap_nonneg : ∀ k g, 0 ≤ cap k g
+
+/-- Sector tuple on the tree: intermediate stock, leaf stock,
+root investment, intermediate investment, intermediate output,
+leaf output. -/
+abbrev TreeTuple (D L G : Type*) :=
+  (D -> G -> ℝ) × (D -> L -> G -> ℝ) × (G -> ℝ) ×
+    (D -> G -> ℝ) × (D -> G -> ℝ) × (D -> L -> G -> ℝ)
+
+/-- Feasible sector tuple for sector `k`: nonnegative stocks and
+investment, outputs in `Φ k stock 0`, and stock recursion at
+both legs. No cap here; the cap is in `treeTupleSet`. -/
+def treeFeasible (S : SectorTech K D L G) (k : K)
+    (z : TreeTuple D L G) : Prop :=
+  (∀ d g, 0 ≤ z.1 d g) ∧ (∀ d e g, 0 ≤ z.2.1 d e g) ∧
+  (∀ g, 0 ≤ z.2.2.1 g) ∧ (∀ d g, 0 ≤ z.2.2.2.1 d g) ∧
+  (∀ d, z.2.2.2.2.1 d ∈ S.Φ k (z.1 d) 0) ∧
+  (∀ d e, z.2.2.2.2.2 d e ∈ S.Φ k (z.2.1 d e) 0) ∧
+  (∀ d g, z.1 d g ≤ S.Δ k (S.stockRoot k) g + z.2.2.1 g) ∧
+  (∀ d e g, z.2.1 d e g ≤ S.Δ k (z.1 d) g + z.2.2.2.1 d g)
+
+/-- Capped feasible sector tuples, written as an intersection so
+closedness is factor by factor, as in `ProdEconomy.pathTupleSet`.
+Use `mem_treeTupleSet` for the feasible-plus-cap form. -/
+def treeTupleSet (S : SectorTech K D L G) (k : K) :
+    Set (TreeTuple D L G) :=
+  (⋂ d, ⋂ g, {z | 0 ≤ z.1 d g}) ∩
+  ((⋂ d, ⋂ e, ⋂ g, {z | 0 ≤ z.2.1 d e g}) ∩
+  ((⋂ g, {z | 0 ≤ z.2.2.1 g}) ∩
+  ((⋂ d, ⋂ g, {z | 0 ≤ z.2.2.2.1 d g}) ∩
+  ((⋂ d, {z | (z.1 d, (0 : G -> ℝ), z.2.2.2.2.1 d) ∈
+      GeneralOwnership.productionGraph (S.Φ k)}) ∩
+  ((⋂ d, ⋂ e, {z | (z.2.1 d e, (0 : G -> ℝ), z.2.2.2.2.2 d e) ∈
+      GeneralOwnership.productionGraph (S.Φ k)}) ∩
+  ((⋂ d, ⋂ g, {z | z.1 d g
+      ≤ S.Δ k (S.stockRoot k) g + z.2.2.1 g}) ∩
+  ((⋂ d, ⋂ e, ⋂ g, {z | z.2.1 d e g
+      ≤ S.Δ k (z.1 d) g + z.2.2.2.1 d g}) ∩
+  ((⋂ g, {z | z.2.2.1 g ≤ S.cap k g}) ∩
+  (⋂ d, ⋂ g, {z | z.2.2.2.1 d g ≤ S.cap k g})))))))))
+
+theorem mem_treeTupleSet {S : SectorTech K D L G} {k : K}
+    {z : TreeTuple D L G} :
+    z ∈ treeTupleSet S k ↔ treeFeasible S k z ∧
+      (∀ g, z.2.2.1 g ≤ S.cap k g) ∧
+      (∀ d g, z.2.2.2.1 d g ≤ S.cap k g) := by
+  constructor
+  · intro hz
+    obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩ := hz
+    refine ⟨⟨fun d g => Set.mem_iInter.mp (Set.mem_iInter.mp h1 d) g,
+      fun d e g => Set.mem_iInter.mp
+        (Set.mem_iInter.mp (Set.mem_iInter.mp h2 d) e) g,
+      fun g => Set.mem_iInter.mp h3 g,
+      fun d g => Set.mem_iInter.mp (Set.mem_iInter.mp h4 d) g,
+      fun d => (Set.mem_iInter.mp h5 d).2.2,
+      fun d e => (Set.mem_iInter.mp
+        (Set.mem_iInter.mp h6 d) e).2.2,
+      fun d g => Set.mem_iInter.mp (Set.mem_iInter.mp h7 d) g,
+      fun d e g => Set.mem_iInter.mp
+        (Set.mem_iInter.mp (Set.mem_iInter.mp h8 d) e) g⟩,
+      fun g => Set.mem_iInter.mp h9 g,
+      fun d g => Set.mem_iInter.mp (Set.mem_iInter.mp h10 d) g⟩
+  · rintro ⟨⟨h1, h2, h3, h4, h5, h6, h7, h8⟩, h9, h10⟩
+    refine ⟨Set.mem_iInter.mpr fun d => Set.mem_iInter.mpr
+        fun g => h1 d g,
+      Set.mem_iInter.mpr fun d => Set.mem_iInter.mpr fun e =>
+        Set.mem_iInter.mpr fun g => h2 d e g,
+      Set.mem_iInter.mpr fun g => h3 g,
+      Set.mem_iInter.mpr fun d => Set.mem_iInter.mpr
+        fun g => h4 d g,
+      Set.mem_iInter.mpr fun d =>
+        ⟨h1 d, fun g => by simp, h5 d⟩,
+      Set.mem_iInter.mpr fun d => Set.mem_iInter.mpr fun e =>
+        ⟨h2 d e, fun g => by simp, h6 d e⟩,
+      Set.mem_iInter.mpr fun d => Set.mem_iInter.mpr
+        fun g => h7 d g,
+      Set.mem_iInter.mpr fun d => Set.mem_iInter.mpr fun e =>
+        Set.mem_iInter.mpr fun g => h8 d e g,
+      Set.mem_iInter.mpr fun g => h9 g,
+      Set.mem_iInter.mpr fun d => Set.mem_iInter.mpr
+        fun g => h10 d g⟩
+
+/-- Sector profit at node state prices: intermediate and leaf
+output value less root and intermediate investment value.
+Output buyer NOWHERE, investment supplier NOWHERE, profit
+receiver NOWHERE. -/
+def sectorProfit (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (pLeaf : D -> L -> G -> ℝ) (z : TreeTuple D L G) : ℝ :=
+  (∑ d, ∑ g, pMid d g * z.2.2.2.2.1 d g)
+    + (∑ d, ∑ e, ∑ g, pLeaf d e g * z.2.2.2.2.2 d e g)
+    - (∑ g, pRoot g * z.2.2.1 g)
+    - (∑ d, ∑ g, pMid d g * z.2.2.2.1 d g)
+
+theorem treeTupleSet_zero_mem (S : SectorTech K D L G) (k : K) :
+    ((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 0),
+      (fun _ _ => 0), (fun _ _ => 0), (fun _ _ _ => 0)) ∈
+      treeTupleSet S k := by
+  rw [mem_treeTupleSet]
+  refine ⟨⟨fun d g => le_refl 0, fun d e g => le_refl 0,
+    fun g => le_refl 0, fun d g => le_refl 0,
+    fun d => S.Φ_zero k 0 (fun g => by simp),
+    fun d e => S.Φ_zero k 0 (fun g => by simp),
+    fun d g => ?_, fun d e g => ?_⟩,
+    fun g => S.cap_nonneg k g, fun d g => S.cap_nonneg k g⟩
+  · have h := S.Δ_nonneg k (S.stockRoot k)
+      (fun g' => S.stockRoot_nonneg k g') g
+    linarith
+  · have h := S.Δ_nonneg k (fun _ => 0) (fun g' => le_refl 0) g
+    linarith
+
+theorem treeTupleSet_nonempty (S : SectorTech K D L G) (k : K) :
+    (treeTupleSet S k).Nonempty :=
+  ⟨_, treeTupleSet_zero_mem S k⟩
+
+/-- `treeTupleSet` is convex: graph convexity mixes outputs and
+`Δ_concave` makes the leaf stock recursion survive mixing. -/
+theorem treeTupleSet_convex (S : SectorTech K D L G) (k : K) :
+    Convex ℝ (treeTupleSet S k) := by
+  intro z hz z' hz' a b ha hb hab
+  rw [mem_treeTupleSet] at hz hz' ⊢
+  obtain ⟨⟨hsM, hsL, hiR, hiM, hoM, hoL, hrecM, hrecL⟩,
+    hcapR, hcapM⟩ := hz
+  obtain ⟨⟨hsM', hsL', hiR', hiM', hoM', hoL', hrecM', hrecL'⟩,
+    hcapR', hcapM'⟩ := hz'
+  refine ⟨⟨fun d g => ?_, fun d e g => ?_, fun g => ?_,
+    fun d g => ?_, fun d => ?_, fun d e => ?_,
+    fun d g => ?_, fun d e g => ?_⟩,
+    fun g => ?_, fun d g => ?_⟩
+  · simp only [Prod.add_fst, Prod.smul_fst, Pi.add_apply,
+      Pi.smul_apply, smul_eq_mul]
+    exact add_nonneg (mul_nonneg ha (hsM d g))
+      (mul_nonneg hb (hsM' d g))
+  · simp only [Prod.add_snd, Prod.smul_snd, Prod.add_fst,
+      Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    exact add_nonneg (mul_nonneg ha (hsL d e g))
+      (mul_nonneg hb (hsL' d e g))
+  · simp only [Prod.add_snd, Prod.smul_snd, Prod.add_fst,
+      Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    exact add_nonneg (mul_nonneg ha (hiR g))
+      (mul_nonneg hb (hiR' g))
+  · simp only [Prod.add_snd, Prod.smul_snd, Prod.add_fst,
+      Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    exact add_nonneg (mul_nonneg ha (hiM d g))
+      (mul_nonneg hb (hiM' d g))
+  · have hgraph := S.Φ_graph_convex k
+      (x := (z.1 d, (0 : G -> ℝ), z.2.2.2.2.1 d))
+      (y := (z'.1 d, (0 : G -> ℝ), z'.2.2.2.2.1 d))
+      ⟨hsM d, fun g => by simp, hoM d⟩
+      ⟨hsM' d, fun g => by simp, hoM' d⟩ ha hb hab
+    have hout := hgraph.2.2
+    simp only [Prod.add_fst, Prod.add_snd, Prod.smul_fst,
+      Prod.smul_snd, smul_zero, add_zero] at hout
+    simp only [Prod.add_fst, Prod.add_snd, Prod.smul_fst,
+      Prod.smul_snd, Pi.add_apply, Pi.smul_apply]
+    exact hout
+  · have hgraph := S.Φ_graph_convex k
+      (x := (z.2.1 d e, (0 : G -> ℝ), z.2.2.2.2.2 d e))
+      (y := (z'.2.1 d e, (0 : G -> ℝ), z'.2.2.2.2.2 d e))
+      ⟨hsL d e, fun g => by simp, hoL d e⟩
+      ⟨hsL' d e, fun g => by simp, hoL' d e⟩ ha hb hab
+    have hout := hgraph.2.2
+    simp only [Prod.add_fst, Prod.add_snd, Prod.smul_fst,
+      Prod.smul_snd, smul_zero, add_zero] at hout
+    simp only [Prod.add_fst, Prod.add_snd, Prod.smul_fst,
+      Prod.smul_snd, Pi.add_apply, Pi.smul_apply]
+    exact hout
+  · simp only [Prod.add_fst, Prod.add_snd, Prod.smul_fst,
+      Prod.smul_snd, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    have h1 := mul_le_mul_of_nonneg_left (hrecM d g) ha
+    have h2 := mul_le_mul_of_nonneg_left (hrecM' d g) hb
+    have hΔ : a * S.Δ k (S.stockRoot k) g
+        + b * S.Δ k (S.stockRoot k) g
+        = S.Δ k (S.stockRoot k) g := by
+      rw [← add_mul, hab, one_mul]
+    linarith
+  · simp only [Prod.add_fst, Prod.add_snd, Prod.smul_fst,
+      Prod.smul_snd, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    have hconc := S.Δ_concave k (z.1 d) (z'.1 d) a b ha hb hab g
+    have h1 := mul_le_mul_of_nonneg_left (hrecL d e g) ha
+    have h2 := mul_le_mul_of_nonneg_left (hrecL' d e g) hb
+    linarith
+  · simp only [Prod.add_snd, Prod.smul_snd, Prod.add_fst,
+      Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    have h1 := mul_le_mul_of_nonneg_left (hcapR g) ha
+    have h2 := mul_le_mul_of_nonneg_left (hcapR' g) hb
+    have h3 : a * S.cap k g + b * S.cap k g = S.cap k g := by
+      rw [← add_mul, hab, one_mul]
+    linarith
+  · simp only [Prod.add_snd, Prod.smul_snd, Prod.add_fst,
+      Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    have h1 := mul_le_mul_of_nonneg_left (hcapM d g) ha
+    have h2 := mul_le_mul_of_nonneg_left (hcapM' d g) hb
+    have h3 : a * S.cap k g + b * S.cap k g = S.cap k g := by
+      rw [← add_mul, hab, one_mul]
+    linarith
+
+/-- `treeTupleSet` is closed: every factor is closed, using the
+closed production graph and continuity of `Δ`. -/
+theorem treeTupleSet_closed (S : SectorTech K D L G) (k : K) :
+    IsClosed (treeTupleSet S k) := by
+  have hc1 : ∀ d g, Continuous
+      fun z : TreeTuple D L G => z.1 d g :=
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp continuous_fst)
+  have hc2 : ∀ d e g, Continuous
+      fun z : TreeTuple D L G => z.2.1 d e g :=
+    fun d e g => (continuous_apply g).comp
+      ((continuous_apply e).comp
+        ((continuous_apply d).comp
+          (continuous_fst.comp continuous_snd)))
+  have hc3 : ∀ g, Continuous
+      fun z : TreeTuple D L G => z.2.2.1 g :=
+    fun g => (continuous_apply g).comp
+      (continuous_fst.comp
+        (continuous_snd.comp continuous_snd))
+  have hc4 : ∀ d g, Continuous
+      fun z : TreeTuple D L G => z.2.2.2.1 d g :=
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
+        (continuous_fst.comp
+          (continuous_snd.comp
+            (continuous_snd.comp continuous_snd))))
+  unfold treeTupleSet
+  refine IsClosed.inter ?_ (IsClosed.inter ?_ (IsClosed.inter ?_
+    (IsClosed.inter ?_ (IsClosed.inter ?_ (IsClosed.inter ?_
+    (IsClosed.inter ?_ (IsClosed.inter ?_ (IsClosed.inter ?_
+    ?_))))))))
+  · exact isClosed_iInter fun d => isClosed_iInter fun g =>
+      isClosed_le continuous_const (hc1 d g)
+  · exact isClosed_iInter fun d => isClosed_iInter fun e =>
+      isClosed_iInter fun g =>
+        isClosed_le continuous_const (hc2 d e g)
+  · exact isClosed_iInter fun g =>
+      isClosed_le continuous_const (hc3 g)
+  · exact isClosed_iInter fun d => isClosed_iInter fun g =>
+      isClosed_le continuous_const (hc4 d g)
+  · exact isClosed_iInter fun d =>
+      (S.Φ_graph_closed k).preimage
+        (((continuous_apply d).comp continuous_fst).prodMk
+          (continuous_const.prodMk
+            ((continuous_apply d).comp
+              (continuous_fst.comp
+                (continuous_snd.comp
+                  (continuous_snd.comp
+                    (continuous_snd.comp continuous_snd)))))))
+  · exact isClosed_iInter fun d => isClosed_iInter fun e =>
+      (S.Φ_graph_closed k).preimage
+        (((continuous_apply e).comp
+            ((continuous_apply d).comp
+              (continuous_fst.comp continuous_snd))).prodMk
+          (continuous_const.prodMk
+            ((continuous_apply e).comp
+              ((continuous_apply d).comp
+                (continuous_snd.comp
+                  (continuous_snd.comp
+                    (continuous_snd.comp
+                      (continuous_snd.comp continuous_snd))))))))
+  · exact isClosed_iInter fun d => isClosed_iInter fun g =>
+      isClosed_le (hc1 d g) (continuous_const.add (hc3 g))
+  · exact isClosed_iInter fun d => isClosed_iInter fun e =>
+      isClosed_iInter fun g =>
+        isClosed_le (hc2 d e g)
+          (((continuous_apply g).comp
+              ((S.Δ_cont k).comp
+                ((continuous_apply d).comp
+                  continuous_fst))).add (hc4 d g))
+  · exact isClosed_iInter fun g =>
+      isClosed_le (hc3 g) continuous_const
+  · exact isClosed_iInter fun d => isClosed_iInter fun g =>
+      isClosed_le (hc4 d g) continuous_const
+
+/-- `treeTupleSet` is compact: closed and inside the box from
+the investment cap, the output bound and the stock bounds
+`stockRoot + cap` and `stockRoot + 2 * cap` from `Δ_le`. -/
+theorem treeTupleSet_compact (S : SectorTech K D L G) (k : K) :
+    IsCompact (treeTupleSet S k) := by
+  have hbox : IsCompact
+      ((Set.univ.pi fun _ : D => Set.univ.pi fun g =>
+          Set.Icc 0 (S.stockRoot k g + S.cap k g)) ×ˢ
+        (Set.univ.pi fun _ : D => Set.univ.pi fun _ : L =>
+          Set.univ.pi fun g =>
+            Set.Icc 0 (S.stockRoot k g + 2 * S.cap k g)) ×ˢ
+        (Set.univ.pi fun g => Set.Icc 0 (S.cap k g)) ×ˢ
+        (Set.univ.pi fun _ : D => Set.univ.pi fun g =>
+          Set.Icc 0 (S.cap k g)) ×ˢ
+        (Set.univ.pi fun _ : D => Set.univ.pi fun g =>
+          Set.Icc 0 (S.bound k g)) ×ˢ
+        (Set.univ.pi fun _ : D => Set.univ.pi fun _ : L =>
+          Set.univ.pi fun g => Set.Icc 0 (S.bound k g))) :=
+    (isCompact_univ_pi fun _ => isCompact_univ_pi fun _ =>
+        isCompact_Icc).prod
+      ((isCompact_univ_pi fun _ => isCompact_univ_pi fun _ =>
+          isCompact_univ_pi fun _ => isCompact_Icc).prod
+        ((isCompact_univ_pi fun _ => isCompact_Icc).prod
+          ((isCompact_univ_pi fun _ => isCompact_univ_pi fun _ =>
+              isCompact_Icc).prod
+            ((isCompact_univ_pi fun _ => isCompact_univ_pi fun _ =>
+                isCompact_Icc).prod
+              (isCompact_univ_pi fun _ => isCompact_univ_pi fun _ =>
+                isCompact_univ_pi fun _ => isCompact_Icc)))))
+  refine hbox.of_isClosed_subset (treeTupleSet_closed S k) ?_
+  intro z hz
+  rw [mem_treeTupleSet] at hz
+  obtain ⟨⟨hsM, hsL, hiR, hiM, hoM, hoL, hrecM, hrecL⟩,
+    hcapR, hcapM⟩ := hz
+  have hstockM : ∀ d g,
+      z.1 d g ≤ S.stockRoot k g + S.cap k g := by
+    intro d g
+    have h1 := hrecM d g
+    have h2 := S.Δ_le k (S.stockRoot k)
+      (fun g' => S.stockRoot_nonneg k g') g
+    have h3 := hcapR g
+    linarith
+  refine ⟨Set.mem_univ_pi.mpr fun d => Set.mem_univ_pi.mpr
+      fun g => ⟨hsM d g, hstockM d g⟩,
+    Set.mem_univ_pi.mpr fun d => Set.mem_univ_pi.mpr fun e =>
+      Set.mem_univ_pi.mpr fun g => ⟨hsL d e g, ?_⟩,
+    Set.mem_univ_pi.mpr fun g => ⟨hiR g, hcapR g⟩,
+    Set.mem_univ_pi.mpr fun d => Set.mem_univ_pi.mpr
+      fun g => ⟨hiM d g, hcapM d g⟩,
+    Set.mem_univ_pi.mpr fun d => Set.mem_univ_pi.mpr fun g =>
+      ⟨S.Φ_nonneg k _ _ _ (hoM d) g, S.Φ_bound k _ _ _ (hoM d) g⟩,
+    Set.mem_univ_pi.mpr fun d => Set.mem_univ_pi.mpr fun e =>
+      Set.mem_univ_pi.mpr fun g =>
+        ⟨S.Φ_nonneg k _ _ _ (hoL d e) g,
+          S.Φ_bound k _ _ _ (hoL d e) g⟩⟩
+  have h1 := hrecL d e g
+  have h2 := S.Δ_le k (z.1 d) (fun g' => hsM d g') g
+  have h3 := hstockM d g
+  have h4 := hcapM d g
+  linarith
+
+theorem sectorProfit_continuous (pRoot : G -> ℝ)
+    (pMid : D -> G -> ℝ) (pLeaf : D -> L -> G -> ℝ) :
+    Continuous (sectorProfit pRoot pMid pLeaf) := by
+  unfold sectorProfit
+  refine (((continuous_finsetSum _ fun d _ =>
+      continuous_finsetSum _ fun g _ =>
+        continuous_const.mul
+          ((continuous_apply g).comp
+            ((continuous_apply d).comp
+              (continuous_fst.comp
+                (continuous_snd.comp
+                  (continuous_snd.comp
+                    (continuous_snd.comp continuous_snd)))))))).add
+    (continuous_finsetSum _ fun d _ =>
+      continuous_finsetSum _ fun e _ =>
+        continuous_finsetSum _ fun g _ =>
+          continuous_const.mul
+            ((continuous_apply g).comp
+              ((continuous_apply e).comp
+                ((continuous_apply d).comp
+                  (continuous_snd.comp
+                    (continuous_snd.comp
+                      (continuous_snd.comp
+                        (continuous_snd.comp
+                          continuous_snd)))))))))).sub
+    (continuous_finsetSum _ fun g _ =>
+      continuous_const.mul
+        ((continuous_apply g).comp
+          (continuous_fst.comp
+            (continuous_snd.comp continuous_snd))))).sub
+    (continuous_finsetSum _ fun d _ =>
+      continuous_finsetSum _ fun g _ =>
+        continuous_const.mul
+          ((continuous_apply g).comp
+            ((continuous_apply d).comp
+              (continuous_fst.comp
+                (continuous_snd.comp
+                  (continuous_snd.comp continuous_snd))))))
+
+/-- **Sector best response at supplied node state prices.**
+PROVED as stated, PARTIAL as sector choice: a capped feasible
+tuple maximises `sectorProfit`, profit is nonnegative, and
+investment equals the `reqRoot` and `reqMid` minima for the
+chosen stocks. Prices are supplied; there is no household
+equilibrium and no alpha trade here. Investment is
+stock-building only, output is `Φ k stock 0`, bound and cap are
+primitives, and no monotonicity of `Φ` in stock is assumed.
+Output buyer NOWHERE, investment supplier NOWHERE, slack,
+initial and terminal stock value and profit receiver NOWHERE. -/
+theorem sector_best_response (S : SectorTech K D L G) (k : K)
+    (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (pLeaf : D -> L -> G -> ℝ)
+    (hpRoot : ∀ g, 0 < pRoot g) (hpMid : ∀ d g, 0 < pMid d g)
+    (_hpLeaf : ∀ d e g, 0 ≤ pLeaf d e g) :
+    ∃ z : TreeTuple D L G, z ∈ treeTupleSet S k ∧
+      (∀ z' : TreeTuple D L G, z' ∈ treeTupleSet S k ->
+        sectorProfit pRoot pMid pLeaf z'
+          ≤ sectorProfit pRoot pMid pLeaf z) ∧
+      0 ≤ sectorProfit pRoot pMid pLeaf z ∧
+      (∀ g, z.2.2.1 g
+        = reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1) k g) ∧
+      (∀ d g, z.2.2.2.1 d g
+        = reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g) := by
+  obtain ⟨z, hz, hmax⟩ :=
+    (treeTupleSet_compact S k).exists_isMaxOn
+      (treeTupleSet_nonempty S k)
+      (sectorProfit_continuous pRoot pMid pLeaf).continuousOn
+  rw [mem_treeTupleSet] at hz
+  obtain ⟨⟨hsM, hsL, hiR, hiM, hoM, hoL, hrecM, hrecL⟩,
+    hcapR, hcapM⟩ := hz
+  have hz_mem : z ∈ treeTupleSet S k := by
+    rw [mem_treeTupleSet]
+    exact ⟨⟨hsM, hsL, hiR, hiM, hoM, hoL, hrecM, hrecL⟩,
+      hcapR, hcapM⟩
+  have hreqR_le : ∀ g,
+      reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1) k g
+        ≤ z.2.2.1 g :=
+    fun g => reqRoot_le_of_feasible S.Δ
+      (fun _ => S.stockRoot k) (fun _ => z.1) k g (hiR g)
+      (fun d => hrecM d g)
+  have hreqM_le : ∀ d g,
+      reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g
+        ≤ z.2.2.2.1 d g :=
+    fun d g => reqMid_le_of_feasible S.Δ
+      (fun _ => z.1) (fun _ => z.2.1) k d g (hiM d g)
+      (fun e => hrecL d e g)
+  have hcomp_mem : (z.1, z.2.1,
+      (fun g => reqRoot S.Δ (fun _ => S.stockRoot k)
+        (fun _ => z.1) k g),
+      (fun d g => reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1)
+        k d g),
+      z.2.2.2.2.1, z.2.2.2.2.2) ∈ treeTupleSet S k := by
+    rw [mem_treeTupleSet]
+    refine ⟨⟨hsM, hsL,
+      fun g => reqRoot_nonneg S.Δ (fun _ => S.stockRoot k)
+        (fun _ => z.1) k g,
+      fun d g => reqMid_nonneg S.Δ (fun _ => z.1)
+        (fun _ => z.2.1) k d g,
+      hoM, hoL,
+      fun d g => stockMid_le_reqRoot S.Δ
+        (fun _ => S.stockRoot k) (fun _ => z.1) k d g,
+      fun d e g => stockLeaf_le_reqMid S.Δ
+        (fun _ => z.1) (fun _ => z.2.1) k d e g⟩,
+      fun g => le_trans (hreqR_le g) (hcapR g),
+      fun d g => le_trans (hreqM_le d g) (hcapM d g)⟩
+  have hsumR : (∑ g, pRoot g
+        * reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1)
+            k g)
+      = (∑ g, pRoot g * z.2.2.1 g)
+        - ∑ g, pRoot g * (z.2.2.1 g
+            - reqRoot S.Δ (fun _ => S.stockRoot k)
+                (fun _ => z.1) k g) := by
+    rw [← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun g _ => by ring
+  have hsumM : (∑ d, ∑ g, pMid d g
+        * reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g)
+      = (∑ d, ∑ g, pMid d g * z.2.2.2.1 d g)
+        - ∑ d, ∑ g, pMid d g * (z.2.2.2.1 d g
+            - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1)
+                k d g) := by
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun d _ => ?_
+    rw [← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun g _ => by ring
+  have hprofit_comp : sectorProfit pRoot pMid pLeaf
+        (z.1, z.2.1,
+          (fun g => reqRoot S.Δ (fun _ => S.stockRoot k)
+            (fun _ => z.1) k g),
+          (fun d g => reqMid S.Δ (fun _ => z.1)
+            (fun _ => z.2.1) k d g),
+          z.2.2.2.2.1, z.2.2.2.2.2)
+      = sectorProfit pRoot pMid pLeaf z
+        + (∑ g, pRoot g * (z.2.2.1 g
+            - reqRoot S.Δ (fun _ => S.stockRoot k)
+                (fun _ => z.1) k g))
+        + (∑ d, ∑ g, pMid d g * (z.2.2.2.1 d g
+            - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1)
+                k d g)) := by
+    unfold sectorProfit
+    rw [hsumR, hsumM]
+    ring
+  have hnonnegR : 0 ≤ ∑ g, pRoot g * (z.2.2.1 g
+      - reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1)
+          k g) :=
+    Finset.sum_nonneg fun g _ =>
+      mul_nonneg (hpRoot g).le (sub_nonneg.mpr (hreqR_le g))
+  have hnonnegM : 0 ≤ ∑ d, ∑ g, pMid d g * (z.2.2.2.1 d g
+      - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g) :=
+    Finset.sum_nonneg fun d _ => Finset.sum_nonneg fun g _ =>
+      mul_nonneg (hpMid d g).le (sub_nonneg.mpr (hreqM_le d g))
+  have hle_comp := hmax hcomp_mem
+  rw [hprofit_comp] at hle_comp
+  have hsumR_zero : (∑ g, pRoot g * (z.2.2.1 g
+      - reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1)
+          k g)) = 0 := by linarith
+  have hsumM_zero : (∑ d, ∑ g, pMid d g * (z.2.2.2.1 d g
+      - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g))
+      = 0 := by linarith
+  have htermR : ∀ g, pRoot g * (z.2.2.1 g
+      - reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1)
+          k g) = 0 :=
+    fun g => (Finset.sum_eq_zero_iff_of_nonneg
+      (fun g _ => mul_nonneg (hpRoot g).le
+        (sub_nonneg.mpr (hreqR_le g)))).mp hsumR_zero g
+      (Finset.mem_univ g)
+  have htermM : ∀ d g, pMid d g * (z.2.2.2.1 d g
+      - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g)
+      = 0 := by
+    intro d g
+    have hinner : (∑ g, pMid d g * (z.2.2.2.1 d g
+        - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g))
+        = 0 :=
+      (Finset.sum_eq_zero_iff_of_nonneg
+        (fun d _ => Finset.sum_nonneg fun g _ =>
+          mul_nonneg (hpMid d g).le
+            (sub_nonneg.mpr (hreqM_le d g)))).mp hsumM_zero d
+        (Finset.mem_univ d)
+    exact (Finset.sum_eq_zero_iff_of_nonneg
+      (fun g _ => mul_nonneg (hpMid d g).le
+        (sub_nonneg.mpr (hreqM_le d g)))).mp hinner g
+      (Finset.mem_univ g)
+  have hprofit_nonneg : 0 ≤ sectorProfit pRoot pMid pLeaf z := by
+    have hzero_le := hmax (treeTupleSet_zero_mem S k)
+    have hzero_profit : sectorProfit pRoot pMid pLeaf
+        ((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 0),
+          (fun _ _ => 0), (fun _ _ => 0), (fun _ _ _ => 0))
+        = 0 := by
+      simp [sectorProfit]
+    rw [hzero_profit] at hzero_le
+    exact hzero_le
+  refine ⟨z, hz_mem, fun z' hz' => hmax hz', hprofit_nonneg,
+    fun g => ?_, fun d g => ?_⟩
+  · have h := htermR g
+    rcases mul_eq_zero.mp h with hp | hdiff
+    · exact absurd hp (hpRoot g).ne'
+    · linarith [sub_eq_zero.mp hdiff]
+  · have h := htermM d g
+    rcases mul_eq_zero.mp h with hp | hdiff
+    · exact absurd hp (hpMid d g).ne'
+    · linarith [sub_eq_zero.mp hdiff]
+
+/-- Sector witness technology: one sector, shocks `Bool` at both
+levels, one good, depreciation halving stock, unit root stock,
+output nonnegative, at most stock and at most `10`, cap `1`. -/
+def sectorWitnessTech : SectorTech Unit Bool Bool Unit where
+  Δ := fun _ s g => s g / 2
+  Δ_cont := by
+    intro k
+    continuity
+  Δ_mono := by
+    intro k s s' h g
+    have h1 := h g
+    show s g / 2 ≤ s' g / 2
+    linarith
+  Δ_nonneg := by
+    intro k s hs g
+    have h1 := hs g
+    show 0 ≤ s g / 2
+    linarith
+  Δ_le := by
+    intro k s hs g
+    have h1 := hs g
+    show s g / 2 ≤ s g
+    linarith
+  Δ_concave := by
+    intro k s s' a b _ha _hb _hab g
+    show a * (s g / 2) + b * (s' g / 2)
+      ≤ (a • s + b • s') g / 2
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    apply le_of_eq
+    ring
+  stockRoot := fun _ _ => 1
+  stockRoot_nonneg := fun _ _ => zero_le_one
+  Φ := fun _ s _inv => {out | ∀ g, 0 ≤ out g ∧ out g ≤ s g ∧
+    out g ≤ 10}
+  Φ_nonneg := by
+    intro k s inv out hout g
+    have h : ∀ g, 0 ≤ out g ∧ out g ≤ s g ∧ out g ≤ 10 := hout
+    exact (h g).1
+  Φ_zero := by
+    intro k s hs g
+    refine ⟨by simp, by simpa using hs g, by simp⟩
+  Φ_zero_stock := by
+    intro k inv out hout g
+    have h : 0 ≤ out g ∧ out g ≤ (0 : Unit -> ℝ) g ∧
+        out g ≤ 10 := hout g
+    simp only [Pi.zero_apply] at h
+    linarith [h.1, h.2.1]
+  Φ_graph_convex := by
+    intro k w hw w' hw' a b ha hb hab
+    obtain ⟨hw1, hw2, hw3⟩ := hw
+    obtain ⟨hw1', hw2', hw3'⟩ := hw'
+    refine ⟨fun g => ?_, fun g => ?_, ?_⟩
+    · simp only [Prod.add_fst, Prod.smul_fst, Pi.add_apply,
+        Pi.smul_apply, smul_eq_mul]
+      exact add_nonneg (mul_nonneg ha (hw1 g))
+        (mul_nonneg hb (hw1' g))
+    · simp only [Prod.add_snd, Prod.smul_snd, Prod.add_fst,
+        Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      exact add_nonneg (mul_nonneg ha (hw2 g))
+        (mul_nonneg hb (hw2' g))
+    · intro g
+      refine ⟨?_, ?_, ?_⟩ <;>
+        simp only [Prod.add_fst, Prod.add_snd, Prod.smul_fst,
+          Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
+          smul_eq_mul]
+      · exact add_nonneg (mul_nonneg ha (hw3 g).1)
+          (mul_nonneg hb (hw3' g).1)
+      · have h1 := mul_le_mul_of_nonneg_left (hw3 g).2.1 ha
+        have h2 := mul_le_mul_of_nonneg_left (hw3' g).2.1 hb
+        linarith
+      · have h1 := mul_le_mul_of_nonneg_left (hw3 g).2.2 ha
+        have h2 := mul_le_mul_of_nonneg_left (hw3' g).2.2 hb
+        have h3 : a * (10 : ℝ) + b * 10 = 10 := by
+          rw [← add_mul, hab, one_mul]
+        linarith
+  Φ_graph_closed := by
+    intro k
+    unfold GeneralOwnership.productionGraph
+    simp only [Set.ofPred_and, Set.ofPred_forall]
+    refine IsClosed.inter ?_ (IsClosed.inter ?_ ?_)
+    · exact isClosed_iInter fun g =>
+        isClosed_le continuous_const
+          ((continuous_apply g).comp continuous_fst)
+    · exact isClosed_iInter fun g =>
+        isClosed_le continuous_const
+          ((continuous_apply g).comp
+            (continuous_fst.comp continuous_snd))
+    · exact isClosed_iInter fun g =>
+        IsClosed.inter
+          (isClosed_le continuous_const
+            ((continuous_apply g).comp
+              (continuous_snd.comp continuous_snd)))
+          (IsClosed.inter
+            (isClosed_le
+              ((continuous_apply g).comp
+                (continuous_snd.comp continuous_snd))
+              ((continuous_apply g).comp continuous_fst))
+            (isClosed_le
+              ((continuous_apply g).comp
+                (continuous_snd.comp continuous_snd))
+              continuous_const))
+  bound := fun _ _ => 10
+  Φ_bound := by
+    intro k s inv out hout g
+    have h : ∀ g, 0 ≤ out g ∧ out g ≤ s g ∧ out g ≤ 10 := hout
+    exact (h g).2.2
+  cap := fun _ _ => 1
+  cap_nonneg := fun _ _ => zero_le_one
+
+/-- Profit upper bound in the sector witness at unit prices,
+keeping the investment terms so equality forces full
+investment. -/
+theorem sectorWitness_profit_le {z : TreeTuple Bool Bool Unit}
+    (hz : z ∈ treeTupleSet sectorWitnessTech ()) :
+    sectorProfit (fun _ => 1) (fun _ _ => 1) (fun _ _ _ => 1) z
+      ≤ 2 + 3 * z.2.2.1 ()
+        + (z.2.2.2.1 false () + z.2.2.2.1 true ()) ∧
+    sectorProfit (fun _ => 1) (fun _ _ => 1) (fun _ _ _ => 1) z
+      ≤ 7 := by
+  rw [mem_treeTupleSet] at hz
+  obtain ⟨⟨_hsM, _hsL, _hiR, _hiM, hoM, hoL, hrecM, hrecL⟩,
+    hcapR, hcapM⟩ := hz
+  have houtM : ∀ d, z.2.2.2.2.1 d () ≤ z.1 d () := by
+    intro d
+    have h : ∀ g, 0 ≤ z.2.2.2.2.1 d g ∧
+        z.2.2.2.2.1 d g ≤ z.1 d g ∧ z.2.2.2.2.1 d g ≤ 10 :=
+      hoM d
+    exact (h ()).2.1
+  have houtL : ∀ d e, z.2.2.2.2.2 d e () ≤ z.2.1 d e () := by
+    intro d e
+    have h : ∀ g, 0 ≤ z.2.2.2.2.2 d e g ∧
+        z.2.2.2.2.2 d e g ≤ z.2.1 d e g ∧
+        z.2.2.2.2.2 d e g ≤ 10 := hoL d e
+    exact (h ()).2.1
+  have hrecM' : ∀ d, z.1 d () ≤ 1 / 2 + z.2.2.1 () :=
+    fun d => hrecM d ()
+  have hrecL' : ∀ d e,
+      z.2.1 d e () ≤ z.1 d () / 2 + z.2.2.2.1 d () :=
+    fun d e => hrecL d e ()
+  have hcapR' : z.2.2.1 () ≤ 1 := hcapR ()
+  have hcapM' : ∀ d, z.2.2.2.1 d () ≤ 1 := fun d => hcapM d ()
+  have hprofit : sectorProfit (fun _ => 1) (fun _ _ => 1)
+        (fun _ _ _ => 1) z
+      = (z.2.2.2.2.1 false () + z.2.2.2.2.1 true ())
+        + (z.2.2.2.2.2 false false ()
+          + z.2.2.2.2.2 false true ()
+          + z.2.2.2.2.2 true false ()
+          + z.2.2.2.2.2 true true ())
+        - z.2.2.1 ()
+        - (z.2.2.2.1 false () + z.2.2.2.1 true ()) := by
+    simp [sectorProfit, Fintype.sum_bool]
+    ring
+  rw [hprofit]
+  constructor <;>
+    linarith [houtM false, houtM true,
+      houtL false false, houtL false true,
+      houtL true false, houtL true true,
+      hrecM' false, hrecM' true,
+      hrecL' false false, hrecL' false true,
+      hrecL' true false, hrecL' true true,
+      hcapR', hcapM' false, hcapM' true]
+
+/-- Sector witness: applying `sector_best_response` by name at
+unit prices, the comparator tuple with stocks `3 / 2` and
+`7 / 4`, full investment and output equal to stock has profit
+`7`, the upper bound forces profit `7` and full investment at
+both legs, and required investment is `1`, hence nonzero, at
+both legs. Zero stock allows only zero output. -/
+theorem sectorWitness_best_response :
+    ∃ z : TreeTuple Bool Bool Unit,
+      z ∈ treeTupleSet sectorWitnessTech () ∧
+      sectorProfit (fun _ => 1) (fun _ _ => 1) (fun _ _ _ => 1) z
+        = 7 ∧
+      z.2.2.1 () = 1 ∧ (∀ d, z.2.2.2.1 d () = 1) ∧
+      reqRoot sectorWitnessTech.Δ
+          (fun _ => sectorWitnessTech.stockRoot ()) (fun _ => z.1)
+          () () = 1 ∧
+      (∀ d, reqMid sectorWitnessTech.Δ (fun _ => z.1)
+          (fun _ => z.2.1) () d () = 1) ∧
+      (∀ (inv out : Unit -> ℝ),
+        out ∈ sectorWitnessTech.Φ () 0 inv -> ∀ g, out g = 0) := by
+  obtain ⟨z, hz, hmax, _hprofit_nonneg, hreqR, hreqM⟩ :=
+    sector_best_response sectorWitnessTech ()
+      (fun _ => 1) (fun _ _ => 1) (fun _ _ _ => 1)
+      (fun _ => one_pos) (fun _ _ => one_pos)
+      (fun _ _ _ => zero_le_one)
+  have hcomp_mem : ((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4),
+      (fun _ => 1), (fun _ _ => 1), (fun _ _ => 3 / 2),
+      (fun _ _ _ => 7 / 4)) ∈
+      treeTupleSet sectorWitnessTech () := by
+    rw [mem_treeTupleSet]
+    refine ⟨⟨fun d g => by norm_num, fun d e g => by norm_num,
+      fun g => zero_le_one, fun d g => zero_le_one,
+      fun d => by
+        intro g
+        exact ⟨by norm_num, le_refl _, by norm_num⟩,
+      fun d e => by
+        intro g
+        exact ⟨by norm_num, le_refl _, by norm_num⟩,
+      fun d g => ?_, fun d e g => ?_⟩,
+      fun g => le_refl 1, fun d g => le_refl 1⟩
+    · show (3 / 2 : ℝ) ≤ 1 / 2 + 1
+      norm_num
+    · show (7 / 4 : ℝ) ≤ (3 / 2) / 2 + 1
+      norm_num
+  have hcomp_profit : sectorProfit (fun _ => 1) (fun _ _ => 1)
+        (fun _ _ _ => 1)
+        ((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4),
+          (fun _ => 1), (fun _ _ => 1), (fun _ _ => 3 / 2),
+          (fun _ _ _ => 7 / 4)) = 7 := by
+    simp [sectorProfit, Fintype.sum_bool]
+    norm_num
+  have hge : (7 : ℝ) ≤ sectorProfit (fun _ => 1) (fun _ _ => 1)
+      (fun _ _ _ => 1) z := by
+    have h := hmax _ hcomp_mem
+    rw [hcomp_profit] at h
+    exact h
+  obtain ⟨hupper, hle7⟩ := sectorWitness_profit_le hz
+  have hprofit_eq : sectorProfit (fun _ => 1) (fun _ _ => 1)
+      (fun _ _ _ => 1) z = 7 := le_antisymm hle7 hge
+  rw [mem_treeTupleSet] at hz
+  obtain ⟨_hfeas, hcapR, hcapM⟩ := hz
+  have hcapR' : z.2.2.1 () ≤ 1 := hcapR ()
+  have hcapMF : z.2.2.2.1 false () ≤ 1 := hcapM false ()
+  have hcapMT : z.2.2.2.1 true () ≤ 1 := hcapM true ()
+  have hinvR : z.2.2.1 () = 1 := by
+    rw [hprofit_eq] at hupper
+    linarith
+  have hinvM : ∀ d, z.2.2.2.1 d () = 1 := by
+    intro d
+    rw [hprofit_eq] at hupper
+    cases d <;> linarith
+  have hz_mem : z ∈ treeTupleSet sectorWitnessTech () := by
+    rw [mem_treeTupleSet]
+    exact ⟨_hfeas, hcapR, hcapM⟩
+  refine ⟨z, hz_mem, hprofit_eq, hinvR, hinvM, ?_, ?_,
+    fun inv out hout g =>
+      sectorWitnessTech.Φ_zero_stock () inv out hout g⟩
+  · have h := hreqR ()
+    rw [hinvR] at h
+    exact h.symm
+  · intro d
+    have h := hreqM d ()
+    rw [hinvM d] at h
+    exact h.symm
+
+/-- NEGATIVE, cap dropped: in the witness technology the
+uncapped feasible set is not compact, since root investment is
+unbounded above. Scope: this is about compactness and the
+maximisation route only; it does not show that a profit
+maximiser fails to exist without the cap. -/
+theorem sector_cap_NEGATIVE :
+    ¬ IsCompact {z : TreeTuple Bool Bool Unit |
+      treeFeasible sectorWitnessTech () z} := by
+  intro hcomp
+  have hzero_feas : treeFeasible sectorWitnessTech ()
+      ((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 0),
+        (fun _ _ => 0), (fun _ _ => 0), (fun _ _ _ => 0)) :=
+    ((mem_treeTupleSet.mp
+      (treeTupleSet_zero_mem sectorWitnessTech ())).1)
+  obtain ⟨z0, hz0, hmax⟩ := hcomp.exists_isMaxOn
+    ⟨_, hzero_feas⟩
+    (((continuous_apply ()).comp
+      (continuous_fst.comp
+        (continuous_snd.comp continuous_snd)) :
+      Continuous fun z : TreeTuple Bool Bool Unit =>
+        z.2.2.1 ()).continuousOn)
+  have hiR0 : 0 ≤ z0.2.2.1 () := hz0.2.2.1 ()
+  have ht_feas : treeFeasible sectorWitnessTech ()
+      ((fun _ _ => 0), (fun _ _ _ => 0),
+        (fun _ => z0.2.2.1 () + 1), (fun _ _ => 0),
+        (fun _ _ => 0), (fun _ _ _ => 0)) := by
+    refine ⟨fun d g => le_refl 0, fun d e g => le_refl 0,
+      fun g => by linarith, fun d g => le_refl 0,
+      fun d => sectorWitnessTech.Φ_zero () 0 (fun g => by simp),
+      fun d e =>
+        sectorWitnessTech.Φ_zero () 0 (fun g => by simp),
+      fun d g => ?_, fun d e g => ?_⟩
+    · show (0 : ℝ) ≤ 1 / 2 + (z0.2.2.1 () + 1)
+      linarith
+    · show (0 : ℝ) ≤ (0 : ℝ) / 2 + 0
+      norm_num
+  have hle : z0.2.2.1 () + 1 ≤ z0.2.2.1 () := hmax ht_feas
+  linarith
+
 
 #print axioms reqRoot_nonneg
 #print axioms reqMid_nonneg
@@ -1990,5 +2921,16 @@ theorem theta_sum_NEGATIVE :
 #print axioms witness_divLeaf
 #print axioms witness_tree_trade
 #print axioms theta_sum_NEGATIVE
+#print axioms mem_treeTupleSet
+#print axioms treeTupleSet_zero_mem
+#print axioms treeTupleSet_nonempty
+#print axioms treeTupleSet_convex
+#print axioms treeTupleSet_closed
+#print axioms treeTupleSet_compact
+#print axioms sectorProfit_continuous
+#print axioms sector_best_response
+#print axioms sectorWitness_profit_le
+#print axioms sectorWitness_best_response
+#print axioms sector_cap_NEGATIVE
 
 end GeneralOwnershipTreeTrade
