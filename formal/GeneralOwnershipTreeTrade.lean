@@ -5054,7 +5054,7 @@ theorem jointWealth_pos (J : JointEconomy I K D L G)
     0 < jointWealth J p z i := by
   obtain ⟨s0, hs0⟩ : ∃ s, 0 < p s := by
     by_contra h
-    push_neg at h
+    push Not at h
     have hsum : (∑ s, p s) ≤ 0 :=
       Finset.sum_nonpos fun s _ => h s
     rw [hp.2] at hsum
@@ -5140,12 +5140,13 @@ theorem jointExcess_walras (J : JointEconomy I K D L G)
   simp only [jointExcess, Pi.sub_apply, Finset.sum_apply,
     mul_sub, Finset.sum_sub_distrib]
   rw [hval x, hval (jointEndowment J z)]
+  simp only [jointWealth]
 
 /-- Joint Kakutani domain with household bundles included:
 simplex prices, capped feasible sector tuples, and boxed
 household bundles. This extends `jointKakutaniDomain` by the
 household factor that demand values live in. -/
-def jointDomain (J : JointEconomy I K D L G) :
+abbrev jointDomain (J : JointEconomy I K D L G) :
     Set ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
       × (I -> Commodity G D K -> ℝ)) :=
   GEOverlap.priceSimplex (Commodity G D K)
@@ -5193,7 +5194,7 @@ excess demand, sector best response at extracted root and
 intermediate prices and supplied leaf prices, and household
 demand with sector output as dividend bundles and joint
 wealth. -/
-def jointCorrespondence (J : JointEconomy I K D L G)
+abbrev jointCorrespondence (J : JointEconomy I K D L G)
     (w : jointDomain J) :
     Set ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
       × (I -> Commodity G D K -> ℝ)) :=
@@ -5456,34 +5457,56 @@ theorem jointCorrespondence_closedGraph
             × ((Commodity G D K -> ℝ)
               × (K -> TreeTuple D L G)
               × (I -> Commodity G D K -> ℝ)) =>
-          sectorOutMid w.1.1.2.1 :=
-      continuous_pi fun k => continuous_pi fun d =>
-        continuous_pi fun g =>
-          (continuous_apply g).comp
-            ((continuous_apply d).comp
-              ((continuous_fst.comp
+          sectorOutMid w.1.1.2.1 := by
+      apply continuous_pi
+      intro k
+      apply continuous_pi
+      intro d
+      apply continuous_pi
+      intro g
+      show Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          (w.1.1.2.1 k).2.2.2.2.1 d g
+      exact (continuous_apply g).comp
+        ((continuous_apply d).comp
+          ((continuous_fst.comp
+            (continuous_snd.comp
+              (continuous_snd.comp
                 (continuous_snd.comp
-                  (continuous_snd.comp
-                    (continuous_snd.comp
-                      continuous_snd)))).comp
-                ((continuous_apply k).comp hz)))
+                  continuous_snd)))).comp
+            ((continuous_apply k).comp hz)))
     have houtLeaf : Continuous
         fun w : jointDomain J
             × ((Commodity G D K -> ℝ)
               × (K -> TreeTuple D L G)
               × (I -> Commodity G D K -> ℝ)) =>
-          sectorOutLeaf w.1.1.2.1 :=
-      continuous_pi fun k => continuous_pi fun d =>
-        continuous_pi fun e => continuous_pi fun g =>
-          (continuous_apply g).comp
-            ((continuous_apply e).comp
-              ((continuous_apply d).comp
-                ((continuous_snd.comp
+          sectorOutLeaf w.1.1.2.1 := by
+      apply continuous_pi
+      intro k
+      apply continuous_pi
+      intro d
+      apply continuous_pi
+      intro e
+      apply continuous_pi
+      intro g
+      show Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          (w.1.1.2.1 k).2.2.2.2.2 d e g
+      exact (continuous_apply g).comp
+        ((continuous_apply e).comp
+          ((continuous_apply d).comp
+            ((continuous_snd.comp
+              (continuous_snd.comp
+                (continuous_snd.comp
                   (continuous_snd.comp
-                    (continuous_snd.comp
-                      (continuous_snd.comp
-                        continuous_snd)))).comp
-                  ((continuous_apply k).comp hz))))
+                    continuous_snd)))).comp
+              ((continuous_apply k).comp hz))))
     have hwealth : Continuous
         fun w : jointDomain J
             × ((Commodity G D K -> ℝ)
@@ -5871,18 +5894,10 @@ theorem joint_witness_excess :
     fun i k => rfl, fun i g => rfl⟩
   · intro g
     have h := hroot g
-    have homega : (∑ i, witnessEconomy.omegaRoot i g)
-        = 2 := by
-      simp [witnessEconomy, Fin.sum_univ_two]
-    rw [homega] at h
-    exact h
+    simpa [jointWitnessEconomy, witnessEconomy] using h
   · intro d g
     have h := hmid d g
-    have homega : (∑ i, witnessEconomy.omegaMid i d g)
-        = 2 := by
-      simp [witnessEconomy, Fin.sum_univ_two]
-    rw [homega] at h
-    exact h
+    simpa [jointWitnessEconomy, witnessEconomy] using h
 
 /-- Sector technology for the cap affordability NEGATIVE:
 `jointWitnessTech` with cap raised from one to four, every
@@ -5910,7 +5925,8 @@ this assembly route breaks there. -/
 theorem joint_affordCap_NEGATIVE :
     ∃ z : TreeTuple Bool Bool Unit,
       z ∈ treeTupleSet jointCapNegativeTech () ∧
-      (∀ d e g, 0 ≤ (1 : ℝ)) ∧ (0 : ℝ) < 10 ∧
+      (∀ (_d : Bool) (_e : Bool) (_g : Unit),
+        0 ≤ (1 : ℝ)) ∧ (0 : ℝ) < 10 ∧
       z.2.2.1 () = 4 ∧ (∀ d, z.2.2.2.1 d () = 4) ∧
       ¬ ((∑ k, witnessEconomy.theta 0 k
             * jointCapNegativeTech.cap k ())
