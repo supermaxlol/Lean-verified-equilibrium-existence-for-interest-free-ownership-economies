@@ -6386,7 +6386,6 @@ theorem planWithDividends_bump_utility_strict
                         injection h with h1
                         injection h1 with h2
                         injection h2 with h3
-                        exact h3
                       simp only [Pi.add_apply, ite_eq_right hne,
                         ite_eq_right hk]
                       ring
