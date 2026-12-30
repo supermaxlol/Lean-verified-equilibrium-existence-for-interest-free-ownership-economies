@@ -1,0 +1,10 @@
+'GeneralMarkovReproduction.eqSys' does not depend on any axioms
+'GeneralMarkovReproduction.markovPath' does not depend on any axioms
+'GeneralMarkovReproduction.markovFormula' does not depend on any axioms
+'GeneralMarkovReproduction.markovFormula_path' does not depend on any axioms
+'GeneralMarkovReproduction.kern_eqSys_step' depends on axioms: [propext]
+'GeneralMarkovReproduction.general_markov_equilibrium_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralMarkovReproduction.markovPath_congr_prefix' does not depend on any axioms
+'GeneralMarkovReproduction.markov_equilibrium_viable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralMarkovReproduction.core_state_only_voteEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralMarkovReproduction.multiple_equilibria_at_one_state_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]

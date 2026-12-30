@@ -94,3 +94,11 @@ To remove dependence on CRRA functional forms, Cobb-Douglas production, scalar g
 1. **Branch discipline:** Build and test at most two active `closure-*` branches at a time via changed-module `draft-check`. Never push unverified Lean files or missing manifest/axiom entries to `main`.
 2. **Release gate before `main`:** Every merge to `main` must include `evidence/axioms/<Module>.txt`, `docs/stages/CORE_<Module>.md`, and `evidence/verification-manifest.json`, and pass `python3 scripts/verify_release.py` with zero errors, zero warnings, and only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 3. **Strict authorship:** Every commit, header, and document carries `Shehzad Ahmed <shehzad0002@gmail.com>` exclusively.
+
+---
+
+## Status, 30 December 2026
+
+Built and audited on the standard axioms only: `CoreMixedRegime`, `CoreSovereignTrade` (Core Closure 4), `GeneralOwnershipEconomy`, `GeneralWelfareAndDebtDichotomy`, `GeneralGovernanceAndPersistence`, `GeneralMarkovReproduction` (with Core Closure 2), `GeneralOpenWorldSovereignty` and `CanonicalCoreEmbedding` (Modules 1 to 6). Each stage note states its limits. In particular `GeneralOwnershipEconomy` is a finite-horizon theorem, with its infinite-horizon limit, shock trees and claim-market clearing still open.
+
+Not yet built: the joined self-governing loop (Core Closure 1b), the unified flagship economy (Core Closure 3), and the mixed-curvature extension with non-working owners (Core Closure 1a, drafted on a separate branch). They remain open.
