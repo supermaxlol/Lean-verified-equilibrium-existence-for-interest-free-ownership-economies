@@ -38,7 +38,7 @@ Before and alongside the general axiomatic lift, four targeted closures complete
 
 ## Part II: Six-Module General Economic Theory (`GeneralOwnershipTheory`)
 
-To remove dependence on CRRA functional forms, Cobb-Douglas production, scalar goods, and two-slider ballots, six flagship modules establish the general non-parametric theory and embed the existing 2,109-module library as its calibrated canonical instance.
+To remove dependence on CRRA functional forms, Cobb-Douglas production, scalar goods, and two-slider ballots, six flagship modules establish the general non-parametric theory and embed the existing 2,120-module library as its calibrated canonical instance.
 
 ### Module 1: `formal/GeneralOwnershipEconomy.lean`
 **Axiomatic Multi-Good, Multi-Sector Dynamic Productive-Ownership Existence**
@@ -85,7 +85,7 @@ To remove dependence on CRRA functional forms, Cobb-Douglas production, scalar g
 **Formal Embedding of the Calibrated Macro-Compute Core**
 - **Headline theorems:**
   - `complete_loop_is_general_ownership_economy`: formal instance proof that `CompleteLoopVoteTreeJoin` and `CoreJointTuple` satisfy every structural axiom of `GeneralOwnershipEconomy` and `GeneralGovernanceAndPersistence`.
-  - Connects all quantitative yearly witnesses and sector/family/borrowing results of the 2,108-module repository directly to the general axiomatic theory.
+  - Connects all quantitative yearly witnesses and sector/family/borrowing results of the 2,120-module repository directly to the general axiomatic theory.
 
 ---
 
@@ -94,3 +94,11 @@ To remove dependence on CRRA functional forms, Cobb-Douglas production, scalar g
 1. **Branch discipline:** Build and test at most two active `closure-*` branches at a time via changed-module `draft-check`. Never push unverified Lean files or missing manifest/axiom entries to `main`.
 2. **Release gate before `main`:** Every merge to `main` must include `evidence/axioms/<Module>.txt`, `docs/stages/CORE_<Module>.md`, and `evidence/verification-manifest.json`, and pass `python3 scripts/verify_release.py` with zero errors, zero warnings, and only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 3. **Strict authorship:** Every commit, header, and document carries `Shehzad Ahmed <shehzad0002@gmail.com>` exclusively.
+
+---
+
+## Status, 30 December 2026
+
+Built and audited on the standard axioms only: `CoreMixedRegime`, `CoreSovereignTrade` (Core Closure 4), `GeneralOwnershipEconomy`, `GeneralWelfareAndDebtDichotomy`, `GeneralGovernanceAndPersistence`, `GeneralMarkovReproduction` (with Core Closure 2), `GeneralOpenWorldSovereignty` and `CanonicalCoreEmbedding` (Modules 1 to 6), extended on Module 1 by `GeneralOwnershipSequential`, `GeneralOwnershipClaimTrade` and `GeneralOwnershipTreeTrade`. Each stage note states its limits. In particular `GeneralOwnershipEconomy` is a finite-horizon theorem; the sequential module adds a finite dated-to-sequential budget bridge and infinite blocks with supplied shares, the claim-trade module adds a root claim market on a depth-one shock tree with supplied dividend bundles, and the tree-trade module adds a depth-two strip economy, sector best response, a boxed joint excess-demand fixed point with supplied leaf prices and zero prices allowed, and an upgrade under a named box-largeness hypothesis to a strictly nonbinding box, positive root and intermediate goods prices, budget exhaustion, unboxed household optimality and exact clearing after labelled reallocation of zero price strips, while leaf prices remain supplied, the sector cap may bind and the sector profit receiver is absent. A depth-two endogenous claim economy with resale, rebalancing, intermediate-node budgets, endogenous leaf prices, profit receivers and an infinite-horizon limit remains open.
+
+Not yet built: the joined self-governing loop (Core Closure 1b), the unified flagship economy (Core Closure 3), and the mixed-curvature extension with non-working owners (Core Closure 1a, drafted on a separate branch). They remain open.

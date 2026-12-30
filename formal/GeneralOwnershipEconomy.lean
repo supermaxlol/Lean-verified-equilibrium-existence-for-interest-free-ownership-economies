@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Shehzad Ahmed
+Author: Shehzad Ahmed
 -/
 import ArrowDebreuGeneral
 
@@ -141,6 +141,7 @@ theorem unflatten_add (z z' : Fin T × G -> ℝ) :
     unflatten (z + z') = unflatten z + unflatten z' := rfl
 
 theorem unflatten_smul (a : ℝ) (z : Fin T × G -> ℝ) :
+
     unflatten (a • z) = a • unflatten z := rfl
 
 theorem value_eq_val (p x : Fin T -> G -> ℝ) :
@@ -1376,6 +1377,7 @@ theorem flat_boundary_desirability_NEGATIVE :
     norm_num [Fin.sum_univ_two], rfl, rfl, fun _ _ => le_rfl,
     fun _ _ => by simp, fun _ _ _ => le_rfl, ?_, ?_⟩
   · rw [value_zero, value_fin_one_two]
+
     norm_num
   · rw [value_zero, value_fin_one_two]
     norm_num

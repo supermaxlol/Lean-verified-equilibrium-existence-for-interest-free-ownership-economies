@@ -112,6 +112,7 @@ theorem alloc_to_quiet [Nonempty I] {W : VInf S I κ J} {rl : IHist S → Voting
   split_unbeaten := fun _ _ _ ⟨G, hG, _⟩ => quietRule_not_decisive _ G hG
   invest_unbeaten := fun _ _ _ ⟨G, hG, _⟩ => quietRule_not_decisive _ G hG
 
+omit [Fintype S] in
 /-- `NodeLinks` reads technology, preferences, labour, ballot limits and chances, not the voting rules `rule` or `rl`. -/
 theorem nodeLinks_withRules {W : VInf S I κ J} {rl : IHist S → VotingRule I}
     {hq : ∀ n, 1 / 2 ≤ (rl n).quota} {hc : ∀ n j, Continuous fun x => (rl n).weights x j}
