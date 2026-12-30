@@ -214,6 +214,24 @@ The headline cannot drop the holdings sum hypothesis because
 `theta_sum` is a structure field of `TreeEconomy`, not a
 hypothesis of the headline theorem; the scalar analogue is the
 available check that the accounting is load-bearing.
+
+Excess demand assembly round (R5), PARTIAL.
+`joint_excess_demand_equilibrium_exists` assembles the R4
+ingredients by name on the merged `JointEconomy` structure:
+sector investment is charged once to initial owners through
+joint wealth, sector output is paid in kind once through
+alpha holdings multiplying sector output, excess demand and
+the exact Walras identity are proved, and a Kakutani fixed
+point gives boxed household optimality, sector profit
+maximality at simplex prices and supplied leaf prices, and
+free disposal clearing. Prices may be zero, the household
+box may bind, budget exhaustion and exact clearing are not
+claimed, leaf prices are supplied, cap affordability is a
+strong named hypothesis, and sector profit receiver is
+NOWHERE. Full statement, leak table, witness and cap
+affordability NEGATIVE are in the R5 section at the end of
+the file.
+
 -/
 
 noncomputable section
@@ -4801,6 +4819,1153 @@ output and investment all remain to be proved or supplied.
 No quantity in this round is paid twice, and the receivers
 just named remain NOWHERE until that work is done. -/
 
+
+/-! ### R5: excess demand assembly and boxed joint fixed point
+
+Status: PROVED as stated, PARTIAL as a full joint equilibrium.
+This round assembles the R4 ingredients by name into one
+excess demand correspondence and one Kakutani fixed point.
+The merged structure `JointEconomy` carries the household
+economy, the sector technology, supplied nonnegative leaf
+prices, a household box bound `M`, and one cap affordability
+hypothesis: the initial owner share of the sector investment
+cap is below goods endowments at both legs. Compatibility of
+the depreciation operators is not assumed and not used here,
+because sector investment itself, not the required investment
+for the primitive stock path, is charged to initial owners,
+and sector output itself, not the definitional dividend
+`F k stock`, is paid in kind through the alpha strips. The
+primitive stock path, `F`, `reqRoot` and `reqMid` of the
+household economy play no role in this round.
+
+At a price vector on the extended commodity simplex and a
+capped feasible sector tuple for every sector, household
+wealth is the value of the joint endowment: root and
+intermediate goods endowments less the initial owner share
+`theta i k` of sector investment at the corresponding leg,
+plus initial holdings `theta i k` of both strips. Investment
+is therefore charged once, to initial owners, in proportion
+to initial holdings. Household demand is
+`demandWithDividends` with dividend bundles equal to sector
+intermediate and leaf output, so output is paid in kind once
+through alpha holdings multiplying sector output, the
+bilinear term of the earlier rounds. Sector choice is
+`sectorBestResponseSet` at the root and intermediate prices
+extracted from the simplex price and at the supplied leaf
+prices. Excess demand is aggregate household demand less
+aggregate joint endowment, componentwise root goods demand
+plus sector root investment less root endowment, intermediate
+goods demand plus sector intermediate investment less
+intermediate endowment, and strip demand less one. The
+Walras identity `jointExcess_walras` is exact: priced excess
+demand equals aggregate household spending less aggregate
+wealth, hence is nonpositive at budget feasible demand. The
+correspondence on `jointDomain`, price adjustment toward
+excess demand times sector best response times household
+demand, has nonempty convex values inside the compact convex
+nonempty domain and closed graph, composing
+`SetValuedGND.priceAdjust_nonempty`,
+`SetValuedGND.priceAdjust_convex`,
+`sectorBestResponseSet_nonempty`,
+`sectorBestResponseSet_convex`,
+`sectorBestResponseSet_closedGraph`,
+`demandWithDividends_nonempty`, `demandWithDividends_convex`
+and `demandWithDividends_closedGraph` by name, and
+`kakutani_fixed_point` gives the fixed point. Price
+adjustment maximality with the Walras inequality then gives
+excess demand nonpositive in every extended commodity: free
+disposal clearing at both goods legs and both strips.
+
+Limits, exactly. Household optimality is inside the box
+`[0, M]` and the budget set only: that the box does not bind
+is not proved, so optimality against unboxed budget bundles
+is OPEN. Prices are on the simplex and may be zero: positive
+root, intermediate and strip prices are not proved, budget
+exhaustion is not proved, and exact clearing is not proved,
+only free disposal inequalities. At zero root or intermediate
+prices sector investment need not equal the required minima
+for the chosen stocks, and that equality is not claimed.
+Leaf prices are supplied, not derived, and leaf goods carry
+no budget charge. There is no resale, no rebalancing, no
+intermediate node budget and no Euler equation. Sector profit
+is an accounting value at root, intermediate and supplied
+leaf prices; its receiver is NOWHERE, and it is not paid to
+households on top of output in kind, since that would double
+count output. Cap affordability is a strong hypothesis on
+the cap relative to endowments, stronger than affordability
+of the required investment for a primitive stock path.
+
+Leak table, R5.
+* Sector root and intermediate investment: PAID once by
+  initial owners through the wealth deduction in proportion
+  to `theta`, and counted once in goods excess demand as a
+  use of root and intermediate goods. The investment supplier
+  as an agent is NOWHERE. The investment cost term inside
+  `sectorProfit` is accounting only and is not a second
+  charge: CANCELS against nothing, it is simply not paid
+  again.
+* Sector intermediate and leaf output: PAID in kind once to
+  strip holders through alpha holdings multiplying sector
+  output in `planWithDividends`. The output value terms
+  inside `sectorProfit` are accounting only, output buyer
+  NOWHERE, and are not also paid in goods or wealth.
+* Strip purchases: PAID by buyers to selling households
+  through the household budget, with initial holdings in
+  wealth and aggregate strip demand at most one by free
+  disposal clearing. Any unsold strip share and any free
+  disposal goods slack have receiver NOWHERE.
+* Sector profit receiver, leaf endowment budget charge,
+  initial stock payment, terminal stock value, stock slack
+  value, resale proceeds and issuance proceeds: NOWHERE, and
+  none is claimed. No quantity is counted twice: wealth
+  charges investment once, output is received in kind once,
+  and profit is never added to wealth. -/
+
+/-- Merged joint economy for the excess demand assembly:
+household economy, sector technology, supplied nonnegative
+leaf prices, household box bound, and cap affordability.
+Cap affordability says the initial owner share of the sector
+investment cap is below goods endowments at both legs; it is
+what makes joint endowment strictly positive in every
+extended commodity and wealth strictly positive at every
+simplex price and capped feasible sector tuple. -/
+structure JointEconomy (I K D L G : Type*) [Fintype I]
+    [Fintype K] [Fintype D] [Fintype L] [Fintype G]
+    [Nonempty D] [Nonempty L] where
+  E : TreeEconomy I K D L G
+  S : SectorTech K D L G
+  pLeaf : D -> L -> G -> ℝ
+  pLeaf_nonneg : ∀ d e g, 0 ≤ pLeaf d e g
+  M : ℝ
+  M_pos : 0 < M
+  affordCap :
+    (∀ i g, (∑ k, E.theta i k * S.cap k g)
+        < E.omegaRoot i g)
+      ∧ ∀ i d g, (∑ k, E.theta i k * S.cap k g)
+          < E.omegaMid i d g
+
+/-- Root goods prices extracted from an extended commodity
+price vector. -/
+def rootPrices (p : Commodity G D K -> ℝ) : G -> ℝ :=
+  fun g => p (Sum.inl g)
+
+/-- Intermediate goods prices extracted from an extended
+commodity price vector. -/
+def midPrices (p : Commodity G D K -> ℝ) : D -> G -> ℝ :=
+  fun d g => p (Sum.inr (Sum.inl (d, g)))
+
+/-- Sector intermediate output as the dividend bundle paid in
+kind to root strip holders. -/
+def sectorOutMid (z : K -> TreeTuple D L G) :
+    K -> D -> G -> ℝ :=
+  fun k d g => (z k).2.2.2.2.1 d g
+
+/-- Sector leaf output as the dividend bundle paid in kind to
+contingent strip holders. -/
+def sectorOutLeaf (z : K -> TreeTuple D L G) :
+    K -> D -> L -> G -> ℝ :=
+  fun k d e g => (z k).2.2.2.2.2 d e g
+
+/-- Joint endowment of a household economy at sector tuples
+`z`: goods endowments less the initial owner share of sector
+investment at the corresponding leg, plus initial holdings
+of both strips. Investment is charged once here, to initial
+owners. Stated for a bare household economy so the cap
+affordability NEGATIVE can evaluate it where cap
+affordability fails and no `JointEconomy` exists. -/
+def jointEndowmentOf (E : TreeEconomy I K D L G)
+    (z : K -> TreeTuple D L G) (i : I) :
+    Commodity G D K -> ℝ :=
+  fun s => match s with
+    | Sum.inl g => E.omegaRoot i g
+        - ∑ k, E.theta i k * (z k).2.2.1 g
+    | Sum.inr (Sum.inl (d, g)) => E.omegaMid i d g
+        - ∑ k, E.theta i k * (z k).2.2.2.1 d g
+    | Sum.inr (Sum.inr (Sum.inl k)) => E.theta i k
+    | Sum.inr (Sum.inr (Sum.inr (_d, k))) => E.theta i k
+
+/-- Joint endowment in a merged joint economy. -/
+def jointEndowment (J : JointEconomy I K D L G)
+    (z : K -> TreeTuple D L G) (i : I) :
+    Commodity G D K -> ℝ :=
+  jointEndowmentOf J.E z i
+
+/-- Household wealth at simplex prices and sector tuples: the
+value of the joint endowment. No sector profit is added to
+wealth, since output is already paid in kind through the
+strips and adding profit would double count it. -/
+def jointWealth (J : JointEconomy I K D L G)
+    (p : Commodity G D K -> ℝ) (z : K -> TreeTuple D L G)
+    (i : I) : ℝ :=
+  MaximumTheorem.val p (jointEndowment J z i)
+
+/-- Aggregate excess demand: aggregate household demand less
+aggregate joint endowment. Component formulas are
+`jointExcess_root`, `jointExcess_mid`, `jointExcess_strip0`
+and `jointExcess_strip1`. -/
+def jointExcess (J : JointEconomy I K D L G)
+    (x : I -> Commodity G D K -> ℝ)
+    (z : K -> TreeTuple D L G) : Commodity G D K -> ℝ :=
+  (∑ i, x i) - ∑ i, jointEndowment J z i
+
+theorem jointEndowment_pos (J : JointEconomy I K D L G)
+    {z : K -> TreeTuple D L G}
+    (hz : ∀ k, z k ∈ treeTupleSet J.S k) (i : I)
+    (s : Commodity G D K) : 0 < jointEndowment J z i s := by
+  cases s with
+  | inl g =>
+      show 0 < J.E.omegaRoot i g
+        - ∑ k, J.E.theta i k * (z k).2.2.1 g
+      have hsum : (∑ k, J.E.theta i k * (z k).2.2.1 g)
+          ≤ ∑ k, J.E.theta i k * J.S.cap k g :=
+        Finset.sum_le_sum fun k _ =>
+          mul_le_mul_of_nonneg_left
+            ((mem_treeTupleSet.mp (hz k)).2.1 g)
+            (J.E.theta_pos i k).le
+      have h := J.affordCap.1 i g
+      linarith
+  | inr s =>
+      cases s with
+      | inl dg =>
+          obtain ⟨d, g⟩ := dg
+          show 0 < J.E.omegaMid i d g
+            - ∑ k, J.E.theta i k * (z k).2.2.2.1 d g
+          have hsum :
+              (∑ k, J.E.theta i k * (z k).2.2.2.1 d g)
+                ≤ ∑ k, J.E.theta i k * J.S.cap k g :=
+            Finset.sum_le_sum fun k _ =>
+              mul_le_mul_of_nonneg_left
+                ((mem_treeTupleSet.mp (hz k)).2.2 d g)
+                (J.E.theta_pos i k).le
+          have h := J.affordCap.2 i d g
+          linarith
+      | inr s =>
+          cases s with
+          | inl k => exact J.E.theta_pos i k
+          | inr dk =>
+              obtain ⟨_d, k⟩ := dk
+              exact J.E.theta_pos i k
+
+theorem jointWealth_pos (J : JointEconomy I K D L G)
+    {p : Commodity G D K -> ℝ}
+    (hp : p ∈ GEOverlap.priceSimplex (Commodity G D K))
+    {z : K -> TreeTuple D L G}
+    (hz : ∀ k, z k ∈ treeTupleSet J.S k) (i : I) :
+    0 < jointWealth J p z i := by
+  obtain ⟨s0, hs0⟩ : ∃ s, 0 < p s := by
+    by_contra h
+    push_neg at h
+    have hsum : (∑ s, p s) ≤ 0 :=
+      Finset.sum_nonpos fun s _ => h s
+    rw [hp.2] at hsum
+    norm_num at hsum
+  unfold jointWealth MaximumTheorem.val
+  refine Finset.sum_pos' (fun s _ =>
+    mul_nonneg (hp.1 s) (jointEndowment_pos J hz i s).le)
+    ⟨s0, Finset.mem_univ s0, ?_⟩
+  exact mul_pos hs0 (jointEndowment_pos J hz i s0)
+
+theorem jointExcess_root (J : JointEconomy I K D L G)
+    (x : I -> Commodity G D K -> ℝ)
+    (z : K -> TreeTuple D L G) (g : G) :
+    jointExcess J x z (Sum.inl g)
+      = (∑ i, x i (Sum.inl g))
+        + (∑ k, (z k).2.2.1 g)
+        - ∑ i, J.E.omegaRoot i g := by
+  have hswap : (∑ i, ∑ k, J.E.theta i k * (z k).2.2.1 g)
+      = ∑ k, (z k).2.2.1 g := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [← Finset.sum_mul, J.E.theta_sum k, one_mul]
+  simp only [jointExcess, jointEndowment, jointEndowmentOf, Pi.sub_apply,
+    Finset.sum_apply, Finset.sum_sub_distrib]
+  rw [hswap]
+  ring
+
+theorem jointExcess_mid (J : JointEconomy I K D L G)
+    (x : I -> Commodity G D K -> ℝ)
+    (z : K -> TreeTuple D L G) (d : D) (g : G) :
+    jointExcess J x z (Sum.inr (Sum.inl (d, g)))
+      = (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+        + (∑ k, (z k).2.2.2.1 d g)
+        - ∑ i, J.E.omegaMid i d g := by
+  have hswap :
+      (∑ i, ∑ k, J.E.theta i k * (z k).2.2.2.1 d g)
+        = ∑ k, (z k).2.2.2.1 d g := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [← Finset.sum_mul, J.E.theta_sum k, one_mul]
+  simp only [jointExcess, jointEndowment, jointEndowmentOf, Pi.sub_apply,
+    Finset.sum_apply, Finset.sum_sub_distrib]
+  rw [hswap]
+  ring
+
+theorem jointExcess_strip0 (J : JointEconomy I K D L G)
+    (x : I -> Commodity G D K -> ℝ)
+    (z : K -> TreeTuple D L G) (k : K) :
+    jointExcess J x z (Sum.inr (Sum.inr (Sum.inl k)))
+      = (∑ i, x i (Sum.inr (Sum.inr (Sum.inl k)))) - 1 := by
+  simp only [jointExcess, jointEndowment, jointEndowmentOf, Pi.sub_apply,
+    Finset.sum_apply]
+  rw [J.E.theta_sum k]
+
+theorem jointExcess_strip1 (J : JointEconomy I K D L G)
+    (x : I -> Commodity G D K -> ℝ)
+    (z : K -> TreeTuple D L G) (d : D) (k : K) :
+    jointExcess J x z (Sum.inr (Sum.inr (Sum.inr (d, k))))
+      = (∑ i, x i (Sum.inr (Sum.inr (Sum.inr (d, k))))) - 1 := by
+  simp only [jointExcess, jointEndowment, jointEndowmentOf, Pi.sub_apply,
+    Finset.sum_apply]
+  rw [J.E.theta_sum k]
+
+/-- Exact Walras identity for the assembled excess demand:
+priced excess demand equals aggregate household spending less
+aggregate wealth. Investment charged once through wealth and
+counted once as a use of goods is what makes the identity
+exact with no residual term. -/
+theorem jointExcess_walras (J : JointEconomy I K D L G)
+    (p : Commodity G D K -> ℝ)
+    (x : I -> Commodity G D K -> ℝ)
+    (z : K -> TreeTuple D L G) :
+    (∑ s, p s * jointExcess J x z s)
+      = ∑ i, (MaximumTheorem.val p (x i)
+          - jointWealth J p z i) := by
+  have hval : ∀ y : I -> Commodity G D K -> ℝ,
+      (∑ s, p s * (∑ i, y i s))
+        = ∑ i, MaximumTheorem.val p (y i) := by
+    intro y
+    unfold MaximumTheorem.val
+    simp only [Finset.mul_sum]
+    rw [Finset.sum_comm]
+  simp only [jointExcess, Pi.sub_apply, Finset.sum_apply,
+    mul_sub, Finset.sum_sub_distrib]
+  rw [hval x, hval (jointEndowment J z)]
+
+/-- Joint Kakutani domain with household bundles included:
+simplex prices, capped feasible sector tuples, and boxed
+household bundles. This extends `jointKakutaniDomain` by the
+household factor that demand values live in. -/
+def jointDomain (J : JointEconomy I K D L G) :
+    Set ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
+      × (I -> Commodity G D K -> ℝ)) :=
+  GEOverlap.priceSimplex (Commodity G D K)
+    ×ˢ (Set.pi Set.univ fun k => treeTupleSet J.S k)
+    ×ˢ (Set.pi Set.univ fun _i =>
+      Set.pi Set.univ fun _s => Set.Icc (0 : ℝ) J.M)
+
+theorem jointDomain_compact_convex_nonempty
+    (J : JointEconomy I K D L G) :
+    IsCompact (jointDomain J) ∧ Convex ℝ (jointDomain J)
+      ∧ (jointDomain J).Nonempty := by
+  refine ⟨?_, ?_, ?_⟩
+  · exact GEOverlap.priceSimplex_compact.prod
+      ((isCompact_univ_pi fun k =>
+        treeTupleSet_compact J.S k).prod
+        (isCompact_univ_pi fun _i =>
+          isCompact_univ_pi fun _s => isCompact_Icc))
+  · exact GEOverlap.priceSimplex_convex.prod
+      ((convex_pi fun k _ =>
+        treeTupleSet_convex J.S k).prod
+        (convex_pi fun _i _ =>
+          convex_pi fun _s _ => convex_Icc (0 : ℝ) J.M))
+  · exact GEOverlap.priceSimplex_nonempty.prod
+      (⟨fun k => ((fun _ _ => 0), (fun _ _ _ => 0),
+          (fun _ => 0), (fun _ _ => 0), (fun _ _ => 0),
+          (fun _ _ _ => 0)),
+        fun k _ => treeTupleSet_zero_mem J.S k⟩.prod
+        ⟨fun _i _s => 0, fun _i _ _s _ =>
+          ⟨le_refl 0, J.M_pos.le⟩⟩)
+
+/-- Household demand parameter at a joint domain point:
+prices, sector output as dividend bundles, and joint wealth,
+with wealth positivity from `jointWealth_pos`. -/
+def jointDemandParam (J : JointEconomy I K D L G)
+    (w : jointDomain J) (i : I) :
+    {q : (Commodity G D K -> ℝ) × (K -> D -> G -> ℝ)
+        × (K -> D -> L -> G -> ℝ) × ℝ // 0 < q.2.2.2} :=
+  ⟨(w.1.1, sectorOutMid w.1.2.1, sectorOutLeaf w.1.2.1,
+      jointWealth J w.1.1 w.1.2.1 i),
+    jointWealth_pos J w.2.1
+      (fun k => w.2.2.1 k (Set.mem_univ k)) i⟩
+
+/-- Assembled joint correspondence: price adjustment toward
+excess demand, sector best response at extracted root and
+intermediate prices and supplied leaf prices, and household
+demand with sector output as dividend bundles and joint
+wealth. -/
+def jointCorrespondence (J : JointEconomy I K D L G)
+    (w : jointDomain J) :
+    Set ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
+      × (I -> Commodity G D K -> ℝ)) :=
+  SetValuedGND.priceAdjust
+      (jointExcess J w.1.2.2 w.1.2.1)
+    ×ˢ (Set.pi Set.univ fun k =>
+      sectorBestResponseSet J.S k J.pLeaf
+        (rootPrices w.1.1, midPrices w.1.1))
+    ×ˢ (Set.pi Set.univ fun i =>
+      demandWithDividends J.E i J.M (jointDemandParam J w i))
+
+theorem jointCorrespondence_values
+    (J : JointEconomy I K D L G) (w : jointDomain J) :
+    jointCorrespondence J w ⊆ jointDomain J
+      ∧ Convex ℝ (jointCorrespondence J w)
+      ∧ (jointCorrespondence J w).Nonempty := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro y hy
+    refine ⟨hy.1.1, fun k _ => ?_, fun i _ s _ => ?_⟩
+    · exact ((mem_sectorBestResponseSet J.S k J.pLeaf
+        (rootPrices w.1.1, midPrices w.1.1) (y.2.1 k)).mp
+        (hy.2.1 k (Set.mem_univ k))).1
+    · have hmem := (mem_demandWithDividends J.E i J.M
+        (jointDemandParam J w i) (y.2.2 i)).mp
+        (hy.2.2 i (Set.mem_univ i))
+      exact hmem.1.1 s
+  · exact (SetValuedGND.priceAdjust_convex _).prod
+      ((convex_pi fun k _ =>
+        sectorBestResponseSet_convex J.S k J.pLeaf _).prod
+        (convex_pi fun i _ =>
+          demandWithDividends_convex J.E i J.M _))
+  · exact (SetValuedGND.priceAdjust_nonempty _).prod
+      ((Set.univ_pi_nonempty_iff.mpr fun k =>
+        sectorBestResponseSet_nonempty J.S k J.pLeaf _).prod
+        (Set.univ_pi_nonempty_iff.mpr fun i =>
+          demandWithDividends_nonempty J.E i J.M J.M_pos.le _))
+
+theorem jointEndowment_continuous (J : JointEconomy I K D L G)
+    (i : I) :
+    Continuous fun z : K -> TreeTuple D L G =>
+      jointEndowment J z i := by
+  apply continuous_pi
+  intro s
+  cases s with
+  | inl g =>
+      show Continuous fun z : K -> TreeTuple D L G =>
+        J.E.omegaRoot i g
+          - ∑ k, J.E.theta i k * (z k).2.2.1 g
+      exact continuous_const.sub
+        (continuous_finsetSum _ fun k _ =>
+          continuous_const.mul
+            ((continuous_apply g).comp
+              ((continuous_fst.comp
+                (continuous_snd.comp continuous_snd)).comp
+                (continuous_apply k))))
+  | inr s =>
+      cases s with
+      | inl dg =>
+          obtain ⟨d, g⟩ := dg
+          show Continuous fun z : K -> TreeTuple D L G =>
+            J.E.omegaMid i d g
+              - ∑ k, J.E.theta i k * (z k).2.2.2.1 d g
+          exact continuous_const.sub
+            (continuous_finsetSum _ fun k _ =>
+              continuous_const.mul
+                ((continuous_apply g).comp
+                  ((continuous_apply d).comp
+                    ((continuous_fst.comp
+                      (continuous_snd.comp
+                        (continuous_snd.comp
+                          continuous_snd))).comp
+                      (continuous_apply k)))))
+      | inr s =>
+          cases s with
+          | inl k => exact continuous_const
+          | inr dk =>
+              obtain ⟨_d, k⟩ := dk
+              exact continuous_const
+
+theorem jointWealth_continuous (J : JointEconomy I K D L G)
+    (i : I) :
+    Continuous
+      fun pr : (Commodity G D K -> ℝ)
+          × (K -> TreeTuple D L G) =>
+        jointWealth J pr.1 pr.2 i :=
+  MaximumTheorem.val_continuous_pair.comp
+    (continuous_fst.prodMk
+      ((jointEndowment_continuous J i).comp continuous_snd))
+
+theorem jointExcess_continuous (J : JointEconomy I K D L G) :
+    Continuous
+      fun pr : (I -> Commodity G D K -> ℝ)
+          × (K -> TreeTuple D L G) =>
+        jointExcess J pr.1 pr.2 := by
+  apply continuous_pi
+  intro s
+  show Continuous
+    fun pr : (I -> Commodity G D K -> ℝ)
+        × (K -> TreeTuple D L G) =>
+      jointExcess J pr.1 pr.2 s
+  simp only [jointExcess, Pi.sub_apply, Finset.sum_apply]
+  exact (continuous_finsetSum _ fun i _ =>
+      (continuous_apply s).comp
+        ((continuous_apply i).comp continuous_fst)).sub
+    (continuous_finsetSum _ fun i _ =>
+      (continuous_apply s).comp
+        ((jointEndowment_continuous J i).comp continuous_snd))
+
+theorem jointCorrespondence_closedGraph
+    (J : JointEconomy I K D L G) :
+    closedGraph (jointCorrespondence J) := by
+  have hp : Continuous
+      fun w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) => w.1.1.1 :=
+    continuous_fst.comp
+      (continuous_subtype_val.comp continuous_fst)
+  have hz : Continuous
+      fun w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) => w.1.1.2.1 :=
+    continuous_fst.comp
+      (continuous_snd.comp
+        (continuous_subtype_val.comp continuous_fst))
+  have hx : Continuous
+      fun w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) => w.1.1.2.2 :=
+    continuous_snd.comp
+      (continuous_snd.comp
+        (continuous_subtype_val.comp continuous_fst))
+  have hp' : Continuous
+      fun w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) => w.2.1 :=
+    continuous_fst.comp continuous_snd
+  have hexcess : Continuous
+      fun w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) =>
+        jointExcess J w.1.1.2.2 w.1.1.2.1 :=
+    (jointExcess_continuous J).comp (hx.prodMk hz)
+  have hprice : IsClosed
+      {w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) |
+        w.2.1 ∈ SetValuedGND.priceAdjust
+          (jointExcess J w.1.1.2.2 w.1.1.2.1)} := by
+    have heq : {w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) |
+          w.2.1 ∈ SetValuedGND.priceAdjust
+            (jointExcess J w.1.1.2.2 w.1.1.2.1)}
+        = {w : jointDomain J
+              × ((Commodity G D K -> ℝ)
+                × (K -> TreeTuple D L G)
+                × (I -> Commodity G D K -> ℝ)) |
+            w.2.1 ∈ GEOverlap.priceSimplex
+              (Commodity G D K)}
+          ∩ {w : jointDomain J
+                × ((Commodity G D K -> ℝ)
+                  × (K -> TreeTuple D L G)
+                  × (I -> Commodity G D K -> ℝ)) |
+              ∀ q' ∈ GEOverlap.priceSimplex
+                  (Commodity G D K),
+                (∑ s, q' s
+                    * jointExcess J w.1.1.2.2 w.1.1.2.1 s)
+                  ≤ ∑ s, w.2.1 s
+                      * jointExcess J w.1.1.2.2
+                          w.1.1.2.1 s} := by
+      ext w
+      exact Iff.rfl
+    rw [heq]
+    refine IsClosed.inter
+      (GEOverlap.priceSimplex_compact.isClosed.preimage hp')
+      ?_
+    have hrw : {w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) |
+          ∀ q' ∈ GEOverlap.priceSimplex (Commodity G D K),
+            (∑ s, q' s
+                * jointExcess J w.1.1.2.2 w.1.1.2.1 s)
+              ≤ ∑ s, w.2.1 s
+                  * jointExcess J w.1.1.2.2 w.1.1.2.1 s}
+        = ⋂ q', ⋂ (_ : q' ∈ GEOverlap.priceSimplex
+              (Commodity G D K)),
+            {w : jointDomain J
+                × ((Commodity G D K -> ℝ)
+                  × (K -> TreeTuple D L G)
+                  × (I -> Commodity G D K -> ℝ)) |
+              (∑ s, q' s
+                  * jointExcess J w.1.1.2.2 w.1.1.2.1 s)
+                ≤ ∑ s, w.2.1 s
+                    * jointExcess J w.1.1.2.2 w.1.1.2.1 s} := by
+      ext w
+      simp only [Set.mem_iInter, Set.mem_setOf_eq]
+    rw [hrw]
+    refine isClosed_iInter fun q' =>
+      isClosed_iInter fun _ => isClosed_le ?_ ?_
+    · exact continuous_finsetSum _ fun s _ =>
+        continuous_const.mul
+          ((continuous_apply s).comp hexcess)
+    · exact continuous_finsetSum _ fun s _ =>
+        ((continuous_apply s).comp hp').mul
+          ((continuous_apply s).comp hexcess)
+  have hsector : ∀ k, IsClosed
+      {w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) |
+        w.2.2.1 k ∈ sectorBestResponseSet J.S k J.pLeaf
+          (rootPrices w.1.1.1, midPrices w.1.1.1)} := by
+    intro k
+    have hroot : Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          rootPrices w.1.1.1 :=
+      continuous_pi fun g =>
+        (continuous_apply (Sum.inl g)).comp hp
+    have hmid : Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          midPrices w.1.1.1 :=
+      continuous_pi fun d => continuous_pi fun g =>
+        (continuous_apply (Sum.inr (Sum.inl (d, g)))).comp hp
+    have hz' : Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          w.2.2.1 k :=
+      (continuous_apply k).comp
+        (continuous_fst.comp
+          (continuous_snd.comp continuous_snd))
+    exact (sectorBestResponseSet_closedGraph J.S k
+      J.pLeaf).preimage
+      ((hroot.prodMk hmid).prodMk hz')
+  have hdemand : ∀ i, IsClosed
+      {w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) |
+        w.2.2.2 i ∈ demandWithDividends J.E i J.M
+          (jointDemandParam J w.1 i)} := by
+    intro i
+    have houtMid : Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          sectorOutMid w.1.1.2.1 :=
+      continuous_pi fun k => continuous_pi fun d =>
+        continuous_pi fun g =>
+          (continuous_apply g).comp
+            ((continuous_apply d).comp
+              ((continuous_fst.comp
+                (continuous_snd.comp
+                  (continuous_snd.comp
+                    (continuous_snd.comp
+                      continuous_snd)))).comp
+                ((continuous_apply k).comp hz)))
+    have houtLeaf : Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          sectorOutLeaf w.1.1.2.1 :=
+      continuous_pi fun k => continuous_pi fun d =>
+        continuous_pi fun e => continuous_pi fun g =>
+          (continuous_apply g).comp
+            ((continuous_apply e).comp
+              ((continuous_apply d).comp
+                ((continuous_snd.comp
+                  (continuous_snd.comp
+                    (continuous_snd.comp
+                      (continuous_snd.comp
+                        continuous_snd)))).comp
+                  ((continuous_apply k).comp hz))))
+    have hwealth : Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          jointWealth J w.1.1.1 w.1.1.2.1 i :=
+      (jointWealth_continuous J i).comp (hp.prodMk hz)
+    have hparam : Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          jointDemandParam J w.1 i :=
+      Continuous.subtype_mk
+        (hp.prodMk (houtMid.prodMk
+          (houtLeaf.prodMk hwealth)))
+        (fun w => jointWealth_pos J w.1.2.1
+          (fun k => w.1.2.2.1 k (Set.mem_univ k)) i)
+    have hx' : Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          w.2.2.2 i :=
+      (continuous_apply i).comp
+        (continuous_snd.comp
+          (continuous_snd.comp continuous_snd))
+    exact (demandWithDividends_closedGraph J.E i
+      J.M).preimage (hparam.prodMk hx')
+  show IsClosed
+    {w : jointDomain J
+        × ((Commodity G D K -> ℝ)
+          × (K -> TreeTuple D L G)
+          × (I -> Commodity G D K -> ℝ)) |
+      w.2 ∈ jointCorrespondence J w.1}
+  have heq : {w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) |
+        w.2 ∈ jointCorrespondence J w.1}
+      = {w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) |
+          w.2.1 ∈ SetValuedGND.priceAdjust
+            (jointExcess J w.1.1.2.2 w.1.1.2.1)}
+        ∩ ((⋂ k, {w : jointDomain J
+              × ((Commodity G D K -> ℝ)
+                × (K -> TreeTuple D L G)
+                × (I -> Commodity G D K -> ℝ)) |
+            w.2.2.1 k ∈ sectorBestResponseSet J.S k J.pLeaf
+              (rootPrices w.1.1.1, midPrices w.1.1.1)})
+          ∩ ⋂ i, {w : jointDomain J
+              × ((Commodity G D K -> ℝ)
+                × (K -> TreeTuple D L G)
+                × (I -> Commodity G D K -> ℝ)) |
+            w.2.2.2 i ∈ demandWithDividends J.E i J.M
+              (jointDemandParam J w.1 i)}) := by
+    ext w
+    simp only [jointCorrespondence, Set.mem_prod, Set.mem_pi,
+      Set.mem_univ, forall_true_left, Set.mem_inter_iff,
+      Set.mem_iInter, Set.mem_setOf_eq]
+    tauto
+  rw [heq]
+  exact hprice.inter
+    ((isClosed_iInter hsector).inter
+      (isClosed_iInter hdemand))
+
+/-- R5 headline, PROVED as stated and PARTIAL as a full joint
+equilibrium. There are simplex prices, capped feasible sector
+tuples and boxed household bundles such that every sector
+tuple maximises sector profit at the extracted root and
+intermediate prices and supplied leaf prices with nonnegative
+profit, every household bundle is optimal in its box and
+budget set for the plan with sector output paid in kind
+through the strips at joint wealth with investment charged
+once to initial owners, wealth is strictly positive, the
+exact Walras identity holds with priced excess demand
+nonpositive, excess demand is nonpositive in every extended
+commodity, root and intermediate goods clear with free
+disposal after sector investment, both strips clear with
+free disposal, and aggregate intermediate and leaf plan
+consumption are at most goods available after investment
+plus sector output, respectively leaf endowment plus sector
+leaf output. Prices may be zero, the box may bind, budget
+exhaustion and exact clearing are not claimed, leaf prices
+are supplied, and sector profit receiver is NOWHERE. -/
+theorem joint_excess_demand_equilibrium_exists
+    (J : JointEconomy I K D L G) :
+    ∃ (p : Commodity G D K -> ℝ)
+      (z : K -> TreeTuple D L G)
+      (x : I -> Commodity G D K -> ℝ),
+      p ∈ GEOverlap.priceSimplex (Commodity G D K) ∧
+      (∀ k, z k ∈ treeTupleSet J.S k ∧
+        (∀ z' : TreeTuple D L G,
+          z' ∈ treeTupleSet J.S k ->
+          sectorProfit (rootPrices p) (midPrices p) J.pLeaf z'
+            ≤ sectorProfit (rootPrices p) (midPrices p)
+                J.pLeaf (z k)) ∧
+        0 ≤ sectorProfit (rootPrices p) (midPrices p)
+            J.pLeaf (z k)) ∧
+      (∀ i, 0 < jointWealth J p z i ∧
+        x i ∈ budgetWithDividends J.M p
+            (jointWealth J p z i) ∧
+        ∀ x' : Commodity G D K -> ℝ,
+          x' ∈ budgetWithDividends J.M p
+              (jointWealth J p z i) ->
+          J.E.U i (planWithDividends J.E i
+              (sectorOutMid z) (sectorOutLeaf z) x')
+            ≤ J.E.U i (planWithDividends J.E i
+                (sectorOutMid z) (sectorOutLeaf z) (x i))) ∧
+      (∀ s, jointExcess J x z s ≤ 0) ∧
+      ((∑ s, p s * jointExcess J x z s)
+          = ∑ i, (MaximumTheorem.val p (x i)
+              - jointWealth J p z i)
+        ∧ (∑ s, p s * jointExcess J x z s) ≤ 0) ∧
+      (∀ g, (∑ i, x i (Sum.inl g))
+          + ∑ k, (z k).2.2.1 g
+        ≤ ∑ i, J.E.omegaRoot i g) ∧
+      (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g
+        ≤ ∑ i, J.E.omegaMid i d g) ∧
+      (∀ k, (∑ i, x i (Sum.inr (Sum.inr (Sum.inl k))))
+        ≤ 1) ∧
+      (∀ d k, (∑ i, x i
+          (Sum.inr (Sum.inr (Sum.inr (d, k))))) ≤ 1) ∧
+      (∀ d g, (∑ i, planWithDividends J.E i
+            (sectorOutMid z) (sectorOutLeaf z) (x i)
+            (Sum.inr (Sum.inl d)) g)
+        ≤ ((∑ i, J.E.omegaMid i d g)
+            - ∑ k, (z k).2.2.2.1 d g)
+          + ∑ k, sectorOutMid z k d g) ∧
+      (∀ d e g, (∑ i, planWithDividends J.E i
+            (sectorOutMid z) (sectorOutLeaf z) (x i)
+            (Sum.inr (Sum.inr (d, e))) g)
+        ≤ (∑ i, J.E.endowLeaf i d e g)
+          + ∑ k, sectorOutLeaf z k d e g) := by
+  obtain ⟨hcompact, hconvex, hnonempty⟩ :=
+    jointDomain_compact_convex_nonempty J
+  obtain ⟨w, hw⟩ := kakutani_fixed_point (jointDomain J)
+    hconvex hcompact hnonempty (jointCorrespondence J)
+    (jointCorrespondence_closedGraph J)
+    (jointCorrespondence_values J)
+  have hsector : ∀ k, w.1.2.1 k ∈ treeTupleSet J.S k ∧
+      (∀ z' : TreeTuple D L G,
+        z' ∈ treeTupleSet J.S k ->
+        sectorProfit (rootPrices w.1.1) (midPrices w.1.1)
+            J.pLeaf z'
+          ≤ sectorProfit (rootPrices w.1.1)
+              (midPrices w.1.1) J.pLeaf (w.1.2.1 k)) ∧
+      0 ≤ sectorProfit (rootPrices w.1.1) (midPrices w.1.1)
+          J.pLeaf (w.1.2.1 k) := by
+    intro k
+    have hmem := (mem_sectorBestResponseSet J.S k J.pLeaf
+      (rootPrices w.1.1, midPrices w.1.1) (w.1.2.1 k)).mp
+      (hw.2.1 k (Set.mem_univ k))
+    refine ⟨hmem.1, hmem.2, ?_⟩
+    have hzero := hmem.2
+      ((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 0),
+        (fun _ _ => 0), (fun _ _ => 0), (fun _ _ _ => 0))
+      (treeTupleSet_zero_mem J.S k)
+    have hprofit0 : sectorProfit (rootPrices w.1.1)
+        (midPrices w.1.1) J.pLeaf
+        (((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 0),
+          (fun _ _ => 0), (fun _ _ => 0),
+          (fun _ _ _ => 0)) : TreeTuple D L G) = 0 := by
+      simp [sectorProfit]
+    rw [hprofit0] at hzero
+    exact hzero
+  have hhouse : ∀ i, 0 < jointWealth J w.1.1 w.1.2.1 i ∧
+      w.1.2.2 i ∈ budgetWithDividends J.M w.1.1
+          (jointWealth J w.1.1 w.1.2.1 i) ∧
+      ∀ x' : Commodity G D K -> ℝ,
+        x' ∈ budgetWithDividends J.M w.1.1
+            (jointWealth J w.1.1 w.1.2.1 i) ->
+        J.E.U i (planWithDividends J.E i
+            (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1) x')
+          ≤ J.E.U i (planWithDividends J.E i
+              (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1)
+              (w.1.2.2 i)) := by
+    intro i
+    have hmem := (mem_demandWithDividends J.E i J.M
+      (jointDemandParam J w i) (w.1.2.2 i)).mp
+      (hw.2.2 i (Set.mem_univ i))
+    exact ⟨jointWealth_pos J w.2.1
+      (fun k => w.2.2.1 k (Set.mem_univ k)) i, hmem.1,
+      hmem.2⟩
+  have hwal : (∑ s, w.1.1 s
+      * jointExcess J w.1.2.2 w.1.2.1 s) ≤ 0 := by
+    rw [jointExcess_walras]
+    refine Finset.sum_nonpos fun i _ => ?_
+    have h := (hhouse i).2.1.2
+    linarith
+  have hexcess : ∀ s, jointExcess J w.1.2.2 w.1.2.1 s
+      ≤ 0 := by
+    intro t
+    classical
+    set et : Commodity G D K -> ℝ :=
+      fun s => if s = t then 1 else 0 with het_def
+    have het : et ∈ GEOverlap.priceSimplex
+        (Commodity G D K) := by
+      refine ⟨fun s => ?_, ?_⟩
+      · by_cases h : s = t <;> simp [het_def, h]
+      · simp [het_def, Finset.sum_ite_eq']
+    have hb := hw.1.2 et het
+    have hetval : (∑ s, et s
+        * jointExcess J w.1.2.2 w.1.2.1 s)
+        = jointExcess J w.1.2.2 w.1.2.1 t := by
+      simp only [het_def, ite_mul, one_mul, zero_mul]
+      rw [Finset.sum_ite_eq']
+      simp
+    rw [hetval] at hb
+    linarith
+  have hstrip0 : ∀ k, (∑ i, w.1.2.2 i
+      (Sum.inr (Sum.inr (Sum.inl k)))) ≤ 1 := by
+    intro k
+    have h := hexcess (Sum.inr (Sum.inr (Sum.inl k)))
+    rw [jointExcess_strip0] at h
+    linarith
+  have hstrip1 : ∀ d k, (∑ i, w.1.2.2 i
+      (Sum.inr (Sum.inr (Sum.inr (d, k))))) ≤ 1 := by
+    intro d k
+    have h := hexcess (Sum.inr (Sum.inr (Sum.inr (d, k))))
+    rw [jointExcess_strip1] at h
+    linarith
+  refine ⟨w.1.1, w.1.2.1, w.1.2.2, w.2.1, hsector, hhouse,
+    hexcess,
+    ⟨jointExcess_walras J w.1.1 w.1.2.2 w.1.2.1, hwal⟩,
+    ?_, ?_, hstrip0, hstrip1, ?_, ?_⟩
+  · intro g
+    have h := hexcess (Sum.inl g)
+    rw [jointExcess_root] at h
+    linarith
+  · intro d g
+    have h := hexcess (Sum.inr (Sum.inl (d, g)))
+    rw [jointExcess_mid] at h
+    linarith
+  · intro d g
+    have hplan : (∑ i, planWithDividends J.E i
+          (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1)
+          (w.1.2.2 i) (Sum.inr (Sum.inl d)) g)
+        = (∑ i, w.1.2.2 i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (∑ i, w.1.2.2 i
+              (Sum.inr (Sum.inr (Sum.inl k))))
+            * sectorOutMid w.1.2.1 k d g := by
+      have h0 : (∑ i, planWithDividends J.E i
+            (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1)
+            (w.1.2.2 i) (Sum.inr (Sum.inl d)) g)
+          = ∑ i, (w.1.2.2 i (Sum.inr (Sum.inl (d, g)))
+              + ∑ k, w.1.2.2 i
+                  (Sum.inr (Sum.inr (Sum.inl k)))
+                * sectorOutMid w.1.2.1 k d g) :=
+        Finset.sum_congr rfl fun i _ => rfl
+      rw [h0, Finset.sum_add_distrib]
+      congr 1
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      exact (Finset.sum_mul _ _ _).symm
+    have hout : ∀ k, 0 ≤ sectorOutMid w.1.2.1 k d g := by
+      intro k
+      have hfeas := (mem_treeTupleSet.mp
+        (hsector k).1).1
+      exact J.S.Φ_nonneg k _ _ _ (hfeas.2.2.2.2.1 d) g
+    have hbound : (∑ k, (∑ i, w.1.2.2 i
+          (Sum.inr (Sum.inr (Sum.inl k))))
+        * sectorOutMid w.1.2.1 k d g)
+        ≤ ∑ k, sectorOutMid w.1.2.1 k d g :=
+      Finset.sum_le_sum fun k _ =>
+        mul_le_of_le_one_left (hout k) (hstrip0 k)
+    have hgoods := hexcess (Sum.inr (Sum.inl (d, g)))
+    rw [jointExcess_mid] at hgoods
+    rw [hplan]
+    linarith
+  · intro d e g
+    have hplan : (∑ i, planWithDividends J.E i
+          (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1)
+          (w.1.2.2 i) (Sum.inr (Sum.inr (d, e))) g)
+        = (∑ i, J.E.endowLeaf i d e g)
+          + ∑ k, (∑ i, w.1.2.2 i
+              (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+            * sectorOutLeaf w.1.2.1 k d e g := by
+      have h0 : (∑ i, planWithDividends J.E i
+            (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1)
+            (w.1.2.2 i) (Sum.inr (Sum.inr (d, e))) g)
+          = ∑ i, (J.E.endowLeaf i d e g
+              + ∑ k, w.1.2.2 i
+                  (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                * sectorOutLeaf w.1.2.1 k d e g) :=
+        Finset.sum_congr rfl fun i _ => rfl
+      rw [h0, Finset.sum_add_distrib]
+      congr 1
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      exact (Finset.sum_mul _ _ _).symm
+    have hout : ∀ k, 0 ≤ sectorOutLeaf w.1.2.1 k d e g := by
+      intro k
+      have hfeas := (mem_treeTupleSet.mp
+        (hsector k).1).1
+      exact J.S.Φ_nonneg k _ _ _ (hfeas.2.2.2.2.2 d e) g
+    have hbound : (∑ k, (∑ i, w.1.2.2 i
+          (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        * sectorOutLeaf w.1.2.1 k d e g)
+        ≤ ∑ k, sectorOutLeaf w.1.2.1 k d e g :=
+      Finset.sum_le_sum fun k _ =>
+        mul_le_of_le_one_left (hout k) (hstrip1 d k)
+    rw [hplan]
+    linarith
+
+/-- Witness merged joint economy: `witnessEconomy` and
+`jointWitnessTech`, unit supplied leaf prices, box bound
+`10`, and cap affordability since initial holdings are one
+half, the cap is one and goods endowments are one. -/
+def jointWitnessEconomy :
+    JointEconomy (Fin 2) Unit Bool Bool Unit where
+  E := witnessEconomy
+  S := jointWitnessTech
+  pLeaf := fun _ _ _ => 1
+  pLeaf_nonneg := fun _ _ _ => zero_le_one
+  M := 10
+  M_pos := by norm_num
+  affordCap := by
+    constructor
+    · intro i g
+      norm_num [witnessEconomy, jointWitnessTech,
+        sectorWitnessTech]
+    · intro i d g
+      norm_num [witnessEconomy, jointWitnessTech,
+        sectorWitnessTech]
+
+/-- R5 witness, applying
+`joint_excess_demand_equilibrium_exists` by name to
+`jointWitnessEconomy` and retaining the conclusions with
+witness numbers: simplex prices, sector feasibility and
+profit maximality at unit supplied leaf prices, strictly
+positive wealth, boxed budget optimality with sector output
+paid in kind, excess demand nonpositive, root and
+intermediate goods clearing with free disposal against
+aggregate endowment `2`, strip clearing against one, box
+bound `10`, cap `1`, initial holdings one half and unit
+goods endowments. No price positivity, exact clearing or
+box nonbinding is claimed in the witness. -/
+theorem joint_witness_excess :
+    ∃ (p : Commodity Unit Bool Unit -> ℝ)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (x : Fin 2 -> Commodity Unit Bool Unit -> ℝ),
+      p ∈ GEOverlap.priceSimplex (Commodity Unit Bool Unit) ∧
+      (∀ k, z k ∈ treeTupleSet jointWitnessTech k ∧
+        ∀ z' : TreeTuple Bool Bool Unit,
+          z' ∈ treeTupleSet jointWitnessTech k ->
+          sectorProfit (rootPrices p) (midPrices p)
+              (fun _ _ _ => 1) z'
+            ≤ sectorProfit (rootPrices p) (midPrices p)
+                (fun _ _ _ => 1) (z k)) ∧
+      (∀ i, 0 < jointWealth jointWitnessEconomy p z i ∧
+        x i ∈ budgetWithDividends 10 p
+            (jointWealth jointWitnessEconomy p z i) ∧
+        ∀ x' : Commodity Unit Bool Unit -> ℝ,
+          x' ∈ budgetWithDividends 10 p
+              (jointWealth jointWitnessEconomy p z i) ->
+          witnessEconomy.U i (planWithDividends
+              witnessEconomy i (sectorOutMid z)
+              (sectorOutLeaf z) x')
+            ≤ witnessEconomy.U i (planWithDividends
+                witnessEconomy i (sectorOutMid z)
+                (sectorOutLeaf z) (x i))) ∧
+      (∀ s, jointExcess jointWitnessEconomy x z s ≤ 0) ∧
+      (∀ g, (∑ i, x i (Sum.inl g))
+          + ∑ k, (z k).2.2.1 g ≤ 2) ∧
+      (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g ≤ 2) ∧
+      (∀ k, (∑ i, x i (Sum.inr (Sum.inr (Sum.inl k))))
+        ≤ 1) ∧
+      jointWitnessEconomy.M = 10 ∧
+      (∀ k g, jointWitnessTech.cap k g = 1) ∧
+      (∀ i k, witnessEconomy.theta i k = 1 / 2) ∧
+      (∀ i g, witnessEconomy.omegaRoot i g = 1) := by
+  obtain ⟨p, z, x, hp, hsector, hhouse, hexcess, _hwal,
+    hroot, hmid, hstrip0, _hstrip1, _haggMid,
+    _haggLeaf⟩ :=
+    joint_excess_demand_equilibrium_exists
+      jointWitnessEconomy
+  refine ⟨p, z, x, hp,
+    fun k => ⟨(hsector k).1, (hsector k).2.1⟩, hhouse,
+    hexcess, ?_, ?_, hstrip0, rfl, fun k g => rfl,
+    fun i k => rfl, fun i g => rfl⟩
+  · intro g
+    have h := hroot g
+    have homega : (∑ i, witnessEconomy.omegaRoot i g)
+        = 2 := by
+      simp [witnessEconomy, Fin.sum_univ_two]
+    rw [homega] at h
+    exact h
+  · intro d g
+    have h := hmid d g
+    have homega : (∑ i, witnessEconomy.omegaMid i d g)
+        = 2 := by
+      simp [witnessEconomy, Fin.sum_univ_two]
+    rw [homega] at h
+    exact h
+
+/-- Sector technology for the cap affordability NEGATIVE:
+`jointWitnessTech` with cap raised from one to four, every
+other field unchanged. -/
+def jointCapNegativeTech : SectorTech Unit Bool Bool Unit :=
+  { jointWitnessTech with
+    cap := fun _ _ => 4
+    cap_nonneg := fun _ _ => by norm_num }
+
+/-- NEGATIVE, exactly one named hypothesis dropped: cap
+affordability. The household economy, supplied unit leaf
+prices and box bound `10` are retained, the sector
+technology differs from `jointWitnessTech` only in cap
+four in place of one, and the tuple with zero stocks, zero
+outputs and investment four at both legs is capped feasible.
+Cap affordability fails, since initial holdings one half
+times cap four is two, above unit root endowment, and the
+joint endowment root component is `-1`, so the endowment
+positivity conclusion of `jointEndowment_pos`, and with it
+wealth positivity at every simplex price and the demand
+parameter subtype, cannot be derived without cap
+affordability. Scope: this does not show that no joint
+equilibrium exists without cap affordability, only that
+this assembly route breaks there. -/
+theorem joint_affordCap_NEGATIVE :
+    ∃ z : TreeTuple Bool Bool Unit,
+      z ∈ treeTupleSet jointCapNegativeTech () ∧
+      (∀ d e g, 0 ≤ (1 : ℝ)) ∧ (0 : ℝ) < 10 ∧
+      z.2.2.1 () = 4 ∧ (∀ d, z.2.2.2.1 d () = 4) ∧
+      ¬ ((∑ k, witnessEconomy.theta 0 k
+            * jointCapNegativeTech.cap k ())
+          < witnessEconomy.omegaRoot 0 ()) ∧
+      jointEndowmentOf witnessEconomy (fun _ => z) 0
+          (Sum.inl ()) = -1 ∧
+      jointEndowmentOf witnessEconomy (fun _ => z) 0
+          (Sum.inl ()) < 0 := by
+  refine ⟨((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 4),
+      (fun _ _ => 4), (fun _ _ => 0), (fun _ _ _ => 0)),
+    ?_, fun _ _ _ => zero_le_one, by norm_num, rfl,
+    fun _ => rfl, ?_, ?_, ?_⟩
+  · rw [mem_treeTupleSet]
+    refine ⟨⟨fun d g => le_refl 0, fun d e g => le_refl 0,
+      fun g => by norm_num, fun d g => by norm_num,
+      fun d => jointCapNegativeTech.Φ_zero () 0
+        (fun g => le_refl 0),
+      fun d e => jointCapNegativeTech.Φ_zero () 0
+        (fun g => le_refl 0),
+      fun d g => ?_, fun d e g => ?_⟩,
+      fun g => le_refl 4, fun d g => le_refl 4⟩
+    · show (0 : ℝ) ≤ jointCapNegativeTech.Δ ()
+          (jointCapNegativeTech.stockRoot ()) g + 4
+      norm_num [jointCapNegativeTech, jointWitnessTech,
+        sectorWitnessTech]
+    · show (0 : ℝ) ≤ jointCapNegativeTech.Δ ()
+          ((fun _ _ => (0 : ℝ)) d) g + 4
+      norm_num [jointCapNegativeTech, jointWitnessTech]
+  · norm_num [witnessEconomy, jointCapNegativeTech]
+  · norm_num [jointEndowmentOf, witnessEconomy]
+  · norm_num [jointEndowmentOf, witnessEconomy]
+
+/-! R5 closing limits. Proved in this round: the merged
+structure with cap affordability, joint endowment with
+investment charged once to initial owners, joint wealth
+with no profit added, excess demand with component formulas
+and the exact Walras identity, the joint domain with
+household bundles, the assembled correspondence with
+nonempty convex values and closed graph composing the R4
+regularity theorems and price adjustment by name, the boxed
+joint fixed point with free disposal clearing and aggregate
+plan consumption bounds, the witness applying the headline
+by name, and the cap affordability NEGATIVE with exactly
+that hypothesis dropped. PARTIAL as a full joint equilibrium
+and OPEN: box bound shown not to bind and unboxed household
+optimality, positive prices, budget exhaustion, exact
+clearing in place of free disposal, sector investment equal
+to required minima at possibly zero prices, endogenous leaf
+prices, resale and rebalancing with intermediate node
+budgets and Euler equations, and receivers for sector
+profit, output buyers and investment suppliers. No quantity
+is paid twice in this round: investment is charged once in
+wealth, output is paid in kind once through the strips, and
+sector profit is accounting only with receiver NOWHERE. -/
+
 #print axioms reqRoot_nonneg
 #print axioms reqMid_nonneg
 #print axioms stockMid_le_reqRoot
@@ -4879,5 +6044,36 @@ just named remain NOWHERE until that work is done. -/
 #print axioms budgetWithDividends_NEGATIVE
 #print axioms jointKakutaniDomain
 #print axioms jointKakutaniDomain_compact_convex_nonempty
+
+#print axioms JointEconomy
+#print axioms rootPrices
+#print axioms midPrices
+#print axioms sectorOutMid
+#print axioms sectorOutLeaf
+#print axioms jointEndowmentOf
+#print axioms jointEndowment
+#print axioms jointWealth
+#print axioms jointExcess
+#print axioms jointEndowment_pos
+#print axioms jointWealth_pos
+#print axioms jointExcess_root
+#print axioms jointExcess_mid
+#print axioms jointExcess_strip0
+#print axioms jointExcess_strip1
+#print axioms jointExcess_walras
+#print axioms jointDomain
+#print axioms jointDomain_compact_convex_nonempty
+#print axioms jointDemandParam
+#print axioms jointCorrespondence
+#print axioms jointCorrespondence_values
+#print axioms jointEndowment_continuous
+#print axioms jointWealth_continuous
+#print axioms jointExcess_continuous
+#print axioms jointCorrespondence_closedGraph
+#print axioms joint_excess_demand_equilibrium_exists
+#print axioms jointWitnessEconomy
+#print axioms joint_witness_excess
+#print axioms jointCapNegativeTech
+#print axioms joint_affordCap_NEGATIVE
 
 end GeneralOwnershipTreeTrade
