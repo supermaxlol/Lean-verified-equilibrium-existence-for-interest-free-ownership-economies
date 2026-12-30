@@ -5910,13 +5910,15 @@ theorem joint_excess_demand_equilibrium_exists
         (Commodity G D K) := by
       refine ⟨fun s => ?_, ?_⟩
       · by_cases h : s = t <;> simp [het_def, h]
-      · simp [het_def, Finset.sum_ite_eq']
+      · simp only [het_def]
+        rw [Finset.sum_ite_eq]
+        simp
     have hb := hw.1.2 et het
     have hetval : (∑ s, et s
         * jointExcess J w.1.2.2 w.1.2.1 s)
         = jointExcess J w.1.2.2 w.1.2.1 t := by
       simp only [het_def, ite_mul, one_mul, zero_mul]
-      rw [Finset.sum_ite_eq']
+      rw [Finset.sum_ite_eq]
       simp
     rw [hetval] at hb
     linarith
@@ -10922,7 +10924,7 @@ for strip coordinates, the corresponding dividend bundle
 is positive somewhere. Root, intermediate and leaf goods
 coordinates need no positivity hypothesis because goods
 enter the plan directly. -/
-theorem planLeafWithDividends_bump_utility_strict
+theorem planLeafWithDividends_bump_utility_strict [DecidableEq L]
     (E : TreeEconomy I K D L G) (i : I)
     {dm : K -> D -> G -> ℝ} {dl : K -> D -> L -> G -> ℝ}
     (hdm : ∀ k d g, 0 ≤ dm k d g)
@@ -12702,15 +12704,13 @@ theorem strip1_price_le_dividend_value
           simp [hk]
         · simp
       · intro d _ hd
-        apply Finset.sum_eq_zero
-        intro k _
         unfold claimPortfolioValue
         apply Finset.sum_eq_zero
-        intro k' _
+        intro k _
         simp [hd]
       · simp
     rw [hroot, hleaf, hclaim1]
-    simp [claimPortfolioValue, midValue]
+    simp [claimPortfolioValue]
     ring
   have hval_alt : MaximumTheorem.val p alt
       ≤ MaximumTheorem.val p x := by
@@ -12764,22 +12764,22 @@ theorem strip1_price_le_dividend_value
                   + ∑ k, alt (Sum.inr (Sum.inr
                       (Sum.inr (Sum.inr (d, k)))))
                       * dl k d e g
-              by_cases hd : d = d0
+              by_cases hd : d = d
               · subst hd
                 have hsum : (∑ k, alt (Sum.inr (Sum.inr
-                        (Sum.inr (Sum.inr (d0, k)))))
-                        * dl k d0 e g)
+                        (Sum.inr (Sum.inr (d, k)))))
+                        * dl k d e g)
                     = (∑ k, x (Sum.inr (Sum.inr
-                        (Sum.inr (Sum.inr (d0, k)))))
-                        * dl k d0 e g)
-                      - ε * dl k0 d0 e g := by
+                        (Sum.inr (Sum.inr (d, k)))))
+                        * dl k d e g)
+                      - ε * dl k0 d e g := by
                   have hterm : ∀ k, alt (Sum.inr (Sum.inr
-                        (Sum.inr (Sum.inr (d0, k)))))
+                        (Sum.inr (Sum.inr (d, k)))))
                       = x (Sum.inr (Sum.inr
-                          (Sum.inr (Sum.inr (d0, k)))))
+                          (Sum.inr (Sum.inr (d, k)))))
                         + (if k = k0 then -ε else 0) := by
                     intro k
-                    rw [halt_strip1 d0 k]
+                    rw [halt_strip1 d k]
                     by_cases hk : k = k0
                     · subst hk
                       simp
@@ -12788,11 +12788,11 @@ theorem strip1_price_le_dividend_value
                     (fun k _ => by rw [hterm k])]
                   have h := sum_strip_bump
                     (fun k => x (Sum.inr (Sum.inr
-                      (Sum.inr (Sum.inr (d0, k))))))
-                    (fun k => dl k d0 e g) k0 (-ε)
+                      (Sum.inr (Sum.inr (d, k))))))
+                    (fun k => dl k d e g) k0 (-ε)
                   rw [h]
                   ring
-                rw [halt_leaf d0 e g, hsum]
+                rw [halt_leaf d e g, hsum]
                 simp only [↓reduceIte]
                 linarith
               · have hsum : (∑ k, alt (Sum.inr (Sum.inr
@@ -12830,7 +12830,7 @@ consumption. Strip prices may be zero only where sector
 output is identically zero, and strip price equality with
 dividend value is OPEN. The sector cap may bind and sector
 profit receiver is NOWHERE. -/
-theorem jointLeaf_upgrade_of_boxLarge
+theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
     (J : JointLeafEconomy I K D L G) (hM : jointLeafBoxLarge J)
     {p : CommodityLeaf G D L K -> ℝ}
     {z : K -> TreeTuple D L G}
@@ -12860,12 +12860,12 @@ theorem jointLeaf_upgrade_of_boxLarge
     (∀ d e g, 0 < p (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))) ∧
     (∀ k, 0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
       ∨ ∀ d g, sectorOutMid z k d g = 0) ∧
-    (∀ d k, 0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))
+    (∀ d k, 0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
       ∨ ∀ e g, sectorOutLeaf z k d e g = 0) ∧
     (∀ k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
       ≤ ∑ d, ∑ g, midPricesLeaf p d g
           * sectorOutMid z k d g) ∧
-    (∀ d k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))
+    (∀ d k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
       ≤ ∑ e, ∑ g, (leafPrices p) d e g
           * sectorOutLeaf z k d e g) ∧
     (∀ i, MaximumTheorem.val p (x i)
@@ -12888,8 +12888,8 @@ theorem jointLeaf_upgrade_of_boxLarge
     (∀ i, 0 < leafValue (leafPrices p) (J.E.endowLeaf i)) ∧
     (∀ k, 0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) ->
       (∑ i, x i (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))) = 1) ∧
-    (∀ d k, 0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) ->
-      (∑ i, x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) = 1) ∧
+    (∀ d k, 0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) ->
+      (∑ i, x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))) = 1) ∧
     (∀ i s, jointLeafReallocate J p x i s < J.M) ∧
     (∀ i, MaximumTheorem.val p (jointLeafReallocate J p x i)
       = jointLeafWealth J p z i) ∧
@@ -13851,7 +13851,7 @@ derived leaf prices. Cap affordability and
 `jointLeafBoxLarge` are strong named hypotheses, the
 sector cap may bind, strip price equality is OPEN, and
 sector profit receiver is NOWHERE. -/
-theorem jointLeaf_boxLarge_equilibrium_exists
+theorem jointLeaf_boxLarge_equilibrium_exists [DecidableEq L]
     (J : JointLeafEconomy I K D L G)
     (hM : jointLeafBoxLarge J) :
     ∃ (p : CommodityLeaf G D L K -> ℝ)
@@ -13984,7 +13984,7 @@ maximiser strictly below the cap exists composing
 equilibrium tuples alone, the same uncapped conclusion
 for the equilibrium tuple holds. Cap largeness and slack
 at equilibrium prices are not derived. -/
-theorem jointLeaf_boxLarge_capLarge_uncapped
+theorem jointLeaf_boxLarge_capLarge_uncapped [DecidableEq L]
     (J : JointLeafEconomy I K D L G)
     (hM : jointLeafBoxLarge J) :
     ∃ (p : CommodityLeaf G D L K -> ℝ)
@@ -14134,14 +14134,14 @@ theorem jointLeaf_suppliedLeaf_comparison
           sectorProfit (rootPrices p) (midPrices p) pLeaf z'
             ≤ sectorProfit (rootPrices p) (midPrices p)
                 pLeaf (z k)) := by
-  let J' : JointEconomy I K D L G where
-    E := J.E
-    S := J.S
-    pLeaf := pLeaf
-    pLeaf_nonneg := hpLeaf
-    M := J.M
-    M_pos := J.M_pos
-    affordCap := J.affordCap
+  let J' : JointEconomy I K D L G :=
+    { E := J.E
+      S := J.S
+      pLeaf := pLeaf
+      pLeaf_nonneg := hpLeaf
+      M := J.M
+      M_pos := J.M_pos
+      affordCap := J.affordCap }
   have hM' : jointBoxLarge J' :=
     ⟨hM.1, hM.2.1, hM.2.2.2⟩
   obtain ⟨p, z, x, hp, hsector, _hhouse, _hexcess,
