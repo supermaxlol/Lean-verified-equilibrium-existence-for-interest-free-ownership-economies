@@ -253,6 +253,29 @@ hypotheses, and sector profit receiver is NOWHERE. Full
 statement, leak table, witness and box largeness NEGATIVE
 are in the R6 section at the end of the file.
 
+Cap large round (R7), PARTIAL.
+`sector_capLarge_best_response` removes the sector cap
+where it is large at the prices in question: under
+`sectorCapLarge`, the cap value at root prices and at
+every intermediate price exceeds the value of the output
+bound at intermediate and leaf prices, a capped profit
+maximiser from `sector_best_response` by name is strictly
+below the cap at both investment legs and maximises
+profit over every uncapped feasible tuple, so removing
+the cap changes neither maximiser nor maximum. The joint
+form `joint_boxLarge_capSlack_uncapped` composes
+`joint_boxLarge_equilibrium_exists` by name and gives
+uncapped sector optimality conditional on strict cap
+slack at the equilibrium tuples; slack there is not
+derived, and cap affordability points against cap
+largeness at equilibrium prices. Leaf prices remain
+supplied: leaf goods are not in the extended commodity
+space and leaf consumption has no choice or budget
+charge, so no household leaf demand exists from which to
+derive them, and endogenous leaf prices remain OPEN.
+Full statement, leak table, witness and cap largeness
+NEGATIVE are in the R7 section at the end of the file.
+
 -/
 
 noncomputable section
@@ -7763,6 +7786,762 @@ wealth, output is paid in kind once through the strips,
 reallocated zero price strips change neither plan nor
 value, and sector profit is accounting only with receiver
 NOWHERE. -/
+
+/-! ### R7: cap large nonbinding, uncapped sector choice
+
+Status: PROVED as stated under the named cap hypothesis
+`sectorCapLarge`, PARTIAL as a full joint equilibrium. This
+round removes the sector investment cap where the cap is
+large relative to the value of the output bound at the
+prices in question. It does not derive endogenous leaf
+prices: leaf goods are not in the extended commodity space,
+leaf consumption in the plan is leaf endowment plus strip
+holdings times sector leaf output with no leaf consumption
+choice and no leaf budget charge, so there is no household
+leaf demand from which a leaf price could be derived in
+this model. Leaf prices remain supplied nonnegative
+primitives entering `sectorProfit` only. Deriving them
+needs a leaf goods market, which is a different model and
+remains OPEN.
+
+The argument has three steps, each composing an existing
+result by name. First, `treeFeasible_mix` is convexity of
+the uncapped feasible set, obtained from
+`treeTupleSet_convex` by name at an enlarged cap that
+contains both tuples; the cap is the only difference
+between the two sets. Second,
+`sectorProfit_add_investment_le` bounds profit plus both
+investment cost terms by `sectorOutputValueBound`, the
+value of the primitive output bound at intermediate and
+leaf prices, using `Φ_bound` coordinate by coordinate.
+Hence a profit nonnegative tuple at positive root and
+intermediate prices invests strictly below any cap whose
+value at those prices exceeds the output bound value:
+investment at or above such a cap would cost more than
+the whole output value bound and force profit negative.
+Third, `sector_uncapped_of_capSlack` is the segment
+argument: a capped profit maximiser strictly below the
+cap at both legs also maximises over every uncapped
+feasible tuple, because a small convex combination toward
+any uncapped tuple stays capped feasible by strict slack,
+its profit is the same combination by `sectorProfit_mix`
+by name, and capped maximality then bounds the target.
+`sector_capLarge_best_response` composes
+`sector_best_response` by name with the second and third
+steps: under `sectorCapLarge` there is a capped feasible
+tuple with nonnegative profit and required minimum
+investment which is strictly below the cap at both legs
+and maximises profit over all uncapped feasible tuples.
+The cap is nonbinding there in the exact sense that
+removing it does not change the maximiser or the maximum.
+
+Joint form. `joint_sector_uncapped_of_capSlack` applies
+the segment step sector by sector at the extracted root
+and intermediate prices and the supplied leaf prices.
+`joint_boxLarge_capSlack_uncapped` composes
+`joint_boxLarge_equilibrium_exists` by name and retains
+simplex prices, capped sector maximality, positive root
+and intermediate goods prices and exact root and
+intermediate goods clearing, together with the conditional
+conclusion that if the equilibrium sector investment is
+strictly below the cap at both legs then every sector
+tuple maximises profit over all uncapped feasible tuples
+at those prices. Slack at the joint equilibrium is not
+derived: cap affordability bounds the holdings weighted
+cap below goods endowments, so a cap large in the
+`sectorCapLarge` sense at equilibrium prices is not
+available from the joint primitives, and whether the cap
+binds at the joint equilibrium remains OPEN. The sector
+theorem is where cap largeness is proved to make the cap
+nonbinding; the joint theorem is exactly the conditional
+upgrade and no more.
+
+Leak table, R7. No new quantity is introduced.
+* Sector output value inside `sectorProfit` and inside
+  `sectorOutputValueBound`: accounting bound only, output
+  buyer NOWHERE. The bound value is not paid to anyone.
+* Sector investment cost inside `sectorProfit`:
+  accounting only, investment supplier NOWHERE, and in
+  the joint form investment is still PAID once by initial
+  owners through the wealth deduction, not again here.
+* Sector profit: receiver NOWHERE. Leaf price value,
+  stock slack value, initial stock payment and terminal
+  stock value: NOWHERE. Removing the cap in the
+  conclusion creates no payment: the maximiser and the
+  maximum are unchanged, so every quantity CANCELS
+  between the capped and uncapped statements. -/
+
+/-- Convexity of the uncapped feasible set, composing
+`treeTupleSet_convex` by name at an enlarged cap containing
+both tuples. The enlarged cap is a proof device only; no
+cap hypothesis is imposed on the conclusion. -/
+theorem treeFeasible_mix (S : SectorTech K D L G) (k : K)
+    {z w : TreeTuple D L G} (hz : treeFeasible S k z)
+    (hw : treeFeasible S k w) {a b : ℝ} (ha : 0 ≤ a)
+    (hb : 0 ≤ b) (hab : a + b = 1) :
+    treeFeasible S k (a • z + b • w) := by
+  have hzR : ∀ g, 0 ≤ z.2.2.1 g := hz.2.2.1
+  have hwR : ∀ g, 0 ≤ w.2.2.1 g := hw.2.2.1
+  have hzM : ∀ d g, 0 ≤ z.2.2.2.1 d g := hz.2.2.2.1
+  have hwM : ∀ d g, 0 ≤ w.2.2.2.1 d g := hw.2.2.2.1
+  set C : G -> ℝ := fun g => z.2.2.1 g + w.2.2.1 g
+    + ∑ d, (z.2.2.2.1 d g + w.2.2.2.1 d g) with hC
+  have hCnn : ∀ g, 0 ≤ C g := by
+    intro g
+    refine add_nonneg (add_nonneg (hzR g) (hwR g)) ?_
+    exact Finset.sum_nonneg fun d _ =>
+      add_nonneg (hzM d g) (hwM d g)
+  let S' : SectorTech K D L G :=
+    { S with cap := fun _ g => C g,
+      cap_nonneg := fun _ g => hCnn g }
+  have hsum_nn : ∀ g,
+      0 ≤ ∑ d, (z.2.2.2.1 d g + w.2.2.2.1 d g) :=
+    fun g => Finset.sum_nonneg fun d _ =>
+      add_nonneg (hzM d g) (hwM d g)
+  have hz_mem : z ∈ treeTupleSet S' k := by
+    rw [mem_treeTupleSet]
+    refine ⟨hz, fun g => ?_, fun d g => ?_⟩
+    · show z.2.2.1 g ≤ C g
+      have h := hsum_nn g
+      have h2 := hwR g
+      simp only [hC]
+      linarith
+    · show z.2.2.2.1 d g ≤ C g
+      have hsingle : z.2.2.2.1 d g + w.2.2.2.1 d g
+          ≤ ∑ d', (z.2.2.2.1 d' g + w.2.2.2.1 d' g) :=
+        Finset.single_le_sum
+          (fun d' _ => add_nonneg (hzM d' g) (hwM d' g))
+          (Finset.mem_univ d)
+      have h2 := hwM d g
+      have h3 := add_nonneg (hzR g) (hwR g)
+      simp only [hC]
+      linarith
+  have hw_mem : w ∈ treeTupleSet S' k := by
+    rw [mem_treeTupleSet]
+    refine ⟨hw, fun g => ?_, fun d g => ?_⟩
+    · show w.2.2.1 g ≤ C g
+      have h := hsum_nn g
+      have h2 := hzR g
+      simp only [hC]
+      linarith
+    · show w.2.2.2.1 d g ≤ C g
+      have hsingle : z.2.2.2.1 d g + w.2.2.2.1 d g
+          ≤ ∑ d', (z.2.2.2.1 d' g + w.2.2.2.1 d' g) :=
+        Finset.single_le_sum
+          (fun d' _ => add_nonneg (hzM d' g) (hwM d' g))
+          (Finset.mem_univ d)
+      have h2 := hzM d g
+      have h3 := add_nonneg (hzR g) (hwR g)
+      simp only [hC]
+      linarith
+  have hmix := treeTupleSet_convex S' k hz_mem hw_mem ha hb hab
+  exact (mem_treeTupleSet.mp hmix).1
+
+/-- Value of the primitive output bound at intermediate and
+leaf prices. Accounting bound only: output buyer NOWHERE,
+and this value is paid to no one. -/
+def sectorOutputValueBound (S : SectorTech K D L G) (k : K)
+    (pMid : D -> G -> ℝ) (pLeaf : D -> L -> G -> ℝ) : ℝ :=
+  (∑ d, ∑ g, pMid d g * S.bound k g)
+    + ∑ d, ∑ e, ∑ g, pLeaf d e g * S.bound k g
+
+/-- Cap large at given prices: the cap value at root prices
+and at every intermediate price exceeds the whole output
+bound value. Strong named hypothesis on the cap relative
+to prices and the output bound; not derived from sector
+primitives, and in the joint economy it is not asserted at
+equilibrium prices. -/
+def sectorCapLarge (S : SectorTech K D L G) (k : K)
+    (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (pLeaf : D -> L -> G -> ℝ) : Prop :=
+  (∀ g, sectorOutputValueBound S k pMid pLeaf
+      < pRoot g * S.cap k g)
+    ∧ ∀ d g, sectorOutputValueBound S k pMid pLeaf
+      < pMid d g * S.cap k g
+
+/-- Profit plus both investment cost terms is at most the
+output bound value, for every uncapped feasible tuple at
+nonnegative intermediate and leaf prices. Root prices are
+unrestricted here because the root investment term is
+carried on the left. -/
+theorem sectorProfit_add_investment_le (S : SectorTech K D L G)
+    (k : K) {z : TreeTuple D L G} (hz : treeFeasible S k z)
+    (pRoot : G -> ℝ) {pMid : D -> G -> ℝ}
+    {pLeaf : D -> L -> G -> ℝ}
+    (hpMid : ∀ d g, 0 ≤ pMid d g)
+    (hpLeaf : ∀ d e g, 0 ≤ pLeaf d e g) :
+    sectorProfit pRoot pMid pLeaf z
+        + (∑ g, pRoot g * z.2.2.1 g)
+        + (∑ d, ∑ g, pMid d g * z.2.2.2.1 d g)
+      ≤ sectorOutputValueBound S k pMid pLeaf := by
+  have hmid : (∑ d, ∑ g, pMid d g * z.2.2.2.2.1 d g)
+      ≤ ∑ d, ∑ g, pMid d g * S.bound k g :=
+    Finset.sum_le_sum fun d _ => Finset.sum_le_sum fun g _ =>
+      mul_le_mul_of_nonneg_left
+        (S.Φ_bound k (z.1 d) 0 _ (hz.2.2.2.2.1 d) g)
+        (hpMid d g)
+  have hleaf : (∑ d, ∑ e, ∑ g, pLeaf d e g * z.2.2.2.2.2 d e g)
+      ≤ ∑ d, ∑ e, ∑ g, pLeaf d e g * S.bound k g :=
+    Finset.sum_le_sum fun d _ => Finset.sum_le_sum fun e _ =>
+      Finset.sum_le_sum fun g _ =>
+        mul_le_mul_of_nonneg_left
+          (S.Φ_bound k (z.2.1 d e) 0 _
+            (hz.2.2.2.2.2.1 d e) g)
+          (hpLeaf d e g)
+  unfold sectorProfit sectorOutputValueBound
+  linarith
+
+/-- Profit is at most the output bound value less one root
+investment coordinate cost, at nonnegative prices. -/
+theorem sectorProfit_le_bound_sub_root (S : SectorTech K D L G)
+    (k : K) {z : TreeTuple D L G} (hz : treeFeasible S k z)
+    {pRoot : G -> ℝ} {pMid : D -> G -> ℝ}
+    {pLeaf : D -> L -> G -> ℝ}
+    (hpRoot : ∀ g, 0 ≤ pRoot g) (hpMid : ∀ d g, 0 ≤ pMid d g)
+    (hpLeaf : ∀ d e g, 0 ≤ pLeaf d e g) (g : G) :
+    sectorProfit pRoot pMid pLeaf z
+      ≤ sectorOutputValueBound S k pMid pLeaf
+        - pRoot g * z.2.2.1 g := by
+  have hmain := sectorProfit_add_investment_le S k hz pRoot
+    hpMid hpLeaf
+  have hsingle : pRoot g * z.2.2.1 g
+      ≤ ∑ g', pRoot g' * z.2.2.1 g' :=
+    Finset.single_le_sum
+      (fun g' _ => mul_nonneg (hpRoot g') (hz.2.2.1 g'))
+      (Finset.mem_univ g)
+  have hmid_nn : 0 ≤ ∑ d, ∑ g', pMid d g' * z.2.2.2.1 d g' :=
+    Finset.sum_nonneg fun d _ => Finset.sum_nonneg fun g' _ =>
+      mul_nonneg (hpMid d g') (hz.2.2.2.1 d g')
+  linarith
+
+/-- Profit is at most the output bound value less one
+intermediate investment coordinate cost, at nonnegative
+prices. -/
+theorem sectorProfit_le_bound_sub_mid (S : SectorTech K D L G)
+    (k : K) {z : TreeTuple D L G} (hz : treeFeasible S k z)
+    {pRoot : G -> ℝ} {pMid : D -> G -> ℝ}
+    {pLeaf : D -> L -> G -> ℝ}
+    (hpRoot : ∀ g, 0 ≤ pRoot g) (hpMid : ∀ d g, 0 ≤ pMid d g)
+    (hpLeaf : ∀ d e g, 0 ≤ pLeaf d e g) (d : D) (g : G) :
+    sectorProfit pRoot pMid pLeaf z
+      ≤ sectorOutputValueBound S k pMid pLeaf
+        - pMid d g * z.2.2.2.1 d g := by
+  have hmain := sectorProfit_add_investment_le S k hz pRoot
+    hpMid hpLeaf
+  have hsingle_g : pMid d g * z.2.2.2.1 d g
+      ≤ ∑ g', pMid d g' * z.2.2.2.1 d g' :=
+    Finset.single_le_sum
+      (fun g' _ => mul_nonneg (hpMid d g') (hz.2.2.2.1 d g'))
+      (Finset.mem_univ g)
+  have hsingle_d : (∑ g', pMid d g' * z.2.2.2.1 d g')
+      ≤ ∑ d', ∑ g', pMid d' g' * z.2.2.2.1 d' g' :=
+    Finset.single_le_sum
+      (fun d' _ => Finset.sum_nonneg fun g' _ =>
+        mul_nonneg (hpMid d' g') (hz.2.2.2.1 d' g'))
+      (Finset.mem_univ d)
+  have hroot_nn : 0 ≤ ∑ g', pRoot g' * z.2.2.1 g' :=
+    Finset.sum_nonneg fun g' _ =>
+      mul_nonneg (hpRoot g') (hz.2.2.1 g')
+  linarith
+
+/-- Segment step: a capped profit maximiser strictly below
+the cap at both investment legs maximises profit over
+every uncapped feasible tuple. No price sign hypothesis is
+needed; strict slack and convexity of the uncapped feasible
+set, composing `treeFeasible_mix` and `sectorProfit_mix`
+by name, are the whole argument. -/
+theorem sector_uncapped_of_capSlack (S : SectorTech K D L G)
+    (k : K) (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (pLeaf : D -> L -> G -> ℝ) {z : TreeTuple D L G}
+    (hz : z ∈ treeTupleSet S k)
+    (hmax : ∀ z' : TreeTuple D L G, z' ∈ treeTupleSet S k ->
+      sectorProfit pRoot pMid pLeaf z'
+        ≤ sectorProfit pRoot pMid pLeaf z)
+    (hslackR : ∀ g, z.2.2.1 g < S.cap k g)
+    (hslackM : ∀ d g, z.2.2.2.1 d g < S.cap k g)
+    {w : TreeTuple D L G} (hw : treeFeasible S k w) :
+    sectorProfit pRoot pMid pLeaf w
+      ≤ sectorProfit pRoot pMid pLeaf z := by
+  by_contra hlt
+  push_neg at hlt
+  have hz_feas : treeFeasible S k z :=
+    (mem_treeTupleSet.mp hz).1
+  set ratioR : G -> ℝ := fun g =>
+    w.2.2.1 g / (S.cap k g - z.2.2.1 g) with hratioR
+  set ratioM : D -> G -> ℝ := fun d g =>
+    w.2.2.2.1 d g / (S.cap k g - z.2.2.2.1 d g) with hratioM
+  set Dden : ℝ := 1 + (∑ g, ratioR g)
+    + ∑ d, ∑ g, ratioM d g with hDden
+  have hratioR_nn : ∀ g, 0 ≤ ratioR g :=
+    fun g => div_nonneg (hw.2.2.1 g)
+      (sub_pos.mpr (hslackR g)).le
+  have hratioM_nn : ∀ d g, 0 ≤ ratioM d g :=
+    fun d g => div_nonneg (hw.2.2.2.1 d g)
+      (sub_pos.mpr (hslackM d g)).le
+  have hsumR_nn : 0 ≤ ∑ g, ratioR g :=
+    Finset.sum_nonneg fun g _ => hratioR_nn g
+  have hsumM_nn : 0 ≤ ∑ d, ∑ g, ratioM d g :=
+    Finset.sum_nonneg fun d _ =>
+      Finset.sum_nonneg fun g _ => hratioM_nn d g
+  have hDden_pos : 0 < Dden := by
+    simp only [hDden]
+    linarith
+  have hDden_ge_one : 1 ≤ Dden := by
+    simp only [hDden]
+    linarith
+  set t : ℝ := 1 / Dden with ht
+  have ht_pos : 0 < t := by
+    rw [ht]
+    exact one_div_pos.mpr hDden_pos
+  have ht_le_one : t ≤ 1 := by
+    rw [ht]
+    exact div_le_one_of_le₀ hDden_ge_one hDden_pos.le
+  have ht_ratioR : ∀ g, t * ratioR g ≤ 1 := by
+    intro g
+    have hle : ratioR g ≤ Dden := by
+      have hsingle : ratioR g ≤ ∑ g', ratioR g' :=
+        Finset.single_le_sum (fun g' _ => hratioR_nn g')
+          (Finset.mem_univ g)
+      simp only [hDden]
+      linarith
+    have heq : t * ratioR g = ratioR g / Dden := by
+      rw [ht]
+      ring
+    rw [heq]
+    exact div_le_one_of_le₀ hle hDden_pos.le
+  have ht_ratioM : ∀ d g, t * ratioM d g ≤ 1 := by
+    intro d g
+    have hle : ratioM d g ≤ Dden := by
+      have hsingle_g : ratioM d g ≤ ∑ g', ratioM d g' :=
+        Finset.single_le_sum (fun g' _ => hratioM_nn d g')
+          (Finset.mem_univ g)
+      have hsingle_d : (∑ g', ratioM d g')
+          ≤ ∑ d', ∑ g', ratioM d' g' :=
+        Finset.single_le_sum
+          (fun d' _ => Finset.sum_nonneg fun g' _ =>
+            hratioM_nn d' g')
+          (Finset.mem_univ d)
+      simp only [hDden]
+      linarith
+    have heq : t * ratioM d g = ratioM d g / Dden := by
+      rw [ht]
+      ring
+    rw [heq]
+    exact div_le_one_of_le₀ hle hDden_pos.le
+  have hcapR_mix : ∀ g,
+      ((1 - t) • z + t • w).2.2.1 g ≤ S.cap k g := by
+    intro g
+    have hcoord : ((1 - t) • z + t • w).2.2.1 g
+        = (1 - t) * z.2.2.1 g + t * w.2.2.1 g := by
+      simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+        Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+    rw [hcoord]
+    have hslack_pos : 0 < S.cap k g - z.2.2.1 g :=
+      sub_pos.mpr (hslackR g)
+    have htw : t * w.2.2.1 g
+        = (t * ratioR g) * (S.cap k g - z.2.2.1 g) := by
+      have hslack_ne : S.cap k g - z.2.2.1 g ≠ 0 :=
+        ne_of_gt hslack_pos
+      simp only [hratioR]
+      field_simp
+    have htw_le : t * w.2.2.1 g
+        ≤ S.cap k g - z.2.2.1 g := by
+      rw [htw]
+      exact mul_le_of_le_one_left hslack_pos.le
+        (ht_ratioR g)
+    have hz_le : (1 - t) * z.2.2.1 g ≤ z.2.2.1 g :=
+      mul_le_of_le_one_left (hz_feas.2.2.1 g)
+        (by linarith : 1 - t ≤ 1)
+    linarith
+  have hcapM_mix : ∀ d g,
+      ((1 - t) • z + t • w).2.2.2.1 d g ≤ S.cap k g := by
+    intro d g
+    have hcoord : ((1 - t) • z + t • w).2.2.2.1 d g
+        = (1 - t) * z.2.2.2.1 d g + t * w.2.2.2.1 d g := by
+      simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+        Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+    rw [hcoord]
+    have hslack_pos : 0 < S.cap k g - z.2.2.2.1 d g :=
+      sub_pos.mpr (hslackM d g)
+    have htw : t * w.2.2.2.1 d g
+        = (t * ratioM d g) * (S.cap k g - z.2.2.2.1 d g) := by
+      have hslack_ne : S.cap k g - z.2.2.2.1 d g ≠ 0 :=
+        ne_of_gt hslack_pos
+      simp only [hratioM]
+      field_simp
+    have htw_le : t * w.2.2.2.1 d g
+        ≤ S.cap k g - z.2.2.2.1 d g := by
+      rw [htw]
+      exact mul_le_of_le_one_left hslack_pos.le
+        (ht_ratioM d g)
+    have hz_le : (1 - t) * z.2.2.2.1 d g ≤ z.2.2.2.1 d g :=
+      mul_le_of_le_one_left (hz_feas.2.2.2.1 d g)
+        (by linarith : 1 - t ≤ 1)
+    linarith
+  have hmix_mem : (1 - t) • z + t • w ∈ treeTupleSet S k := by
+    rw [mem_treeTupleSet]
+    refine ⟨treeFeasible_mix S k hz_feas hw
+      (by linarith : 0 ≤ 1 - t) ht_pos.le (by ring),
+      hcapR_mix, hcapM_mix⟩
+  have hmix_le := hmax _ hmix_mem
+  rw [sectorProfit_mix] at hmix_le
+  have hgain : 0 < t * (sectorProfit pRoot pMid pLeaf w
+      - sectorProfit pRoot pMid pLeaf z) :=
+    mul_pos ht_pos (sub_pos.mpr hlt)
+  linarith
+
+/-- **Cap large sector best response, cap nonbinding.**
+PROVED as stated under `sectorCapLarge`, PARTIAL as sector
+choice in the joint economy. Composing
+`sector_best_response` by name: the capped maximiser has
+nonnegative profit, invests exactly the required minima,
+is strictly below the cap at both legs, and maximises
+profit over every uncapped feasible tuple, so removing
+the cap changes neither the maximiser nor the maximum.
+Prices are supplied, leaf prices included; output buyer,
+investment supplier and profit receiver are NOWHERE. -/
+theorem sector_capLarge_best_response (S : SectorTech K D L G)
+    (k : K) (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (pLeaf : D -> L -> G -> ℝ)
+    (hpRoot : ∀ g, 0 < pRoot g) (hpMid : ∀ d g, 0 < pMid d g)
+    (hpLeaf : ∀ d e g, 0 ≤ pLeaf d e g)
+    (hcap : sectorCapLarge S k pRoot pMid pLeaf) :
+    ∃ z : TreeTuple D L G, z ∈ treeTupleSet S k ∧
+      (∀ w : TreeTuple D L G, treeFeasible S k w ->
+        sectorProfit pRoot pMid pLeaf w
+          ≤ sectorProfit pRoot pMid pLeaf z) ∧
+      0 ≤ sectorProfit pRoot pMid pLeaf z ∧
+      (∀ g, z.2.2.1 g < S.cap k g) ∧
+      (∀ d g, z.2.2.2.1 d g < S.cap k g) ∧
+      (∀ g, z.2.2.1 g
+        = reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1)
+            k g) ∧
+      ∀ d g, z.2.2.2.1 d g
+        = reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g := by
+  obtain ⟨z, hz, hmax, hprofit, hreqR, hreqM⟩ :=
+    sector_best_response S k pRoot pMid pLeaf hpRoot hpMid
+      hpLeaf
+  have hz_feas : treeFeasible S k z :=
+    (mem_treeTupleSet.mp hz).1
+  have hslackR : ∀ g, z.2.2.1 g < S.cap k g := by
+    intro g
+    have hle := sectorProfit_le_bound_sub_root S k hz_feas
+      (fun g' => (hpRoot g').le) (fun d g' => (hpMid d g').le)
+      hpLeaf g
+    have hlt : pRoot g * z.2.2.1 g < pRoot g * S.cap k g := by
+      have hcap_g := hcap.1 g
+      linarith
+    exact lt_of_mul_lt_mul_left hlt (hpRoot g).le
+  have hslackM : ∀ d g, z.2.2.2.1 d g < S.cap k g := by
+    intro d g
+    have hle := sectorProfit_le_bound_sub_mid S k hz_feas
+      (fun g' => (hpRoot g').le) (fun d' g' => (hpMid d' g').le)
+      hpLeaf d g
+    have hlt : pMid d g * z.2.2.2.1 d g
+        < pMid d g * S.cap k g := by
+      have hcap_dg := hcap.2 d g
+      linarith
+    exact lt_of_mul_lt_mul_left hlt (hpMid d g).le
+  refine ⟨z, hz, fun w hw =>
+    sector_uncapped_of_capSlack S k pRoot pMid pLeaf hz hmax
+      hslackR hslackM hw, hprofit, hslackR, hslackM, hreqR,
+    hreqM⟩
+
+/-- Witness technology for the cap large round:
+`sectorWitnessTech` with cap raised from one to `100`,
+every other field unchanged, so the output bound is still
+`10` and the output bound value at unit prices is `60`,
+below cap value `100`. -/
+def sectorCapLargeWitnessTech : SectorTech Unit Bool Bool Unit :=
+  { sectorWitnessTech with
+    cap := fun _ _ => 100
+    cap_nonneg := fun _ _ => by norm_num }
+
+/-- The witness technology satisfies `sectorCapLarge` at
+unit prices: output bound value `60` is below cap value
+`100` at the root and at every intermediate node. -/
+theorem sectorCapLargeWitness_capLarge :
+    sectorCapLarge sectorCapLargeWitnessTech ()
+      (fun _ => 1) (fun _ _ => 1) (fun _ _ _ => 1) := by
+  constructor
+  · intro g
+    simp only [sectorOutputValueBound, Finset.univ_unique,
+      Finset.sum_singleton, Fintype.sum_bool]
+    norm_num [sectorCapLargeWitnessTech, sectorWitnessTech]
+  · intro d g
+    simp only [sectorOutputValueBound, Finset.univ_unique,
+      Finset.sum_singleton, Fintype.sum_bool]
+    norm_num [sectorCapLargeWitnessTech, sectorWitnessTech]
+
+/-- R7 witness, applying `sector_capLarge_best_response`
+by name to `sectorCapLargeWitnessTech` at unit prices with
+`sectorCapLargeWitness_capLarge`: the maximiser is capped
+feasible with cap `100`, strictly below the cap at both
+legs, invests the required minima, and maximises profit
+over every uncapped feasible tuple. Profit is at least
+`7`, since the comparator tuple with stocks `3 / 2` and
+`7 / 4`, unit investment at both legs and output equal to
+stock is uncapped feasible with profit `7`, the same
+comparator as in `sectorWitness_best_response`. -/
+theorem sector_capLarge_witness :
+    ∃ z : TreeTuple Bool Bool Unit,
+      z ∈ treeTupleSet sectorCapLargeWitnessTech () ∧
+      (∀ w : TreeTuple Bool Bool Unit,
+        treeFeasible sectorCapLargeWitnessTech () w ->
+        sectorProfit (fun _ => 1) (fun _ _ => 1)
+            (fun _ _ _ => 1) w
+          ≤ sectorProfit (fun _ => 1) (fun _ _ => 1)
+              (fun _ _ _ => 1) z) ∧
+      7 ≤ sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) z ∧
+      (∀ g, z.2.2.1 g < 100) ∧
+      (∀ d g, z.2.2.2.1 d g < 100) ∧
+      ∀ k g, sectorCapLargeWitnessTech.cap k g = 100 := by
+  obtain ⟨z, hz, huncapped, _hprofit, hslackR, hslackM,
+    _hreqR, _hreqM⟩ :=
+    sector_capLarge_best_response sectorCapLargeWitnessTech ()
+      (fun _ => 1) (fun _ _ => 1) (fun _ _ _ => 1)
+      (fun _ => one_pos) (fun _ _ => one_pos)
+      (fun _ _ _ => zero_le_one)
+      sectorCapLargeWitness_capLarge
+  have hcomp_feas : treeFeasible sectorCapLargeWitnessTech ()
+      ((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4), (fun _ => 1),
+        (fun _ _ => 1), (fun _ _ => 3 / 2),
+        (fun _ _ _ => 7 / 4)) := by
+    refine ⟨fun d g => by norm_num, fun d e g => by norm_num,
+      fun g => zero_le_one, fun d g => zero_le_one,
+      fun d => ?_, fun d e => ?_, fun d g => ?_,
+      fun d e g => ?_⟩
+    · intro g
+      exact ⟨by norm_num, le_refl _, by norm_num⟩
+    · intro g
+      exact ⟨by norm_num, le_refl _, by norm_num⟩
+    · show (3 / 2 : ℝ) ≤ 1 / 2 + 1
+      norm_num
+    · show (7 / 4 : ℝ) ≤ 3 / 2 / 2 + 1
+      norm_num
+  have hcomp_profit : sectorProfit (fun _ => 1) (fun _ _ => 1)
+        (fun _ _ _ => 1)
+        ((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4), (fun _ => 1),
+          (fun _ _ => 1), (fun _ _ => 3 / 2),
+          (fun _ _ _ => 7 / 4)) = 7 := by
+    simp only [sectorProfit, Finset.univ_unique,
+      Finset.sum_singleton, Fintype.sum_bool]
+    norm_num
+  refine ⟨z, hz, huncapped, ?_, hslackR, hslackM,
+    fun k g => rfl⟩
+  rw [← hcomp_profit]
+  exact huncapped _ hcomp_feas
+
+/-- NEGATIVE, exactly one named hypothesis dropped:
+`sectorCapLarge`. Prices are unit and positive and leaf
+prices are unit and nonnegative, as in the witness, but
+the technology is `sectorWitnessTech` with cap one, where
+the output bound value `60` is not below cap value one.
+Every capped feasible tuple has profit at most `7`,
+composing `sectorWitness_profit_le` by name, while the
+uncapped feasible tuple with intermediate stock `3 / 2`,
+leaf stock `11 / 4`, root investment one, intermediate
+investment two at every node and output equal to stock
+has profit `9` and is not capped feasible. So the capped
+maximum is not the uncapped maximum there: cap largeness,
+or strict slack at the maximiser, is load-bearing for
+uncapped sector choice. Scope: this does not show the cap
+binds at every joint equilibrium, only that uncapped
+optimality cannot be derived without a cap hypothesis. -/
+theorem sector_capLarge_NEGATIVE :
+    ¬ sectorCapLarge sectorWitnessTech ()
+        (fun _ => 1) (fun _ _ => 1) (fun _ _ _ => 1) ∧
+    (∀ z : TreeTuple Bool Bool Unit,
+      z ∈ treeTupleSet sectorWitnessTech () ->
+      sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) z ≤ 7) ∧
+    ∃ w : TreeTuple Bool Bool Unit,
+      treeFeasible sectorWitnessTech () w ∧
+      sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) w = 9 ∧
+      w ∉ treeTupleSet sectorWitnessTech () ∧
+      w.2.2.1 () = 1 ∧ ∀ d, w.2.2.2.1 d () = 2 := by
+  refine ⟨?_, fun z hz => (sectorWitness_profit_le hz).2,
+    ((fun _ _ => 3 / 2), (fun _ _ _ => 11 / 4), (fun _ => 1),
+      (fun _ _ => 2), (fun _ _ => 3 / 2),
+      (fun _ _ _ => 11 / 4)), ?_, ?_, ?_, rfl, fun d => rfl⟩
+  · intro hcap
+    have h := hcap.1 ()
+    simp only [sectorOutputValueBound, Finset.univ_unique,
+      Finset.sum_singleton, Fintype.sum_bool] at h
+    norm_num [sectorWitnessTech] at h
+  · refine ⟨fun d g => by norm_num, fun d e g => by norm_num,
+      fun g => zero_le_one, fun d g => by norm_num,
+      fun d => ?_, fun d e => ?_, fun d g => ?_,
+      fun d e g => ?_⟩
+    · intro g
+      exact ⟨by norm_num, le_refl _, by norm_num⟩
+    · intro g
+      exact ⟨by norm_num, le_refl _, by norm_num⟩
+    · show (3 / 2 : ℝ) ≤ 1 / 2 + 1
+      norm_num
+    · show (11 / 4 : ℝ) ≤ 3 / 2 / 2 + 2
+      norm_num
+  · simp only [sectorProfit, Finset.univ_unique,
+      Finset.sum_singleton, Fintype.sum_bool]
+    norm_num
+  · intro hmem
+    have hcapM := (mem_treeTupleSet.mp hmem).2.2
+    have h := hcapM false ()
+    have h' : (2 : ℝ) ≤ 1 := h
+    norm_num at h'
+
+/-- Joint sector upgrade: if sector tuples maximise profit
+over capped feasible tuples at extracted root and
+intermediate prices and supplied leaf prices, and
+investment is strictly below the cap at both legs, then
+every sector tuple maximises profit over all uncapped
+feasible tuples at those prices, composing
+`sector_uncapped_of_capSlack` by name sector by sector.
+Slack is a hypothesis here, not derived. -/
+theorem joint_sector_uncapped_of_capSlack
+    (J : JointEconomy I K D L G)
+    (p : Commodity G D K -> ℝ) {z : K -> TreeTuple D L G}
+    (hz : ∀ k, z k ∈ treeTupleSet J.S k)
+    (hmax : ∀ k, ∀ z' : TreeTuple D L G,
+      z' ∈ treeTupleSet J.S k ->
+      sectorProfit (rootPrices p) (midPrices p) J.pLeaf z'
+        ≤ sectorProfit (rootPrices p) (midPrices p)
+            J.pLeaf (z k))
+    (hslackR : ∀ k g, (z k).2.2.1 g < J.S.cap k g)
+    (hslackM : ∀ k d g, (z k).2.2.2.1 d g < J.S.cap k g) :
+    ∀ k, ∀ w : TreeTuple D L G, treeFeasible J.S k w ->
+      sectorProfit (rootPrices p) (midPrices p) J.pLeaf w
+        ≤ sectorProfit (rootPrices p) (midPrices p)
+            J.pLeaf (z k) :=
+  fun k w hw => sector_uncapped_of_capSlack J.S k
+    (rootPrices p) (midPrices p) J.pLeaf (hz k) (hmax k)
+    (hslackR k) (hslackM k) hw
+
+/-- Joint cap slack form, PROVED as stated under
+`jointBoxLarge` and PARTIAL as a full joint equilibrium.
+Composing `joint_boxLarge_equilibrium_exists` by name:
+simplex prices, capped sector profit maximality at
+extracted root and intermediate prices and supplied leaf
+prices, positive root and intermediate goods prices, and
+exact root and intermediate goods clearing, together with
+the conditional uncapped sector conclusion under strict
+cap slack at the equilibrium tuples, composing
+`joint_sector_uncapped_of_capSlack` by name. Slack at the
+equilibrium is not derived and cap largeness at
+equilibrium prices is not asserted; leaf prices are
+supplied and sector profit receiver is NOWHERE. -/
+theorem joint_boxLarge_capSlack_uncapped
+    (J : JointEconomy I K D L G) (hM : jointBoxLarge J) :
+    ∃ (p : Commodity G D K -> ℝ)
+      (z : K -> TreeTuple D L G)
+      (x : I -> Commodity G D K -> ℝ),
+      p ∈ GEOverlap.priceSimplex (Commodity G D K) ∧
+      (∀ k, z k ∈ treeTupleSet J.S k ∧
+        ∀ z' : TreeTuple D L G, z' ∈ treeTupleSet J.S k ->
+          sectorProfit (rootPrices p) (midPrices p) J.pLeaf z'
+            ≤ sectorProfit (rootPrices p) (midPrices p)
+                J.pLeaf (z k)) ∧
+      (∀ g, 0 < p (Sum.inl g)) ∧
+      (∀ d g, 0 < p (Sum.inr (Sum.inl (d, g)))) ∧
+      (∀ g, (∑ i, x i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+        = ∑ i, J.E.omegaRoot i g) ∧
+      (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g
+        = ∑ i, J.E.omegaMid i d g) ∧
+      ((∀ k g, (z k).2.2.1 g < J.S.cap k g) ∧
+        (∀ k d g, (z k).2.2.2.1 d g < J.S.cap k g) ->
+        ∀ k, ∀ w : TreeTuple D L G, treeFeasible J.S k w ->
+          sectorProfit (rootPrices p) (midPrices p) J.pLeaf w
+            ≤ sectorProfit (rootPrices p) (midPrices p)
+                J.pLeaf (z k)) := by
+  obtain ⟨p, z, x, hp, hsector, _hhouse, _hexcess, _hx_lt,
+    hprice_root, hprice_mid, _hdich0, _hdich1, _hexhaust,
+    _hunboxed, hroot_exact, hmid_exact, _hrealloc_lt,
+    _hrealloc_val, _hrealloc_plan, _hrealloc_excess,
+    _hrealloc_agg_mid, _hrealloc_agg_leaf,
+    _hinvestment_req⟩ :=
+    joint_boxLarge_equilibrium_exists J hM
+  refine ⟨p, z, x, hp,
+    fun k => ⟨(hsector k).1, (hsector k).2.1⟩,
+    hprice_root, hprice_mid, hroot_exact, hmid_exact,
+    fun hslack => joint_sector_uncapped_of_capSlack J p
+      (fun k => (hsector k).1) (fun k => (hsector k).2.1)
+      hslack.1 hslack.2⟩
+
+/-- R7 joint witness, applying
+`joint_boxLarge_capSlack_uncapped` by name to
+`jointWitnessEconomy` with `jointWitness_boxLarge`:
+simplex prices with positive root and intermediate goods
+prices, exact root goods clearing against aggregate
+endowment `2`, cap one, and the conditional uncapped
+sector conclusion at unit supplied leaf prices under
+strict cap slack. Slack itself is not asserted in the
+witness, since cap one may bind there. -/
+theorem joint_witness_capSlack :
+    ∃ (p : Commodity Unit Bool Unit -> ℝ)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (x : Fin 2 -> Commodity Unit Bool Unit -> ℝ),
+      p ∈ GEOverlap.priceSimplex (Commodity Unit Bool Unit) ∧
+      (∀ g, 0 < p (Sum.inl g)) ∧
+      (∀ d g, 0 < p (Sum.inr (Sum.inl (d, g)))) ∧
+      (∀ g, (∑ i, x i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+        = 2) ∧
+      (∀ k g, jointWitnessTech.cap k g = 1) ∧
+      ((∀ k g, (z k).2.2.1 g < jointWitnessTech.cap k g) ∧
+        (∀ k d g, (z k).2.2.2.1 d g
+          < jointWitnessTech.cap k g) ->
+        ∀ k, ∀ w : TreeTuple Bool Bool Unit,
+          treeFeasible jointWitnessTech k w ->
+          sectorProfit (rootPrices p) (midPrices p)
+              (fun _ _ _ => 1) w
+            ≤ sectorProfit (rootPrices p) (midPrices p)
+                (fun _ _ _ => 1) (z k)) := by
+  obtain ⟨p, z, x, hp, _hsector, hprice_root, hprice_mid,
+    hroot_exact, _hmid_exact, hcond⟩ :=
+    joint_boxLarge_capSlack_uncapped jointWitnessEconomy
+      jointWitness_boxLarge
+  refine ⟨p, z, x, hp, hprice_root, hprice_mid, ?_,
+    fun k g => rfl, hcond⟩
+  intro g
+  have h := hroot_exact g
+  simpa [jointWitnessEconomy, witnessEconomy,
+    Fin.sum_univ_two] using h
+
+/-! R7 closing limits. Proved in this round: convexity of
+the uncapped feasible set from `treeTupleSet_convex` by
+name, the output bound value bound on profit plus
+investment cost, strict cap slack at a profit nonnegative
+capped maximiser under `sectorCapLarge`, uncapped sector
+optimality from strict slack by the segment argument, the
+cap large sector headline composing `sector_best_response`
+by name, the cap `100` witness with profit at least `7`
+applying the headline by name, the NEGATIVE dropping
+exactly `sectorCapLarge` with capped maximum `7` below
+uncapped feasible profit `9`, and the joint conditional
+upgrade composing `joint_boxLarge_equilibrium_exists` by
+name with its witness. PARTIAL as a full joint equilibrium
+and OPEN: endogenous leaf prices, which need a leaf goods
+market since leaf consumption is currently endowment plus
+strip holdings times sector leaf output with no leaf
+choice or budget charge; whether the cap binds or is
+slack at the joint equilibrium, and deriving
+`sectorCapLarge` or slack at equilibrium prices from
+joint primitives, where cap affordability points the other
+way; deriving cap affordability or `jointBoxLarge` from
+primitives; resale and rebalancing with intermediate node
+budgets and Euler equations; and receivers for sector
+profit, output buyers and investment suppliers. No
+quantity is paid twice in this round: output value and
+investment cost inside `sectorProfit` are accounting only
+with buyer, supplier and profit receiver NOWHERE, joint
+investment remains PAID once through wealth, and removing
+the cap under the proved hypotheses changes neither the
+maximiser nor the maximum, so the capped and uncapped
+statements CANCELS exactly against each other. -/
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -7884,3 +8663,18 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.jointWitness_boxLarge
 #print axioms GeneralOwnershipTreeTrade.joint_witness_boxLarge
 #print axioms GeneralOwnershipTreeTrade.joint_boxLarge_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.treeFeasible_mix
+#print axioms GeneralOwnershipTreeTrade.sectorOutputValueBound
+#print axioms GeneralOwnershipTreeTrade.sectorCapLarge
+#print axioms GeneralOwnershipTreeTrade.sectorProfit_add_investment_le
+#print axioms GeneralOwnershipTreeTrade.sectorProfit_le_bound_sub_root
+#print axioms GeneralOwnershipTreeTrade.sectorProfit_le_bound_sub_mid
+#print axioms GeneralOwnershipTreeTrade.sector_uncapped_of_capSlack
+#print axioms GeneralOwnershipTreeTrade.sector_capLarge_best_response
+#print axioms GeneralOwnershipTreeTrade.sectorCapLargeWitnessTech
+#print axioms GeneralOwnershipTreeTrade.sectorCapLargeWitness_capLarge
+#print axioms GeneralOwnershipTreeTrade.sector_capLarge_witness
+#print axioms GeneralOwnershipTreeTrade.sector_capLarge_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.joint_sector_uncapped_of_capSlack
+#print axioms GeneralOwnershipTreeTrade.joint_boxLarge_capSlack_uncapped
+#print axioms GeneralOwnershipTreeTrade.joint_witness_capSlack
