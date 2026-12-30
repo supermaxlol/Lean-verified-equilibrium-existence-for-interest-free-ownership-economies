@@ -617,7 +617,7 @@ theorem claimSum_indicator (q1 : D -> K -> ℝ)
       simp only [true_and, ite_true]
       exact GeneralOwnershipClaimTrade.claimPortfolioValue_indicator
         (q1 d0) (alpha1 d0) k0 t
-    · simp only [↓reduceIte, add_zero]
+    · simp [hd]
       congr 1
       funext k
       simp [hd]
@@ -1083,7 +1083,7 @@ theorem tree_trade_equilibrium_exists :
                   else 0) := Finset.sum_add_distrib
           _ = (∑ k, alpha1 i d0 k * E.divLeaf k d0 e g)
               + E.divLeaf k0 d0 e g := by simp
-      · simp only [↓reduceIte, add_zero]
+      · simp [hd]
         refine Finset.sum_congr rfl fun k _ => ?_
         simp [hd]
     have hgt : E.U i (E.plan i (xRoot i) (xMid i)
@@ -1878,12 +1878,20 @@ theorem witness_tree_trade :
             cases d <;> cases d' <;> norm_num at hchange ⊢ <;>
               linarith only [hchange]
           have hple : pMid d' () ≤ q1 d () / 4 := by
-            have hmul := mul_le_mul_of_nonneg_right hchange2
-              (hq1' d).le
-            field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] at hmul
-            nlinarith only [hmul, hxpos, hq1' d, hpM' d',
-              mul_pos hxpos (hpM' d'),
-              mul_pos hxpos (hq1' d)]
+            have heq : 2 * (pMid d' () * (xMid 1 d' () / 2)
+                  / q1 d ())
+                = pMid d' () * xMid 1 d' () / q1 d () := by
+              field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne']
+              ring
+            rw [heq] at hchange2
+            have hdiv : pMid d' () * xMid 1 d' () / q1 d ()
+                ≤ xMid 1 d' () / 4 := by
+              linarith only [hchange2]
+            have hmul := (div_le_iff₀ (hq1' d)).mp hdiv
+            have hmul2 : pMid d' () * xMid 1 d' ()
+                ≤ (q1 d () / 4) * xMid 1 d' () := by
+              linarith only [hmul]
+            exact le_of_mul_le_mul_right hmul2 hxpos
           have hxle : xMid 1 d' () ≤ 2 := by
             have h := hmid2 d'
             linarith only [hxM0 0 d' (), h]
