@@ -7892,7 +7892,7 @@ theorem treeFeasible_mix (S : SectorTech K D L G) (k : K)
     exact Finset.sum_nonneg fun d _ =>
       add_nonneg (hzM d g) (hwM d g)
   let S' : SectorTech K D L G :=
-    { S with cap := fun _ g => C g,
+    { S with cap := fun _ g => C g
       cap_nonneg := fun _ g => hCnn g }
   have hsum_nn : ∀ g,
       0 ≤ ∑ d, (z.2.2.2.1 d g + w.2.2.2.1 d g) :=
@@ -8063,7 +8063,7 @@ theorem sector_uncapped_of_capSlack (S : SectorTech K D L G)
     sectorProfit pRoot pMid pLeaf w
       ≤ sectorProfit pRoot pMid pLeaf z := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hz_feas : treeFeasible S k z :=
     (mem_treeTupleSet.mp hz).1
   set ratioR : G -> ℝ := fun g =>
@@ -8322,11 +8322,13 @@ theorem sector_capLarge_witness :
       norm_num
     · show (7 / 4 : ℝ) ≤ 3 / 2 / 2 + 1
       norm_num
-  have hcomp_profit : sectorProfit (fun _ => 1) (fun _ _ => 1)
-        (fun _ _ _ => 1)
-        ((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4), (fun _ => 1),
+  have hcomp_profit : sectorProfit (fun _ : Unit => (1 : ℝ))
+        (fun _ : Bool => fun _ : Unit => (1 : ℝ))
+        (fun _ : Bool => fun _ : Bool => fun _ : Unit => (1 : ℝ))
+        (((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4), (fun _ => 1),
           (fun _ _ => 1), (fun _ _ => 3 / 2),
-          (fun _ _ _ => 7 / 4)) = 7 := by
+          (fun _ _ _ => 7 / 4)) : TreeTuple Bool Bool Unit)
+        = 7 := by
     simp only [sectorProfit, Finset.univ_unique,
       Finset.sum_singleton, Fintype.sum_bool]
     norm_num
@@ -8417,7 +8419,7 @@ theorem joint_sector_uncapped_of_capSlack
       sectorProfit (rootPrices p) (midPrices p) J.pLeaf w
         ≤ sectorProfit (rootPrices p) (midPrices p)
             J.pLeaf (z k) :=
-  fun k w hw => sector_uncapped_of_capSlack J.S k
+  fun k _w hw => sector_uncapped_of_capSlack J.S k
     (rootPrices p) (midPrices p) J.pLeaf (hz k) (hmax k)
     (hslackR k) (hslackM k) hw
 
