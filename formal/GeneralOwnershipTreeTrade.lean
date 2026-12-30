@@ -5170,12 +5170,17 @@ theorem jointDomain_compact_convex_nonempty
         (convex_pi fun _i _ =>
           convex_pi fun _s _ => convex_Icc (0 : ℝ) J.M))
   · exact GEOverlap.priceSimplex_nonempty.prod
-      (⟨fun k => ((fun _ _ => 0), (fun _ _ _ => 0),
-          (fun _ => 0), (fun _ _ => 0), (fun _ _ => 0),
-          (fun _ _ _ => 0)),
-        fun k _ => treeTupleSet_zero_mem J.S k⟩.prod
-        ⟨fun _i _s => 0, fun _i _ _s _ =>
-          ⟨le_refl 0, J.M_pos.le⟩⟩)
+      ((⟨fun k => ((fun _ _ => 0), (fun _ _ _ => 0),
+            (fun _ => 0), (fun _ _ => 0), (fun _ _ => 0),
+            (fun _ _ _ => 0)),
+          fun k _ => treeTupleSet_zero_mem J.S k⟩ :
+        (Set.pi Set.univ
+          fun k => treeTupleSet J.S k).Nonempty).prod
+        (⟨fun _i _s => 0, fun _i _ _s _ =>
+            ⟨le_refl 0, J.M_pos.le⟩⟩ :
+          (Set.pi Set.univ fun _i =>
+            Set.pi Set.univ
+              fun _s => Set.Icc (0 : ℝ) J.M).Nonempty))
 
 /-- Household demand parameter at a joint domain point:
 prices, sector output as dividend bundles, and joint wealth,
@@ -5303,9 +5308,26 @@ theorem jointExcess_continuous (J : JointEconomy I K D L G) :
       (continuous_apply s).comp
         ((jointEndowment_continuous J i).comp continuous_snd))
 
+set_option maxHeartbeats 800000 in
 theorem jointCorrespondence_closedGraph
     (J : JointEconomy I K D L G) :
     closedGraph (jointCorrespondence J) := by
+  letI : TopologicalSpace (Commodity G D K -> ℝ) :=
+    Pi.topologicalSpace
+  letI : TopologicalSpace (K -> TreeTuple D L G) :=
+    Pi.topologicalSpace
+  letI : TopologicalSpace (I -> Commodity G D K -> ℝ) :=
+    Pi.topologicalSpace
+  letI : TopologicalSpace
+      ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
+        × (I -> Commodity G D K -> ℝ)) :=
+    Prod.topologicalSpace
+  letI : TopologicalSpace (jointDomain J) :=
+    Subtype.topologicalSpace
+  letI : TopologicalSpace (jointDomain J
+      × ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
+        × (I -> Commodity G D K -> ℝ))) :=
+    Prod.topologicalSpace
   have hp : Continuous
       fun w : jointDomain J
           × ((Commodity G D K -> ℝ)
@@ -5519,8 +5541,22 @@ theorem jointCorrespondence_closedGraph
             × ((Commodity G D K -> ℝ)
               × (K -> TreeTuple D L G)
               × (I -> Commodity G D K -> ℝ)) =>
-          jointDemandParam J w.1 i :=
-      Continuous.subtype_mk
+          jointDemandParam J w.1 i := by
+      show Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          (⟨(w.1.1.1, sectorOutMid w.1.1.2.1,
+              sectorOutLeaf w.1.1.2.1,
+              jointWealth J w.1.1.1 w.1.1.2.1 i),
+            jointWealth_pos J w.1.2.1
+              (fun k => w.1.2.2.1 k (Set.mem_univ k)) i⟩ :
+            {q : (Commodity G D K -> ℝ)
+                × (K -> D -> G -> ℝ)
+                × (K -> D -> L -> G -> ℝ) × ℝ //
+              0 < q.2.2.2})
+      exact Continuous.subtype_mk
         (hp.prodMk (houtMid.prodMk
           (houtLeaf.prodMk hwealth)))
         (fun w => jointWealth_pos J w.1.2.1
@@ -5594,6 +5630,7 @@ plus sector output, respectively leaf endowment plus sector
 leaf output. Prices may be zero, the box may bind, budget
 exhaustion and exact clearing are not claimed, leaf prices
 are supplied, and sector profit receiver is NOWHERE. -/
+set_option maxHeartbeats 800000 in
 theorem joint_excess_demand_equilibrium_exists
     (J : JointEconomy I K D L G) :
     ∃ (p : Commodity G D K -> ℝ)
