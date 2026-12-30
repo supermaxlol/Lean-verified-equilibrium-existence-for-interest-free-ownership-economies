@@ -618,9 +618,6 @@ theorem claimSum_indicator (q1 : D -> K -> ℝ)
       exact GeneralOwnershipClaimTrade.claimPortfolioValue_indicator
         (q1 d0) (alpha1 d0) k0 t
     · simp [hd]
-      congr 1
-      funext k
-      simp [hd]
   rw [Finset.sum_congr rfl (fun d _ => hterm d),
     Finset.sum_add_distrib]
   congr 1
@@ -1084,8 +1081,6 @@ theorem tree_trade_equilibrium_exists :
           _ = (∑ k, alpha1 i d0 k * E.divLeaf k d0 e g)
               + E.divLeaf k0 d0 e g := by simp
       · simp [hd]
-        refine Finset.sum_congr rfl fun k _ => ?_
-        simp [hd]
     have hgt : E.U i (E.plan i (xRoot i) (xMid i)
           (alpha0 i) (alpha1 i))
         < E.U i (E.plan i (xRoot i) (xMid i) (alpha0 i)
@@ -1882,7 +1877,6 @@ theorem witness_tree_trade :
                   / q1 d ())
                 = pMid d' () * xMid 1 d' () / q1 d () := by
               field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne']
-              ring
             rw [heq] at hchange2
             have hdiv : pMid d' () * xMid 1 d' () / q1 d ()
                 ≤ xMid 1 d' () / 4 := by
