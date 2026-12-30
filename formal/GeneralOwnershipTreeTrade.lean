@@ -6244,7 +6244,7 @@ theorem planWithDividends_bump_utility_strict
           ∃ e g, 0 < dl k d e g) :
     E.U i (planWithDividends E i dm dl z)
       < E.U i (planWithDividends E i dm dl
-          (z + fun t => if t = s then δ else 0)) := by
+          ((z + fun t => if t = s then δ else 0) : Commodity G D K -> ℝ)) := by
   apply E.U_mono i
   · intro n g
     have hind : ∀ t : Commodity G D K,
@@ -6256,7 +6256,7 @@ theorem planWithDividends_bump_utility_strict
     cases n with
     | inl _u =>
         show z (Sum.inl g)
-          ≤ (z + fun t => if t = s then δ else 0)
+          ≤ ((z + fun t => if t = s then δ else 0) : Commodity G D K -> ℝ)
               (Sum.inl g)
         simp only [Pi.add_apply]
         have h := hind (Sum.inl g)
@@ -6267,9 +6267,9 @@ theorem planWithDividends_bump_utility_strict
             show z (Sum.inr (Sum.inl (d, g)))
                 + ∑ k, z (Sum.inr (Sum.inr (Sum.inl k)))
                     * dm k d g
-              ≤ (z + fun t => if t = s then δ else 0)
+              ≤ ((z + fun t => if t = s then δ else 0) : Commodity G D K -> ℝ)
                     (Sum.inr (Sum.inl (d, g)))
-                + ∑ k, (z + fun t => if t = s then δ else 0)
+                + ∑ k, ((z + fun t => if t = s then δ else 0) : Commodity G D K -> ℝ)
                     (Sum.inr (Sum.inr (Sum.inl k)))
                     * dm k d g
             refine add_le_add ?_ ?_
@@ -6288,10 +6288,10 @@ theorem planWithDividends_bump_utility_strict
                 + ∑ k, z (Sum.inr (Sum.inr (Sum.inr (d, k))))
                     * dl k d e g
               ≤ E.endowLeaf i d e g
-                + ∑ k, (z + fun t => if t = s then δ else 0)
+                + ∑ k, ((z + fun t => if t = s then δ else 0) : Commodity G D K -> ℝ)
                     (Sum.inr (Sum.inr (Sum.inr (d, k))))
                     * dl k d e g
-            refine add_le_add_left ?_ _
+            refine add_le_add le_rfl ?_
             refine Finset.sum_le_sum fun k _ => ?_
             simp only [Pi.add_apply]
             exact mul_le_mul_of_nonneg_right
@@ -6302,9 +6302,9 @@ theorem planWithDividends_bump_utility_strict
     | inl g0 =>
         refine ⟨Sum.inl (), g0, ?_⟩
         show z (Sum.inl g0)
-          < (z + fun t => if t = Sum.inl g0 then δ else 0)
+          < ((z + fun t => if t = Sum.inl g0 then δ else 0) : Commodity G D K -> ℝ)
               (Sum.inl g0)
-        simp only [Pi.add_apply, if_pos rfl]
+        simp only [Pi.add_apply, ↓reduceIte]
         linarith
     | inr s =>
         cases s with
@@ -6314,28 +6314,28 @@ theorem planWithDividends_bump_utility_strict
             show z (Sum.inr (Sum.inl (d0, g0)))
                 + ∑ k, z (Sum.inr (Sum.inr (Sum.inl k)))
                     * dm k d0 g0
-              < (z + fun t =>
+              < ((z + fun t =>
                     if t = Sum.inr (Sum.inl (d0, g0))
-                    then δ else 0)
+                    then δ else 0) : Commodity G D K -> ℝ)
                     (Sum.inr (Sum.inl (d0, g0)))
-                + ∑ k, (z + fun t =>
+                + ∑ k, ((z + fun t =>
                     if t = Sum.inr (Sum.inl (d0, g0))
-                    then δ else 0)
+                    then δ else 0) : Commodity G D K -> ℝ)
                     (Sum.inr (Sum.inr (Sum.inl k)))
                     * dm k d0 g0
-            have hsum : (∑ k, (z + fun t =>
+            have hsum : (∑ k, ((z + fun t =>
                     if t = Sum.inr (Sum.inl (d0, g0))
-                    then δ else 0)
+                    then δ else 0) : Commodity G D K -> ℝ)
                     (Sum.inr (Sum.inr (Sum.inl k)))
                     * dm k d0 g0)
                 = ∑ k, z (Sum.inr (Sum.inr (Sum.inl k)))
                     * dm k d0 g0 := by
               refine Finset.sum_congr rfl fun k _ => ?_
               simp only [Pi.add_apply]
-              rw [if_neg (by simp)]
+              rw [ite_eq_right (by simp)]
               ring
             rw [hsum]
-            simp only [Pi.add_apply, if_pos rfl]
+            simp only [Pi.add_apply, ↓reduceIte]
             linarith
         | inr s =>
             cases s with
@@ -6345,26 +6345,26 @@ theorem planWithDividends_bump_utility_strict
                 show z (Sum.inr (Sum.inl (d, g)))
                     + ∑ k, z (Sum.inr (Sum.inr (Sum.inl k)))
                         * dm k d g
-                  < (z + fun t =>
+                  < ((z + fun t =>
                         if t = Sum.inr (Sum.inr (Sum.inl k0))
-                        then δ else 0)
+                        then δ else 0) : Commodity G D K -> ℝ)
                         (Sum.inr (Sum.inl (d, g)))
-                    + ∑ k, (z + fun t =>
+                    + ∑ k, ((z + fun t =>
                         if t = Sum.inr (Sum.inr (Sum.inl k0))
-                        then δ else 0)
+                        then δ else 0) : Commodity G D K -> ℝ)
                         (Sum.inr (Sum.inr (Sum.inl k)))
                         * dm k d g
-                have hsum : (∑ k, (z + fun t =>
+                have hsum : (∑ k, ((z + fun t =>
                         if t = Sum.inr (Sum.inr (Sum.inl k0))
-                        then δ else 0)
+                        then δ else 0) : Commodity G D K -> ℝ)
                         (Sum.inr (Sum.inr (Sum.inl k)))
                         * dm k d g)
                     = (∑ k, z (Sum.inr (Sum.inr (Sum.inl k)))
                         * dm k d g) + δ * dm k0 d g := by
                   have hterm : ∀ k,
-                      (z + fun t =>
+                      ((z + fun t =>
                           if t = Sum.inr (Sum.inr (Sum.inl k0))
-                          then δ else 0)
+                          then δ else 0) : Commodity G D K -> ℝ)
                           (Sum.inr (Sum.inr (Sum.inl k)))
                           * dm k d g
                         = z (Sum.inr (Sum.inr (Sum.inl k)))
@@ -6374,7 +6374,7 @@ theorem planWithDividends_bump_utility_strict
                     intro k
                     by_cases hk : k = k0
                     · subst hk
-                      simp only [Pi.add_apply, if_pos rfl]
+                      simp only [Pi.add_apply, ↓reduceIte]
                       ring
                     · have hne :
                           Sum.inr (Sum.inr (Sum.inl k))
@@ -6385,8 +6385,8 @@ theorem planWithDividends_bump_utility_strict
                         injection h1 with h2
                         injection h2 with h3
                         exact h3
-                      simp only [Pi.add_apply, if_neg hne,
-                        if_neg hk]
+                      simp only [Pi.add_apply, ite_eq_right hne,
+                        ite_eq_right hk]
                       ring
                   rw [Finset.sum_congr rfl
                     (fun k _ => hterm k),
@@ -6394,13 +6394,13 @@ theorem planWithDividends_bump_utility_strict
                   congr 1
                   simp [Finset.sum_ite_eq']
                 rw [hsum]
-                have hmid : (z + fun t =>
+                have hmid : ((z + fun t =>
                       if t = Sum.inr (Sum.inr (Sum.inl k0))
-                      then δ else 0)
+                      then δ else 0) : Commodity G D K -> ℝ)
                       (Sum.inr (Sum.inl (d, g)))
                     = z (Sum.inr (Sum.inl (d, g))) := by
                   simp only [Pi.add_apply]
-                  rw [if_neg (by simp)]
+                  rw [ite_eq_right (by simp)]
                   ring
                 rw [hmid]
                 have hprod : 0 < δ * dm k0 d g :=
@@ -6414,26 +6414,26 @@ theorem planWithDividends_bump_utility_strict
                     + ∑ k, z (Sum.inr (Sum.inr (Sum.inr (d0, k))))
                         * dl k d0 e g
                   < E.endowLeaf i d0 e g
-                    + ∑ k, (z + fun t =>
+                    + ∑ k, ((z + fun t =>
                         if t = Sum.inr (Sum.inr
                             (Sum.inr (d0, k0)))
-                        then δ else 0)
+                        then δ else 0) : Commodity G D K -> ℝ)
                         (Sum.inr (Sum.inr (Sum.inr (d0, k))))
                         * dl k d0 e g
-                have hsum : (∑ k, (z + fun t =>
+                have hsum : (∑ k, ((z + fun t =>
                         if t = Sum.inr (Sum.inr
                             (Sum.inr (d0, k0)))
-                        then δ else 0)
+                        then δ else 0) : Commodity G D K -> ℝ)
                         (Sum.inr (Sum.inr (Sum.inr (d0, k))))
                         * dl k d0 e g)
                     = (∑ k, z (Sum.inr (Sum.inr
                           (Sum.inr (d0, k)))) * dl k d0 e g)
                       + δ * dl k0 d0 e g := by
                   have hterm : ∀ k,
-                      (z + fun t =>
+                      ((z + fun t =>
                           if t = Sum.inr (Sum.inr
                               (Sum.inr (d0, k0)))
-                          then δ else 0)
+                          then δ else 0) : Commodity G D K -> ℝ)
                           (Sum.inr (Sum.inr (Sum.inr (d0, k))))
                           * dl k d0 e g
                         = z (Sum.inr (Sum.inr (Sum.inr (d0, k))))
@@ -6443,7 +6443,7 @@ theorem planWithDividends_bump_utility_strict
                     intro k
                     by_cases hk : k = k0
                     · subst hk
-                      simp only [Pi.add_apply, if_pos rfl]
+                      simp only [Pi.add_apply, ↓reduceIte]
                       ring
                     · have hne :
                           Sum.inr (Sum.inr (Sum.inr (d0, k)))
@@ -6455,8 +6455,8 @@ theorem planWithDividends_bump_utility_strict
                         injection h1 with h2
                         injection h2 with h3
                         exact congrArg Prod.snd h3
-                      simp only [Pi.add_apply, if_neg hne,
-                        if_neg hk]
+                      simp only [Pi.add_apply, ite_eq_right hne,
+                        ite_eq_right hk]
                       ring
                   rw [Finset.sum_congr rfl
                     (fun k _ => hterm k),
@@ -6473,18 +6473,18 @@ bump size, exactly. -/
 theorem val_bump (p z : Commodity G D K -> ℝ)
     (s : Commodity G D K) (δ : ℝ) :
     MaximumTheorem.val p
-        (z + fun t => if t = s then δ else 0)
+        ((z + fun t => if t = s then δ else 0) : Commodity G D K -> ℝ)
       = MaximumTheorem.val p z + p s * δ := by
   unfold MaximumTheorem.val
   have hterm : ∀ t : Commodity G D K,
-      p t * (z + fun u => if u = s then δ else 0) t
+      p t * ((z + fun u => if u = s then δ else 0) : Commodity G D K -> ℝ) t
         = p t * z t + (if t = s then p s * δ else 0) := by
     intro t
     by_cases ht : t = s
     · subst ht
-      simp only [Pi.add_apply, if_pos rfl]
+      simp only [Pi.add_apply, ↓reduceIte]
       ring
-    · simp only [Pi.add_apply, if_neg ht]
+    · simp only [Pi.add_apply, ite_eq_right ht]
       ring
   rw [Finset.sum_congr rfl (fun t _ => hterm t),
     Finset.sum_add_distrib]
@@ -6844,9 +6844,9 @@ theorem joint_upgrade_of_boxLarge
       · simp only [Pi.add_apply]
         by_cases ht : t = s
         · subst ht
-          rw [if_pos rfl]
+          rw [ite_eq_left rfl]
           exact hxδ
-        · rw [if_neg ht]
+        · rw [ite_eq_right ht]
           have h := hx_lt i t
           linarith
       · rw [val_bump]
@@ -6906,7 +6906,7 @@ theorem joint_upgrade_of_boxLarge
         injection h with h1
         injection h1 with h2
         injection h2 with h3
-        exact h3
+        exact h3.symm
       subst hk
       exact ⟨d, g, hg⟩
     · exact Or.inl (lt_of_le_of_ne (hp.1 _) (Ne.symm hp0))
@@ -6936,7 +6936,7 @@ theorem joint_upgrade_of_boxLarge
         injection h with h1
         injection h1 with h2
         injection h2 with h3
-        exact ⟨congrArg Prod.fst h3, congrArg Prod.snd h3⟩
+        exact ⟨(congrArg Prod.fst h3).symm, (congrArg Prod.snd h3).symm⟩
       obtain ⟨rfl, rfl⟩ := hdk
       exact ⟨e, g, hg⟩
     · exact Or.inl (lt_of_le_of_ne (hp.1 _) (Ne.symm hp0))
@@ -6982,7 +6982,7 @@ theorem joint_upgrade_of_boxLarge
               / (p (Sum.inl g0) + 1))
           ≤ jointWealth J p z i
             - MaximumTheorem.val p (x i) := by
-        rw [mul_div_assoc, div_le_iff₀ hden]
+        rw [← mul_div_assoc, div_le_iff₀ hden]
         nlinarith [hlt, hp_nonneg]
       linarith
     exact hbump_contra i (Sum.inl g0) hδ hxδ hvalδ
@@ -7314,7 +7314,7 @@ theorem joint_upgrade_of_boxLarge
             then J.E.theta i k
             else x i (Sum.inr (Sum.inr (Sum.inl k))))
           = J.E.theta i k
-        rw [if_pos hp0]
+        rw [ite_eq_left hp0]
       rw [Finset.sum_congr rfl (fun i _ => hterm i)]
       exact J.E.theta_sum k
     · have hterm : ∀ i, jointReallocate J p x i
@@ -7325,7 +7325,7 @@ theorem joint_upgrade_of_boxLarge
             then J.E.theta i k
             else x i (Sum.inr (Sum.inr (Sum.inl k))))
           = x i (Sum.inr (Sum.inr (Sum.inl k)))
-        rw [if_neg hp0]
+        rw [ite_eq_right hp0]
       rw [Finset.sum_congr rfl (fun i _ => hterm i)]
       exact hstrip0_exact_of_pos k
         (lt_of_le_of_ne (hp.1 _) (Ne.symm hp0))
@@ -7342,7 +7342,7 @@ theorem joint_upgrade_of_boxLarge
             then J.E.theta i k
             else x i (Sum.inr (Sum.inr (Sum.inr (d, k)))))
           = J.E.theta i k
-        rw [if_pos hp0]
+        rw [ite_eq_left hp0]
       rw [Finset.sum_congr rfl (fun i _ => hterm i)]
       exact J.E.theta_sum k
     · have hterm : ∀ i, jointReallocate J p x i
@@ -7353,7 +7353,7 @@ theorem joint_upgrade_of_boxLarge
             then J.E.theta i k
             else x i (Sum.inr (Sum.inr (Sum.inr (d, k)))))
           = x i (Sum.inr (Sum.inr (Sum.inr (d, k))))
-        rw [if_neg hp0]
+        rw [ite_eq_right hp0]
       rw [Finset.sum_congr rfl (fun i _ => hterm i)]
       exact hstrip1_exact_of_pos d k
         (lt_of_le_of_ne (hp.1 _) (Ne.symm hp0))
