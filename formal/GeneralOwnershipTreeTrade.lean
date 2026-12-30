@@ -617,7 +617,7 @@ theorem claimSum_indicator (q1 : D -> K -> ℝ)
       simp only [true_and, ite_true]
       exact GeneralOwnershipClaimTrade.claimPortfolioValue_indicator
         (q1 d0) (alpha1 d0) k0 t
-    · simp only [hd, ↓reduceIte, add_zero]
+    · simp only [↓reduceIte, add_zero]
       congr 1
       funext k
       simp [hd]
@@ -1083,7 +1083,7 @@ theorem tree_trade_equilibrium_exists :
                   else 0) := Finset.sum_add_distrib
           _ = (∑ k, alpha1 i d0 k * E.divLeaf k d0 e g)
               + E.divLeaf k0 d0 e g := by simp
-      · simp only [hd, ↓reduceIte, add_zero]
+      · simp only [↓reduceIte, add_zero]
         refine Finset.sum_congr rfl fun k _ => ?_
         simp [hd]
     have hgt : E.U i (E.plan i (xRoot i) (xMid i)
@@ -1545,10 +1545,10 @@ theorem witness_tree_trade :
     have hle := hopt i
       (fun _ => xRoot i () + dxR)
       (fun d _ => xMid i d ()
-        + if d = false then dxMF else dxMT)
+        + match d with | false => dxMF | true => dxMT)
       (fun _ => alpha0 i () + da0)
       (fun d _ => alpha1 i d ()
-        + if d = false then da1F else da1T)
+        + match d with | false => da1F | true => da1T)
       (fun g => by cases g; exact h1)
       (fun d g => by
         cases g
@@ -1565,10 +1565,10 @@ theorem witness_tree_trade :
         have hval : valueOf pRoot pMid q0 q1
               (fun _ => xRoot i () + dxR)
               (fun d _ => xMid i d ()
-                + if d = false then dxMF else dxMT)
+                + match d with | false => dxMF | true => dxMT)
               (fun _ => alpha0 i () + da0)
               (fun d _ => alpha1 i d ()
-                + if d = false then da1F else da1T)
+                + match d with | false => da1F | true => da1T)
             = valueOf pRoot pMid q0 q1 (xRoot i) (xMid i)
                 (alpha0 i) (alpha1 i)
               + (pRoot () * dxR + pMid false () * dxMF
@@ -1582,7 +1582,6 @@ theorem witness_tree_trade :
         rw [hval, hbudget i]
         linarith only [hchange])
     rw [hutil i, hutil i] at hle
-    simp only [Bool.true_eq_false_eq_False, ↓reduceIte] at hle
     by_cases hi : i = 0 <;> simp only [hi, ite_true, ite_false]
       at hle ⊢ <;> linarith only [hle]
   have hpRne : pRoot () ≠ 0 := hpR'.ne'
@@ -1874,7 +1873,8 @@ theorem witness_tree_trade :
             (by cases d <;> cases d' <;> simp <;> field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] <;>
               linarith only [hxpos])
           have hchange2 : -(xMid 1 d' () / 4)
-              + pMid d' () * xMid 1 d' () / q1 d () ≤ 0 := by
+              + 2 * (pMid d' () * (xMid 1 d' () / 2)
+                  / q1 d ()) ≤ 0 := by
             cases d <;> cases d' <;> norm_num at hchange ⊢ <;>
               linarith only [hchange]
           have hple : pMid d' () ≤ q1 d () / 4 := by
@@ -1882,7 +1882,8 @@ theorem witness_tree_trade :
               (hq1' d).le
             field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] at hmul
             nlinarith only [hmul, hxpos, hq1' d, hpM' d',
-              mul_pos hxpos (hpM' d')]
+              mul_pos hxpos (hpM' d'),
+              mul_pos hxpos (hq1' d)]
           have hxle : xMid 1 d' () ≤ 2 := by
             have h := hmid2 d'
             linarith only [hxM0 0 d' (), h]
