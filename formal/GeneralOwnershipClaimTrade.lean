@@ -741,17 +741,16 @@ theorem theta_sum_NEGATIVE :
     linarith [hb0, hb1]
   rw [hroot, hclaim] at hsum
   linarith [hsum, hq]
-
-#print axioms ClaimEconomy.plan_affine
-#print axioms ClaimEconomy.utilityOf_continuous
-#print axioms ClaimEconomy.utilityOf_concave
-#print axioms ClaimEconomy.utilityOf_semistrict
-#print axioms ClaimEconomy.utilityOf_nonsatiation
-#print axioms val_extended
-#print axioms rootValue_indicator
-#print axioms claimPortfolioValue_indicator
-#print axioms ClaimEconomy.claim_trade_equilibrium_exists
-#print axioms witness_claim_trade
-#print axioms theta_sum_NEGATIVE
-
 end GeneralOwnershipClaimTrade
+
+#print axioms GeneralOwnershipClaimTrade.ClaimEconomy.plan_affine
+#print axioms GeneralOwnershipClaimTrade.ClaimEconomy.utilityOf_continuous
+#print axioms GeneralOwnershipClaimTrade.ClaimEconomy.utilityOf_concave
+#print axioms GeneralOwnershipClaimTrade.ClaimEconomy.utilityOf_semistrict
+#print axioms GeneralOwnershipClaimTrade.ClaimEconomy.utilityOf_nonsatiation
+#print axioms GeneralOwnershipClaimTrade.val_extended
+#print axioms GeneralOwnershipClaimTrade.rootValue_indicator
+#print axioms GeneralOwnershipClaimTrade.claimPortfolioValue_indicator
+#print axioms GeneralOwnershipClaimTrade.ClaimEconomy.claim_trade_equilibrium_exists
+#print axioms GeneralOwnershipClaimTrade.witness_claim_trade
+#print axioms GeneralOwnershipClaimTrade.theta_sum_NEGATIVE
