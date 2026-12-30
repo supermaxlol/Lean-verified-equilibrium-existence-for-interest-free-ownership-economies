@@ -2199,19 +2199,19 @@ theorem treeTupleSet_convex (S : SectorTech K D L G) (k : K) :
     fun d g => ?_, fun d => ?_, fun d e => ?_,
     fun d g => ?_, fun d e g => ?_⟩,
     fun g => ?_, fun d g => ?_⟩
-  · simp only [Prod.add_fst, Prod.smul_fst, Pi.add_apply,
+  · simp only [Prod.fst_add, Prod.smul_fst, Pi.add_apply,
       Pi.smul_apply, smul_eq_mul]
     exact add_nonneg (mul_nonneg ha (hsM d g))
       (mul_nonneg hb (hsM' d g))
-  · simp only [Prod.add_snd, Prod.smul_snd, Prod.add_fst,
+  · simp only [Prod.snd_add, Prod.smul_snd, Prod.fst_add,
       Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     exact add_nonneg (mul_nonneg ha (hsL d e g))
       (mul_nonneg hb (hsL' d e g))
-  · simp only [Prod.add_snd, Prod.smul_snd, Prod.add_fst,
+  · simp only [Prod.snd_add, Prod.smul_snd, Prod.fst_add,
       Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     exact add_nonneg (mul_nonneg ha (hiR g))
       (mul_nonneg hb (hiR' g))
-  · simp only [Prod.add_snd, Prod.smul_snd, Prod.add_fst,
+  · simp only [Prod.snd_add, Prod.smul_snd, Prod.fst_add,
       Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     exact add_nonneg (mul_nonneg ha (hiM d g))
       (mul_nonneg hb (hiM' d g))
@@ -2221,9 +2221,9 @@ theorem treeTupleSet_convex (S : SectorTech K D L G) (k : K) :
       ⟨hsM d, fun g => by simp, hoM d⟩
       ⟨hsM' d, fun g => by simp, hoM' d⟩ ha hb hab
     have hout := hgraph.2.2
-    simp only [Prod.add_fst, Prod.add_snd, Prod.smul_fst,
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
       Prod.smul_snd, smul_zero, add_zero] at hout
-    simp only [Prod.add_fst, Prod.add_snd, Prod.smul_fst,
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
       Prod.smul_snd, Pi.add_apply, Pi.smul_apply]
     exact hout
   · have hgraph := S.Φ_graph_convex k
@@ -2232,12 +2232,12 @@ theorem treeTupleSet_convex (S : SectorTech K D L G) (k : K) :
       ⟨hsL d e, fun g => by simp, hoL d e⟩
       ⟨hsL' d e, fun g => by simp, hoL' d e⟩ ha hb hab
     have hout := hgraph.2.2
-    simp only [Prod.add_fst, Prod.add_snd, Prod.smul_fst,
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
       Prod.smul_snd, smul_zero, add_zero] at hout
-    simp only [Prod.add_fst, Prod.add_snd, Prod.smul_fst,
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
       Prod.smul_snd, Pi.add_apply, Pi.smul_apply]
     exact hout
-  · simp only [Prod.add_fst, Prod.add_snd, Prod.smul_fst,
+  · simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
       Prod.smul_snd, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     have h1 := mul_le_mul_of_nonneg_left (hrecM d g) ha
     have h2 := mul_le_mul_of_nonneg_left (hrecM' d g) hb
@@ -2246,20 +2246,20 @@ theorem treeTupleSet_convex (S : SectorTech K D L G) (k : K) :
         = S.Δ k (S.stockRoot k) g := by
       rw [← add_mul, hab, one_mul]
     linarith
-  · simp only [Prod.add_fst, Prod.add_snd, Prod.smul_fst,
+  · simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
       Prod.smul_snd, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     have hconc := S.Δ_concave k (z.1 d) (z'.1 d) a b ha hb hab g
     have h1 := mul_le_mul_of_nonneg_left (hrecL d e g) ha
     have h2 := mul_le_mul_of_nonneg_left (hrecL' d e g) hb
     linarith
-  · simp only [Prod.add_snd, Prod.smul_snd, Prod.add_fst,
+  · simp only [Prod.snd_add, Prod.smul_snd, Prod.fst_add,
       Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     have h1 := mul_le_mul_of_nonneg_left (hcapR g) ha
     have h2 := mul_le_mul_of_nonneg_left (hcapR' g) hb
     have h3 : a * S.cap k g + b * S.cap k g = S.cap k g := by
       rw [← add_mul, hab, one_mul]
     linarith
-  · simp only [Prod.add_snd, Prod.smul_snd, Prod.add_fst,
+  · simp only [Prod.snd_add, Prod.smul_snd, Prod.fst_add,
       Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     have h1 := mul_le_mul_of_nonneg_left (hcapM d g) ha
     have h2 := mul_le_mul_of_nonneg_left (hcapM' d g) hb
@@ -2406,41 +2406,49 @@ theorem treeTupleSet_compact (S : SectorTech K D L G) (k : K) :
 theorem sectorProfit_continuous (pRoot : G -> ℝ)
     (pMid : D -> G -> ℝ) (pLeaf : D -> L -> G -> ℝ) :
     Continuous (sectorProfit pRoot pMid pLeaf) := by
+  have hcR : ∀ g, Continuous
+      fun z : TreeTuple D L G => z.2.2.1 g :=
+    fun g => (continuous_apply g).comp
+      (continuous_fst.comp
+        (continuous_snd.comp continuous_snd))
+  have hcM : ∀ d g, Continuous
+      fun z : TreeTuple D L G => z.2.2.2.1 d g :=
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
+        (continuous_fst.comp
+          (continuous_snd.comp
+            (continuous_snd.comp continuous_snd))))
+  have hcOM : ∀ d g, Continuous
+      fun z : TreeTuple D L G => z.2.2.2.2.1 d g :=
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
+        (continuous_fst.comp
+          (continuous_snd.comp
+            (continuous_snd.comp
+              (continuous_snd.comp continuous_snd)))))
+  have hcOL : ∀ d e g, Continuous
+      fun z : TreeTuple D L G => z.2.2.2.2.2 d e g :=
+    fun d e g => (continuous_apply g).comp
+      ((continuous_apply e).comp
+        ((continuous_apply d).comp
+          (continuous_snd.comp
+            (continuous_snd.comp
+              (continuous_snd.comp
+                (continuous_snd.comp continuous_snd))))))
   unfold sectorProfit
-  refine (((continuous_finsetSum _ fun d _ =>
+  refine ((?_.add ?_).sub ?_).sub ?_
+  · exact continuous_finsetSum _ fun d _ =>
       continuous_finsetSum _ fun g _ =>
-        continuous_const.mul
-          ((continuous_apply g).comp
-            ((continuous_apply d).comp
-              (continuous_fst.comp
-                (continuous_snd.comp
-                  (continuous_snd.comp
-                    (continuous_snd.comp continuous_snd)))))))).add
-    (continuous_finsetSum _ fun d _ =>
+        continuous_const.mul (hcOM d g)
+  · exact continuous_finsetSum _ fun d _ =>
       continuous_finsetSum _ fun e _ =>
         continuous_finsetSum _ fun g _ =>
-          continuous_const.mul
-            ((continuous_apply g).comp
-              ((continuous_apply e).comp
-                ((continuous_apply d).comp
-                  (continuous_snd.comp
-                    (continuous_snd.comp
-                      (continuous_snd.comp
-                        (continuous_snd.comp
-                          continuous_snd)))))))))).sub
-    (continuous_finsetSum _ fun g _ =>
-      continuous_const.mul
-        ((continuous_apply g).comp
-          (continuous_fst.comp
-            (continuous_snd.comp continuous_snd))))).sub
-    (continuous_finsetSum _ fun d _ =>
+          continuous_const.mul (hcOL d e g)
+  · exact continuous_finsetSum _ fun g _ =>
+      continuous_const.mul (hcR g)
+  · exact continuous_finsetSum _ fun d _ =>
       continuous_finsetSum _ fun g _ =>
-        continuous_const.mul
-          ((continuous_apply g).comp
-            ((continuous_apply d).comp
-              (continuous_fst.comp
-                (continuous_snd.comp
-                  (continuous_snd.comp continuous_snd))))))
+        continuous_const.mul (hcM d g)
 
 /-- **Sector best response at supplied node state prices.**
 PROVED as stated, PARTIAL as sector choice: a capped feasible
@@ -2553,7 +2561,14 @@ theorem sector_best_response (S : SectorTech K D L G) (k : K)
       - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g) :=
     Finset.sum_nonneg fun d _ => Finset.sum_nonneg fun g _ =>
       mul_nonneg (hpMid d g).le (sub_nonneg.mpr (hreqM_le d g))
-  have hle_comp := hmax hcomp_mem
+  have hle_comp : sectorProfit pRoot pMid pLeaf
+        (z.1, z.2.1,
+          (fun g => reqRoot S.Δ (fun _ => S.stockRoot k)
+            (fun _ => z.1) k g),
+          (fun d g => reqMid S.Δ (fun _ => z.1)
+            (fun _ => z.2.1) k d g),
+          z.2.2.2.2.1, z.2.2.2.2.2)
+      ≤ sectorProfit pRoot pMid pLeaf z := hmax hcomp_mem
   rw [hprofit_comp] at hle_comp
   have hsumR_zero : (∑ g, pRoot g * (z.2.2.1 g
       - reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1)
@@ -2585,7 +2600,11 @@ theorem sector_best_response (S : SectorTech K D L G) (k : K)
         (sub_nonneg.mpr (hreqM_le d g)))).mp hinner g
       (Finset.mem_univ g)
   have hprofit_nonneg : 0 ≤ sectorProfit pRoot pMid pLeaf z := by
-    have hzero_le := hmax (treeTupleSet_zero_mem S k)
+    have hzero_le : sectorProfit pRoot pMid pLeaf
+          ((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 0),
+            (fun _ _ => 0), (fun _ _ => 0), (fun _ _ _ => 0))
+        ≤ sectorProfit pRoot pMid pLeaf z :=
+      hmax (treeTupleSet_zero_mem S k)
     have hzero_profit : sectorProfit pRoot pMid pLeaf
         ((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 0),
           (fun _ _ => 0), (fun _ _ => 0), (fun _ _ _ => 0))
@@ -2656,17 +2675,17 @@ def sectorWitnessTech : SectorTech Unit Bool Bool Unit where
     obtain ⟨hw1, hw2, hw3⟩ := hw
     obtain ⟨hw1', hw2', hw3'⟩ := hw'
     refine ⟨fun g => ?_, fun g => ?_, ?_⟩
-    · simp only [Prod.add_fst, Prod.smul_fst, Pi.add_apply,
+    · simp only [Prod.fst_add, Prod.smul_fst, Pi.add_apply,
         Pi.smul_apply, smul_eq_mul]
       exact add_nonneg (mul_nonneg ha (hw1 g))
         (mul_nonneg hb (hw1' g))
-    · simp only [Prod.add_snd, Prod.smul_snd, Prod.add_fst,
+    · simp only [Prod.snd_add, Prod.smul_snd, Prod.fst_add,
         Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
       exact add_nonneg (mul_nonneg ha (hw2 g))
         (mul_nonneg hb (hw2' g))
     · intro g
       refine ⟨?_, ?_, ?_⟩ <;>
-        simp only [Prod.add_fst, Prod.add_snd, Prod.smul_fst,
+        simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
           Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
           smul_eq_mul]
       · exact add_nonneg (mul_nonneg ha (hw3 g).1)
@@ -2681,30 +2700,33 @@ def sectorWitnessTech : SectorTech Unit Bool Bool Unit where
         linarith
   Φ_graph_closed := by
     intro k
+    have hcFst : ∀ g, Continuous
+        fun w : (Unit -> ℝ) × (Unit -> ℝ) × (Unit -> ℝ) =>
+          w.1 g :=
+      fun g => (continuous_apply g).comp continuous_fst
+    have hcMid : ∀ g, Continuous
+        fun w : (Unit -> ℝ) × (Unit -> ℝ) × (Unit -> ℝ) =>
+          w.2.1 g :=
+      fun g => (continuous_apply g).comp
+        (continuous_fst.comp continuous_snd)
+    have hcOut : ∀ g, Continuous
+        fun w : (Unit -> ℝ) × (Unit -> ℝ) × (Unit -> ℝ) =>
+          w.2.2 g :=
+      fun g => (continuous_apply g).comp
+        (continuous_snd.comp continuous_snd)
     unfold GeneralOwnership.productionGraph
     simp only [Set.ofPred_and, Set.ofPred_forall]
     refine IsClosed.inter ?_ (IsClosed.inter ?_ ?_)
     · exact isClosed_iInter fun g =>
-        isClosed_le continuous_const
-          ((continuous_apply g).comp continuous_fst)
+        isClosed_le continuous_const (hcFst g)
     · exact isClosed_iInter fun g =>
-        isClosed_le continuous_const
-          ((continuous_apply g).comp
-            (continuous_fst.comp continuous_snd))
+        isClosed_le continuous_const (hcMid g)
     · exact isClosed_iInter fun g =>
         IsClosed.inter
-          (isClosed_le continuous_const
-            ((continuous_apply g).comp
-              (continuous_snd.comp continuous_snd)))
+          (isClosed_le continuous_const (hcOut g))
           (IsClosed.inter
-            (isClosed_le
-              ((continuous_apply g).comp
-                (continuous_snd.comp continuous_snd))
-              ((continuous_apply g).comp continuous_fst))
-            (isClosed_le
-              ((continuous_apply g).comp
-                (continuous_snd.comp continuous_snd))
-              continuous_const))
+            (isClosed_le (hcOut g) (hcFst g))
+            (isClosed_le (hcOut g) continuous_const))
   bound := fun _ _ => 10
   Φ_bound := by
     intro k s inv out hout g
@@ -2754,7 +2776,7 @@ theorem sectorWitness_profit_le {z : TreeTuple Bool Bool Unit}
           + z.2.2.2.2.2 true true ())
         - z.2.2.1 ()
         - (z.2.2.2.1 false () + z.2.2.2.1 true ()) := by
-    simp [sectorProfit, Fintype.sum_bool]
+    simp [sectorProfit]
     ring
   rw [hprofit]
   constructor <;>
@@ -2809,16 +2831,25 @@ theorem sectorWitness_best_response :
       norm_num
     · show (7 / 4 : ℝ) ≤ (3 / 2) / 2 + 1
       norm_num
-  have hcomp_profit : sectorProfit (fun _ => 1) (fun _ _ => 1)
-        (fun _ _ _ => 1)
-        ((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4),
+  have hcomp_profit : sectorProfit (fun _ : Unit => (1 : ℝ))
+        (fun _ : Bool => fun _ : Unit => (1 : ℝ))
+        (fun _ : Bool => fun _ : Bool => fun _ : Unit => (1 : ℝ))
+        (((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4),
           (fun _ => 1), (fun _ _ => 1), (fun _ _ => 3 / 2),
-          (fun _ _ _ => 7 / 4)) = 7 := by
+          (fun _ _ _ => 7 / 4)) : TreeTuple Bool Bool Unit)
+        = 7 := by
     simp [sectorProfit, Fintype.sum_bool]
     norm_num
   have hge : (7 : ℝ) ≤ sectorProfit (fun _ => 1) (fun _ _ => 1)
       (fun _ _ _ => 1) z := by
-    have h := hmax _ hcomp_mem
+    have h : sectorProfit (fun _ : Unit => (1 : ℝ))
+          (fun _ : Bool => fun _ : Unit => (1 : ℝ))
+          (fun _ : Bool => fun _ : Bool => fun _ : Unit => (1 : ℝ))
+          (((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4),
+            (fun _ => 1), (fun _ _ => 1), (fun _ _ => 3 / 2),
+            (fun _ _ _ => 7 / 4)) : TreeTuple Bool Bool Unit)
+        ≤ sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) z := hmax _ hcomp_mem
     rw [hcomp_profit] at h
     exact h
   obtain ⟨hupper, hle7⟩ := sectorWitness_profit_le hz
