@@ -47543,7 +47543,7 @@
       "stage": "CORE",
       "title": "Two foreseen vote dates on the voting rule",
       "source": "formal/CoreLaterVotes.lean",
-      "source_sha256": "c99d5afacc3ca84ba6c281112e9a9e685f30b263c3907e341ed960ad31dea3e6",
+      "source_sha256": "464e14924164deee9d7f289af4ff9a9dba6ba9c20babdc37739ff22b9862fb1e",
       "audit_log": "evidence/axioms/CoreLaterVotes.txt",
       "audit_log_sha256": "5e489f60beb4bbb32a2bec1609a66b82d26823fe779789bb0edd93277bb223d2",
       "audited_declarations": [
