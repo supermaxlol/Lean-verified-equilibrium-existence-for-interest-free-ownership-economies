@@ -1432,8 +1432,8 @@ required investment is zero. No unique price is claimed. -/
 theorem witness_tree_trade :
     ∃ (pRoot : Unit -> ℝ) (pMid : Bool -> Unit -> ℝ)
       (q0 : Unit -> ℝ) (q1 : Bool -> Unit -> ℝ)
-      (xRoot : Fin 2 -> Unit -> ℝ)
-      (xMid : Fin 2 -> Bool -> Unit -> ℝ)
+      (_xRoot : Fin 2 -> Unit -> ℝ)
+      (_xMid : Fin 2 -> Bool -> Unit -> ℝ)
       (alpha0 : Fin 2 -> Unit -> ℝ)
       (alpha1 : Fin 2 -> Bool -> Unit -> ℝ),
       (∀ g, 0 < pRoot g) ∧ (∀ d g, 0 < pMid d g) ∧
