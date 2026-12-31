@@ -19361,13 +19361,7 @@ theorem sequential_budgets_imply_arrow_budget
     refine congrArg (fun u : ℝ => u + lambdaMid p d * t d) ?_
     unfold spotR1
     exact mul_sum_div_mul _ (hlamM d).ne' _ _
-  have hsum_cancel : (∑ d, lambdaMid p d
-        * ((∑ k, spotR1 p d k * a1 d k) + t d))
-      = ∑ d, ((∑ k, p (Sum.inr (Sum.inr
-            (Sum.inr (Sum.inr (d, k))))) * a1 d k)
-        + lambdaMid p d * t d) :=
-    by apply Finset.sum_congr rfl; intro d _; exact hcancel d
-  rw [hsum_cancel] at hrootW
+  simp only [hcancel] at hrootW
   have hsumMid := Finset.sum_le_sum
     (fun d _ => hmidW d)
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
@@ -19678,7 +19672,7 @@ theorem spotDivValueRoot_eq
   intro d _
   rw [Finset.sum_div (s := Finset.univ)
     (f := fun g => midPricesLeaf p d g * dm k d g)
-    (a := lambdaRoot p)]
+    (a := lambdaRoot p), Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro g _
   field_simp [hlamR, hlamM d]
