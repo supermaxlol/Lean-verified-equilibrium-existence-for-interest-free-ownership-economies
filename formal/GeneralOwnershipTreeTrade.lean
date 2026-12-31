@@ -32283,7 +32283,7 @@ theorem jointLeaf_household_value_recursion_exists
                 (sectorContOf (z k) d)
               = sectorScheduleValue J.S k 1
                   (sectorScheduleMidPrices P d) ((z k).1 d))
-      ∧ ∀ i, hhCappedFeasible J P z i (plans i)
+      ∧ (∀ i, hhCappedFeasible J P z i (plans i)
           ∧ hhUtility J (sectorOutMid z) (sectorOutLeaf z)
               i (plans i)
             = hhRootValue J P z (sectorOutMid z)
@@ -32573,16 +32573,7 @@ theorem hhContValue_eq_stateValue
       = hhStateValue J P z dm dl i
           (rootLeg.xRoot, rootLeg.a0, rootLeg.a1,
             rootLeg.b) := by
-  unfold hhStateValue hhContValue
-  congr 2
-  ext plan
-  unfold hhContFeasible hhStatePlan
-  simp only [Set.mem_setOf_eq]
-  constructor
-  · rintro ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
-    exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
-  · rintro ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
-    exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
+  rfl
 
 /-- Node spending is nonnegative at nonnegative legs. -/
 theorem seqMidSpend_nonneg_of_nonneg
@@ -32612,8 +32603,9 @@ theorem hhContFeasible_of_leg
       (hhPlanOfStateLeg s leg) := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := hleg
   refine ⟨h1, h2, h3, h4, fun d => ?_, rfl, rfl, rfl, rfl⟩
-  unfold seqMidBudget seqMidResources hhStateResources at h5 ⊢
-  exact h5 d
+  have h := h5 d
+  unfold seqMidBudget seqMidResources hhStateResources at h ⊢
+  exact h
 
 /-- The node legs of a continuation feasible plan are
 leg feasible at its state. -/
@@ -32629,8 +32621,8 @@ theorem hhLegFeasible_of_cont
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := hcont
   refine ⟨⟨h1, h2, h3, h4, fun d => ?_⟩, h6, h7, h8, h9⟩
   have h := h5 d
-  unfold seqMidBudget seqMidResources hhStateResources at h ⊢
-  unfold seqMidSpend hhPlanOfStateLeg at h ⊢
+  unfold seqMidBudget seqMidResources at h
+  unfold hhStateResources
   rw [h8, h9] at h
   exact h
 
@@ -32689,7 +32681,7 @@ theorem hhStateValue_eq_zero_of_not_solvent
   have hempty : {plan | hhContFeasible J P z i
         (hhStatePlan s) plan} = ∅ := by
     ext plan
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false,
+    simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false,
       iff_false]
     intro hcont
     exact hs ((hhSolvent_iff_nonempty J P z i s).mpr
@@ -32712,19 +32704,22 @@ theorem hhStateResources_mix
     rw [Finset.mul_sum, Finset.mul_sum,
       ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun k _ => ?_
-    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
-      Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
+    simp only [Prod.snd_add,       Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
       smul_eq_mul]
     ring
   have hb : (a • s + b • t).2.2.2 d
       = a * s.2.2.2 d + b * t.2.2.2 d := by
-    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
-      Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
+    simp only [Prod.snd_add,       Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
       smul_eq_mul]
   have hE : seqNodeEndowmentValue J P z i d
       = a * seqNodeEndowmentValue J P z i d
         + b * seqNodeEndowmentValue J P z i d := by
-    rw [← hab]; ring
+    calc seqNodeEndowmentValue J P z i d
+        = (a + b) * seqNodeEndowmentValue J P z i d := by
+          rw [hab, one_mul]
+      _ = a * seqNodeEndowmentValue J P z i d
+            + b * seqNodeEndowmentValue J P z i d := by
+          ring
   unfold hhStateResources
   rw [hsum, hb]
   linarith
@@ -32788,7 +32783,7 @@ theorem hhSolventSet_interior
   constructor
   · intro hs d
     by_contra hle
-    push_neg at hle
+    push Not at hle
     have hsolv : s ∈ hhSolventSet J P z i :=
       interior_subset hs
     have hzero : hhStateResources J P z i s d = 0 :=
@@ -32904,18 +32899,30 @@ theorem hhLegSet_compact
   have hc1 : ∀ d g, Continuous
       fun leg : hhLeg D L G K => leg.1 d g :=
     fun d g => (continuous_apply g).comp
-      ((continuous_apply d).comp continuous_fst)
+      ((continuous_apply d).comp
+        (continuous_fst :
+          Continuous fun leg : hhLeg D L G K => leg.1))
   have hc2 : ∀ d e g, Continuous
       fun leg : hhLeg D L G K => leg.2.1 d e g :=
     fun d e g => (continuous_apply g).comp
       ((continuous_apply e).comp
         ((continuous_apply d).comp
-          (continuous_fst.comp continuous_snd)))
+          ((continuous_fst :
+              Continuous fun leg : hhLeg D L G K =>
+                leg.2.1).comp
+            (continuous_snd :
+              Continuous fun leg : hhLeg D L G K =>
+                leg.2))))
   have hc3 : ∀ d k, Continuous
       fun leg : hhLeg D L G K => leg.2.2 d k :=
     fun d k => (continuous_apply k).comp
       ((continuous_apply d).comp
-        (continuous_snd.comp continuous_snd))
+        ((continuous_snd :
+            Continuous fun leg : hhLeg D L G K =>
+              leg.2.2).comp
+          (continuous_snd :
+            Continuous fun leg : hhLeg D L G K =>
+              leg.2)))
   have hspendcont : ∀ d, Continuous
       fun leg : hhLeg D L G K =>
         seqMidSpend P (hhPlanOfStateLeg s leg) d := by
@@ -32945,7 +32952,7 @@ theorem hhLegSet_compact
               seqMidSpend P (hhPlanOfStateLeg s leg) d
                 ≤ hhStateResources J P z i s d}))) := by
       ext leg
-      simp only [hhLegFeasible, Set.mem_setOf_eq,
+      simp only [hhLegFeasible, Set.mem_ofPred_eq,
         Set.mem_inter_iff, Set.mem_iInter]
       tauto
     rw [hset]
@@ -33089,7 +33096,7 @@ theorem hhStateValue_attained
             (hhPlanOfStateLeg s
               (plan.xMid, plan.xLeaf, plan.c1)) := by
       unfold hhUtility hhPlanOfStateLeg
-      congr 2
+      congr 1
       funext n g
       cases n with
       | inl u =>
@@ -33176,11 +33183,17 @@ theorem seqMidSpend_mixPlan (P : SeqPrices D L G K)
     seqMidSpend P (hhMixPlan a b plan plan') d
       = a * seqMidSpend P plan d
         + b * seqMidSpend P plan' d := by
-  have hsum : ∀ {α : Type*} [Fintype α]
-      (c u v : α -> ℝ),
+  have hsumG : ∀ (c u v : G -> ℝ),
       (∑ x, c x * (a * u x + b * v x))
         = a * (∑ x, c x * u x) + b * (∑ x, c x * v x) := by
-    intro α _ c u v
+    intro c u v
+    rw [Finset.mul_sum, Finset.mul_sum,
+      ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun x _ => by ring
+  have hsumK : ∀ (c u v : K -> ℝ),
+      (∑ x, c x * (a * u x + b * v x))
+        = a * (∑ x, c x * u x) + b * (∑ x, c x * v x) := by
+    intro c u v
     rw [Finset.mul_sum, Finset.mul_sum,
       ← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun x _ => by ring
@@ -33207,10 +33220,10 @@ theorem seqMidSpend_mixPlan (P : SeqPrices D L G K)
             P.piLeaf d e g * plan'.xLeaf d e g) := by
     rw [Finset.mul_sum, Finset.mul_sum,
       ← Finset.sum_add_distrib]
-    exact Finset.sum_congr rfl fun e _ => hsum _ _ _
+    exact Finset.sum_congr rfl fun e _ => hsumG _ _ _
   unfold seqMidSpend
   simp only [hxMid, hxLeaf, hc1]
-  rw [hsum, hleaf, hsum]
+  rw [hsumG, hleaf, hsumK]
   ring
 
 /-- Joint concavity of the state value on the solvent
@@ -33297,7 +33310,13 @@ theorem hhStateValue_concaveOn
         have hE : seqNodeEndowmentValue J P z i d
             = a * seqNodeEndowmentValue J P z i d
               + b * seqNodeEndowmentValue J P z i d := by
-          rw [← hab]; ring
+          calc seqNodeEndowmentValue J P z i d
+              = (a + b)
+                  * seqNodeEndowmentValue J P z i d := by
+                rw [hab, one_mul]
+            _ = a * seqNodeEndowmentValue J P z i d
+                  + b * seqNodeEndowmentValue J P z i d := by
+                ring
         linarith
       rw [hres, hhStateResources_mix J P z i s t hab d]
       exact add_le_add
@@ -33313,22 +33332,19 @@ theorem hhStateValue_concaveOn
       show a * plan.a0 k + b * plan'.a0 k
         = (a • s + b • t).2.1 k
       rw [hleg.2.2.1, hleg'.2.2.1]
-      simp [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
-        Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
+      simp [Prod.snd_add,         Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
         smul_eq_mul]
     · funext d k
       show a * plan.a1 d k + b * plan'.a1 d k
         = (a • s + b • t).2.2.1 d k
       rw [hleg.2.2.2.1, hleg'.2.2.2.1]
-      simp [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
-        Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
+      simp [Prod.snd_add,         Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
         smul_eq_mul]
     · funext d
       show a * plan.b d + b * plan'.b d
         = (a • s + b • t).2.2.2 d
       rw [hleg.2.2.2.2, hleg'.2.2.2.2]
-      simp [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
-        Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
+      simp [Prod.snd_add,         Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
         smul_eq_mul]
   have hle : a * hhUtility J dm dl i plan
         + b * hhUtility J dm dl i plan'
@@ -33403,7 +33419,7 @@ theorem hhUtility_mono_of_cons_le
         < planLeafWithDividends dm dl
             (seqBundle plan') n g
   · exact (J.E.U_mono i _ _ hle hex).le
-  · push_neg at hex
+  · push Not at hex
     have heq : planLeafWithDividends dm dl (seqBundle plan)
         = planLeafWithDividends dm dl
             (seqBundle plan') := by
@@ -33427,10 +33443,15 @@ theorem hhStateResources_bumpB
     hhStateResources J P z i (hhBumpB s d δ) d'
       = hhStateResources J P z i s d'
         + (if d' = d then δ else 0) := by
-  unfold hhStateResources hhBumpB
+  show seqNodeEndowmentValue J P z i d'
+        + (∑ k, P.r1 d' k * s.2.2.1 d' k)
+        + Function.update s.2.2.2 d (s.2.2.2 d + δ) d'
+      = hhStateResources J P z i s d'
+        + (if d' = d then δ else 0)
+  unfold hhStateResources
   by_cases hd : d' = d
-  · rw [hd, Function.update_self, if_pos rfl]; ring
-  · rw [Function.update_of_ne hd, if_neg hd, add_zero]
+  · rw [hd, Function.update_self, ite_eq_left rfl]; ring
+  · rw [Function.update_of_ne hd, ite_eq_right hd, add_zero]
 
 theorem hhSolvent_bumpB
     (J : JointLeafEconomy I K D L G)
@@ -33442,8 +33463,8 @@ theorem hhSolvent_bumpB
   intro d'
   rw [hhStateResources_bumpB]
   by_cases hd : d' = d
-  · rw [if_pos hd]; linarith [hs d']
-  · rw [if_neg hd, add_zero]; exact hs d'
+  · rw [ite_eq_left hd]; linarith [hs d']
+  · rw [ite_eq_right hd, add_zero]; exact hs d'
 
 /-- Strict increase in root goods at a solvent state:
 extra root goods raise consumption at the root with the
@@ -33488,7 +33509,7 @@ theorem hhStateValue_strict_xRoot
           · rw [hg, Function.update_self]; linarith
           · rw [Function.update_of_ne hg]
       | inr n => exact le_refl _
-    · refine ⟨Sum.inl (Classical.arbitrary Unit), g, ?_⟩
+    · refine ⟨Sum.inl (()), g, ?_⟩
       show plan.xRoot g
         < Function.update plan.xRoot g
             (plan.xRoot g + δ) g
@@ -33529,8 +33550,7 @@ theorem hhStateValue_strict_b
     · intro d' g
       by_cases hd : d' = d
       · rw [hd]
-        show 0 ≤ Function.update (plan.xMid d) g0
-          (plan.xMid d g0 + δ / P.piMid d g0) g
+        simp only [hplan'def, Function.update_self]
         by_cases hg : g = g0
         · rw [hg, Function.update_self]
           have hpos : 0 < δ / P.piMid d g0 :=
@@ -33538,9 +33558,7 @@ theorem hhStateValue_strict_b
           linarith [h1 d g0]
         · rw [Function.update_of_ne hg]
           exact h1 d g
-      · show 0 ≤ Function.update plan.xMid d
-            (Function.update (plan.xMid d) g0
-              (plan.xMid d g0 + δ / P.piMid d g0)) d' g
+      · simp only [hplan'def]
         rw [Function.update_of_ne hd]
         exact h1 d' g
     · intro d'
@@ -33555,7 +33573,8 @@ theorem hhStateValue_strict_b
             (plan.xMid d) g0 (δ / P.piMid d g0)
           rw [mul_div_cancel₀ δ
             (ne_of_gt (P.piMid_pos d g0))] at h
-          exact h
+          simpa only [hplan'def, Function.update_self]
+            using h
         simp only [hplan'def, Function.update_self] at hsum ⊢
         linarith
       · simp only [hplan'def, Function.update_of_ne hd]
@@ -33589,12 +33608,14 @@ theorem hhStateValue_strict_b
                 · simp only [hplan'def,
                     Function.update_self,
                     Function.update_of_ne hg]
+                  exact le_refl _
               · show plan.xMid d' g
                     + ∑ k, plan.a0 k * dm k d' g
                   ≤ plan'.xMid d' g
                     + ∑ k, plan'.a0 k * dm k d' g
                 simp only [hplan'def,
                   Function.update_of_ne hd]
+                exact le_refl _
           | inr de => exact le_refl _
     · refine ⟨Sum.inr (Sum.inl d), g0, ?_⟩
       show plan.xMid d g0
@@ -33626,11 +33647,19 @@ theorem hhStateResources_bumpA1
     hhStateResources J P z i (hhBumpA1 s d k δ) d'
       = hhStateResources J P z i s d'
         + (if d' = d then P.r1 d k * δ else 0) := by
-  unfold hhStateResources hhBumpA1
+  show seqNodeEndowmentValue J P z i d'
+        + (∑ k, P.r1 d' k
+            * Function.update s.2.2.1 d
+                (Function.update (s.2.2.1 d) k
+                  (s.2.2.1 d k + δ)) d' k)
+        + s.2.2.2 d'
+      = hhStateResources J P z i s d'
+        + (if d' = d then P.r1 d k * δ else 0)
+  unfold hhStateResources
   by_cases hd : d' = d
-  · rw [hd, Function.update_self, if_pos rfl,
+  · rw [hd, Function.update_self, ite_eq_left rfl,
       hhSum_update_add]; ring
-  · rw [Function.update_of_ne hd, if_neg hd, add_zero]
+  · rw [Function.update_of_ne hd, ite_eq_right hd, add_zero]
 
 theorem hhSolvent_bumpA1
     (J : JointLeafEconomy I K D L G)
@@ -33642,11 +33671,11 @@ theorem hhSolvent_bumpA1
   intro d'
   rw [hhStateResources_bumpA1]
   by_cases hd : d' = d
-  · rw [if_pos hd]
+  · rw [ite_eq_left hd]
     have hnn : 0 ≤ P.r1 d k * δ :=
       mul_nonneg (P.r1_nonneg d k) hδ
     linarith [hs d']
-  · rw [if_neg hd, add_zero]; exact hs d'
+  · rw [ite_eq_right hd, add_zero]; exact hs d'
 
 /-- Nondecrease in a contingent strip purchase at a
 solvent state: resale proceeds at the node rise by the
@@ -33683,7 +33712,12 @@ theorem hhStateValue_mono_a1
               + P.r1 d k * δ := by
           have h := hhSum_update_add (P.r1 d)
             (plan.a1 d) k δ
-          exact h
+          simpa only [hplan'def, Function.update_self]
+            using h
+        have hspend : seqMidSpend P plan' d
+            = seqMidSpend P plan d := by
+          simp [hplan'def, seqMidSpend]
+        rw [hspend]
         simp only [hplan'def, Function.update_self]
           at hsum ⊢
         have hnn : 0 ≤ P.r1 d k * δ :=
@@ -33736,8 +33770,7 @@ theorem hhStateValue_strict_a1_of_r1_pos
     · intro d' g
       by_cases hd : d' = d
       · rw [hd]
-        show 0 ≤ Function.update (plan.xMid d) g0
-          (plan.xMid d g0 + ε / P.piMid d g0) g
+        simp only [hplan'def, Function.update_self]
         by_cases hg : g = g0
         · rw [hg, Function.update_self]
           have hpos : 0 < ε / P.piMid d g0 :=
@@ -33745,9 +33778,7 @@ theorem hhStateValue_strict_a1_of_r1_pos
           linarith [h1 d g0]
         · rw [Function.update_of_ne hg]
           exact h1 d g
-      · show 0 ≤ Function.update plan.xMid d
-            (Function.update (plan.xMid d) g0
-              (plan.xMid d g0 + ε / P.piMid d g0)) d' g
+      · simp only [hplan'def]
         rw [Function.update_of_ne hd]
         exact h1 d' g
     · intro d'
@@ -33762,13 +33793,15 @@ theorem hhStateValue_strict_a1_of_r1_pos
             (plan.xMid d) g0 (ε / P.piMid d g0)
           rw [mul_div_cancel₀ ε
             (ne_of_gt (P.piMid_pos d g0))] at h
-          exact h
+          simpa only [hplan'def, Function.update_self]
+            using h
         have hsuma1 : (∑ k', P.r1 d k' * plan'.a1 d k')
             = (∑ k', P.r1 d k' * plan.a1 d k') + ε := by
           have h := hhSum_update_add (P.r1 d)
             (plan.a1 d) k δ
-          rw [hεdef] at h ⊢
-          exact h
+          rw [← hεdef] at h
+          simpa only [hplan'def, Function.update_self]
+            using h
         simp only [hplan'def, Function.update_self]
           at hsum hsuma1 ⊢
         linarith
@@ -33807,12 +33840,14 @@ theorem hhStateValue_strict_a1_of_r1_pos
                 · simp only [hplan'def,
                     Function.update_self,
                     Function.update_of_ne hg]
+                  exact le_refl _
               · show plan.xMid d' g
                     + ∑ k', plan.a0 k' * dm k' d' g
                   ≤ plan'.xMid d' g
                     + ∑ k', plan'.a0 k' * dm k' d' g
                 simp only [hplan'def,
                   Function.update_of_ne hd]
+                exact le_refl _
           | inr de => exact le_refl _
     · refine ⟨Sum.inr (Sum.inl d), g0, ?_⟩
       show plan.xMid d g0
@@ -33845,8 +33880,8 @@ theorem hhStateValue_a1_const_of_r1_eq_zero
     intro d'
     rw [hhStateResources_bumpA1, hr1]
     by_cases hd : d' = d
-    · rw [if_pos hd]; simp [hs d']
-    · rw [if_neg hd, add_zero]; exact hs d'
+    · rw [ite_eq_left hd]; simp [hs d']
+    · rw [ite_eq_right hd, add_zero]; exact hs d'
   have htransfer : ∀ (t : hhState D G K) (δ' : ℝ),
       t ∈ hhSolventSet J P z i ->
       hhStateValue J P z dm dl i t
@@ -33876,7 +33911,12 @@ theorem hhStateValue_a1_const_of_r1_eq_zero
             have h := hhSum_update_add (P.r1 d)
               (plan.a1 d) k δ'
             rw [hr1, zero_mul, add_zero] at h
-            exact h
+            simpa only [hplan'def, Function.update_self]
+              using h
+          have hspend : seqMidSpend P plan' d
+              = seqMidSpend P plan d := by
+            simp [hplan'def, seqMidSpend]
+          rw [hspend]
           simp only [hplan'def, Function.update_self]
             at hsum ⊢
           linarith
@@ -33897,15 +33937,17 @@ theorem hhStateValue_a1_const_of_r1_eq_zero
   · have hback : hhBumpA1 (hhBumpA1 s d k δ) d k (-δ)
         = s := by
       obtain ⟨xR, a0, a1, b⟩ := s
-      simp only [hhBumpA1, Prod.mk.injEq, true_and]
+      refine Prod.ext rfl (Prod.ext rfl
+        (Prod.ext ?_ rfl))
       funext d' k'
       by_cases hd : d' = d
       · rw [hd]
         by_cases hk : k' = k
         · rw [hk]
-          simp [Function.update_self]
-        · simp [Function.update_of_ne hk]
-      · simp [Function.update_of_ne hd]
+          simp only [hhBumpA1, Function.update_self]
+          ring
+        · simp [hhBumpA1, Function.update_of_ne hk]
+      · simp [hhBumpA1, Function.update_of_ne hd]
     have h := htransfer (hhBumpA1 s d k δ) (-δ) hsolv'
     rw [hback] at h
     exact h
@@ -34095,27 +34137,27 @@ theorem hhStateValue_b_quotients_decreasing
         Pi.add_apply, Pi.smul_apply, smul_eq_mul]
       ring
     · funext k
-      simp only [hhBumpB, Prod.fst_add, Prod.snd_add,
-        Prod.smul_fst, Prod.smul_snd, Pi.add_apply,
+      simp only [hhBumpB, Prod.snd_add,
+        Prod.smul_snd, Pi.add_apply,
         Pi.smul_apply, smul_eq_mul]
       ring
     · funext d' k
-      simp only [hhBumpB, Prod.fst_add, Prod.snd_add,
-        Prod.smul_fst, Prod.smul_snd, Pi.add_apply,
+      simp only [hhBumpB, Prod.snd_add,
+        Prod.smul_snd, Pi.add_apply,
         Pi.smul_apply, smul_eq_mul]
       ring
     · funext d'
       by_cases hd : d' = d
       · rw [hd]
-        simp only [hhBumpB, Prod.fst_add, Prod.snd_add,
-          Prod.smul_fst, Prod.smul_snd, Pi.add_apply,
+        simp only [hhBumpB, Prod.snd_add,
+          Prod.smul_snd, Pi.add_apply,
           Pi.smul_apply, smul_eq_mul, Function.update_self]
         have htH : t * H = h := by
           rw [htdef]
           exact div_mul_cancel₀ h (ne_of_gt hHpos)
         linarith
-      · simp only [hhBumpB, Prod.fst_add, Prod.snd_add,
-          Prod.smul_fst, Prod.smul_snd, Pi.add_apply,
+      · simp only [hhBumpB, Prod.snd_add,
+          Prod.smul_snd, Pi.add_apply,
           Pi.smul_apply, smul_eq_mul,
           Function.update_of_ne hd]
         ring
@@ -34124,7 +34166,7 @@ theorem hhStateValue_b_quotients_decreasing
     (by linarith : (0:ℝ) ≤ 1 - t) ht0 (by ring)
   rw [← hmix] at hconc
   simp only [smul_eq_mul] at hconc
-  rw [div_le_div_iff hHpos hh]
+  rw [div_le_div_iff₀ hHpos hh]
   have hmul := mul_le_mul_of_nonneg_left
     (show t * (hhStateValue J P z dm dl i (hhBumpB s d H)
           - hhStateValue J P z dm dl i s)
@@ -34365,7 +34407,7 @@ theorem jointLeaf_continuation_value_regularity_exists
                     (sectorOutLeaf z) i
                     { plans i with
                       b := Function.update (plans i).b d
-                        ((plans i).b d + δ) }
+                        ((plans i).b d + δ) })
       ∧ ∀ i, hhStateRegularity J P z (sectorOutMid z)
             (sectorOutLeaf z) i
           ∧ ((plans i).xRoot, (plans i).a0, (plans i).a1,
@@ -34415,7 +34457,8 @@ theorem hhWitness_nodeEndowmentValue (d : Bool) :
         sectorValueWitnessPrices hhWitnessZ 0 d = 3 := by
   simp [seqNodeEndowmentValue, jointLeafWitnessEconomy,
     leafWitnessEconomy, witnessEconomy,
-    sectorValueWitnessPrices, hhWitnessZ, Fin.sum_univ_two]
+    sectorValueWitnessPrices, hhWitnessZ]
+  norm_num
 
 theorem hhWitness_resources (b : ℝ) (d : Bool) :
     hhStateResources jointLeafWitnessEconomy
@@ -34464,9 +34507,8 @@ theorem hhStateValue_witness (b : ℝ) (hb : -3 ≤ b) :
       have h := hleg.1.2.2.2.2 d
       rw [hhWitness_resources] at h
       unfold seqMidSpend hhPlanOfStateLeg at h
-      simp only [sectorValueWitnessPrices,
-        Fin.sum_univ_two, Finset.univ_unique,
-        Finset.sum_singleton] at h
+      simp [sectorValueWitnessPrices, Fintype.sum_bool]
+        at h
       linarith [hleg.1.2.2.1 d ()]
     have hutil : hhUtility jointLeafWitnessEconomy
           (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0 plan
@@ -34482,7 +34524,6 @@ theorem hhStateValue_witness (b : ℝ) (hb : -3 ≤ b) :
       simp [hhUtility, jointLeafWitnessEconomy,
         leafWitnessEconomy, witnessEconomy,
         planLeafWithDividends, seqBundle, hxRoot, ha0]
-      ring
     rw [hutil]
     have hbF := hbudget false
     have hbT := hbudget true
@@ -34515,8 +34556,7 @@ theorem hhStateValue_witness (b : ℝ) (hb : -3 ≤ b) :
       unfold seqMidBudget seqMidSpend seqMidResources
       simp [sectorValueWitnessPrices, hhWitnessZ,
         seqNodeEndowmentValue, jointLeafWitnessEconomy,
-        leafWitnessEconomy, witnessEconomy,
-        Fin.sum_univ_two]
+        leafWitnessEconomy, witnessEconomy]
       linarith
     have hutil : hhUtility jointLeafWitnessEconomy
           (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
