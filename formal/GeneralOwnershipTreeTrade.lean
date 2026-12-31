@@ -25455,14 +25455,17 @@ needs a cash and bond state, because equity value is
 sequential profit plus `((sum rho) - 1) * cashRoot` by
 `firmEquityValueAt_eq_seqSectorProfit_add_cash`, and no
 maximiser at `sum rho > 1` in the firm model is claimed.
-Seventh, at an infeasible stock, in particular at negative
-stock where `sectorNodeFeasible` has no continuation
-because the production graph only contains nonnegative
-stock, `sectorValueMid` is the supremum of the empty set,
-which is `0` by convention, and attainment fails; the
-upper bound `sectorNodeValue_le_sectorValueMid` holds at
-any stock, attainment only at nonnegative stock, and
-`sector_value_neg_stock_NEGATIVE` pins that asymmetry.
+Seventh, attainment is proved only at nonnegative stock.
+At negative stock no general emptiness or value claim is
+made: `sectorNodeFeasible` uses `Phi` directly, and graph
+convexity and closedness constrain `Phi` only at
+nonnegative stock and investment, so at negative stock
+`Phi` is constrained only by nonnegative outputs and the
+uniform bound and the feasible set need not be empty.
+Empty feasible set and value `0` at stock `-1` are facts
+about the witness technology only, pinned by
+`sector_value_neg_stock_NEGATIVE`. The upper bound
+`sectorNodeValue_le_sectorValueMid` holds at any stock.
 Eighth, the value function is not dividend value, not
 retained cash and not a strip price.
 
@@ -25501,9 +25504,11 @@ def sectorNodeSet (S : SectorTech K D L G) (k : K)
 /-- Node value function: the supremum of node continuation
 value over feasible continuations at the committed stock,
 in node spot units. It depends only on `piMid d` and
-`piLeaf d`; strip prices do not enter. At an infeasible
-stock the feasible set is empty and this is the supremum
-of the empty set, `0` by convention, with no attainment. -/
+`piLeaf d`; strip prices do not enter. Attainment is
+proved at nonnegative stock only; at negative stock the
+feasible set need not be empty for a general technology,
+since the production graph constrains `Phi` only at
+nonnegative stock and investment. -/
 def sectorValueMid (S : SectorTech K D L G)
     (P : SeqPrices D L G K) (k : K) (d : D)
     (stockMid : G -> ℝ) : ℝ :=
@@ -26738,8 +26743,10 @@ theorem sector_value_myopic_NEGATIVE :
 /-! R17 closing limits. Proved in this round: node value
 function attainment at arbitrary nonnegative committed
 stock from compactness of the node feasible set on that
-slice, with the upper bound at any stock and attainment
-only at nonnegative stock; the gap identity and profit at
+slice, with the upper bound at any stock, attainment only
+at nonnegative stock, and no general emptiness or value
+claim at negative stock, where empty feasible set and
+value `0` are witness technology facts only; the gap identity and profit at
 most root value with equality exactly under node
 optimality at every node; assembly of every feasible root
 choice into a capped feasible tuple with node optimal
@@ -26770,6 +26777,2919 @@ once in kind or sold once, mid investment is charged once
 inside the node value and root investment once in the
 root leg, net strip proceeds are paid once to theta
 owners in wealth, retained cash is zero at full payout,
+and the strip discount gap is cash to no one. -/
+
+
+/-! ### Value regularity and Bellman decomposition (R18)
+
+Status: PROVED as stated for regularity of the node, leaf
+and root value functions on the nonnegative stock orthant,
+the Bellman decomposition of the node value over the shared
+mid investment with leaf values inside, the root value as a
+function of initial stock with optimal profile collapse to
+the bound, Euler quotient bounds at attainers, and the
+equilibrium corollary; PARTIAL as dynamic programming and
+as a firm equilibrium. Every regularity statement is
+quantified over the orthant `{s | ∀ g, 0 ≤ s g}` in the
+statement itself. Nothing is claimed at negative stock,
+where the technology primitives constrain `Φ` only through
+nonnegative outputs and the uniform bound, since the
+production graph contains only nonnegative stock and
+investment.
+
+Correction owed from R17, made in this round in the R17
+header, the `sectorValueMid` docstring and the R17 closing
+limits: the R17 prose said that at negative stock the
+feasible set is empty and the value is the supremum of the
+empty set, `0` by convention, in general. That is false
+for a general `SectorTech`: `sectorNodeFeasible` uses `Φ`
+directly, and graph convexity and closedness constrain `Φ`
+only at nonnegative stock and investment, so at negative
+stock `Φ` is constrained only by nonnegative outputs and
+the uniform bound and the feasible set need not be empty.
+The empty set and value `0` at stock `-1` are facts about
+the witness technology only, pinned by
+`sector_value_neg_stock_NEGATIVE`. Attainment at
+nonnegative stock and the upper bound at any stock are
+unchanged.
+
+Declarations in this round: `sectorStockOrthant`,
+`sectorStockOrthant_convex`, `sectorStockOrthant_closed`,
+`sectorPhi_mix_mem`, `sectorPhi_scale_mem`,
+`sectorOutputValue`, `sectorOutputValue_le_of_mem`,
+`sectorOutputValue_attained`, `sectorOutputValue_nonneg`,
+`sectorOutputValue_le_bound`, `sectorOutputValue_mono`,
+`sectorOutputValue_concave`,
+`concaveOn_orthant_superhomog`,
+`orthant_lsc_of_mono_superhomog`,
+`sectorOutputValue_continuousOn`,
+`sectorOutputValue_locallyLipschitzOn_interior`,
+`continuousOn_orthant_comp_max`,
+`max_stock_eq_of_mem`,
+`sectorNodeLegValue_le_bound`,
+`sectorNodeLegValue_le_bellman`,
+`sectorNodeLegValue_mono_stock`,
+`sum_mul_pi_single`,
+`sectorValueMid_le_nodeBound`,
+`sectorRootLegValue_le_bound`,
+`sectorRootValue_le_bound_at`,
+`sectorRootLegValue_continuousOn_inv`,
+`sectorRootLeg_attained`,
+`sectorRootLegValue_le_sSup`,
+`sectorRootLegValue_mono_stock`,
+`sectorValueLeaf`, `sectorValueLeaf_attained`,
+`sectorValueLeaf_nonneg`, `sectorValueLeaf_le_bound`,
+`sectorValueLeaf_mono`, `sectorValueLeaf_concave`,
+`sectorValueLeaf_continuousOn`,
+`sectorValueLeaf_locallyLipschitzOn_interior`,
+`sectorInvBox`, `sectorInvBox_compact`,
+`sectorInvBox_nonempty`, `sectorInvBox_convex`,
+`sectorNodeLegValue`, `sectorMidBellmanValue`,
+`sectorNodeLegValue_continuousOn_inv`,
+`sectorMidBellman_attained`, `sectorValueMid_eq_bellman`,
+`sectorValueMid_attained_leg`, `sectorValueMid_nonneg`,
+`sectorValueMid_mono`, `sectorValueMid_concave`,
+`sectorValueMid_continuousOn`,
+`sectorValueMid_locallyLipschitzOn_interior`,
+`sectorNodeLeg_euler_quotients`, `sectorRootFeasibleAt`,
+`sectorRootSetAt`, `sectorValueRootAt`,
+`sectorRootLegValue`, `sectorValueRootAt_stockRoot`,
+`sectorValueRootAt_eq_leg`, `sectorValueRootAt_attained`,
+`sectorValueRootAt_nonneg`, `sectorValueRootAt_mono`,
+`sectorValueRootAt_concave`,
+`sectorValueRootAt_continuousOn`,
+`sectorValueRootAt_locallyLipschitzOn_interior`,
+`sectorRootLeg_euler_quotients`,
+`sectorValueRootAt_two_step`,
+`sectorValueRootAt_stockRoot_tuple`,
+`sectorValueRegularity`, `sectorValueRegularity_all`,
+`jointLeaf_value_regularity_conditional_exists`,
+`jointLeaf_value_regularity_witness`,
+`sectorOutputValue_witness`, `sectorValueLeaf_witness`,
+`sectorValueMid_witness_neg`,
+`sectorValueMid_witness_formula`,
+`sectorValueMid_witness_values`,
+`sectorValueRootAt_witness_values`,
+`sector_value_global_concavity_NEGATIVE`,
+`sector_value_global_continuity_NEGATIVE`,
+`sector_value_strict_mono_NEGATIVE`,
+`sector_value_strict_concavity_NEGATIVE`,
+`sector_value_homogeneity_NEGATIVE`,
+`sector_value_differentiability_NEGATIVE` and
+`sector_euler_strict_witness`.
+
+Audit caveats, worst first. First, prices are given
+throughout: the value functions depend only on `piRoot`,
+`piMid`, `piLeaf` and `rho`, strip prices `q0` and `r1`
+do not enter, no price formation is proved, and in the
+equilibrium corollary the prices are the existential
+prices returned by the R17 headline, not prices formed by
+the value function. Regularity holds at any given prices,
+so the equilibrium content of the headline is exactly the
+retained R17 conjunctions plus regularity at those prices.
+Second, regularity is on the nonnegative orthant only and
+is false globally, strictly and differentiably even in
+the witness technology: global concavity and global
+continuity fail across negative stock, strict
+monotonicity fails by saturation from the output bound
+and the cap, strict concavity fails on the linear stretch,
+and differentiability fails at the kink at stock `10`
+with left quotient `2` and right quotient `1`, each
+pinned by a NEGATIVE below. No Euler equality, no
+supergradient and no differentiability are claimed; the
+Euler content is quotient bounds at attainers only, with
+strict inequality on both sides in the witness. Local
+Lipschitz continuity is claimed only on the interior of
+the orthant, from concavity; no global or uniform
+Lipschitz bound on the orthant or away from its boundary
+is claimed. Third, there is no monotonicity primitive for
+`Φ`: monotonicity of the output value is derived from
+graph convexity, the zero output at nonnegative stock and
+scaling by `a < 1`, and continuity needs both the scaling
+lower semicontinuity argument, which is load bearing at
+the boundary, and an upper semicontinuity argument from
+the closed graph, the cap, the output bound and continuity
+of `Δ`; compactness alone gives only the upper half.
+Concavity mixes continuations through graph convexity,
+concavity of `Δ`, convexity of the cap box and linearity
+of the objective, with attainment at every leg. Fourth,
+the leaf value is terminal: there is no leaf investment,
+no leaf endowment, no leaf budget and no leaf price
+normalisation, the leaf leg is forward valued with
+discount `1`, and terminal stock value is NOWHERE. The
+shared mid investment is outside the leaf suprema and
+charged once, and the shared root investment is charged
+once while every branch receives the full bound
+`Δ s0 + invRoot`: optimal profile collapse names that
+non-rival branch stock creation, with no conservation of
+stock across branches. Fifth, tuple realisation of the
+root value is stated only at `stockRoot`, because
+`treeTupleSet` hardcodes the primitive root stock; at a
+general initial stock the root value function and its
+attained profile are proved, but no tuple in
+`treeTupleSet` is claimed. Sixth, household recursion is
+unavailable in this model: utility is over the whole
+profile and nonseparable, so no node scalar state can
+represent it, and a household value recursion is a model
+change, OPEN. A generalised finite tree sector only
+dynamic program is likewise deferred and would be
+disconnected from equilibrium. Seventh, cap, box
+largeness and cap slack are supplied, not derived at
+equilibrium prices, and the cap binds in the witness.
+Eighth, the firm implication inherited from R16 and R17
+may be vacuous at the returned equilibrium, and no firm
+value recursion is claimed: a firm recursion over cash and
+bond state has an unbounded supremum trap when
+`sum rho > 1`, the witness prices have `sum rho = 2` and
+are never firm prices, and no firm maximiser at those
+prices is claimed. Ninth, the value functions are not
+dividend value, not retained cash and not strip prices.
+
+Leak check. The value functions are valuations and credit
+no one: output is paid once in kind to strip holders in
+the sequential reading, or sold once for cash in the firm
+reading, and counting a value function on top of dividends
+or revenue would double count. Root investment is PAID
+once in the root leg, mid investment is PAID once inside
+the node value and enters the root value `rho` weighted,
+leaf investment does not exist, net strip proceeds are
+PAID to theta owners in wealth, the strip discount gap is
+NOWHERE cash captured in kind, and `rho` is a present
+value weight, not cash carry. Terminal stock value, root
+dividend, leaf spot cash, capital gains, issuance,
+dilution and default are NOWHERE. Investment supplier and
+output buyer are NOWHERE in the sequential reading and
+PAID once in the firm reading, unchanged.
+
+OPEN: deeper recursion than the leaf, which is a new
+model, household value recursion, price formation, Euler
+equality, differentiability and supergradients, a firm
+cash and bond value recursion, deriving cap, box largeness
+or cap slack at equilibrium prices, strip equality without
+interiority, unconditional firm equilibrium and
+unconditional incomplete span, issuance, default, leaf
+spot markets and terminal value. -/
+
+/-- The nonnegative stock orthant. Every regularity
+statement in this round is quantified over this set. -/
+def sectorStockOrthant (G : Type*) : Set (G -> ℝ) :=
+  {s | ∀ g, 0 ≤ s g}
+
+theorem sectorStockOrthant_convex :
+    Convex ℝ (sectorStockOrthant G) := by
+  intro x hx y hy a b ha hb _hab g
+  simp only [sectorStockOrthant, Set.mem_setOf_eq,
+    Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hx hy ⊢
+  exact add_nonneg (mul_nonneg ha (hx g))
+    (mul_nonneg hb (hy g))
+
+theorem sectorStockOrthant_closed :
+    IsClosed (sectorStockOrthant G) := by
+  have hset : sectorStockOrthant G
+      = ⋂ g, {s : G -> ℝ | 0 ≤ s g} := by
+    ext s
+    simp [sectorStockOrthant]
+  rw [hset]
+  exact isClosed_iInter fun g =>
+    isClosed_le continuous_const (continuous_apply g)
+
+/-- Mixing outputs: graph convexity mixes feasible outputs
+at nonnegative stocks, with the mixed stock. -/
+theorem sectorPhi_mix_mem (S : SectorTech K D L G) (k : K)
+    {s s' out out' : G -> ℝ}
+    (hs : ∀ g, 0 ≤ s g) (hs' : ∀ g, 0 ≤ s' g)
+    (hout : out ∈ S.Φ k s 0) (hout' : out' ∈ S.Φ k s' 0)
+    {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
+    a • out + b • out' ∈ S.Φ k (a • s + b • s') 0 := by
+  have hw : (s, (0 : G -> ℝ), out)
+      ∈ GeneralOwnership.productionGraph (S.Φ k) :=
+    ⟨hs, fun g => by simp, hout⟩
+  have hw' : (s', (0 : G -> ℝ), out')
+      ∈ GeneralOwnership.productionGraph (S.Φ k) :=
+    ⟨hs', fun g => by simp, hout'⟩
+  have h := S.Φ_graph_convex k hw hw' ha hb hab
+  have h1 : (a • (s, (0 : G -> ℝ), out)
+        + b • (s', (0 : G -> ℝ), out')).1
+      = a • s + b • s' := rfl
+  have h2 : (a • (s, (0 : G -> ℝ), out)
+        + b • (s', (0 : G -> ℝ), out')).2.1
+      = (0 : G -> ℝ) := by
+    funext g
+    simp [Pi.add_apply, Pi.smul_apply]
+  have h3 : (a • (s, (0 : G -> ℝ), out)
+        + b • (s', (0 : G -> ℝ), out')).2.2
+      = a • out + b • out' := rfl
+  rw [h1, h2, h3] at h
+  exact h.2.2
+
+/-- Scaling outputs: for `a < 1`, the scaled output
+`a • out` is feasible at any nonnegative stock `y` with
+`a * s ≤ y` pointwise, by mixing the graph point
+`(s, 0, out)` with weight `a` against the zero output
+graph point at `(y - a * s) / (1 - a)` with weight
+`1 - a`. This derives free disposal from graph convexity
+and the zero output; there is no monotonicity primitive
+for `Φ`. -/
+theorem sectorPhi_scale_mem (S : SectorTech K D L G) (k : K)
+    {s y out : G -> ℝ} {a : ℝ}
+    (hs : ∀ g, 0 ≤ s g) (hy : ∀ g, 0 ≤ y g)
+    (hout : out ∈ S.Φ k s 0)
+    (ha0 : 0 ≤ a) (ha1 : a < 1)
+    (hle : ∀ g, a * s g ≤ y g) :
+    a • out ∈ S.Φ k y 0 := by
+  set u : G -> ℝ := fun g => (y g - a * s g) / (1 - a)
+    with hu
+  have hu_nonneg : ∀ g, 0 ≤ u g := fun g =>
+    div_nonneg (sub_nonneg.mpr (hle g))
+      (sub_nonneg.mpr ha1.le)
+  have hmix := sectorPhi_mix_mem S k hs hu_nonneg hout
+    (S.Φ_zero k u hu_nonneg) ha0
+    (sub_nonneg.mpr ha1.le) (by ring)
+  have hstock : a • s + (1 - a) • u = y := by
+    funext g
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hu]
+    field_simp
+    ring
+  rw [hstock] at hmix
+  simpa using hmix
+
+/-- Output value at one node leg: the supremum of output
+value at given prices `q` over outputs feasible at stock
+`t` with zero investment. The leaf value is this with
+`q = piLeaf` and the mid output leg is this with
+`q = piMid`, collapsing both legs to one definition. -/
+def sectorOutputValue (S : SectorTech K D L G) (k : K)
+    (q : G -> ℝ) (t : G -> ℝ) : ℝ :=
+  sSup ((fun out => ∑ g, q g * out g) '' S.Φ k t 0)
+
+theorem sectorOutputValue_le_of_mem
+    (S : SectorTech K D L G) (k : K) {q : G -> ℝ}
+    (hq : ∀ g, 0 ≤ q g) {t out : G -> ℝ}
+    (hout : out ∈ S.Φ k t 0) :
+    (∑ g, q g * out g) ≤ sectorOutputValue S k q t := by
+  refine le_csSup ⟨∑ g, q g * S.bound k g, ?_⟩
+    ⟨out, hout, rfl⟩
+  rintro _y ⟨out', hout', rfl⟩
+  exact Finset.sum_le_sum fun g _ =>
+    mul_le_mul_of_nonneg_left
+      (S.Φ_bound k _ _ _ hout' g) (hq g)
+
+/-- Attainment of the output value at nonnegative stock:
+the feasible output slice is compact from the closed
+graph and the output bound, and nonempty from the zero
+output. -/
+theorem sectorOutputValue_attained
+    (S : SectorTech K D L G) (k : K) (q : G -> ℝ)
+    {t : G -> ℝ} (ht : ∀ g, 0 ≤ t g) :
+    ∃ out : G -> ℝ, out ∈ S.Φ k t 0 ∧
+      (∑ g, q g * out g) = sectorOutputValue S k q t := by
+  have hbox : IsCompact
+      (Set.univ.pi fun g =>
+        Set.Icc (-|S.bound k g|) |S.bound k g|) :=
+    isCompact_univ_pi fun _ => isCompact_Icc
+  have hclosed : IsClosed (S.Φ k t 0) := by
+    have hpre := (S.Φ_graph_closed k).preimage
+      (continuous_const.prodMk
+        (continuous_const.prodMk continuous_id) :
+        Continuous fun out : G -> ℝ =>
+          (t, (0 : G -> ℝ), out))
+    have hset : (fun out : G -> ℝ =>
+          (t, (0 : G -> ℝ), out)) ⁻¹'
+          GeneralOwnership.productionGraph (S.Φ k)
+        = S.Φ k t 0 := by
+      ext out
+      constructor
+      · intro h
+        exact h.2.2
+      · intro h
+        exact ⟨ht, fun g => by simp, h⟩
+    rwa [hset] at hpre
+  have hcompact : IsCompact (S.Φ k t 0) := by
+    refine hbox.of_isClosed_subset hclosed ?_
+    intro out hout
+    refine Set.mem_univ_pi.mpr fun g => ⟨?_, ?_⟩
+    · have h1 := S.Φ_nonneg k _ _ _ hout g
+      have h2 : -|S.bound k g| ≤ 0 := by
+        have := abs_nonneg (S.bound k g)
+        linarith
+      linarith
+    · exact le_trans (S.Φ_bound k _ _ _ hout g)
+        (le_abs_self _)
+  have hne : (S.Φ k t 0).Nonempty :=
+    ⟨0, S.Φ_zero k t ht⟩
+  have hcont : Continuous
+      fun out : G -> ℝ => ∑ g, q g * out g :=
+    continuous_finsetSum _ fun g _ =>
+      continuous_const.mul (continuous_apply g)
+  obtain ⟨out, hout, hmax⟩ :=
+    hcompact.exists_isMaxOn hne hcont.continuousOn
+  refine ⟨out, hout, le_antisymm ?_ ?_⟩
+  · by_cases hq : ∀ g, 0 ≤ q g
+    · exact sectorOutputValue_le_of_mem S k hq hout
+    · refine le_csSup ⟨∑ g, |q g| * |S.bound k g|, ?_⟩
+        ⟨out, hout, rfl⟩
+      rintro _y ⟨out', hout', rfl⟩
+      refine le_trans (Finset.sum_le_sum fun g _ => ?_)
+        (le_refl _)
+      have h1 : q g * out' g ≤ |q g * out' g| :=
+        le_abs_self _
+      have h2 : |q g * out' g|
+          = |q g| * |out' g| := abs_mul _ _
+      have h3 : |out' g| ≤ |S.bound k g| := by
+        rw [abs_of_nonneg (S.Φ_nonneg k _ _ _ hout' g)]
+        exact le_trans (S.Φ_bound k _ _ _ hout' g)
+          (le_abs_self _)
+      calc q g * out' g ≤ |q g| * |out' g| := by
+            rw [← h2]; exact h1
+        _ ≤ |q g| * |S.bound k g| :=
+            mul_le_mul_of_nonneg_left h3 (abs_nonneg _)
+  · refine csSup_le (hne.image _) ?_
+    rintro _y ⟨out', hout', rfl⟩
+    exact hmax hout'
+
+theorem sectorOutputValue_nonneg
+    (S : SectorTech K D L G) (k : K) {q : G -> ℝ}
+    (hq : ∀ g, 0 ≤ q g) {t : G -> ℝ}
+    (ht : ∀ g, 0 ≤ t g) :
+    0 ≤ sectorOutputValue S k q t := by
+  obtain ⟨out, hout, hval⟩ :=
+    sectorOutputValue_attained S k q ht
+  rw [← hval]
+  exact Finset.sum_nonneg fun g _ =>
+    mul_nonneg (hq g) (S.Φ_nonneg k _ _ _ hout g)
+
+theorem sectorOutputValue_le_bound
+    (S : SectorTech K D L G) (k : K) {q : G -> ℝ}
+    (hq : ∀ g, 0 ≤ q g) {t : G -> ℝ}
+    (ht : ∀ g, 0 ≤ t g) :
+    sectorOutputValue S k q t
+      ≤ ∑ g, q g * S.bound k g := by
+  obtain ⟨out, hout, hval⟩ :=
+    sectorOutputValue_attained S k q ht
+  rw [← hval]
+  exact Finset.sum_le_sum fun g _ =>
+    mul_le_mul_of_nonneg_left
+      (S.Φ_bound k _ _ _ hout g) (hq g)
+
+/-- Monotonicity of the output value on the orthant,
+derived from scaling: `a * V s ≤ V s'` for every `a < 1`
+when `s ≤ s'`, then `a` tends to `1`. -/
+theorem sectorOutputValue_mono
+    (S : SectorTech K D L G) (k : K) {q : G -> ℝ}
+    (hq : ∀ g, 0 ≤ q g) :
+    MonotoneOn (sectorOutputValue S k q)
+      (sectorStockOrthant G) := by
+  intro s hs s' hs' hle
+  obtain ⟨out, hout, hval⟩ :=
+    sectorOutputValue_attained S k q hs
+  have hscale : ∀ a : ℝ, 0 ≤ a -> a < 1 ->
+      a * sectorOutputValue S k q s
+        ≤ sectorOutputValue S k q s' := by
+    intro a ha0 ha1
+    have hmem : a • out ∈ S.Φ k s' 0 :=
+      sectorPhi_scale_mem S k hs hs' hout ha0 ha1
+        fun g => le_trans
+          (by
+            have h1 : a * s g ≤ 1 * s g :=
+              mul_le_mul_of_nonneg_right ha1.le (hs g)
+            simpa using h1)
+          (hle g)
+    have hobj : (∑ g, q g * (a • out) g)
+        = a * sectorOutputValue S k q s := by
+      rw [← hval, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun g _ => ?_
+      simp [Pi.smul_apply, smul_eq_mul]
+      ring
+    rw [← hobj]
+    exact sectorOutputValue_le_of_mem S k hq hmem
+  by_contra hnot
+  push_neg at hnot
+  have hxpos : 0 < sectorOutputValue S k q s :=
+    lt_of_le_of_lt
+      (sectorOutputValue_nonneg S k hq hs') hnot
+  have hdiv : sectorOutputValue S k q s'
+        / sectorOutputValue S k q s < 1 :=
+    (div_lt_one hxpos).mpr hnot
+  obtain ⟨a, ha1, ha2⟩ := exists_between
+    (show max 0 (sectorOutputValue S k q s'
+        / sectorOutputValue S k q s) < 1 from
+      max_lt one_pos hdiv)
+  have ha0 : 0 ≤ a :=
+    le_of_lt (lt_of_le_of_lt le_max_left ha1)
+  have hgt : sectorOutputValue S k q s'
+      < a * sectorOutputValue S k q s := by
+    have h3 : sectorOutputValue S k q s'
+          / sectorOutputValue S k q s < a :=
+      lt_of_le_of_lt le_max_right ha1
+    exact (div_lt_iff₀ hxpos).mp h3
+  exact absurd (hscale a ha0 ha2) (not_le.mpr hgt)
+
+/-- Concavity of the output value on the orthant, mixing
+attaining outputs through graph convexity. -/
+theorem sectorOutputValue_concave
+    (S : SectorTech K D L G) (k : K) {q : G -> ℝ}
+    (hq : ∀ g, 0 ≤ q g) :
+    ConcaveOn ℝ (sectorStockOrthant G)
+      (sectorOutputValue S k q) := by
+  refine ⟨sectorStockOrthant_convex,
+    fun s hs s' hs' a b ha hb hab => ?_⟩
+  obtain ⟨out, hout, hval⟩ :=
+    sectorOutputValue_attained S k q hs
+  obtain ⟨out', hout', hval'⟩ :=
+    sectorOutputValue_attained S k q hs'
+  have hmem := sectorPhi_mix_mem S k hs hs' hout hout'
+    ha hb hab
+  have hobj : (∑ g, q g * (a • out + b • out') g)
+      = a * sectorOutputValue S k q s
+        + b * sectorOutputValue S k q s' := by
+    rw [← hval, ← hval', Finset.mul_sum, Finset.mul_sum,
+      ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun g _ => ?_
+    simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    ring
+  have hle := sectorOutputValue_le_of_mem S k hq hmem
+  rw [hobj] at hle
+  simpa [smul_eq_mul] using hle
+
+/-- Superhomogeneity from concavity and nonnegativity on
+the orthant: `a * f s ≤ f (a • s)` for `a` in `[0, 1]`,
+since `f 0 ≥ 0`. -/
+theorem concaveOn_orthant_superhomog {f : (G -> ℝ) -> ℝ}
+    (hf : ConcaveOn ℝ (sectorStockOrthant G) f)
+    (hf0 : ∀ s ∈ sectorStockOrthant G, 0 ≤ f s)
+    {s : G -> ℝ} (hs : s ∈ sectorStockOrthant G)
+    {a : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) :
+    a * f s ≤ f (a • s) := by
+  have h0 : (0 : G -> ℝ) ∈ sectorStockOrthant G :=
+    fun g => by simp
+  have hconc := hf.2 hs h0 ha0
+    (sub_nonneg.mpr ha1) (by ring)
+  have hsmul : a • s + (1 - a) • (0 : G -> ℝ) = a • s := by
+    simp
+  rw [hsmul] at hconc
+  have hnonneg : 0 ≤ (1 - a) * f 0 :=
+    mul_nonneg (sub_nonneg.mpr ha1) (hf0 0 h0)
+  simp only [smul_eq_mul] at hconc
+  linarith
+
+/-- Lower semicontinuity on the orthant from monotonicity
+and superhomogeneity: nearby orthant stocks dominate
+`(1 - η) • x` eventually, and the scaled value is at
+least `(1 - η) * f x`. This is the load bearing half of
+continuity at the boundary of the orthant. -/
+theorem orthant_lsc_of_mono_superhomog
+    {f : (G -> ℝ) -> ℝ}
+    (hmono : MonotoneOn f (sectorStockOrthant G))
+    (hsuper : ∀ s ∈ sectorStockOrthant G, ∀ a : ℝ,
+      0 ≤ a -> a ≤ 1 -> a * f s ≤ f (a • s))
+    {x : G -> ℝ} (hx : x ∈ sectorStockOrthant G)
+    (hfx : 0 ≤ f x) {c : ℝ} (hc : c < f x) :
+    Filter.Eventually (fun t => c < f t)
+      (nhdsWithin x (sectorStockOrthant G)) := by
+  set ε : ℝ := f x - c with hεdef
+  have hε : 0 < ε := sub_pos.mpr hc
+  set η : ℝ := min (1 / 2) (ε / (2 * (f x + 1))) with hηdef
+  have hηpos : 0 < η := by
+    refine lt_min (by norm_num) ?_
+    positivity
+  have hη1 : η < 1 := lt_of_le_of_lt (min_le_left _ _)
+    (by norm_num)
+  have hηle : η ≤ ε / (2 * (f x + 1)) := min_le_right _ _
+  have hηfx : η * f x ≤ ε / 2 := by
+    have h1 : η * (2 * (f x + 1)) ≤ ε := by
+      have hpos : (0 : ℝ) < 2 * (f x + 1) := by
+        linarith
+      exact (le_div_iff₀ hpos).mp hηle
+    have h2 : η * f x ≤ η * (f x + 1) := by
+      have := mul_le_mul_of_nonneg_left
+        (show f x ≤ f x + 1 by linarith) hηpos.le
+      simpa using this
+    linarith
+  have hscaled : c < (1 - η) * f x := by
+    have : (1 - η) * f x = f x - η * f x := by ring
+    rw [this]
+    linarith
+  have hev : Filter.Eventually
+      (fun t => ∀ g, (1 - η) * x g ≤ t g)
+      (nhdsWithin x (sectorStockOrthant G)) := by
+    rw [eventually_all_finset]
+    intro g _
+    by_cases hxg : x g = 0
+    · filter_upwards [self_mem_nhdsWithin] with t ht
+      rw [hxg, mul_zero]
+      exact ht g
+    · have hxgpos : 0 < x g :=
+        lt_of_le_of_ne (hx g) (Ne.symm hxg)
+      have hlt : (1 - η) * x g < x g := by
+        have h1 : 0 < η * x g := mul_pos hηpos hxgpos
+        have h2 : (1 - η) * x g = x g - η * x g := by ring
+        linarith
+      have h3 : Filter.Eventually
+          (fun t : G -> ℝ => (1 - η) * x g < t g)
+          (nhds x) :=
+        (continuous_apply g).continuousAt.eventually
+          (eventually_gt_nhds hlt)
+      exact Filter.Eventually.mono
+        (eventually_nhdsWithin_of_eventually_nhds h3)
+        fun t ht => ht.le
+  filter_upwards [hev, self_mem_nhdsWithin] with t ht htO
+  have hsmul_mem : (1 - η) • x ∈ sectorStockOrthant G :=
+    fun g => by
+      simp only [Pi.smul_apply, smul_eq_mul]
+      exact mul_nonneg (sub_nonneg.mpr hη1.le) (hx g)
+  have hle : (1 - η) • x ≤ t := fun g => by
+    simp only [Pi.smul_apply, smul_eq_mul]
+    exact ht g
+  exact lt_of_lt_of_le hscaled
+    (le_trans (hsuper x hx (1 - η)
+      (sub_nonneg.mpr hη1.le) (by linarith))
+      (hmono hsmul_mem htO hle))
+
+/-- Continuity of the output value on the orthant. The
+lower half is scaling; the upper half is the bad set
+argument: stocks in the orthant with an attaining output
+of value at least `c` project from a closed subset of
+stock times the compact output box, so the projection is
+closed and misses any stock with value below `c`. The
+ingredients are the closed graph, the output bound and
+attainment. -/
+theorem sectorOutputValue_continuousOn
+    (S : SectorTech K D L G) (k : K) {q : G -> ℝ}
+    (hq : ∀ g, 0 ≤ q g) :
+    ContinuousOn (sectorOutputValue S k q)
+      (sectorStockOrthant G) := by
+  intro x hx
+  rw [ContinuousWithinAt, tendsto_order]
+  refine ⟨fun c hc => ?_, fun c hc => ?_⟩
+  · exact orthant_lsc_of_mono_superhomog
+      (sectorOutputValue_mono S k hq)
+      (fun s hs a ha0 ha1 =>
+        concaveOn_orthant_superhomog
+          (sectorOutputValue_concave S k hq)
+          (fun t ht => sectorOutputValue_nonneg S k hq ht)
+          hs ha0 ha1)
+      hx (sectorOutputValue_nonneg S k hq hx) hc
+  · set box : Set (G -> ℝ) := Set.univ.pi fun g =>
+      Set.Icc (-|S.bound k g|) |S.bound k g| with hboxdef
+    have hboxcompact : IsCompact box :=
+      isCompact_univ_pi fun _ => isCompact_Icc
+    haveI : CompactSpace box :=
+      isCompact_iff_compactSpace.mp hboxcompact
+    set bad : Set ((G -> ℝ) × box) :=
+      {p | p.1 ∈ sectorStockOrthant G ∧
+        (p.1, (0 : G -> ℝ), p.2.1)
+          ∈ GeneralOwnership.productionGraph (S.Φ k) ∧
+        c ≤ ∑ g, q g * p.2.1 g} with hbaddef
+    have hbadclosed : IsClosed bad := by
+      refine IsClosed.inter ?_ (IsClosed.inter ?_ ?_)
+      · exact sectorStockOrthant_closed.preimage
+          continuous_fst
+      · exact (S.Φ_graph_closed k).preimage
+          (continuous_fst.prodMk
+            (continuous_const.prodMk
+              (continuous_subtype_val.comp continuous_snd)))
+      · refine isClosed_le continuous_const ?_
+        exact continuous_finsetSum _ fun g _ =>
+          continuous_const.mul
+            ((continuous_apply g).comp
+              (continuous_subtype_val.comp continuous_snd))
+    have hprojclosed : IsClosed (Prod.fst '' bad) :=
+      isClosedMap_fst_of_compactSpace bad hbadclosed
+    have hxnot : x ∉ Prod.fst '' bad := by
+      rintro ⟨⟨t, out⟩, ⟨_ht, hgraph, hcobj⟩, rfl⟩
+      have hle := sectorOutputValue_le_of_mem S k hq
+        hgraph.2.2
+      linarith
+    have hev : Filter.Eventually
+        (fun t => t ∉ Prod.fst '' bad) (nhds x) :=
+      hprojclosed.isOpen_compl.mem_nhds hxnot
+    filter_upwards
+      [eventually_nhdsWithin_of_eventually_nhds hev,
+        self_mem_nhdsWithin] with t ht htO
+    obtain ⟨out, hout, hval⟩ :=
+      sectorOutputValue_attained S k q htO
+    by_contra hnot
+    push_neg at hnot
+    apply ht
+    have houtbox : out ∈ box := by
+      refine Set.mem_univ_pi.mpr fun g => ⟨?_, ?_⟩
+      · have h1 := S.Φ_nonneg k _ _ _ hout g
+        have h2 : -|S.bound k g| ≤ 0 := by
+          have := abs_nonneg (S.bound k g)
+          linarith
+        linarith
+      · exact le_trans (S.Φ_bound k _ _ _ hout g)
+          (le_abs_self _)
+    exact ⟨(t, ⟨out, houtbox⟩),
+      ⟨htO, ⟨htO, fun g => by simp, hout⟩, by
+        rw [hval]; exact hnot⟩, rfl⟩
+
+theorem sectorOutputValue_locallyLipschitzOn_interior
+    (S : SectorTech K D L G) (k : K) {q : G -> ℝ}
+    (hq : ∀ g, 0 ≤ q g) :
+    LocallyLipschitzOn
+      (interior (sectorStockOrthant G))
+      (sectorOutputValue S k q) :=
+  (sectorOutputValue_concave S k hq).locallyLipschitzOn_interior
+
+/-- Continuous extension of an orthant continuous function
+by clamping stock at zero, used to apply the compact
+supremum continuity lemma to the leg functions. -/
+theorem continuousOn_orthant_comp_max {f : (G -> ℝ) -> ℝ}
+    (hf : ContinuousOn f (sectorStockOrthant G)) :
+    Continuous fun s => f (fun g => max (s g) 0) := by
+  have hmax : Continuous fun s : G -> ℝ =>
+      fun g => max (s g) 0 :=
+    continuous_pi fun g =>
+      (continuous_apply g).max continuous_const
+  exact hf.comp_continuous hmax
+    fun s g => le_max_right _ _
+
+theorem max_stock_eq_of_mem {s : G -> ℝ}
+    (hs : s ∈ sectorStockOrthant G) :
+    (fun g => max (s g) 0) = s :=
+  funext fun g => max_eq_left (hs g)
+
+/-- Leaf value: output value at leaf prices. Terminal, with
+no leaf investment, endowment, budget or price
+normalisation, forward valued with discount `1`. -/
+def sectorValueLeaf (S : SectorTech K D L G)
+    (P : SeqPrices D L G K) (k : K) (d : D) (e : L)
+    (t : G -> ℝ) : ℝ :=
+  sectorOutputValue S k (P.piLeaf d e) t
+
+theorem sectorValueLeaf_attained
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) (e : L) {t : G -> ℝ}
+    (ht : ∀ g, 0 ≤ t g) :
+    ∃ out : G -> ℝ, out ∈ S.Φ k t 0 ∧
+      (∑ g, P.piLeaf d e g * out g)
+        = sectorValueLeaf S P k d e t :=
+  sectorOutputValue_attained S k (P.piLeaf d e) ht
+
+theorem sectorValueLeaf_nonneg
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) (e : L) {t : G -> ℝ}
+    (ht : t ∈ sectorStockOrthant G) :
+    0 ≤ sectorValueLeaf S P k d e t :=
+  sectorOutputValue_nonneg S k
+    (fun g => (P.piLeaf_pos d e g).le) ht
+
+theorem sectorValueLeaf_le_bound
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) (e : L) {t : G -> ℝ}
+    (ht : t ∈ sectorStockOrthant G) :
+    sectorValueLeaf S P k d e t
+      ≤ ∑ g, P.piLeaf d e g * S.bound k g :=
+  sectorOutputValue_le_bound S k
+    (fun g => (P.piLeaf_pos d e g).le) ht
+
+theorem sectorValueLeaf_mono
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) (e : L) :
+    MonotoneOn (sectorValueLeaf S P k d e)
+      (sectorStockOrthant G) :=
+  sectorOutputValue_mono S k
+    (fun g => (P.piLeaf_pos d e g).le)
+
+theorem sectorValueLeaf_concave
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) (e : L) :
+    ConcaveOn ℝ (sectorStockOrthant G)
+      (sectorValueLeaf S P k d e) :=
+  sectorOutputValue_concave S k
+    (fun g => (P.piLeaf_pos d e g).le)
+
+theorem sectorValueLeaf_continuousOn
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) (e : L) :
+    ContinuousOn (sectorValueLeaf S P k d e)
+      (sectorStockOrthant G) :=
+  sectorOutputValue_continuousOn S k
+    (fun g => (P.piLeaf_pos d e g).le)
+
+theorem sectorValueLeaf_locallyLipschitzOn_interior
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) (e : L) :
+    LocallyLipschitzOn
+      (interior (sectorStockOrthant G))
+      (sectorValueLeaf S P k d e) :=
+  sectorOutputValue_locallyLipschitzOn_interior S k
+    (fun g => (P.piLeaf_pos d e g).le)
+
+/-- The investment cap box, shared by the mid and root
+legs. -/
+def sectorInvBox (S : SectorTech K D L G) (k : K) :
+    Set (G -> ℝ) :=
+  {i | (∀ g, 0 ≤ i g) ∧ ∀ g, i g ≤ S.cap k g}
+
+theorem sectorInvBox_compact (S : SectorTech K D L G)
+    (k : K) : IsCompact (sectorInvBox S k) := by
+  have hset : sectorInvBox S k
+      = Set.univ.pi fun g => Set.Icc 0 (S.cap k g) := by
+    ext i
+    simp only [sectorInvBox, Set.mem_setOf_eq,
+      Set.mem_univ_pi, Set.mem_Icc]
+    constructor
+    · rintro ⟨h1, h2⟩ g
+      exact ⟨h1 g, h2 g⟩
+    · intro h
+      exact ⟨fun g => (h g).1, fun g => (h g).2⟩
+  rw [hset]
+  exact isCompact_univ_pi fun _ => isCompact_Icc
+
+theorem sectorInvBox_nonempty (S : SectorTech K D L G)
+    (k : K) : (sectorInvBox S k).Nonempty :=
+  ⟨0, fun g => by simp, fun g => by
+    simp only [Pi.zero_apply]
+    exact S.cap_nonneg k g⟩
+
+theorem sectorInvBox_convex (S : SectorTech K D L G)
+    (k : K) : Convex ℝ (sectorInvBox S k) := by
+  intro x hx y hy a b ha hb hab
+  refine ⟨fun g => ?_, fun g => ?_⟩
+  · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    exact add_nonneg (mul_nonneg ha (hx.1 g))
+      (mul_nonneg hb (hy.1 g))
+  · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    have h1 := mul_le_mul_of_nonneg_left (hx.2 g) ha
+    have h2 := mul_le_mul_of_nonneg_left (hy.2 g) hb
+    have h3 : a * S.cap k g + b * S.cap k g
+        = S.cap k g := by
+      rw [← add_mul, hab, one_mul]
+    linarith
+
+/-- Node leg value at shared mid investment `i`: mid
+output value plus leaf values at leaf stock exactly
+`Δ s + i` at every leaf, less mid investment value. The
+shared investment is outside the leaf suprema and charged
+once; one investment charge finances the full leaf stock
+bound at every leaf. -/
+def sectorNodeLegValue (S : SectorTech K D L G)
+    (P : SeqPrices D L G K) (k : K) (d : D)
+    (s i : G -> ℝ) : ℝ :=
+  sectorOutputValue S k (P.piMid d) s
+    + (∑ e, sectorValueLeaf S P k d e (S.Δ k s + i))
+    - ∑ g, P.piMid d g * i g
+
+/-- Bellman value: supremum of the node leg value over
+the shared mid investment in the cap box. -/
+def sectorMidBellmanValue (S : SectorTech K D L G)
+    (P : SeqPrices D L G K) (k : K) (d : D)
+    (s : G -> ℝ) : ℝ :=
+  sSup (sectorNodeLegValue S P k d s '' sectorInvBox S k)
+
+theorem sectorNodeLegValue_le_bound
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) {s i : G -> ℝ}
+    (hs : s ∈ sectorStockOrthant G)
+    (hi : i ∈ sectorInvBox S k) :
+    sectorNodeLegValue S P k d s i
+      ≤ sectorNodeOutputBound S P k d := by
+  have harg : ∀ e, S.Δ k s + i ∈ sectorStockOrthant G :=
+    fun _e g => add_nonneg (S.Δ_nonneg k s hs g) (hi.1 g)
+  have hmid := sectorOutputValue_le_bound S k
+    (fun g => (P.piMid_pos d g).le) hs
+  have hleaf : (∑ e, sectorValueLeaf S P k d e
+        (S.Δ k s + i))
+      ≤ ∑ e, ∑ g, P.piLeaf d e g * S.bound k g :=
+    Finset.sum_le_sum fun e _ =>
+      sectorValueLeaf_le_bound S P k d e (harg e)
+  have hcost : 0 ≤ ∑ g, P.piMid d g * i g :=
+    Finset.sum_nonneg fun g _ =>
+      mul_nonneg (P.piMid_pos d g).le (hi.1 g)
+  unfold sectorNodeLegValue sectorNodeOutputBound
+  linarith
+
+theorem sectorNodeLegValue_continuousOn_inv
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) {s : G -> ℝ}
+    (hs : s ∈ sectorStockOrthant G) :
+    ContinuousOn (sectorNodeLegValue S P k d s)
+      (sectorInvBox S k) := by
+  unfold sectorNodeLegValue
+  refine ContinuousOn.sub (ContinuousOn.add
+    continuousOn_const ?_) ?_
+  · refine continuousOn_finsetSum _ fun e _ => ?_
+    refine ContinuousOn.comp
+      (sectorValueLeaf_continuousOn S P k d e) ?_ ?_
+    · exact Continuous.continuousOn
+        (continuous_const.add continuous_id)
+    · intro i hi g
+      simp only [Pi.add_apply]
+      exact add_nonneg (S.Δ_nonneg k s hs g) (hi.1 g)
+  · exact Continuous.continuousOn
+      (continuous_finsetSum _ fun g _ =>
+        continuous_const.mul (continuous_apply g))
+
+/-- The Bellman supremum over the shared investment is
+attained in the cap box. -/
+theorem sectorMidBellman_attained
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) {s : G -> ℝ}
+    (hs : s ∈ sectorStockOrthant G) :
+    ∃ i ∈ sectorInvBox S k,
+      sectorNodeLegValue S P k d s i
+        = sectorMidBellmanValue S P k d s := by
+  obtain ⟨i, hi, hmax⟩ :=
+    (sectorInvBox_compact S k).exists_isMaxOn
+      (sectorInvBox_nonempty S k)
+      (sectorNodeLegValue_continuousOn_inv S P k d hs)
+  refine ⟨i, hi, le_antisymm ?_ ?_⟩
+  · refine le_csSup ⟨sectorNodeOutputBound S P k d, ?_⟩
+      ⟨i, hi, rfl⟩
+    rintro _y ⟨i', hi', rfl⟩
+    exact sectorNodeLegValue_le_bound S P k d hs hi'
+  · refine csSup_le
+      ((sectorInvBox_nonempty S k).image _) ?_
+    rintro _y ⟨i', hi', rfl⟩
+    exact hmax hi'
+
+theorem sectorNodeLegValue_le_bellman
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) {s i : G -> ℝ}
+    (hs : s ∈ sectorStockOrthant G)
+    (hi : i ∈ sectorInvBox S k) :
+    sectorNodeLegValue S P k d s i
+      ≤ sectorMidBellmanValue S P k d s :=
+  le_csSup ⟨sectorNodeOutputBound S P k d,
+    fun _y hy => by
+      obtain ⟨i', hi', rfl⟩ := hy
+      exact sectorNodeLegValue_le_bound S P k d hs hi'⟩
+    ⟨i, hi, rfl⟩
+
+/-- Bellman decomposition: the node value at nonnegative
+stock equals the supremum over the shared mid investment
+of mid output value plus leaf values at leaf stock
+`Δ s + i`, less the investment charge once. Both
+directions are proved; leaf attainment makes the reverse
+direction an equality at an assembled continuation. -/
+theorem sectorValueMid_eq_bellman
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) {s : G -> ℝ}
+    (hs : s ∈ sectorStockOrthant G) :
+    sectorValueMid S P k d s
+      = sectorMidBellmanValue S P k d s := by
+  refine le_antisymm ?_ ?_
+  · obtain ⟨cont, hcont, hval, _hopt⟩ :=
+      sectorValueMid_attained S P k d hs
+    obtain ⟨hleafstock, hinv, houtMid, houtLeaf, hrec,
+      hcap⟩ := hcont
+    have hi : cont.2.1 ∈ sectorInvBox S k :=
+      ⟨hinv, hcap⟩
+    have hmid_le : (∑ g, P.piMid d g * cont.2.2.1 g)
+        ≤ sectorOutputValue S k (P.piMid d) s :=
+      sectorOutputValue_le_of_mem S k
+        (fun g => (P.piMid_pos d g).le) houtMid
+    have hleaf_le : ∀ e,
+        (∑ g, P.piLeaf d e g * cont.2.2.2 e g)
+          ≤ sectorValueLeaf S P k d e (S.Δ k s + cont.2.1) := by
+      intro e
+      refine le_trans
+        (sectorOutputValue_le_of_mem S k
+          (fun g => (P.piLeaf_pos d e g).le)
+          (houtLeaf e)) ?_
+      exact sectorValueLeaf_mono S P k d e
+        (hleafstock e)
+        (fun g => add_nonneg (S.Δ_nonneg k s hs g)
+          (hinv g))
+        (fun g => hrec e g)
+    have hvalue : sectorNodeValue P d cont
+        ≤ sectorNodeLegValue S P k d s cont.2.1 := by
+      unfold sectorNodeValue sectorNodeLegValue
+      have hsum := Finset.sum_le_sum
+        fun e _ => hleaf_le e
+      linarith
+    rw [← hval]
+    exact le_trans hvalue
+      (sectorNodeLegValue_le_bellman S P k d hs hi)
+  · obtain ⟨i, hi, hleg⟩ :=
+      sectorMidBellman_attained S P k d hs
+    obtain ⟨outMid, houtMid, hvalMid⟩ :=
+      sectorOutputValue_attained S k (P.piMid d) hs
+    have harg : S.Δ k s + i ∈ sectorStockOrthant G :=
+      fun g => add_nonneg (S.Δ_nonneg k s hs g) (hi.1 g)
+    have hex : ∀ e, ∃ out : G -> ℝ,
+        out ∈ S.Φ k (S.Δ k s + i) 0 ∧
+        (∑ g, P.piLeaf d e g * out g)
+          = sectorValueLeaf S P k d e (S.Δ k s + i) :=
+      fun e => sectorValueLeaf_attained S P k d e harg
+    choose outLeaf houtLeaf using hex
+    set cont : SectorCont L G :=
+      ((fun _ => S.Δ k s + i), i, outMid, outLeaf)
+      with hcontdef
+    have hfeas : sectorNodeFeasible S k s cont :=
+      ⟨fun _e g => harg g, hi.1, houtMid,
+        fun e => (houtLeaf e).1,
+        fun _e g => le_refl _, hi.2⟩
+    have hvalue : sectorNodeValue P d cont
+        = sectorNodeLegValue S P k d s i := by
+      unfold sectorNodeValue sectorNodeLegValue
+      rw [hvalMid]
+      congr 1
+      congr 1
+      exact Finset.sum_congr rfl
+        fun e _ => (houtLeaf e).2
+    rw [← hleg, ← hvalue]
+    exact sectorNodeValue_le_sectorValueMid S P k d hfeas
+
+/-- Assembled optimal continuation at the Bellman
+attainer: leaf stock exactly `Δ s + i` at every leaf,
+outputs attaining the output and leaf values, node
+optimal, with leg value equal to the node value. -/
+theorem sectorValueMid_attained_leg
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) {s : G -> ℝ}
+    (hs : s ∈ sectorStockOrthant G) :
+    ∃ i ∈ sectorInvBox S k,
+      sectorNodeLegValue S P k d s i
+        = sectorValueMid S P k d s ∧
+      ∃ cont : SectorCont L G,
+        sectorNodeFeasible S k s cont ∧
+        cont.1 = (fun _ => S.Δ k s + i) ∧
+        cont.2.1 = i ∧
+        sectorNodeValue P d cont
+          = sectorValueMid S P k d s ∧
+        sectorNodeOptimal S P k d s cont := by
+  obtain ⟨i, hi, hleg⟩ :=
+    sectorMidBellman_attained S P k d hs
+  obtain ⟨outMid, houtMid, hvalMid⟩ :=
+    sectorOutputValue_attained S k (P.piMid d) hs
+  have harg : S.Δ k s + i ∈ sectorStockOrthant G :=
+    fun g => add_nonneg (S.Δ_nonneg k s hs g) (hi.1 g)
+  have hex : ∀ e, ∃ out : G -> ℝ,
+      out ∈ S.Φ k (S.Δ k s + i) 0 ∧
+      (∑ g, P.piLeaf d e g * out g)
+        = sectorValueLeaf S P k d e (S.Δ k s + i) :=
+    fun e => sectorValueLeaf_attained S P k d e harg
+  choose outLeaf houtLeaf using hex
+  set cont : SectorCont L G :=
+    ((fun _ => S.Δ k s + i), i, outMid, outLeaf)
+    with hcontdef
+  have hfeas : sectorNodeFeasible S k s cont :=
+    ⟨fun _e g => harg g, hi.1, houtMid,
+      fun e => (houtLeaf e).1,
+      fun _e g => le_refl _, hi.2⟩
+  have hvalue : sectorNodeValue P d cont
+      = sectorNodeLegValue S P k d s i := by
+    unfold sectorNodeValue sectorNodeLegValue
+    rw [hvalMid]
+    congr 1
+    congr 1
+    exact Finset.sum_congr rfl fun e _ => (houtLeaf e).2
+  have heq : sectorNodeLegValue S P k d s i
+      = sectorValueMid S P k d s := by
+    rw [hleg, sectorValueMid_eq_bellman S P k d hs]
+  refine ⟨i, hi, heq, cont, hfeas, rfl, rfl,
+    by rw [hvalue, heq],
+    ⟨hfeas, fun cont' hcont' => by
+      rw [hvalue, heq]
+      exact sectorNodeValue_le_sectorValueMid S P k d
+        hcont'⟩⟩
+
+theorem sectorValueMid_nonneg
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) {s : G -> ℝ}
+    (hs : s ∈ sectorStockOrthant G) :
+    0 ≤ sectorValueMid S P k d s := by
+  have hfeas : sectorNodeFeasible S k s
+      ((fun _ _ => 0), (fun _ => 0), (fun _ => 0),
+        (fun _ _ => 0)) := by
+    refine ⟨fun e g => le_refl 0, fun g => le_refl 0,
+      S.Φ_zero k s hs,
+      fun e => S.Φ_zero k 0 (fun g => by simp),
+      fun e g => ?_, fun g => S.cap_nonneg k g⟩
+    have h := S.Δ_nonneg k s hs g
+    show (0 : ℝ) ≤ S.Δ k s g + 0
+    linarith
+  have hle := sectorNodeValue_le_sectorValueMid S P k d
+    hfeas
+  have hval : sectorNodeValue P d
+      ((fun _ _ => 0), (fun _ => 0), (fun _ => 0),
+        (fun _ _ => 0)) = 0 := by
+    simp [sectorNodeValue]
+  rw [hval] at hle
+  exact hle
+
+theorem sectorNodeLegValue_mono_stock
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) {s s' i : G -> ℝ}
+    (hs : s ∈ sectorStockOrthant G)
+    (hs' : s' ∈ sectorStockOrthant G)
+    (hi : i ∈ sectorInvBox S k)
+    (hle : ∀ g, s g ≤ s' g) :
+    sectorNodeLegValue S P k d s i
+      ≤ sectorNodeLegValue S P k d s' i := by
+  unfold sectorNodeLegValue
+  have hmid := sectorOutputValue_mono S k
+    (fun g => (P.piMid_pos d g).le) hs hs' hle
+  have hleaf : (∑ e, sectorValueLeaf S P k d e
+        (S.Δ k s + i))
+      ≤ ∑ e, sectorValueLeaf S P k d e
+          (S.Δ k s' + i) := by
+    refine Finset.sum_le_sum fun e _ => ?_
+    refine sectorValueLeaf_mono S P k d e
+      (fun g => add_nonneg (S.Δ_nonneg k s hs g) (hi.1 g))
+      (fun g => add_nonneg (S.Δ_nonneg k s' hs' g)
+        (hi.1 g)) (fun g => ?_)
+    simp only [Pi.add_apply]
+    have hΔ := S.Δ_mono k s s' hle g
+    linarith
+  linarith
+
+theorem sectorValueMid_mono
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) :
+    MonotoneOn (sectorValueMid S P k d)
+      (sectorStockOrthant G) := by
+  intro s hs s' hs' hle
+  obtain ⟨i, hi, hleg, _cont⟩ :=
+    sectorValueMid_attained_leg S P k d hs
+  rw [← hleg, sectorValueMid_eq_bellman S P k d hs']
+  exact le_trans
+    (sectorNodeLegValue_mono_stock S P k d hs hs' hi hle)
+    (sectorNodeLegValue_le_bellman S P k d hs' hi)
+
+theorem sectorValueMid_concave
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) :
+    ConcaveOn ℝ (sectorStockOrthant G)
+      (sectorValueMid S P k d) := by
+  refine ⟨sectorStockOrthant_convex,
+    fun s hs s' hs' a b ha hb hab => ?_⟩
+  obtain ⟨i, hi, hleg, _c⟩ :=
+    sectorValueMid_attained_leg S P k d hs
+  obtain ⟨i', hi', hleg', _c'⟩ :=
+    sectorValueMid_attained_leg S P k d hs'
+  have hmixs : a • s + b • s' ∈ sectorStockOrthant G :=
+    sectorStockOrthant_convex hs hs' ha hb hab
+  have hmixi : a • i + b • i' ∈ sectorInvBox S k :=
+    sectorInvBox_convex S k hi hi' ha hb hab
+  have hleg_mix : a * sectorNodeLegValue S P k d s i
+        + b * sectorNodeLegValue S P k d s' i'
+      ≤ sectorNodeLegValue S P k d (a • s + b • s')
+          (a • i + b • i') := by
+    unfold sectorNodeLegValue
+    have hmid := (sectorOutputValue_concave S k
+      (fun g => (P.piMid_pos d g).le)).2 hs hs' ha hb hab
+    simp only [smul_eq_mul] at hmid
+    have hleaf : ∀ e,
+        a * sectorValueLeaf S P k d e (S.Δ k s + i)
+          + b * sectorValueLeaf S P k d e (S.Δ k s' + i')
+        ≤ sectorValueLeaf S P k d e
+            (S.Δ k (a • s + b • s') + (a • i + b • i')) := by
+      intro e
+      have harg : S.Δ k s + i ∈ sectorStockOrthant G :=
+        fun g => add_nonneg (S.Δ_nonneg k s hs g) (hi.1 g)
+      have harg' : S.Δ k s' + i' ∈ sectorStockOrthant G :=
+        fun g => add_nonneg (S.Δ_nonneg k s' hs' g)
+          (hi'.1 g)
+      have hmixarg : a • (S.Δ k s + i)
+            + b • (S.Δ k s' + i')
+          ∈ sectorStockOrthant G :=
+        sectorStockOrthant_convex harg harg' ha hb hab
+      have htarget : S.Δ k (a • s + b • s')
+            + (a • i + b • i')
+          ∈ sectorStockOrthant G :=
+        fun g => add_nonneg
+          (S.Δ_nonneg k _ hmixs g) (hmixi.1 g)
+      have hle : ∀ g, (a • (S.Δ k s + i)
+            + b • (S.Δ k s' + i')) g
+          ≤ (S.Δ k (a • s + b • s')
+            + (a • i + b • i')) g := by
+        intro g
+        simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+        have hΔ := S.Δ_concave k s s' a b ha hb hab g
+        linarith
+      have hconc := (sectorValueLeaf_concave S P k d e).2
+        harg harg' ha hb hab
+      simp only [smul_eq_mul] at hconc
+      exact le_trans hconc
+        (sectorValueLeaf_mono S P k d e hmixarg htarget
+          hle)
+    have hsum : a * (∑ e, sectorValueLeaf S P k d e
+            (S.Δ k s + i))
+          + b * (∑ e, sectorValueLeaf S P k d e
+            (S.Δ k s' + i'))
+        ≤ ∑ e, sectorValueLeaf S P k d e
+            (S.Δ k (a • s + b • s') + (a • i + b • i')) := by
+      rw [Finset.mul_sum, Finset.mul_sum,
+        ← Finset.sum_add_distrib]
+      exact Finset.sum_le_sum fun e _ => hleaf e
+    have hcost : (∑ g, P.piMid d g * (a • i + b • i') g)
+        = a * (∑ g, P.piMid d g * i g)
+          + b * (∑ g, P.piMid d g * i' g) := by
+      rw [Finset.mul_sum, Finset.mul_sum,
+        ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun g _ => ?_
+      simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      ring
+    rw [hcost]
+    linarith
+  have hle := le_trans hleg_mix
+    (sectorNodeLegValue_le_bellman S P k d hmixs hmixi)
+  rw [← sectorValueMid_eq_bellman S P k d hmixs,
+    ← hleg, ← hleg'] at hle
+  simpa [smul_eq_mul] using hle
+
+/-- Continuity of the node value on the orthant: on the
+orthant it is the supremum over the compact investment
+box of a jointly continuous extended leg function, by the
+Bellman decomposition and the compact supremum continuity
+lemma. The extension clamps stock at zero and agrees with
+the leg on the orthant and the box. -/
+theorem sectorValueMid_continuousOn
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) :
+    ContinuousOn (sectorValueMid S P k d)
+      (sectorStockOrthant G) := by
+  set F : (G -> ℝ) -> (G -> ℝ) -> ℝ := fun s i =>
+    sectorOutputValue S k (P.piMid d)
+        (fun g => max (s g) 0)
+      + (∑ e, sectorValueLeaf S P k d e
+          (fun g => max
+            ((S.Δ k (fun g' => max (s g') 0) + i) g) 0))
+      - ∑ g, P.piMid d g * i g with hFdef
+  have hmaxcont : Continuous fun s : G -> ℝ =>
+      fun g => max (s g) 0 :=
+    continuous_pi fun g =>
+      (continuous_apply g).max continuous_const
+  have hFcont : Continuous fun p : (G -> ℝ) × (G -> ℝ) =>
+      F p.1 p.2 := by
+    refine Continuous.sub (Continuous.add ?_ ?_) ?_
+    · exact (continuousOn_orthant_comp_max
+        (sectorOutputValue_continuousOn S k
+          (fun g => (P.piMid_pos d g).le))).comp
+        continuous_fst
+    · refine continuous_finsetSum _ fun e _ => ?_
+      have hleafext : Continuous
+          fun t : G -> ℝ => sectorValueLeaf S P k d e
+            (fun g => max (t g) 0) :=
+        continuousOn_orthant_comp_max
+          (sectorValueLeaf_continuousOn S P k d e)
+      refine hleafext.comp ?_
+      exact ((S.Δ_cont k).comp
+        (hmaxcont.comp continuous_fst)).add continuous_snd
+    · exact (continuous_finsetSum _ fun g _ =>
+        continuous_const.mul (continuous_apply g)).comp
+        continuous_snd
+  have hsupcont : Continuous
+      fun s => sSup (F s '' sectorInvBox S k) :=
+    (sectorInvBox_compact S k).continuous_sSup hFcont
+  refine ContinuousOn.congr hsupcont.continuousOn ?_
+  intro s hs
+  rw [sectorValueMid_eq_bellman S P k d hs]
+  unfold sectorMidBellmanValue
+  congr 1
+  refine Set.image_congr fun i hi => ?_
+  unfold sectorNodeLegValue
+  have h1 : (fun g => max (s g) 0) = s :=
+    max_stock_eq_of_mem hs
+  have harg : S.Δ k s + i ∈ sectorStockOrthant G :=
+    fun g => add_nonneg (S.Δ_nonneg k s hs g) (hi.1 g)
+  have h2 : (fun g => max ((S.Δ k s + i) g) 0)
+      = S.Δ k s + i := max_stock_eq_of_mem harg
+  simp only [hFdef]
+  rw [h1, h2]
+
+theorem sectorValueMid_locallyLipschitzOn_interior
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) :
+    LocallyLipschitzOn
+      (interior (sectorStockOrthant G))
+      (sectorValueMid S P k d) :=
+  (sectorValueMid_concave S P k d).locallyLipschitzOn_interior
+
+theorem sum_mul_pi_single (q : G -> ℝ) (g : G) (δ : ℝ) :
+    (∑ g', q g' * Pi.single g δ g') = q g * δ := by
+  refine Finset.sum_eq_single g (fun g' _ hg' => ?_)
+    (fun h => absurd (Finset.mem_univ g) h)
+  rw [Pi.single_eq_of_ne (Ne.symm hg'), mul_zero]
+
+/-- Euler quotient bounds at a Bellman attainer: the
+forward leaf value gain quotient from raising the shared
+investment in one good is at most the mid price, and the
+price is at most the backward quotient, whenever the
+perturbed investment stays in the cap box. No equality,
+differentiability or supergradient is claimed. -/
+theorem sectorNodeLeg_euler_quotients
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) {s : G -> ℝ}
+    (hs : s ∈ sectorStockOrthant G) :
+    ∃ i ∈ sectorInvBox S k,
+      sectorNodeLegValue S P k d s i
+        = sectorValueMid S P k d s ∧
+      (∀ (g : G) (δ : ℝ), 0 < δ ->
+        i g + δ ≤ S.cap k g ->
+        ((∑ e, sectorValueLeaf S P k d e
+              (S.Δ k s + (i + Pi.single g δ)))
+          - ∑ e, sectorValueLeaf S P k d e
+              (S.Δ k s + i)) / δ
+          ≤ P.piMid d g) ∧
+      ∀ (g : G) (δ : ℝ), 0 < δ -> δ ≤ i g ->
+        P.piMid d g
+          ≤ ((∑ e, sectorValueLeaf S P k d e
+                (S.Δ k s + i))
+            - ∑ e, sectorValueLeaf S P k d e
+                (S.Δ k s + (i - Pi.single g δ))) / δ := by
+  obtain ⟨i, hi, hleg, _cont⟩ :=
+    sectorValueMid_attained_leg S P k d hs
+  refine ⟨i, hi, hleg, fun g δ hδ hcap => ?_,
+    fun g δ hδ hle => ?_⟩
+  · have hpert : i + Pi.single g δ ∈ sectorInvBox S k := by
+      refine ⟨fun g' => ?_, fun g' => ?_⟩
+      · simp only [Pi.add_apply]
+        by_cases hg' : g' = g
+        · subst hg'
+          rw [Pi.single_eq_same]
+          linarith [hi.1 g, hδ.le]
+        · rw [Pi.single_eq_of_ne hg', add_zero]
+          exact hi.1 g'
+      · simp only [Pi.add_apply]
+        by_cases hg' : g' = g
+        · subst hg'
+          rw [Pi.single_eq_same]
+          exact hcap
+        · rw [Pi.single_eq_of_ne hg', add_zero]
+          exact hi.2 g'
+    have hopt : sectorNodeLegValue S P k d s
+          (i + Pi.single g δ)
+        ≤ sectorNodeLegValue S P k d s i := by
+      rw [hleg, sectorValueMid_eq_bellman S P k d hs]
+      exact sectorNodeLegValue_le_bellman S P k d hs hpert
+    unfold sectorNodeLegValue at hopt
+    have hcost : (∑ g', P.piMid d g'
+          * (i + Pi.single g δ) g')
+        = (∑ g', P.piMid d g' * i g')
+          + P.piMid d g * δ := by
+      have h1 : (∑ g', P.piMid d g'
+            * (i + Pi.single g δ) g')
+          = ∑ g', (P.piMid d g' * i g'
+            + P.piMid d g' * Pi.single g δ g') :=
+        Finset.sum_congr rfl fun g' _ => by
+          simp only [Pi.add_apply]
+          ring
+      rw [h1, Finset.sum_add_distrib, sum_mul_pi_single]
+    rw [hcost] at hopt
+    refine (div_le_iff₀ hδ).mpr ?_
+    linarith
+  · have hpert : i - Pi.single g δ ∈ sectorInvBox S k := by
+      refine ⟨fun g' => ?_, fun g' => ?_⟩
+      · simp only [Pi.sub_apply]
+        by_cases hg' : g' = g
+        · subst hg'
+          rw [Pi.single_eq_same]
+          linarith
+        · rw [Pi.single_eq_of_ne hg', sub_zero]
+          exact hi.1 g'
+      · simp only [Pi.sub_apply]
+        by_cases hg' : g' = g
+        · subst hg'
+          rw [Pi.single_eq_same]
+          have h1 := hi.2 g
+          linarith [hδ.le]
+        · rw [Pi.single_eq_of_ne hg', sub_zero]
+          exact hi.2 g'
+    have hopt : sectorNodeLegValue S P k d s
+          (i - Pi.single g δ)
+        ≤ sectorNodeLegValue S P k d s i := by
+      rw [hleg, sectorValueMid_eq_bellman S P k d hs]
+      exact sectorNodeLegValue_le_bellman S P k d hs hpert
+    unfold sectorNodeLegValue at hopt
+    have hcost : (∑ g', P.piMid d g'
+          * (i - Pi.single g δ) g')
+        = (∑ g', P.piMid d g' * i g')
+          - P.piMid d g * δ := by
+      have h1 : (∑ g', P.piMid d g'
+            * (i - Pi.single g δ) g')
+          = ∑ g', (P.piMid d g' * i g'
+            - P.piMid d g' * Pi.single g δ g') :=
+        Finset.sum_congr rfl fun g' _ => by
+          simp only [Pi.sub_apply]
+          ring
+      rw [h1, Finset.sum_sub_distrib, sum_mul_pi_single]
+    rw [hcost] at hopt
+    refine (le_div_iff₀ hδ).mpr ?_
+    linarith
+
+theorem sectorValueMid_le_nodeBound
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) {s : G -> ℝ}
+    (hs : s ∈ sectorStockOrthant G) :
+    sectorValueMid S P k d s
+      ≤ sectorNodeOutputBound S P k d := by
+  obtain ⟨i, hi, hleg, _cont⟩ :=
+    sectorValueMid_attained_leg S P k d hs
+  rw [← hleg]
+  exact sectorNodeLegValue_le_bound S P k d hs hi
+
+/-- Feasible root choice at a general initial stock: a
+node contingent intermediate stock profile and one shared
+root investment financing every branch, both nonnegative,
+stock recursion at the root leg from the given initial
+stock and the investment cap. -/
+def sectorRootFeasibleAt (S : SectorTech K D L G) (k : K)
+    (s0 : G -> ℝ) (s : D -> G -> ℝ) (invRoot : G -> ℝ) :
+    Prop :=
+  (∀ d g, 0 ≤ s d g) ∧ (∀ g, 0 ≤ invRoot g) ∧
+  (∀ d g, s d g ≤ S.Δ k s0 g + invRoot g) ∧
+  ∀ g, invRoot g ≤ S.cap k g
+
+/-- Feasible root choices at a general initial stock, as
+pairs. -/
+def sectorRootSetAt (S : SectorTech K D L G) (k : K)
+    (s0 : G -> ℝ) : Set ((D -> G -> ℝ) × (G -> ℝ)) :=
+  {p | sectorRootFeasibleAt S k s0 p.1 p.2}
+
+/-- Root value function of the initial stock: supremum of
+root value over feasible root choices at that stock, in
+root spot units. -/
+def sectorValueRootAt (S : SectorTech K D L G)
+    (P : SeqPrices D L G K) (k : K) (s0 : G -> ℝ) : ℝ :=
+  sSup ((fun p => sectorRootValue S P k p.1 p.2)
+    '' sectorRootSetAt S k s0)
+
+/-- Root leg value at shared root investment: bond price
+weighted node values at branch stock exactly `Δ s0 + inv`
+at every branch, less root investment value. The shared
+investment is charged once while every branch receives
+the full bound, with no conservation across branches. -/
+def sectorRootLegValue (S : SectorTech K D L G)
+    (P : SeqPrices D L G K) (k : K) (s0 inv : G -> ℝ) :
+    ℝ :=
+  (∑ d, P.rho d * sectorValueMid S P k d (S.Δ k s0 + inv))
+    - ∑ g, P.piRoot g * inv g
+
+theorem sectorValueRootAt_stockRoot
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) :
+    sectorValueRootAt S P k (S.stockRoot k)
+      = sectorValueRoot S P k := rfl
+
+theorem sectorRootLegValue_le_bound
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {s0 inv : G -> ℝ}
+    (hs0 : s0 ∈ sectorStockOrthant G)
+    (hinv : inv ∈ sectorInvBox S k) :
+    sectorRootLegValue S P k s0 inv
+      ≤ ∑ d, P.rho d * sectorNodeOutputBound S P k d := by
+  have harg : S.Δ k s0 + inv ∈ sectorStockOrthant G :=
+    fun g => add_nonneg (S.Δ_nonneg k s0 hs0 g) (hinv.1 g)
+  have hsum : (∑ d, P.rho d
+        * sectorValueMid S P k d (S.Δ k s0 + inv))
+      ≤ ∑ d, P.rho d * sectorNodeOutputBound S P k d :=
+    Finset.sum_le_sum fun d _ =>
+      mul_le_mul_of_nonneg_left
+        (sectorValueMid_le_nodeBound S P k d harg)
+        (P.rho_pos d).le
+  have hcost : 0 ≤ ∑ g, P.piRoot g * inv g :=
+    Finset.sum_nonneg fun g _ =>
+      mul_nonneg (P.piRoot_pos g).le (hinv.1 g)
+  unfold sectorRootLegValue
+  linarith
+
+theorem sectorRootValue_le_bound_at
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {s0 : G -> ℝ} {s : D -> G -> ℝ}
+    {inv : G -> ℝ}
+    (hfeas : sectorRootFeasibleAt S k s0 s inv) :
+    sectorRootValue S P k s inv
+      ≤ ∑ d, P.rho d * sectorNodeOutputBound S P k d := by
+  have hsum : (∑ d, P.rho d * sectorValueMid S P k d (s d))
+      ≤ ∑ d, P.rho d * sectorNodeOutputBound S P k d :=
+    Finset.sum_le_sum fun d _ =>
+      mul_le_mul_of_nonneg_left
+        (sectorValueMid_le_nodeBound S P k d (hfeas.1 d))
+        (P.rho_pos d).le
+  have hcost : 0 ≤ ∑ g, P.piRoot g * inv g :=
+    Finset.sum_nonneg fun g _ =>
+      mul_nonneg (P.piRoot_pos g).le (hfeas.2.1 g)
+  unfold sectorRootValue
+  linarith
+
+theorem sectorRootLegValue_continuousOn_inv
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {s0 : G -> ℝ}
+    (hs0 : s0 ∈ sectorStockOrthant G) :
+    ContinuousOn (sectorRootLegValue S P k s0)
+      (sectorInvBox S k) := by
+  unfold sectorRootLegValue
+  refine ContinuousOn.sub ?_ ?_
+  · refine continuousOn_finsetSum _ fun d _ => ?_
+    refine ContinuousOn.mul continuousOn_const ?_
+    refine ContinuousOn.comp
+      (sectorValueMid_continuousOn S P k d) ?_ ?_
+    · exact Continuous.continuousOn
+        (continuous_const.add continuous_id)
+    · intro inv hinv g
+      simp only [Pi.add_apply]
+      exact add_nonneg (S.Δ_nonneg k s0 hs0 g) (hinv.1 g)
+  · exact Continuous.continuousOn
+      (continuous_finsetSum _ fun g _ =>
+        continuous_const.mul (continuous_apply g))
+
+/-- The root leg supremum over the shared investment is
+attained in the cap box, and the attainer maximises the
+leg over the box. -/
+theorem sectorRootLeg_attained
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {s0 : G -> ℝ}
+    (hs0 : s0 ∈ sectorStockOrthant G) :
+    ∃ inv ∈ sectorInvBox S k,
+      sectorRootLegValue S P k s0 inv
+        = sSup (sectorRootLegValue S P k s0
+            '' sectorInvBox S k) ∧
+      ∀ inv' ∈ sectorInvBox S k,
+        sectorRootLegValue S P k s0 inv'
+          ≤ sectorRootLegValue S P k s0 inv := by
+  obtain ⟨inv, hinv, hmax⟩ :=
+    (sectorInvBox_compact S k).exists_isMaxOn
+      (sectorInvBox_nonempty S k)
+      (sectorRootLegValue_continuousOn_inv S P k hs0)
+  refine ⟨inv, hinv, le_antisymm ?_ ?_, hmax⟩
+  · refine le_csSup
+      ⟨∑ d, P.rho d * sectorNodeOutputBound S P k d, ?_⟩
+      ⟨inv, hinv, rfl⟩
+    rintro _y ⟨inv', hinv', rfl⟩
+    exact sectorRootLegValue_le_bound S P k hs0 hinv'
+  · refine csSup_le
+      ((sectorInvBox_nonempty S k).image _) ?_
+    rintro _y ⟨inv', hinv', rfl⟩
+    exact hmax hinv'
+
+theorem sectorRootLegValue_le_sSup
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {s0 inv : G -> ℝ}
+    (hs0 : s0 ∈ sectorStockOrthant G)
+    (hinv : inv ∈ sectorInvBox S k) :
+    sectorRootLegValue S P k s0 inv
+      ≤ sSup (sectorRootLegValue S P k s0
+          '' sectorInvBox S k) :=
+  le_csSup
+    ⟨∑ d, P.rho d * sectorNodeOutputBound S P k d,
+      fun _y hy => by
+        obtain ⟨inv', hinv', rfl⟩ := hy
+        exact sectorRootLegValue_le_bound S P k hs0 hinv'⟩
+    ⟨inv, hinv, rfl⟩
+
+/-- Root Bellman decomposition: the root value at
+nonnegative initial stock equals the supremum over the
+shared root investment of the root leg value. A feasible
+profile is worth at most the leg at its investment, by
+monotonicity of the node value in branch stock, and the
+bound profile attains the leg. -/
+theorem sectorValueRootAt_eq_leg
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {s0 : G -> ℝ}
+    (hs0 : s0 ∈ sectorStockOrthant G) :
+    sectorValueRootAt S P k s0
+      = sSup (sectorRootLegValue S P k s0
+          '' sectorInvBox S k) := by
+  refine le_antisymm ?_ ?_
+  · have hne : (sectorRootSetAt S k s0).Nonempty := by
+      refine ⟨((fun _ _ => 0), (fun _ => 0)),
+        fun d g => le_refl 0, fun g => le_refl 0,
+        fun d g => ?_, fun g => S.cap_nonneg k g⟩
+      have h := S.Δ_nonneg k s0 hs0 g
+      show (0 : ℝ) ≤ S.Δ k s0 g + 0
+      linarith
+    refine csSup_le (hne.image _) ?_
+    rintro _y ⟨⟨s, inv⟩, hfeas, rfl⟩
+    obtain ⟨hs, hinv, hrec, hcap⟩ := hfeas
+    have harg : S.Δ k s0 + inv ∈ sectorStockOrthant G :=
+      fun g => add_nonneg (S.Δ_nonneg k s0 hs0 g) (hinv g)
+    have hle : sectorRootValue S P k s inv
+        ≤ sectorRootLegValue S P k s0 inv := by
+      unfold sectorRootValue sectorRootLegValue
+      have hsum : (∑ d, P.rho d
+            * sectorValueMid S P k d (s d))
+          ≤ ∑ d, P.rho d
+            * sectorValueMid S P k d (S.Δ k s0 + inv) :=
+        Finset.sum_le_sum fun d _ =>
+          mul_le_mul_of_nonneg_left
+            (sectorValueMid_mono S P k d (hs d) harg
+              (fun g => hrec d g))
+            (P.rho_pos d).le
+      linarith
+    exact le_trans hle
+      (sectorRootLegValue_le_sSup S P k hs0 ⟨hinv, hcap⟩)
+  · refine csSup_le
+      ((sectorInvBox_nonempty S k).image _) ?_
+    rintro _y ⟨inv, hinv, rfl⟩
+    have hfeas : sectorRootFeasibleAt S k s0
+        (fun _ => S.Δ k s0 + inv) inv :=
+      ⟨fun _d g => add_nonneg (S.Δ_nonneg k s0 hs0 g)
+          (hinv.1 g),
+        hinv.1, fun _d g => le_refl _, hinv.2⟩
+    have hvalue : sectorRootLegValue S P k s0 inv
+        = sectorRootValue S P k
+            (fun _ => S.Δ k s0 + inv) inv := rfl
+    rw [hvalue]
+    refine le_csSup
+      ⟨∑ d, P.rho d * sectorNodeOutputBound S P k d,
+        fun _y hy => by
+          obtain ⟨⟨s, inv'⟩, hfeas', rfl⟩ := hy
+          exact sectorRootValue_le_bound_at S P k hfeas'⟩
+      ⟨((fun _ => S.Δ k s0 + inv), inv), hfeas, rfl⟩
+
+/-- Root attainment with optimal profile collapse: some
+feasible profile and shared investment attain the root
+value at the given initial stock, and every branch stock
+equals the bound `Δ s0 + inv`. One investment charge
+finances the full bound at every branch. -/
+theorem sectorValueRootAt_attained
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {s0 : G -> ℝ}
+    (hs0 : s0 ∈ sectorStockOrthant G) :
+    ∃ (s : D -> G -> ℝ) (inv : G -> ℝ),
+      sectorRootFeasibleAt S k s0 s inv ∧
+      sectorRootValue S P k s inv
+        = sectorValueRootAt S P k s0 ∧
+      ∀ d g, s d g = S.Δ k s0 g + inv g := by
+  obtain ⟨inv, hinv, hleg, _hmax⟩ :=
+    sectorRootLeg_attained S P k hs0
+  refine ⟨fun _ => S.Δ k s0 + inv, inv,
+    ⟨fun _d g => add_nonneg (S.Δ_nonneg k s0 hs0 g)
+        (hinv.1 g),
+      hinv.1, fun _d g => le_refl _, hinv.2⟩, ?_,
+    fun _d g => rfl⟩
+  have hvalue : sectorRootValue S P k
+        (fun _ => S.Δ k s0 + inv) inv
+      = sectorRootLegValue S P k s0 inv := rfl
+  rw [hvalue, hleg, sectorValueRootAt_eq_leg S P k hs0]
+
+theorem sectorValueRootAt_nonneg
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {s0 : G -> ℝ}
+    (hs0 : s0 ∈ sectorStockOrthant G) :
+    0 ≤ sectorValueRootAt S P k s0 := by
+  have h0 : (0 : G -> ℝ) ∈ sectorInvBox S k :=
+    ⟨fun g => by simp, fun g => by
+      simp only [Pi.zero_apply]
+      exact S.cap_nonneg k g⟩
+  have hleg0 : 0 ≤ sectorRootLegValue S P k s0 0 := by
+    unfold sectorRootLegValue
+    have harg : S.Δ k s0 + 0 ∈ sectorStockOrthant G :=
+      fun g => by
+        simp only [Pi.add_apply, Pi.zero_apply, add_zero]
+        exact S.Δ_nonneg k s0 hs0 g
+    have hsum : 0 ≤ ∑ d, P.rho d
+          * sectorValueMid S P k d (S.Δ k s0 + 0) :=
+      Finset.sum_nonneg fun d _ =>
+        mul_nonneg (P.rho_pos d).le
+          (sectorValueMid_nonneg S P k d harg)
+    simp only [Pi.zero_apply, mul_zero, Finset.sum_const_zero,
+      sub_zero]
+    exact hsum
+  rw [sectorValueRootAt_eq_leg S P k hs0]
+  exact le_trans hleg0
+    (sectorRootLegValue_le_sSup S P k hs0 h0)
+
+theorem sectorRootLegValue_mono_stock
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {s0 s0' inv : G -> ℝ}
+    (hs0 : s0 ∈ sectorStockOrthant G)
+    (hs0' : s0' ∈ sectorStockOrthant G)
+    (hinv : inv ∈ sectorInvBox S k)
+    (hle : ∀ g, s0 g ≤ s0' g) :
+    sectorRootLegValue S P k s0 inv
+      ≤ sectorRootLegValue S P k s0' inv := by
+  unfold sectorRootLegValue
+  have hsum : (∑ d, P.rho d
+        * sectorValueMid S P k d (S.Δ k s0 + inv))
+      ≤ ∑ d, P.rho d
+        * sectorValueMid S P k d (S.Δ k s0' + inv) := by
+    refine Finset.sum_le_sum fun d _ => ?_
+    refine mul_le_mul_of_nonneg_left ?_ (P.rho_pos d).le
+    refine sectorValueMid_mono S P k d
+      (fun g => add_nonneg (S.Δ_nonneg k s0 hs0 g)
+        (hinv.1 g))
+      (fun g => add_nonneg (S.Δ_nonneg k s0' hs0' g)
+        (hinv.1 g)) (fun g => ?_)
+    simp only [Pi.add_apply]
+    have hΔ := S.Δ_mono k s0 s0' hle g
+    linarith
+  linarith
+
+theorem sectorValueRootAt_mono
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) :
+    MonotoneOn (sectorValueRootAt S P k)
+      (sectorStockOrthant G) := by
+  intro s0 hs0 s0' hs0' hle
+  obtain ⟨inv, hinv, hleg, _hmax⟩ :=
+    sectorRootLeg_attained S P k hs0
+  rw [sectorValueRootAt_eq_leg S P k hs0,
+    sectorValueRootAt_eq_leg S P k hs0', ← hleg]
+  exact le_trans
+    (sectorRootLegValue_mono_stock S P k hs0 hs0' hinv hle)
+    (sectorRootLegValue_le_sSup S P k hs0' hinv)
+
+theorem sectorValueRootAt_concave
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) :
+    ConcaveOn ℝ (sectorStockOrthant G)
+      (sectorValueRootAt S P k) := by
+  refine ⟨sectorStockOrthant_convex,
+    fun s0 hs0 s0' hs0' a b ha hb hab => ?_⟩
+  obtain ⟨inv, hinv, hleg, _hmax⟩ :=
+    sectorRootLeg_attained S P k hs0
+  obtain ⟨inv', hinv', hleg', _hmax'⟩ :=
+    sectorRootLeg_attained S P k hs0'
+  have hmixs : a • s0 + b • s0' ∈ sectorStockOrthant G :=
+    sectorStockOrthant_convex hs0 hs0' ha hb hab
+  have hmixi : a • inv + b • inv' ∈ sectorInvBox S k :=
+    sectorInvBox_convex S k hinv hinv' ha hb hab
+  have hleg_mix : a * sectorRootLegValue S P k s0 inv
+        + b * sectorRootLegValue S P k s0' inv'
+      ≤ sectorRootLegValue S P k (a • s0 + b • s0')
+          (a • inv + b • inv') := by
+    unfold sectorRootLegValue
+    have hterm : ∀ d,
+        a * (P.rho d
+            * sectorValueMid S P k d (S.Δ k s0 + inv))
+          + b * (P.rho d
+            * sectorValueMid S P k d (S.Δ k s0' + inv'))
+        ≤ P.rho d * sectorValueMid S P k d
+            (S.Δ k (a • s0 + b • s0')
+              + (a • inv + b • inv')) := by
+      intro d
+      have harg : S.Δ k s0 + inv ∈ sectorStockOrthant G :=
+        fun g => add_nonneg (S.Δ_nonneg k s0 hs0 g)
+          (hinv.1 g)
+      have harg' : S.Δ k s0' + inv'
+          ∈ sectorStockOrthant G :=
+        fun g => add_nonneg (S.Δ_nonneg k s0' hs0' g)
+          (hinv'.1 g)
+      have hmixarg : a • (S.Δ k s0 + inv)
+            + b • (S.Δ k s0' + inv')
+          ∈ sectorStockOrthant G :=
+        sectorStockOrthant_convex harg harg' ha hb hab
+      have htarget : S.Δ k (a • s0 + b • s0')
+            + (a • inv + b • inv')
+          ∈ sectorStockOrthant G :=
+        fun g => add_nonneg (S.Δ_nonneg k _ hmixs g)
+          (hmixi.1 g)
+      have hle : ∀ g, (a • (S.Δ k s0 + inv)
+            + b • (S.Δ k s0' + inv')) g
+          ≤ (S.Δ k (a • s0 + b • s0')
+            + (a • inv + b • inv')) g := by
+        intro g
+        simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+        have hΔ := S.Δ_concave k s0 s0' a b ha hb hab g
+        linarith
+      have hconc := (sectorValueMid_concave S P k d).2
+        harg harg' ha hb hab
+      simp only [smul_eq_mul] at hconc
+      have hmid_le : a * sectorValueMid S P k d
+              (S.Δ k s0 + inv)
+            + b * sectorValueMid S P k d
+              (S.Δ k s0' + inv')
+          ≤ sectorValueMid S P k d
+              (S.Δ k (a • s0 + b • s0')
+                + (a • inv + b • inv')) :=
+        le_trans hconc
+          (sectorValueMid_mono S P k d hmixarg htarget hle)
+      have hrho := mul_le_mul_of_nonneg_left hmid_le
+        (P.rho_pos d).le
+      have heq : P.rho d * (a * sectorValueMid S P k d
+              (S.Δ k s0 + inv)
+            + b * sectorValueMid S P k d
+              (S.Δ k s0' + inv'))
+          = a * (P.rho d * sectorValueMid S P k d
+              (S.Δ k s0 + inv))
+            + b * (P.rho d * sectorValueMid S P k d
+              (S.Δ k s0' + inv')) := by ring
+      rw [heq] at hrho
+      exact hrho
+    have hsum : a * (∑ d, P.rho d
+            * sectorValueMid S P k d (S.Δ k s0 + inv))
+          + b * (∑ d, P.rho d
+            * sectorValueMid S P k d (S.Δ k s0' + inv'))
+        ≤ ∑ d, P.rho d * sectorValueMid S P k d
+            (S.Δ k (a • s0 + b • s0')
+              + (a • inv + b • inv')) := by
+      rw [Finset.mul_sum, Finset.mul_sum,
+        ← Finset.sum_add_distrib]
+      exact Finset.sum_le_sum fun d _ => hterm d
+    have hcost : (∑ g, P.piRoot g * (a • inv + b • inv') g)
+        = a * (∑ g, P.piRoot g * inv g)
+          + b * (∑ g, P.piRoot g * inv' g) := by
+      rw [Finset.mul_sum, Finset.mul_sum,
+        ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun g _ => ?_
+      simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      ring
+    rw [hcost]
+    linarith
+  have hle := le_trans hleg_mix
+    (sectorRootLegValue_le_sSup S P k hmixs hmixi)
+  rw [← sectorValueRootAt_eq_leg S P k hmixs,
+    sectorValueRootAt_eq_leg S P k hs0,
+    sectorValueRootAt_eq_leg S P k hs0',
+    ← hleg, ← hleg'] at hle
+  simpa [smul_eq_mul] using hle
+
+/-- Continuity of the root value in initial stock on the
+orthant, by the same compact supremum argument as the
+node value. -/
+theorem sectorValueRootAt_continuousOn
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) :
+    ContinuousOn (sectorValueRootAt S P k)
+      (sectorStockOrthant G) := by
+  set F : (G -> ℝ) -> (G -> ℝ) -> ℝ := fun s0 inv =>
+    (∑ d, P.rho d * sectorValueMid S P k d
+      (fun g => max ((S.Δ k (fun g' => max (s0 g') 0)
+        + inv) g) 0))
+    - ∑ g, P.piRoot g * inv g with hFdef
+  have hmaxcont : Continuous fun s : G -> ℝ =>
+      fun g => max (s g) 0 :=
+    continuous_pi fun g =>
+      (continuous_apply g).max continuous_const
+  have hFcont : Continuous fun p : (G -> ℝ) × (G -> ℝ) =>
+      F p.1 p.2 := by
+    refine Continuous.sub ?_ ?_
+    · refine continuous_finsetSum _ fun d _ => ?_
+      refine Continuous.mul continuous_const ?_
+      have hmidext : Continuous
+          fun t : G -> ℝ => sectorValueMid S P k d
+            (fun g => max (t g) 0) :=
+        continuousOn_orthant_comp_max
+          (sectorValueMid_continuousOn S P k d)
+      refine hmidext.comp ?_
+      exact ((S.Δ_cont k).comp
+        (hmaxcont.comp continuous_fst)).add continuous_snd
+    · exact (continuous_finsetSum _ fun g _ =>
+        continuous_const.mul (continuous_apply g)).comp
+        continuous_snd
+  have hsupcont : Continuous
+      fun s0 => sSup (F s0 '' sectorInvBox S k) :=
+    (sectorInvBox_compact S k).continuous_sSup hFcont
+  refine ContinuousOn.congr hsupcont.continuousOn ?_
+  intro s0 hs0
+  rw [sectorValueRootAt_eq_leg S P k hs0]
+  congr 1
+  refine Set.image_congr fun inv hinv => ?_
+  unfold sectorRootLegValue
+  have h1 : (fun g => max (s0 g) 0) = s0 :=
+    max_stock_eq_of_mem hs0
+  have harg : S.Δ k s0 + inv ∈ sectorStockOrthant G :=
+    fun g => add_nonneg (S.Δ_nonneg k s0 hs0 g) (hinv.1 g)
+  have h2 : (fun g => max ((S.Δ k s0 + inv) g) 0)
+      = S.Δ k s0 + inv := max_stock_eq_of_mem harg
+  simp only [hFdef]
+  rw [h1, h2]
+
+theorem sectorValueRootAt_locallyLipschitzOn_interior
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) :
+    LocallyLipschitzOn
+      (interior (sectorStockOrthant G))
+      (sectorValueRootAt S P k) :=
+  (sectorValueRootAt_concave S P k).locallyLipschitzOn_interior
+
+/-- Euler quotient bounds at a root leg attainer, as at
+the node leg: forward gain quotient at most the root
+price, price at most the backward quotient, for feasible
+perturbations. -/
+theorem sectorRootLeg_euler_quotients
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {s0 : G -> ℝ}
+    (hs0 : s0 ∈ sectorStockOrthant G) :
+    ∃ inv ∈ sectorInvBox S k,
+      sectorRootLegValue S P k s0 inv
+        = sectorValueRootAt S P k s0 ∧
+      (∀ (g : G) (δ : ℝ), 0 < δ ->
+        inv g + δ ≤ S.cap k g ->
+        ((∑ d, P.rho d * sectorValueMid S P k d
+              (S.Δ k s0 + (inv + Pi.single g δ)))
+          - ∑ d, P.rho d * sectorValueMid S P k d
+              (S.Δ k s0 + inv)) / δ
+          ≤ P.piRoot g) ∧
+      ∀ (g : G) (δ : ℝ), 0 < δ -> δ ≤ inv g ->
+        P.piRoot g
+          ≤ ((∑ d, P.rho d * sectorValueMid S P k d
+                (S.Δ k s0 + inv))
+            - ∑ d, P.rho d * sectorValueMid S P k d
+                (S.Δ k s0 + (inv - Pi.single g δ))) / δ := by
+  obtain ⟨inv, hinv, hleg, hmax⟩ :=
+    sectorRootLeg_attained S P k hs0
+  have heq : sectorRootLegValue S P k s0 inv
+      = sectorValueRootAt S P k s0 := by
+    rw [hleg, sectorValueRootAt_eq_leg S P k hs0]
+  refine ⟨inv, hinv, heq, fun g δ hδ hcap => ?_,
+    fun g δ hδ hle => ?_⟩
+  · have hpert : inv + Pi.single g δ ∈ sectorInvBox S k := by
+      refine ⟨fun g' => ?_, fun g' => ?_⟩
+      · simp only [Pi.add_apply]
+        by_cases hg' : g' = g
+        · subst hg'
+          rw [Pi.single_eq_same]
+          linarith [hinv.1 g, hδ.le]
+        · rw [Pi.single_eq_of_ne hg', add_zero]
+          exact hinv.1 g'
+      · simp only [Pi.add_apply]
+        by_cases hg' : g' = g
+        · subst hg'
+          rw [Pi.single_eq_same]
+          exact hcap
+        · rw [Pi.single_eq_of_ne hg', add_zero]
+          exact hinv.2 g'
+    have hopt := hmax _ hpert
+    unfold sectorRootLegValue at hopt
+    have hcost : (∑ g', P.piRoot g'
+          * (inv + Pi.single g δ) g')
+        = (∑ g', P.piRoot g' * inv g')
+          + P.piRoot g * δ := by
+      have h1 : (∑ g', P.piRoot g'
+            * (inv + Pi.single g δ) g')
+          = ∑ g', (P.piRoot g' * inv g'
+            + P.piRoot g' * Pi.single g δ g') :=
+        Finset.sum_congr rfl fun g' _ => by
+          simp only [Pi.add_apply]
+          ring
+      rw [h1, Finset.sum_add_distrib, sum_mul_pi_single]
+    rw [hcost] at hopt
+    refine (div_le_iff₀ hδ).mpr ?_
+    linarith
+  · have hpert : inv - Pi.single g δ ∈ sectorInvBox S k := by
+      refine ⟨fun g' => ?_, fun g' => ?_⟩
+      · simp only [Pi.sub_apply]
+        by_cases hg' : g' = g
+        · subst hg'
+          rw [Pi.single_eq_same]
+          linarith
+        · rw [Pi.single_eq_of_ne hg', sub_zero]
+          exact hinv.1 g'
+      · simp only [Pi.sub_apply]
+        by_cases hg' : g' = g
+        · subst hg'
+          rw [Pi.single_eq_same]
+          have h1 := hinv.2 g
+          linarith [hδ.le]
+        · rw [Pi.single_eq_of_ne hg', sub_zero]
+          exact hinv.2 g'
+    have hopt := hmax _ hpert
+    unfold sectorRootLegValue at hopt
+    have hcost : (∑ g', P.piRoot g'
+          * (inv - Pi.single g δ) g')
+        = (∑ g', P.piRoot g' * inv g')
+          - P.piRoot g * δ := by
+      have h1 : (∑ g', P.piRoot g'
+            * (inv - Pi.single g δ) g')
+          = ∑ g', (P.piRoot g' * inv g'
+            - P.piRoot g' * Pi.single g δ g') :=
+        Finset.sum_congr rfl fun g' _ => by
+          simp only [Pi.sub_apply]
+          ring
+      rw [h1, Finset.sum_sub_distrib, sum_mul_pi_single]
+    rw [hcost] at hopt
+    refine (le_div_iff₀ hδ).mpr ?_
+    linarith
+
+/-- Two step expansion: the root value at nonnegative
+initial stock is attained by a shared root investment and
+per node shared mid investments, with the root charge
+once and each mid charge once inside its node leg,
+`rho` weighted. -/
+theorem sectorValueRootAt_two_step
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {s0 : G -> ℝ}
+    (hs0 : s0 ∈ sectorStockOrthant G) :
+    ∃ inv ∈ sectorInvBox S k,
+      ∃ i : D -> G -> ℝ, (∀ d, i d ∈ sectorInvBox S k) ∧
+        sectorValueRootAt S P k s0
+          = (∑ d, P.rho d
+              * sectorNodeLegValue S P k d
+                  (S.Δ k s0 + inv) (i d))
+            - ∑ g, P.piRoot g * inv g := by
+  obtain ⟨inv, hinv, hleg, _hmax⟩ :=
+    sectorRootLeg_attained S P k hs0
+  have harg : S.Δ k s0 + inv ∈ sectorStockOrthant G :=
+    fun g => add_nonneg (S.Δ_nonneg k s0 hs0 g) (hinv.1 g)
+  have hex : ∀ d, ∃ i ∈ sectorInvBox S k,
+      sectorNodeLegValue S P k d (S.Δ k s0 + inv) i
+        = sectorValueMid S P k d (S.Δ k s0 + inv) := by
+    intro d
+    obtain ⟨i, hi, hlegd, _cont⟩ :=
+      sectorValueMid_attained_leg S P k d harg
+    exact ⟨i, hi, hlegd⟩
+  choose i hi hlegi using hex
+  refine ⟨inv, hinv, i, hi, ?_⟩
+  rw [sectorValueRootAt_eq_leg S P k hs0, ← hleg]
+  unfold sectorRootLegValue
+  congr 1
+  exact Finset.sum_congr rfl fun d _ => by
+    rw [← hlegi d]
+
+/-- Tuple realisation at the primitive root stock only,
+since `treeTupleSet` hardcodes `stockRoot`: a capped
+feasible tuple with collapsed branch stocks, node optimal
+continuations and profit equal to the root value function
+of the initial stock. -/
+theorem sectorValueRootAt_stockRoot_tuple
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) :
+    ∃ (tuple : TreeTuple D L G) (inv : G -> ℝ),
+      tuple ∈ treeTupleSet S k ∧
+      tuple.2.2.1 = inv ∧
+      (∀ d g, tuple.1 d g = S.Δ k (S.stockRoot k) g + inv g) ∧
+      seqSectorProfit P tuple
+        = sectorValueRootAt S P k (S.stockRoot k) ∧
+      ∀ d, sectorNodeOptimal S P k d (tuple.1 d)
+        (sectorContOf tuple d) := by
+  obtain ⟨s, inv, hfeas, hvalue, hcollapse⟩ :=
+    sectorValueRootAt_attained S P k
+      (S.stockRoot_nonneg k)
+  obtain ⟨tuple, hmem, htuple1, htupleinv, hnode,
+    hprofit⟩ :=
+    exists_tuple_profit_eq_sectorRootValue S P k hfeas
+  refine ⟨tuple, inv, hmem, htupleinv, fun d g => ?_,
+    by rw [hprofit, hvalue], hnode⟩
+  rw [htuple1]
+  exact hcollapse d g
+
+/-- Regularity bundle at given prices: node, leaf and root
+value functions continuous, concave and monotone on the
+nonnegative orthant and locally Lipschitz on its interior,
+Bellman decomposition with Euler quotient bounds at
+attainers, root value at the primitive stock, attained
+collapsed root profile and two step expansion. -/
+def sectorValueRegularity (S : SectorTech K D L G)
+    (P : SeqPrices D L G K) (k : K) : Prop :=
+  (∀ d, ContinuousOn (sectorValueMid S P k d)
+        (sectorStockOrthant G)
+      ∧ ConcaveOn ℝ (sectorStockOrthant G)
+          (sectorValueMid S P k d)
+      ∧ MonotoneOn (sectorValueMid S P k d)
+          (sectorStockOrthant G)
+      ∧ LocallyLipschitzOn
+          (interior (sectorStockOrthant G))
+          (sectorValueMid S P k d)
+      ∧ ∀ s ∈ sectorStockOrthant G,
+          sectorValueMid S P k d s
+            = sectorMidBellmanValue S P k d s)
+  ∧ (∀ d e, ContinuousOn (sectorValueLeaf S P k d e)
+        (sectorStockOrthant G)
+      ∧ ConcaveOn ℝ (sectorStockOrthant G)
+          (sectorValueLeaf S P k d e)
+      ∧ MonotoneOn (sectorValueLeaf S P k d e)
+          (sectorStockOrthant G)
+      ∧ LocallyLipschitzOn
+          (interior (sectorStockOrthant G))
+          (sectorValueLeaf S P k d e))
+  ∧ ContinuousOn (sectorValueRootAt S P k)
+      (sectorStockOrthant G)
+  ∧ ConcaveOn ℝ (sectorStockOrthant G)
+      (sectorValueRootAt S P k)
+  ∧ MonotoneOn (sectorValueRootAt S P k)
+      (sectorStockOrthant G)
+  ∧ LocallyLipschitzOn
+      (interior (sectorStockOrthant G))
+      (sectorValueRootAt S P k)
+  ∧ sectorValueRootAt S P k (S.stockRoot k)
+      = sectorValueRoot S P k
+  ∧ ∀ s0 ∈ sectorStockOrthant G,
+      (∃ (s : D -> G -> ℝ) (inv : G -> ℝ),
+        sectorRootFeasibleAt S k s0 s inv ∧
+        sectorRootValue S P k s inv
+          = sectorValueRootAt S P k s0 ∧
+        ∀ d g, s d g = S.Δ k s0 g + inv g)
+      ∧ (∃ inv ∈ sectorInvBox S k,
+          ∃ i : D -> G -> ℝ,
+            (∀ d, i d ∈ sectorInvBox S k) ∧
+            sectorValueRootAt S P k s0
+              = (∑ d, P.rho d
+                  * sectorNodeLegValue S P k d
+                      (S.Δ k s0 + inv) (i d))
+                - ∑ g, P.piRoot g * inv g)
+
+theorem sectorValueRegularity_all
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) : sectorValueRegularity S P k :=
+  ⟨fun d => ⟨sectorValueMid_continuousOn S P k d,
+      sectorValueMid_concave S P k d,
+      sectorValueMid_mono S P k d,
+      sectorValueMid_locallyLipschitzOn_interior S P k d,
+      fun _s hs => sectorValueMid_eq_bellman S P k d hs⟩,
+    fun d e => ⟨sectorValueLeaf_continuousOn S P k d e,
+      sectorValueLeaf_concave S P k d e,
+      sectorValueLeaf_mono S P k d e,
+      sectorValueLeaf_locallyLipschitzOn_interior
+        S P k d e⟩,
+    sectorValueRootAt_continuousOn S P k,
+    sectorValueRootAt_concave S P k,
+    sectorValueRootAt_mono S P k,
+    sectorValueRootAt_locallyLipschitzOn_interior S P k,
+    sectorValueRootAt_stockRoot S P k,
+    fun _s0 hs0 =>
+      ⟨sectorValueRootAt_attained S P k hs0,
+        sectorValueRootAt_two_step S P k hs0⟩⟩
+
+/-- R18 headline, PROVED as stated under
+`jointLeafBoxLarge` and PARTIAL as dynamic programming
+and as a firm equilibrium. The R17 headline conjunctions
+are retained verbatim, composing
+`jointLeaf_value_recursion_conditional_exists` by name,
+and at every sector the regularity bundle holds at the
+returned equilibrium prices: node, leaf and root value
+functions continuous, concave and monotone on the
+nonnegative orthant, locally Lipschitz on its interior,
+Bellman decomposition, root value at the primitive stock,
+attained collapsed root profile and two step expansion.
+Regularity holds at any given prices; the equilibrium
+content is the retained R17 conjunctions. -/
+theorem jointLeaf_value_regularity_conditional_exists
+    [DecidableEq L]
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J) :
+    ∃ (P : SeqPrices D L G K)
+      (z : K -> TreeTuple D L G)
+      (plans : I -> SeqPlan D L G K),
+      seqEquilibrium J P z plans
+      ∧ sectorCashBudgets J P z plans
+      ∧ (∀ k d, sectorNodeOptimal J.S P k d ((z k).1 d)
+            (sectorContOf (z k) d))
+      ∧ (∀ k, (∀ g, (z k).2.2.1 g
+              = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+                  (fun _ => (z k).1) k g)
+            ∧ ∀ d g, (z k).2.2.2.1 d g
+                = reqMid J.S.Δ (fun _ => (z k).1)
+                    (fun _ => (z k).2.1) k d g)
+      ∧ ((∀ k, P.q0 k
+              = seqDivValueRoot P (sectorOutMid z) k)
+            ∧ (∀ d k, P.r1 d k
+                = seqDivValueMid P (sectorOutLeaf z) d k)
+            ∧ (∑ d, P.rho d) ≤ 1
+            -> ∃ firmPlans : I -> SeqPlan D L G K,
+                firmEquilibrium J P z
+                    (firmFullPayoutPolicy P z) firmPlans
+                  ∧ ∀ i, firmConsumption (firmPlans i)
+                      = planLeafWithDividends
+                          (sectorOutMid z) (sectorOutLeaf z)
+                          (seqBundle (plans i))))
+      ∧ (∀ k, seqSectorProfit P (z k)
+            = sectorRootValue J.S P k (z k).1 (z k).2.2.1
+          ∧ (∀ d, sectorNodeValue P d
+                (sectorContOf (z k) d)
+              = sectorValueMid J.S P k d ((z k).1 d))
+          ∧ (∀ (s : D -> G -> ℝ) (invRoot : G -> ℝ),
+              sectorRootFeasible J.S k s invRoot ->
+              sectorRootValue J.S P k s invRoot
+                ≤ sectorRootValue J.S P k (z k).1
+                    (z k).2.2.1)
+          ∧ seqSectorProfit P (z k)
+              = sectorValueRoot J.S P k
+          ∧ firmEquityValueAt P k
+              (firmFullPayoutPolicy P z)
+              = sectorValueRoot J.S P k)
+      ∧ ∀ k, sectorValueRegularity J.S P k := by
+  obtain ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
+    hrec⟩ :=
+    jointLeaf_value_recursion_conditional_exists J hM
+  exact ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
+    hrec, fun k => sectorValueRegularity_all J.S P k⟩
+
+/-- R18 witness, applying the headline by name to
+`jointLeafWitnessEconomy` and retaining every conjunction,
+including regularity at the returned prices. -/
+theorem jointLeaf_value_regularity_witness :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium jointLeafWitnessEconomy P z plans
+      ∧ sectorCashBudgets jointLeafWitnessEconomy P z plans
+      ∧ (∀ k d, sectorNodeOptimal
+            jointLeafWitnessEconomy.S P k d ((z k).1 d)
+            (sectorContOf (z k) d))
+      ∧ (∀ k, (∀ g, (z k).2.2.1 g
+              = reqRoot jointLeafWitnessEconomy.S.Δ
+                  (fun _ =>
+                    jointLeafWitnessEconomy.S.stockRoot k)
+                  (fun _ => (z k).1) k g)
+            ∧ ∀ d g, (z k).2.2.2.1 d g
+                = reqMid jointLeafWitnessEconomy.S.Δ
+                    (fun _ => (z k).1) (fun _ => (z k).2.1)
+                    k d g)
+      ∧ ((∀ k, P.q0 k
+              = seqDivValueRoot P (sectorOutMid z) k)
+            ∧ (∀ d k, P.r1 d k
+                = seqDivValueMid P (sectorOutLeaf z) d k)
+            ∧ (∑ d, P.rho d) ≤ 1
+            -> ∃ firmPlans :
+                Fin 2 -> SeqPlan Bool Bool Unit Unit,
+                firmEquilibrium jointLeafWitnessEconomy P z
+                    (firmFullPayoutPolicy P z) firmPlans
+                  ∧ ∀ i, firmConsumption (firmPlans i)
+                      = planLeafWithDividends
+                          (sectorOutMid z) (sectorOutLeaf z)
+                          (seqBundle (plans i))))
+      ∧ (∀ k, seqSectorProfit P (z k)
+            = sectorRootValue jointLeafWitnessEconomy.S P k
+                (z k).1 (z k).2.2.1
+          ∧ (∀ d, sectorNodeValue P d
+                (sectorContOf (z k) d)
+              = sectorValueMid jointLeafWitnessEconomy.S P k
+                  d ((z k).1 d))
+          ∧ (∀ (s : Bool -> Unit -> ℝ)
+                (invRoot : Unit -> ℝ),
+              sectorRootFeasible jointLeafWitnessEconomy.S
+                  k s invRoot ->
+              sectorRootValue jointLeafWitnessEconomy.S P k
+                  s invRoot
+                ≤ sectorRootValue
+                    jointLeafWitnessEconomy.S P k (z k).1
+                    (z k).2.2.1)
+          ∧ seqSectorProfit P (z k)
+              = sectorValueRoot jointLeafWitnessEconomy.S P k
+          ∧ firmEquityValueAt P k
+              (firmFullPayoutPolicy P z)
+              = sectorValueRoot jointLeafWitnessEconomy.S P k)
+      ∧ (∀ k, sectorValueRegularity
+            jointLeafWitnessEconomy.S P k)
+      ∧ jointLeafWitnessEconomy.M = 10
+      ∧ ∀ i k, leafWitnessEconomy.theta i k = 1 / 2 := by
+  obtain ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
+    hrec, hreg⟩ :=
+    jointLeaf_value_regularity_conditional_exists
+      jointLeafWitnessEconomy jointLeafWitness_boxLarge
+  exact ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
+    hrec, hreg, rfl, fun i k => rfl⟩
+
+/-- Numeric output value in the witness technology at unit
+prices: `min t 10` at nonnegative scalar stock. -/
+theorem sectorOutputValue_witness {t : ℝ} (ht : 0 ≤ t) :
+    sectorOutputValue sectorWitnessTech () (fun _ => 1)
+        (fun _ => t)
+      = min t 10 := by
+  obtain ⟨out, hout, hval⟩ :=
+    sectorOutputValue_attained sectorWitnessTech ()
+      (fun _ => 1) (t := fun _ => t) (fun _ => ht)
+  have hupper : sectorOutputValue sectorWitnessTech ()
+        (fun _ => 1) (fun _ => t)
+      ≤ min t 10 := by
+    rw [← hval]
+    have hsum : (∑ g : Unit, (fun _ => (1 : ℝ)) g * out g)
+        = out () := by simp
+    rw [hsum]
+    exact le_min (hout ()).2.1 (hout ()).2.2
+  have hlower : min t 10
+      ≤ sectorOutputValue sectorWitnessTech ()
+          (fun _ => 1) (fun _ => t) := by
+    have hmem : (fun _ => min t 10)
+        ∈ sectorWitnessTech.Φ () (fun _ => t) 0 :=
+      fun _ => ⟨le_min ht (by norm_num), min_le_left _ _,
+        min_le_right _ _⟩
+    have hle := sectorOutputValue_le_of_mem
+      sectorWitnessTech () (fun _ => zero_le_one) hmem
+    have hsum : (∑ g : Unit,
+          (fun _ => (1 : ℝ)) g * (fun _ => min t 10) g)
+        = min t 10 := by simp
+    rwa [hsum] at hle
+  exact le_antisymm hupper hlower
+
+theorem sectorValueLeaf_witness (d e : Bool) {t : ℝ}
+    (ht : 0 ≤ t) :
+    sectorValueLeaf sectorWitnessTech
+        sectorValueWitnessPrices () d e (fun _ => t)
+      = min t 10 :=
+  sectorOutputValue_witness ht
+
+/-- Witness node value at negative scalar stock is `0`,
+because the witness technology forces output at most the
+negative stock. This is a witness fact only; for a
+general technology the feasible set at negative stock
+need not be empty. -/
+theorem sectorValueMid_witness_neg (d : Bool) {x : ℝ}
+    (hx : x < 0) :
+    sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => x)
+      = 0 := by
+  have hempty : sectorNodeSet sectorWitnessTech ()
+        (fun _ => x) = ∅ := by
+    refine Set.eq_empty_iff_forall_notMem.mpr
+      fun cont hcont => ?_
+    obtain ⟨h1, h2, _h3⟩ := hcont.2.2.1 ()
+    linarith
+  unfold sectorValueMid
+  rw [hempty]
+  simp
+
+/-- Witness node value formula at nonnegative scalar
+stock: `2x + 1` on `[0, 10]`, `x + 11` on `[10, 18]`,
+`x / 2 + 20` on `[18, 20]` and `30` from `20` on, written
+in min form. Saturation comes from the output bound `10`
+and the cap `1`; the cap binds up to stock `18` and the
+optimal investment then falls to `0` at stock `20`. -/
+theorem sectorValueMid_witness_formula (d : Bool)
+    {x : ℝ} (hx : 0 ≤ x) :
+    sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => x)
+      = min x 10 + min (x + 1) (min (x / 2 + 10) 20) := by
+  have hleg : ∀ t : ℝ, 0 ≤ t -> t ≤ 1 ->
+      sectorNodeLegValue sectorWitnessTech
+          sectorValueWitnessPrices () d (fun _ => x)
+          (fun _ => t)
+        = min x 10 + (2 * min (x / 2 + t) 10 - t) := by
+    intro t _ht0 _ht1
+    unfold sectorNodeLegValue
+    have hmid : sectorOutputValue sectorWitnessTech ()
+          (sectorValueWitnessPrices.piMid d) (fun _ => x)
+        = min x 10 := sectorOutputValue_witness hx
+    have hleaf : ∀ e : Bool,
+        sectorValueLeaf sectorWitnessTech
+            sectorValueWitnessPrices () d e
+            (sectorWitnessTech.Δ () (fun _ => x)
+              + (fun _ => t))
+          = min (x / 2 + t) 10 := by
+      intro e
+      have harg : sectorWitnessTech.Δ () (fun _ => x)
+            + (fun _ => t)
+          = (fun _ => x / 2 + t) := by
+        funext g
+        simp [sectorWitnessTech]
+      rw [harg]
+      exact sectorValueLeaf_witness d e
+        (by linarith)
+    rw [hmid, Finset.sum_congr rfl
+      (fun e _ => hleaf e)]
+    simp [sectorValueWitnessPrices, Fintype.sum_bool]
+    ring
+  have hupper : ∀ t : ℝ, 0 ≤ t -> t ≤ 1 ->
+      sectorNodeLegValue sectorWitnessTech
+          sectorValueWitnessPrices () d (fun _ => x)
+          (fun _ => t)
+        ≤ min x 10 + min (x + 1) (min (x / 2 + 10) 20) := by
+    intro t ht0 ht1
+    rw [hleg t ht0 ht1]
+    have h1 : 2 * min (x / 2 + t) 10 - t ≤ x + 1 := by
+      have h2 : min (x / 2 + t) 10 ≤ x / 2 + t :=
+        min_le_left _ _
+      linarith
+    have h2 : 2 * min (x / 2 + t) 10 - t
+        ≤ x / 2 + 10 := by
+      by_cases hcase : x / 2 + t ≤ 10
+      · rw [min_eq_left hcase]
+        linarith
+      · push_neg at hcase
+        rw [min_eq_right hcase.le]
+        linarith
+    have h3 : 2 * min (x / 2 + t) 10 - t ≤ 20 := by
+      have h4 : min (x / 2 + t) 10 ≤ 10 :=
+        min_le_right _ _
+      linarith
+    have hmin : 2 * min (x / 2 + t) 10 - t
+        ≤ min (x + 1) (min (x / 2 + 10) 20) :=
+      le_min h1 (le_min h2 h3)
+    linarith
+  have hlower : min x 10
+        + min (x + 1) (min (x / 2 + 10) 20)
+      ≤ sectorValueMid sectorWitnessTech
+          sectorValueWitnessPrices () d (fun _ => x) := by
+    by_cases hx18 : x ≤ 18
+    · have hbox : (fun _ => (1 : ℝ))
+          ∈ sectorInvBox sectorWitnessTech () :=
+        ⟨fun _ => zero_le_one, fun _ => by
+          norm_num [sectorWitnessTech]⟩
+      have hle := sectorNodeLegValue_le_bellman
+        sectorWitnessTech sectorValueWitnessPrices () d
+        (s := fun _ => x) (fun _ => hx) hbox
+      rw [← sectorValueMid_eq_bellman sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => hx)] at hle
+      rw [hleg 1 zero_le_one le_rfl] at hle
+      have hmin1 : min (x / 2 + 1) 10 = x / 2 + 1 :=
+        min_eq_left (by linarith)
+      have hmin2 : min (x + 1) (min (x / 2 + 10) 20)
+          = x + 1 :=
+        min_eq_left (le_min (by linarith) (by linarith))
+      rw [hmin1, hmin2] at hle ⊢
+      linarith
+    · push_neg at hx18
+      by_cases hx20 : x ≤ 20
+      · set t : ℝ := 10 - x / 2 with htdef
+        have ht0 : 0 ≤ t := by linarith
+        have ht1 : t ≤ 1 := by linarith
+        have hbox : (fun _ => t)
+            ∈ sectorInvBox sectorWitnessTech () :=
+          ⟨fun _ => ht0, fun _ => by
+            norm_num [sectorWitnessTech]
+            exact ht1⟩
+        have hle := sectorNodeLegValue_le_bellman
+          sectorWitnessTech sectorValueWitnessPrices () d
+          (s := fun _ => x) (fun _ => hx) hbox
+        rw [← sectorValueMid_eq_bellman sectorWitnessTech
+          sectorValueWitnessPrices () d
+          (fun _ => hx)] at hle
+        rw [hleg t ht0 ht1] at hle
+        have hmin1 : min (x / 2 + t) 10 = 10 := by
+          rw [htdef]
+          norm_num
+        have hmin2 : min (x + 1) (min (x / 2 + 10) 20)
+            = x / 2 + 10 :=
+          le_antisymm
+            (le_min (by linarith) (by linarith))
+            (min_le_of_right_le (min_le_left _ _))
+        rw [hmin1, hmin2] at hle ⊢
+        linarith
+      · push_neg at hx20
+        have hbox : (fun _ => (0 : ℝ))
+            ∈ sectorInvBox sectorWitnessTech () :=
+          ⟨fun _ => le_rfl, fun _ => by
+            norm_num [sectorWitnessTech]⟩
+        have hle := sectorNodeLegValue_le_bellman
+          sectorWitnessTech sectorValueWitnessPrices () d
+          (s := fun _ => x) (fun _ => hx) hbox
+        rw [← sectorValueMid_eq_bellman sectorWitnessTech
+          sectorValueWitnessPrices () d
+          (fun _ => hx)] at hle
+        rw [hleg 0 le_rfl zero_le_one] at hle
+        have hmin1 : min (x / 2 + 0) 10 = 10 :=
+          min_eq_right (by linarith)
+        have hmin2 : min (x + 1) (min (x / 2 + 10) 20)
+            = 20 :=
+          le_antisymm
+            (le_min (by linarith) (by linarith))
+            (min_le_of_right_le (min_le_right _ _))
+        rw [hmin1, hmin2] at hle ⊢
+        linarith
+  refine le_antisymm ?_ hlower
+  obtain ⟨i, hi, hlegatt, _cont⟩ :=
+    sectorValueMid_attained_leg sectorWitnessTech
+      sectorValueWitnessPrices () d (fun _ => hx)
+  have hi0 : 0 ≤ i () := hi.1 ()
+  have hi1 : i () ≤ 1 := by
+    have h := hi.2 ()
+    norm_num [sectorWitnessTech] at h
+    exact h
+  have hieq : i = (fun _ => i ()) := funext fun _ => rfl
+  rw [← hlegatt, hieq]
+  exact hupper (i ()) hi0 hi1
+
+/-- Witness node values, including saturation flat at
+`30` from stock `20` on. -/
+theorem sectorValueMid_witness_values (d : Bool) :
+    sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => 0) = 1
+    ∧ sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => 1 / 4)
+      = 3 / 2
+    ∧ sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => 3 / 2)
+      = 4
+    ∧ sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => 3) = 7
+    ∧ sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => 5) = 11
+    ∧ sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => 9) = 19
+    ∧ sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => 10) = 21
+    ∧ sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => 11) = 22
+    ∧ sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => 18) = 29
+    ∧ sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => 19)
+      = 59 / 2
+    ∧ sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => 20) = 30
+    ∧ sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => 21)
+      = 30 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    · rw [sectorValueMid_witness_formula d (by norm_num)]
+      norm_num
+
+/-- Witness root values as a function of initial stock. -/
+theorem sectorValueRootAt_witness_values :
+    sectorValueRootAt sectorWitnessTech
+        sectorValueWitnessPrices () (fun _ => 0) = 5
+    ∧ sectorValueRootAt sectorWitnessTech
+        sectorValueWitnessPrices () (fun _ => 1) = 7
+    ∧ sectorValueRootAt sectorWitnessTech
+        sectorValueWitnessPrices () (fun _ => 2) = 9 := by
+  have hleg : ∀ (x t : ℝ), 0 ≤ x -> x ≤ 2 ->
+      0 ≤ t -> t ≤ 1 ->
+      sectorRootLegValue sectorWitnessTech
+          sectorValueWitnessPrices () (fun _ => x)
+          (fun _ => t)
+        = 2 * x + 3 * t + 2 := by
+    intro x t hx0 hx2 ht0 ht1
+    unfold sectorRootLegValue
+    have hmid : ∀ d : Bool,
+        sectorValueMid sectorWitnessTech
+            sectorValueWitnessPrices () d
+            (sectorWitnessTech.Δ () (fun _ => x)
+              + (fun _ => t))
+          = 2 * (x / 2 + t) + 1 := by
+      intro d
+      have harg : sectorWitnessTech.Δ () (fun _ => x)
+            + (fun _ => t)
+          = (fun _ => x / 2 + t) := by
+        funext g
+        simp [sectorWitnessTech]
+      rw [harg, sectorValueMid_witness_formula d
+        (by linarith)]
+      have hy : x / 2 + t ≤ 2 := by linarith
+      rw [min_eq_left (by linarith : x / 2 + t ≤ 10),
+        min_eq_left (le_min (by linarith) (by linarith))]
+      ring
+    rw [Finset.sum_congr rfl (fun d _ => by
+      rw [hmid d])]
+    simp [sectorValueWitnessPrices, Fintype.sum_bool]
+    ring
+  have hroot : ∀ x : ℝ, 0 ≤ x -> x ≤ 2 ->
+      sectorValueRootAt sectorWitnessTech
+          sectorValueWitnessPrices () (fun _ => x)
+        = 2 * x + 5 := by
+    intro x hx0 hx2
+    refine le_antisymm ?_ ?_
+    · rw [sectorValueRootAt_eq_leg sectorWitnessTech
+        sectorValueWitnessPrices () (fun _ => hx0)]
+      refine csSup_le
+        ((sectorInvBox_nonempty sectorWitnessTech
+          ()).image _) ?_
+      rintro _y ⟨inv, hinv, rfl⟩
+      have hi0 : 0 ≤ inv () := hinv.1 ()
+      have hi1 : inv () ≤ 1 := by
+        have h := hinv.2 ()
+        norm_num [sectorWitnessTech] at h
+        exact h
+      have hieq : inv = (fun _ => inv ()) :=
+        funext fun _ => rfl
+      rw [hieq, hleg x (inv ()) hx0 hx2 hi0 hi1]
+      linarith
+    · have hbox : (fun _ => (1 : ℝ))
+          ∈ sectorInvBox sectorWitnessTech () :=
+        ⟨fun _ => zero_le_one, fun _ => by
+          norm_num [sectorWitnessTech]⟩
+      rw [sectorValueRootAt_eq_leg sectorWitnessTech
+        sectorValueWitnessPrices () (fun _ => hx0)]
+      have hle := sectorRootLegValue_le_sSup
+        sectorWitnessTech sectorValueWitnessPrices ()
+        (s0 := fun _ => x) (fun _ => hx0) hbox
+      rw [hleg x 1 hx0 hx2 zero_le_one le_rfl] at hle
+      linarith
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hroot 0 le_rfl (by norm_num)]; norm_num
+  · rw [hroot 1 zero_le_one (by norm_num)]; norm_num
+  · rw [hroot 2 (by norm_num) le_rfl]; norm_num
+
+/-- NEGATIVE, concavity on the whole space fails when the
+orthant restriction is dropped: at weights `1 / 5` and
+`4 / 5` the mix of stocks `-1` and `1 / 4` is stock `0`,
+with values `0`, `3 / 2` and `1`, and
+`1 < (4 / 5) * (3 / 2) = 6 / 5`. -/
+theorem sector_value_global_concavity_NEGATIVE :
+    ¬ ConcaveOn ℝ Set.univ
+      (sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () false) := by
+  intro h
+  have hconc := h.2 (Set.mem_univ (fun _ => (-1 : ℝ)))
+    (Set.mem_univ (fun _ => (1 / 4 : ℝ)))
+    (by norm_num : (0 : ℝ) ≤ 1 / 5)
+    (by norm_num : (0 : ℝ) ≤ 4 / 5) (by norm_num)
+  have hmix : (1 / 5 : ℝ) • (fun _ => (-1 : ℝ))
+        + (4 / 5 : ℝ) • (fun _ => (1 / 4 : ℝ))
+      = (fun _ => (0 : ℝ)) := by
+    funext g
+    simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    norm_num
+  rw [hmix] at hconc
+  have hv := sectorValueMid_witness_values false
+  have hneg := sectorValueMid_witness_neg false
+    (x := -1) (by norm_num)
+  rw [hv.1, hv.2.1, hneg] at hconc
+  simp only [smul_eq_mul] at hconc
+  norm_num at hconc
+
+/-- NEGATIVE, continuity on the whole space fails when
+the orthant restriction is dropped: values at negative
+stocks tending to `0` are `0`, while the value at `0`
+is `1`. -/
+theorem sector_value_global_continuity_NEGATIVE :
+    ¬ Continuous
+      (sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () false) := by
+  intro hcont
+  have hseq : Filter.Tendsto
+      (fun n : ℕ => (fun _ : Unit =>
+        -(1 / (n + 1 : ℝ))))
+      Filter.atTop (nhds (0 : Unit -> ℝ)) := by
+    refine tendsto_pi_nhds.mpr fun _g => ?_
+    have h1 := tendsto_one_div_add_atTop_nhds_zero_nat
+      (𝕜 := ℝ)
+    have h2 := h1.neg
+    simpa using h2
+  have hlim := (hcont.tendsto (0 : Unit -> ℝ)).comp hseq
+  have hval : ∀ n : ℕ,
+      sectorValueMid sectorWitnessTech
+          sectorValueWitnessPrices () false
+          (fun _ => -(1 / (n + 1 : ℝ))) = 0 :=
+    fun n => sectorValueMid_witness_neg false (by
+      have h1 : (0 : ℝ) < 1 / (n + 1 : ℝ) := by
+        positivity
+      linarith)
+  have hzero : (0 : Unit -> ℝ) = (fun _ => (0 : ℝ)) :=
+    funext fun _ => rfl
+  rw [hzero, (sectorValueMid_witness_values false).1]
+    at hlim
+  have hconst : Filter.Tendsto
+      (fun n : ℕ => sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () false
+        (fun _ => -(1 / (n + 1 : ℝ))))
+      Filter.atTop (nhds 0) := by
+    simp only [hval]
+    exact tendsto_const_nhds
+  have heq := tendsto_nhds_unique hlim hconst
+  norm_num at heq
+
+/-- NEGATIVE, strict monotonicity fails by saturation:
+values at stocks `20` and `21` are both `30`. -/
+theorem sector_value_strict_mono_NEGATIVE :
+    ¬ ∀ x y : ℝ, 0 ≤ x -> x < y ->
+      sectorValueMid sectorWitnessTech
+          sectorValueWitnessPrices () false (fun _ => x)
+        < sectorValueMid sectorWitnessTech
+            sectorValueWitnessPrices () false
+            (fun _ => y) := by
+  intro h
+  have hlt := h 20 21 (by norm_num) (by norm_num)
+  have hv := sectorValueMid_witness_values false
+  rw [hv.2.2.2.2.2.2.2.2.2.2.1,
+    hv.2.2.2.2.2.2.2.2.2.2.2] at hlt
+  exact lt_irrefl _ hlt
+
+/-- NEGATIVE, strict concavity on the orthant fails on
+the linear stretch: the midpoint of stocks `0` and `10`
+has value `11`, equal to the average of values `1` and
+`21`. -/
+theorem sector_value_strict_concavity_NEGATIVE :
+    ¬ StrictConcaveOn ℝ (sectorStockOrthant Unit)
+      (sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () false) := by
+  intro h
+  have hconc := h.2 (s := sectorStockOrthant Unit)
+    (x := fun _ => (0 : ℝ)) (y := fun _ => (10 : ℝ))
+    (fun _ => le_rfl) (fun _ => by norm_num)
+    (by
+      intro heq
+      have h1 := congrFun heq ()
+      norm_num at h1)
+    (by norm_num : (0 : ℝ) < 1 / 2)
+    (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num)
+  have hmix : (1 / 2 : ℝ) • (fun _ => (0 : ℝ))
+        + (1 / 2 : ℝ) • (fun _ => (10 : ℝ))
+      = (fun _ => (5 : ℝ)) := by
+    funext g
+    simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    norm_num
+  rw [hmix] at hconc
+  have hv := sectorValueMid_witness_values false
+  rw [hv.1, hv.2.2.2.2.1,
+    hv.2.2.2.2.2.2.1] at hconc
+  simp only [smul_eq_mul] at hconc
+  norm_num at hconc
+
+/-- NEGATIVE, homogeneity fails: value at stock `3` is
+`7`, not twice the value `4` at stock `3 / 2`, and the
+value at zero stock is `1`, not `0`. -/
+theorem sector_value_homogeneity_NEGATIVE :
+    sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () false (fun _ => 3)
+      ≠ 2 * sectorValueMid sectorWitnessTech
+          sectorValueWitnessPrices () false
+          (fun _ => 3 / 2)
+    ∧ sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () false (fun _ => 0)
+      ≠ 0 := by
+  have hv := sectorValueMid_witness_values false
+  rw [hv.2.2.2.1, hv.2.2.1, hv.1]
+  norm_num
+
+/-- NEGATIVE, differentiability at stock `10` fails at
+the kink: left difference quotients are `2` and right
+difference quotients are `1` for the scalar stock map. -/
+theorem sector_value_differentiability_NEGATIVE :
+    (∀ h : ℝ, 0 < h -> h ≤ 10 ->
+      (sectorValueMid sectorWitnessTech
+          sectorValueWitnessPrices () false (fun _ => 10)
+        - sectorValueMid sectorWitnessTech
+            sectorValueWitnessPrices () false
+            (fun _ => 10 - h)) / h = 2)
+    ∧ (∀ h : ℝ, 0 < h -> h ≤ 8 ->
+      (sectorValueMid sectorWitnessTech
+          sectorValueWitnessPrices () false
+          (fun _ => 10 + h)
+        - sectorValueMid sectorWitnessTech
+            sectorValueWitnessPrices () false
+            (fun _ => 10)) / h = 1)
+    ∧ ¬ DifferentiableAt ℝ
+        (fun t : ℝ => sectorValueMid sectorWitnessTech
+          sectorValueWitnessPrices () false (fun _ => t))
+        10 := by
+  have hleft : ∀ t : ℝ, 0 ≤ t -> t ≤ 10 ->
+      sectorValueMid sectorWitnessTech
+          sectorValueWitnessPrices () false (fun _ => t)
+        = 2 * t + 1 := by
+    intro t ht0 ht10
+    rw [sectorValueMid_witness_formula false ht0,
+      min_eq_left ht10,
+      min_eq_left (le_min (by linarith) (by linarith))]
+    ring
+  have hright : ∀ t : ℝ, 10 ≤ t -> t ≤ 18 ->
+      sectorValueMid sectorWitnessTech
+          sectorValueWitnessPrices () false (fun _ => t)
+        = t + 11 := by
+    intro t ht10 ht18
+    rw [sectorValueMid_witness_formula false
+        (by linarith),
+      min_eq_right ht10,
+      min_eq_left (le_min (by linarith) (by linarith))]
+    ring
+  refine ⟨fun h hh0 hh10 => ?_, fun h hh0 hh8 => ?_,
+    fun hd => ?_⟩
+  · rw [hleft 10 (by norm_num) le_rfl,
+      hleft (10 - h) (by linarith) (by linarith)]
+    field_simp
+    ring
+  · rw [hright (10 + h) (by linarith) (by linarith),
+      hleft 10 (by norm_num) le_rfl]
+    field_simp
+    ring
+  · obtain ⟨f', hf'⟩ := hd
+    have hslope := hf'.tendsto_slope
+    have hseqR : Filter.Tendsto
+        (fun n : ℕ => 10 + 1 / (n + 1 : ℝ))
+        Filter.atTop (nhdsWithin 10 {10}ᶜ) := by
+      refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
+        _ ?_ ?_
+      · have h1 := tendsto_one_div_add_atTop_nhds_zero_nat
+          (𝕜 := ℝ)
+        have h2 := tendsto_const_nhds.add h1
+        simpa using h2
+      · refine Filter.Eventually.of_forall fun n => ?_
+        simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
+        have h1 : (0 : ℝ) < 1 / (n + 1 : ℝ) := by
+          positivity
+        intro heq
+        linarith
+    have hseqL : Filter.Tendsto
+        (fun n : ℕ => 10 - 1 / (n + 1 : ℝ))
+        Filter.atTop (nhdsWithin 10 {10}ᶜ) := by
+      refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
+        _ ?_ ?_
+      · have h1 := tendsto_one_div_add_atTop_nhds_zero_nat
+          (𝕜 := ℝ)
+        have h2 := tendsto_const_nhds.sub h1
+        simpa using h2
+      · refine Filter.Eventually.of_forall fun n => ?_
+        simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
+        have h1 : (0 : ℝ) < 1 / (n + 1 : ℝ) := by
+          positivity
+        intro heq
+        linarith
+    have hlimR := hslope.comp hseqR
+    have hlimL := hslope.comp hseqL
+    have hslopeR : ∀ n : ℕ,
+        slope (fun t : ℝ => sectorValueMid
+            sectorWitnessTech sectorValueWitnessPrices ()
+            false (fun _ => t)) 10
+            (10 + 1 / (n + 1 : ℝ)) = 1 := by
+      intro n
+      have hδ : (0 : ℝ) < 1 / (n + 1 : ℝ) := by
+        positivity
+      have hδ8 : 1 / (n + 1 : ℝ) ≤ 8 := by
+        have h1 : (1 : ℝ) ≤ n + 1 := by
+          have := Nat.zero_le n
+          exact_mod_cast Nat.le_add_left 1 n
+        rw [div_le_iff₀ (by positivity : (0 : ℝ) < n + 1)]
+        nlinarith
+      rw [slope_def_field, hright (10 + 1 / (n + 1 : ℝ))
+          (by linarith) (by linarith),
+        hleft 10 (by norm_num) le_rfl]
+      field_simp
+      ring
+    have hslopeL : ∀ n : ℕ,
+        slope (fun t : ℝ => sectorValueMid
+            sectorWitnessTech sectorValueWitnessPrices ()
+            false (fun _ => t)) 10
+            (10 - 1 / (n + 1 : ℝ)) = 2 := by
+      intro n
+      have hδ : (0 : ℝ) < 1 / (n + 1 : ℝ) := by
+        positivity
+      have hδ10 : 1 / (n + 1 : ℝ) ≤ 10 := by
+        rw [div_le_iff₀ (by positivity : (0 : ℝ) < n + 1)]
+        have h1 : (1 : ℝ) ≤ n + 1 := by
+          exact_mod_cast Nat.le_add_left 1 n
+        nlinarith
+      rw [slope_def_field, hleft (10 - 1 / (n + 1 : ℝ))
+          (by linarith) (by linarith),
+        hleft 10 (by norm_num) le_rfl]
+      field_simp
+      ring
+    have hconstR : Filter.Tendsto
+        (fun n : ℕ => slope (fun t : ℝ =>
+          sectorValueMid sectorWitnessTech
+            sectorValueWitnessPrices () false
+            (fun _ => t)) 10 (10 + 1 / (n + 1 : ℝ)))
+        Filter.atTop (nhds 1) := by
+      simp only [hslopeR]
+      exact tendsto_const_nhds
+    have hconstL : Filter.Tendsto
+        (fun n : ℕ => slope (fun t : ℝ =>
+          sectorValueMid sectorWitnessTech
+            sectorValueWitnessPrices () false
+            (fun _ => t)) 10 (10 - 1 / (n + 1 : ℝ)))
+        Filter.atTop (nhds 2) := by
+      simp only [hslopeL]
+      exact tendsto_const_nhds
+    have heqR := tendsto_nhds_unique hlimR hconstR
+    have heqL := tendsto_nhds_unique hlimL hconstL
+    rw [heqR] at heqL
+    norm_num at heqL
+
+/-- Strict Euler witness at stock `19`: the attaining
+shared investment is `1 / 2`, the forward leaf gain
+quotient at step `1 / 2` is `0`, the price is `1` and
+the backward quotient is `2`, so both Euler quotient
+bounds are strict and no Euler equality holds. -/
+theorem sector_euler_strict_witness :
+    ∃ i ∈ sectorInvBox sectorWitnessTech (),
+      sectorNodeLegValue sectorWitnessTech
+          sectorValueWitnessPrices () false
+          (fun _ => 19) i
+        = sectorValueMid sectorWitnessTech
+            sectorValueWitnessPrices () false
+            (fun _ => 19)
+      ∧ ((∑ e, sectorValueLeaf sectorWitnessTech
+              sectorValueWitnessPrices () false e
+              (sectorWitnessTech.Δ () (fun _ => 19)
+                + (i + Pi.single () (1 / 2))))
+          - ∑ e, sectorValueLeaf sectorWitnessTech
+              sectorValueWitnessPrices () false e
+              (sectorWitnessTech.Δ () (fun _ => 19) + i))
+          / (1 / 2) = 0
+      ∧ (0 : ℝ)
+          < sectorValueWitnessPrices.piMid false ()
+      ∧ sectorValueWitnessPrices.piMid false () < 2
+      ∧ ((∑ e, sectorValueLeaf sectorWitnessTech
+              sectorValueWitnessPrices () false e
+              (sectorWitnessTech.Δ () (fun _ => 19) + i))
+          - ∑ e, sectorValueLeaf sectorWitnessTech
+              sectorValueWitnessPrices () false e
+              (sectorWitnessTech.Δ () (fun _ => 19)
+                + (i - Pi.single () (1 / 2))))
+          / (1 / 2) = 2 := by
+  have hG : ∀ t : ℝ, 0 ≤ t ->
+      (∑ e, sectorValueLeaf sectorWitnessTech
+          sectorValueWitnessPrices () false e
+          (sectorWitnessTech.Δ () (fun _ => 19)
+            + (fun _ => t)))
+        = 2 * min (19 / 2 + t) 10 := by
+    intro t ht
+    have hleaf : ∀ e : Bool,
+        sectorValueLeaf sectorWitnessTech
+            sectorValueWitnessPrices () false e
+            (sectorWitnessTech.Δ () (fun _ => 19)
+              + (fun _ => t))
+          = min (19 / 2 + t) 10 := by
+      intro e
+      have harg : sectorWitnessTech.Δ () (fun _ => 19)
+            + (fun _ => t)
+          = (fun _ => 19 / 2 + t) := by
+        funext g
+        simp [sectorWitnessTech]
+        ring
+      rw [harg]
+      exact sectorValueLeaf_witness false e (by linarith)
+    rw [Finset.sum_congr rfl (fun e _ => hleaf e)]
+    simp [Fintype.sum_bool]
+    ring
+  have hbox : (fun _ => (1 / 2 : ℝ))
+      ∈ sectorInvBox sectorWitnessTech () :=
+    ⟨fun _ => by norm_num, fun _ => by
+      norm_num [sectorWitnessTech]⟩
+  have hleg : sectorNodeLegValue sectorWitnessTech
+        sectorValueWitnessPrices () false (fun _ => 19)
+        (fun _ => 1 / 2)
+      = sectorValueMid sectorWitnessTech
+          sectorValueWitnessPrices () false
+          (fun _ => 19) := by
+    have hv := (sectorValueMid_witness_values false)
+      .2.2.2.2.2.2.2.2.2.1
+    rw [hv]
+    unfold sectorNodeLegValue
+    have hmid : sectorOutputValue sectorWitnessTech ()
+          (sectorValueWitnessPrices.piMid false)
+          (fun _ => 19)
+        = 10 := by
+      have h := sectorOutputValue_witness
+        (t := 19) (by norm_num)
+      rw [min_eq_right (by norm_num)] at h
+      exact h
+    rw [hmid, hG (1 / 2) (by norm_num)]
+    simp [sectorValueWitnessPrices]
+    norm_num
+  have hplus : (fun _ => (1 / 2 : ℝ))
+        + Pi.single () (1 / 2)
+      = (fun _ => (1 : ℝ)) := by
+    funext g
+    simp [Pi.add_apply, Pi.single_apply]
+  have hminus : (fun _ => (1 / 2 : ℝ))
+        - Pi.single () (1 / 2)
+      = (fun _ => (0 : ℝ)) := by
+    funext g
+    simp [Pi.sub_apply, Pi.single_apply]
+  refine ⟨fun _ => 1 / 2, hbox, hleg, ?_, by
+    norm_num [sectorValueWitnessPrices], by
+    norm_num [sectorValueWitnessPrices], ?_⟩
+  · rw [hplus, hG 1 zero_le_one,
+      hG (1 / 2) (by norm_num)]
+    norm_num
+  · rw [hminus, hG (1 / 2) (by norm_num),
+      hG 0 le_rfl]
+    norm_num
+
+/-! R18 closing limits. Proved in this round: output,
+leaf, node and root value functions continuous, concave
+and monotone on the nonnegative orthant and locally
+Lipschitz on its interior, with monotonicity derived from
+scaling and graph convexity, lower semicontinuity from
+scaling and upper semicontinuity from the closed graph,
+cap and output bound; Bellman decomposition of the node
+value over the shared mid investment with leaf values
+inside and the shared charge once, assembled optimal
+continuations with leaf stock exactly at the bound; root
+value as a function of initial stock, equal to the root
+value function at the primitive stock, attained with
+optimal profile collapse to the bound at every branch,
+two step expansion and tuple realisation at the primitive
+stock only; Euler quotient bounds at attainers on both
+legs; the equilibrium corollary retaining every R17
+conjunction with regularity at the returned prices; the
+witness applying the headline by name; numeric witness
+formula and values with saturation flat at `30` from stock
+`20`, root values `5`, `7` and `9` at initial stocks `0`,
+`1` and `2`; and NEGATIVEs for global concavity, global
+continuity, strict monotonicity, strict concavity,
+homogeneity and differentiability, with strict Euler
+quotients `0 < 1 < 2` at stock `19`. The R17 negative
+stock prose is corrected: empty feasible set and value
+`0` at negative stock are witness facts only, not general
+technology facts. PARTIAL and OPEN: deeper recursion than
+the leaf, household recursion, price formation, Euler
+equality, differentiability and supergradients, firm cash
+and bond recursion, deriving cap, box largeness or cap
+slack at equilibrium prices, strip equality without
+interiority, unconditional firm equilibrium and
+unconditional incomplete span, issuance, default, leaf
+spot markets and terminal value. No quantity is paid
+twice: the value functions credit no one, output is paid
+once in kind or sold once, root investment is paid once,
+mid investment is paid once inside the node value, net
+strip proceeds are paid once to theta owners in wealth,
 and the strip discount gap is cash to no one. -/
 
 
@@ -27272,3 +30192,88 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.sector_value_cap_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.sector_value_neg_stock_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.sector_value_myopic_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.sectorStockOrthant
+#print axioms GeneralOwnershipTreeTrade.sectorStockOrthant_convex
+#print axioms GeneralOwnershipTreeTrade.sectorStockOrthant_closed
+#print axioms GeneralOwnershipTreeTrade.sectorPhi_mix_mem
+#print axioms GeneralOwnershipTreeTrade.sectorPhi_scale_mem
+#print axioms GeneralOwnershipTreeTrade.sectorOutputValue
+#print axioms GeneralOwnershipTreeTrade.sectorOutputValue_le_of_mem
+#print axioms GeneralOwnershipTreeTrade.sectorOutputValue_attained
+#print axioms GeneralOwnershipTreeTrade.sectorOutputValue_nonneg
+#print axioms GeneralOwnershipTreeTrade.sectorOutputValue_le_bound
+#print axioms GeneralOwnershipTreeTrade.sectorOutputValue_mono
+#print axioms GeneralOwnershipTreeTrade.sectorOutputValue_concave
+#print axioms GeneralOwnershipTreeTrade.concaveOn_orthant_superhomog
+#print axioms GeneralOwnershipTreeTrade.orthant_lsc_of_mono_superhomog
+#print axioms GeneralOwnershipTreeTrade.sectorOutputValue_continuousOn
+#print axioms GeneralOwnershipTreeTrade.sectorOutputValue_locallyLipschitzOn_interior
+#print axioms GeneralOwnershipTreeTrade.continuousOn_orthant_comp_max
+#print axioms GeneralOwnershipTreeTrade.max_stock_eq_of_mem
+#print axioms GeneralOwnershipTreeTrade.sectorValueLeaf
+#print axioms GeneralOwnershipTreeTrade.sectorValueLeaf_attained
+#print axioms GeneralOwnershipTreeTrade.sectorValueLeaf_nonneg
+#print axioms GeneralOwnershipTreeTrade.sectorValueLeaf_le_bound
+#print axioms GeneralOwnershipTreeTrade.sectorValueLeaf_mono
+#print axioms GeneralOwnershipTreeTrade.sectorValueLeaf_concave
+#print axioms GeneralOwnershipTreeTrade.sectorValueLeaf_continuousOn
+#print axioms GeneralOwnershipTreeTrade.sectorValueLeaf_locallyLipschitzOn_interior
+#print axioms GeneralOwnershipTreeTrade.sectorInvBox
+#print axioms GeneralOwnershipTreeTrade.sectorInvBox_compact
+#print axioms GeneralOwnershipTreeTrade.sectorInvBox_nonempty
+#print axioms GeneralOwnershipTreeTrade.sectorInvBox_convex
+#print axioms GeneralOwnershipTreeTrade.sectorNodeLegValue
+#print axioms GeneralOwnershipTreeTrade.sectorMidBellmanValue
+#print axioms GeneralOwnershipTreeTrade.sectorNodeLegValue_le_bound
+#print axioms GeneralOwnershipTreeTrade.sectorNodeLegValue_continuousOn_inv
+#print axioms GeneralOwnershipTreeTrade.sectorMidBellman_attained
+#print axioms GeneralOwnershipTreeTrade.sectorNodeLegValue_le_bellman
+#print axioms GeneralOwnershipTreeTrade.sectorValueMid_eq_bellman
+#print axioms GeneralOwnershipTreeTrade.sectorValueMid_attained_leg
+#print axioms GeneralOwnershipTreeTrade.sectorValueMid_nonneg
+#print axioms GeneralOwnershipTreeTrade.sectorNodeLegValue_mono_stock
+#print axioms GeneralOwnershipTreeTrade.sectorValueMid_mono
+#print axioms GeneralOwnershipTreeTrade.sectorValueMid_concave
+#print axioms GeneralOwnershipTreeTrade.sectorValueMid_continuousOn
+#print axioms GeneralOwnershipTreeTrade.sectorValueMid_locallyLipschitzOn_interior
+#print axioms GeneralOwnershipTreeTrade.sum_mul_pi_single
+#print axioms GeneralOwnershipTreeTrade.sectorNodeLeg_euler_quotients
+#print axioms GeneralOwnershipTreeTrade.sectorValueMid_le_nodeBound
+#print axioms GeneralOwnershipTreeTrade.sectorRootFeasibleAt
+#print axioms GeneralOwnershipTreeTrade.sectorRootSetAt
+#print axioms GeneralOwnershipTreeTrade.sectorValueRootAt
+#print axioms GeneralOwnershipTreeTrade.sectorRootLegValue
+#print axioms GeneralOwnershipTreeTrade.sectorValueRootAt_stockRoot
+#print axioms GeneralOwnershipTreeTrade.sectorRootLegValue_le_bound
+#print axioms GeneralOwnershipTreeTrade.sectorRootValue_le_bound_at
+#print axioms GeneralOwnershipTreeTrade.sectorRootLegValue_continuousOn_inv
+#print axioms GeneralOwnershipTreeTrade.sectorRootLeg_attained
+#print axioms GeneralOwnershipTreeTrade.sectorRootLegValue_le_sSup
+#print axioms GeneralOwnershipTreeTrade.sectorValueRootAt_eq_leg
+#print axioms GeneralOwnershipTreeTrade.sectorValueRootAt_attained
+#print axioms GeneralOwnershipTreeTrade.sectorValueRootAt_nonneg
+#print axioms GeneralOwnershipTreeTrade.sectorRootLegValue_mono_stock
+#print axioms GeneralOwnershipTreeTrade.sectorValueRootAt_mono
+#print axioms GeneralOwnershipTreeTrade.sectorValueRootAt_concave
+#print axioms GeneralOwnershipTreeTrade.sectorValueRootAt_continuousOn
+#print axioms GeneralOwnershipTreeTrade.sectorValueRootAt_locallyLipschitzOn_interior
+#print axioms GeneralOwnershipTreeTrade.sectorRootLeg_euler_quotients
+#print axioms GeneralOwnershipTreeTrade.sectorValueRootAt_two_step
+#print axioms GeneralOwnershipTreeTrade.sectorValueRootAt_stockRoot_tuple
+#print axioms GeneralOwnershipTreeTrade.sectorValueRegularity
+#print axioms GeneralOwnershipTreeTrade.sectorValueRegularity_all
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_value_regularity_conditional_exists
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_value_regularity_witness
+#print axioms GeneralOwnershipTreeTrade.sectorOutputValue_witness
+#print axioms GeneralOwnershipTreeTrade.sectorValueLeaf_witness
+#print axioms GeneralOwnershipTreeTrade.sectorValueMid_witness_neg
+#print axioms GeneralOwnershipTreeTrade.sectorValueMid_witness_formula
+#print axioms GeneralOwnershipTreeTrade.sectorValueMid_witness_values
+#print axioms GeneralOwnershipTreeTrade.sectorValueRootAt_witness_values
+#print axioms GeneralOwnershipTreeTrade.sector_value_global_concavity_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.sector_value_global_continuity_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.sector_value_strict_mono_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.sector_value_strict_concavity_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.sector_value_homogeneity_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.sector_value_differentiability_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.sector_euler_strict_witness
