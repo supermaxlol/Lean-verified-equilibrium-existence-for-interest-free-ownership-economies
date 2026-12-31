@@ -232,9 +232,7 @@ theorem foreseen_self_governing_charters {lam : ℝ} (h0 : 0 < lam) (h1 : lam �
     refine ⟨K, q, hK, hq, hv, hl, fun _ => rfl, fun n l => ?_, fun c' hc' z' a' h' => ?_,
       fun r1 hq1 hc1 c' hc' z' a' h2 => ?_⟩
     · have hsb := size_ballot (W := W) S.base S.works S.ok rfl hv.toAlloc (fun _ => hK) n {l}
-      have hsb' : ¬ W.Moves q z a n (ySize (W.full q) z a n l) ↔ W.lam n ≤ l := by
-        simpa only [Set.mem_singleton_iff, forall_eq] using hsb
-      simpa only [W] using hsb'
+      simpa only [Set.mem_singleton_iff, forall_eq, W, z, a, smallW] using hsb
     · have hl' := S'.links (hc'.trans hcq.ge) h'
       have hC' : Classes (charter W (headsRule (Fin 3))).toVData ({0} : Finset (Fin 3)) :=
         ⟨hC.works, hC.β, hC.σ, hC.inside, hC.apart, hC.some_in, hC.some_out⟩
@@ -268,10 +266,9 @@ theorem foreseen_self_governing_charters {lam : ℝ} (h0 : 0 < lam) (h1 : lam �
         have hK0 : W.P.K0 = K := rfl
         have hain : ain (frame (W.full q) fun j => CrraGeneralSigma.crraUtility ((W.full q).σ j))
             j (a j) n = W.x0 j * K := by
-          unfold ain
-          rcases ((W.full q).tr).par n with _ | _
-          · show W.x0 j * W.P.K0 = W.x0 j * K; rw [hK0]
-          · rfl
+          rcases hpar : (W.full q).tr.par n with _ | m
+          · simp [ain, frame, hpar, hK0]
+          · simp [ain, frame, hpar, a]
         have hkN_eq : kN (W.full q) plain z n = K := by
           unfold kN
           rcases ((W.full q).tr).par n with _ | _

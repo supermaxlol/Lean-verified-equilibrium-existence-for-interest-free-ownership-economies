@@ -90,7 +90,7 @@ theorem newCapL_eq_built [Nonempty G] {N : Net G} (r : NetReg N) (hl : ∀ g, 0 
     (∀ g, newCapL N E (levZ E z) n g = pK N g * (E.G ^ n.1 * builtN (W.full c) z n)) ∧
       ∑ g, newCapL N E (levZ E z) n g = E.G ^ n.1 * builtN (W.full c) z n := by
   have : E.G ≠ 0 := (Grow.G_pos hok).ne'
-  have hs1 := (CoreSectors.parts r hl).2.1
+  have hs1 := (CoreSectors.parts r hl).2.2.2.1
   have hδ : (W.full c).P.δ = 1 - (1 - E.D.P.δ) / E.G := by
     show W.toVData.P.δ = _; rw [hW]; rfl
   have hagg : levZ E z n 0 - (1 - E.D.P.δ) * KL E (levZ E z) n
@@ -311,8 +311,7 @@ theorem unified_flagship_economy [Nonempty G] [Fintype S] [DecidableEq S] [Nonem
         (fun m => (hband m).1) (fun m => (hbandV m).1) n
       have hwork0 : ∑ j, W.work j (cap (W.full cT) z n) (kN (W.full cT) plain z n) = 0 := by
         refine sum_eq_zero fun j _ => ?_
-        show E.D.work j _ _ = 0
-        exact hok.work j _ _
+        simpa using hok.work j (cap (W.full cT) z n) (kN (W.full cT) plain z n)
       rw [hwork0, add_zero] at hgF
       have heat : ∑ h ∈ Q.alive n, eatsM_P Q E W cT z v a n h
           = E.G ^ n.1 * ∑ j, cN (houseM W cT) (rM W cT z v) (yM W cT z v) j (a j) n := by
