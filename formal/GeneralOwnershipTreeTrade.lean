@@ -23135,7 +23135,7 @@ theorem seqWealth_eq_goods_add_theta_net
     sectorNetStripProceeds
   simp only [mul_add, mul_sub, Finset.mul_sum,
     Finset.sum_add_distrib, Finset.sum_sub_distrib]
-  linarith [hroot, hq0, hstrip, hmid]
+  linear_combination -hroot + hq0 + hstrip - hmid
 
 /-- Sector cash budgets hold at every sequential
 equilibrium, composing the clearing and strip bound
@@ -23400,8 +23400,7 @@ theorem sector_req_of_seqEquilibrium
                   (fun _ => (z k).1) k g') := by
       unfold seqSectorProfit sectorProfit
       dsimp only
-      simp only [mul_sub, Finset.sum_sub_distrib,
-        Finset.mul_sum]
+      simp only [mul_sub, Finset.sum_sub_distrib]
       ring
     have hpos : 0 < ∑ g', P.piRoot g'
         * ((z k).2.2.1 g'
@@ -23558,7 +23557,7 @@ theorem sector_cash_numeric_witness :
       ∧ (∀ d e : Bool, (∑ g : Unit, (1 : ℝ)
           * ((fun _ _ _ => (7 / 4 : ℝ)) d e g)) = 7 / 4)
       ∧ ((1 : ℝ) - 1 = 0)
-      ∧ ∀ d : Bool, (1 : ℝ) + 3 / 2 - 1 - 3 / 2 = 0 := by
+      ∧ ∀ _d : Bool, (1 : ℝ) + 3 / 2 - 1 - 3 / 2 = 0 := by
   obtain ⟨z, hz, hprofit, hinvR, hinvM, _hreqR, _hreqM,
     _hzero⟩ := sectorWitness_best_response
   refine ⟨z, hz, hprofit, ?_, fun d => ?_,
