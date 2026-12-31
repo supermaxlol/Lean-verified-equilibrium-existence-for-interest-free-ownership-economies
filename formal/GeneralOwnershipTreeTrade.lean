@@ -36599,16 +36599,11 @@ theorem hhConsumption_trim_dist_le
                 (f := fun g' => |dm k d g'|)
                 (fun g' _ => abs_nonneg _)
                 (Finset.mem_univ g)) ?_
-              refine le_trans (Finset.single_le_sum
+              exact Finset.single_le_sum
                 (f := fun d' => ∑ g', |dm k d' g'|)
                 (fun d' _ => Finset.sum_nonneg fun g' _ =>
                   abs_nonneg _)
-                (Finset.mem_univ d)) ?_
-              exact Finset.single_le_sum
-                (f := fun k' => ∑ d', ∑ g', |dm k' d' g'|)
-                (fun k' _ => Finset.sum_nonneg fun d' _ =>
-                  Finset.sum_nonneg fun g' _ => abs_nonneg _)
-                (Finset.mem_univ k)
+                (Finset.mem_univ d)
           refine le_trans (add_le_add hmidbound hdmbound) ?_
           unfold hhLipC0
           have hsingle : 1 / P.piMid d g
@@ -37166,8 +37161,8 @@ theorem hhConsumption_mem_closedBall
           have hdl : |∑ k, leg.2.2 d k * dl k d e g|
               ≤ ∑ k, ∑ d', ∑ e', ∑ g', |dl k d' e' g'| := by
             refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-            refine le_trans (Finset.sum_le_sum fun k _ => ?_)
-              ?_
+            refine le_trans (Finset.sum_le_sum
+              (g := fun k => |dl k d e g|) fun k _ => ?_) ?_
             · rw [abs_mul, abs_of_nonneg (hleg.2.2.1 d k)]
               calc leg.2.2 d k * |dl k d e g|
                   ≤ 1 * |dl k d e g| :=
@@ -37176,17 +37171,22 @@ theorem hhConsumption_mem_closedBall
                 _ = |dl k d e g| := one_mul _
             · refine Finset.sum_le_sum fun k _ => ?_
               refine le_trans (Finset.single_le_sum
+                (f := fun g' => |dl k d e g'|)
                 (fun g' _ => abs_nonneg _)
                 (Finset.mem_univ g)) ?_
               refine le_trans (Finset.single_le_sum
+                (f := fun e' => ∑ g', |dl k d e' g'|)
                 (fun e' _ => Finset.sum_nonneg fun g' _ =>
                   abs_nonneg _)
                 (Finset.mem_univ e)) ?_
               refine le_trans (Finset.single_le_sum
+                (f := fun d' => ∑ e', ∑ g', |dl k d' e' g'|)
                 (fun d' _ => Finset.sum_nonneg fun e' _ =>
                   Finset.sum_nonneg fun g' _ => abs_nonneg _)
                 (Finset.mem_univ d)) ?_
               exact Finset.single_le_sum
+                (f := fun k' => ∑ d', ∑ e', ∑ g',
+                  |dl k' d' e' g'|)
                 (fun k' _ => Finset.sum_nonneg fun d' _ =>
                   Finset.sum_nonneg fun e' _ =>
                     Finset.sum_nonneg fun g' _ => abs_nonneg _)
