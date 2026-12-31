@@ -117,3 +117,50 @@ The integration is complete only when Lean proves:
 
 Until these results compile, this programme remains a formalisation target,
 not a proved equivalence of the two equilibrium systems.
+
+## 6. Institutional correspondence is rule-dependent
+
+The voting-share identity
+`xM_i = (K/V) * xN_i` does not imply that collective decisions are
+unchanged. The institutional rule is applied after the representation map.
+
+For a proportional rule, authority weights scale with the voting coordinate.
+For equal voting, the weights do not depend on ownership. For capped and
+threshold rules, scaling can change which holders are capped or cross a
+threshold. Consequently, the following diagram need not commute:
+
+```text
+ownership register -> physical voting coordinate -> institutional rule
+        |                                      |
+        v                                      v
+claims voting coordinate --------------> collective decision
+```
+
+A governance correspondence theorem must therefore state one of the
+following, rather than assume it:
+
+1. the constitutional rule is invariant under the relevant rescaling;
+2. the physical and claims constitutions are separately represented and
+   their decision outcomes are related by a proved condition; or
+3. the valuation wedge preserves all relevant threshold/cap classifications.
+
+This is a substantive source of institutional effects from financial
+valuation, not a technical nuisance.
+
+## 7. Witnesses and common ownership rights
+
+The existing common-voting bridge uses a shared incoming-allocation function
+inside one tree. The two full equilibrium systems, however, quantify over
+their own equilibrium allocations. A future correspondence must not silently
+reuse the same allocation function in both systems.
+
+The appropriate general statement is:
+
+- each equilibrium witness has a map into a common rights ontology;
+- the maps may agree on asset identity, holder identity and right type;
+- equality of dated ownership positions is an additional compatibility
+  hypothesis or a theorem to prove;
+- prices, claim quantities and physical capital remain representation-specific.
+
+This distinction is required for the common-state programme to accommodate
+the existing same-witness obstruction.
