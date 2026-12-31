@@ -89,7 +89,8 @@ theorem complete_stands_incompatible_NEGATIVE {G : Type*} [Fintype G] [Decidable
       Kbar ≤ W.P.K0 →
       False := by
   obtain ⟨Kbar, hNoUnit⟩ :=
-    flagship_price_one_impossible_NEGATIVE
+    CoreUnifiedFlagship.flagship_price_one_impossible_NEGATIVE
+      (G := G) (S := S) (I := I) (κ := κ) (J := J) (N := N)
       r hl b hc hw hok hx0 hbs
   refine ⟨Kbar, ?_⟩
   intro W e x0 f P u c m0 M v0 vt ch k z v a
@@ -135,19 +136,19 @@ theorem self_governing_and_flagship_two_witnesses
       Complete e x0 (tightRule x0) P E.det u cS zS aS ∧
       ∀ n : IHist S,
         (0 < W.lam n → zS n 2 = E.det.tlo) ∧
-        1 / 2 < ∑ i ∈ G, xN (W.full cS) plain zS aS n i ∧
+        1 / 2 < ∑ i ∈ G, CompleteLoopVoteTree.xN (W.full cS) plain zS aS n i ∧
         (∀ i ∈ G, E.det.ℓ i < xN (W.full cS) plain zS aS n i) ∧
-        (∀ j ∉ G, xN (W.full cS) plain zS aS n j < E.det.ℓ j) ∧
+        (∀ j ∉ G, CompleteLoopVoteTree.xN (W.full cS) plain zS aS n j < E.det.ℓ j) ∧
         ∀ H : Finset I, Disjoint H G →
           ¬ VotingPower.Decisive
-            ((majorityRule (I := I)).weights (xN (W.full cS) plain zS aS n))
+            ((VotingRulesOnMenu.majorityRule (I := I)).weights (xN (W.full cS) plain zS aS n))
             (majorityRule (I := I)).quota H) ∧
     (∃ (mF MF v0F vtF cF chF : ℝ) (zF : Plan (IHist S))
         (vF : IHist S → ℝ) (aF : I → IHist S → ℝ),
       0 < mF ∧ 0 < v0F ∧ 0 < cF ∧
-      VoteEqF W cF zF vF aF ∧
+      CoreClaimsForever.VoteEqF W cF zF vF aF ∧
       ∀ (L : Type) (Q : People S I L), PeopleOK Q → ∀ n,
-        FlagshipNode N Q E W cF zF vF aF n) := by
+        CoreUnifiedFlagship.FlagshipNode N Q E W cF zF vF aF n) := by
   let E := CoreOneEconomy.grown N D Γ H w
   let W := onTree e x0 (tightRule x0) P E.det u
   have bN : VoteBase E.D lbar := CoreSectors.net_base r hNet b hc hw
