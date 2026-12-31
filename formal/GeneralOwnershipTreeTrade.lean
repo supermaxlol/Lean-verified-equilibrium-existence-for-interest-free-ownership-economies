@@ -19361,7 +19361,13 @@ theorem sequential_budgets_imply_arrow_budget
     refine congrArg (fun u : ℝ => u + lambdaMid p d * t d) ?_
     unfold spotR1
     exact mul_sum_div_mul _ (hlamM d).ne' _ _
-  rw [Finset.sum_congr rfl (fun d _ => hcancel d)] at hrootW
+  have hsum_cancel : (∑ d, lambdaMid p d
+        * ((∑ k, spotR1 p d k * a1 d k) + t d))
+      = ∑ d, ((∑ k, p (Sum.inr (Sum.inr
+            (Sum.inr (Sum.inr (d, k))))) * a1 d k)
+        + lambdaMid p d * t d) :=
+    Finset.sum_congr rfl fun d _ => hcancel d
+  rw [hsum_cancel] at hrootW
   have hsumMid := Finset.sum_le_sum
     (fun d _ => hmidW d)
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
@@ -19528,9 +19534,31 @@ theorem arrow_budget_disaggregates
         * nodeSpotTransfer J p z y i d) ?_
       unfold spotR1
       exact mul_sum_div_mul _ (hlamM d).ne' _ _
-    rw [Finset.sum_congr rfl (fun d _ => hcancel d)]
-    have hsumNode := Finset.sum_congr rfl
-      (fun d _ => hnodeW d)
+    have hsum_cancel : (∑ d, lambdaMid p d
+          * ((∑ k, spotR1 p d k
+                * y (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inr (d, k))))))
+              + nodeSpotTransfer J p z y i d))
+        = ∑ d, ((∑ k, p (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k)))))
+            * y (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inr (d, k))))))
+          + lambdaMid p d
+              * nodeSpotTransfer J p z y i d) :=
+      Finset.sum_congr rfl fun d _ => hcancel d
+    rw [hsum_cancel]
+    have hsumNode : (∑ d, midNodeSpend p y d)
+        = ∑ d, (midNodeResources J p z i d
+          - (∑ k, p (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inr (d, k)))))
+              * J.E.theta i k)
+          + (∑ k, p (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inr (d, k)))))
+              * y (Sum.inr (Sum.inr
+                  (Sum.inr (Sum.inr (d, k))))))
+          + lambdaMid p d
+              * nodeSpotTransfer J p z y i d) :=
+      Finset.sum_congr rfl fun d _ => hnodeW d
     rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
       Finset.sum_sub_distrib] at hsumNode
     have htotal := hexhaust
@@ -19641,9 +19669,13 @@ theorem spotDivValueRoot_eq
       = (∑ d, ∑ g, midPricesLeaf p d g * dm k d g)
         / lambdaRoot p := by
   unfold spotDivValueRoot piMid
-  rw [Finset.sum_div]
+  rw [Finset.sum_div (s := Finset.univ)
+    (f := fun d => ∑ g, midPricesLeaf p d g * dm k d g)
+    (b := lambdaRoot p)]
   refine Finset.sum_congr rfl fun d _ => ?_
-  rw [Finset.sum_div]
+  rw [Finset.sum_div (s := Finset.univ)
+    (f := fun g => midPricesLeaf p d g * dm k d g)
+    (b := lambdaRoot p)]
   refine Finset.sum_congr rfl fun g _ => ?_
   field_simp [hlamR, hlamM d]
 
@@ -19655,9 +19687,13 @@ theorem spotDivValueMid_eq
       = (∑ e, ∑ g, leafPrices p d e g * dl k d e g)
         / lambdaMid p d := by
   unfold spotDivValueMid piLeaf
-  rw [Finset.sum_div]
+  rw [Finset.sum_div (s := Finset.univ)
+    (f := fun e => ∑ g, leafPrices p d e g * dl k d e g)
+    (b := lambdaMid p d)]
   refine Finset.sum_congr rfl fun e _ => ?_
-  rw [Finset.sum_div]
+  rw [Finset.sum_div (s := Finset.univ)
+    (f := fun g => leafPrices p d e g * dl k d e g)
+    (b := lambdaMid p d)]
   refine Finset.sum_congr rfl fun g _ => ?_
   field_simp [hlam]
 
@@ -19884,7 +19920,7 @@ theorem jointLeaf_sequential_spot_equivalence
                   (Sum.inr (Sum.inr (d, k))))))
             - ((∑ g, rootPricesLeaf p g * (z k).2.2.1 g)
               + ∑ d, ∑ g, midPricesLeaf p d g
-                  * (z k).2.2.2.1 d g))) ∧
+                  * (z k).2.2.2.1 d g)) ∧
       (∀ i, jointLeafWealth J p z i
           = ((∑ g, rootPricesLeaf p g * J.E.omegaRoot i g)
               + (∑ d, ∑ g, midPricesLeaf p d g
@@ -20513,7 +20549,7 @@ theorem jointLeaf_sequential_spot_witness :
                   (Sum.inr (Sum.inr (d, k))))))
             - ((∑ g, rootPricesLeaf p g * (z k).2.2.1 g)
               + ∑ d, ∑ g, midPricesLeaf p d g
-                  * (z k).2.2.2.1 d g))) ∧
+                  * (z k).2.2.2.1 d g)) ∧
       (∀ i, jointLeafWealth jointLeafWitnessEconomy p z i
           = ((∑ g, rootPricesLeaf p g * jointLeafWitnessEconomy.E.omegaRoot i g)
               + (∑ d, ∑ g, midPricesLeaf p d g
