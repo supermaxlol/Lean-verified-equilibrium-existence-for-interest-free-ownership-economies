@@ -311,7 +311,10 @@ theorem unified_flagship_economy [Nonempty G] [Fintype S] [DecidableEq S] [Nonem
         (fun m => (hband m).1) (fun m => (hbandV m).1) n
       have hwork0 : ∑ j, W.work j (cap (W.full cT) z n) (kN (W.full cT) plain z n) = 0 := by
         refine sum_eq_zero fun j _ => ?_
-        simpa using hok.work j (cap (W.full cT) z n) (kN (W.full cT) plain z n)
+        have hwork : W.work = E.D.work := by
+          simp [W, onTree, Grow.det]
+        rw [hwork]
+        exact hok.work j (cap (W.full cT) z n) (kN (W.full cT) plain z n)
       rw [hwork0, add_zero] at hgF
       have heat : ∑ h ∈ Q.alive n, eatsM_P Q E W cT z v a n h
           = E.G ^ n.1 * ∑ j, cN (houseM W cT) (rM W cT z v) (yM W cT z v) j (a j) n := by
