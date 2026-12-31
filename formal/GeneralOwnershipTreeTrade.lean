@@ -24096,9 +24096,9 @@ theorem firmFullPayoutPolicy_feasibleAt
       Finset.sum_nonneg fun g _ =>
         mul_nonneg (P.piLeaf_pos d e g).le
           (S.Φ_nonneg k _ _ _ (hoL d e) g)
-  refine ⟨(by rw [mem_treeTupleSet]
-      exact ⟨⟨_hsM, _hsL, hiR, hiM, hoM, hoL, _hrecM,
-        _hrecL⟩, _hcapR, _hcapM⟩),
+  refine ⟨mem_treeTupleSet.mpr
+      ⟨⟨_hsM, _hsL, hiR, hiM, hoM, hoL, _hrecM,
+        _hrecL⟩, _hcapR, _hcapM⟩,
     hinvR, hinvM, le_refl 0, hrevM, hrevL,
     fun _ => le_refl 0, fun _ => le_refl 0, ?_, ?_,
     fun _ => rfl⟩
@@ -24424,11 +24424,14 @@ theorem firmEquilibrium_of_seqEquilibrium_of_strip_eq
         ∧ 0 ≤ firmEquityValueAt P k
             (firmFullPayoutPolicy P z) := by
     intro k
+    have hnonneg : 0 ≤ firmEquityValueAt P k
+        (firmFullPayoutPolicy P z) := by
+      rw [firmEquityValueAt_fullPayout J.S P z k
+        (hsector k).1]
+      exact (hsector k).2.2
     refine ⟨firmFullPayoutPolicy_feasibleAt J.S P z k
         (hsector k).1, fun tuple' pol' hfeas' => ?_,
-      (by rw [firmEquityValueAt_fullPayout J.S P z k
-          (hsector k).1]
-        exact (hsector k).2.2)⟩
+      hnonneg⟩
     rw [firmEquityValueAt_eq_seqSectorProfit_add_cash J.S P k
         tuple' pol' hfeas',
       firmEquityValueAt_fullPayout J.S P z k (hsector k).1]
@@ -24755,17 +24758,17 @@ theorem firm_no_sector_optimal_of_sum_rho_gt_one
             divTerm := pol.divTerm }, ?_, ?_⟩
   · refine ⟨hmem, heqR, heqM, ?_, ?_, hdivL, hcashM, hdivT,
       ?_, fun d => ?_, hterm⟩
-    · simp only [eq_self_iff_true, ite_true]
+    · simp only [ite_true]
       have h1 : 0 ≤ t * (∑ d, P.rho d) :=
         mul_nonneg ht_pos.le hrho_pos.le
       linarith
     · intro d
-      simp only [eq_self_iff_true, ite_true]
+      simp only [ite_true]
       have h1 : 0 ≤ t * ((∑ d, P.rho d) - 1) :=
         mul_nonneg ht_pos.le (by linarith)
       have h2 := hdivM d
       linarith
-    · simp only [eq_self_iff_true, ite_true]
+    · simp only [ite_true]
       have hsum_bond : (∑ d, P.rho d
             * (pol.bond d k + t))
           = (∑ d, P.rho d * pol.bond d k)
@@ -24775,7 +24778,7 @@ theorem firm_no_sector_optimal_of_sum_rho_gt_one
         ring
       rw [hsum_bond]
       linarith [hroot]
-    · simp only [eq_self_iff_true, ite_true]
+    · simp only [ite_true]
       have h1 := hnode d
       linarith
   · have hvalue : firmEquityValueAt P k
@@ -24795,7 +24798,7 @@ theorem firm_no_sector_optimal_of_sum_rho_gt_one
           + t * ((∑ d, P.rho d)
               * ((∑ d, P.rho d) - 1)) := by
       unfold firmEquityValueAt
-      simp only [eq_self_iff_true, ite_true]
+      simp only [ite_true]
       have hsum_div : (∑ d, P.rho d
             * (pol.divMid d k
                 + t * ((∑ d, P.rho d) - 1)
@@ -24847,14 +24850,18 @@ theorem firm_sum_mul_add_ite {α : Type*} [Fintype α]
     [DecidableEq α] (f a : α -> ℝ) (x : α) (ε : ℝ) :
     (∑ y, f y * (a y + if y = x then ε else 0))
       = (∑ y, f y * a y) + f x * ε := by
-  simp [Finset.sum_ite_eq']
+  simp only [mul_add, mul_ite, mul_zero,
+    Finset.sum_add_distrib]
+  simp
 
 /-- Sum with one coordinate shifted, claim weighted. -/
 theorem firm_sum_add_ite_mul {α : Type*} [Fintype α]
     [DecidableEq α] (a f : α -> ℝ) (x : α) (ε : ℝ) :
     (∑ y, (a y + if y = x then ε else 0) * f y)
       = (∑ y, a y * f y) + ε * f x := by
-  simp [Finset.sum_ite_eq']
+  simp only [add_mul, ite_mul, zero_mul,
+    Finset.sum_add_distrib]
+  simp
 
 /-- Root strip deviation: shifting the root strip holding
 by `ε`, shifting every bond holding by the intermediate
@@ -24945,7 +24952,7 @@ theorem firm_root_strip_deviation_false
         g0 < firmConsumption dev (Sum.inl ()) g0 := by
     show (plans i).xRoot g0
       < (plans i).xRoot g0 + if g0 = g0 then δg else 0
-    simp only [eq_self_iff_true, ite_true]
+    simp only [ite_true]
     linarith [hδg]
   have hU := J.E.U_mono i (firmConsumption (plans i))
     (firmConsumption dev) hle_cons
@@ -24988,18 +24995,16 @@ theorem firm_contingent_strip_deviation_false
       (hhouse i).1.2.2.2.2.1, fun d k => ?_, ?_,
       fun d => ?_⟩
     · by_cases hd : d = d0
-      · subst hd
-        show 0 ≤ Function.update (plans i).xMid d0 _ d0 g
-        rw [Function.update_self]
+      · show 0 ≤ Function.update (plans i).xMid d0 _ d g
+        rw [hd, Function.update_self]
         exact add_nonneg ((hhouse i).1.2.1 d0 g)
           (by split <;> linarith [hδg])
       · show 0 ≤ Function.update (plans i).xMid d0 _ d g
         rw [Function.update_of_ne hd]
         exact (hhouse i).1.2.1 d g
     · by_cases hd : d = d0
-      · subst hd
-        show 0 ≤ Function.update (plans i).c1 d0 _ d0 k
-        rw [Function.update_self]
+      · show 0 ≤ Function.update (plans i).c1 d0 _ d k
+        rw [hd, Function.update_self]
         exact hc1 k
       · show 0 ≤ Function.update (plans i).c1 d0 _ d k
         rw [Function.update_of_ne hd]
@@ -25009,23 +25014,23 @@ theorem firm_contingent_strip_deviation_false
       rw [hspend, (hhouse i).2.1]
     · by_cases hd : d = d0
       · subst hd
-        have hspend : firmMidSpend P dev d0
-            = firmMidSpend P (plans i) d0
-              + (P.piMid d0 g0 * δg
-                + ε * P.r1 d0 k0) := by
+        have hspend : firmMidSpend P dev d
+            = firmMidSpend P (plans i) d
+              + (P.piMid d g0 * δg
+                + ε * P.r1 d k0) := by
           unfold firmMidSpend seqMidSpend
           simp only [hdev, Function.update_self]
           rw [firm_sum_mul_add_ite, firm_sum_mul_add_ite]
           ring
-        have hres : firmMidResources J P pol i dev d0
-            = firmMidResources J P pol i (plans i) d0
-              + ε * (pol.divLeaf d0 k0
-                + pol.divTerm d0 k0) := by
+        have hres : firmMidResources J P pol i dev d
+            = firmMidResources J P pol i (plans i) d
+              + ε * (pol.divLeaf d k0
+                + pol.divTerm d k0) := by
           unfold firmMidResources
           simp only [hdev, Function.update_self]
           rw [firm_sum_add_ite_mul]
           ring
-        rw [hspend, hres, (hhouse i).2.2 d0]
+        rw [hspend, hres, (hhouse i).2.2 d]
         linarith [hbudget]
       · have hspend : firmMidSpend P dev d
             = firmMidSpend P (plans i) d := by
@@ -25045,10 +25050,9 @@ theorem firm_contingent_strip_deviation_false
         cases n with
         | inl d =>
             by_cases hd : d = d0
-            · subst hd
-              show (plans i).xMid d0 g
-                ≤ Function.update (plans i).xMid d0 _ d0 g
-              rw [Function.update_self]
+            · show (plans i).xMid d g
+                ≤ Function.update (plans i).xMid d0 _ d g
+              rw [hd, Function.update_self]
               split <;> linarith [hδg]
             · show (plans i).xMid d g
                 ≤ Function.update (plans i).xMid d0 _ d g
@@ -25060,7 +25064,7 @@ theorem firm_contingent_strip_deviation_false
     show (plans i).xMid d0 g0
       < Function.update (plans i).xMid d0 _ d0 g0
     rw [Function.update_self]
-    simp only [eq_self_iff_true, ite_true]
+    simp only [ite_true]
     linarith [hδg]
   have hU := J.E.U_mono i (firmConsumption (plans i))
     (firmConsumption dev) hle_cons
@@ -25103,11 +25107,11 @@ theorem firmEquilibrium_strip_price_eq
       refine firm_root_strip_deviation_false J P z pol plans
         heq i0 k0 g0 ε δg hδg_pos (fun k => ?_) ?_
       · by_cases hk : k = k0
-        · subst hk
-          simp only [eq_self_iff_true, ite_true]
+        · rw [hk]
+          simp only [ite_true]
           have h1 := (heq.2.1 i0).1.2.2.2.1 k0
           linarith
-        · simp only [if_neg hk, add_zero]
+        · simp [hk]
           exact (heq.2.1 i0).1.2.2.2.1 k
       · have hcalc : P.piRoot g0 * δg
             = ((∑ d, P.rho d * pol.divMid d k0)
@@ -25140,10 +25144,10 @@ theorem firmEquilibrium_strip_price_eq
       refine firm_root_strip_deviation_false J P z pol plans
         heq i k0 g0 ε δg hδg_pos (fun k => ?_) ?_
       · by_cases hk : k = k0
-        · subst hk
-          simp only [eq_self_iff_true, ite_true, hε]
+        · rw [hk]
+          simp only [ite_true, hε]
           linarith [hi]
-        · simp only [if_neg hk, add_zero]
+        · simp [hk]
           exact (heq.2.1 i).1.2.2.2.1 k
       · have hcalc : P.piRoot g0 * δg
             = ((plans i).a0 k0 / 2)
@@ -25153,7 +25157,6 @@ theorem firmEquilibrium_strip_price_eq
             ne_of_gt (P.piRoot_pos g0)
           rw [hδg]
           field_simp
-          ring
         have h1 : 0 < (plans i).a0 k0 / 2
             * (P.q0 k0
               - ∑ d, P.rho d * pol.divMid d k0) :=
@@ -25173,11 +25176,11 @@ theorem firmEquilibrium_strip_price_eq
       refine firm_contingent_strip_deviation_false J P z pol
         plans heq i0 d0 k0 g0 ε δg hδg_pos (fun k => ?_) ?_
       · by_cases hk : k = k0
-        · subst hk
-          simp only [eq_self_iff_true, ite_true]
+        · rw [hk]
+          simp only [ite_true]
           have h1 := (heq.2.1 i0).1.2.2.2.2.2.1 d0 k0
           linarith
-        · simp only [if_neg hk, add_zero]
+        · simp [hk]
           exact (heq.2.1 i0).1.2.2.2.2.2.1 d0 k
       · have hcalc : P.piMid d0 g0 * δg
             = ((pol.divLeaf d0 k0 + pol.divTerm d0 k0)
@@ -25210,10 +25213,10 @@ theorem firmEquilibrium_strip_price_eq
       refine firm_contingent_strip_deviation_false J P z pol
         plans heq i d0 k0 g0 ε δg hδg_pos (fun k => ?_) ?_
       · by_cases hk : k = k0
-        · subst hk
-          simp only [eq_self_iff_true, ite_true, hε]
+        · rw [hk]
+          simp only [ite_true, hε]
           linarith [hi]
-        · simp only [if_neg hk, add_zero]
+        · simp [hk]
           exact (heq.2.1 i).1.2.2.2.2.2.1 d0 k
       · have hcalc : P.piMid d0 g0 * δg
             = ((plans i).c1 d0 k0 / 2)
@@ -25224,7 +25227,6 @@ theorem firmEquilibrium_strip_price_eq
             ne_of_gt (P.piMid_pos d0 g0)
           rw [hδg]
           field_simp
-          ring
         have h1 : 0 < (plans i).c1 d0 k0 / 2
             * (P.r1 d0 k0
               - (pol.divLeaf d0 k0 + pol.divTerm d0 k0)) :=
