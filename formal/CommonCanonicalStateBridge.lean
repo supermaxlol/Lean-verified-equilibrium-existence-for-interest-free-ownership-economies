@@ -149,4 +149,45 @@ theorem view_step_assets
     (s : CanonicalState.State H J N) :
     (view (CanonicalState.step hN x s)).assets.quantity = fun j _ => N j := rfl
 
+
+/-- Integrated transition-commutation theorem.
+
+The canonical transition and the ontology view commute on every coordinate
+currently represented by the canonical model: productive capacity,
+ownership, household resources, enterprise reserves and the protection pool.
+This packages the coordinate lemmas into one preservation result without
+inventing claim stocks, prices or institutional variables absent from the
+source state. -/
+theorem view_step_commutes
+    (hN : ∀ j, 0 < N j)
+    (x : CanonicalState.Inputs H J S)
+    (s : CanonicalState.State H J N) :
+    (view (CanonicalState.step hN x s)).assets.quantity =
+        (view s).assets.quantity ∧
+    (view (CanonicalState.step hN x s)).ownership.position =
+        fun i j _ _ => (CanonicalState.market hN x s).2.2 i j ∧
+    (view (CanonicalState.step hN x s)).householdResources =
+        CanonicalState.next x.income (CanonicalState.netOf x s)
+          (CanonicalState.market hN x s).2.2 ∧
+    (view (CanonicalState.step hN x s)).enterpriseReserves =
+        x.nextReserve ∧
+    (view (CanonicalState.step hN x s)).protectionPool =
+        x.nextPool := by
+  exact ⟨view_step_assets hN x s,
+    view_step_ownership hN x s,
+    view_step_resources hN x s,
+    view_step_reserves hN x s,
+    view_step_pool hN x s⟩
+
+/-- The ontology view preserves the canonical productive-ownership
+conservation invariant at every state, not merely at the initial state. -/
+theorem view_preserves_ownership_conservation
+    (s : CanonicalState.State H J N) (j : J) :
+    CommonEconomicOntology.registeredTotal (view s).ownership j () ()
+      = (view s).assets.quantity j () := by
+  rw [show (view s).ownership = ownershipRegister s by rfl]
+  rw [show (view s).assets = assetStocks (H := H) (J := J) (N := N) by rfl]
+  exact registeredTotal_eq_supply s j
+
+
 end CommonCanonicalStateBridge
