@@ -37179,18 +37179,11 @@ theorem hhConsumption_mem_closedBall
                 (fun e' _ => Finset.sum_nonneg fun g' _ =>
                   abs_nonneg _)
                 (Finset.mem_univ e)) ?_
-              refine le_trans (Finset.single_le_sum
+              exact Finset.single_le_sum
                 (f := fun d' => ∑ e', ∑ g', |dl k d' e' g'|)
                 (fun d' _ => Finset.sum_nonneg fun e' _ =>
                   Finset.sum_nonneg fun g' _ => abs_nonneg _)
-                (Finset.mem_univ d)) ?_
-              exact Finset.single_le_sum
-                (f := fun k' => ∑ d', ∑ e', ∑ g',
-                  |dl k' d' e' g'|)
-                (fun k' _ => Finset.sum_nonneg fun d' _ =>
-                  Finset.sum_nonneg fun e' _ =>
-                    Finset.sum_nonneg fun g' _ => abs_nonneg _)
-                (Finset.mem_univ k)
+                (Finset.mem_univ d)
           refine le_trans (add_le_add hx hdl) ?_
           unfold hhLipRc
           have h1 : 0 ≤ R * (∑ k, ∑ d', ∑ g', |dm k d' g'|) :=
