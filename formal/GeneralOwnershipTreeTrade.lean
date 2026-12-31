@@ -34911,7 +34911,7 @@ theorem hhSolventSet_isClosed
       = ⋂ d, {s : hhState D G K |
           0 ≤ hhStateResources J P z i s d} := by
     ext s
-    simp only [hhSolventSet, Set.mem_setOf_eq,
+    simp only [hhSolventSet, Set.mem_ofPred_eq,
       Set.mem_iInter]
   rw [hset]
   exact isClosed_iInter fun d =>
@@ -34956,9 +34956,14 @@ theorem seqMidSpend_scaleLeg (P : SeqPrices D L G K)
     (d : D) :
     seqMidSpend P (hhPlanOfStateLeg s (hhScaleLeg t leg)) d
       = t * seqMidSpend P (hhPlanOfStateLeg s leg) d := by
-  unfold seqMidSpend hhPlanOfStateLeg hhScaleLeg
-  rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum,
-    ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  show (∑ g, P.piMid d g * (t * leg.1 d g))
+        + (∑ e, ∑ g, P.piLeaf d e g * (t * leg.2.1 d e g))
+        + (∑ k, P.r1 d k * (t * leg.2.2 d k))
+      = t * ((∑ g, P.piMid d g * leg.1 d g)
+        + (∑ e, ∑ g, P.piLeaf d e g * leg.2.1 d e g)
+        + (∑ k, P.r1 d k * leg.2.2 d k))
+  rw [mul_add, mul_add, Finset.mul_sum, Finset.mul_sum,
+    Finset.mul_sum]
   refine congrArg₂ (· + ·) (congrArg₂ (· + ·) ?_ ?_) ?_
   · exact Finset.sum_congr rfl fun g _ => by ring
   · refine Finset.sum_congr rfl fun e _ => ?_
@@ -35017,7 +35022,9 @@ theorem hhUtility_stateLeg_continuous
               p.2.1 d g + ∑ k, p.1.2.1 k * dm k d g
           refine (((continuous_apply g).comp
             ((continuous_apply d).comp
-              (continuous_fst.comp continuous_snd))).add ?_)
+              ((continuous_fst :
+                  Continuous fun leg : hhLeg D L G K =>
+                    leg.1).comp continuous_snd))).add ?_)
           refine continuous_finsetSum _ fun k _ => ?_
           exact ((continuous_apply k).comp
             (continuous_fst.comp
@@ -35032,14 +35039,24 @@ theorem hhUtility_stateLeg_continuous
           refine (((continuous_apply g).comp
             ((continuous_apply e).comp
               ((continuous_apply d).comp
-                (continuous_fst.comp
-                  (continuous_snd.comp
+                ((continuous_fst :
+                    Continuous
+                      fun q : (D -> L -> G -> ℝ)
+                          × (D -> K -> ℝ) => q.1).comp
+                  ((continuous_snd :
+                      Continuous fun leg : hhLeg D L G K =>
+                        leg.2).comp
                     continuous_snd))))).add ?_)
           refine continuous_finsetSum _ fun k _ => ?_
           exact ((continuous_apply k).comp
             ((continuous_apply d).comp
-              (continuous_snd.comp
-                (continuous_snd.comp continuous_snd)))).mul
+              ((continuous_snd :
+                  Continuous
+                    fun q : (D -> L -> G -> ℝ)
+                        × (D -> K -> ℝ) => q.2).comp
+                ((continuous_snd :
+                    Continuous fun leg : hhLeg D L G K =>
+                      leg.2).comp continuous_snd)))).mul
             continuous_const
 
 /-- Utility of a feasible leg is at most the state
@@ -35206,7 +35223,7 @@ theorem hhStateValue_continuousOn_solventSet
     (i : I) :
     ContinuousOn (hhStateValue J P z dm dl i)
       (hhSolventSet J P z i) := by
-  rw [continuousOn_iff_continuous_restrict]
+  rw [continuousOn_iff_continuous_domRestrict]
   apply SeqContinuous.continuous
   intro u s0 hu
   have hstate : Filter.Tendsto (fun n => (u n).1)
@@ -35285,7 +35302,7 @@ theorem hhStateValue_continuousOn_solventSet
         linarith, by
         have h1 : 0 < min (δ / 2) (1 / 2) :=
           lt_min (by linarith) (by norm_num)
-        linarith, hball _ ?_⟩
+        linarith, hball ?_⟩
       rw [Real.dist_eq]
       have h1 : min (δ / 2) (1 / 2) ≤ δ / 2 := min_le_left _ _
       have h2 : 0 < min (δ / 2) (1 / 2) :=
@@ -35351,7 +35368,8 @@ theorem hhStateValue_continuousOn_solventSet
           (hhPlanOfStateLeg s0.1 (hhScaleLeg t leg0)))) :=
       ((hhUtility_stateLeg_continuous J dm dl i).tendsto
         (s0.1, hhScaleLeg t leg0)).comp
-        (hstate.prodMk tendsto_const_nhds)
+        (hstate.prodMk
+          (tendsto_const_nhds (x := hhScaleLeg t leg0)))
     have hlower : ∀ᶠ n in Filter.atTop,
         hhStateValue J P z dm dl i s0.1 - ε
           < hhStateValue J P z dm dl i (u n).1 := by
@@ -35522,7 +35540,7 @@ theorem hhStateValue_continuousOn_solventSet
     filter_upwards [hlower, hupper] with n hn1 hn2
     rw [Real.dist_eq, abs_lt]
     constructor <;> linarith
-  simpa [Set.restrict_apply] using hgoal
+  simpa only [Function.comp_apply, Set.domRestrict_apply] using hgoal
 
 /-- Boundary regularity bundle: the R22 regularity bundle
 verbatim, plus closedness and frontier of the solvent set,
@@ -35752,7 +35770,7 @@ theorem hhStateValue_witness_tendsto_boundary :
         fun b : ℝ => 17 + 4 * b := by
     filter_upwards [self_mem_nhdsWithin] with b hb
     exact hhStateValue_witness b hb
-  refine Filter.Tendsto.congr' heq ?_
+  refine Filter.Tendsto.congr' heq.symm ?_
   have h : Filter.Tendsto (fun b : ℝ => 17 + 4 * b)
       (nhds (-3)) (nhds (17 + 4 * (-3))) :=
     (continuous_const.add
@@ -35799,7 +35817,8 @@ theorem household_value_boundary_NEGATIVE :
         (fun n : ℕ => (1 : ℝ) / (n + 1 : ℝ))
         Filter.atTop (nhds 0) := by
       have h := tendsto_one_div_add_atTop_nhds_zero_nat
-      simpa using h
+        (𝕜 := ℝ)
+      simpa [Nat.cast_add, Nat.cast_one] using h
     have h2 := tendsto_const_nhds.sub h1
     simpa using h2
   have hseq_val : Filter.Tendsto
