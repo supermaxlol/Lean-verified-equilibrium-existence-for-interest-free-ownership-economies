@@ -27009,20 +27009,7 @@ theorem sectorPhi_mix_mem (S : SectorTech K D L G) (k : K)
       ∈ GeneralOwnership.productionGraph (S.Φ k) :=
     ⟨hs', fun g => by simp, hout'⟩
   have h := S.Φ_graph_convex k hw hw' ha hb hab
-  have h1 : (a • (s, (0 : G -> ℝ), out)
-        + b • (s', (0 : G -> ℝ), out')).1
-      = a • s + b • s' := rfl
-  have h2 : (a • (s, (0 : G -> ℝ), out)
-        + b • (s', (0 : G -> ℝ), out')).2.1
-      = (0 : G -> ℝ) := by
-    funext g
-    simp
-  have h3 : (a • (s, (0 : G -> ℝ), out)
-        + b • (s', (0 : G -> ℝ), out')).2.2
-      = a • out + b • out' := rfl
-  have hout := h.2.2
-  rw [h1, h2, h3] at hout
-  exact hout
+  exact h.2.2
 
 /-- Scaling outputs: for `a < 1`, the scaled output
 `a • out` is feasible at any nonnegative stock `y` with
@@ -27217,12 +27204,16 @@ theorem sectorOutputValue_mono
         / sectorOutputValue S k q s) < 1 from
       max_lt one_pos hdiv)
   have ha0 : 0 ≤ a :=
-    le_of_lt (lt_of_le_of_lt (le_max_left 0 _) ha1)
+    le_of_lt (lt_of_le_of_lt
+      (le_max_left 0
+        (sectorOutputValue S k q s' / sectorOutputValue S k q s)) ha1)
   have hgt : sectorOutputValue S k q s'
       < a * sectorOutputValue S k q s := by
     have h3 : sectorOutputValue S k q s'
           / sectorOutputValue S k q s < a :=
-      lt_of_le_of_lt (le_max_right 0 _) ha1
+      lt_of_le_of_lt
+        (le_max_right 0
+          (sectorOutputValue S k q s' / sectorOutputValue S k q s)) ha1
     exact (div_lt_iff₀ hxpos).mp h3
   exact absurd (hscale a ha0 ha2) (not_le.mpr hgt)
 
