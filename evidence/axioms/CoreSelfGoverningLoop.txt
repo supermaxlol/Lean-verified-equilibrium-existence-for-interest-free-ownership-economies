@@ -1,0 +1,5 @@
+'CoreSelfGoverningLoop.general_size_ballot_of_bears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreSelfGoverningLoop.stochastic_self_governing_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreSelfGoverningLoop.unprotected_zero_levy_defunds_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreSelfGoverningLoop.foreseen_self_governing_charters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreSelfGoverningLoop.self_governing_yearly_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

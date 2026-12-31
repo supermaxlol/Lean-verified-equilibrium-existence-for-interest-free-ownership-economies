@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2122,
-  "audited_endpoints": 23824,
+  "module_count": 2124,
+  "audited_endpoints": 23839,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -48049,6 +48049,43 @@
         "GeneralOwnershipTreeTrade.jointLeaf_boxLarge_NEGATIVE"
       ],
       "compiled": "CI draft-check run 52851450448; module built, 0 errors, 0 formal warnings, standard axioms only"
+    },
+    "CoreSelfGoverningLoop": {
+      "stage": "CORE",
+      "title": "Unified self-governing loop and foreseen charter persistence",
+      "source": "formal/CoreSelfGoverningLoop.lean",
+      "source_sha256": "f2e533a733d1f93aa91ca93a393a95bceea3b785904967666cdec20331a57b1b",
+      "audit_log": "evidence/axioms/CoreSelfGoverningLoop.txt",
+      "audit_log_sha256": "b476d36d6604563a55dc1514e9d91fdcf308889351dd7bcc5d157631d3083a80",
+      "audited_declarations": [
+        "CoreSelfGoverningLoop.general_size_ballot_of_bears",
+        "CoreSelfGoverningLoop.stochastic_self_governing_loop",
+        "CoreSelfGoverningLoop.unprotected_zero_levy_defunds_NEGATIVE",
+        "CoreSelfGoverningLoop.foreseen_self_governing_charters",
+        "CoreSelfGoverningLoop.self_governing_yearly_witness"
+      ],
+      "compiled": "CI draft-check run 52917379451; build completed successfully, 0 errors, 0 formal warnings in the target module, standard axioms only"
+    },
+    "CoreUnifiedFlagship": {
+      "stage": "CORE",
+      "title": "Unified growing multi-sector productive-ownership flagship",
+      "source": "formal/CoreUnifiedFlagship.lean",
+      "source_sha256": "efaf37622b05e8d5d8f01e75655a356a33d10c39fea06dcdbeef4454c681fdbd",
+      "audit_log": "evidence/axioms/CoreUnifiedFlagship.txt",
+      "audit_log_sha256": "71de891ad8f9541967754d9c895b6112b38106e70114a1c7607d2bddcdb1dbd9",
+      "audited_declarations": [
+        "CoreUnifiedFlagship.valOutL",
+        "CoreUnifiedFlagship.claimPriceL",
+        "CoreUnifiedFlagship.carriesValP",
+        "CoreUnifiedFlagship.eatsM_P",
+        "CoreUnifiedFlagship.claimPriceL_eq",
+        "CoreUnifiedFlagship.newCapL_eq_built",
+        "CoreUnifiedFlagship.unified_flagship_economy",
+        "CoreUnifiedFlagship.flagship_price_one_impossible_NEGATIVE",
+        "CoreUnifiedFlagship.flagship_extinct_family_orphans_equity_NEGATIVE",
+        "CoreUnifiedFlagship.unified_flagship_witness"
+      ],
+      "compiled": "CI draft-check run 52917379451; build completed successfully, 0 errors, 0 formal warnings in the target module, standard axioms only"
     }
   },
   "controls": {
