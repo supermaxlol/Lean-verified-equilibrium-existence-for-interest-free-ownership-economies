@@ -35423,7 +35423,9 @@ theorem hhStateValue_continuousOn_solventSet
             hhStateResources J P z i (u (φ n)).1 d ≤ B d := by
           intro d
           have hlt : hhStateResources J P z i s0.1 d
-              < B d := by rw [hB]; simp; linarith
+              < B d := by show hhStateResources J P z i s0.1 d
+                  < hhStateResources J P z i s0.1 d + 1
+                linarith
           exact ((hresφ d).eventually
             (eventually_lt_nhds hlt)).mono
             fun n hn => hn.le
@@ -35443,13 +35445,15 @@ theorem hhStateValue_continuousOn_solventSet
         · exact le_trans
             (hhLegFeasible_xMid_le J P z i (u (φ n)).1
               (legn (φ n)) hleg d g)
-            ((div_le_div_right (P.piMid_pos d g)).mpr
-              (hn d))
+            (by gcongr
+              · exact (P.piMid_pos d g).le
+              · exact hn d)
         · exact le_trans
             (hhLegFeasible_xLeaf_le J P z i (u (φ n)).1
               (legn (φ n)) hleg d e g)
-            ((div_le_div_right (P.piLeaf_pos d e g)).mpr
-              (hn d))
+            (by gcongr
+              · exact (P.piLeaf_pos d e g).le
+              · exact hn d)
       obtain ⟨ψ, hψmono, hψ⟩ :=
         Filter.extraction_of_eventually_atTop hbox_ev
       obtain ⟨legstar, _hlegstar_box, θ, hθmono, hθlim⟩ :=
@@ -35482,6 +35486,9 @@ theorem hhStateValue_continuousOn_solventSet
               (hhPlanOfStateLeg s0.1 legstar) := by
         refine le_of_tendsto_of_tendsto tendsto_const_nhds
           hutil_m (Filter.Eventually.of_forall fun n => ?_)
+        show hhStateValue J P z dm dl i s0.1 + ε
+          ≤ hhUtility J dm dl i
+              (hhPlanOfStateLeg (u (m n)).1 (legn (m n)))
         rw [hvaln (m n)]
         exact hφ (ψ (θ n))
       have hlegstar : hhLegFeasible J P z i s0.1 legstar := by
@@ -35490,23 +35497,35 @@ theorem hhStateValue_continuousOn_solventSet
             (nhds (legstar.1 d g)) :=
           fun d g => (((continuous_apply g).comp
             ((continuous_apply d).comp
-              continuous_fst)).tendsto legstar).comp hleg_m
+              (continuous_fst :
+                Continuous fun leg : hhLeg D L G K =>
+                  leg.1))).tendsto legstar).comp hleg_m
         have hcoord2 : ∀ d e g, Filter.Tendsto
             (fun n => (legn (m n)).2.1 d e g) Filter.atTop
             (nhds (legstar.2.1 d e g)) :=
           fun d e g => (((continuous_apply g).comp
             ((continuous_apply e).comp
               ((continuous_apply d).comp
-                (continuous_fst.comp
-                  continuous_snd)))).tendsto
+                ((continuous_fst :
+                    Continuous
+                      fun q : (D -> L -> G -> ℝ)
+                          × (D -> K -> ℝ) => q.1).comp
+                  (continuous_snd :
+                    Continuous fun leg : hhLeg D L G K =>
+                      leg.2))))).tendsto
               legstar).comp hleg_m
         have hcoord3 : ∀ d k, Filter.Tendsto
             (fun n => (legn (m n)).2.2 d k) Filter.atTop
             (nhds (legstar.2.2 d k)) :=
           fun d k => (((continuous_apply k).comp
             ((continuous_apply d).comp
-              (continuous_snd.comp
-                continuous_snd))).tendsto legstar).comp
+              ((continuous_snd :
+                  Continuous
+                    fun q : (D -> L -> G -> ℝ)
+                        × (D -> K -> ℝ) => q.2).comp
+                (continuous_snd :
+                  Continuous fun leg : hhLeg D L G K =>
+                    leg.2)))).tendsto legstar).comp
             hleg_m
         refine ⟨fun d g => le_of_tendsto_of_tendsto
             tendsto_const_nhds (hcoord1 d g)
