@@ -19362,8 +19362,14 @@ theorem sequential_budgets_imply_arrow_budget
     unfold spotR1
     exact mul_sum_div_mul _ (hlamM d).ne' _ _
   simp only [hcancel] at hrootW
-  have hsumMid := Finset.sum_le_sum
-    (fun d _ => hmidW d)
+  have hsumMid : (∑ d, midNodeSpend p y d)
+      ≤ ∑ d, (midNodeResources J p z i d
+        - (∑ k, p (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k))))) * J.E.theta i k)
+        + (∑ k, p (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k))))) * a1 d k)
+        + lambdaMid p d * t d) :=
+    Finset.sum_le_sum fun d _ => hmidW d
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
     Finset.sum_sub_distrib] at hsumMid
   rw [val_eq_root_add_midNodeSpend p y,
