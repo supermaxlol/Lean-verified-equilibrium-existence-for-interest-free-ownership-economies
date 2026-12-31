@@ -7,6 +7,7 @@ import CoreUnifiedFlagship
 import CoreSelfGoverningLoop
 import CompleteLoopVoteTreeJoin
 import CoreGrowth
+import CoreOneEconomy
 
 /-!
 # Common-witness accounting obstruction
@@ -70,7 +71,7 @@ theorem complete_stands_incompatible_NEGATIVE {G : Type*} [Fintype G] [Decidable
     {N : Net G} (r : NetReg N) (hl : ∀ g, 0 < lam N g)
     {D : VData I κ J} {lbar : ℝ} (b : VoteBase D lbar)
     (hc : D.thi * lbar < sα N) (hw : (1 - D.tlo) * lbar < sω N)
-    {Γ H : ℝ} {w : I → ℝ} (hok : GrowOK (grown N D Γ H w))
+    {Γ H : ℝ} {w : I → ℝ} (hok : GrowOK (CoreOneEconomy.grown N D Γ H w))
     {j0 : I} (hx0 : 0 < D.x0 j0)
     (hbs : D.P.β j0 * (1 - D.P.δ) ^ (1 - D.σ j0) *
       (w j0 * H ^ (D.σ j0 - 1)) < 1) :
@@ -78,12 +79,12 @@ theorem complete_stands_incompatible_NEGATIVE {G : Type*} [Fintype G] [Decidable
       (x0 : InstitutionalState) (f : LevyRule S) (P : List S → S → ℝ)
       (u c : ℝ) (m0 M v0 vt ch : ℝ) (k : ℕ)
       (z : Plan (IHist S)) (v : IHist S → ℝ) (a : I → IHist S → ℝ),
-      W.prod = (grown N D Γ H w).det.prod →
-      W.P.δ = (grown N D Γ H w).det.P.δ →
-      W.P.β j0 = (grown N D Γ H w).det.P.β j0 →
-      W.σ j0 = (grown N D Γ H w).det.σ j0 →
+      W.prod = (CoreOneEconomy.grown N D Γ H w).det.prod →
+      W.P.δ = (CoreOneEconomy.grown N D Γ H w).det.P.δ →
+      W.P.β j0 = (CoreOneEconomy.grown N D Γ H w).det.P.β j0 →
+      W.σ j0 = (CoreOneEconomy.grown N D Γ H w).det.σ j0 →
       D.x0 j0 ≤ W.x0 j0 →
-      Complete e x0 f P (grown N D Γ H w).det u c z a →
+      Complete e x0 f P (CoreOneEconomy.grown N D Γ H w).det u c z a →
       Stands W lbar k m0 M v0 vt c ch z v a →
       Kbar ≤ W.P.K0 →
       False := by
@@ -94,7 +95,7 @@ theorem complete_stands_incompatible_NEGATIVE {G : Type*} [Fintype G] [Decidable
   intro W e x0 f P u c m0 M v0 vt ch k z v a
     hprod hδ hβ hσ hx hComplete hStands hK
   have hunit := complete_stands_force_unit_price
-    (E := grown N D Γ H w) hok hComplete hStands
+    (E := CoreOneEconomy.grown N D Γ H w) hok hComplete hStands
   exact hNoUnit W m0 M v0 vt c ch k z v a
     hprod hδ hβ hσ hx hK hStands hunit
 
