@@ -34859,6 +34859,1070 @@ kind once, investment is charged once, and sector profit
 receiver, output buyer and investment supplier as cash
 counterparties remain NOWHERE. -/
 
+
+/-! R23 boundary continuity on the solvent set. Status:
+PROVED as stated, PARTIAL as regularity. The state value
+is continuous on the whole solvent set, boundary included,
+relative to that set. Audit caveats, worst first. First,
+relative is load bearing: off the solvent set the value is
+the empty supremum convention `0`, while boundary values
+are genuine attained maxima, so ambient continuity at a
+boundary state is false, as the NEGATIVE below shows in
+numbers. Second, concavity does not prove this: a concave
+function on a convex set can jump at the boundary relative
+to the set. What is used is structure, namely attainment,
+the zero leg feasible on the whole solvent set, node
+spending homogeneous in the leg so a fixed scale below one
+of an attainer is feasible at nearby solvent states,
+compactness of legs at nearby states from strictly
+positive intermediate and leaf spot prices and the final
+holding supply cap, and joint continuity of utility in
+the state and leg. Concavity, strict monotonicity and
+sign conditions on the dividend bundles are not used.
+Third, continuity on the solvent set gives no Lipschitz
+bound on the solvent set or at its boundary, and none is
+claimed; differentiability and an Euler equality are not
+claimed. Fourth, prices and dividend bundles are fixed in
+the standalone lemmas and existential at sector output in
+the headline, composed from R22 by name; no continuity in
+prices, dividends or the sector tuple, and no price
+formation, is proved. Fifth, solvent and boundary states
+need not satisfy the root budget, so they are states for
+the continuation problem, not feasible root deviations,
+and interiority at the equilibrium plans is not asserted;
+the inherited firm implication may be vacuous. Sixth,
+attainers have no clearing and no counterparty; the scaled
+leg is a proof device, not a trade, and every bump remains
+unpaid with counterparty NOWHERE inside the value
+function. Values are in utility units and credit no one;
+dividends are paid in kind once through the plan,
+investment is charged once in node endowment value and is
+not charged again, and sector profit receiver, output
+buyer and investment supplier as cash counterparties remain
+NOWHERE as in R13 to R22. -/
+
+/-- The solvent set is closed. -/
+theorem hhSolventSet_isClosed
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) :
+    IsClosed (hhSolventSet J P z i) := by
+  have hset : hhSolventSet J P z i
+      = ⋂ d, {s : hhState D G K |
+          0 ≤ hhStateResources J P z i s d} := by
+    ext s
+    simp only [hhSolventSet, Set.mem_setOf_eq,
+      Set.mem_iInter]
+  rw [hset]
+  exact isClosed_iInter fun d =>
+    isClosed_le continuous_const
+      (hhStateResources_continuous J P z i d)
+
+/-- The frontier of the solvent set is exactly the solvent
+states at which some node resources are zero. -/
+theorem hhSolventSet_frontier
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) :
+    frontier (hhSolventSet J P z i)
+      = {s ∈ hhSolventSet J P z i |
+          ∃ d, hhStateResources J P z i s d = 0} := by
+  ext s
+  rw [frontier, (hhSolventSet_isClosed J P z i).closure_eq,
+    hhSolventSet_interior J P z i]
+  constructor
+  · rintro ⟨hs, hnot⟩
+    refine ⟨hs, ?_⟩
+    by_contra hnone
+    push Not at hnone
+    exact hnot fun d =>
+      lt_of_le_of_ne (hs d) (Ne.symm (hnone d))
+  · rintro ⟨hs, d, hd⟩
+    refine ⟨hs, fun hstrict => ?_⟩
+    have h := hstrict d
+    rw [hd] at h
+    exact lt_irrefl 0 h
+
+/-- Scaling a node leg by a constant. -/
+def hhScaleLeg {D L G K : Type*} (t : ℝ)
+    (leg : hhLeg D L G K) : hhLeg D L G K :=
+  (fun d g => t * leg.1 d g,
+    fun d e g => t * leg.2.1 d e g,
+    fun d k => t * leg.2.2 d k)
+
+/-- Node spending is homogeneous in the leg. -/
+theorem seqMidSpend_scaleLeg (P : SeqPrices D L G K)
+    (s : hhState D G K) (t : ℝ) (leg : hhLeg D L G K)
+    (d : D) :
+    seqMidSpend P (hhPlanOfStateLeg s (hhScaleLeg t leg)) d
+      = t * seqMidSpend P (hhPlanOfStateLeg s leg) d := by
+  unfold seqMidSpend hhPlanOfStateLeg hhScaleLeg
+  rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum,
+    ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  refine congrArg₂ (· + ·) (congrArg₂ (· + ·) ?_ ?_) ?_
+  · exact Finset.sum_congr rfl fun g _ => by ring
+  · refine Finset.sum_congr rfl fun e _ => ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun g _ => by ring
+  · exact Finset.sum_congr rfl fun k _ => by ring
+
+/-- A scaled leg with scale in the unit interval is
+feasible at a state whenever the scaled node spending
+fits node resources at every node. -/
+theorem hhLegFeasible_scale
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (s : hhState D G K) {t : ℝ}
+    (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+    {leg : hhLeg D L G K}
+    (hleg : ∀ d g, 0 ≤ leg.1 d g)
+    (hleg2 : ∀ d e g, 0 ≤ leg.2.1 d e g)
+    (hleg3 : ∀ d k, 0 ≤ leg.2.2 d k)
+    (hleg4 : ∀ d k, leg.2.2 d k ≤ 1)
+    (hspend : ∀ d, t * seqMidSpend P
+        (hhPlanOfStateLeg s leg) d
+      ≤ hhStateResources J P z i s d) :
+    hhLegFeasible J P z i s (hhScaleLeg t leg) := by
+  refine ⟨fun d g => mul_nonneg ht0 (hleg d g),
+    fun d e g => mul_nonneg ht0 (hleg2 d e g),
+    fun d k => mul_nonneg ht0 (hleg3 d k),
+    fun d k => ?_, fun d => ?_⟩
+  · calc t * leg.2.2 d k ≤ 1 * 1 :=
+        mul_le_mul ht1 (hleg4 d k) (hleg3 d k) zero_le_one
+      _ = 1 := one_mul 1
+  · rw [seqMidSpend_scaleLeg]
+    exact hspend d
+
+/-- Utility is jointly continuous in the state and the
+node leg at fixed dividend bundles of any sign. -/
+theorem hhUtility_stateLeg_continuous
+    (J : JointLeafEconomy I K D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) :
+    Continuous fun p : hhState D G K × hhLeg D L G K =>
+      hhUtility J dm dl i (hhPlanOfStateLeg p.1 p.2) := by
+  refine (J.E.U_cont i).comp ?_
+  refine continuous_pi fun n => continuous_pi fun g => ?_
+  cases n with
+  | inl u =>
+      show Continuous
+        fun p : hhState D G K × hhLeg D L G K => p.1.1 g
+      exact (continuous_apply g).comp
+        (continuous_fst.comp continuous_fst)
+  | inr n =>
+      cases n with
+      | inl d =>
+          show Continuous
+            fun p : hhState D G K × hhLeg D L G K =>
+              p.2.1 d g + ∑ k, p.1.2.1 k * dm k d g
+          refine (((continuous_apply g).comp
+            ((continuous_apply d).comp
+              (continuous_fst.comp continuous_snd))).add ?_)
+          refine continuous_finsetSum _ fun k _ => ?_
+          exact ((continuous_apply k).comp
+            (continuous_fst.comp
+              (continuous_snd.comp continuous_fst))).mul
+            continuous_const
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          show Continuous
+            fun p : hhState D G K × hhLeg D L G K =>
+              p.2.2.1 d e g
+                + ∑ k, p.2.2.2 d k * dl k d e g
+          refine (((continuous_apply g).comp
+            ((continuous_apply e).comp
+              ((continuous_apply d).comp
+                (continuous_fst.comp
+                  (continuous_snd.comp
+                    continuous_snd))))).add ?_)
+          refine continuous_finsetSum _ fun k _ => ?_
+          exact ((continuous_apply k).comp
+            ((continuous_apply d).comp
+              (continuous_snd.comp
+                (continuous_snd.comp continuous_snd)))).mul
+            continuous_const
+
+/-- Utility of a feasible leg is at most the state
+value. -/
+theorem hhUtility_leg_le_stateValue
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) (s : hhState D G K) (leg : hhLeg D L G K)
+    (hleg : hhLegFeasible J P z i s leg) :
+    hhUtility J dm dl i (hhPlanOfStateLeg s leg)
+      ≤ hhStateValue J P z dm dl i s :=
+  hhUtility_le_stateValue J P z dm dl i s _
+    (hhContFeasible_of_leg J P z i s leg hleg)
+
+/-- Attainment in leg form on the solvent set. -/
+theorem hhStateValue_attained_leg
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) {s : hhState D G K}
+    (hs : s ∈ hhSolventSet J P z i) :
+    ∃ leg, hhLegFeasible J P z i s leg
+      ∧ hhUtility J dm dl i (hhPlanOfStateLeg s leg)
+          = hhStateValue J P z dm dl i s := by
+  obtain ⟨plan, hplan, hval⟩ :=
+    hhStateValue_attained J P z dm dl i hs
+  have hleg := hhLegFeasible_of_cont J P z i s plan hplan
+  refine ⟨(plan.xMid, plan.xLeaf, plan.c1), hleg.1, ?_⟩
+  have hutil : hhUtility J dm dl i plan
+      = hhUtility J dm dl i
+          (hhPlanOfStateLeg s
+            (plan.xMid, plan.xLeaf, plan.c1)) := by
+    unfold hhUtility hhPlanOfStateLeg
+    congr 1
+    funext n g
+    cases n with
+    | inl u =>
+        show plan.xRoot g = s.1 g
+        rw [hleg.2.1]
+    | inr n =>
+        cases n with
+        | inl d =>
+            show plan.xMid d g
+                + ∑ k, plan.a0 k * dm k d g
+              = plan.xMid d g
+                + ∑ k, s.2.1 k * dm k d g
+            rw [hleg.2.2.1]
+        | inr de => exact rfl
+  rw [← hutil]
+  exact hval
+
+
+/-- Intermediate goods in a feasible leg are bounded by
+node resources over the strictly positive spot price. -/
+theorem hhLegFeasible_xMid_le
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (s : hhState D G K) (leg : hhLeg D L G K)
+    (hleg : hhLegFeasible J P z i s leg) (d : D) (g : G) :
+    leg.1 d g
+      ≤ hhStateResources J P z i s d / P.piMid d g := by
+  have hterm : P.piMid d g * leg.1 d g
+      ≤ seqMidSpend P (hhPlanOfStateLeg s leg) d := by
+    unfold seqMidSpend hhPlanOfStateLeg
+    have ha : P.piMid d g * leg.1 d g
+        ≤ ∑ g', P.piMid d g' * leg.1 d g' :=
+      Finset.single_le_sum
+        (fun g' _ => mul_nonneg (P.piMid_pos d g').le
+          (hleg.1 d g')) (Finset.mem_univ g)
+    have hb : 0 ≤ ∑ e, ∑ g',
+        P.piLeaf d e g' * leg.2.1 d e g' :=
+      Finset.sum_nonneg fun e _ =>
+        Finset.sum_nonneg fun g' _ =>
+          mul_nonneg (P.piLeaf_pos d e g').le
+            (hleg.2.1 d e g')
+    have hc : 0 ≤ ∑ k, P.r1 d k * leg.2.2 d k :=
+      Finset.sum_nonneg fun k _ =>
+        mul_nonneg (P.r1_nonneg d k) (hleg.2.2.1 d k)
+    linarith
+  rw [le_div_iff₀ (P.piMid_pos d g)]
+  calc leg.1 d g * P.piMid d g
+      = P.piMid d g * leg.1 d g := by ring
+    _ ≤ hhStateResources J P z i s d :=
+        le_trans hterm (hleg.2.2.2.2 d)
+
+/-- Leaf goods in a feasible leg are bounded by node
+resources over the strictly positive forward price. -/
+theorem hhLegFeasible_xLeaf_le
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (s : hhState D G K) (leg : hhLeg D L G K)
+    (hleg : hhLegFeasible J P z i s leg)
+    (d : D) (e : L) (g : G) :
+    leg.2.1 d e g
+      ≤ hhStateResources J P z i s d / P.piLeaf d e g := by
+  have hterm : P.piLeaf d e g * leg.2.1 d e g
+      ≤ seqMidSpend P (hhPlanOfStateLeg s leg) d := by
+    unfold seqMidSpend hhPlanOfStateLeg
+    have hinner : P.piLeaf d e g * leg.2.1 d e g
+        ≤ ∑ g', P.piLeaf d e g' * leg.2.1 d e g' :=
+      Finset.single_le_sum
+        (fun g' _ => mul_nonneg (P.piLeaf_pos d e g').le
+          (hleg.2.1 d e g')) (Finset.mem_univ g)
+    have houter : (∑ g', P.piLeaf d e g' * leg.2.1 d e g')
+        ≤ ∑ e', ∑ g',
+            P.piLeaf d e' g' * leg.2.1 d e' g' :=
+      Finset.single_le_sum
+        (fun e' _ => Finset.sum_nonneg fun g' _ =>
+          mul_nonneg (P.piLeaf_pos d e' g').le
+            (hleg.2.1 d e' g')) (Finset.mem_univ e)
+    have ha : 0 ≤ ∑ g', P.piMid d g' * leg.1 d g' :=
+      Finset.sum_nonneg fun g' _ =>
+        mul_nonneg (P.piMid_pos d g').le (hleg.1 d g')
+    have hc : 0 ≤ ∑ k, P.r1 d k * leg.2.2 d k :=
+      Finset.sum_nonneg fun k _ =>
+        mul_nonneg (P.r1_nonneg d k) (hleg.2.2.1 d k)
+    linarith
+  rw [le_div_iff₀ (P.piLeaf_pos d e g)]
+  calc leg.2.1 d e g * P.piLeaf d e g
+      = P.piLeaf d e g * leg.2.1 d e g := by ring
+    _ ≤ hhStateResources J P z i s d :=
+        le_trans hterm (hleg.2.2.2.2 d)
+
+/-- Node spending is continuous in the leg. -/
+theorem seqMidSpend_leg_continuous (P : SeqPrices D L G K)
+    (s : hhState D G K) (d : D) :
+    Continuous fun leg : hhLeg D L G K =>
+      seqMidSpend P (hhPlanOfStateLeg s leg) d := by
+  unfold seqMidSpend hhPlanOfStateLeg
+  refine Continuous.add (Continuous.add ?_ ?_) ?_
+  · exact continuous_finsetSum _ fun g _ =>
+      continuous_const.mul
+        ((continuous_apply g).comp
+          ((continuous_apply d).comp continuous_fst))
+  · refine continuous_finsetSum _ fun e _ => ?_
+    exact continuous_finsetSum _ fun g _ =>
+      continuous_const.mul
+        ((continuous_apply g).comp
+          ((continuous_apply e).comp
+            ((continuous_apply d).comp
+              (continuous_fst.comp continuous_snd))))
+  · exact continuous_finsetSum _ fun k _ =>
+      continuous_const.mul
+        ((continuous_apply k).comp
+          ((continuous_apply d).comp
+            (continuous_snd.comp continuous_snd)))
+
+/-- Boundary continuity: the state value is continuous
+on the whole solvent set, boundary included, relative to
+the solvent set, at fixed prices and dividend bundles.
+The proof is sequential. Lower semicontinuity scales a
+fixed attainer at the limit state by a fixed factor below
+one, feasible at nearby solvent states including tight
+nodes where attainer spending is zero. Upper
+semicontinuity takes attainers at nearby states in a
+uniform compact leg box and passes to a convergent
+subsequence whose limit leg is feasible at the limit
+state. -/
+theorem hhStateValue_continuousOn_solventSet
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) :
+    ContinuousOn (hhStateValue J P z dm dl i)
+      (hhSolventSet J P z i) := by
+  rw [continuousOn_iff_continuous_restrict]
+  apply SeqContinuous.continuous
+  intro u s0 hu
+  have hstate : Filter.Tendsto (fun n => (u n).1)
+      Filter.atTop (nhds s0.1) :=
+    (continuous_subtype_val.tendsto s0).comp hu
+  have hsolv : ∀ n, (u n).1 ∈ hhSolventSet J P z i :=
+    fun n => (u n).2
+  have hsolv0 : s0.1 ∈ hhSolventSet J P z i := s0.2
+  have hres : ∀ d, Filter.Tendsto
+      (fun n => hhStateResources J P z i (u n).1 d)
+      Filter.atTop
+      (nhds (hhStateResources J P z i s0.1 d)) :=
+    fun d => ((hhStateResources_continuous J P z i d).tendsto
+      s0.1).comp hstate
+  obtain ⟨leg0, hleg0, hval0⟩ :=
+    hhStateValue_attained_leg J P z dm dl i hsolv0
+  have hchoose : ∀ n, ∃ leg,
+      hhLegFeasible J P z i (u n).1 leg
+        ∧ hhUtility J dm dl i
+            (hhPlanOfStateLeg (u n).1 leg)
+          = hhStateValue J P z dm dl i (u n).1 :=
+    fun n => hhStateValue_attained_leg J P z dm dl i
+      (hsolv n)
+  choose legn hlegn hvaln using hchoose
+  have hgoal : Filter.Tendsto
+      (fun n => hhStateValue J P z dm dl i (u n).1)
+      Filter.atTop
+      (nhds (hhStateValue J P z dm dl i s0.1)) := by
+    rw [Metric.tendsto_atTop]
+    intro ε hε
+    -- Lower bound by a fixed scale of the limit attainer.
+    have hscale_cont : Continuous fun t : ℝ =>
+        hhUtility J dm dl i
+          (hhPlanOfStateLeg s0.1 (hhScaleLeg t leg0)) := by
+      have hlegcont : Continuous fun t : ℝ =>
+          hhScaleLeg t leg0 := by
+        refine Continuous.prodMk ?_
+          (Continuous.prodMk ?_ ?_)
+        · exact continuous_pi fun d => continuous_pi
+            fun g => continuous_id.mul continuous_const
+        · exact continuous_pi fun d => continuous_pi
+            fun e => continuous_pi fun g =>
+              continuous_id.mul continuous_const
+        · exact continuous_pi fun d => continuous_pi
+            fun k => continuous_id.mul continuous_const
+      exact (hhUtility_stateLeg_continuous J dm dl i).comp
+        (continuous_const.prodMk hlegcont)
+    have hscale1 : hhUtility J dm dl i
+          (hhPlanOfStateLeg s0.1 (hhScaleLeg 1 leg0))
+        = hhStateValue J P z dm dl i s0.1 := by
+      have h1 : hhScaleLeg 1 leg0 = leg0 := by
+        obtain ⟨xM, xL, c1⟩ := leg0
+        simp [hhScaleLeg]
+      rw [h1]
+      exact hval0
+    obtain ⟨t, ht0, ht1, htutil⟩ : ∃ t : ℝ, 0 < t ∧ t < 1
+        ∧ hhStateValue J P z dm dl i s0.1 - ε
+          < hhUtility J dm dl i
+              (hhPlanOfStateLeg s0.1
+                (hhScaleLeg t leg0)) := by
+      have hev : ∀ᶠ t in nhds (1 : ℝ),
+          hhStateValue J P z dm dl i s0.1 - ε
+            < hhUtility J dm dl i
+                (hhPlanOfStateLeg s0.1
+                  (hhScaleLeg t leg0)) :=
+        (hscale_cont.tendsto 1).eventually
+          (eventually_gt_nhds (a :=
+            hhUtility J dm dl i
+              (hhPlanOfStateLeg s0.1 (hhScaleLeg 1 leg0)))
+            (b := hhStateValue J P z dm dl i s0.1 - ε)
+            (by rw [hscale1]; linarith))
+      obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.mp hev
+      refine ⟨1 - min (δ / 2) (1 / 2), by
+        have h1 : min (δ / 2) (1 / 2) ≤ 1 / 2 :=
+          min_le_right _ _
+        linarith, by
+        have h1 : 0 < min (δ / 2) (1 / 2) :=
+          lt_min (by linarith) (by norm_num)
+        linarith, hball _ ?_⟩
+      rw [Real.dist_eq]
+      have h1 : min (δ / 2) (1 / 2) ≤ δ / 2 := min_le_left _ _
+      have h2 : 0 < min (δ / 2) (1 / 2) :=
+        lt_min (by linarith) (by norm_num)
+      rw [abs_of_neg (by linarith : (1 - min (δ / 2) (1 / 2))
+        - 1 < 0)]
+      linarith
+    -- The scaled attainer is feasible at nearby states.
+    have hspend0 : ∀ d, seqMidSpend P
+          (hhPlanOfStateLeg s0.1 leg0) d
+        ≤ hhStateResources J P z i s0.1 d := hleg0.2.2.2.2
+    have hspendnn : ∀ d, 0 ≤ seqMidSpend P
+        (hhPlanOfStateLeg s0.1 leg0) d :=
+      fun d => seqMidSpend_nonneg_of_nonneg P _
+        hleg0.1 hleg0.2.1 hleg0.2.2.1 d
+    have hfeas_ev : ∀ᶠ n in Filter.atTop,
+        hhLegFeasible J P z i (u n).1
+          (hhScaleLeg t leg0) := by
+      have hper : ∀ d, ∀ᶠ n in Filter.atTop,
+          t * seqMidSpend P (hhPlanOfStateLeg s0.1 leg0) d
+            ≤ hhStateResources J P z i (u n).1 d := by
+        intro d
+        by_cases hsp : seqMidSpend P
+            (hhPlanOfStateLeg s0.1 leg0) d = 0
+        · filter_upwards with n
+          rw [hsp, mul_zero]
+          exact hsolv n d
+        · have hsppos : 0 < seqMidSpend P
+              (hhPlanOfStateLeg s0.1 leg0) d :=
+            lt_of_le_of_ne (hspendnn d) (Ne.symm hsp)
+          have hlt : t * seqMidSpend P
+                (hhPlanOfStateLeg s0.1 leg0) d
+              < hhStateResources J P z i s0.1 d := by
+            calc t * seqMidSpend P
+                    (hhPlanOfStateLeg s0.1 leg0) d
+                < 1 * seqMidSpend P
+                    (hhPlanOfStateLeg s0.1 leg0) d :=
+                  mul_lt_mul_of_pos_right ht1 hsppos
+              _ = seqMidSpend P
+                    (hhPlanOfStateLeg s0.1 leg0) d :=
+                  one_mul _
+              _ ≤ hhStateResources J P z i s0.1 d :=
+                  hspend0 d
+          exact ((hres d).eventually
+            (eventually_gt_nhds hlt)).mono
+            fun n hn => hn.le
+      filter_upwards [Filter.eventually_all.mpr hper]
+        with n hn
+      refine hhLegFeasible_scale J P z i (u n).1 ht0.le
+        ht1.le hleg0.1 hleg0.2.1 hleg0.2.2.1
+        hleg0.2.2.2.1 fun d => ?_
+      have hindep : seqMidSpend P
+            (hhPlanOfStateLeg (u n).1 leg0) d
+          = seqMidSpend P (hhPlanOfStateLeg s0.1 leg0) d :=
+        rfl
+      rw [hindep]
+      exact hn d
+    have hutil_tendsto : Filter.Tendsto
+        (fun n => hhUtility J dm dl i
+          (hhPlanOfStateLeg (u n).1 (hhScaleLeg t leg0)))
+        Filter.atTop
+        (nhds (hhUtility J dm dl i
+          (hhPlanOfStateLeg s0.1 (hhScaleLeg t leg0)))) :=
+      ((hhUtility_stateLeg_continuous J dm dl i).tendsto
+        (s0.1, hhScaleLeg t leg0)).comp
+        (hstate.prodMk tendsto_const_nhds)
+    have hlower : ∀ᶠ n in Filter.atTop,
+        hhStateValue J P z dm dl i s0.1 - ε
+          < hhStateValue J P z dm dl i (u n).1 := by
+      filter_upwards [hfeas_ev,
+        hutil_tendsto.eventually
+          (eventually_gt_nhds htutil)] with n hfeas hutil
+      exact lt_of_lt_of_le hutil
+        (hhUtility_leg_le_stateValue J P z dm dl i
+          (u n).1 (hhScaleLeg t leg0) hfeas)
+    -- Upper bound by compactness of nearby attainers.
+    have hupper : ∀ᶠ n in Filter.atTop,
+        hhStateValue J P z dm dl i (u n).1
+          < hhStateValue J P z dm dl i s0.1 + ε := by
+      by_contra hnot
+      rw [Filter.not_eventually] at hnot
+      obtain ⟨φ, hφmono, hφ⟩ :=
+        extraction_of_frequently_atTop
+          (hnot.mono fun n hn => le_of_not_gt hn)
+      set B : D -> ℝ := fun d =>
+        hhStateResources J P z i s0.1 d + 1 with hB
+      set box : Set (hhLeg D L G K) :=
+        (Set.univ.pi fun d => Set.univ.pi fun g =>
+            Set.Icc 0 (B d / P.piMid d g))
+          ×ˢ (Set.univ.pi fun d => Set.univ.pi fun e =>
+            Set.univ.pi fun g =>
+              Set.Icc 0 (B d / P.piLeaf d e g))
+          ×ˢ (Set.univ.pi fun _ : D => Set.univ.pi
+            fun _ : K => Set.Icc (0 : ℝ) 1) with hboxdef
+      have hbox_compact : IsCompact box :=
+        (isCompact_univ_pi fun _ => isCompact_univ_pi
+            fun _ => isCompact_Icc).prod
+          ((isCompact_univ_pi fun _ => isCompact_univ_pi
+              fun _ => isCompact_univ_pi fun _ =>
+                isCompact_Icc).prod
+            (isCompact_univ_pi fun _ => isCompact_univ_pi
+              fun _ => isCompact_Icc))
+      have hresφ : ∀ d, Filter.Tendsto
+          (fun n => hhStateResources J P z i (u (φ n)).1 d)
+          Filter.atTop
+          (nhds (hhStateResources J P z i s0.1 d)) :=
+        fun d => (hres d).comp hφmono.tendsto_atTop
+      have hbox_ev : ∀ᶠ n in Filter.atTop,
+          legn (φ n) ∈ box := by
+        have hper : ∀ d, ∀ᶠ n in Filter.atTop,
+            hhStateResources J P z i (u (φ n)).1 d ≤ B d := by
+          intro d
+          have hlt : hhStateResources J P z i s0.1 d
+              < B d := by rw [hB]; simp; linarith
+          exact ((hresφ d).eventually
+            (eventually_lt_nhds hlt)).mono
+            fun n hn => hn.le
+        filter_upwards [Filter.eventually_all.mpr hper]
+          with n hn
+        have hleg := hlegn (φ n)
+        refine ⟨Set.mem_univ_pi.mpr fun d =>
+            Set.mem_univ_pi.mpr fun g =>
+              ⟨hleg.1 d g, ?_⟩,
+          Set.mem_univ_pi.mpr fun d =>
+            Set.mem_univ_pi.mpr fun e =>
+              Set.mem_univ_pi.mpr fun g =>
+                ⟨hleg.2.1 d e g, ?_⟩,
+          Set.mem_univ_pi.mpr fun d =>
+            Set.mem_univ_pi.mpr fun k =>
+              ⟨hleg.2.2.1 d k, hleg.2.2.2.1 d k⟩⟩
+        · exact le_trans
+            (hhLegFeasible_xMid_le J P z i (u (φ n)).1
+              (legn (φ n)) hleg d g)
+            ((div_le_div_right (P.piMid_pos d g)).mpr
+              (hn d))
+        · exact le_trans
+            (hhLegFeasible_xLeaf_le J P z i (u (φ n)).1
+              (legn (φ n)) hleg d e g)
+            ((div_le_div_right (P.piLeaf_pos d e g)).mpr
+              (hn d))
+      obtain ⟨ψ, hψmono, hψ⟩ :=
+        extraction_of_eventually_atTop hbox_ev
+      obtain ⟨legstar, _hlegstar_box, θ, hθmono, hθlim⟩ :=
+        hbox_compact.tendsto_subseq
+          (x := fun n => legn (φ (ψ n))) hψ
+      set m : ℕ -> ℕ := fun n => φ (ψ (θ n)) with hm
+      have hmmono : StrictMono m :=
+        hφmono.comp (hψmono.comp hθmono)
+      have hstate_m : Filter.Tendsto (fun n => (u (m n)).1)
+          Filter.atTop (nhds s0.1) :=
+        hstate.comp hmmono.tendsto_atTop
+      have hleg_m : Filter.Tendsto (fun n => legn (m n))
+          Filter.atTop (nhds legstar) := hθlim
+      have hutil_m : Filter.Tendsto
+          (fun n => hhUtility J dm dl i
+            (hhPlanOfStateLeg (u (m n)).1 (legn (m n))))
+          Filter.atTop
+          (nhds (hhUtility J dm dl i
+            (hhPlanOfStateLeg s0.1 legstar))) :=
+        ((hhUtility_stateLeg_continuous J dm dl i).tendsto
+          (s0.1, legstar)).comp
+          (hstate_m.prodMk hleg_m)
+      have hge : hhStateValue J P z dm dl i s0.1 + ε
+          ≤ hhUtility J dm dl i
+              (hhPlanOfStateLeg s0.1 legstar) := by
+        refine le_of_tendsto_of_tendsto tendsto_const_nhds
+          hutil_m (Filter.Eventually.of_forall fun n => ?_)
+        rw [hvaln (m n)]
+        exact hφ (ψ (θ n))
+      have hlegstar : hhLegFeasible J P z i s0.1 legstar := by
+        have hcoord1 : ∀ d g, Filter.Tendsto
+            (fun n => (legn (m n)).1 d g) Filter.atTop
+            (nhds (legstar.1 d g)) :=
+          fun d g => (((continuous_apply g).comp
+            ((continuous_apply d).comp
+              continuous_fst)).tendsto legstar).comp hleg_m
+        have hcoord2 : ∀ d e g, Filter.Tendsto
+            (fun n => (legn (m n)).2.1 d e g) Filter.atTop
+            (nhds (legstar.2.1 d e g)) :=
+          fun d e g => (((continuous_apply g).comp
+            ((continuous_apply e).comp
+              ((continuous_apply d).comp
+                (continuous_fst.comp
+                  continuous_snd)))).tendsto
+              legstar).comp hleg_m
+        have hcoord3 : ∀ d k, Filter.Tendsto
+            (fun n => (legn (m n)).2.2 d k) Filter.atTop
+            (nhds (legstar.2.2 d k)) :=
+          fun d k => (((continuous_apply k).comp
+            ((continuous_apply d).comp
+              (continuous_snd.comp
+                continuous_snd))).tendsto legstar).comp
+            hleg_m
+        refine ⟨fun d g => le_of_tendsto_of_tendsto
+            tendsto_const_nhds (hcoord1 d g)
+            (Filter.Eventually.of_forall fun n =>
+              (hlegn (m n)).1 d g),
+          fun d e g => le_of_tendsto_of_tendsto
+            tendsto_const_nhds (hcoord2 d e g)
+            (Filter.Eventually.of_forall fun n =>
+              (hlegn (m n)).2.1 d e g),
+          fun d k => le_of_tendsto_of_tendsto
+            tendsto_const_nhds (hcoord3 d k)
+            (Filter.Eventually.of_forall fun n =>
+              (hlegn (m n)).2.2.1 d k),
+          fun d k => le_of_tendsto_of_tendsto
+            (hcoord3 d k) tendsto_const_nhds
+            (Filter.Eventually.of_forall fun n =>
+              (hlegn (m n)).2.2.2.1 d k),
+          fun d => ?_⟩
+        have hspend_tendsto : Filter.Tendsto
+            (fun n => seqMidSpend P
+              (hhPlanOfStateLeg (u (m n)).1 (legn (m n))) d)
+            Filter.atTop
+            (nhds (seqMidSpend P
+              (hhPlanOfStateLeg s0.1 legstar) d)) :=
+          ((seqMidSpend_leg_continuous P s0.1 d).tendsto
+            legstar).comp hleg_m
+        have hres_m : Filter.Tendsto
+            (fun n => hhStateResources J P z i
+              (u (m n)).1 d)
+            Filter.atTop
+            (nhds (hhStateResources J P z i s0.1 d)) :=
+          (hres d).comp hmmono.tendsto_atTop
+        exact le_of_tendsto_of_tendsto hspend_tendsto
+          hres_m (Filter.Eventually.of_forall fun n =>
+            (hlegn (m n)).2.2.2.2 d)
+      have hle : hhUtility J dm dl i
+            (hhPlanOfStateLeg s0.1 legstar)
+          ≤ hhStateValue J P z dm dl i s0.1 :=
+        hhUtility_leg_le_stateValue J P z dm dl i s0.1
+          legstar hlegstar
+      linarith
+    filter_upwards [hlower, hupper] with n hn1 hn2
+    rw [Real.dist_eq, abs_lt]
+    constructor <;> linarith
+  simpa [Set.restrict_apply] using hgoal
+
+/-- Boundary regularity bundle: the R22 regularity bundle
+verbatim, plus closedness and frontier of the solvent set,
+continuity on the whole solvent set relative to it,
+continuity within the solvent set at every solvent state
+including frontier states, and upper and lower
+semicontinuity on the solvent set. -/
+def hhStateBoundaryRegularity
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) : Prop :=
+  hhStateRegularity J P z dm dl i
+    ∧ IsClosed (hhSolventSet J P z i)
+    ∧ frontier (hhSolventSet J P z i)
+        = {s ∈ hhSolventSet J P z i |
+            ∃ d, hhStateResources J P z i s d = 0}
+    ∧ ContinuousOn (hhStateValue J P z dm dl i)
+        (hhSolventSet J P z i)
+    ∧ (∀ s ∈ hhSolventSet J P z i,
+        ContinuousWithinAt (hhStateValue J P z dm dl i)
+          (hhSolventSet J P z i) s)
+    ∧ UpperSemicontinuousOn (hhStateValue J P z dm dl i)
+        (hhSolventSet J P z i)
+    ∧ LowerSemicontinuousOn (hhStateValue J P z dm dl i)
+        (hhSolventSet J P z i)
+
+/-- The boundary regularity bundle holds at every given
+prices and dividend bundles, for every household. -/
+theorem hhStateBoundaryRegularity_all
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) :
+    hhStateBoundaryRegularity J P z dm dl i := by
+  have hcont := hhStateValue_continuousOn_solventSet
+    J P z dm dl i
+  exact ⟨hhStateRegularity_all J P z dm dl i,
+    hhSolventSet_isClosed J P z i,
+    hhSolventSet_frontier J P z i, hcont,
+    fun s hs => hcont s hs,
+    hcont.upperSemicontinuousOn,
+    hcont.lowerSemicontinuousOn⟩
+
+/-- R23 headline, composing the R22 headline by name under
+`jointLeafBoxLarge` and retaining every conjunction
+verbatim, plus the boundary regularity bundle at sector
+output dividends for every household and continuity within
+the solvent set at each equilibrium state, whether that
+state is interior or on the frontier. Interiority,
+Lipschitz regularity on the solvent set, differentiability
+and an Euler equality are not asserted. -/
+theorem jointLeaf_boundary_continuity_exists
+    {I : Type uI} {D L : Type uDL} {G : Type uG}
+    {K : Type uK}
+    [Fintype I] [Fintype K] [Fintype D] [Fintype L]
+    [Fintype G] [Nonempty I] [Nonempty D] [Nonempty L]
+    [Nonempty G] [DecidableEq D] [DecidableEq G]
+    [DecidableEq K] [DecidableEq L]
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J) :
+    ∃ (P : SeqPrices D L G K)
+      (z : K -> TreeTuple D L G)
+      (plans : I -> SeqPlan D L G K),
+      seqEquilibrium J P z plans
+      ∧ sectorCashBudgets J P z plans
+      ∧ (∀ k d, sectorNodeOptimal J.S P k d ((z k).1 d)
+            (sectorContOf (z k) d))
+      ∧ (∀ k, (∀ g, (z k).2.2.1 g
+              = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+                  (fun _ => (z k).1) k g)
+            ∧ ∀ d g, (z k).2.2.2.1 d g
+                = reqMid J.S.Δ (fun _ => (z k).1)
+                    (fun _ => (z k).2.1) k d g)
+      ∧ ((∀ k, P.q0 k
+              = seqDivValueRoot P (sectorOutMid z) k)
+            ∧ (∀ d k, P.r1 d k
+                = seqDivValueMid P (sectorOutLeaf z) d k)
+            ∧ (∑ d, P.rho d) ≤ 1
+            -> ∃ firmPlans : I -> SeqPlan D L G K,
+                firmEquilibrium J P z
+                    (firmFullPayoutPolicy P z) firmPlans
+                  ∧ ∀ i, firmConsumption (firmPlans i)
+                      = planLeafWithDividends
+                          (sectorOutMid z) (sectorOutLeaf z)
+                          (seqBundle (plans i)))
+      ∧ (∀ k, seqSectorProfit P (z k)
+            = sectorRootValue J.S P k (z k).1 (z k).2.2.1
+          ∧ (∀ d, sectorNodeValue P d
+                (sectorContOf (z k) d)
+              = sectorValueMid J.S P k d ((z k).1 d))
+          ∧ (∀ (s : D -> G -> ℝ) (invRoot : G -> ℝ),
+              sectorRootFeasible J.S k s invRoot ->
+              sectorRootValue J.S P k s invRoot
+                ≤ sectorRootValue J.S P k (z k).1
+                    (z k).2.2.1)
+          ∧ seqSectorProfit P (z k)
+              = sectorValueRoot J.S P k
+          ∧ firmEquityValueAt P k
+              (firmFullPayoutPolicy P z)
+              = sectorValueRoot J.S P k)
+      ∧ (∀ k, sectorValueRegularity J.S P k)
+      ∧ (∀ k, sectorScheduleDepth2Join J.S P k
+          ∧ seqSectorProfit P (z k)
+              = sectorScheduleValue J.S k 2
+                  (sectorScheduleRootPrices P)
+                  (J.S.stockRoot k)
+          ∧ ∀ d, sectorNodeValue P d
+                (sectorContOf (z k) d)
+              = sectorScheduleValue J.S k 1
+                  (sectorScheduleMidPrices P d) ((z k).1 d))
+      ∧ (∀ i, hhCappedFeasible J P z i (plans i)
+          ∧ hhUtility J (sectorOutMid z) (sectorOutLeaf z)
+              i (plans i)
+            = hhRootValue J P z (sectorOutMid z)
+                (sectorOutLeaf z) i
+          ∧ hhUtility J (sectorOutMid z) (sectorOutLeaf z)
+              i (plans i)
+            = hhContValue J P z (sectorOutMid z)
+                (sectorOutLeaf z) i (plans i)
+          ∧ (∀ d, hhUtility J (sectorOutMid z)
+                (sectorOutLeaf z) i (plans i)
+              = hhNodeValue J P z (sectorOutMid z)
+                  (sectorOutLeaf z) i (plans i) d)
+          ∧ (∀ rootLeg : SeqPlan D L G K,
+              hhRootLegFeasible J P z i rootLeg ->
+              hhContValue J P z (sectorOutMid z)
+                  (sectorOutLeaf z) i rootLeg
+                ≤ hhContValue J P z (sectorOutMid z)
+                    (sectorOutLeaf z) i (plans i))
+          ∧ ∀ (d : D) (δ : ℝ), 0 < δ ->
+              hhContValue J P z (sectorOutMid z)
+                  (sectorOutLeaf z) i (plans i)
+                < hhContValue J P z (sectorOutMid z)
+                    (sectorOutLeaf z) i
+                    { plans i with
+                      b := Function.update (plans i).b d
+                        ((plans i).b d + δ) })
+      ∧ (∀ i, hhStateRegularity J P z (sectorOutMid z)
+            (sectorOutLeaf z) i
+          ∧ ((plans i).xRoot, (plans i).a0, (plans i).a1,
+              (plans i).b)
+            ∈ hhSolventSet J P z i
+          ∧ hhStateValue J P z (sectorOutMid z)
+              (sectorOutLeaf z) i
+              ((plans i).xRoot, (plans i).a0,
+                (plans i).a1, (plans i).b)
+            = hhContValue J P z (sectorOutMid z)
+                (sectorOutLeaf z) i (plans i))
+      ∧ ∀ i, hhStateBoundaryRegularity J P z
+            (sectorOutMid z) (sectorOutLeaf z) i
+          ∧ ContinuousWithinAt
+              (hhStateValue J P z (sectorOutMid z)
+                (sectorOutLeaf z) i)
+              (hhSolventSet J P z i)
+              ((plans i).xRoot, (plans i).a0,
+                (plans i).a1, (plans i).b) := by
+  obtain ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
+    hrec, hreg, hjoin, hhh, hreg2⟩ :=
+    jointLeaf_continuation_value_regularity_exists J hM
+  refine ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
+    hrec, hreg, hjoin, hhh, hreg2, fun i => ?_⟩
+  have hb := hhStateBoundaryRegularity_all J P z
+    (sectorOutMid z) (sectorOutLeaf z) i
+  exact ⟨hb, hb.2.2.2.2.1 _ (hreg2 i).2.1⟩
+
+/-- The numeric witness state is continuous in the bond
+position. -/
+theorem hhWitnessState_continuous :
+    Continuous fun b : ℝ => hhWitnessState b := by
+  unfold hhWitnessState
+  refine Continuous.prodMk continuous_const
+    (Continuous.prodMk continuous_const
+      (Continuous.prodMk continuous_const ?_))
+  exact continuous_pi fun _ => continuous_id
+
+/-- The numeric witness boundary state is solvent, on
+the frontier, with zero node resources at both nodes and
+value `5`, not the empty supremum convention. -/
+theorem hhWitnessState_boundary :
+    hhWitnessState (-3)
+        ∈ hhSolventSet jointLeafWitnessEconomy
+            sectorValueWitnessPrices hhWitnessZ 0
+      ∧ hhWitnessState (-3)
+          ∈ frontier (hhSolventSet jointLeafWitnessEconomy
+              sectorValueWitnessPrices hhWitnessZ 0)
+      ∧ (∀ d : Bool, hhStateResources
+            jointLeafWitnessEconomy
+            sectorValueWitnessPrices hhWitnessZ 0
+            (hhWitnessState (-3)) d = 0)
+      ∧ hhStateValue jointLeafWitnessEconomy
+            sectorValueWitnessPrices hhWitnessZ
+            (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+            (hhWitnessState (-3)) = 5 := by
+  have hsolv : hhWitnessState (-3)
+      ∈ hhSolventSet jointLeafWitnessEconomy
+          sectorValueWitnessPrices hhWitnessZ 0 := by
+    intro d
+    rw [hhWitness_resources]
+    norm_num
+  refine ⟨hsolv, ?_, fun d => by
+      rw [hhWitness_resources]; norm_num, ?_⟩
+  · rw [hhSolventSet_frontier]
+    exact ⟨hsolv, false, by
+      rw [hhWitness_resources]; norm_num⟩
+  · have h := hhStateValue_witness (-3) (by norm_num)
+    norm_num at h
+    exact h
+
+/-- Relative continuity at the numeric boundary along
+the bond ray from the solvent side: values tend to `5`
+as the bond position tends to `-3` from above, by the
+exact formula `17 + 4 * b`. -/
+theorem hhStateValue_witness_tendsto_boundary :
+    Filter.Tendsto
+      (fun b : ℝ => hhStateValue jointLeafWitnessEconomy
+        sectorValueWitnessPrices hhWitnessZ
+        (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+        (hhWitnessState b))
+      (nhdsWithin (-3) (Set.Ici (-3))) (nhds 5) := by
+  have heq : (fun b : ℝ =>
+        hhStateValue jointLeafWitnessEconomy
+          sectorValueWitnessPrices hhWitnessZ
+          (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+          (hhWitnessState b))
+      =ᶠ[nhdsWithin (-3) (Set.Ici (-3))]
+        fun b : ℝ => 17 + 4 * b := by
+    filter_upwards [self_mem_nhdsWithin] with b hb
+    exact hhStateValue_witness b hb
+  refine Filter.Tendsto.congr' heq ?_
+  have h : Filter.Tendsto (fun b : ℝ => 17 + 4 * b)
+      (nhds (-3)) (nhds (17 + 4 * (-3))) :=
+    (continuous_const.add
+      (continuous_const.mul continuous_id)).tendsto _
+  norm_num at h
+  exact h.mono_left nhdsWithin_le_nhds
+
+/-- NEGATIVE, dropping exactly the restriction to the
+solvent set in the same numeric model: the state value
+is continuous within the solvent set at the boundary
+state, with value `5`, but it is not continuous at that
+state in the ambient space, since insolvent states with
+bond position `-3 - 1 / (n + 1)` tend to it with value
+`0` by the empty supremum convention. Relativity to the
+solvent set is load bearing. -/
+theorem household_value_boundary_NEGATIVE :
+    ContinuousWithinAt
+        (hhStateValue jointLeafWitnessEconomy
+          sectorValueWitnessPrices hhWitnessZ
+          (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0)
+        (hhSolventSet jointLeafWitnessEconomy
+          sectorValueWitnessPrices hhWitnessZ 0)
+        (hhWitnessState (-3))
+      ∧ hhStateValue jointLeafWitnessEconomy
+          sectorValueWitnessPrices hhWitnessZ
+          (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+          (hhWitnessState (-3)) = 5
+      ∧ ¬ ContinuousAt
+          (hhStateValue jointLeafWitnessEconomy
+            sectorValueWitnessPrices hhWitnessZ
+            (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0)
+          (hhWitnessState (-3)) := by
+  refine ⟨(hhStateValue_continuousOn_solventSet
+      jointLeafWitnessEconomy sectorValueWitnessPrices
+      hhWitnessZ (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0)
+      _ hhWitnessState_boundary.1,
+    hhWitnessState_boundary.2.2.2, fun hcont => ?_⟩
+  have hseq_state : Filter.Tendsto
+      (fun n : ℕ => hhWitnessState
+        (-3 - 1 / (n + 1 : ℝ)))
+      Filter.atTop (nhds (hhWitnessState (-3))) := by
+    refine (hhWitnessState_continuous.tendsto _).comp ?_
+    have h1 : Filter.Tendsto
+        (fun n : ℕ => (1 : ℝ) / (n + 1 : ℝ))
+        Filter.atTop (nhds 0) := by
+      have h := tendsto_one_div_add_atTop_nhds_zero_nat
+      simpa using h
+    have h2 := tendsto_const_nhds.sub h1
+    simpa using h2
+  have hseq_val : Filter.Tendsto
+      (fun n : ℕ => hhStateValue jointLeafWitnessEconomy
+        sectorValueWitnessPrices hhWitnessZ
+        (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+        (hhWitnessState (-3 - 1 / (n + 1 : ℝ))))
+      Filter.atTop (nhds 5) := by
+    have h := (hcont.tendsto).comp hseq_state
+    rwa [hhWitnessState_boundary.2.2.2] at h
+  have hzero : ∀ n : ℕ, hhStateValue
+        jointLeafWitnessEconomy sectorValueWitnessPrices
+        hhWitnessZ (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+        (hhWitnessState (-3 - 1 / (n + 1 : ℝ))) = 0 := by
+    intro n
+    refine hhStateValue_witness_insolvent _ ?_
+    have hpos : (0 : ℝ) < 1 / (n + 1 : ℝ) := by
+      positivity
+    linarith
+  have hlim0 : Filter.Tendsto
+      (fun n : ℕ => hhStateValue jointLeafWitnessEconomy
+        sectorValueWitnessPrices hhWitnessZ
+        (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+        (hhWitnessState (-3 - 1 / (n + 1 : ℝ))))
+      Filter.atTop (nhds 0) := by
+    simp only [hzero]
+    exact tendsto_const_nhds
+  have h55 : (5 : ℝ) = 0 :=
+    tendsto_nhds_unique hseq_val hlim0
+  norm_num at h55
+
+/-- R23 witness, applying the headline by name to
+`jointLeafWitnessEconomy` and retaining its conjunctions,
+with the boundary regularity bundle at sector output
+dividends, continuity within the solvent set at each
+equilibrium state, the numeric frontier state with value
+`5`, relative continuity along the bond ray into the
+boundary, and failure of ambient continuity there. -/
+theorem jointLeaf_boundary_continuity_witness :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium jointLeafWitnessEconomy P z plans
+      ∧ (∀ i, hhCappedFeasible jointLeafWitnessEconomy P z
+            i (plans i)
+          ∧ hhUtility jointLeafWitnessEconomy
+              (sectorOutMid z) (sectorOutLeaf z) i (plans i)
+            = hhContValue jointLeafWitnessEconomy P z
+                (sectorOutMid z) (sectorOutLeaf z) i
+                (plans i)
+          ∧ hhStateBoundaryRegularity
+              jointLeafWitnessEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i
+          ∧ ContinuousWithinAt
+              (hhStateValue jointLeafWitnessEconomy P z
+                (sectorOutMid z) (sectorOutLeaf z) i)
+              (hhSolventSet jointLeafWitnessEconomy P z i)
+              ((plans i).xRoot, (plans i).a0,
+                (plans i).a1, (plans i).b))
+      ∧ jointLeafWitnessEconomy.M = 10
+      ∧ (∀ i k, leafWitnessEconomy.theta i k = 1 / 2)
+      ∧ hhWitnessState (-3)
+          ∈ frontier (hhSolventSet jointLeafWitnessEconomy
+              sectorValueWitnessPrices hhWitnessZ 0)
+      ∧ hhStateValue jointLeafWitnessEconomy
+            sectorValueWitnessPrices hhWitnessZ
+            (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+            (hhWitnessState (-3)) = 5
+      ∧ Filter.Tendsto
+          (fun b : ℝ => hhStateValue
+            jointLeafWitnessEconomy
+            sectorValueWitnessPrices hhWitnessZ
+            (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+            (hhWitnessState b))
+          (nhdsWithin (-3) (Set.Ici (-3))) (nhds 5)
+      ∧ ¬ ContinuousAt
+          (hhStateValue jointLeafWitnessEconomy
+            sectorValueWitnessPrices hhWitnessZ
+            (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0)
+          (hhWitnessState (-3)) := by
+  obtain ⟨P, z, plans, heq, _hcash, _hnode, _hreq, _hcond,
+    _hrec, _hreg, _hjoin, hhh, _hreg2, hb⟩ :=
+    jointLeaf_boundary_continuity_exists
+      jointLeafWitnessEconomy jointLeafWitness_boxLarge
+  exact ⟨P, z, plans, heq,
+    fun i => ⟨(hhh i).1, (hhh i).2.2.1, (hb i).1,
+      (hb i).2⟩, rfl, fun i k => rfl,
+    hhWitnessState_boundary.2.1,
+    hhWitnessState_boundary.2.2.2,
+    hhStateValue_witness_tendsto_boundary,
+    household_value_boundary_NEGATIVE.2.2⟩
+
+/-! R23 closing limits. Proved in this round: the solvent
+set is closed with frontier exactly zero node resources
+somewhere; utility jointly continuous in state and leg;
+leg bounds and spend continuity exported; attainment in
+leg form; continuity of the state value on the whole
+solvent set relative to it, boundary included, by scaling
+a fixed attainer below one for the lower bound and
+compactness of nearby attainers for the upper bound;
+upper and lower semicontinuity on the solvent set; the
+headline composing R22 by name and retaining every
+conjunction plus the boundary bundle and continuity
+within the solvent set at equilibrium states; the witness
+with frontier value `5` and relative continuity along the
+bond ray; and the NEGATIVE dropping exactly the solvent
+restriction, ambient continuity at the boundary being
+false. PARTIAL and OPEN: Lipschitz regularity on the
+solvent set or at its boundary is OPEN, not proved and
+not disproved here; global continuity is false by the
+NEGATIVE; differentiability and an Euler equality are not
+claimed; continuity in prices, dividends or the sector
+tuple and price formation are not proved; solvent states
+need not satisfy the root budget; interiority at
+equilibrium plans is not asserted; attainers and scaled
+legs have no clearing or counterparty and every bump is
+unpaid with counterparty NOWHERE inside the value
+function. Values credit no one, dividends are paid in
+kind once, investment is charged once, and sector profit
+receiver, output buyer and investment supplier as cash
+counterparties remain NOWHERE. -/
+
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -35570,3 +36634,23 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.household_value_solvency_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.household_value_c1_cap_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.household_value_strict_concavity_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.hhSolventSet_isClosed
+#print axioms GeneralOwnershipTreeTrade.hhSolventSet_frontier
+#print axioms GeneralOwnershipTreeTrade.hhScaleLeg
+#print axioms GeneralOwnershipTreeTrade.seqMidSpend_scaleLeg
+#print axioms GeneralOwnershipTreeTrade.hhLegFeasible_scale
+#print axioms GeneralOwnershipTreeTrade.hhUtility_stateLeg_continuous
+#print axioms GeneralOwnershipTreeTrade.hhUtility_leg_le_stateValue
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_attained_leg
+#print axioms GeneralOwnershipTreeTrade.hhLegFeasible_xMid_le
+#print axioms GeneralOwnershipTreeTrade.hhLegFeasible_xLeaf_le
+#print axioms GeneralOwnershipTreeTrade.seqMidSpend_leg_continuous
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_continuousOn_solventSet
+#print axioms GeneralOwnershipTreeTrade.hhStateBoundaryRegularity
+#print axioms GeneralOwnershipTreeTrade.hhStateBoundaryRegularity_all
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_boundary_continuity_exists
+#print axioms GeneralOwnershipTreeTrade.hhWitnessState_continuous
+#print axioms GeneralOwnershipTreeTrade.hhWitnessState_boundary
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_witness_tendsto_boundary
+#print axioms GeneralOwnershipTreeTrade.household_value_boundary_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_boundary_continuity_witness
