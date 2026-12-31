@@ -124,4 +124,64 @@ theorem claim_value_factorisation
     (c : Claim) (u : Numeraire) (t : Date) :
     claimMarketValue q p c u t = p.unitPrice c u t * q.quantity c t := rfl
 
+
+/-! ## Ownership normalisation
+
+The canonical ownership coordinate is a genuine share vector only when the
+registered total is strictly positive. Non-negativity and unit aggregation
+are therefore stated with their exact hypotheses, rather than built into the
+definition or assumed globally.
+-/
+
+/-- A non-negative registered position has a non-negative normalised share
+whenever the aggregate registered quantity is positive. -/
+theorem ownershipShare_nonneg
+    {Holder Object Right Date : Type*} [Fintype Holder]
+    (r : OwnershipRegister Holder Object Right Date)
+    (o : Object) (k : Right) (t : Date) (h : Holder)
+    (hPosition : 0 ≤ r.position h o k t)
+    (hTotal : 0 < registeredTotal r o k t) :
+    0 ≤ ownershipShare r o k t h := by
+  exact div_nonneg hPosition (le_of_lt hTotal)
+
+/-- The canonical ownership shares sum to one whenever the registered total
+is positive. This is the normalisation theorem underlying both physical and
+claims-based projections. -/
+theorem ownershipShare_sum_eq_one
+    {Holder Object Right Date : Type*} [Fintype Holder]
+    (r : OwnershipRegister Holder Object Right Date)
+    (o : Object) (k : Right) (t : Date)
+    (hTotal : 0 < registeredTotal r o k t) :
+    (∑ h, ownershipShare r o k t h) = 1 := by
+  calc
+    (∑ h, ownershipShare r o k t h)
+        = (∑ h, r.position h o k t) / registeredTotal r o k t := by
+            simp [ownershipShare]
+    _ = 1 := by
+      rw [registeredTotal]
+      exact div_self (ne_of_gt hTotal)
+
+/-- Physical-capital projection preserves non-negativity when both the
+registered positions and the physical-capital denominator are non-negative
+and strictly positive, respectively. -/
+theorem ownershipShare_physical_nonneg
+    {Holder Object Right Date : Type*} [Fintype Holder]
+    (r : OwnershipRegister Holder Object Right Date)
+    (o : Object) (k : Right) (t : Date) (h : Holder)
+    (K : ℝ) (hTotal : registeredTotal r o k t = K)
+    (hPosition : 0 ≤ r.position h o k t) (hK : 0 < K) :
+    0 ≤ r.position h o k t / K := by
+  exact div_nonneg hPosition (le_of_lt hK)
+
+/-- Claims-base projection preserves non-negativity independently of the
+physical-capital coordinate. -/
+theorem ownershipShare_claims_nonneg
+    {Holder Object Right Date : Type*} [Fintype Holder]
+    (r : OwnershipRegister Holder Object Right Date)
+    (o : Object) (k : Right) (t : Date) (h : Holder)
+    (V : ℝ) (hTotal : registeredTotal r o k t = V)
+    (hPosition : 0 ≤ r.position h o k t) (hV : 0 < V) :
+    0 ≤ r.position h o k t / V := by
+  exact div_nonneg hPosition (le_of_lt hV)
+
 end CommonEconomicOntology
