@@ -177,4 +177,49 @@ theorem legacy_proportional_decisiveness_iff
     (kN V ρ z n / vIn V qfun v n) quota S hWedge
 
 
+
+/-- Decisiveness depends only on the pointwise voting-weight function.
+This lets representation-specific rules recover the same collective
+decision whenever their transformed weights coincide. -/
+theorem decisive_congr
+    {I : Type*} [Fintype I] [DecidableEq I]
+    {w₁ w₂ : I → ℝ} (q : ℝ) (S : Finset I)
+    (hWeights : ∀ i, w₁ i = w₂ i) :
+    VotingPower.Decisive w₁ q S ↔ VotingPower.Decisive w₂ q S := by
+  subst w₂
+  rfl
+
+/-- Positive common scaling preserves threshold classification when the
+constitutional threshold is scaled by the same factor. -/
+theorem threshold_classification_scale_iff
+    (x threshold scale : ℝ) (hScale : 0 < scale) :
+    scale * threshold ≤ scale * x ↔ threshold ≤ x :=
+  mul_le_mul_iff_of_pos_left hScale
+
+/-- If two ownership representations have the same threshold
+classification for every holder, binary threshold authority is identical.
+The underlying ownership quantities need not be equal. -/
+theorem threshold_authority_congr
+    {I : Type*} (ownership₁ ownership₂ : I → ℝ)
+    (threshold : ℝ)
+    (hClass : ∀ i,
+      (threshold ≤ ownership₁ i) ↔ (threshold ≤ ownership₂ i)) :
+    (fun i => if threshold ≤ ownership₁ i then (1 : ℝ) else 0) =
+      (fun i => if threshold ≤ ownership₂ i then (1 : ℝ) else 0) := by
+  funext i
+  by_cases h₁ : threshold ≤ ownership₁ i
+  · have h₂ := (hClass i).mp h₁
+    simp [h₁, h₂]
+  · have h₂ : ¬ threshold ≤ ownership₂ i := by
+      intro h
+      exact h₁ ((hClass i).mpr h)
+    simp [h₁, h₂]
+
+/-- Equal voting is invariant under arbitrary changes in ownership because
+its authority weights are constant. -/
+theorem equal_weights_congr
+    {I : Type*} (ownership₁ ownership₂ : I → ℝ) :
+    (fun _ : I => (1 : ℝ)) = (fun _ : I => (1 : ℝ)) := rfl
+
+
 end CommonEquilibriumCorrespondence
