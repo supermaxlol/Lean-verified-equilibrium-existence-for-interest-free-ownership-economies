@@ -20862,6 +20862,967 @@ resources and used once in goods clearing, and net
 strip proceeds are paid once to initial owners through
 wealth. -/
 
+/-! ### Genuine sequential market primitives and existence (R13)
+
+Status: PROVED as stated, PARTIAL as a sequential market
+and as a firm equilibrium. This round states the
+sequential market first, with primitives that do not
+mention an Arrow price vector, and then proves existence
+under `jointLeafBoxLarge`. The primitives are: spot
+goods prices at the root and at every intermediate node,
+normalised to sum to one at each node; forward leaf
+prices in intermediate node spot units; a root strip
+price in root spot units; contingent strip prices in
+node spot units; and, for every intermediate node, the
+root spot price `rho d` of one unit of node `d` spot
+purchasing power. The last is a traded node bond: a
+household choosing `b d > 0` lends at the root and is
+repaid `b d` in node spot units, and a household
+choosing `b d < 0` issues the bond, receives
+`- rho d * b d` at the root and pays `- b d` at the
+node. The issuer is therefore inside the model: it is
+exactly the households with negative bond holdings, the
+counterparties are the households with positive
+holdings, and bond market clearing is `∑ i, b i d = 0`
+at every node. No transfer is supplied after an
+allocation is chosen; `b` is a choice variable in every
+household plan, priced at the root and settled at the
+node, on the same footing as the contingent strip
+purchase `a1` at the root and its resale or mark to
+market against the final holding `c1` at the node.
+
+Quantifier order in the existence statement. Prices,
+sector tuples and household plans are existential, in
+that order, and no price, holding, transfer or
+allocation that the model should derive is supplied as
+a hypothesis. The only hypotheses are the primitives of
+`JointLeafEconomy` itself and `jointLeafBoxLarge`, the
+same named box largeness hypothesis as R9 and R12,
+which is not derived. Household optimality quantifies
+over every sequential plan satisfying nonnegativity and
+the root and node spot budgets at the existential
+prices, so a deviating household may choose any root
+goods, root strip, contingent strip purchases and bond
+holdings at the root and any intermediate goods, leaf
+goods and final contingent holdings at each node,
+subject to settling its bond and resale positions in
+each node budget. Solvency is not an extra supplied
+constraint: `seqFeasible_solvent` derives it from
+nonnegativity, positive spot goods prices and the node
+budget, so bond issuance is bounded by node endowment
+value plus contingent strip resale proceeds. Node
+reoptimisation is also derived, in
+`seqEquilibrium_node_reoptimisation`: holding the root
+position fixed, no alternative intermediate goods, leaf
+goods and final contingent holding feasible in the node
+budget improves utility. Sequential budgets imply the
+present value budget at the sequential prices, in
+`seq_budgets_value_le`, with bond and contingent
+purchase legs cancelling between root and node budgets.
+
+Audit caveats, worst first. First, the proof route is
+the Arrow fixed point of R9 through the R12
+disaggregation, composed by name: existence of a
+sequential equilibrium is proved, but sequential price
+formation is not. There is no tatonnement, no order of
+price discovery, and no proof that spot prices formed
+node by node without a root present value price system
+reach this equilibrium. Second, the node bond for every
+node plus both strips make the asset span complete for
+the node budgets in this depth two tree; existence with
+an incomplete asset span, with bond issuance limits
+tighter than derived solvency, or with default is OPEN,
+and the NEGATIVE below shows the bond market itself is
+load bearing: with bond holdings forced to zero the
+corner node budget fails for every admissible contingent
+purchase profile. Third, households choose contingent
+plans: intermediate and leaf components are functions of
+the node, chosen under one optimality quantifier with
+derived node reoptimisation, not a dynamic programming
+recursion with a value function, and there is no
+information or measurability structure beyond the finite
+tree. Fourth, the sector remains root timed: sector
+tuples maximise present value profit at the sequential
+prices, with no sector cash budget at the root or at any
+node, no sector bond issuance and no sequential sector
+choice after the shock. Fifth, leaf goods are traded
+forward at the intermediate node in node spot units;
+there is no leaf node spot market and no leaf bond.
+Sixth, the root strip is bought at the root and pays the
+intermediate dividend in kind; it has one root price, no
+per node resale price, and strip prices are at most
+dividend value, with equality only under the named
+interiority conditions of R10 and R12, not derived here.
+Seventh, dividends are paid in kind once and are not
+cash entries in any spot budget, investment is deducted
+once from initial owner endowments in proportion to
+`theta` in spot resources and used once in goods
+clearing, and `jointLeafBoxLarge`, cap affordability
+inside `JointLeafEconomy` and sector cap slack at
+equilibrium prices are not derived.
+
+Overlap audit, exact names reused. The existence proof
+composes `jointLeaf_sequential_spot_equivalence` by name
+and therefore, through it,
+`jointLeaf_boxLarge_equilibrium_exists`, reusing its
+reallocated exact clearing allocation, sector maximality,
+positive goods prices, budget exhaustion, unboxed
+optimality, spot normalisation and consistency, spot
+budget equality, aggregate transfers zero and strip
+price bounds, all by name through the R12 conjuncts. The
+sequential primitives are new definitions, not renames
+of the R12 supplied transfer accounting: `SeqPrices`,
+`SeqPlan`, `seqRootBudget`, `seqMidBudget`,
+`seqFeasible`, `seqEquilibrium` and the bond clearing
+conjunct have no Arrow price argument. The bridge
+`seqPricesOfArrow` and `seqPlanOfBundle` is used only in
+the existence proof and in the NEGATIVE. The witness
+applies the existence theorem by name to
+`jointLeafWitnessEconomy` with
+`jointLeafWitness_boxLarge`. The NEGATIVE composes
+`sequential_spot_transfer_NEGATIVE` by name.
+
+Leak table, R13.
+* Root goods, root strip and contingent strip purchases
+  at the root: PAID by buyers to selling households
+  through the root spot budget at `piRoot`, `q0` and
+  `rho d * r1 d`; aggregate net purchases CANCELS under
+  exact clearing with initial holdings summing to one.
+* Node bond: PAID by lenders to issuers at the root at
+  `rho d` per unit and repaid by issuers to lenders at
+  the node at one per unit; aggregate holdings CANCELS
+  by bond clearing at every node, and the issuer and
+  counterparty are households inside the model.
+* Contingent strip resale at node `d`: PAID by the final
+  holder to the root purchaser in the node spot budget
+  at `r1 d`; aggregate root purchases and final holdings
+  each clear to one, so the resale leg CANCELS in
+  aggregate, and in the constructed equilibrium root
+  purchase equals final holding household by household,
+  so no resale trade need occur there.
+* Intermediate and leaf output: PAID in kind once to
+  strip holders through the consumption plan; output
+  buyer as a cash counterparty of the sector is NOWHERE,
+  and the dividend gap leg below strip price equality is
+  NOWHERE as cash, captured in kind by strip holders.
+* Investment: PAID once as the theta deduction from
+  initial owner endowments in spot resources and used
+  once in goods clearing; investment supplier as a cash
+  counterparty is NOWHERE, and investment is not charged
+  again in any spot budget.
+* Sector profit: net strip proceeds PAID to initial
+  owners in proportion to `theta` through wealth in the
+  R12 accounting composed here; theta profit in wealth
+  only under strip equality at both strips; sector
+  retained cash, sector node budgets and profit receiver
+  as a cash payment are NOWHERE.
+* Issuance proceeds of new strips, capital gains between
+  nodes as a separate payment, leaf spot price formation
+  and sequential price formation dynamics: NOWHERE, and
+  none is claimed.
+
+Witness and NEGATIVE. `jointLeaf_sequential_market_witness`
+applies the existence theorem by name and retains the
+full equilibrium predicate at the witness economy, with
+box bound `10`, initial holdings one half and aggregate
+root, intermediate and leaf endowments each `2`. The
+NEGATIVE is the same model corner example of R11 and
+R12 read in the sequential primitives: constructed bond
+holdings are `1` and `-1` at the false node and clear,
+and with bond holdings forced to zero, dropping exactly
+the bond market, the false node budget of household zero
+fails for every nonnegative contingent purchase profile
+with aggregate purchase one. -/
+
+/-- Sequential spot prices, stated without any Arrow
+price vector: normalised spot goods prices at the root
+and at every intermediate node, forward leaf prices in
+node spot units, root and contingent strip prices, and
+the root price `rho d` of one unit of node `d` spot
+purchasing power, the node bond price. -/
+structure SeqPrices (D L G K : Type*) [Fintype D]
+    [Fintype G] where
+  piRoot : G -> ℝ
+  piMid : D -> G -> ℝ
+  piLeaf : D -> L -> G -> ℝ
+  q0 : K -> ℝ
+  r1 : D -> K -> ℝ
+  rho : D -> ℝ
+  piRoot_pos : ∀ g, 0 < piRoot g
+  piMid_pos : ∀ d g, 0 < piMid d g
+  piLeaf_pos : ∀ d e g, 0 < piLeaf d e g
+  q0_nonneg : ∀ k, 0 ≤ q0 k
+  r1_nonneg : ∀ d k, 0 ≤ r1 d k
+  rho_pos : ∀ d, 0 < rho d
+  piRoot_sum : (∑ g, piRoot g) = 1
+  piMid_sum : ∀ d, (∑ g, piMid d g) = 1
+
+/-- A sequential household plan: root goods, intermediate
+goods at every node, leaf goods below every node, root
+strip holding, contingent strip purchases at the root,
+final contingent holdings after resale at each node, and
+node bond holdings, positive for lending and negative
+for issuance. -/
+structure SeqPlan (D L G K : Type*) where
+  xRoot : G -> ℝ
+  xMid : D -> G -> ℝ
+  xLeaf : D -> L -> G -> ℝ
+  a0 : K -> ℝ
+  a1 : D -> K -> ℝ
+  c1 : D -> K -> ℝ
+  b : D -> ℝ
+
+/-- Root spot spending of a sequential plan: root goods,
+root strip, and contingent strip purchases plus node
+bond holdings, the last two paid at the root at the bond
+price times their node spot value. Dividends in kind are
+not cash entries here. -/
+def seqRootSpend (P : SeqPrices D L G K)
+    (plan : SeqPlan D L G K) : ℝ :=
+  (∑ g, P.piRoot g * plan.xRoot g)
+    + (∑ k, P.q0 k * plan.a0 k)
+    + ∑ d, P.rho d
+        * ((∑ k, P.r1 d k * plan.a1 d k) + plan.b d)
+
+/-- Root spot resources: root endowment net of the theta
+share of root investment, theta root strip value, and
+theta contingent strip value at root purchase prices.
+Investment is deducted here once and is not charged
+again. Initial bond holdings are zero. -/
+def seqRootResources (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I) : ℝ :=
+  (∑ g, P.piRoot g * (J.E.omegaRoot i g
+      - ∑ k, J.E.theta i k * (z k).2.2.1 g))
+    + (∑ k, P.q0 k * J.E.theta i k)
+    + ∑ d, P.rho d * ∑ k, P.r1 d k * J.E.theta i k
+
+/-- Node `d` spot spending of a sequential plan:
+intermediate goods, leaf goods below `d` traded forward
+at `d`, and the final contingent holding after resale.
+Dividends in kind are not cash entries here. -/
+def seqMidSpend (P : SeqPrices D L G K)
+    (plan : SeqPlan D L G K) (d : D) : ℝ :=
+  (∑ g, P.piMid d g * plan.xMid d g)
+    + (∑ e, ∑ g, P.piLeaf d e g * plan.xLeaf d e g)
+    + ∑ k, P.r1 d k * plan.c1 d k
+
+/-- Node `d` endowment value in node spot units:
+intermediate endowment net of the theta share of
+intermediate investment, plus leaf endowment below `d`
+at forward prices. -/
+def seqNodeEndowmentValue (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I) (d : D) : ℝ :=
+  (∑ g, P.piMid d g * (J.E.omegaMid i d g
+      - ∑ k, J.E.theta i k * (z k).2.2.2.1 d g))
+    + ∑ e, ∑ g, P.piLeaf d e g * J.E.endowLeaf i d e g
+
+/-- Node `d` spot resources: node endowment value, resale
+or mark to market proceeds on the root contingent strip
+purchase, and bond repayment `plan.b d`, received by
+lenders and paid by issuers. -/
+def seqMidResources (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : SeqPlan D L G K) (d : D) : ℝ :=
+  seqNodeEndowmentValue J P z i d
+    + (∑ k, P.r1 d k * plan.a1 d k)
+    + plan.b d
+
+/-- Root spot budget of a sequential plan. -/
+def seqRootBudget (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : SeqPlan D L G K) : Prop :=
+  seqRootSpend P plan ≤ seqRootResources J P z i
+
+/-- Intermediate node spot budget of a sequential plan. -/
+def seqMidBudget (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : SeqPlan D L G K) (d : D) : Prop :=
+  seqMidSpend P plan d ≤ seqMidResources J P z i plan d
+
+/-- Sequential feasibility: nonnegative goods and strip
+holdings at every node, the root spot budget, and every
+node spot budget. Bond holdings are unrestricted in sign
+here; solvency is derived in `seqFeasible_solvent`. -/
+def seqFeasible (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : SeqPlan D L G K) : Prop :=
+  (∀ g, 0 ≤ plan.xRoot g)
+    ∧ (∀ d g, 0 ≤ plan.xMid d g)
+    ∧ (∀ d e g, 0 ≤ plan.xLeaf d e g)
+    ∧ (∀ k, 0 ≤ plan.a0 k)
+    ∧ (∀ d k, 0 ≤ plan.a1 d k)
+    ∧ (∀ d k, 0 ≤ plan.c1 d k)
+    ∧ seqRootBudget J P z i plan
+    ∧ ∀ d, seqMidBudget J P z i plan d
+
+/-- Derived solvency bound on bond issuance: debt due at
+node `d` is at most node endowment value plus contingent
+strip resale proceeds at that node. -/
+def seqSolvent (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : SeqPlan D L G K) : Prop :=
+  ∀ d, -(seqNodeEndowmentValue J P z i d
+      + ∑ k, P.r1 d k * plan.a1 d k) ≤ plan.b d
+
+/-- The enlarged commodity bundle of a sequential plan,
+for the consumption plan with dividends in kind. The
+root contingent purchase and bond holding are financing
+positions and do not enter consumption; the final
+contingent holding does. -/
+def seqBundle (plan : SeqPlan D L G K) :
+    CommodityLeaf G D L K -> ℝ :=
+  fun s => match s with
+    | Sum.inl g => plan.xRoot g
+    | Sum.inr (Sum.inl (d, g)) => plan.xMid d g
+    | Sum.inr (Sum.inr (Sum.inl ((d, e), g))) =>
+        plan.xLeaf d e g
+    | Sum.inr (Sum.inr (Sum.inr (Sum.inl k))) => plan.a0 k
+    | Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) =>
+        plan.c1 d k
+
+/-- Present value of a sequential plan bundle at
+sequential prices, in root spot units. -/
+def seqBundleValue (P : SeqPrices D L G K)
+    (plan : SeqPlan D L G K) : ℝ :=
+  (∑ g, P.piRoot g * plan.xRoot g)
+    + (∑ k, P.q0 k * plan.a0 k)
+    + ∑ d, P.rho d
+        * ((∑ g, P.piMid d g * plan.xMid d g)
+          + (∑ e, ∑ g, P.piLeaf d e g * plan.xLeaf d e g)
+          + ∑ k, P.r1 d k * plan.c1 d k)
+
+/-- Present value wealth at sequential prices: root spot
+resources plus bond price weighted node endowment
+values. -/
+def seqWealth (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I) : ℝ :=
+  seqRootResources J P z i
+    + ∑ d, P.rho d * seqNodeEndowmentValue J P z i d
+
+/-- Root strip dividend value in root spot units at
+sequential prices: each node dividend valued at node
+spot prices and converted at the bond price. -/
+def seqDivValueRoot (P : SeqPrices D L G K)
+    (dm : K -> D -> G -> ℝ) (k : K) : ℝ :=
+  ∑ d, P.rho d * ∑ g, P.piMid d g * dm k d g
+
+/-- Contingent strip dividend value in node spot units at
+sequential prices, leaf output valued at forward leaf
+prices. -/
+def seqDivValueMid (P : SeqPrices D L G K)
+    (dl : K -> D -> L -> G -> ℝ) (d : D) (k : K) : ℝ :=
+  ∑ e, ∑ g, P.piLeaf d e g * dl k d e g
+
+/-- Sector present value profit at sequential prices:
+intermediate and leaf output valued at bond price times
+node spot prices, less root and intermediate investment
+valued the same way. The sector is root timed; this is
+not a sector cash budget at any node. -/
+def seqSectorProfit (P : SeqPrices D L G K)
+    (tuple : TreeTuple D L G) : ℝ :=
+  sectorProfit P.piRoot
+    (fun d g => P.rho d * P.piMid d g)
+    (fun d e g => P.rho d * P.piLeaf d e g) tuple
+
+/-- Sequential market equilibrium, stated in the
+sequential primitives only. Sector tuples are feasible,
+maximise present value profit at the sequential prices
+and earn nonnegative profit. Every household plan is
+sequentially feasible with root and node budget equality
+and derived solvency, and is optimal over every
+sequentially feasible plan at the same prices. Root
+goods, intermediate goods and leaf goods clear exactly
+against endowments net of sector investment where the
+investment leg applies; root strip holdings, contingent
+strip purchases and final contingent holdings each clear
+to one; node bond holdings clear to zero at every node,
+so issuers and lenders are households inside the model.
+Strip prices are at most dividend value at sequential
+prices. No Arrow price, supplied transfer or supplied
+allocation appears in this definition. -/
+def seqEquilibrium (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K) : Prop :=
+  (∀ k, z k ∈ treeTupleSet J.S k ∧
+      (∀ tuple : TreeTuple D L G,
+        tuple ∈ treeTupleSet J.S k ->
+        seqSectorProfit P tuple ≤ seqSectorProfit P (z k)) ∧
+      0 ≤ seqSectorProfit P (z k))
+    ∧ (∀ i, seqFeasible J P z i (plans i)
+        ∧ seqRootSpend P (plans i)
+            = seqRootResources J P z i
+        ∧ (∀ d, seqMidSpend P (plans i) d
+            = seqMidResources J P z i (plans i) d)
+        ∧ seqSolvent J P z i (plans i))
+    ∧ (∀ i (plan' : SeqPlan D L G K),
+        seqFeasible J P z i plan' ->
+        J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (seqBundle plan'))
+          ≤ J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z)
+              (seqBundle (plans i))))
+    ∧ (∀ g, (∑ i, (plans i).xRoot g) + ∑ k, (z k).2.2.1 g
+        = ∑ i, J.E.omegaRoot i g)
+    ∧ (∀ d g, (∑ i, (plans i).xMid d g)
+          + ∑ k, (z k).2.2.2.1 d g
+        = ∑ i, J.E.omegaMid i d g)
+    ∧ (∀ d e g, (∑ i, (plans i).xLeaf d e g)
+        = ∑ i, J.E.endowLeaf i d e g)
+    ∧ (∀ k, (∑ i, (plans i).a0 k) = 1)
+    ∧ (∀ d k, (∑ i, (plans i).a1 d k) = 1)
+    ∧ (∀ d k, (∑ i, (plans i).c1 d k) = 1)
+    ∧ (∀ d, (∑ i, (plans i).b d) = 0)
+    ∧ (∀ k, P.q0 k
+        ≤ seqDivValueRoot P (sectorOutMid z) k)
+    ∧ ∀ d k, P.r1 d k
+        ≤ seqDivValueMid P (sectorOutLeaf z) d k
+
+/-- Solvency is derived, not supplied: nonnegative node
+spending at positive spot goods prices and nonnegative
+contingent strip prices, with the node budget, bounds
+bond issuance by node endowment value plus resale
+proceeds. -/
+theorem seqFeasible_solvent
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : SeqPlan D L G K)
+    (hfeas : seqFeasible J P z i plan) :
+    seqSolvent J P z i plan := by
+  intro d
+  have hspend : 0 ≤ seqMidSpend P plan d := by
+    unfold seqMidSpend
+    refine add_nonneg (add_nonneg ?_ ?_) ?_
+    · exact Finset.sum_nonneg fun g _ =>
+        mul_nonneg (P.piMid_pos d g).le (hfeas.2.1 d g)
+    · exact Finset.sum_nonneg fun e _ =>
+        Finset.sum_nonneg fun g _ =>
+          mul_nonneg (P.piLeaf_pos d e g).le
+            (hfeas.2.2.1 d e g)
+    · exact Finset.sum_nonneg fun k _ =>
+        mul_nonneg (P.r1_nonneg d k) (hfeas.2.2.2.2.2.1 d k)
+  have hbudget := hfeas.2.2.2.2.2.2.2 d
+  unfold seqMidBudget seqMidResources at hbudget
+  linarith
+
+/-- Sequential budgets imply the present value budget at
+sequential prices: weighting each node budget by the
+bond price and adding the root budget, contingent strip
+purchases and bond holdings cancel between the root and
+node legs. -/
+theorem seq_budgets_value_le
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : SeqPlan D L G K)
+    (hroot : seqRootBudget J P z i plan)
+    (hmid : ∀ d, seqMidBudget J P z i plan d) :
+    seqBundleValue P plan ≤ seqWealth J P z i := by
+  have hsum : (∑ d, P.rho d * seqMidSpend P plan d)
+      ≤ ∑ d, P.rho d * seqMidResources J P z i plan d :=
+    Finset.sum_le_sum fun d _ =>
+      mul_le_mul_of_nonneg_left (hmid d) (P.rho_pos d).le
+  unfold seqRootBudget seqRootSpend at hroot
+  unfold seqBundleValue seqWealth
+  simp only [seqMidSpend, seqMidResources, Finset.mul_sum,
+    Finset.sum_add_distrib] at hsum
+  linarith
+
+/-- A sequential plan with the node `d` components
+replaced, root position and all other nodes unchanged. -/
+def seqPlanAtNode (plan : SeqPlan D L G K) (d : D)
+    (xMid : G -> ℝ) (xLeaf : L -> G -> ℝ)
+    (c1 : K -> ℝ) : SeqPlan D L G K where
+  xRoot := plan.xRoot
+  xMid := Function.update plan.xMid d xMid
+  xLeaf := Function.update plan.xLeaf d xLeaf
+  a0 := plan.a0
+  a1 := plan.a1
+  c1 := Function.update plan.c1 d c1
+  b := plan.b
+
+/-- Node reoptimisation is derived from sequential
+equilibrium optimality: holding the root position fixed,
+no alternative intermediate goods, leaf goods and final
+contingent holding feasible in the node `d` budget
+improves utility. -/
+theorem seqEquilibrium_node_reoptimisation
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans)
+    (i : I) (d : D) (xMid : G -> ℝ)
+    (xLeaf : L -> G -> ℝ) (c1 : K -> ℝ)
+    (hxMid : ∀ g, 0 ≤ xMid g)
+    (hxLeaf : ∀ e g, 0 ≤ xLeaf e g)
+    (hc1 : ∀ k, 0 ≤ c1 k)
+    (hbudget : seqMidBudget J P z i
+      (seqPlanAtNode (plans i) d xMid xLeaf c1) d) :
+    J.E.U i (planLeafWithDividends
+        (sectorOutMid z) (sectorOutLeaf z)
+        (seqBundle (seqPlanAtNode (plans i) d
+          xMid xLeaf c1)))
+      ≤ J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (seqBundle (plans i))) := by
+  have hfeas := (heq.2.1 i).1
+  refine heq.2.2.1 i _ ⟨hfeas.1, ?_, ?_, hfeas.2.2.2.1,
+    hfeas.2.2.2.2.1, ?_, ?_, ?_⟩
+  · intro d' g
+    by_cases hd : d' = d
+    · subst hd
+      simpa [seqPlanAtNode] using hxMid g
+    · simpa [seqPlanAtNode, Function.update, hd]
+        using hfeas.2.1 d' g
+  · intro d' e g
+    by_cases hd : d' = d
+    · subst hd
+      simpa [seqPlanAtNode] using hxLeaf e g
+    · simpa [seqPlanAtNode, Function.update, hd]
+        using hfeas.2.2.1 d' e g
+  · intro d' k
+    by_cases hd : d' = d
+    · subst hd
+      simpa [seqPlanAtNode] using hc1 k
+    · simpa [seqPlanAtNode, Function.update, hd]
+        using hfeas.2.2.2.2.2.1 d' k
+  · exact hfeas.2.2.2.2.2.2.1
+  · intro d'
+    by_cases hd : d' = d
+    · subst hd
+      exact hbudget
+    · have h := hfeas.2.2.2.2.2.2.2 d'
+      unfold seqMidBudget seqMidSpend seqMidResources
+        seqPlanAtNode at h ⊢
+      simp only [Function.update, hd, if_false]
+      exact h
+
+/-- Bridge from Arrow prices to sequential prices, used
+only in the existence proof and the NEGATIVE. The bond
+price is the ratio of node to root normalisation
+weights. The equilibrium definition itself has no Arrow
+price argument. -/
+def seqPricesOfArrow (p : CommodityLeaf G D L K -> ℝ)
+    (hpRoot : ∀ g, 0 < p (Sum.inl g))
+    (hpMid : ∀ d g, 0 < p (Sum.inr (Sum.inl (d, g))))
+    (hpLeaf : ∀ d e g,
+      0 < p (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+    (hpStrip0 : ∀ k,
+      0 ≤ p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+    (hpStrip1 : ∀ d k,
+      0 ≤ p (Sum.inr (Sum.inr
+        (Sum.inr (Sum.inr (d, k)))))) :
+    SeqPrices D L G K where
+  piRoot := piRoot p
+  piMid := piMid p
+  piLeaf := piLeaf p
+  q0 := spotQ0 p
+  r1 := spotR1 p
+  rho := fun d => lambdaMid p d / lambdaRoot p
+  piRoot_pos :=
+    (spot_normalised_consistent_of_pos p hpRoot hpMid
+      hpLeaf).2.2.2.2.1
+  piMid_pos :=
+    (spot_normalised_consistent_of_pos p hpRoot hpMid
+      hpLeaf).2.2.2.2.2.1
+  piLeaf_pos :=
+    (spot_normalised_consistent_of_pos p hpRoot hpMid
+      hpLeaf).2.2.2.2.2.2
+  q0_nonneg := fun k => by
+    unfold spotQ0
+    exact div_nonneg (hpStrip0 k)
+      (lambdaRoot_pos p hpRoot).le
+  r1_nonneg := fun d k => by
+    unfold spotR1
+    exact div_nonneg (hpStrip1 d k)
+      (lambdaMid_pos p hpMid d).le
+  rho_pos := fun d =>
+    div_pos (lambdaMid_pos p hpMid d)
+      (lambdaRoot_pos p hpRoot)
+  piRoot_sum :=
+    (spot_normalised_consistent_of_pos p hpRoot hpMid
+      hpLeaf).2.2.1.1
+  piMid_sum :=
+    (spot_normalised_consistent_of_pos p hpRoot hpMid
+      hpLeaf).2.2.1.2
+
+/-- Bridge from an enlarged commodity bundle with root
+contingent purchases and bond holdings to a sequential
+plan, used only in the existence proof and the
+NEGATIVE. -/
+def seqPlanOfBundle (y : CommodityLeaf G D L K -> ℝ)
+    (a1 : D -> K -> ℝ) (b : D -> ℝ) :
+    SeqPlan D L G K where
+  xRoot := fun g => y (Sum.inl g)
+  xMid := fun d g => y (Sum.inr (Sum.inl (d, g)))
+  xLeaf := fun d e g =>
+    y (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+  a0 := fun k => y (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+  a1 := a1
+  c1 := fun d k =>
+    y (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+  b := b
+
+theorem seqBundle_seqPlanOfBundle
+    (y : CommodityLeaf G D L K -> ℝ)
+    (a1 : D -> K -> ℝ) (b : D -> ℝ) :
+    seqBundle (seqPlanOfBundle y a1 b) = y := by
+  funext s
+  cases s with
+  | inl g => rfl
+  | inr s =>
+      cases s with
+      | inl dg => obtain ⟨d, g⟩ := dg; rfl
+      | inr s =>
+          cases s with
+          | inl deg =>
+              obtain ⟨⟨d, e⟩, g⟩ := deg; rfl
+          | inr s =>
+              cases s with
+              | inl k => rfl
+              | inr dk => obtain ⟨d, k⟩ := dk; rfl
+
+/-- Sector present value profit at sequential prices
+built from Arrow prices is Arrow sector profit divided
+by the root normalisation weight, so maximality and
+nonnegativity transfer by positive scaling. -/
+theorem seqSectorProfit_ofArrow
+    (p : CommodityLeaf G D L K -> ℝ)
+    (hpRoot : ∀ g, 0 < p (Sum.inl g))
+    (hpMid : ∀ d g, 0 < p (Sum.inr (Sum.inl (d, g))))
+    (hpLeaf : ∀ d e g,
+      0 < p (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+    (hpStrip0 : ∀ k,
+      0 ≤ p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+    (hpStrip1 : ∀ d k,
+      0 ≤ p (Sum.inr (Sum.inr
+        (Sum.inr (Sum.inr (d, k))))))
+    (tuple : TreeTuple D L G) :
+    seqSectorProfit
+        (seqPricesOfArrow p hpRoot hpMid hpLeaf
+          hpStrip0 hpStrip1) tuple
+      = sectorProfit (rootPricesLeaf p) (midPricesLeaf p)
+          (leafPrices p) tuple / lambdaRoot p := by
+  have hlamR : 0 < lambdaRoot p := lambdaRoot_pos p hpRoot
+  have hlamM : ∀ d, 0 < lambdaMid p d :=
+    fun d => lambdaMid_pos p hpMid d
+  have hmid : ∀ d g,
+      (lambdaMid p d / lambdaRoot p)
+          * (midPricesLeaf p d g / lambdaMid p d)
+        = midPricesLeaf p d g / lambdaRoot p := by
+    intro d g
+    field_simp [hlamR.ne', (hlamM d).ne']
+  have hleaf : ∀ d e g,
+      (lambdaMid p d / lambdaRoot p)
+          * (leafPrices p d e g / lambdaMid p d)
+        = leafPrices p d e g / lambdaRoot p := by
+    intro d e g
+    field_simp [hlamR.ne', (hlamM d).ne']
+  unfold seqSectorProfit sectorProfit seqPricesOfArrow
+    piRoot piMid piLeaf
+  simp only [sub_div, add_div, Finset.sum_div]
+  refine congrArg₂ (· - ·)
+    (congrArg₂ (· - ·)
+      (congrArg₂ (· + ·) ?_ ?_) ?_) ?_
+  · refine Finset.sum_congr rfl fun d _ => ?_
+    exact Finset.sum_congr rfl fun g _ => by
+      rw [hmid d g]; ring
+  · refine Finset.sum_congr rfl fun d _ => ?_
+    refine Finset.sum_congr rfl fun e _ => ?_
+    exact Finset.sum_congr rfl fun g _ => by
+      rw [hleaf d e g]; ring
+  · exact Finset.sum_congr rfl fun g _ => by ring
+  · refine Finset.sum_congr rfl fun d _ => ?_
+    exact Finset.sum_congr rfl fun g _ => by
+      rw [hmid d g]; ring
+
+/-- R13 headline, PROVED as stated under
+`jointLeafBoxLarge` and PARTIAL as a sequential market
+and as a firm equilibrium. There exist sequential spot
+prices, sector tuples and household sequential plans
+forming a sequential market equilibrium in the
+primitives of `seqEquilibrium`: normalised positive spot
+goods prices and bond prices, sector present value
+profit maximality, household sequential feasibility with
+root and node budget equality, derived solvency and
+optimality over every sequentially feasible plan, exact
+clearing of root, intermediate and leaf goods, both
+strips at root purchase and final holding, and node
+bonds to zero at every node with household issuers and
+lenders inside the model, and strip prices at most
+dividend value. The proof composes
+`jointLeaf_sequential_spot_equivalence` by name; the
+statement supplies no Arrow price, transfer or
+allocation. Sequential price formation, incomplete asset
+span existence, dynamic programming recursion, sector
+node cash budgets, leaf spot markets, strip equality
+without interiority, and deriving box largeness or cap
+slack remain OPEN as stated in the section header. -/
+theorem jointLeaf_sequential_market_exists
+    [DecidableEq L]
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J) :
+    ∃ (P : SeqPrices D L G K)
+      (z : K -> TreeTuple D L G)
+      (plans : I -> SeqPlan D L G K),
+      seqEquilibrium J P z plans := by
+  obtain ⟨p, z, y, a1, t, hp, hsector, hhouse,
+    hprice_root, hprice_mid, hprice_leaf, _hdich0,
+    _hdich1, _hstrip0_le, _hstrip1_le, _hexcess,
+    hroot_clear, hmid_clear, hleaf_clear, hstrip0_clear,
+    hstrip1_clear, _hagg_mid, _hagg_leaf, _hinvestment,
+    _hspot, ha1, hroot_eq, hmid_eq, ht_sum, hoptimal,
+    _hpartial0, _hpartial1, _heq0, _heq1, _hfin1, _hfin0,
+    _hprofit, _hwealth, _hwealth_eq, _hresale0, _hresale1,
+    _hzero0, _hzero1⟩ :=
+    jointLeaf_sequential_spot_equivalence J hM
+  have hpStrip0 : ∀ k,
+      0 ≤ p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) :=
+    fun k => hp.1 _
+  have hpStrip1 : ∀ d k,
+      0 ≤ p (Sum.inr (Sum.inr
+        (Sum.inr (Sum.inr (d, k))))) :=
+    fun d k => hp.1 _
+  set P := seqPricesOfArrow p hprice_root hprice_mid
+    hprice_leaf hpStrip0 hpStrip1 with hP
+  set plans : I -> SeqPlan D L G K :=
+    fun i => seqPlanOfBundle (y i) (a1 i) (t i) with hplans
+  have hfeas : ∀ i, seqFeasible J P z i (plans i) := by
+    intro i
+    have hy := (hhouse i).2.1
+    refine ⟨fun g => hy _, fun d g => hy _,
+      fun d e g => hy _, fun k => hy _,
+      fun d k => ha1.2.1 i d k, fun d k => hy _, ?_, ?_⟩
+    · show seqRootSpend P (plans i)
+          ≤ seqRootResources J P z i
+      rw [show seqRootSpend P (plans i)
+            = rootSpotSpend p (y i) (a1 i) (t i) from rfl,
+        show seqRootResources J P z i
+            = rootSpotResources J p z i from rfl,
+        hroot_eq i]
+    · intro d
+      show seqMidSpend P (plans i) d
+          ≤ seqMidResources J P z i (plans i) d
+      rw [show seqMidSpend P (plans i) d
+            = midSpotSpend p (y i) d from rfl,
+        show seqMidResources J P z i (plans i) d
+            = midSpotResources J p z i d (a1 i) (t i)
+          from rfl,
+        hmid_eq i d]
+  refine ⟨P, z, plans, ?_, ?_, ?_, hroot_clear,
+    hmid_clear, hleaf_clear, hstrip0_clear,
+    fun d k => ha1.2.2 d k, hstrip1_clear, ht_sum,
+    ?_, ?_⟩
+  · intro k
+    refine ⟨(hsector k).1, fun tuple htuple => ?_, ?_⟩
+    · rw [seqSectorProfit_ofArrow p hprice_root
+          hprice_mid hprice_leaf hpStrip0 hpStrip1 tuple,
+        seqSectorProfit_ofArrow p hprice_root
+          hprice_mid hprice_leaf hpStrip0 hpStrip1 (z k)]
+      exact div_le_div_of_nonneg_right
+        ((hsector k).2.1 tuple htuple)
+        (lambdaRoot_pos p hprice_root).le
+    · rw [seqSectorProfit_ofArrow p hprice_root
+        hprice_mid hprice_leaf hpStrip0 hpStrip1 (z k)]
+      exact div_nonneg (hsector k).2.2
+        (lambdaRoot_pos p hprice_root).le
+  · intro i
+    refine ⟨hfeas i, ?_, ?_,
+      seqFeasible_solvent J P z i (plans i) (hfeas i)⟩
+    · rw [show seqRootSpend P (plans i)
+            = rootSpotSpend p (y i) (a1 i) (t i) from rfl,
+        show seqRootResources J P z i
+            = rootSpotResources J p z i from rfl]
+      exact hroot_eq i
+    · intro d
+      rw [show seqMidSpend P (plans i) d
+            = midSpotSpend p (y i) d from rfl,
+        show seqMidResources J P z i (plans i) d
+            = midSpotResources J p z i d (a1 i) (t i)
+          from rfl]
+      exact hmid_eq i d
+  · intro i plan' hplan'
+    have hbundle_nonneg :
+        ∀ s, 0 ≤ seqBundle plan' s := by
+      intro s
+      cases s with
+      | inl g => exact hplan'.1 g
+      | inr s =>
+          cases s with
+          | inl dg =>
+              obtain ⟨d, g⟩ := dg
+              exact hplan'.2.1 d g
+          | inr s =>
+              cases s with
+              | inl deg =>
+                  obtain ⟨⟨d, e⟩, g⟩ := deg
+                  exact hplan'.2.2.1 d e g
+              | inr s =>
+                  cases s with
+                  | inl k => exact hplan'.2.2.2.1 k
+                  | inr dk =>
+                      obtain ⟨d, k⟩ := dk
+                      exact hplan'.2.2.2.2.2.1 d k
+    have hroot' : rootSpotBudget J p z i
+        (seqBundle plan') plan'.a1 plan'.b := by
+      have h := hplan'.2.2.2.2.2.2.1
+      unfold seqRootBudget seqRootSpend seqRootResources
+        rootSpotBudget rootSpotSpend rootSpotResources
+        at h ⊢
+      exact h
+    have hmid' : ∀ d, midSpotBudget J p z i d
+        (seqBundle plan') plan'.a1 plan'.b := by
+      intro d
+      have h := hplan'.2.2.2.2.2.2.2 d
+      unfold seqMidBudget seqMidSpend seqMidResources
+        seqNodeEndowmentValue midSpotBudget midSpotSpend
+        midSpotResources at h ⊢
+      exact h
+    have h := hoptimal i (seqBundle plan') plan'.a1
+      plan'.b hbundle_nonneg hroot' hmid'
+    rwa [seqBundle_seqPlanOfBundle] at h
+  · intro k
+    have h := _hpartial0 k (Classical.arbitrary I)
+    exact h.2
+  · intro d k
+    have h := _hpartial1 d k (Classical.arbitrary I)
+    exact h.2
+
+/-- R13 witness, applying
+`jointLeaf_sequential_market_exists` by name to
+`jointLeafWitnessEconomy` with
+`jointLeafWitness_boxLarge` and retaining the full
+sequential equilibrium predicate at the witness economy,
+with box bound `10`, initial holdings one half, and
+aggregate root, intermediate and leaf endowments each
+`2`, so retained exact clearing is clearing against `2`
+after sector investment and retained bond clearing is
+zero at every node. No unique price and no strip price
+equality is asserted at the witness equilibrium. -/
+theorem jointLeaf_sequential_market_witness :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium jointLeafWitnessEconomy P z plans
+        ∧ jointLeafWitnessEconomy.M = 10
+        ∧ (∀ i k, leafWitnessEconomy.theta i k = 1 / 2)
+        ∧ (∀ g, (∑ i,
+            jointLeafWitnessEconomy.E.omegaRoot i g) = 2)
+        ∧ (∀ d g, (∑ i,
+            jointLeafWitnessEconomy.E.omegaMid i d g) = 2)
+        ∧ ∀ d e g, (∑ i,
+            jointLeafWitnessEconomy.E.endowLeaf i d e g)
+            = 2 := by
+  obtain ⟨P, z, plans, heq⟩ :=
+    jointLeaf_sequential_market_exists
+      jointLeafWitnessEconomy jointLeafWitness_boxLarge
+  refine ⟨P, z, plans, heq, rfl, fun i k => rfl,
+    fun g => ?_, fun d g => ?_, fun d e g => ?_⟩
+  · norm_num [jointLeafWitnessEconomy, leafWitnessEconomy,
+      witnessEconomy, Fin.sum_univ_two]
+  · norm_num [jointLeafWitnessEconomy, leafWitnessEconomy,
+      witnessEconomy, Fin.sum_univ_two]
+  · norm_num [jointLeafWitnessEconomy, leafWitnessEconomy,
+      Fin.sum_univ_two]
+
+/-- NEGATIVE, the node bond market is load bearing. In
+the same model corner example of R11 and R12, read in
+the sequential primitives by composing
+`sequential_spot_transfer_NEGATIVE` by name: constructed
+bond holdings at the false node are `1` for household
+zero and `-1` for household one and clear to zero, and
+with bond holdings forced to zero, dropping exactly the
+bond market, the false node spot budget of household
+zero fails for every nonnegative contingent strip
+purchase profile with aggregate purchase one at the
+false node. Sequential existence therefore cannot be
+stated with bond holdings suppressed; the issuer and
+lender positions are part of the equilibrium. -/
+theorem sequential_bond_market_NEGATIVE :
+    (∀ i, MaximumTheorem.val cornerPrices (cornerAlloc i)
+      = jointLeafWealth cornerJointEconomy cornerPrices
+          cornerSector i)
+    ∧ (∀ k, (∑ i, cornerAlloc i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))) = 1)
+    ∧ (∀ d k, (∑ i, cornerAlloc i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+        = 1)
+    ∧ nodeSpotTransfer cornerJointEconomy cornerPrices
+        cornerSector (cornerAlloc 0) 0 false = 1
+    ∧ nodeSpotTransfer cornerJointEconomy cornerPrices
+        cornerSector (cornerAlloc 1) 1 false = -1
+    ∧ (nodeSpotTransfer cornerJointEconomy cornerPrices
+          cornerSector (cornerAlloc 0) 0 false
+        + nodeSpotTransfer cornerJointEconomy cornerPrices
+            cornerSector (cornerAlloc 1) 1 false = 0)
+    ∧ ∀ a1 : Fin 2 -> Bool -> Unit -> ℝ,
+        (∀ i d k, 0 ≤ a1 i d k) ->
+        (∑ i, a1 i false ()) = 1 ->
+        ¬ seqMidBudget cornerJointEconomy
+            (seqPricesOfArrow cornerPrices
+              (by norm_num [cornerPrices])
+              (by norm_num [cornerPrices])
+              (by norm_num [cornerPrices])
+              (by norm_num [cornerPrices])
+              (by norm_num [cornerPrices]))
+            cornerSector 0
+            (seqPlanOfBundle (cornerAlloc 0) (a1 0)
+              (fun _ => 0)) false := by
+  obtain ⟨hexhaust, _hoptimal, hstrip0_clear,
+    hstrip1_clear, _hlamR, _hlamM, _hpiRoot, _hpiMid,
+    _hpiLeaf, _hq0, _hr1, ht0, ht1, hfail⟩ :=
+    sequential_spot_transfer_NEGATIVE
+  refine ⟨hexhaust, hstrip0_clear, hstrip1_clear, ht0,
+    ht1, by rw [ht0, ht1]; norm_num, ?_⟩
+  intro a1 ha1 hagg hbudget
+  exact hfail a1 ha1 hagg hbudget
+
+/-! R13 closing limits. Proved in this round: sequential
+spot price and plan primitives with no Arrow price
+argument, root and node spot budgets with a traded node
+bond whose issuers and lenders are households and whose
+holdings clear to zero at every node, contingent strip
+purchase at the root and resale against final holdings
+at each node with both clearing to one, derived solvency
+from feasibility, sequential budgets implying the present
+value budget with bond and contingent purchase legs
+cancelling, derived node reoptimisation, the equilibrium
+predicate with sector present value profit maximality,
+household optimality over every sequentially feasible
+plan, budget equality and exact clearing of all goods
+and strips, existence under `jointLeafBoxLarge` composing
+`jointLeaf_sequential_spot_equivalence` by name, the
+witness applying existence by name, and the bond market
+NEGATIVE in the corner example. PARTIAL and OPEN:
+sequential price formation dynamics, existence with an
+incomplete asset span or tighter issuance limits or
+default, dynamic programming recursion and information
+structure beyond the finite tree, sector cash budgets at
+any node and sequential sector choice, leaf node spot
+markets, a per node root strip resale price, strip price
+equality without interiority, a differentiable Euler
+equation, and deriving box largeness, cap affordability
+or cap slack at equilibrium prices. No quantity is paid
+twice: goods and strips are paid once through spot
+budgets and cancel in aggregate under exact clearing,
+bond principal is paid once at the root and repaid once
+at the node and cancels in aggregate under bond clearing,
+output is paid in kind once, investment is deducted once
+in spot resources and used once in goods clearing, and
+net strip proceeds are paid once to initial owners
+through wealth. -/
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -21190,3 +22151,32 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_sequential_spot_witness
 #print axioms GeneralOwnershipTreeTrade.sequential_spot_transfer_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.zero_sum_resale_feasibility_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.SeqPrices
+#print axioms GeneralOwnershipTreeTrade.SeqPlan
+#print axioms GeneralOwnershipTreeTrade.seqRootSpend
+#print axioms GeneralOwnershipTreeTrade.seqRootResources
+#print axioms GeneralOwnershipTreeTrade.seqMidSpend
+#print axioms GeneralOwnershipTreeTrade.seqNodeEndowmentValue
+#print axioms GeneralOwnershipTreeTrade.seqMidResources
+#print axioms GeneralOwnershipTreeTrade.seqRootBudget
+#print axioms GeneralOwnershipTreeTrade.seqMidBudget
+#print axioms GeneralOwnershipTreeTrade.seqFeasible
+#print axioms GeneralOwnershipTreeTrade.seqSolvent
+#print axioms GeneralOwnershipTreeTrade.seqBundle
+#print axioms GeneralOwnershipTreeTrade.seqBundleValue
+#print axioms GeneralOwnershipTreeTrade.seqWealth
+#print axioms GeneralOwnershipTreeTrade.seqDivValueRoot
+#print axioms GeneralOwnershipTreeTrade.seqDivValueMid
+#print axioms GeneralOwnershipTreeTrade.seqSectorProfit
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.seqFeasible_solvent
+#print axioms GeneralOwnershipTreeTrade.seq_budgets_value_le
+#print axioms GeneralOwnershipTreeTrade.seqPlanAtNode
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_node_reoptimisation
+#print axioms GeneralOwnershipTreeTrade.seqPricesOfArrow
+#print axioms GeneralOwnershipTreeTrade.seqPlanOfBundle
+#print axioms GeneralOwnershipTreeTrade.seqBundle_seqPlanOfBundle
+#print axioms GeneralOwnershipTreeTrade.seqSectorProfit_ofArrow
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_sequential_market_exists
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_sequential_market_witness
+#print axioms GeneralOwnershipTreeTrade.sequential_bond_market_NEGATIVE
