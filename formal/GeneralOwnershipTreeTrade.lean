@@ -14993,8 +14993,10 @@ theorem strip0_dividend_value_le_price_of_interior [DecidableEq L]
         have h := hx_nonneg
           (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0))))
         linarith [hε.le])
+    have hbase' : 0 ≤ x s + rebalanceStrip0 L dm k0 ε s :=
+      hbase s
     simp only [halt_def, Pi.add_apply]
-    split_ifs <;> linarith [hbase s, ht.le]
+    split_ifs <;> linarith [hbase', ht.le]
   have hval_alt : MaximumTheorem.val p alt
       ≤ MaximumTheorem.val p x := by
     have hsplit : MaximumTheorem.val p alt
@@ -15014,7 +15016,6 @@ theorem strip0_dividend_value_le_price_of_interior [DecidableEq L]
           simp [hs]
         · simp
       rw [hbump, hdivval_def]
-      ring
     have hpt : p (Sum.inl g0) * t
         = ε * (divval
             - p (Sum.inr (Sum.inr
@@ -15159,8 +15160,10 @@ theorem strip1_dividend_value_le_price_of_interior [DecidableEq L]
         have h := hx_nonneg (Sum.inr (Sum.inr
           (Sum.inr (Sum.inr (d0, k0)))))
         linarith [hε.le])
+    have hbase' : 0 ≤ x s + rebalanceStrip1 dl d0 k0 ε s :=
+      hbase s
     simp only [halt_def, Pi.add_apply]
-    split_ifs <;> linarith [hbase s, ht.le]
+    split_ifs <;> linarith [hbase', ht.le]
   have hval_alt : MaximumTheorem.val p alt
       ≤ MaximumTheorem.val p x := by
     have hsplit : MaximumTheorem.val p alt
@@ -15180,7 +15183,6 @@ theorem strip1_dividend_value_le_price_of_interior [DecidableEq L]
           simp [hs]
         · simp
       rw [hbump, hdivval_def]
-      ring
     have hpt : p (Sum.inl g0) * t
         = ε * (divval
             - p (Sum.inr (Sum.inr
@@ -15892,7 +15894,8 @@ theorem strip0_interiority_witness_and_NEGATIVE :
       have h9 := hx' (Sum.inr (Sum.inr
         (Sum.inr (Sum.inr (true, ())))))
       linarith
-    · simp
+    · simp only [midPricesLeaf]
+      norm_num
   · refine ⟨fun s => match s with
         | Sum.inl _ => 1
         | Sum.inr (Sum.inl _) => 1
@@ -15906,7 +15909,8 @@ theorem strip0_interiority_witness_and_NEGATIVE :
         | Sum.inr (Sum.inr (Sum.inr (Sum.inl _))) => 1
         | Sum.inr (Sum.inr (Sum.inr (Sum.inr _))) => 0,
       ?_, ?_, fun g => by norm_num, by norm_num, ?_,
-      rfl, by simp, by simp⟩
+      rfl, by simp only [midPricesLeaf]; norm_num,
+      by simp only [midPricesLeaf]; norm_num⟩
     · intro s
       cases s with
       | inl g => norm_num
