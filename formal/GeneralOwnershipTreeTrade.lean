@@ -30496,10 +30496,15 @@ def sectorScheduleLeafPrices (P : SeqPrices D L G K)
   .leaf (P.piLeaf d e)
     (fun g => (P.piLeaf_pos d e g).le)
 
+universe u v w x
+
 /-- Node schedule at sequential prices: output weight
 `1`, prices `P.piMid d`, child weights `1`, leaf children
 over `L`. Depth `1`. -/
-def sectorScheduleMidPrices
+def sectorScheduleMidPrices.{u,v,w} {D L : Type v} {G : Type u} {K : Type w}
+    [Fintype K] [Fintype D] [Fintype L] [Fintype G]
+    [Nonempty D] [Nonempty L] [Nonempty G]
+    [DecidableEq D] [DecidableEq G] [DecidableEq K]
     (P : SeqPrices D L G K)
     (d : D) : SectorSchedule G 1 :=
   .node (C := L) (P.piMid d) (fun g => (P.piMid_pos d g).le)
@@ -30509,7 +30514,10 @@ def sectorScheduleMidPrices
 /-- Root schedule at sequential prices: output weight
 `0`, prices `P.piRoot`, child weights `P.rho`, node
 children over `D`. Depth `2`. No root output term. -/
-def sectorScheduleRootPrices
+def sectorScheduleRootPrices.{u,v,w} {D L : Type v} {G : Type u} {K : Type w}
+    [Fintype K] [Fintype D] [Fintype L] [Fintype G]
+    [Nonempty D] [Nonempty L] [Nonempty G]
+    [DecidableEq D] [DecidableEq G] [DecidableEq K]
     (P : SeqPrices D L G K) :
     SectorSchedule G 2 :=
   .node (C := D) P.piRoot (fun g => (P.piRoot_pos g).le)
@@ -30525,7 +30533,10 @@ theorem sectorScheduleValue_leafPrices
 
 /-- Node specialisation on the orthant, by
 `sectorValueMid_eq_bellman`. -/
-theorem sectorScheduleValue_midPrices
+theorem sectorScheduleValue_midPrices.{u,v,w} {D L : Type v} {G : Type u} {K : Type w}
+    [Fintype K] [Fintype D] [Fintype L] [Fintype G]
+    [Nonempty D] [Nonempty L] [Nonempty G]
+    [DecidableEq D] [DecidableEq G] [DecidableEq K]
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
     (k : K) (d : D) {s : G -> ℝ}
     (hs : s ∈ sectorStockOrthant G) :
@@ -30546,7 +30557,10 @@ theorem sectorScheduleValue_midPrices
 
 /-- Root specialisation on the orthant, by
 `sectorValueRootAt_eq_leg`. -/
-theorem sectorScheduleValue_rootPrices
+theorem sectorScheduleValue_rootPrices.{u,v,w} {D L : Type v} {G : Type u} {K : Type w}
+    [Fintype K] [Fintype D] [Fintype L] [Fintype G]
+    [Nonempty D] [Nonempty L] [Nonempty G]
+    [DecidableEq D] [DecidableEq G] [DecidableEq K]
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
     (k : K) {s0 : G -> ℝ}
     (hs0 : s0 ∈ sectorStockOrthant G) :
@@ -30584,7 +30598,10 @@ theorem sectorScheduleValue_rootPrices
   rw [hsum]
   simp
 
-theorem sectorScheduleValue_rootPrices_stockRoot
+theorem sectorScheduleValue_rootPrices_stockRoot.{u,v,w} {D L : Type v} {G : Type u} {K : Type w}
+    [Fintype K] [Fintype D] [Fintype L] [Fintype G]
+    [Nonempty D] [Nonempty L] [Nonempty G]
+    [DecidableEq D] [DecidableEq G] [DecidableEq K]
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
     (k : K) :
     sectorScheduleValue S k 2
@@ -30597,7 +30614,10 @@ theorem sectorScheduleValue_rootPrices_stockRoot
 /-- Depth two bundle and specialisation together. This
 is a regularity and identification statement at given
 prices, not an equilibrium statement. -/
-theorem sectorSchedule_depth2_bundle_specialises
+theorem sectorSchedule_depth2_bundle_specialises.{u,v,w} {D L : Type v} {G : Type u} {K : Type w}
+    [Fintype K] [Fintype D] [Fintype L] [Fintype G]
+    [Nonempty D] [Nonempty L] [Nonempty G]
+    [DecidableEq D] [DecidableEq G] [DecidableEq K]
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
     (k : K) :
     sectorValueBundle
@@ -31007,7 +31027,11 @@ schedule value, exact root, node and leaf specialisation
 on the orthant, and root schedule value at the primitive
 stock. `D` and `L` share a common arbitrary universe in
 this declaration, as the header states. -/
-def sectorScheduleDepth2Join (S : SectorTech K D L G)
+def sectorScheduleDepth2Join.{u,v,w} {D L : Type v} {G : Type u} {K : Type w}
+    [Fintype K] [Fintype D] [Fintype L] [Fintype G]
+    [Nonempty D] [Nonempty L] [Nonempty G]
+    [DecidableEq D] [DecidableEq G] [DecidableEq K]
+    (S : SectorTech K D L G)
     (P : SeqPrices D L G K) (k : K) : Prop :=
   sectorValueBundle
       (sectorScheduleValue S k 2 (sectorScheduleRootPrices P))
@@ -31024,7 +31048,8 @@ def sectorScheduleDepth2Join (S : SectorTech K D L G)
           = sectorValueMid S P k d s)
     ∧ (∀ d e s,
         sectorScheduleValue S k 0
-            (sectorScheduleLeafPrices P d e) s
+            (sectorScheduleLeafPrices P d e :
+              SectorSchedule.{u,v} G 0) s
           = sectorValueLeaf S P k d e s)
     ∧ sectorScheduleValue S k 2
           (sectorScheduleRootPrices P) (S.stockRoot k)
@@ -31034,7 +31059,10 @@ def sectorScheduleDepth2Join (S : SectorTech K D L G)
 and sector, with `D` and `L` in a common arbitrary
 universe, composing the R19
 specialisation and bundle by name. -/
-theorem sectorScheduleDepth2Join_all
+theorem sectorScheduleDepth2Join_all.{u,v,w} {D L : Type v} {G : Type u} {K : Type w}
+    [Fintype K] [Fintype D] [Fintype L] [Fintype G]
+    [Nonempty D] [Nonempty L] [Nonempty G]
+    [DecidableEq D] [DecidableEq G] [DecidableEq K]
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
     (k : K) : sectorScheduleDepth2Join S P k := by
   obtain ⟨hbundle, hroot, hmid, hstock, hleaf⟩ :=
@@ -31064,7 +31092,10 @@ node schedules of the depth two join, composing
 attainer is a formal maximiser in the supplied cap box,
 not identified with any equilibrium investment. Bounds
 only: no Euler equality or differentiability. -/
-theorem sectorScheduleDepth2Join_attained_euler
+theorem sectorScheduleDepth2Join_attained_euler.{u,v,w} {D L : Type v} {G : Type u} {K : Type w}
+    [Fintype K] [Fintype D] [Fintype L] [Fintype G]
+    [Nonempty D] [Nonempty L] [Nonempty G]
+    [DecidableEq D] [DecidableEq G] [DecidableEq K]
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
     (k : K) :
     (∀ s0 ∈ sectorStockOrthant G, ∃ i ∈ sectorInvBox S k,
@@ -31077,7 +31108,8 @@ theorem sectorScheduleDepth2Join_attained_euler
           ∃ i ∈ sectorInvBox S k,
             sectorBellmanLeg S k (P.piMid d) 1 (fun _ => 1)
                 (fun e => sectorScheduleValue S k 0
-                  (sectorScheduleLeafPrices P d e)) s i
+                  (sectorScheduleLeafPrices P d e :
+                    SectorSchedule.{u,v} G 0)) s i
               = sectorScheduleValue S k 1
                   (sectorScheduleMidPrices P d) s := by
   refine ⟨fun s0 hs0 => ?_, fun d s hs => ?_⟩
@@ -31102,7 +31134,10 @@ the depth two schedule value at the primitive stock and
 node continuation value is the depth one schedule value
 at the tuple intermediate stock. Maximality is the
 load bearing hypothesis, as the NEGATIVE below shows. -/
-theorem sectorSchedule_equilibrium_identification
+theorem sectorSchedule_equilibrium_identification.{u,v,w} {D L : Type v} {G : Type u} {K : Type w}
+    [Fintype K] [Fintype D] [Fintype L] [Fintype G]
+    [Nonempty D] [Nonempty L] [Nonempty G]
+    [DecidableEq D] [DecidableEq G] [DecidableEq K]
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
     (k : K) (tuple : TreeTuple D L G)
     (hmem : tuple ∈ treeTupleSet S k)
@@ -31135,8 +31170,12 @@ the returned equilibrium prices, equilibrium profit is
 the depth two schedule value at the primitive stock, and
 equilibrium node continuation value is the depth one
 schedule value at the equilibrium intermediate stock. -/
-theorem jointLeaf_schedule_equilibrium_join_exists
-    [DecidableEq L]
+theorem jointLeaf_schedule_equilibrium_join_exists.{u,v,w,x}
+    {I : Type x} {D L : Type v} {G : Type u} {K : Type w}
+    [Fintype I] [Fintype K] [Fintype D] [Fintype L]
+    [Fintype G] [Nonempty I] [Nonempty D] [Nonempty L]
+    [Nonempty G] [DecidableEq D] [DecidableEq G]
+    [DecidableEq K] [DecidableEq L]
     (J : JointLeafEconomy I K D L G)
     (hM : jointLeafBoxLarge J) :
     ∃ (P : SeqPrices D L G K)
@@ -31249,7 +31288,7 @@ theorem jointLeaf_schedule_equilibrium_join_witness :
               (firmFullPayoutPolicy P z)
               = sectorValueRoot jointLeafWitnessEconomy.S P k)
       ∧ (∀ k, sectorValueRegularity jointLeafWitnessEconomy.S P k)
-      ∧ ∀ k, sectorScheduleDepth2Join jointLeafWitnessEconomy.S P k
+      ∧ (∀ k, sectorScheduleDepth2Join jointLeafWitnessEconomy.S P k
           ∧ seqSectorProfit P (z k)
               = sectorScheduleValue jointLeafWitnessEconomy.S k 2
                   (sectorScheduleRootPrices P)
@@ -31257,7 +31296,7 @@ theorem jointLeaf_schedule_equilibrium_join_witness :
           ∧ ∀ d, sectorNodeValue P d
                 (sectorContOf (z k) d)
               = sectorScheduleValue jointLeafWitnessEconomy.S k 1
-                  (sectorScheduleMidPrices P d) ((z k).1 d)
+                  (sectorScheduleMidPrices P d) ((z k).1 d))
       ∧ jointLeafWitnessEconomy.M = 10
       ∧ ∀ i k, leafWitnessEconomy.theta i k = 1 / 2 := by
   obtain ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
