@@ -31528,7 +31528,8 @@ theorem hhCappedFeasible_of_cont
   · intro g; rw [hx]; exact hroot.1 g
   · intro k; rw [ha0]; exact hroot.2.1 k
   · intro d k; rw [ha1]; exact hroot.2.2.1 d k
-  · unfold seqRootBudget at hroot ⊢
+  · have hbud := hroot.2.2.2.2.2.1
+    unfold seqRootBudget at hbud ⊢
     rwa [seqRootSpend_eq_of_rootLeg P hx ha0 ha1 hb]
   · intro k; rw [ha0]; exact hroot.2.2.2.1 k
   · intro d k; rw [ha1]; exact hroot.2.2.2.2.1 d k
@@ -31575,10 +31576,10 @@ theorem hhContValue_bddAbove
     with hR
   set B : ℝ := 1
     + (∑ g, |rootLeg.xRoot g|)
-    + (∑ d, ∑ g, |R d| / P.piMid d g
-        + ∑ k, |rootLeg.a0 k * dm k d g|)
-    + (∑ d, ∑ e, ∑ g, |R d| / P.piLeaf d e g
-        + ∑ k, |dl k d e g|) with hB
+    + (∑ d, ∑ g, (|R d| / P.piMid d g
+        + ∑ k, |rootLeg.a0 k * dm k d g|))
+    + (∑ d, ∑ e, ∑ g, (|R d| / P.piLeaf d e g
+        + ∑ k, |dl k d e g|)) with hB
   have hBnn : 0 ≤ B := by
     rw [hB]
     positivity
@@ -31683,14 +31684,15 @@ theorem hhContValue_bddAbove
     intro g
     have h1 : |rootLeg.xRoot g|
         ≤ ∑ g', |rootLeg.xRoot g'| :=
-      Finset.single_le_sum (fun g' _ => abs_nonneg _)
-        (Finset.mem_univ g)
-    have h2 : 0 ≤ ∑ d, ∑ g', |R d| / P.piMid d g'
-        + ∑ k, |rootLeg.a0 k * dm k d g'| :=
+      Finset.single_le_sum
+        (f := fun g' => |rootLeg.xRoot g'|)
+        (fun g' _ => abs_nonneg _) (Finset.mem_univ g)
+    have h2 : 0 ≤ ∑ d, ∑ g', (|R d| / P.piMid d g'
+        + ∑ k, |rootLeg.a0 k * dm k d g'|) :=
       Finset.sum_nonneg fun d _ =>
         Finset.sum_nonneg fun g' _ => hcompnn d g'
-    have h3 : 0 ≤ ∑ d, ∑ e, ∑ g', |R d| / P.piLeaf d e g'
-        + ∑ k, |dl k d e g'| :=
+    have h3 : 0 ≤ ∑ d, ∑ e, ∑ g', (|R d| / P.piLeaf d e g'
+        + ∑ k, |dl k d e g'|) :=
       Finset.sum_nonneg fun d _ =>
         Finset.sum_nonneg fun e _ =>
           Finset.sum_nonneg fun g' _ => hleafcompnn d e g'
@@ -31700,21 +31702,21 @@ theorem hhContValue_bddAbove
     intro d g
     have h1 : |R d| / P.piMid d g
           + ∑ k, |rootLeg.a0 k * dm k d g|
-        ≤ ∑ g', |R d| / P.piMid d g'
-            + ∑ k, |rootLeg.a0 k * dm k d g'| :=
+        ≤ ∑ g', (|R d| / P.piMid d g'
+            + ∑ k, |rootLeg.a0 k * dm k d g'|) :=
       Finset.single_le_sum (fun g' _ => hcompnn d g')
         (Finset.mem_univ g)
     have h2 : (∑ g', |R d| / P.piMid d g'
           + ∑ k, |rootLeg.a0 k * dm k d g'|)
-        ≤ ∑ d', ∑ g', |R d'| / P.piMid d' g'
-            + ∑ k, |rootLeg.a0 k * dm k d' g'| :=
+        ≤ ∑ d', ∑ g', (|R d'| / P.piMid d' g'
+            + ∑ k, |rootLeg.a0 k * dm k d' g'|) :=
       Finset.single_le_sum
         (fun d' _ => Finset.sum_nonneg fun g' _ =>
           hcompnn d' g') (Finset.mem_univ d)
     have h3 : 0 ≤ ∑ g', |rootLeg.xRoot g'| :=
       Finset.sum_nonneg fun g' _ => abs_nonneg _
     have h4 : 0 ≤ ∑ d', ∑ e, ∑ g',
-        |R d'| / P.piLeaf d' e g' + ∑ k, |dl k d' e g'| :=
+        (|R d'| / P.piLeaf d' e g' + ∑ k, |dl k d' e g'|) :=
       Finset.sum_nonneg fun d' _ =>
         Finset.sum_nonneg fun e _ =>
           Finset.sum_nonneg fun g' _ => hleafcompnn d' e g'
@@ -31723,29 +31725,29 @@ theorem hhContValue_bddAbove
       + ∑ k, |dl k d e g| ≤ B := by
     intro d e g
     have h1 : |R d| / P.piLeaf d e g + ∑ k, |dl k d e g|
-        ≤ ∑ g', |R d| / P.piLeaf d e g'
-            + ∑ k, |dl k d e g'| :=
+        ≤ ∑ g', (|R d| / P.piLeaf d e g'
+            + ∑ k, |dl k d e g'|) :=
       Finset.single_le_sum (fun g' _ => hleafcompnn d e g')
         (Finset.mem_univ g)
     have h2 : (∑ g', |R d| / P.piLeaf d e g'
           + ∑ k, |dl k d e g'|)
-        ≤ ∑ e', ∑ g', |R d| / P.piLeaf d e' g'
-            + ∑ k, |dl k d e' g'| :=
+        ≤ ∑ e', ∑ g', (|R d| / P.piLeaf d e' g'
+            + ∑ k, |dl k d e' g'|) :=
       Finset.single_le_sum
         (fun e' _ => Finset.sum_nonneg fun g' _ =>
           hleafcompnn d e' g') (Finset.mem_univ e)
     have h3 : (∑ e', ∑ g', |R d| / P.piLeaf d e' g'
           + ∑ k, |dl k d e' g'|)
-        ≤ ∑ d', ∑ e', ∑ g', |R d'| / P.piLeaf d' e' g'
-            + ∑ k, |dl k d' e' g'| :=
+        ≤ ∑ d', ∑ e', ∑ g', (|R d'| / P.piLeaf d' e' g'
+            + ∑ k, |dl k d' e' g'|) :=
       Finset.single_le_sum
         (fun d' _ => Finset.sum_nonneg fun e' _ =>
           Finset.sum_nonneg fun g' _ => hleafcompnn d' e' g')
         (Finset.mem_univ d)
     have h4 : 0 ≤ ∑ g', |rootLeg.xRoot g'| :=
       Finset.sum_nonneg fun g' _ => abs_nonneg _
-    have h5 : 0 ≤ ∑ d', ∑ g', |R d'| / P.piMid d' g'
-        + ∑ k, |rootLeg.a0 k * dm k d' g'| :=
+    have h5 : 0 ≤ ∑ d', ∑ g', (|R d'| / P.piMid d' g'
+        + ∑ k, |rootLeg.a0 k * dm k d' g'|) :=
       Finset.sum_nonneg fun d' _ =>
         Finset.sum_nonneg fun g' _ => hcompnn d' g'
     rw [hB]; linarith
@@ -31765,13 +31767,13 @@ theorem hhContValue_bddAbove
                     + ∑ k, plan.a0 k * dm k d g|
                   ≤ |plan.xMid d g|
                     + ∑ k, |rootLeg.a0 k * dm k d g| := by
-                    refine le_trans (abs_add _ _) ?_
-                    refine add_le_add_left ?_ _
+                    refine le_trans (abs_add_le _ _) ?_
+                    refine add_le_add (le_refl _) ?_
                     rw [ha0]
                     exact Finset.abs_sum_le_sum_abs _ _
                 _ ≤ |R d| / P.piMid d g
                     + ∑ k, |rootLeg.a0 k * dm k d g| := by
-                    refine add_le_add_right ?_ _
+                    refine add_le_add ?_ (le_refl _)
                     rw [abs_of_nonneg (hxMid d g)]
                     exact hmidbound d g
                 _ ≤ B := hmidle d g
@@ -31783,8 +31785,8 @@ theorem hhContValue_bddAbove
                     + ∑ k, plan.c1 d k * dl k d e g|
                   ≤ |plan.xLeaf d e g|
                     + ∑ k, |dl k d e g| := by
-                    refine le_trans (abs_add _ _) ?_
-                    refine add_le_add_left ?_ _
+                    refine le_trans (abs_add_le _ _) ?_
+                    refine add_le_add (le_refl _) ?_
                     refine le_trans
                       (Finset.abs_sum_le_sum_abs _ _) ?_
                     refine Finset.sum_le_sum fun k _ => ?_
@@ -31796,7 +31798,7 @@ theorem hhContValue_bddAbove
                       _ = |dl k d e g| := one_mul _
                 _ ≤ |R d| / P.piLeaf d e g
                     + ∑ k, |dl k d e g| := by
-                    refine add_le_add_right ?_ _
+                    refine add_le_add ?_ (le_refl _)
                     rw [abs_of_nonneg (hxLeaf d e g)]
                     exact hleafbound d e g
                 _ ≤ B := hleafle d e g
@@ -31816,13 +31818,13 @@ theorem hhContValue_bddAbove
                     + ∑ k, plan.a0 k * dm k d g|
                   ≤ |plan.xMid d g|
                     + ∑ k, |rootLeg.a0 k * dm k d g| := by
-                    refine le_trans (abs_add _ _) ?_
-                    refine add_le_add_left ?_ _
+                    refine le_trans (abs_add_le _ _) ?_
+                    refine add_le_add (le_refl _) ?_
                     rw [ha0]
                     exact Finset.abs_sum_le_sum_abs _ _
                 _ ≤ |R d| / P.piMid d g
                     + ∑ k, |rootLeg.a0 k * dm k d g| := by
-                    refine add_le_add_right ?_ _
+                    refine add_le_add ?_ (le_refl _)
                     rw [abs_of_nonneg (hxMid d g)]
                     exact hmidbound d g
                 _ ≤ B := hmidle d g
@@ -31834,8 +31836,8 @@ theorem hhContValue_bddAbove
                     + ∑ k, plan.c1 d k * dl k d e g|
                   ≤ |plan.xLeaf d e g|
                     + ∑ k, |dl k d e g| := by
-                    refine le_trans (abs_add _ _) ?_
-                    refine add_le_add_left ?_ _
+                    refine le_trans (abs_add_le _ _) ?_
+                    refine add_le_add (le_refl _) ?_
                     refine le_trans
                       (Finset.abs_sum_le_sum_abs _ _) ?_
                     refine Finset.sum_le_sum fun k _ => ?_
@@ -31847,7 +31849,7 @@ theorem hhContValue_bddAbove
                       _ = |dl k d e g| := one_mul _
                 _ ≤ |R d| / P.piLeaf d e g
                     + ∑ k, |dl k d e g| := by
-                    refine add_le_add_right ?_ _
+                    refine add_le_add ?_ (le_refl _)
                     rw [abs_of_nonneg (hxLeaf d e g)]
                     exact hleafbound d e g
                 _ ≤ B := hleafle d e g
@@ -31889,7 +31891,7 @@ theorem hhRootValue_eq_contSup
     rintro _ ⟨plan, hcap, rfl⟩
     have hroot : hhRootLegFeasible J P z i plan := by
       refine ⟨hcap.1.1, hcap.1.2.2.2.1, hcap.1.2.2.2.2.1,
-        hcap.2.1, hcap.2.2.1, hcap.1.2.2.2.2.2.1, ?_⟩
+        hcap.2.1, hcap.2.2.1, hcap.1.2.2.2.2.2.2.1, ?_⟩
       intro d
       have hsolv := seqFeasible_solvent J P z i plan hcap.1 d
       linarith
@@ -31905,7 +31907,7 @@ theorem hhRootValue_eq_contSup
     have hroot0 : hhRootLegFeasible J P z i plan0 := by
       refine ⟨hplan0.1.1, hplan0.1.2.2.2.1,
         hplan0.1.2.2.2.2.1, hplan0.2.1, hplan0.2.2.1,
-        hplan0.1.2.2.2.2.2.1, ?_⟩
+        hplan0.1.2.2.2.2.2.2.1, ?_⟩
       intro d
       have hsolv :=
         seqFeasible_solvent J P z i plan0 hplan0.1 d
@@ -32050,7 +32052,8 @@ theorem seqEquilibrium_hhNodeValue_eq
     · have h := hfeas.2.2.2.2.2.2.2 d
       unfold seqMidBudget seqMidSpend seqMidResources at h ⊢
       simpa [seqPlanAtNode] using h
-    · ext <;> simp [seqPlanAtNode]
+    · obtain ⟨xR, xM, xL, a0, a1, c1, b⟩ := plans i
+      simp [seqPlanAtNode]
   apply le_antisymm
   · refine le_csSup ⟨hhUtility J (sectorOutMid z)
         (sectorOutLeaf z) i (plans i), ?_⟩
@@ -32104,9 +32107,9 @@ theorem seqEquilibrium_hhContValue_strict_b
       hcap.2.2.2, ?_, rfl, rfl, rfl, rfl⟩
     · intro d' g
       by_cases hd : d' = d
-      · subst hd
+      · obtain rfl : d' = d := hd
         by_cases hg : g = g0
-        · subst hg
+        · obtain rfl : g = g0 := hg
           simp only [hbumped, Function.update_self]
           have hpos : 0 < δ / P.piMid d g0 :=
             div_pos hδ (P.piMid_pos d g0)
@@ -32120,35 +32123,32 @@ theorem seqEquilibrium_hhContValue_strict_b
       have hold := hfeas.2.2.2.2.2.2.2 d'
       unfold seqMidBudget seqMidSpend seqMidResources at hold ⊢
       by_cases hd : d' = d
-      · subst hd
+      · obtain rfl : d' = d := hd
         have hsum : (∑ g, P.piMid d g * bumped.xMid d g)
             = (∑ g, P.piMid d g * (plans i).xMid d g) + δ := by
-          rw [Finset.sum_eq_add_sum_diff_singleton
+          have h1 := Finset.add_sum_erase Finset.univ
+            (fun g => P.piMid d g * bumped.xMid d g)
             (Finset.mem_univ g0)
-            (fun g => P.piMid d g * bumped.xMid d g),
-            Finset.sum_eq_add_sum_diff_singleton
+          have h2 := Finset.add_sum_erase Finset.univ
+            (fun g => P.piMid d g * (plans i).xMid d g)
             (Finset.mem_univ g0)
-            (fun g => P.piMid d g * (plans i).xMid d g)]
-          have hdiff : (∑ g ∈ Finset.univ \ {g0},
+          have hdiff : (∑ g ∈ Finset.univ.erase g0,
                 P.piMid d g * bumped.xMid d g)
-              = ∑ g ∈ Finset.univ \ {g0},
+              = ∑ g ∈ Finset.univ.erase g0,
                 P.piMid d g * (plans i).xMid d g := by
             refine Finset.sum_congr rfl fun g hg => ?_
             have hg0 : g ≠ g0 := by
-              simpa using (Finset.mem_sdiff.mp hg).2
+              simpa using (Finset.mem_erase.mp hg).1
             simp [hbumped, Function.update_of_ne hg0]
-          rw [hdiff]
-          simp only [hbumped, Function.update_self]
-          field_simp
-          ring
+          have hterm : P.piMid d g0 * bumped.xMid d g0
+              = P.piMid d g0 * (plans i).xMid d g0 + δ := by
+            simp only [hbumped, Function.update_self]
+            rw [mul_add, mul_div_cancel₀ δ
+              (ne_of_gt (P.piMid_pos d g0))]
+          linarith
         simp only [hbumped, Function.update_self] at hsum ⊢
         linarith
-      · have hx : bumped.xMid d' = (plans i).xMid d' := by
-          simp [hbumped, Function.update_of_ne hd]
-        have hb' : bumped.b d' = (plans i).b d' := by
-          simp [hbumped, Function.update_of_ne hd]
-        simp only [hbumped] at hold ⊢
-        rw [hx, hb']
+      · simp only [hbumped, Function.update_of_ne hd]
         exact hold
   have hutil : hhUtility J (sectorOutMid z)
         (sectorOutLeaf z) i (plans i)
@@ -32163,9 +32163,9 @@ theorem seqEquilibrium_hhContValue_strict_b
           cases n with
           | inl d' =>
               by_cases hd : d' = d
-              · subst hd
+              · obtain rfl : d' = d := hd
                 by_cases hg : g = g0
-                · subst hg
+                · obtain rfl : g = g0 := hg
                   show (plans i).xMid d g0
                       + ∑ k, (plans i).a0 k
                           * sectorOutMid z k d g0
@@ -32245,7 +32245,7 @@ theorem jointLeaf_household_value_recursion_exists
                   ∧ ∀ i, firmConsumption (firmPlans i)
                       = planLeafWithDividends
                           (sectorOutMid z) (sectorOutLeaf z)
-                          (seqBundle (plans i))))
+                          (seqBundle (plans i)))
       ∧ (∀ k, seqSectorProfit P (z k)
             = sectorRootValue J.S P k (z k).1 (z k).2.2.1
           ∧ (∀ d, sectorNodeValue P d
@@ -32402,6 +32402,7 @@ theorem household_value_cap_NEGATIVE :
       ring
     rw [hutil]
     have h1 : B ≤ max B 0 := le_max_left B 0
+    have h2 : 0 ≤ max B 0 := le_max_right B 0
     linarith
 
 /-! R21 closing limits. Proved in this round: supply
