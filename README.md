@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,120 modules and 23,763 audited declarations.
+2,122 modules and 23,824 audited declarations.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for exchange and dynamic productive-ownership economies, together with
@@ -180,7 +180,7 @@ the formula repository, and 138 of the audited declarations on main are its own,
   the owners any amount, there may be no equilibrium. Who sets the part is **OPEN**.
 - **The complete loop with log utility and below log** (`CoreAnyCurvature.loop_any_curvature`, `loop_log`, `CoreBelowLogForever.loop_below_log`): the core first asked for curvature above one. Each household may now have any curvature of one
   and above, log among them, with votes, real shocks, failed repairs and no last date (`CoreAnyCurvature`), and any curvature between zero and one (`0 < σ < 1`) with no last date when every household works (`CoreBelowLog`, `CoreBelowLogForever`). With log nothing is asked of an owner who never works beyond `β < 1`.
-  Curvature zero fails where a unit saved is worth more than a unit eaten (`linear_NEGATIVE`). Non-working owners below log and mixed profiles straddling one stay **OPEN**.
+  Curvature zero fails where a unit saved is worth more than a unit eaten (`linear_NEGATIVE`). A household that does not work is now covered at every positive curvature, log included, finite and with no last date (`CoreBelowLogAble`, `CoreMixedLog`, both **PARTIAL** in named respects: the bounds floor stays worker-conditional and below-log-conditional, the bands need a nonempty tree, and `InfOK` is supplied with no last date).
 - **One outcome when compute is short and financing is shut** (`CoreShortAndShut.one_outcome_short_shut`): people in proportion, one split of the levy and one
   path of compute. Compute may be short and financing may shut, a bounded number of times in a row. Two outcomes in one band of capital are then the
   same. In the yearly example short and shut meet at the first node only. The vote need not settle the path of compute (next point).
@@ -389,7 +389,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,120 Lean modules and 23,763 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,122 Lean modules and 23,824 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -445,7 +445,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,120 Lean modules and 23,763 audited
+- **Every step is machine-checked.** Main has 2,122 Lean modules and 23,824 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
