@@ -25817,7 +25817,7 @@ value function. -/
 theorem sectorNodeOptimal_iff_value_eq
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
     (k : K) (d : D) {stockMid : G -> ℝ}
-    (hstock : ∀ g, 0 ≤ stockMid g)
+    (_hstock : ∀ g, 0 ≤ stockMid g)
     {cont : SectorCont L G}
     (hcont : sectorNodeFeasible S k stockMid cont) :
     sectorNodeOptimal S P k d stockMid cont ↔
@@ -26231,7 +26231,7 @@ theorem jointLeaf_value_recursion_conditional_exists
                   ∧ ∀ i, firmConsumption (firmPlans i)
                       = planLeafWithDividends
                           (sectorOutMid z) (sectorOutLeaf z)
-                          (seqBundle (plans i))))
+                          (seqBundle (plans i)))
       ∧ ∀ k, seqSectorProfit P (z k)
             = sectorRootValue J.S P k (z k).1 (z k).2.2.1
           ∧ (∀ d, sectorNodeValue P d
@@ -26302,7 +26302,7 @@ theorem jointLeaf_value_recursion_witness :
                   ∧ ∀ i, firmConsumption (firmPlans i)
                       = planLeafWithDividends
                           (sectorOutMid z) (sectorOutLeaf z)
-                          (seqBundle (plans i))))
+                          (seqBundle (plans i)))
       ∧ (∀ k, seqSectorProfit P (z k)
             = sectorRootValue jointLeafWitnessEconomy.S P k
                 (z k).1 (z k).2.2.1
@@ -26380,6 +26380,7 @@ theorem sectorValueMid_witness_eq (d : Bool) :
   refine le_antisymm ?_ ?_
   · obtain ⟨cont0, hcont0'⟩ :=
       sectorNodeSet_nonempty sectorWitnessTech ()
+        (stockMid := fun _ => 3 / 2)
         (fun g => by norm_num)
     refine csSup_le ⟨sectorNodeValue
       sectorValueWitnessPrices d cont0,
@@ -26402,8 +26403,8 @@ theorem sectorValueMid_witness_eq (d : Bool) :
         = cont.2.2.1 ()
           + (cont.2.2.2 false () + cont.2.2.2 true ())
           - cont.2.1 () := by
-      simp [sectorNodeValue, sectorValueWitnessPrices,
-        Fintype.sum_bool]
+      simp [sectorNodeValue, sectorValueWitnessPrices]
+      ring
     rw [hvalue]
     linarith [houtL false, houtL true, hrec false,
       hrec true]
@@ -26423,6 +26424,7 @@ theorem sectorRootValue_witness_eq :
   rw [Fintype.sum_bool, sectorValueMid_witness_eq,
     sectorValueMid_witness_eq]
   simp [sectorValueWitnessPrices]
+  norm_num
 
 /-- Numeric value recursion witness at witness prices,
 sector recursion only since `sum rho = 2`: node value `4`
@@ -26519,6 +26521,7 @@ theorem sector_value_recursion_numeric_witness :
   · obtain ⟨cont, hfeas, hvalue, hopt⟩ :=
       sectorValueMid_attained sectorWitnessTech
         sectorValueWitnessPrices () d
+        (stockMid := fun _ => 3 / 2)
         (fun g => by norm_num)
     rw [sectorValueMid_witness_eq d] at hvalue
     exact ⟨cont, hfeas, hvalue, hopt⟩
