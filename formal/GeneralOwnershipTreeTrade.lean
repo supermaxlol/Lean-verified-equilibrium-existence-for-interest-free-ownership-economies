@@ -25371,6 +25371,1405 @@ is one stock priced once, and the strip gap is zero under
 the derived equality. -/
 
 
+
+/-! ### Value function recursion (R17)
+
+Status: PROVED as stated for value function attainment, the
+gap identity, assembly of optimal continuations into a tuple,
+the both direction equivalence between present value
+maximality and root choice against the value function plus
+node optimality at every node, root attainment, and the
+equilibrium recursion corollary; PARTIAL as dynamic
+programming and as a firm equilibrium. Defining the value
+function and rewriting
+`seqSectorProfit_eq_sum_nodeValue` alone would be a relabel;
+the new content is attainment at arbitrary nonnegative
+committed stock, the optimality equivalence in both
+directions, root attainment, and the equilibrium corollary
+composing `jointLeaf_firm_balance_sheet_conditional_exists`
+by name with every conjunct retained.
+
+Declarations in this round: `sectorNodeSet`,
+`sectorValueMid`, `sectorRootFeasible`, `sectorRootValue`,
+`sectorRootSet`, `sectorValueRoot`,
+`sectorNodeOutputBound`, `sectorNodeSet_nonempty`,
+`sectorNodeValue_continuous`, `sectorNodeSet_closed`,
+`sectorNodeSet_compact`, `sectorNodeValue_le_outputBound`,
+`sectorNodeValue_image_bddAbove`,
+`sectorNodeValue_le_sectorValueMid`,
+`sectorValueMid_le_outputBound`, `sectorValueMid_attained`,
+`sectorNodeOptimal_iff_value_eq`,
+`sectorContOf_feasible_of_mem`,
+`sectorRootFeasible_of_mem`,
+`sectorRootValue_sub_seqSectorProfit`,
+`seqSectorProfit_le_sectorRootValue`,
+`seqSectorProfit_eq_sectorRootValue_iff`,
+`exists_tuple_profit_eq_sectorRootValue`,
+`tuple_maximal_iff_root_and_node_optimal`,
+`sectorRootSet_nonempty`,
+`sectorRootValue_image_bddAbove`,
+`sectorRootValue_le_sectorValueRoot`,
+`seqSectorProfit_le_sectorValueRoot`,
+`tuple_maximal_value_recursion`, `sectorValueRoot_attained`,
+`jointLeaf_value_recursion_conditional_exists`,
+`jointLeaf_value_recursion_witness`,
+`sectorValueWitnessPrices`, `sectorValueMid_witness_eq`,
+`sectorRootValue_witness_eq`,
+`sector_value_recursion_numeric_witness`,
+`sector_value_cap_NEGATIVE`,
+`sector_value_neg_stock_NEGATIVE` and
+`sector_value_myopic_NEGATIVE`.
+
+Audit caveats, worst first. First, prices are given:
+`sectorValueMid` and `sectorValueRoot` are values at given
+sequential prices, depending only on `piMid` and `piLeaf`
+at the node leg and on `piRoot` and `rho` at the root leg;
+strip prices `q0` and `r1` do not enter, and no price
+formation is proved here. In the equilibrium corollary the
+prices are the existential prices returned by the R13 and
+R16 existence results, not prices formed by the value
+function. Second, this is one recursion step on a depth-two
+tree: the leaf leg is anticipatory and forward valued at
+node prices, there is no leaf value function, no Bellman
+equation across periods, no household value recursion and
+no infinite horizon dynamic programming. Third, the stock
+profile `s` in `sectorRootFeasible` is a node contingent
+root chosen function financed by one shared `invRoot`, the
+shared maximum form of `reqRoot`; it is not one
+non-contingent physical stock carried into every branch.
+Fourth, root attainment goes through a tuple maximiser from
+`sector_best_response` composed by name at bond price
+weighted prices, never through continuity of the value
+function in stock: continuity, concavity, monotonicity and
+differentiability of `sectorValueMid` in stock are not
+proved, and there is no Euler equation. Fifth, cap, box
+largeness and cap slack are supplied, not derived at
+equilibrium prices; the cap may bind, and in the numeric
+witness root investment `1` equals the cap. Sixth, the firm
+implication inherited from R16 may be vacuous at the
+returned equilibrium, and the last conjunct of the headline
+is the full payout policy slice identity
+`firmEquityValueAt_fullPayout` composed by name, not firm
+existence and not a firm value recursion: a firm recursion
+needs a cash and bond state, because equity value is
+sequential profit plus `((sum rho) - 1) * cashRoot` by
+`firmEquityValueAt_eq_seqSectorProfit_add_cash`, and no
+maximiser at `sum rho > 1` in the firm model is claimed.
+Seventh, at an infeasible stock, in particular at negative
+stock where `sectorNodeFeasible` has no continuation
+because the production graph only contains nonnegative
+stock, `sectorValueMid` is the supremum of the empty set,
+which is `0` by convention, and attainment fails; the
+upper bound `sectorNodeValue_le_sectorValueMid` holds at
+any stock, attainment only at nonnegative stock, and
+`sector_value_neg_stock_NEGATIVE` pins that asymmetry.
+Eighth, the value function is not dividend value, not
+retained cash and not a strip price.
+
+Leak check. The value function is a valuation and credits
+no one: output is paid once in kind to strip holders in
+the R13 and R15 reading, or sold once for cash in the R16
+firm reading, and counting the value function on top of
+dividends or revenue would double count. Mid investment is
+charged once inside `sectorValueMid`, root investment once
+in the root leg of `sectorRootValue`, and the gap identity
+`sectorRootValue_sub_seqSectorProfit` shows there is no
+third charge. Investment supplier and output buyer are
+NOWHERE in the sequential reading and PAID once in the firm
+reading, unchanged. The strip discount gap is NOWHERE cash
+captured in kind; net strip proceeds are PAID to theta
+owners in wealth and retained cash is zero in R15 and at
+full payout. The bond price `rho` is a present value
+weight, not cash carry. Terminal stock value, root
+dividend, leaf spot cash, capital gains, issuance and
+dilution are NOWHERE.
+
+OPEN: deeper and infinite horizon dynamic programming,
+household value recursion, price formation, deriving cap,
+box largeness or cap slack at equilibrium prices, strip
+equality without interiority, Euler equations, regularity
+of the value function, unconditional incomplete span,
+unconditional firm equilibrium existence, issuance,
+default, leaf spot markets and terminal value. -/
+
+/-- Feasible continuations at one intermediate node given
+the committed intermediate stock. -/
+def sectorNodeSet (S : SectorTech K D L G) (k : K)
+    (stockMid : G -> ℝ) : Set (SectorCont L G) :=
+  {cont | sectorNodeFeasible S k stockMid cont}
+
+/-- Node value function: the supremum of node continuation
+value over feasible continuations at the committed stock,
+in node spot units. It depends only on `piMid d` and
+`piLeaf d`; strip prices do not enter. At an infeasible
+stock the feasible set is empty and this is the supremum
+of the empty set, `0` by convention, with no attainment. -/
+def sectorValueMid (S : SectorTech K D L G)
+    (P : SeqPrices D L G K) (k : K) (d : D)
+    (stockMid : G -> ℝ) : ℝ :=
+  sSup (sectorNodeValue P d '' sectorNodeSet S k stockMid)
+
+/-- Feasible root choice: a node contingent intermediate
+stock profile and one shared root investment financing
+every branch, both nonnegative, stock recursion at the
+root leg and the investment cap. The profile is not one
+non-contingent physical stock. -/
+def sectorRootFeasible (S : SectorTech K D L G) (k : K)
+    (s : D -> G -> ℝ) (invRoot : G -> ℝ) : Prop :=
+  (∀ d g, 0 ≤ s d g) ∧ (∀ g, 0 ≤ invRoot g) ∧
+  (∀ d g, s d g ≤ S.Δ k (S.stockRoot k) g + invRoot g) ∧
+  ∀ g, invRoot g ≤ S.cap k g
+
+/-- Root value of a stock profile and shared root
+investment: bond price weighted node values less root
+investment value, in root spot units. -/
+def sectorRootValue (S : SectorTech K D L G)
+    (P : SeqPrices D L G K) (k : K) (s : D -> G -> ℝ)
+    (invRoot : G -> ℝ) : ℝ :=
+  (∑ d, P.rho d * sectorValueMid S P k d (s d))
+    - ∑ g, P.piRoot g * invRoot g
+
+/-- Feasible root choices as pairs. -/
+def sectorRootSet (S : SectorTech K D L G) (k : K) :
+    Set ((D -> G -> ℝ) × (G -> ℝ)) :=
+  {p | sectorRootFeasible S k p.1 p.2}
+
+/-- Root value function: the supremum of root value over
+feasible root choices, in root spot units. -/
+def sectorValueRoot (S : SectorTech K D L G)
+    (P : SeqPrices D L G K) (k : K) : ℝ :=
+  sSup ((fun p => sectorRootValue S P k p.1 p.2)
+    '' sectorRootSet S k)
+
+/-- Output bound for node continuation value at given
+prices, from the uniform output bound in the technology. -/
+def sectorNodeOutputBound (S : SectorTech K D L G)
+    (P : SeqPrices D L G K) (k : K) (d : D) : ℝ :=
+  (∑ g, P.piMid d g * S.bound k g)
+    + ∑ e, ∑ g, P.piLeaf d e g * S.bound k g
+
+/-- At nonnegative committed stock the zero continuation is
+feasible, so the node feasible set is nonempty. -/
+theorem sectorNodeSet_nonempty (S : SectorTech K D L G)
+    (k : K) {stockMid : G -> ℝ}
+    (hstock : ∀ g, 0 ≤ stockMid g) :
+    (sectorNodeSet S k stockMid).Nonempty := by
+  refine ⟨((fun _ _ => 0), (fun _ => 0), (fun _ => 0),
+    (fun _ _ => 0)), fun e g => le_refl 0, fun g => le_refl 0,
+    S.Φ_zero k stockMid hstock,
+    fun e => S.Φ_zero k 0 (fun g => by simp),
+    fun e g => ?_, fun g => S.cap_nonneg k g⟩
+  have h := S.Δ_nonneg k stockMid hstock g
+  show (0 : ℝ) ≤ S.Δ k stockMid g + 0
+  linarith
+
+/-- Node continuation value is continuous in the
+continuation. -/
+theorem sectorNodeValue_continuous
+    (P : SeqPrices D L G K) (d : D) :
+    Continuous (sectorNodeValue P d) := by
+  have hcInv : ∀ g, Continuous
+      fun cont : SectorCont L G => cont.2.1 g :=
+    fun g => (continuous_apply g).comp
+      (continuous_fst.comp continuous_snd)
+  have hcOutM : ∀ g, Continuous
+      fun cont : SectorCont L G => cont.2.2.1 g :=
+    fun g => (continuous_apply g).comp
+      (continuous_fst.comp
+        (continuous_snd.comp continuous_snd))
+  have hcOutL : ∀ e g, Continuous
+      fun cont : SectorCont L G => cont.2.2.2 e g :=
+    fun e g => (continuous_apply g).comp
+      ((continuous_apply e).comp
+        (continuous_snd.comp
+          (continuous_snd.comp continuous_snd)))
+  unfold sectorNodeValue
+  refine Continuous.sub (Continuous.add ?_ ?_) ?_
+  · exact continuous_finsetSum _ fun g _ =>
+      continuous_const.mul (hcOutM g)
+  · exact continuous_finsetSum _ fun e _ =>
+      continuous_finsetSum _ fun g _ =>
+        continuous_const.mul (hcOutL e g)
+  · exact continuous_finsetSum _ fun g _ =>
+      continuous_const.mul (hcInv g)
+
+/-- The node feasible set is closed at nonnegative
+committed stock. The production graph only contains
+nonnegative stock, so closedness is stated only on that
+slice; no claim is made at arbitrary stock. -/
+theorem sectorNodeSet_closed (S : SectorTech K D L G)
+    (k : K) {stockMid : G -> ℝ}
+    (hstock : ∀ g, 0 ≤ stockMid g) :
+    IsClosed (sectorNodeSet S k stockMid) := by
+  have hcLeaf : ∀ e g, Continuous
+      fun cont : SectorCont L G => cont.1 e g :=
+    fun e g => (continuous_apply g).comp
+      ((continuous_apply e).comp continuous_fst)
+  have hcInv : ∀ g, Continuous
+      fun cont : SectorCont L G => cont.2.1 g :=
+    fun g => (continuous_apply g).comp
+      (continuous_fst.comp continuous_snd)
+  have hset : sectorNodeSet S k stockMid
+      = (⋂ e, ⋂ g, {cont : SectorCont L G | 0 ≤ cont.1 e g})
+        ∩ ((⋂ g, {cont : SectorCont L G | 0 ≤ cont.2.1 g})
+        ∩ ({cont : SectorCont L G |
+            (stockMid, (0 : G -> ℝ), cont.2.2.1)
+              ∈ GeneralOwnership.productionGraph (S.Φ k)}
+        ∩ ((⋂ e, {cont : SectorCont L G |
+            (cont.1 e, (0 : G -> ℝ), cont.2.2.2 e)
+              ∈ GeneralOwnership.productionGraph (S.Φ k)})
+        ∩ ((⋂ e, ⋂ g, {cont : SectorCont L G |
+            cont.1 e g ≤ S.Δ k stockMid g + cont.2.1 g})
+        ∩ (⋂ g, {cont : SectorCont L G |
+            cont.2.1 g ≤ S.cap k g}))))) := by
+    ext cont
+    constructor
+    · intro hcont
+      obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hcont
+      refine ⟨Set.mem_iInter.mpr fun e =>
+          Set.mem_iInter.mpr fun g => h1 e g,
+        Set.mem_iInter.mpr fun g => h2 g,
+        ⟨hstock, fun g => by simp, h3⟩,
+        Set.mem_iInter.mpr fun e =>
+          ⟨h1 e, fun g => by simp, h4 e⟩,
+        Set.mem_iInter.mpr fun e =>
+          Set.mem_iInter.mpr fun g => h5 e g,
+        Set.mem_iInter.mpr fun g => h6 g⟩
+    · intro hcont
+      obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hcont
+      refine ⟨fun e g => Set.mem_iInter.mp
+          (Set.mem_iInter.mp h1 e) g,
+        fun g => Set.mem_iInter.mp h2 g,
+        h3.2.2,
+        fun e => (Set.mem_iInter.mp h4 e).2.2,
+        fun e g => Set.mem_iInter.mp
+          (Set.mem_iInter.mp h5 e) g,
+        fun g => Set.mem_iInter.mp h6 g⟩
+  rw [hset]
+  refine IsClosed.inter ?_ (IsClosed.inter ?_
+    (IsClosed.inter ?_ (IsClosed.inter ?_
+      (IsClosed.inter ?_ ?_))))
+  · exact isClosed_iInter fun e => isClosed_iInter fun g =>
+      isClosed_le continuous_const (hcLeaf e g)
+  · exact isClosed_iInter fun g =>
+      isClosed_le continuous_const (hcInv g)
+  · exact (S.Φ_graph_closed k).preimage
+      (continuous_const.prodMk
+        (continuous_const.prodMk
+          (continuous_fst.comp
+            (continuous_snd.comp continuous_snd))))
+  · exact isClosed_iInter fun e =>
+      (S.Φ_graph_closed k).preimage
+        (((continuous_apply e).comp continuous_fst).prodMk
+          (continuous_const.prodMk
+            ((continuous_apply e).comp
+              (continuous_snd.comp
+                (continuous_snd.comp continuous_snd)))))
+  · exact isClosed_iInter fun e => isClosed_iInter fun g =>
+      isClosed_le (hcLeaf e g)
+        (continuous_const.add (hcInv g))
+  · exact isClosed_iInter fun g =>
+      isClosed_le (hcInv g) continuous_const
+
+/-- The node feasible set is compact at nonnegative
+committed stock: closed and inside the box from the
+investment cap, the output bound and the leaf stock bound
+`Δ k stockMid g + cap k g`. -/
+theorem sectorNodeSet_compact (S : SectorTech K D L G)
+    (k : K) {stockMid : G -> ℝ}
+    (hstock : ∀ g, 0 ≤ stockMid g) :
+    IsCompact (sectorNodeSet S k stockMid) := by
+  have hbox : IsCompact
+      ((Set.univ.pi fun _ : L => Set.univ.pi fun g =>
+          Set.Icc 0 (S.Δ k stockMid g + S.cap k g)) ×ˢ
+        (Set.univ.pi fun g => Set.Icc 0 (S.cap k g)) ×ˢ
+        (Set.univ.pi fun g => Set.Icc 0 (S.bound k g)) ×ˢ
+        (Set.univ.pi fun _ : L => Set.univ.pi fun g =>
+          Set.Icc 0 (S.bound k g))) :=
+    (isCompact_univ_pi fun _ => isCompact_univ_pi fun _ =>
+        isCompact_Icc).prod
+      ((isCompact_univ_pi fun _ => isCompact_Icc).prod
+        ((isCompact_univ_pi fun _ => isCompact_Icc).prod
+          (isCompact_univ_pi fun _ =>
+            isCompact_univ_pi fun _ => isCompact_Icc)))
+  refine hbox.of_isClosed_subset
+    (sectorNodeSet_closed S k hstock) ?_
+  intro cont hcont
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hcont
+  refine ⟨Set.mem_univ_pi.mpr fun e =>
+      Set.mem_univ_pi.mpr fun g => ⟨h1 e g, ?_⟩,
+    Set.mem_univ_pi.mpr fun g => ⟨h2 g, h6 g⟩,
+    Set.mem_univ_pi.mpr fun g =>
+      ⟨S.Φ_nonneg k _ _ _ h3 g, S.Φ_bound k _ _ _ h3 g⟩,
+    Set.mem_univ_pi.mpr fun e =>
+      Set.mem_univ_pi.mpr fun g =>
+        ⟨S.Φ_nonneg k _ _ _ (h4 e) g,
+          S.Φ_bound k _ _ _ (h4 e) g⟩⟩
+  have hrec := h5 e g
+  have hcap := h6 g
+  linarith
+
+/-- Every feasible continuation value is at most the output
+bound, at any committed stock: output terms are bounded
+by the uniform output bound at positive prices and the
+investment term is nonpositive. -/
+theorem sectorNodeValue_le_outputBound
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) {stockMid : G -> ℝ}
+    {cont : SectorCont L G}
+    (hcont : sectorNodeFeasible S k stockMid cont) :
+    sectorNodeValue P d cont
+      ≤ sectorNodeOutputBound S P k d := by
+  obtain ⟨_h1, h2, h3, h4, _h5, _h6⟩ := hcont
+  have hmid : (∑ g, P.piMid d g * cont.2.2.1 g)
+      ≤ ∑ g, P.piMid d g * S.bound k g :=
+    Finset.sum_le_sum fun g _ =>
+      mul_le_mul_of_nonneg_left
+        (S.Φ_bound k _ _ _ h3 g) (P.piMid_pos d g).le
+  have hleaf : (∑ e, ∑ g, P.piLeaf d e g * cont.2.2.2 e g)
+      ≤ ∑ e, ∑ g, P.piLeaf d e g * S.bound k g :=
+    Finset.sum_le_sum fun e _ =>
+      Finset.sum_le_sum fun g _ =>
+        mul_le_mul_of_nonneg_left
+          (S.Φ_bound k _ _ _ (h4 e) g)
+          (P.piLeaf_pos d e g).le
+  have hinv : 0 ≤ ∑ g, P.piMid d g * cont.2.1 g :=
+    Finset.sum_nonneg fun g _ =>
+      mul_nonneg (P.piMid_pos d g).le (h2 g)
+  unfold sectorNodeValue sectorNodeOutputBound
+  linarith
+
+/-- The image of node continuation value over the feasible
+set is bounded above, at any committed stock. -/
+theorem sectorNodeValue_image_bddAbove
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) (stockMid : G -> ℝ) :
+    BddAbove (sectorNodeValue P d
+      '' sectorNodeSet S k stockMid) :=
+  ⟨sectorNodeOutputBound S P k d,
+    fun _y hy => by
+      obtain ⟨cont, hcont, rfl⟩ := hy
+      exact sectorNodeValue_le_outputBound S P k d hcont⟩
+
+/-- Every feasible continuation value is at most the node
+value function, at any committed stock. Attainment is the
+part that needs nonnegative stock. -/
+theorem sectorNodeValue_le_sectorValueMid
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) {stockMid : G -> ℝ}
+    {cont : SectorCont L G}
+    (hcont : sectorNodeFeasible S k stockMid cont) :
+    sectorNodeValue P d cont
+      ≤ sectorValueMid S P k d stockMid :=
+  le_csSup (sectorNodeValue_image_bddAbove S P k d stockMid)
+    ⟨cont, hcont, rfl⟩
+
+/-- The node value function is at most the output bound at
+nonnegative committed stock, where the feasible set is
+nonempty. -/
+theorem sectorValueMid_le_outputBound
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) {stockMid : G -> ℝ}
+    (hstock : ∀ g, 0 ≤ stockMid g) :
+    sectorValueMid S P k d stockMid
+      ≤ sectorNodeOutputBound S P k d := by
+  obtain ⟨cont0, hcont0⟩ := sectorNodeSet_nonempty S k hstock
+  refine csSup_le ⟨sectorNodeValue P d cont0,
+    ⟨cont0, hcont0, rfl⟩⟩ ?_
+  intro _y hy
+  obtain ⟨cont, hcont, rfl⟩ := hy
+  exact sectorNodeValue_le_outputBound S P k d hcont
+
+/-- Attainment at arbitrary nonnegative committed stock:
+some feasible continuation attains the node value function
+and is node optimal. No continuity of the value function
+in stock is used. -/
+theorem sectorValueMid_attained (S : SectorTech K D L G)
+    (P : SeqPrices D L G K) (k : K) (d : D)
+    {stockMid : G -> ℝ}
+    (hstock : ∀ g, 0 ≤ stockMid g) :
+    ∃ cont : SectorCont L G,
+      sectorNodeFeasible S k stockMid cont ∧
+      sectorNodeValue P d cont
+        = sectorValueMid S P k d stockMid ∧
+      sectorNodeOptimal S P k d stockMid cont := by
+  obtain ⟨cont, hcont, hmax⟩ :=
+    (sectorNodeSet_compact S k hstock).exists_isMaxOn
+      (sectorNodeSet_nonempty S k hstock)
+      (sectorNodeValue_continuous P d).continuousOn
+  have hval : sectorNodeValue P d cont
+      = sectorValueMid S P k d stockMid := by
+    refine le_antisymm
+      (sectorNodeValue_le_sectorValueMid S P k d hcont) ?_
+    refine csSup_le ⟨sectorNodeValue P d cont,
+      ⟨cont, hcont, rfl⟩⟩ ?_
+    intro _y hy
+    obtain ⟨cont', hcont', rfl⟩ := hy
+    exact hmax hcont'
+  exact ⟨cont, hcont, hval, hcont,
+    fun cont' hcont' => by
+      rw [hval]
+      exact sectorNodeValue_le_sectorValueMid S P k d hcont'⟩
+
+/-- At nonnegative committed stock, a feasible continuation
+is node optimal exactly when its value equals the node
+value function. -/
+theorem sectorNodeOptimal_iff_value_eq
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (d : D) {stockMid : G -> ℝ}
+    (hstock : ∀ g, 0 ≤ stockMid g)
+    {cont : SectorCont L G}
+    (hcont : sectorNodeFeasible S k stockMid cont) :
+    sectorNodeOptimal S P k d stockMid cont ↔
+      sectorNodeValue P d cont
+        = sectorValueMid S P k d stockMid := by
+  constructor
+  · intro hopt
+    refine le_antisymm
+      (sectorNodeValue_le_sectorValueMid S P k d hcont) ?_
+    refine csSup_le ⟨sectorNodeValue P d cont,
+      ⟨cont, hcont, rfl⟩⟩ ?_
+    intro _y hy
+    obtain ⟨cont', hcont', rfl⟩ := hy
+    exact hopt.2 cont' hcont'
+  · intro hval
+    exact ⟨hcont, fun cont' hcont' => by
+      rw [hval]
+      exact sectorNodeValue_le_sectorValueMid S P k d hcont'⟩
+
+/-- The continuation of a capped feasible tuple at a node
+is node feasible at the committed stock. -/
+theorem sectorContOf_feasible_of_mem
+    (S : SectorTech K D L G) (k : K)
+    {tuple : TreeTuple D L G}
+    (htuple : tuple ∈ treeTupleSet S k) (d : D) :
+    sectorNodeFeasible S k (tuple.1 d)
+      (sectorContOf tuple d) := by
+  rw [mem_treeTupleSet] at htuple
+  obtain ⟨⟨_hsM, hsL, _hiR, hiM, hoM, hoL, _hrecM, hrecL⟩,
+    _hcapR, hcapM⟩ := htuple
+  exact ⟨fun e g => hsL d e g, fun g => hiM d g, hoM d,
+    fun e => hoL d e, fun e g => hrecL d e g,
+    fun g => hcapM d g⟩
+
+/-- The stock profile and root investment of a capped
+feasible tuple form a feasible root choice. -/
+theorem sectorRootFeasible_of_mem (S : SectorTech K D L G)
+    (k : K) {tuple : TreeTuple D L G}
+    (htuple : tuple ∈ treeTupleSet S k) :
+    sectorRootFeasible S k tuple.1 tuple.2.2.1 := by
+  rw [mem_treeTupleSet] at htuple
+  obtain ⟨⟨hsM, _hsL, hiR, _hiM, _hoM, _hoL, hrecM,
+    _hrecL⟩, hcapR, _hcapM⟩ := htuple
+  exact ⟨hsM, hiR, hrecM, hcapR⟩
+
+/-- Gap identity: root value of a tuple stock profile and
+root investment less present value profit is the bond
+price weighted sum of node value gaps. Mid investment is
+charged once inside the node value, root investment once
+in the root leg, and there is no third charge. -/
+theorem sectorRootValue_sub_seqSectorProfit
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (tuple : TreeTuple D L G) :
+    sectorRootValue S P k tuple.1 tuple.2.2.1
+        - seqSectorProfit P tuple
+      = ∑ d, P.rho d
+          * (sectorValueMid S P k d (tuple.1 d)
+            - sectorNodeValue P d
+                (sectorContOf tuple d)) := by
+  unfold sectorRootValue
+  rw [seqSectorProfit_eq_sum_nodeValue]
+  simp only [mul_sub, Finset.sum_sub_distrib]
+  ring
+
+/-- Present value profit is at most the root value of its
+own stock profile and root investment. -/
+theorem seqSectorProfit_le_sectorRootValue
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {tuple : TreeTuple D L G}
+    (htuple : tuple ∈ treeTupleSet S k) :
+    seqSectorProfit P tuple
+      ≤ sectorRootValue S P k tuple.1 tuple.2.2.1 := by
+  have hgap := sectorRootValue_sub_seqSectorProfit S P k tuple
+  have hnonneg : 0 ≤ ∑ d, P.rho d
+        * (sectorValueMid S P k d (tuple.1 d)
+          - sectorNodeValue P d (sectorContOf tuple d)) :=
+    Finset.sum_nonneg fun d _ =>
+      mul_nonneg (P.rho_pos d).le
+        (sub_nonneg.mpr
+          (sectorNodeValue_le_sectorValueMid S P k d
+            (sectorContOf_feasible_of_mem S k htuple d)))
+  linarith
+
+/-- Present value profit equals the root value of its own
+stock profile and root investment exactly when every node
+continuation is node optimal. -/
+theorem seqSectorProfit_eq_sectorRootValue_iff
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {tuple : TreeTuple D L G}
+    (htuple : tuple ∈ treeTupleSet S k) :
+    seqSectorProfit P tuple
+        = sectorRootValue S P k tuple.1 tuple.2.2.1 ↔
+      ∀ d, sectorNodeOptimal S P k d (tuple.1 d)
+        (sectorContOf tuple d) := by
+  have hstock : ∀ d g, 0 ≤ tuple.1 d g :=
+    (sectorRootFeasible_of_mem S k htuple).1
+  have hgap := sectorRootValue_sub_seqSectorProfit S P k tuple
+  constructor
+  · intro hprofit d
+    have hsum : (∑ d, P.rho d
+          * (sectorValueMid S P k d (tuple.1 d)
+            - sectorNodeValue P d
+                (sectorContOf tuple d))) = 0 := by
+      rw [← hgap, hprofit, sub_self]
+    have hterm : ∀ d ∈ Finset.univ, P.rho d
+          * (sectorValueMid S P k d (tuple.1 d)
+            - sectorNodeValue P d
+                (sectorContOf tuple d)) = 0 :=
+      (Finset.sum_eq_zero_iff_of_nonneg
+        (fun d _ => mul_nonneg (P.rho_pos d).le
+          (sub_nonneg.mpr
+            (sectorNodeValue_le_sectorValueMid S P k d
+              (sectorContOf_feasible_of_mem S k htuple
+                d))))).mp hsum
+    have hzero := hterm d (Finset.mem_univ d)
+    have hdiff : sectorValueMid S P k d (tuple.1 d)
+        - sectorNodeValue P d (sectorContOf tuple d) = 0 := by
+      rcases mul_eq_zero.mp hzero with hrho | hdiff
+      · exact absurd hrho (P.rho_pos d).ne'
+      · exact hdiff
+    exact (sectorNodeOptimal_iff_value_eq S P k d
+      (hstock d)
+      (sectorContOf_feasible_of_mem S k htuple d)).mpr
+        (by linarith)
+  · intro hnode
+    have hsum : (∑ d, P.rho d
+          * (sectorValueMid S P k d (tuple.1 d)
+            - sectorNodeValue P d
+                (sectorContOf tuple d))) = 0 :=
+      Finset.sum_eq_zero fun d _ => by
+        have hval := (sectorNodeOptimal_iff_value_eq S P k d
+          (hstock d)
+          (sectorContOf_feasible_of_mem S k htuple d)).mp
+            (hnode d)
+        rw [hval, sub_self, mul_zero]
+    rw [hsum] at hgap
+    linarith
+
+/-- Assembly: every feasible root choice is realised by a
+capped feasible tuple with that stock profile and root
+investment, node optimal at every node, whose present
+value profit equals the root value. No supplied argmax
+hypothesis appears; continuations are chosen by
+`sectorValueMid_attained` at each node. -/
+theorem exists_tuple_profit_eq_sectorRootValue
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {s : D -> G -> ℝ} {invRoot : G -> ℝ}
+    (hroot : sectorRootFeasible S k s invRoot) :
+    ∃ tuple : TreeTuple D L G,
+      tuple ∈ treeTupleSet S k ∧ tuple.1 = s ∧
+      tuple.2.2.1 = invRoot ∧
+      (∀ d, sectorNodeOptimal S P k d (tuple.1 d)
+        (sectorContOf tuple d)) ∧
+      seqSectorProfit P tuple
+        = sectorRootValue S P k s invRoot := by
+  obtain ⟨hs, hinv, hrec, hcap⟩ := hroot
+  have hex : ∀ d, ∃ cont : SectorCont L G,
+      sectorNodeFeasible S k (s d) cont ∧
+      sectorNodeValue P d cont
+        = sectorValueMid S P k d (s d) ∧
+      sectorNodeOptimal S P k d (s d) cont :=
+    fun d => sectorValueMid_attained S P k d (hs d)
+  choose cont hcont using hex
+  refine ⟨(s, fun d => (cont d).1, invRoot,
+      fun d => (cont d).2.1, fun d => (cont d).2.2.1,
+      fun d => (cont d).2.2.2), ?_, rfl, rfl, ?_, ?_⟩
+  · rw [mem_treeTupleSet]
+    refine ⟨⟨hs, fun d e g => (hcont d).1.1 e g, hinv,
+      fun d g => (hcont d).1.2.1 g,
+      fun d => (hcont d).1.2.2.1,
+      fun d e => (hcont d).1.2.2.2.1 e, hrec,
+      fun d e g => (hcont d).1.2.2.2.2.1 e g⟩,
+      hcap, fun d g => (hcont d).1.2.2.2.2.2 g⟩
+  · intro d
+    exact (hcont d).2.2
+  · have hmem : (s, fun d => (cont d).1, invRoot,
+        fun d => (cont d).2.1, fun d => (cont d).2.2.1,
+        fun d => (cont d).2.2.2) ∈ treeTupleSet S k := by
+      rw [mem_treeTupleSet]
+      refine ⟨⟨hs, fun d e g => (hcont d).1.1 e g, hinv,
+        fun d g => (hcont d).1.2.1 g,
+        fun d => (hcont d).1.2.2.1,
+        fun d e => (hcont d).1.2.2.2.1 e, hrec,
+        fun d e g => (hcont d).1.2.2.2.2.1 e g⟩,
+        hcap, fun d g => (hcont d).1.2.2.2.2.2 g⟩
+    exact (seqSectorProfit_eq_sectorRootValue_iff S P k
+      hmem).mpr (fun d => (hcont d).2.2)
+
+/-- Both direction optimality equivalence: a capped
+feasible tuple maximises present value profit over capped
+feasible tuples exactly when every node continuation is
+node optimal and its root choice is optimal against the
+value function over every feasible root choice. Neither
+direction is definitional: forward realises root values
+as tuple profits by assembly, reverse bounds profit by
+root value. -/
+theorem tuple_maximal_iff_root_and_node_optimal
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {tuple : TreeTuple D L G}
+    (htuple : tuple ∈ treeTupleSet S k) :
+    (∀ tuple' : TreeTuple D L G,
+        tuple' ∈ treeTupleSet S k ->
+        seqSectorProfit P tuple' ≤ seqSectorProfit P tuple)
+      ↔ (∀ d, sectorNodeOptimal S P k d (tuple.1 d)
+            (sectorContOf tuple d))
+        ∧ ∀ (s : D -> G -> ℝ) (invRoot : G -> ℝ),
+            sectorRootFeasible S k s invRoot ->
+            sectorRootValue S P k s invRoot
+              ≤ sectorRootValue S P k tuple.1
+                  tuple.2.2.1 := by
+  constructor
+  · intro hmax
+    obtain ⟨tuple', hmem', _hs', _hinv', _hnode',
+      hprofit'⟩ :=
+      exists_tuple_profit_eq_sectorRootValue S P k
+        (sectorRootFeasible_of_mem S k htuple)
+    have hle1 := hmax tuple' hmem'
+    have hle2 := seqSectorProfit_le_sectorRootValue S P k
+      htuple
+    have heq : seqSectorProfit P tuple
+        = sectorRootValue S P k tuple.1 tuple.2.2.1 :=
+      le_antisymm hle2 (by linarith)
+    refine ⟨(seqSectorProfit_eq_sectorRootValue_iff S P k
+        htuple).mp heq, fun s invRoot hroot => ?_⟩
+    obtain ⟨tuple'', hmem'', _hs'', _hinv'', _hnode'',
+      hprofit''⟩ :=
+      exists_tuple_profit_eq_sectorRootValue S P k hroot
+    have hle3 := hmax tuple'' hmem''
+    linarith
+  · rintro ⟨hnode, hroot⟩ tuple' hmem'
+    have hle1 := seqSectorProfit_le_sectorRootValue S P k
+      hmem'
+    have hle2 := hroot tuple'.1 tuple'.2.2.1
+      (sectorRootFeasible_of_mem S k hmem')
+    have heq : seqSectorProfit P tuple
+        = sectorRootValue S P k tuple.1 tuple.2.2.1 :=
+      (seqSectorProfit_eq_sectorRootValue_iff S P k
+        htuple).mpr hnode
+    linarith
+
+/-- The feasible root choice set is nonempty: zero stock
+profile and zero root investment. -/
+theorem sectorRootSet_nonempty (S : SectorTech K D L G)
+    (k : K) : (sectorRootSet S k).Nonempty := by
+  refine ⟨((fun _ _ => 0), (fun _ => 0)),
+    fun d g => le_refl 0, fun g => le_refl 0,
+    fun d g => ?_, fun g => S.cap_nonneg k g⟩
+  have h := S.Δ_nonneg k (S.stockRoot k)
+    (fun g' => S.stockRoot_nonneg k g') g
+  show (0 : ℝ) ≤ S.Δ k (S.stockRoot k) g + 0
+  linarith
+
+/-- Root value over feasible root choices is bounded
+above by the bond price weighted output bound. -/
+theorem sectorRootValue_image_bddAbove
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) :
+    BddAbove ((fun p => sectorRootValue S P k p.1 p.2)
+      '' sectorRootSet S k) := by
+  refine ⟨∑ d, P.rho d * sectorNodeOutputBound S P k d,
+    fun _y hy => ?_⟩
+  obtain ⟨⟨s, invRoot⟩, hroot, rfl⟩ := hy
+  obtain ⟨hs, hinv, _hrec, _hcap⟩ := hroot
+  have hsum : (∑ d, P.rho d
+        * sectorValueMid S P k d (s d))
+      ≤ ∑ d, P.rho d * sectorNodeOutputBound S P k d :=
+    Finset.sum_le_sum fun d _ =>
+      mul_le_mul_of_nonneg_left
+        (sectorValueMid_le_outputBound S P k d (hs d))
+        (P.rho_pos d).le
+  have hinvval : 0 ≤ ∑ g, P.piRoot g * invRoot g :=
+    Finset.sum_nonneg fun g _ =>
+      mul_nonneg (P.piRoot_pos g).le (hinv g)
+  unfold sectorRootValue
+  linarith
+
+/-- Every feasible root value is at most the root value
+function. -/
+theorem sectorRootValue_le_sectorValueRoot
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {s : D -> G -> ℝ} {invRoot : G -> ℝ}
+    (hroot : sectorRootFeasible S k s invRoot) :
+    sectorRootValue S P k s invRoot
+      ≤ sectorValueRoot S P k :=
+  le_csSup (sectorRootValue_image_bddAbove S P k)
+    ⟨(s, invRoot), hroot, rfl⟩
+
+/-- Present value profit of a capped feasible tuple is at
+most the root value function. -/
+theorem seqSectorProfit_le_sectorValueRoot
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {tuple : TreeTuple D L G}
+    (htuple : tuple ∈ treeTupleSet S k) :
+    seqSectorProfit P tuple ≤ sectorValueRoot S P k :=
+  le_trans (seqSectorProfit_le_sectorRootValue S P k htuple)
+    (sectorRootValue_le_sectorValueRoot S P k
+      (sectorRootFeasible_of_mem S k htuple))
+
+/-- A present value maximal capped feasible tuple attains
+the root value function, is node optimal at every node,
+and its root choice is optimal against the value
+function. -/
+theorem tuple_maximal_value_recursion
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) {tuple : TreeTuple D L G}
+    (htuple : tuple ∈ treeTupleSet S k)
+    (hmax : ∀ tuple' : TreeTuple D L G,
+      tuple' ∈ treeTupleSet S k ->
+      seqSectorProfit P tuple' ≤ seqSectorProfit P tuple) :
+    seqSectorProfit P tuple = sectorValueRoot S P k ∧
+    (∀ d, sectorNodeOptimal S P k d (tuple.1 d)
+      (sectorContOf tuple d)) ∧
+    ∀ (s : D -> G -> ℝ) (invRoot : G -> ℝ),
+      sectorRootFeasible S k s invRoot ->
+      sectorRootValue S P k s invRoot
+        ≤ sectorRootValue S P k tuple.1 tuple.2.2.1 := by
+  obtain ⟨hnode, hroot⟩ :=
+    (tuple_maximal_iff_root_and_node_optimal S P k
+      htuple).mp hmax
+  refine ⟨le_antisymm
+    (seqSectorProfit_le_sectorValueRoot S P k htuple) ?_,
+    hnode, hroot⟩
+  obtain ⟨p0, hp0⟩ := sectorRootSet_nonempty S k
+  refine csSup_le
+    ⟨sectorRootValue S P k p0.1 p0.2, ⟨p0, hp0, rfl⟩⟩ ?_
+  intro _y hy
+  obtain ⟨⟨s, invRoot⟩, hrootfeas, rfl⟩ := hy
+  obtain ⟨tuple', hmem', _hs', _hinv', _hnode',
+    hprofit'⟩ :=
+    exists_tuple_profit_eq_sectorRootValue S P k hrootfeas
+  have hle := hmax tuple' hmem'
+  linarith
+
+/-- Root attainment: some capped feasible tuple attains
+the root value function as present value profit, maximises
+present value profit, is node optimal at every node, and
+its root choice is optimal against the value function.
+The maximiser comes from `sector_best_response` composed
+by name at bond price weighted prices; continuity of the
+value function in stock is not used. -/
+theorem sectorValueRoot_attained (S : SectorTech K D L G)
+    (P : SeqPrices D L G K) (k : K) :
+    ∃ tuple : TreeTuple D L G,
+      tuple ∈ treeTupleSet S k ∧
+      seqSectorProfit P tuple = sectorValueRoot S P k ∧
+      (∀ tuple' : TreeTuple D L G,
+        tuple' ∈ treeTupleSet S k ->
+        seqSectorProfit P tuple'
+          ≤ seqSectorProfit P tuple) ∧
+      (∀ d, sectorNodeOptimal S P k d (tuple.1 d)
+        (sectorContOf tuple d)) ∧
+      ∀ (s : D -> G -> ℝ) (invRoot : G -> ℝ),
+        sectorRootFeasible S k s invRoot ->
+        sectorRootValue S P k s invRoot
+          ≤ sectorRootValue S P k tuple.1 tuple.2.2.1 := by
+  obtain ⟨tuple, hmem, hmax, _hprofit, _hreqR, _hreqM⟩ :=
+    sector_best_response S k P.piRoot
+      (fun d g => P.rho d * P.piMid d g)
+      (fun d e g => P.rho d * P.piLeaf d e g)
+      P.piRoot_pos
+      (fun d g => mul_pos (P.rho_pos d) (P.piMid_pos d g))
+      (fun d e g =>
+        mul_nonneg (P.rho_pos d).le (P.piLeaf_pos d e g).le)
+  obtain ⟨hval, hnode, hroot⟩ :=
+    tuple_maximal_value_recursion S P k hmem hmax
+  exact ⟨tuple, hmem, hval, hmax, hnode, hroot⟩
+
+/-- R17 headline, PROVED as stated under
+`jointLeafBoxLarge` and PARTIAL as dynamic programming
+and as a firm equilibrium. There exist sequential prices,
+sector tuples and household plans forming a sequential
+equilibrium with sector cash budgets, node optimality,
+required investment and the R16 conditional firm
+implication retained verbatim, and at every sector present
+value profit equals the root value of the chosen stock
+profile and root investment, every node continuation value
+equals the node value function at the committed stock, the
+root choice is optimal against the value function, present
+value profit equals the root value function, and full
+payout equity value equals the root value function. The
+last conjunct is the full payout policy slice identity
+`firmEquityValueAt_fullPayout` composed by name, not firm
+existence and not a firm value recursion with cash and
+bond state. The proof composes
+`jointLeaf_firm_balance_sheet_conditional_exists` by name. -/
+theorem jointLeaf_value_recursion_conditional_exists
+    [DecidableEq L]
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J) :
+    ∃ (P : SeqPrices D L G K)
+      (z : K -> TreeTuple D L G)
+      (plans : I -> SeqPlan D L G K),
+      seqEquilibrium J P z plans
+      ∧ sectorCashBudgets J P z plans
+      ∧ (∀ k d, sectorNodeOptimal J.S P k d ((z k).1 d)
+            (sectorContOf (z k) d))
+      ∧ (∀ k, (∀ g, (z k).2.2.1 g
+              = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+                  (fun _ => (z k).1) k g)
+            ∧ ∀ d g, (z k).2.2.2.1 d g
+                = reqMid J.S.Δ (fun _ => (z k).1)
+                    (fun _ => (z k).2.1) k d g)
+      ∧ ((∀ k, P.q0 k
+              = seqDivValueRoot P (sectorOutMid z) k)
+            ∧ (∀ d k, P.r1 d k
+                = seqDivValueMid P (sectorOutLeaf z) d k)
+            ∧ (∑ d, P.rho d) ≤ 1
+            -> ∃ firmPlans : I -> SeqPlan D L G K,
+                firmEquilibrium J P z
+                    (firmFullPayoutPolicy P z) firmPlans
+                  ∧ ∀ i, firmConsumption (firmPlans i)
+                      = planLeafWithDividends
+                          (sectorOutMid z) (sectorOutLeaf z)
+                          (seqBundle (plans i))))
+      ∧ ∀ k, seqSectorProfit P (z k)
+            = sectorRootValue J.S P k (z k).1 (z k).2.2.1
+          ∧ (∀ d, sectorNodeValue P d
+                (sectorContOf (z k) d)
+              = sectorValueMid J.S P k d ((z k).1 d))
+          ∧ (∀ (s : D -> G -> ℝ) (invRoot : G -> ℝ),
+              sectorRootFeasible J.S k s invRoot ->
+              sectorRootValue J.S P k s invRoot
+                ≤ sectorRootValue J.S P k (z k).1
+                    (z k).2.2.1)
+          ∧ seqSectorProfit P (z k)
+              = sectorValueRoot J.S P k
+          ∧ firmEquityValueAt P k
+              (firmFullPayoutPolicy P z)
+              = sectorValueRoot J.S P k := by
+  obtain ⟨P, z, plans, heq, hcash, hnode, hreq, hcond⟩ :=
+    jointLeaf_firm_balance_sheet_conditional_exists J hM
+  refine ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
+    fun k => ?_⟩
+  obtain ⟨hmem, hmax, _hprofit⟩ := heq.1 k
+  obtain ⟨hval, _hnode', hroot⟩ :=
+    tuple_maximal_value_recursion J.S P k hmem hmax
+  have hstock : ∀ d g, 0 ≤ (z k).1 d g :=
+    (sectorRootFeasible_of_mem J.S k hmem).1
+  refine ⟨(seqSectorProfit_eq_sectorRootValue_iff J.S P k
+      hmem).mpr (fun d => hnode k d),
+    fun d => (sectorNodeOptimal_iff_value_eq J.S P k d
+      (hstock d)
+      (sectorContOf_feasible_of_mem J.S k hmem d)).mp
+        (hnode k d),
+    hroot, hval, ?_⟩
+  rw [firmEquityValueAt_fullPayout J.S P z k hmem, hval]
+
+/-- R17 witness, applying the headline by name to
+`jointLeafWitnessEconomy` and retaining the full
+equilibrium, cash budget, node optimality, required
+investment, conditional firm equilibrium and value
+recursion conjunctions, with box bound `10` and initial
+holdings one half. Interiority, strip equality and the
+bond price sum bound are not asserted. -/
+theorem jointLeaf_value_recursion_witness :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium jointLeafWitnessEconomy P z plans
+      ∧ sectorCashBudgets jointLeafWitnessEconomy P z plans
+      ∧ (∀ k d, sectorNodeOptimal
+            jointLeafWitnessEconomy.S P k d ((z k).1 d)
+            (sectorContOf (z k) d))
+      ∧ (∀ k, (∀ g, (z k).2.2.1 g
+              = reqRoot jointLeafWitnessEconomy.S.Δ
+                  (fun _ =>
+                    jointLeafWitnessEconomy.S.stockRoot k)
+                  (fun _ => (z k).1) k g)
+            ∧ ∀ d g, (z k).2.2.2.1 d g
+                = reqMid jointLeafWitnessEconomy.S.Δ
+                    (fun _ => (z k).1) (fun _ => (z k).2.1)
+                    k d g)
+      ∧ ((∀ k, P.q0 k
+              = seqDivValueRoot P (sectorOutMid z) k)
+            ∧ (∀ d k, P.r1 d k
+                = seqDivValueMid P (sectorOutLeaf z) d k)
+            ∧ (∑ d, P.rho d) ≤ 1
+            -> ∃ firmPlans :
+                Fin 2 -> SeqPlan Bool Bool Unit Unit,
+                firmEquilibrium jointLeafWitnessEconomy P z
+                    (firmFullPayoutPolicy P z) firmPlans
+                  ∧ ∀ i, firmConsumption (firmPlans i)
+                      = planLeafWithDividends
+                          (sectorOutMid z) (sectorOutLeaf z)
+                          (seqBundle (plans i))))
+      ∧ (∀ k, seqSectorProfit P (z k)
+            = sectorRootValue jointLeafWitnessEconomy.S P k
+                (z k).1 (z k).2.2.1
+          ∧ (∀ d, sectorNodeValue P d
+                (sectorContOf (z k) d)
+              = sectorValueMid jointLeafWitnessEconomy.S P k
+                  d ((z k).1 d))
+          ∧ (∀ (s : Bool -> Unit -> ℝ)
+                (invRoot : Unit -> ℝ),
+              sectorRootFeasible jointLeafWitnessEconomy.S
+                  k s invRoot ->
+              sectorRootValue jointLeafWitnessEconomy.S P k
+                  s invRoot
+                ≤ sectorRootValue
+                    jointLeafWitnessEconomy.S P k (z k).1
+                    (z k).2.2.1)
+          ∧ seqSectorProfit P (z k)
+              = sectorValueRoot jointLeafWitnessEconomy.S P k
+          ∧ firmEquityValueAt P k
+              (firmFullPayoutPolicy P z)
+              = sectorValueRoot jointLeafWitnessEconomy.S P k)
+      ∧ jointLeafWitnessEconomy.M = 10
+      ∧ ∀ i k, leafWitnessEconomy.theta i k = 1 / 2 := by
+  obtain ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
+    hrec⟩ :=
+    jointLeaf_value_recursion_conditional_exists
+      jointLeafWitnessEconomy jointLeafWitness_boxLarge
+  exact ⟨P, z, plans, heq, hcash, hnode, hreq, hcond, hrec,
+    rfl, fun i k => rfl⟩
+
+/-- Numeric witness prices for the sector recursion only:
+unit spot prices, zero strip prices and bond price `1` at
+each of two nodes, so `sum rho = 2`. These are not firm
+prices and no firm maximiser at these prices is claimed. -/
+def sectorValueWitnessPrices : SeqPrices Bool Bool Unit Unit
+    where
+  piRoot := fun _ => 1
+  piMid := fun _ _ => 1
+  piLeaf := fun _ _ _ => 1
+  q0 := fun _ => 0
+  r1 := fun _ _ => 0
+  rho := fun _ => 1
+  piRoot_pos := fun _ => one_pos
+  piMid_pos := fun _ _ => one_pos
+  piLeaf_pos := fun _ _ _ => one_pos
+  q0_nonneg := fun _ => le_refl 0
+  r1_nonneg := fun _ _ => le_refl 0
+  rho_pos := fun _ => one_pos
+  piRoot_sum := by simp
+  piMid_sum := fun _ => by simp
+
+/-- Numeric node value: in the sector witness technology
+at witness prices, the node value function at committed
+stock `3 / 2` is `4`, attained by leaf stock `7 / 4`,
+mid investment `1`, mid output `3 / 2` and leaf output
+`7 / 4`. -/
+theorem sectorValueMid_witness_eq (d : Bool) :
+    sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => 3 / 2)
+      = 4 := by
+  have hcont0 : sectorNodeFeasible sectorWitnessTech ()
+      (fun _ => 3 / 2)
+      ((fun _ _ => 7 / 4), (fun _ => 1), (fun _ => 3 / 2),
+        (fun _ _ => 7 / 4)) := by
+    refine ⟨fun e g => by norm_num, fun g => zero_le_one,
+      fun g => ⟨by norm_num, le_refl _, by norm_num⟩,
+      fun e g => ⟨by norm_num, le_refl _, by norm_num⟩,
+      fun e g => ?_, fun g => le_refl 1⟩
+    norm_num [sectorWitnessTech]
+  have hval0 : sectorNodeValue sectorValueWitnessPrices d
+        ((fun _ _ => 7 / 4), (fun _ => 1), (fun _ => 3 / 2),
+          (fun _ _ => 7 / 4)) = 4 := by
+    norm_num [sectorNodeValue, sectorValueWitnessPrices,
+      Fintype.sum_bool]
+  refine le_antisymm ?_ ?_
+  · obtain ⟨cont0, hcont0'⟩ :=
+      sectorNodeSet_nonempty sectorWitnessTech ()
+        (fun g => by norm_num)
+    refine csSup_le ⟨sectorNodeValue
+      sectorValueWitnessPrices d cont0,
+      ⟨cont0, hcont0', rfl⟩⟩ ?_
+    intro _y hy
+    obtain ⟨cont, hcont, rfl⟩ := hy
+    obtain ⟨_h1, _h2, h3, h4, h5, h6⟩ := hcont
+    have houtM : cont.2.2.1 () ≤ 3 / 2 := (h3 ()).2.1
+    have houtL : ∀ e, cont.2.2.2 e () ≤ cont.1 e () :=
+      fun e => (h4 e ()).2.1
+    have hrec : ∀ e, cont.1 e ()
+        ≤ 3 / 4 + cont.2.1 () := by
+      intro e
+      have h := h5 e ()
+      norm_num [sectorWitnessTech] at h
+      linarith
+    have hcap : cont.2.1 () ≤ 1 := h6 ()
+    have hvalue : sectorNodeValue sectorValueWitnessPrices
+          d cont
+        = cont.2.2.1 ()
+          + (cont.2.2.2 false () + cont.2.2.2 true ())
+          - cont.2.1 () := by
+      simp [sectorNodeValue, sectorValueWitnessPrices,
+        Fintype.sum_bool]
+    rw [hvalue]
+    linarith [houtL false, houtL true, hrec false,
+      hrec true]
+  · have hle := sectorNodeValue_le_sectorValueMid
+      sectorWitnessTech sectorValueWitnessPrices () d hcont0
+    rw [hval0] at hle
+    exact hle
+
+/-- Numeric root value: stock profile `3 / 2` at both
+nodes and root investment `1`, at the cap, have root
+value `7` at witness prices. -/
+theorem sectorRootValue_witness_eq :
+    sectorRootValue sectorWitnessTech
+        sectorValueWitnessPrices () (fun _ _ => 3 / 2)
+        (fun _ => 1) = 7 := by
+  unfold sectorRootValue
+  rw [Fintype.sum_bool, sectorValueMid_witness_eq,
+    sectorValueMid_witness_eq]
+  simp [sectorValueWitnessPrices]
+
+/-- Numeric value recursion witness at witness prices,
+sector recursion only since `sum rho = 2`: node value `4`
+at stock `3 / 2` with attainment and node optimality at
+every node, root value `7` at stock profile `3 / 2` and
+root investment `1`, root value function `7`, root
+optimality against the value function, and a capped
+feasible tuple with present value profit `7` equal to its
+root value and node optimal at every node. The root value
+function upper bound composes `sectorWitness_profit_le`
+by name after rewriting sequential profit at witness
+prices to unit price sector profit; the lower bound is
+the comparator tuple profit `7`. -/
+theorem sector_value_recursion_numeric_witness :
+    (∀ d, sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => 3 / 2)
+      = 4)
+    ∧ sectorRootValue sectorWitnessTech
+        sectorValueWitnessPrices () (fun _ _ => 3 / 2)
+        (fun _ => 1) = 7
+    ∧ sectorValueRoot sectorWitnessTech
+        sectorValueWitnessPrices () = 7
+    ∧ (∀ d, ∃ cont : SectorCont Bool Unit,
+        sectorNodeFeasible sectorWitnessTech ()
+            (fun _ => 3 / 2) cont
+          ∧ sectorNodeValue sectorValueWitnessPrices d cont
+              = 4
+          ∧ sectorNodeOptimal sectorWitnessTech
+              sectorValueWitnessPrices () d
+              (fun _ => 3 / 2) cont)
+    ∧ (∀ (s : Bool -> Unit -> ℝ) (invRoot : Unit -> ℝ),
+        sectorRootFeasible sectorWitnessTech () s invRoot ->
+        sectorRootValue sectorWitnessTech
+            sectorValueWitnessPrices () s invRoot ≤ 7)
+    ∧ ∃ tuple : TreeTuple Bool Bool Unit,
+        tuple ∈ treeTupleSet sectorWitnessTech ()
+        ∧ seqSectorProfit sectorValueWitnessPrices tuple
+            = 7
+        ∧ seqSectorProfit sectorValueWitnessPrices tuple
+            = sectorRootValue sectorWitnessTech
+                sectorValueWitnessPrices () tuple.1
+                tuple.2.2.1
+        ∧ ∀ d, sectorNodeOptimal sectorWitnessTech
+            sectorValueWitnessPrices () d (tuple.1 d)
+            (sectorContOf tuple d) := by
+  have hcomp_mem : ((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4),
+      (fun _ => 1), (fun _ _ => 1), (fun _ _ => 3 / 2),
+      (fun _ _ _ => 7 / 4)) ∈
+      treeTupleSet sectorWitnessTech () := by
+    rw [mem_treeTupleSet]
+    refine ⟨⟨fun d g => by norm_num, fun d e g => by
+        norm_num, fun g => zero_le_one,
+        fun d g => zero_le_one,
+        fun d g => ⟨by norm_num, le_refl _, by norm_num⟩,
+        fun d e g => ⟨by norm_num, le_refl _, by norm_num⟩,
+        fun d g => ?_, fun d e g => ?_⟩,
+      fun g => le_refl 1, fun d g => by
+        norm_num [sectorWitnessTech]⟩
+    · norm_num [sectorWitnessTech]
+    · norm_num [sectorWitnessTech]
+  have hcomp_profit : seqSectorProfit
+        sectorValueWitnessPrices
+        (((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4),
+          (fun _ => 1), (fun _ _ => 1), (fun _ _ => 3 / 2),
+          (fun _ _ _ => 7 / 4)) : TreeTuple Bool Bool Unit)
+      = 7 := by
+    norm_num [seqSectorProfit, sectorProfit,
+      sectorValueWitnessPrices, Fintype.sum_bool]
+  obtain ⟨tuple, hmem, hval, hmax, hnode, _hroot⟩ :=
+    sectorValueRoot_attained sectorWitnessTech
+      sectorValueWitnessPrices ()
+  have hseq_eq_unit : seqSectorProfit
+        sectorValueWitnessPrices tuple
+      = sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) tuple := by
+    simp [seqSectorProfit, sectorValueWitnessPrices]
+  have hupper : seqSectorProfit sectorValueWitnessPrices
+        tuple ≤ 7 := by
+    rw [hseq_eq_unit]
+    exact (sectorWitness_profit_le hmem).2
+  have hlower : (7 : ℝ) ≤ sectorValueRoot
+      sectorWitnessTech sectorValueWitnessPrices () := by
+    rw [← hcomp_profit]
+    exact seqSectorProfit_le_sectorValueRoot
+      sectorWitnessTech sectorValueWitnessPrices ()
+      hcomp_mem
+  have hroot_eq : sectorValueRoot sectorWitnessTech
+      sectorValueWitnessPrices () = 7 :=
+    le_antisymm (by linarith) hlower
+  refine ⟨fun d => sectorValueMid_witness_eq d,
+    sectorRootValue_witness_eq, hroot_eq, fun d => ?_,
+    fun s invRoot hroot => ?_,
+    tuple, hmem, by linarith, ?_, hnode⟩
+  · obtain ⟨cont, hfeas, hvalue, hopt⟩ :=
+      sectorValueMid_attained sectorWitnessTech
+        sectorValueWitnessPrices () d
+        (fun g => by norm_num)
+    rw [sectorValueMid_witness_eq d] at hvalue
+    exact ⟨cont, hfeas, hvalue, hopt⟩
+  · have hle := sectorRootValue_le_sectorValueRoot
+      sectorWitnessTech sectorValueWitnessPrices () hroot
+    rw [hroot_eq] at hle
+    exact hle
+  · exact (seqSectorProfit_eq_sectorRootValue_iff
+      sectorWitnessTech sectorValueWitnessPrices ()
+      hmem).mpr hnode
+
+/-- NEGATIVE, the investment cap is load bearing for the
+node value upper bound. In the witness technology at
+witness prices and committed stock `3 / 2`, the exhibited
+continuation satisfies every feasibility conjunct except
+the cap: leaf stock `10`, mid investment `37 / 4`, mid
+output `3 / 2`, leaf output `10`, with leaf recursion
+`10 = 3 / 4 + 37 / 4` exact. Its node value is
+`3 / 2 + 20 - 37 / 4 = 49 / 4`, strictly above the node
+value function `4`, so
+`sectorNodeValue_le_sectorValueMid` fails if the cap is
+dropped from `sectorNodeFeasible`. -/
+theorem sector_value_cap_NEGATIVE (d : Bool) :
+    ∃ cont : SectorCont Bool Unit,
+      (∀ e g, 0 ≤ cont.1 e g) ∧ (∀ g, 0 ≤ cont.2.1 g) ∧
+      cont.2.2.1 ∈ sectorWitnessTech.Φ () (fun _ => 3 / 2) 0 ∧
+      (∀ e, cont.2.2.2 e
+        ∈ sectorWitnessTech.Φ () (cont.1 e) 0) ∧
+      (∀ e g, cont.1 e g
+        ≤ sectorWitnessTech.Δ () (fun _ => 3 / 2) g
+          + cont.2.1 g) ∧
+      ¬ (∀ g, cont.2.1 g ≤ sectorWitnessTech.cap () g) ∧
+      ¬ sectorNodeFeasible sectorWitnessTech ()
+          (fun _ => 3 / 2) cont ∧
+      sectorNodeValue sectorValueWitnessPrices d cont
+        = 49 / 4 ∧
+      sectorValueMid sectorWitnessTech
+          sectorValueWitnessPrices () d (fun _ => 3 / 2)
+        = 4 ∧
+      ¬ sectorNodeValue sectorValueWitnessPrices d cont
+        ≤ sectorValueMid sectorWitnessTech
+            sectorValueWitnessPrices () d (fun _ => 3 / 2) := by
+  refine ⟨((fun _ _ => 10), (fun _ => 37 / 4),
+      (fun _ => 3 / 2), (fun _ _ => 10)),
+    fun e g => by norm_num, fun g => by norm_num,
+    fun g => ⟨by norm_num, le_refl _, by norm_num⟩,
+    fun e g => ⟨by norm_num, le_refl _, by norm_num⟩,
+    fun e g => by norm_num [sectorWitnessTech],
+    fun hcap => by
+      have h := hcap ()
+      norm_num [sectorWitnessTech] at h,
+    fun hfeas => by
+      have h := hfeas.2.2.2.2.2 ()
+      norm_num [sectorWitnessTech] at h,
+    by
+      norm_num [sectorNodeValue, sectorValueWitnessPrices,
+        Fintype.sum_bool],
+    sectorValueMid_witness_eq d, ?_⟩
+  rw [sectorValueMid_witness_eq d]
+  have hvalue : sectorNodeValue sectorValueWitnessPrices d
+        ((fun _ _ => 10), (fun _ => 37 / 4),
+          (fun _ => 3 / 2), (fun _ _ => 10)) = 49 / 4 := by
+    norm_num [sectorNodeValue, sectorValueWitnessPrices,
+      Fintype.sum_bool]
+  rw [hvalue]
+  norm_num
+
+/-- NEGATIVE, nonnegative committed stock is load bearing
+for attainment. At stock `-1` in the witness technology
+there is no feasible continuation, since mid output in
+the technology forces `0 ≤ outMid ≤ -1`; the node feasible
+set is empty, the node value function is the supremum of
+the empty set, `0` by convention, and attainment fails. -/
+theorem sector_value_neg_stock_NEGATIVE (d : Bool) :
+    sectorNodeSet sectorWitnessTech () (fun _ => -1) = ∅ ∧
+    sectorValueMid sectorWitnessTech
+        sectorValueWitnessPrices () d (fun _ => -1) = 0 ∧
+    ¬ ∃ cont : SectorCont Bool Unit,
+      sectorNodeFeasible sectorWitnessTech ()
+          (fun _ => -1) cont ∧
+      sectorNodeValue sectorValueWitnessPrices d cont
+        = sectorValueMid sectorWitnessTech
+            sectorValueWitnessPrices () d (fun _ => -1) := by
+  have hempty : sectorNodeSet sectorWitnessTech ()
+      (fun _ => -1) = ∅ := by
+    refine Set.eq_empty_iff_forall_notMem.mpr fun cont hcont
+      => ?_
+    obtain ⟨h1, h2, _h3⟩ := hcont.2.2.1 ()
+    show False
+    linarith
+  refine ⟨hempty, ?_, fun ⟨cont, hcont, _hvalue⟩ => ?_⟩
+  · unfold sectorValueMid
+    rw [hempty]
+    simp
+  · obtain ⟨h1, h2, _h3⟩ := hcont.2.2.1 ()
+    linarith
+
+/-- NEGATIVE, myopic node choice breaks the recursion.
+The explicit tuple with intermediate stock `3 / 2`, leaf
+stock `3 / 4`, root investment `1`, mid investment `0`
+and output equal to stock is capped feasible, maximises
+current node cash net at every node given stock `3 / 2`
+in the sense of `sector_myopic_node_cash_NEGATIVE`, and
+has present value profit `5` at witness prices; but its
+node continuation value is `3`, strictly below the node
+value function `4`, its root value is `7`, the recursion
+equality fails with gap `2`, and it is not node optimal. -/
+theorem sector_value_myopic_NEGATIVE :
+    ∃ w : TreeTuple Bool Bool Unit,
+      w ∈ treeTupleSet sectorWitnessTech () ∧
+      (∀ d, w.1 d () = 3 / 2) ∧
+      (∀ d (cont : SectorCont Bool Unit),
+          sectorNodeFeasible sectorWitnessTech () (w.1 d)
+              cont ->
+          (∑ g : Unit, (1 : ℝ) * cont.2.2.1 g)
+              - ∑ g : Unit, (1 : ℝ) * cont.2.1 g
+            ≤ (∑ g : Unit, (1 : ℝ)
+                * (sectorContOf w d).2.2.1 g)
+              - ∑ g : Unit, (1 : ℝ)
+                  * (sectorContOf w d).2.1 g) ∧
+      seqSectorProfit sectorValueWitnessPrices w = 5 ∧
+      (∀ d, sectorNodeValue sectorValueWitnessPrices d
+          (sectorContOf w d) = 3) ∧
+      (∀ d, sectorValueMid sectorWitnessTech
+          sectorValueWitnessPrices () d (w.1 d) = 4) ∧
+      sectorRootValue sectorWitnessTech
+          sectorValueWitnessPrices () w.1 w.2.2.1 = 7 ∧
+      sectorRootValue sectorWitnessTech
+            sectorValueWitnessPrices () w.1 w.2.2.1
+          - seqSectorProfit sectorValueWitnessPrices w
+        = 2 ∧
+      seqSectorProfit sectorValueWitnessPrices w
+        ≠ sectorRootValue sectorWitnessTech
+            sectorValueWitnessPrices () w.1 w.2.2.1 ∧
+      ¬ ∀ d, sectorNodeOptimal sectorWitnessTech
+          sectorValueWitnessPrices () d (w.1 d)
+          (sectorContOf w d) := by
+  refine ⟨((fun _ _ => 3 / 2), (fun _ _ _ => 3 / 4),
+      (fun _ => 1), (fun _ _ => 0), (fun _ _ => 3 / 2),
+      (fun _ _ _ => 3 / 4)), ?_, fun d => rfl,
+    fun d cont hcont => ?_, ?_, fun d => ?_,
+    fun d => sectorValueMid_witness_eq d,
+    sectorRootValue_witness_eq, ?_, ?_, ?_⟩
+  · rw [mem_treeTupleSet]
+    refine ⟨⟨fun d g => by norm_num, fun d e g => by
+        norm_num, fun g => zero_le_one,
+        fun d g => le_refl 0,
+        fun d g => ⟨by norm_num, le_refl _, by norm_num⟩,
+        fun d e g => ⟨by norm_num, le_refl _, by norm_num⟩,
+        fun d g => by norm_num [sectorWitnessTech],
+        fun d e g => by norm_num [sectorWitnessTech]⟩,
+      fun g => le_refl 1, fun d g => by
+        norm_num [sectorWitnessTech]⟩
+  · obtain ⟨_hc1, hc2, hc3, _hc4, _hc5, _hc6⟩ := hcont
+    have hout : cont.2.2.1 () ≤ 3 / 2 := (hc3 ()).2.1
+    have hinv : (0 : ℝ) ≤ cont.2.1 () := hc2 ()
+    simp [sectorContOf]
+    linarith
+  · norm_num [seqSectorProfit, sectorProfit,
+      sectorValueWitnessPrices, Fintype.sum_bool]
+  · norm_num [sectorNodeValue, sectorContOf,
+      sectorValueWitnessPrices, Fintype.sum_bool]
+  · have hprofit : seqSectorProfit sectorValueWitnessPrices
+        (((fun _ _ => 3 / 2), (fun _ _ _ => 3 / 4),
+          (fun _ => 1), (fun _ _ => 0), (fun _ _ => 3 / 2),
+          (fun _ _ _ => 3 / 4)) : TreeTuple Bool Bool Unit)
+        = 5 := by
+      norm_num [seqSectorProfit, sectorProfit,
+        sectorValueWitnessPrices, Fintype.sum_bool]
+    rw [sectorRootValue_witness_eq, hprofit]
+    norm_num
+  · have hprofit : seqSectorProfit sectorValueWitnessPrices
+        (((fun _ _ => 3 / 2), (fun _ _ _ => 3 / 4),
+          (fun _ => 1), (fun _ _ => 0), (fun _ _ => 3 / 2),
+          (fun _ _ _ => 3 / 4)) : TreeTuple Bool Bool Unit)
+        = 5 := by
+      norm_num [seqSectorProfit, sectorProfit,
+        sectorValueWitnessPrices, Fintype.sum_bool]
+    rw [hprofit, sectorRootValue_witness_eq]
+    norm_num
+  · intro hnode
+    have hval := (sectorNodeOptimal_iff_value_eq
+      sectorWitnessTech sectorValueWitnessPrices () false
+      (fun g => by norm_num)
+      (sectorContOf_feasible_of_mem sectorWitnessTech ()
+        (by
+          rw [mem_treeTupleSet]
+          refine ⟨⟨fun d g => by norm_num, fun d e g => by
+              norm_num, fun g => zero_le_one,
+              fun d g => le_refl 0,
+              fun d g => ⟨by norm_num, le_refl _,
+                by norm_num⟩,
+              fun d e g => ⟨by norm_num, le_refl _,
+                by norm_num⟩,
+              fun d g => by norm_num [sectorWitnessTech],
+              fun d e g => by norm_num [sectorWitnessTech]⟩,
+            fun g => le_refl 1, fun d g => by
+              norm_num [sectorWitnessTech]⟩) false)).mp
+        (hnode false)
+    rw [sectorValueMid_witness_eq false] at hval
+    have hnodeval : sectorNodeValue
+        sectorValueWitnessPrices false
+        (sectorContOf
+          (((fun _ _ => 3 / 2), (fun _ _ _ => 3 / 4),
+            (fun _ => 1), (fun _ _ => 0),
+            (fun _ _ => 3 / 2),
+            (fun _ _ _ => 3 / 4)) : TreeTuple Bool Bool Unit)
+          false) = 3 := by
+      norm_num [sectorNodeValue, sectorContOf,
+        sectorValueWitnessPrices, Fintype.sum_bool]
+    rw [hnodeval] at hval
+    norm_num at hval
+
+/-! R17 closing limits. Proved in this round: node value
+function attainment at arbitrary nonnegative committed
+stock from compactness of the node feasible set on that
+slice, with the upper bound at any stock and attainment
+only at nonnegative stock; the gap identity and profit at
+most root value with equality exactly under node
+optimality at every node; assembly of every feasible root
+choice into a capped feasible tuple with node optimal
+continuations and profit equal to root value, with no
+supplied argmax; the both direction equivalence between
+present value maximality and root choice optimal against
+the value function plus node optimality; root attainment
+through `sector_best_response` composed by name at bond
+price weighted prices, with no continuity of the value
+function in stock; the equilibrium recursion corollary
+composing `jointLeaf_firm_balance_sheet_conditional_exists`
+by name with every conjunct retained, including the full
+payout equity value slice identity; the witness applying
+the headline by name; the numeric witness with node value
+`4`, root value `7` and root value function `7` at sector
+recursion prices with `sum rho = 2`; and the cap,
+negative stock and myopic NEGATIVEs. PARTIAL and OPEN:
+dynamic programming beyond one recursion step on a
+depth-two tree, leaf and household value functions, price
+formation, regularity of the value function and Euler
+equations, deriving cap, box largeness or cap slack at
+equilibrium prices, strip equality without interiority,
+unconditional firm equilibrium existence and a firm value
+recursion with cash and bond state, issuance, default,
+leaf spot markets and terminal value. No quantity is paid
+twice: the value function credits no one, output is paid
+once in kind or sold once, mid investment is charged once
+inside the node value and root investment once in the
+root leg, net strip proceeds are paid once to theta
+owners in wealth, retained cash is zero at full payout,
+and the strip discount gap is cash to no one. -/
+
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -25831,3 +27230,42 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.firm_contingent_strip_deviation_false
 #print axioms GeneralOwnershipTreeTrade.firmEquilibrium_strip_price_eq
 #print axioms GeneralOwnershipTreeTrade.firm_cash_carry_arbitrage_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.sectorNodeSet
+#print axioms GeneralOwnershipTreeTrade.sectorValueMid
+#print axioms GeneralOwnershipTreeTrade.sectorRootFeasible
+#print axioms GeneralOwnershipTreeTrade.sectorRootValue
+#print axioms GeneralOwnershipTreeTrade.sectorRootSet
+#print axioms GeneralOwnershipTreeTrade.sectorValueRoot
+#print axioms GeneralOwnershipTreeTrade.sectorNodeOutputBound
+#print axioms GeneralOwnershipTreeTrade.sectorNodeSet_nonempty
+#print axioms GeneralOwnershipTreeTrade.sectorNodeValue_continuous
+#print axioms GeneralOwnershipTreeTrade.sectorNodeSet_closed
+#print axioms GeneralOwnershipTreeTrade.sectorNodeSet_compact
+#print axioms GeneralOwnershipTreeTrade.sectorNodeValue_le_outputBound
+#print axioms GeneralOwnershipTreeTrade.sectorNodeValue_image_bddAbove
+#print axioms GeneralOwnershipTreeTrade.sectorNodeValue_le_sectorValueMid
+#print axioms GeneralOwnershipTreeTrade.sectorValueMid_le_outputBound
+#print axioms GeneralOwnershipTreeTrade.sectorValueMid_attained
+#print axioms GeneralOwnershipTreeTrade.sectorNodeOptimal_iff_value_eq
+#print axioms GeneralOwnershipTreeTrade.sectorContOf_feasible_of_mem
+#print axioms GeneralOwnershipTreeTrade.sectorRootFeasible_of_mem
+#print axioms GeneralOwnershipTreeTrade.sectorRootValue_sub_seqSectorProfit
+#print axioms GeneralOwnershipTreeTrade.seqSectorProfit_le_sectorRootValue
+#print axioms GeneralOwnershipTreeTrade.seqSectorProfit_eq_sectorRootValue_iff
+#print axioms GeneralOwnershipTreeTrade.exists_tuple_profit_eq_sectorRootValue
+#print axioms GeneralOwnershipTreeTrade.tuple_maximal_iff_root_and_node_optimal
+#print axioms GeneralOwnershipTreeTrade.sectorRootSet_nonempty
+#print axioms GeneralOwnershipTreeTrade.sectorRootValue_image_bddAbove
+#print axioms GeneralOwnershipTreeTrade.sectorRootValue_le_sectorValueRoot
+#print axioms GeneralOwnershipTreeTrade.seqSectorProfit_le_sectorValueRoot
+#print axioms GeneralOwnershipTreeTrade.tuple_maximal_value_recursion
+#print axioms GeneralOwnershipTreeTrade.sectorValueRoot_attained
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_value_recursion_conditional_exists
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_value_recursion_witness
+#print axioms GeneralOwnershipTreeTrade.sectorValueWitnessPrices
+#print axioms GeneralOwnershipTreeTrade.sectorValueMid_witness_eq
+#print axioms GeneralOwnershipTreeTrade.sectorRootValue_witness_eq
+#print axioms GeneralOwnershipTreeTrade.sector_value_recursion_numeric_witness
+#print axioms GeneralOwnershipTreeTrade.sector_value_cap_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.sector_value_neg_stock_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.sector_value_myopic_NEGATIVE
