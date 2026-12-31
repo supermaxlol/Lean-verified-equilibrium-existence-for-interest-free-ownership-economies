@@ -32283,7 +32283,7 @@ theorem jointLeaf_household_value_recursion_exists
                 (sectorContOf (z k) d)
               = sectorScheduleValue J.S k 1
                   (sectorScheduleMidPrices P d) ((z k).1 d))
-      ∧ (∀ i, hhCappedFeasible J P z i (plans i)
+      ∧ ∀ i, hhCappedFeasible J P z i (plans i)
           ∧ hhUtility J (sectorOutMid z) (sectorOutLeaf z)
               i (plans i)
             = hhRootValue J P z (sectorOutMid z)
@@ -32604,7 +32604,8 @@ theorem hhContFeasible_of_leg
   obtain ⟨h1, h2, h3, h4, h5⟩ := hleg
   refine ⟨h1, h2, h3, h4, fun d => ?_, rfl, rfl, rfl, rfl⟩
   have h := h5 d
-  unfold seqMidBudget seqMidResources hhStateResources at h ⊢
+  unfold seqMidBudget seqMidResources at ⊢
+  unfold hhStateResources at h
   exact h
 
 /-- The node legs of a continuation feasible plan are
@@ -32704,13 +32705,12 @@ theorem hhStateResources_mix
     rw [Finset.mul_sum, Finset.mul_sum,
       ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun k _ => ?_
-    simp only [Prod.snd_add,       Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
-      smul_eq_mul]
+    show P.r1 d k * (a * s.2.2.1 d k + b * t.2.2.1 d k)
+      = a * (P.r1 d k * s.2.2.1 d k)
+        + b * (P.r1 d k * t.2.2.1 d k)
     ring
   have hb : (a • s + b • t).2.2.2 d
-      = a * s.2.2.2 d + b * t.2.2.2 d := by
-    simp only [Prod.snd_add,       Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
-      smul_eq_mul]
+      = a * s.2.2.2 d + b * t.2.2.2 d := rfl
   have hE : seqNodeEndowmentValue J P z i d
       = a * seqNodeEndowmentValue J P z i d
         + b * seqNodeEndowmentValue J P z i d := by
@@ -32868,7 +32868,9 @@ theorem hhUtility_leg_continuous
             leg.1 d g + ∑ k, s.2.1 k * dm k d g
           exact ((continuous_apply g).comp
             ((continuous_apply d).comp
-              continuous_fst)).add continuous_const
+              (continuous_fst :
+                Continuous fun leg : hhLeg D L G K =>
+                  leg.1))).add continuous_const
       | inr de =>
           obtain ⟨d, e⟩ := de
           show Continuous fun leg : hhLeg D L G K =>
@@ -32877,13 +32879,23 @@ theorem hhUtility_leg_continuous
           refine ((continuous_apply g).comp
             ((continuous_apply e).comp
               ((continuous_apply d).comp
-                (continuous_fst.comp
-                  continuous_snd)))).add ?_
+                ((continuous_fst :
+                    Continuous
+                      fun p : (D -> L -> G -> ℝ)
+                          × (D -> K -> ℝ) => p.1).comp
+                  (continuous_snd :
+                    Continuous fun leg : hhLeg D L G K =>
+                      leg.2))))).add ?_
           refine continuous_finsetSum _ fun k _ => ?_
           exact ((continuous_apply k).comp
             ((continuous_apply d).comp
-              (continuous_snd.comp
-                continuous_snd))).mul continuous_const
+              ((continuous_snd :
+                  Continuous
+                    fun p : (D -> L -> G -> ℝ)
+                        × (D -> K -> ℝ) => p.2).comp
+                (continuous_snd :
+                  Continuous fun leg : hhLeg D L G K =>
+                    leg.2)))).mul continuous_const
 
 /-- The feasible node leg set at a solvent state is
 compact: closed, with intermediate and leaf goods bounded
@@ -32908,8 +32920,9 @@ theorem hhLegSet_compact
       ((continuous_apply e).comp
         ((continuous_apply d).comp
           ((continuous_fst :
-              Continuous fun leg : hhLeg D L G K =>
-                leg.2.1).comp
+              Continuous
+                fun p : (D -> L -> G -> ℝ)
+                    × (D -> K -> ℝ) => p.1).comp
             (continuous_snd :
               Continuous fun leg : hhLeg D L G K =>
                 leg.2))))
@@ -32918,8 +32931,9 @@ theorem hhLegSet_compact
     fun d k => (continuous_apply k).comp
       ((continuous_apply d).comp
         ((continuous_snd :
-            Continuous fun leg : hhLeg D L G K =>
-              leg.2.2).comp
+            Continuous
+              fun p : (D -> L -> G -> ℝ)
+                  × (D -> K -> ℝ) => p.2).comp
           (continuous_snd :
             Continuous fun leg : hhLeg D L G K =>
               leg.2)))
@@ -33509,7 +33523,7 @@ theorem hhStateValue_strict_xRoot
           · rw [hg, Function.update_self]; linarith
           · rw [Function.update_of_ne hg]
       | inr n => exact le_refl _
-    · refine ⟨Sum.inl (()), g, ?_⟩
+    · refine ⟨(Sum.inl () : Node D L), g, ?_⟩
       show plan.xRoot g
         < Function.update plan.xRoot g
             (plan.xRoot g + δ) g
@@ -33647,15 +33661,17 @@ theorem hhStateResources_bumpA1
     hhStateResources J P z i (hhBumpA1 s d k δ) d'
       = hhStateResources J P z i s d'
         + (if d' = d then P.r1 d k * δ else 0) := by
+  unfold hhStateResources hhBumpA1
   show seqNodeEndowmentValue J P z i d'
         + (∑ k, P.r1 d' k
             * Function.update s.2.2.1 d
                 (Function.update (s.2.2.1 d) k
                   (s.2.2.1 d k + δ)) d' k)
         + s.2.2.2 d'
-      = hhStateResources J P z i s d'
+      = (seqNodeEndowmentValue J P z i d'
+          + (∑ k, P.r1 d' k * s.2.2.1 d' k)
+          + s.2.2.2 d')
         + (if d' = d then P.r1 d k * δ else 0)
-  unfold hhStateResources
   by_cases hd : d' = d
   · rw [hd, Function.update_self, ite_eq_left rfl,
       hhSum_update_add]; ring
@@ -33946,8 +33962,8 @@ theorem hhStateValue_a1_const_of_r1_eq_zero
         · rw [hk]
           simp only [hhBumpA1, Function.update_self]
           ring
-        · simp [hhBumpA1, Function.update_of_ne hk]
-      · simp [hhBumpA1, Function.update_of_ne hd]
+        · simp [Function.update_of_ne hk]
+      · simp [Function.update_of_ne hd]
     have h := htransfer (hhBumpA1 s d k δ) (-δ) hsolv'
     rw [hback] at h
     exact h
@@ -34137,14 +34153,11 @@ theorem hhStateValue_b_quotients_decreasing
         Pi.add_apply, Pi.smul_apply, smul_eq_mul]
       ring
     · funext k
-      simp only [hhBumpB, Prod.snd_add,
-        Prod.smul_snd, Pi.add_apply,
-        Pi.smul_apply, smul_eq_mul]
+      show s.2.1 k = (1 - t) * s.2.1 k + t * s.2.1 k
       ring
     · funext d' k
-      simp only [hhBumpB, Prod.snd_add,
-        Prod.smul_snd, Pi.add_apply,
-        Pi.smul_apply, smul_eq_mul]
+      show s.2.2.1 d' k
+        = (1 - t) * s.2.2.1 d' k + t * s.2.2.1 d' k
       ring
     · funext d'
       by_cases hd : d' = d
@@ -34381,7 +34394,7 @@ theorem jointLeaf_continuation_value_regularity_exists
                 (sectorContOf (z k) d)
               = sectorScheduleValue J.S k 1
                   (sectorScheduleMidPrices P d) ((z k).1 d))
-      ∧ ∀ i, hhCappedFeasible J P z i (plans i)
+      ∧ (∀ i, hhCappedFeasible J P z i (plans i)
           ∧ hhUtility J (sectorOutMid z) (sectorOutLeaf z)
               i (plans i)
             = hhRootValue J P z (sectorOutMid z)
@@ -34507,8 +34520,7 @@ theorem hhStateValue_witness (b : ℝ) (hb : -3 ≤ b) :
       have h := hleg.1.2.2.2.2 d
       rw [hhWitness_resources] at h
       unfold seqMidSpend hhPlanOfStateLeg at h
-      simp [sectorValueWitnessPrices, Fintype.sum_bool]
-        at h
+      simp [sectorValueWitnessPrices] at h
       linarith [hleg.1.2.2.1 d ()]
     have hutil : hhUtility jointLeafWitnessEconomy
           (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0 plan
