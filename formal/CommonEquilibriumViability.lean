@@ -13,6 +13,8 @@ transition path.
 
 namespace CommonEquilibriumViability
 
+open CommonActionTransition
+
 variable {State HouseholdAction FirmAction InvestmentAction GovernanceAction Shock : Type*}
 
 /-- Date-level equilibrium condition on a complete action profile. -/
