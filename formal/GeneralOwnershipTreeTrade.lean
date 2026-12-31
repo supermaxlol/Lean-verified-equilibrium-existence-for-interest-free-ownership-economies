@@ -29485,7 +29485,7 @@ theorem sector_value_differentiability_NEGATIVE :
         (fun n : ℕ => 10 + 1 / (n + 1 : ℝ))
         Filter.atTop (nhdsWithin 10 {10}ᶜ) := by
       refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
-        _ ?_ ?_
+        (fun n : ℕ => 10 + 1 / (n + 1 : ℝ)) ?_ ?_
       · have h1 := tendsto_one_div_add_atTop_nhds_zero_nat
           (𝕜 := ℝ)
         have h2 := tendsto_const_nhds.add h1
@@ -29500,7 +29500,7 @@ theorem sector_value_differentiability_NEGATIVE :
         (fun n : ℕ => 10 - 1 / (n + 1 : ℝ))
         Filter.atTop (nhdsWithin 10 {10}ᶜ) := by
       refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
-        _ ?_ ?_
+        (fun n : ℕ => 10 - 1 / (n + 1 : ℝ)) ?_ ?_
       · have h1 := tendsto_one_div_add_atTop_nhds_zero_nat
           (𝕜 := ℝ)
         have h2 := tendsto_const_nhds.sub h1
@@ -29652,15 +29652,15 @@ theorem sector_euler_strict_witness :
     simp [sectorValueWitnessPrices]
     norm_num
   have hplus : (fun _ => (1 / 2 : ℝ))
-        + Pi.single () (1 / 2)
+        + (Pi.single () (1 / 2) : Unit -> ℝ)
       = (fun _ => (1 : ℝ)) := by
     funext g
-    simp [Pi.add_apply, Pi.single_apply]
+    norm_num [Pi.add_apply]
   have hminus : (fun _ => (1 / 2 : ℝ))
-        - Pi.single () (1 / 2)
+        - (Pi.single () (1 / 2) : Unit -> ℝ)
       = (fun _ => (0 : ℝ)) := by
     funext g
-    simp [Pi.sub_apply, Pi.single_apply]
+    norm_num [Pi.sub_apply]
   refine ⟨fun _ => 1 / 2, hbox, hleg, ?_, by
     norm_num [sectorValueWitnessPrices], by
     norm_num [sectorValueWitnessPrices], ?_⟩
