@@ -24,8 +24,12 @@ CoreUnifiedFlagship.flagship_price_one_impossible_NEGATIVE.
 open CompleteLoopVoteTreeJoin CoreClaimsPrice CoreClaimsBand CoreUnifiedFlagship
 open CoreGrowth
 open CoreSectors (Net NetReg lam sα sω)
-open CompleteLoopVoteTree (VData VoteBase Plan)
-open CompleteLoopTreeInf (IHist)
+open CompleteLoopVoteTree (VData Plan)
+open CompleteLoopVoteTreeRange (VoteBase)
+open CompleteLoopTreeInf
+open CompleteLoopVoteTreeCut
+open CompleteLoopRepairRisk
+open CompleteLoopTree
 open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure CompleteLoopProduction
 
 namespace CoreCommonWitnessAccounting
@@ -33,19 +37,19 @@ namespace CoreCommonWitnessAccounting
 universe u
 
 variable {S : Type u} [Fintype S] [DecidableEq S]
-variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+variable {I κ J G : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [Fintype G] [DecidableEq G]
 
 /-- If the same plans satisfy the original complete-loop clearing equation and
 the secondary-claims clearing equation, the secondary-market claim price is
 one at every node. -/
 theorem complete_stands_force_unit_price
-    {E : Grow I κ J} (hok : GrowOK E)
+    {E : Grow I κ J} (hok : GrowOK E) {W : VInf S I κ J}
     {e : S → Disturbance} {x0 : InstitutionalAccessControl.InstitutionalState} {f : LevyRule S}
     {P : List S → S → ℝ} {u c lbar : ℝ} {k : ℕ}
     {m0 M v0 vt ch : ℝ}
     {z : Plan (IHist S)} {v : IHist S → ℝ} {a : I → IHist S → ℝ}
     (hComplete : Complete e x0 f P E.det u c z a)
-    (hStands : Stands (onTree e x0 f P E.det u) lbar k m0 M v0 vt c ch z v a) :
+    (hStands : Stands W lbar k m0 M v0 vt c ch z v a) :
     ∀ n, claimPriceL E z v n = 1 := by
   intro n
   rw [claimPriceL_eq hok z v n]
