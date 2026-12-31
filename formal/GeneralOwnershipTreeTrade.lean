@@ -30388,7 +30388,7 @@ output weight, child weights and a child schedule of
 depth `n` at every child. Prices and weights are
 nonnegative. The technology is not part of the schedule:
 the same technology is used at every depth. -/
-inductive SectorSchedule.{uG,uDL} (G : Type u) :
+inductive SectorSchedule.{u,v} (G : Type u) :
     ℕ -> Type (max (max 1 u) (v + 1)) where
   | leaf (q : G -> ℝ) (hq : ∀ g, 0 ≤ q g) :
       SectorSchedule G 0
@@ -30501,7 +30501,7 @@ universe uG uDL uK uI
 /-- Node schedule at sequential prices: output weight
 `1`, prices `P.piMid d`, child weights `1`, leaf children
 over `L`. Depth `1`. -/
-def sectorScheduleMidPrices.{uG,uDL,uK} {D L : Type uDL} {G : Type uG} {K : Type uK}
+def sectorScheduleMidPrices {D L : Type uDL} {G : Type uG} {K : Type uK}
     [Fintype K] [Fintype D] [Fintype L] [Fintype G]
     [Nonempty D] [Nonempty L] [Nonempty G]
     [DecidableEq D] [DecidableEq G] [DecidableEq K]
@@ -30514,7 +30514,7 @@ def sectorScheduleMidPrices.{uG,uDL,uK} {D L : Type uDL} {G : Type uG} {K : Type
 /-- Root schedule at sequential prices: output weight
 `0`, prices `P.piRoot`, child weights `P.rho`, node
 children over `D`. Depth `2`. No root output term. -/
-def sectorScheduleRootPrices.{uG,uDL,uK} {D L : Type uDL} {G : Type uG} {K : Type uK}
+def sectorScheduleRootPrices {D L : Type uDL} {G : Type uG} {K : Type uK}
     [Fintype K] [Fintype D] [Fintype L] [Fintype G]
     [Nonempty D] [Nonempty L] [Nonempty G]
     [DecidableEq D] [DecidableEq G] [DecidableEq K]
@@ -30533,7 +30533,7 @@ theorem sectorScheduleValue_leafPrices
 
 /-- Node specialisation on the orthant, by
 `sectorValueMid_eq_bellman`. -/
-theorem sectorScheduleValue_midPrices.{uG,uDL,uK} {D L : Type uDL} {G : Type uG} {K : Type uK}
+theorem sectorScheduleValue_midPrices {D L : Type uDL} {G : Type uG} {K : Type uK}
     [Fintype K] [Fintype D] [Fintype L] [Fintype G]
     [Nonempty D] [Nonempty L] [Nonempty G]
     [DecidableEq D] [DecidableEq G] [DecidableEq K]
@@ -30557,7 +30557,7 @@ theorem sectorScheduleValue_midPrices.{uG,uDL,uK} {D L : Type uDL} {G : Type uG}
 
 /-- Root specialisation on the orthant, by
 `sectorValueRootAt_eq_leg`. -/
-theorem sectorScheduleValue_rootPrices.{uG,uDL,uK} {D L : Type uDL} {G : Type uG} {K : Type uK}
+theorem sectorScheduleValue_rootPrices {D L : Type uDL} {G : Type uG} {K : Type uK}
     [Fintype K] [Fintype D] [Fintype L] [Fintype G]
     [Nonempty D] [Nonempty L] [Nonempty G]
     [DecidableEq D] [DecidableEq G] [DecidableEq K]
@@ -30598,7 +30598,7 @@ theorem sectorScheduleValue_rootPrices.{uG,uDL,uK} {D L : Type uDL} {G : Type uG
   rw [hsum]
   simp
 
-theorem sectorScheduleValue_rootPrices_stockRoot.{uG,uDL,uK} {D L : Type uDL} {G : Type uG} {K : Type uK}
+theorem sectorScheduleValue_rootPrices_stockRoot {D L : Type uDL} {G : Type uG} {K : Type uK}
     [Fintype K] [Fintype D] [Fintype L] [Fintype G]
     [Nonempty D] [Nonempty L] [Nonempty G]
     [DecidableEq D] [DecidableEq G] [DecidableEq K]
@@ -30614,7 +30614,7 @@ theorem sectorScheduleValue_rootPrices_stockRoot.{uG,uDL,uK} {D L : Type uDL} {G
 /-- Depth two bundle and specialisation together. This
 is a regularity and identification statement at given
 prices, not an equilibrium statement. -/
-theorem sectorSchedule_depth2_bundle_specialises.{uG,uDL,uK} {D L : Type uDL} {G : Type uG} {K : Type uK}
+theorem sectorSchedule_depth2_bundle_specialises {D L : Type uDL} {G : Type uG} {K : Type uK}
     [Fintype K] [Fintype D] [Fintype L] [Fintype G]
     [Nonempty D] [Nonempty L] [Nonempty G]
     [DecidableEq D] [DecidableEq G] [DecidableEq K]
@@ -31027,7 +31027,7 @@ schedule value, exact root, node and leaf specialisation
 on the orthant, and root schedule value at the primitive
 stock. `D` and `L` share a common arbitrary universe in
 this declaration, as the header states. -/
-def sectorScheduleDepth2Join.{uG,uDL,uK} {D L : Type uDL} {G : Type uG} {K : Type uK}
+def sectorScheduleDepth2Join {D L : Type uDL} {G : Type uG} {K : Type uK}
     [Fintype K] [Fintype D] [Fintype L] [Fintype G]
     [Nonempty D] [Nonempty L] [Nonempty G]
     [DecidableEq D] [DecidableEq G] [DecidableEq K]
@@ -31059,7 +31059,7 @@ def sectorScheduleDepth2Join.{uG,uDL,uK} {D L : Type uDL} {G : Type uG} {K : Typ
 and sector, with `D` and `L` in a common arbitrary
 universe, composing the R19
 specialisation and bundle by name. -/
-theorem sectorScheduleDepth2Join_all.{uG,uDL,uK} {D L : Type uDL} {G : Type uG} {K : Type uK}
+theorem sectorScheduleDepth2Join_all {D L : Type uDL} {G : Type uG} {K : Type uK}
     [Fintype K] [Fintype D] [Fintype L] [Fintype G]
     [Nonempty D] [Nonempty L] [Nonempty G]
     [DecidableEq D] [DecidableEq G] [DecidableEq K]
@@ -31092,7 +31092,7 @@ node schedules of the depth two join, composing
 attainer is a formal maximiser in the supplied cap box,
 not identified with any equilibrium investment. Bounds
 only: no Euler equality or differentiability. -/
-theorem sectorScheduleDepth2Join_attained_euler.{uG,uDL,uK} {D L : Type uDL} {G : Type uG} {K : Type uK}
+theorem sectorScheduleDepth2Join_attained_euler {D L : Type uDL} {G : Type uG} {K : Type uK}
     [Fintype K] [Fintype D] [Fintype L] [Fintype G]
     [Nonempty D] [Nonempty L] [Nonempty G]
     [DecidableEq D] [DecidableEq G] [DecidableEq K]
@@ -31134,7 +31134,7 @@ the depth two schedule value at the primitive stock and
 node continuation value is the depth one schedule value
 at the tuple intermediate stock. Maximality is the
 load bearing hypothesis, as the NEGATIVE below shows. -/
-theorem sectorSchedule_equilibrium_identification.{uG,uDL,uK} {D L : Type uDL} {G : Type uG} {K : Type uK}
+theorem sectorSchedule_equilibrium_identification {D L : Type uDL} {G : Type uG} {K : Type uK}
     [Fintype K] [Fintype D] [Fintype L] [Fintype G]
     [Nonempty D] [Nonempty L] [Nonempty G]
     [DecidableEq D] [DecidableEq G] [DecidableEq K]
@@ -31170,7 +31170,7 @@ the returned equilibrium prices, equilibrium profit is
 the depth two schedule value at the primitive stock, and
 equilibrium node continuation value is the depth one
 schedule value at the equilibrium intermediate stock. -/
-theorem jointLeaf_schedule_equilibrium_join_exists.{uG,uDL,uK,uI}
+theorem jointLeaf_schedule_equilibrium_join_exists
     {I : Type uI} {D L : Type uDL} {G : Type uG} {K : Type uK}
     [Fintype I] [Fintype K] [Fintype D] [Fintype L]
     [Fintype G] [Nonempty I] [Nonempty D] [Nonempty L]
