@@ -28005,11 +28005,11 @@ theorem sectorValueMid_locallyLipschitzOn_interior
   (sectorValueMid_concave S P k d).locallyLipschitzOn_interior
 
 theorem sum_mul_pi_single (q : G -> ℝ) (g : G) (δ : ℝ) :
-    (∑ g', q g' * (Pi.single g δ : G -> ℝ) g')
+    (∑ g', q g' * (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ) g')
       = q g * δ := by
   have h := Finset.sum_eq_single g
     (s := Finset.univ)
-    (f := fun g' => q g' * (Pi.single g δ : G -> ℝ) g')
+    (f := fun g' => q g' * (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ) g')
     (fun g' _ hg' => by
       rw [Pi.single_eq_of_ne hg', mul_zero])
     (fun h => absurd (Finset.mem_univ g) h)
@@ -28031,7 +28031,7 @@ theorem sectorNodeLeg_euler_quotients
       (∀ (g : G) (δ : ℝ), 0 < δ ->
         i g + δ ≤ S.cap k g ->
         ((∑ e, sectorValueLeaf S P k d e
-              (S.Δ k s + (i + (Pi.single g δ : G -> ℝ))))
+              (S.Δ k s + (i + (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ))))
           - ∑ e, sectorValueLeaf S P k d e
               (S.Δ k s + i)) / δ
           ≤ P.piMid d g) ∧
@@ -28040,12 +28040,12 @@ theorem sectorNodeLeg_euler_quotients
           ≤ ((∑ e, sectorValueLeaf S P k d e
                 (S.Δ k s + i))
             - ∑ e, sectorValueLeaf S P k d e
-                (S.Δ k s + (i - (Pi.single g δ : G -> ℝ)))) / δ := by
+                (S.Δ k s + (i - (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ)))) / δ := by
   obtain ⟨i, hi, hleg, _cont⟩ :=
     sectorValueMid_attained_leg S P k d hs
   refine ⟨i, hi, hleg, fun g δ hδ hcap => ?_,
     fun g δ hδ hle => ?_⟩
-  · have hpert : i + (Pi.single g δ : G -> ℝ) ∈ sectorInvBox S k := by
+  · have hpert : i + (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ) ∈ sectorInvBox S k := by
       refine ⟨fun g' => ?_, fun g' => ?_⟩
       · simp only [Pi.add_apply]
         by_cases hg' : g' = g
@@ -28060,19 +28060,19 @@ theorem sectorNodeLeg_euler_quotients
         · rw [Pi.single_eq_of_ne hg', add_zero]
           exact hi.2 g'
     have hopt : sectorNodeLegValue S P k d s
-          (i + (Pi.single g δ : G -> ℝ))
+          (i + (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ))
         ≤ sectorNodeLegValue S P k d s i := by
       rw [hleg, sectorValueMid_eq_bellman S P k d hs]
       exact sectorNodeLegValue_le_bellman S P k d hs hpert
     unfold sectorNodeLegValue at hopt
     have hcost : (∑ g', P.piMid d g'
-          * (i + (Pi.single g δ : G -> ℝ)) g')
+          * (i + (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ)) g')
         = (∑ g', P.piMid d g' * i g')
           + P.piMid d g * δ := by
       have h1 : (∑ g', P.piMid d g'
-            * (i + (Pi.single g δ : G -> ℝ)) g')
+            * (i + (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ)) g')
           = ∑ g', (P.piMid d g' * i g'
-            + P.piMid d g' * (Pi.single g δ : G -> ℝ) g') :=
+            + P.piMid d g' * (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ) g') :=
         Finset.sum_congr rfl fun g' _ => by
           simp only [Pi.add_apply]
           ring
@@ -28080,7 +28080,7 @@ theorem sectorNodeLeg_euler_quotients
     rw [hcost] at hopt
     refine (div_le_iff₀ hδ).mpr ?_
     linarith
-  · have hpert : i - (Pi.single g δ : G -> ℝ) ∈ sectorInvBox S k := by
+  · have hpert : i - (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ) ∈ sectorInvBox S k := by
       refine ⟨fun g' => ?_, fun g' => ?_⟩
       · simp only [Pi.sub_apply]
         by_cases hg' : g' = g
@@ -28096,19 +28096,19 @@ theorem sectorNodeLeg_euler_quotients
         · rw [Pi.single_eq_of_ne hg', sub_zero]
           exact hi.2 g'
     have hopt : sectorNodeLegValue S P k d s
-          (i - (Pi.single g δ : G -> ℝ))
+          (i - (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ))
         ≤ sectorNodeLegValue S P k d s i := by
       rw [hleg, sectorValueMid_eq_bellman S P k d hs]
       exact sectorNodeLegValue_le_bellman S P k d hs hpert
     unfold sectorNodeLegValue at hopt
     have hcost : (∑ g', P.piMid d g'
-          * (i - (Pi.single g δ : G -> ℝ)) g')
+          * (i - (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ)) g')
         = (∑ g', P.piMid d g' * i g')
           - P.piMid d g * δ := by
       have h1 : (∑ g', P.piMid d g'
-            * (i - (Pi.single g δ : G -> ℝ)) g')
+            * (i - (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ)) g')
           = ∑ g', (P.piMid d g' * i g'
-            - P.piMid d g' * (Pi.single g δ : G -> ℝ) g') :=
+            - P.piMid d g' * (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ) g') :=
         Finset.sum_congr rfl fun g' _ => by
           simp only [Pi.sub_apply]
           ring
@@ -28222,17 +28222,14 @@ theorem sectorRootLegValue_continuousOn_inv
   refine ContinuousOn.sub ?_ ?_
   · refine continuousOn_finsetSum _ fun d _ => ?_
     refine ContinuousOn.mul continuousOn_const ?_
-    refine ContinuousOn.comp
-      (g := sectorValueMid S P k d)
-      (f := fun inv : G -> ℝ => S.Δ k s0 + inv)
-      (s := sectorInvBox S k)
-      (t := sectorStockOrthant G)
-      (sectorValueMid_continuousOn S P k d) ?_ ?_
-    · exact Continuous.continuousOn
-        (continuous_const.add continuous_id)
-    · intro inv hinv g
-      simp only [Pi.add_apply]
-      exact add_nonneg (S.Δ_nonneg k s0 hs0 g) (hinv.1 g)
+    exact (sectorValueMid_continuousOn S P k d).comp
+      (Continuous.continuousOn
+        (continuous_const.add continuous_id))
+      (by
+        intro inv hinv g
+        simp only [Pi.add_apply]
+        exact add_nonneg (S.Δ_nonneg k s0 hs0 g)
+          (hinv.1 g))
   · exact Continuous.continuousOn
       (continuous_finsetSum _ fun g _ =>
         continuous_const.mul (continuous_apply g))
@@ -28616,7 +28613,7 @@ theorem sectorRootLeg_euler_quotients
       (∀ (g : G) (δ : ℝ), 0 < δ ->
         inv g + δ ≤ S.cap k g ->
         ((∑ d, P.rho d * sectorValueMid S P k d
-              (S.Δ k s0 + (inv + (Pi.single g δ : G -> ℝ))))
+              (S.Δ k s0 + (inv + (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ))))
           - ∑ d, P.rho d * sectorValueMid S P k d
               (S.Δ k s0 + inv)) / δ
           ≤ P.piRoot g) ∧
@@ -28625,7 +28622,7 @@ theorem sectorRootLeg_euler_quotients
           ≤ ((∑ d, P.rho d * sectorValueMid S P k d
                 (S.Δ k s0 + inv))
             - ∑ d, P.rho d * sectorValueMid S P k d
-                (S.Δ k s0 + (inv - (Pi.single g δ : G -> ℝ)))) / δ := by
+                (S.Δ k s0 + (inv - (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ)))) / δ := by
   obtain ⟨inv, hinv, hleg, hmax⟩ :=
     sectorRootLeg_attained S P k hs0
   have heq : sectorRootLegValue S P k s0 inv
@@ -28633,7 +28630,7 @@ theorem sectorRootLeg_euler_quotients
     rw [hleg, sectorValueRootAt_eq_leg S P k hs0]
   refine ⟨inv, hinv, heq, fun g δ hδ hcap => ?_,
     fun g δ hδ hle => ?_⟩
-  · have hpert : inv + (Pi.single g δ : G -> ℝ) ∈ sectorInvBox S k := by
+  · have hpert : inv + (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ) ∈ sectorInvBox S k := by
       refine ⟨fun g' => ?_, fun g' => ?_⟩
       · simp only [Pi.add_apply]
         by_cases hg' : g' = g
@@ -28650,13 +28647,13 @@ theorem sectorRootLeg_euler_quotients
     have hopt := hmax _ hpert
     unfold sectorRootLegValue at hopt
     have hcost : (∑ g', P.piRoot g'
-          * (inv + (Pi.single g δ : G -> ℝ)) g')
+          * (inv + (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ)) g')
         = (∑ g', P.piRoot g' * inv g')
           + P.piRoot g * δ := by
       have h1 : (∑ g', P.piRoot g'
-            * (inv + (Pi.single g δ : G -> ℝ)) g')
+            * (inv + (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ)) g')
           = ∑ g', (P.piRoot g' * inv g'
-            + P.piRoot g' * (Pi.single g δ : G -> ℝ) g') :=
+            + P.piRoot g' * (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ) g') :=
         Finset.sum_congr rfl fun g' _ => by
           simp only [Pi.add_apply]
           ring
@@ -28664,7 +28661,7 @@ theorem sectorRootLeg_euler_quotients
     rw [hcost] at hopt
     refine (div_le_iff₀ hδ).mpr ?_
     linarith
-  · have hpert : inv - (Pi.single g δ : G -> ℝ) ∈ sectorInvBox S k := by
+  · have hpert : inv - (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ) ∈ sectorInvBox S k := by
       refine ⟨fun g' => ?_, fun g' => ?_⟩
       · simp only [Pi.sub_apply]
         by_cases hg' : g' = g
@@ -28682,13 +28679,13 @@ theorem sectorRootLeg_euler_quotients
     have hopt := hmax _ hpert
     unfold sectorRootLegValue at hopt
     have hcost : (∑ g', P.piRoot g'
-          * (inv - (Pi.single g δ : G -> ℝ)) g')
+          * (inv - (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ)) g')
         = (∑ g', P.piRoot g' * inv g')
           - P.piRoot g * δ := by
       have h1 : (∑ g', P.piRoot g'
-            * (inv - (Pi.single g δ : G -> ℝ)) g')
+            * (inv - (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ)) g')
           = ∑ g', (P.piRoot g' * inv g'
-            - P.piRoot g' * (Pi.single g δ : G -> ℝ) g') :=
+            - P.piRoot g' * (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ) g') :=
         Finset.sum_congr rfl fun g' _ => by
           simp only [Pi.sub_apply]
           ring
@@ -30296,20 +30293,20 @@ theorem sectorBellman_euler_quotients
       (∀ (g : G) (δ : ℝ), 0 < δ ->
         i g + δ ≤ S.cap k g ->
         ((∑ c, rho c * W c
-              (S.Δ k s + (i + (Pi.single g δ : G -> ℝ))))
+              (S.Δ k s + (i + (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ))))
           - ∑ c, rho c * W c (S.Δ k s + i)) / δ
           ≤ q g) ∧
       ∀ (g : G) (δ : ℝ), 0 < δ -> δ ≤ i g ->
         q g
           ≤ ((∑ c, rho c * W c (S.Δ k s + i))
             - ∑ c, rho c * W c
-                (S.Δ k s + (i - (Pi.single g δ : G -> ℝ))))
+                (S.Δ k s + (i - (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ))))
             / δ := by
   obtain ⟨i, hi, hleg⟩ :=
     sectorBellmanValue_attained S k hq hw hrho hW hs
   refine ⟨i, hi, hleg, fun g δ hδ hcap => ?_,
     fun g δ hδ hle => ?_⟩
-  · have hpert : i + (Pi.single g δ : G -> ℝ)
+  · have hpert : i + (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ)
         ∈ sectorInvBox S k := by
       refine ⟨fun g' => ?_, fun g' => ?_⟩
       · simp only [Pi.add_apply]
@@ -30325,19 +30322,19 @@ theorem sectorBellman_euler_quotients
         · rw [Pi.single_eq_of_ne hg', add_zero]
           exact hi.2 g'
     have hopt : sectorBellmanLeg S k q w rho W s
-          (i + (Pi.single g δ : G -> ℝ))
+          (i + (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ))
         ≤ sectorBellmanLeg S k q w rho W s i := by
       rw [hleg]
       exact sectorBellmanLeg_le_value S k hq hw hrho hW
         hs hpert
     unfold sectorBellmanLeg at hopt
     have hcost : (∑ g', q g'
-          * (i + (Pi.single g δ : G -> ℝ)) g')
+          * (i + (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ)) g')
         = (∑ g', q g' * i g') + q g * δ := by
       have h1 : (∑ g', q g'
-            * (i + (Pi.single g δ : G -> ℝ)) g')
+            * (i + (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ)) g')
           = ∑ g', (q g' * i g'
-            + q g' * (Pi.single g δ : G -> ℝ) g') :=
+            + q g' * (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ) g') :=
         Finset.sum_congr rfl fun g' _ => by
           simp only [Pi.add_apply]
           ring
@@ -30345,7 +30342,7 @@ theorem sectorBellman_euler_quotients
     rw [hcost] at hopt
     refine (div_le_iff₀ hδ).mpr ?_
     linarith
-  · have hpert : i - (Pi.single g δ : G -> ℝ)
+  · have hpert : i - (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ)
         ∈ sectorInvBox S k := by
       refine ⟨fun g' => ?_, fun g' => ?_⟩
       · simp only [Pi.sub_apply]
@@ -30362,19 +30359,19 @@ theorem sectorBellman_euler_quotients
         · rw [Pi.single_eq_of_ne hg', sub_zero]
           exact hi.2 g'
     have hopt : sectorBellmanLeg S k q w rho W s
-          (i - (Pi.single g δ : G -> ℝ))
+          (i - (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ))
         ≤ sectorBellmanLeg S k q w rho W s i := by
       rw [hleg]
       exact sectorBellmanLeg_le_value S k hq hw hrho hW
         hs hpert
     unfold sectorBellmanLeg at hopt
     have hcost : (∑ g', q g'
-          * (i - (Pi.single g δ : G -> ℝ)) g')
+          * (i - (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ)) g')
         = (∑ g', q g' * i g') - q g * δ := by
       have h1 : (∑ g', q g'
-            * (i - (Pi.single g δ : G -> ℝ)) g')
+            * (i - (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ)) g')
           = ∑ g', (q g' * i g'
-            - q g' * (Pi.single g δ : G -> ℝ) g') :=
+            - q g' * (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ) g') :=
         Finset.sum_congr rfl fun g' _ => by
           simp only [Pi.sub_apply]
           ring
@@ -30476,7 +30473,7 @@ theorem sectorScheduleValue_node_attained_euler
       (∀ (g : G) (δ : ℝ), 0 < δ ->
         i g + δ ≤ S.cap k g ->
         ((∑ c, rho c * sectorScheduleValue S k n (child c)
-              (S.Δ k s + (i + (Pi.single g δ : G -> ℝ))))
+              (S.Δ k s + (i + (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ))))
           - ∑ c, rho c * sectorScheduleValue S k n (child c)
               (S.Δ k s + i)) / δ
           ≤ q g) ∧
@@ -30488,7 +30485,7 @@ theorem sectorScheduleValue_node_attained_euler
             - ∑ c, rho c
                 * sectorScheduleValue S k n (child c)
                   (S.Δ k s
-                    + (i - (Pi.single g δ : G -> ℝ)))) / δ :=
+                    + (i - (Pi.single (M := fun _ : G => ℝ) g δ : G -> ℝ)))) / δ :=
   sectorBellman_euler_quotients S k hq hw hrho
     (fun c => sectorScheduleValue_bundle S k (child c)) hs
 
