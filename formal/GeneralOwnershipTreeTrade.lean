@@ -35446,15 +35446,17 @@ theorem hhStateValue_continuousOn_solventSet
         · exact le_trans
             (hhLegFeasible_xMid_le J P z i (u (φ n)).1
               (legn (φ n)) hleg d g)
-            (by gcongr
-              · exact (P.piMid_pos d g).le
-              · exact hn d)
+            (by
+              rw [div_le_iff₀ (P.piMid_pos d g),
+                div_mul_cancel₀ _ (P.piMid_pos d g).ne']
+              exact hn d)
         · exact le_trans
             (hhLegFeasible_xLeaf_le J P z i (u (φ n)).1
               (legn (φ n)) hleg d e g)
-            (by gcongr
-              · exact (P.piLeaf_pos d e g).le
-              · exact hn d)
+            (by
+              rw [div_le_iff₀ (P.piLeaf_pos d e g),
+                div_mul_cancel₀ _ (P.piLeaf_pos d e g).ne']
+              exact hn d)
       obtain ⟨ψ, hψmono, hψ⟩ :=
         Filter.extraction_of_eventually_atTop hbox_ev
       obtain ⟨legstar, _hlegstar_box, θ, hθmono, hθlim⟩ :=
