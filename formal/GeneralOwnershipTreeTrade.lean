@@ -33525,7 +33525,11 @@ theorem hhStateValue_strict_xRoot
           · rw [hg, Function.update_self]; linarith
           · rw [Function.update_of_ne hg]
       | inr n => exact le_refl _
-    · refine ⟨(Sum.inl () : Node D L), g, ?_⟩
+    · refine ⟨(Sum.inl () : Node D L), g,
+        show planLeafWithDividends dm dl (seqBundle plan)
+              (Sum.inl ()) g
+            < planLeafWithDividends dm dl
+                (seqBundle plan') (Sum.inl ()) g from ?_⟩
       show plan.xRoot g
         < Function.update plan.xRoot g
             (plan.xRoot g + δ) g
@@ -33964,8 +33968,8 @@ theorem hhStateValue_a1_const_of_r1_eq_zero
         · rw [hk]
           simp only [hhBumpA1, Function.update_self]
           ring
-        · simp [hhBumpA1, Function.update_of_ne hk]
-      · simp [hhBumpA1, Function.update_of_ne hd]
+        · simp [hhBumpA1]
+      · simp [hhBumpA1]
     have h := htransfer (hhBumpA1 s d k δ) (-δ) hsolv'
     rw [hback] at h
     exact h
