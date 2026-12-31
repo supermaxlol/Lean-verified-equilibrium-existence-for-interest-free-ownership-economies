@@ -80,7 +80,31 @@ The second route is formally easier but economically weaker if the augmented sta
 
 The state must also retain the variables needed to determine future production, household claims, compute capacity, institutional transitions, and market prices. A proposed state that omits any payoff-relevant variable will not support a valid Markov transition.
 
-## 5. Next formal milestone
+## 5. The governance weights are valuation-dependent
+
+A further source inspection identifies the exact reason the existing coalition-persistence proof cannot simply be reused.
+
+In the physical-capital system, the voting share is
+
+`xN_j(n) = ain_j(n) / kN(n)`
+
+where `kN` is the physical capital base. In the secondary-claims system, the voting share used by `MovesF` is
+
+`xM_j(n) = ain_j(n) / vIn(n)`
+
+where `vIn` is the value of claims brought into the node. In `CoreClaimsTree.vIn`, this is the initial capital at the root and the previous node's claim value thereafter.
+
+Thus the same household holdings do not imply the same voting weights. Where both denominators are positive, the exact relation is a common rescaling:
+
+`xM_j(n) = (kN(n) / vIn(n)) * xN_j(n)`.
+
+The coalition's share under each system is therefore measured against a different aggregate base. The original proof `CoreAboveStays.claims_vote` uses physical clearing to establish that the `xN` weights sum to one. The flagship `VoteEqF` instead clears market-valued claims and uses `xM` in its voting rule. A direct transfer needs a price-adjusted coalition threshold and a proof that the relevant valuation denominator is positive at every node.
+
+There is one already-proved boundary case. `CoreClaimsPrice.core_is_one` identifies the two voting systems when the claim-value path equals physical capital and financing is always open. That is a useful special case, not a general solution: the flagship permits non-unit claim prices and financing closures.
+
+The next governance theorem should therefore be stated directly in the secondary-claims system, with its hypotheses expressed in terms of `vIn`, claim prices, and `xM`. It should not silently reuse the physical-capital majority result.
+
+## 6. Next formal milestone
 
 The next milestone is Common Witness Bridge, not another independent equilibrium existence theorem.
 
@@ -94,7 +118,7 @@ It should be split into these declarations:
 
 The first three declarations are the decisive test. If flagship_to_complete_alloc cannot be proved, the issue is not Markov theory. It is a mismatch between the secondary-claims equilibrium and the original Complete allocation system. That mismatch must be resolved or explicitly retained as a model distinction.
 
-## 6. Verification boundary
+## 7. Verification boundary
 
 This is a source-level audit and proof specification. It introduces no Lean theorem and makes no new formal verification claim.
 
