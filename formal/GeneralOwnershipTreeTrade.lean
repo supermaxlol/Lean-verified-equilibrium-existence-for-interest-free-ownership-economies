@@ -19366,7 +19366,7 @@ theorem sequential_budgets_imply_arrow_budget
       = ∑ d, ((∑ k, p (Sum.inr (Sum.inr
             (Sum.inr (Sum.inr (d, k))))) * a1 d k)
         + lambdaMid p d * t d) :=
-    Finset.sum_congr (s₁ := Finset.univ) (s₂ := Finset.univ) rfl fun d _ => hcancel d
+    by apply Finset.sum_congr rfl; intro d _; exact hcancel d
   rw [hsum_cancel] at hrootW
   have hsumMid := Finset.sum_le_sum
     (fun d _ => hmidW d)
@@ -19546,7 +19546,7 @@ theorem arrow_budget_disaggregates
                 (Sum.inr (Sum.inr (d, k))))))
           + lambdaMid p d
               * nodeSpotTransfer J p z y i d) :=
-      Finset.sum_congr (s₁ := Finset.univ) (s₂ := Finset.univ) rfl fun d _ => hcancel d
+      by apply Finset.sum_congr rfl; intro d _; exact hcancel d
     rw [hsum_cancel]
     have hsumNode : (∑ d, midNodeSpend p y d)
         = ∑ d, (midNodeResources J p z i d
@@ -19559,7 +19559,7 @@ theorem arrow_budget_disaggregates
                   (Sum.inr (Sum.inr (d, k))))))
           + lambdaMid p d
               * nodeSpotTransfer J p z y i d) :=
-      Finset.sum_congr (s₁ := Finset.univ) (s₂ := Finset.univ) rfl fun d _ => hnodeW d
+      by apply Finset.sum_congr rfl; intro d _; exact hnodeW d
     rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
       Finset.sum_sub_distrib] at hsumNode
     have htotal := hexhaust
@@ -19674,11 +19674,13 @@ theorem spotDivValueRoot_eq
   rw [Finset.sum_div (s := Finset.univ)
     (f := fun d => ∑ g, midPricesLeaf p d g * dm k d g)
     (a := lambdaRoot p)]
-  refine Finset.sum_congr rfl fun d _ => ?_
+  apply Finset.sum_congr rfl
+  intro d _
   rw [Finset.sum_div (s := Finset.univ)
     (f := fun g => midPricesLeaf p d g * dm k d g)
     (a := lambdaRoot p)]
-  refine Finset.sum_congr rfl fun g _ => ?_
+  apply Finset.sum_congr rfl
+  intro g _
   field_simp [hlamR, hlamM d]
 
 theorem spotDivValueMid_eq
@@ -19692,11 +19694,13 @@ theorem spotDivValueMid_eq
   rw [Finset.sum_div (s := Finset.univ)
     (f := fun e => ∑ g, leafPrices p d e g * dl k d e g)
     (a := lambdaMid p d)]
-  refine Finset.sum_congr rfl fun e _ => ?_
+  apply Finset.sum_congr rfl
+  intro e _
   rw [Finset.sum_div (s := Finset.univ)
     (f := fun g => leafPrices p d e g * dl k d e g)
     (a := lambdaMid p d)]
-  refine Finset.sum_congr rfl fun g _ => ?_
+  apply Finset.sum_congr rfl
+  intro g _
   field_simp [hlam]
 
 
@@ -20110,7 +20114,7 @@ theorem jointLeaf_sequential_spot_equivalence
             (sectorOutMid z) (sectorOutLeaf z) (y i)) := by
     intro i y' hy' hval
     have h := hunboxed i y' hy' hval
-    rw [hrealloc_plan i] at h
+    rw [← hrealloc_plan i] at h
     exact h
   have hopt_val_y : ∀ i (y' : CommodityLeaf G D L K -> ℝ),
       (∀ s, 0 ≤ y' s) ->
@@ -20272,11 +20276,11 @@ theorem jointLeaf_sequential_spot_equivalence
     refine ⟨?_, ?_⟩
     · rw [hpart_spot]
       unfold spotQ0
-      exact (div_le_div_right hlamR).mpr (hpartial0 k i)
+      exact div_le_div_of_nonneg_right (hpartial0 k i) hlamR.le
     · rw [spotDivValueRoot_eq p (sectorOutMid z) k
         hlamR.ne' (fun d => (hlamM d).ne')]
       unfold spotQ0
-      exact (div_le_div_right hlamR).mpr (hstrip0_le k)
+      exact div_le_div_of_nonneg_right (hstrip0_le k) hlamR.le
   · intro d k i
     have hpart_spot : (∑ eg ∈ Finset.univ.filter
           (fun eg : L × G => 0 < y i
@@ -20297,13 +20301,13 @@ theorem jointLeaf_sequential_spot_equivalence
     refine ⟨?_, ?_⟩
     · rw [hpart_spot]
       unfold spotR1
-      exact (div_le_div_right (hlamM d)).mpr
-        (hpartial1 d k i)
+      exact div_le_div_of_nonneg_right (hpartial1 d k i)
+        (hlamM d).le
     · rw [spotDivValueMid_eq p (sectorOutLeaf z) d k
         (hlamM d).ne']
       unfold spotR1
-      exact (div_le_div_right (hlamM d)).mpr
-        (hstrip1_le d k)
+      exact div_le_div_of_nonneg_right (hstrip1_le d k)
+        (hlamM d).le
   · intro k hinterior
     obtain ⟨i, ε, hε, hgoods⟩ := hinterior
     have heq : p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
@@ -20371,7 +20375,7 @@ theorem jointLeaf_sequential_spot_witness :
       (z : Unit -> TreeTuple Bool Bool Unit)
       (y : Fin 2 -> CommodityLeaf Unit Bool Bool Unit -> ℝ)
       (a1 : Fin 2 -> Bool -> Unit -> ℝ) (t : Fin 2 -> Bool -> ℝ),
-      p ∈ GEOverlap.priceSimplex (CommodityLeaf Unit Bool Bool Unit) ∧
+      (p ∈ GEOverlap.priceSimplex (CommodityLeaf Unit Bool Bool Unit) ∧
       (∀ k, z k ∈ treeTupleSet jointLeafWitnessEconomy.S k ∧
         (∀ z' : TreeTuple Bool Bool Unit,
           z' ∈ treeTupleSet jointLeafWitnessEconomy.S k ->
@@ -20685,7 +20689,7 @@ theorem jointLeaf_sequential_spot_witness :
                   + ε i * (p (Sum.inr (Sum.inr
                         (Sum.inr (Sum.inr (d, k)))))
                       - ∑ e, ∑ g, (leafPrices p) d e g
-                          * sectorOutLeaf z k d e g)) ∧
+                          * sectorOutLeaf z k d e g))) ∧
       jointLeafWitnessEconomy.M = 10 ∧
       (∀ i k, leafWitnessEconomy.theta i k = 1 / 2) ∧
       (∀ g, (∑ i, jointLeafWitnessEconomy.E.omegaRoot i g)
