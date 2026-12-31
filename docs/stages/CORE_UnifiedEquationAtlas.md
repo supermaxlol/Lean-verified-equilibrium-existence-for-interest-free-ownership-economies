@@ -39,7 +39,7 @@ These are related but not duplicate objects. Physical capital is a productive qu
 
 Canonical candidate: a typed asset state `(Q_n, P_n)` with market value `M_n = P_n * Q_n`, plus a separate ownership/claim allocation over the asset. For multiple sectors, quantities and prices are sector-indexed. Claim value must be derived from rights and payoffs, not defined to equal physical capital.
 
-Proof obligations: identify the exact physical quantity represented by each `z) coordinate; identify the meaning and timing of each `v) coordinate; prove the price map; preserve irreversibility and financing closures; do not impose Tobin's q = 1 outside the existing special case.
+Proof obligations: identify the exact physical quantity represented by each `z` coordinate; identify the meaning and timing of each `v` coordinate; prove the price map; preserve irreversibility and financing closures; do not impose Tobin's q = 1 outside the existing special case.
 
 Status: typed-state candidate; general quantity-value identification remains open.
 
