@@ -543,3 +543,112 @@
 'GeneralOwnershipTreeTrade.sector_value_cap_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GeneralOwnershipTreeTrade.sector_value_neg_stock_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GeneralOwnershipTreeTrade.sector_value_myopic_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorStockOrthant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorStockOrthant_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorStockOrthant_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorPhi_mix_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorPhi_scale_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorOutputValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorOutputValue_le_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorOutputValue_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorOutputValue_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorOutputValue_le_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorOutputValue_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorOutputValue_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.concaveOn_orthant_superhomog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.orthant_lsc_of_mono_superhomog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorOutputValue_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorOutputValue_locallyLipschitzOn_interior' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.continuousOn_orthant_comp_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.max_stock_eq_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueLeaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueLeaf_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueLeaf_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueLeaf_le_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueLeaf_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueLeaf_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueLeaf_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueLeaf_locallyLipschitzOn_interior' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.sectorInvBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorInvBox_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorInvBox_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorInvBox_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorNodeLegValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorMidBellmanValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorNodeLegValue_le_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorNodeLegValue_continuousOn_inv' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.sectorMidBellman_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorNodeLegValue_le_bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueMid_eq_bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueMid_attained_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueMid_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorNodeLegValue_mono_stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueMid_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueMid_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueMid_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueMid_locallyLipschitzOn_interior' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.sum_mul_pi_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorNodeLeg_euler_quotients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueMid_le_nodeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorRootFeasibleAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorRootSetAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueRootAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorRootLegValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueRootAt_stockRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorRootLegValue_le_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorRootValue_le_bound_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorRootLegValue_continuousOn_inv' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.sectorRootLeg_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorRootLegValue_le_sSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueRootAt_eq_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueRootAt_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueRootAt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorRootLegValue_mono_stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueRootAt_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueRootAt_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueRootAt_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueRootAt_locallyLipschitzOn_interior' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.sectorRootLeg_euler_quotients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueRootAt_two_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueRootAt_stockRoot_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueRegularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueRegularity_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_value_regularity_conditional_exists' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_value_regularity_witness' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.sectorOutputValue_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueLeaf_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueMid_witness_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueMid_witness_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueMid_witness_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorValueRootAt_witness_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sector_value_global_concavity_NEGATIVE' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.sector_value_global_continuity_NEGATIVE' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.sector_value_strict_mono_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sector_value_strict_concavity_NEGATIVE' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.sector_value_homogeneity_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sector_value_differentiability_NEGATIVE' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.sector_euler_strict_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
