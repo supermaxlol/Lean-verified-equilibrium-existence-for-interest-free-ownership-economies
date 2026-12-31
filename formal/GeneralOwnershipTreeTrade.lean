@@ -24470,6 +24470,7 @@ theorem firmEquilibrium_of_seqEquilibrium_of_strip_eq
       intro d
       rw [firmMidSpend_firmPlanOfSeqPlan,
         firmMidResources_fullPayout, (hhouse i).2.2.1 d]
+      rfl
     refine ⟨⟨(hhouse i).1.1, fun d g => ?_,
         fun d e g => ?_, (hhouse i).1.2.2.2.1,
         (hhouse i).1.2.2.2.2.1,
@@ -24502,8 +24503,9 @@ theorem firmEquilibrium_of_seqEquilibrium_of_strip_eq
     have hqsum : (∑ k, P.q0 k * dev.a0 k)
         = ∑ d, P.rho d
             * ∑ k, dev.a0 k * firmRevMid P (z k) d := by
-      rw [Finset.sum_congr rfl (fun k _ => by rw [hq0' k]),
-        Finset.sum_comm]
+      rw [Finset.sum_congr rfl (fun k _ => by rw [hq0' k])]
+      simp only [Finset.sum_mul]
+      rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun d _ => ?_
       rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun k _ => by ring
@@ -24521,8 +24523,8 @@ theorem firmEquilibrium_of_seqEquilibrium_of_strip_eq
           = (∑ d, P.rho d
               * ((∑ k, P.r1 d k * dev.a1 d k) + dev.b d))
             + ∑ k, P.q0 k * dev.a0 k from by
-        rw [← hqsum]
         simp only [mul_add, Finset.sum_add_distrib]
+        rw [← hqsum]
         ring]
       ring
     have hrootFeas : seqRootBudget J P z i devSeq := by
@@ -24612,6 +24614,8 @@ theorem firmEquilibrium_of_seqEquilibrium_of_strip_eq
       hclearMFirm, hclearLFirm, ha0clear, ha1clear,
       hc1clear,
       fun d => by
+        show (∑ i, (plans i).b d)
+          = ∑ k, (firmFullPayoutPolicy P z).bond d k
         rw [hbondclear d]
         simp [firmFullPayoutPolicy]⟩,
     fun i => firmConsumption_firmPlanOfSeqPlan z (plans i)⟩
