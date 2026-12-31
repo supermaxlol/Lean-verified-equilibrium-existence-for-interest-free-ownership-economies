@@ -128,4 +128,46 @@ theorem claims_strict_order_iff_physical
 
 end LegacySystems
 
+
+/-- Strict decisiveness is invariant when every voting weight is multiplied
+by the same positive factor. The quota is relative to total weight, so the
+common scale cancels. -/
+theorem decisive_common_scale_iff
+    {I : Type*} [Fintype I] [DecidableEq I]
+    (w : I → ℝ) (c q : ℝ) (S : Finset I) (hc : 0 < c) :
+    VotingPower.Decisive (fun i => c * w i) q S
+      ↔ VotingPower.Decisive w q S := by
+  unfold VotingPower.Decisive VotingPower.weight
+  simp only [Finset.mul_sum]
+  exact mul_lt_mul_iff_of_pos_left hc
+
+/-- Under a positive physical-to-claims valuation wedge, the legacy
+physical and claims systems have exactly the same decisive coalitions
+when both use the proportional rule and the same quota. This corrects
+the tempting but false inference that a common positive rescaling alone
+changes majority power. -/
+theorem legacy_proportional_decisiveness_iff
+    (V : VTree Nd I κ J) (ρ qfun : Nd → ℝ → ℝ)
+    (z : Plan Nd) (v : Nd → ℝ) (a : I → Nd → ℝ)
+    (n : Nd) (S : Finset I) (quota : ℝ)
+    (hCapital : kN V ρ z n ≠ 0)
+    (hClaims : vIn V qfun v n ≠ 0)
+    (hWedge : 0 < kN V ρ z n / vIn V qfun v n) :
+    VotingPower.Decisive
+      (CoreClaimsTree.xM V qfun v z a n) quota S
+      ↔
+    VotingPower.Decisive
+      (CompleteLoopVoteTree.xN V ρ z a n) quota S := by
+  have hScale := legacy_claims_share_from_physical
+    V ρ qfun z v a n
+  rw [show CoreClaimsTree.xM V qfun v z a n =
+      (fun i => (kN V ρ z n / vIn V qfun v n) *
+        CompleteLoopVoteTree.xN V ρ z a n i) from by
+        funext i
+        exact hScale i hCapital hClaims]
+  exact decisive_common_scale_iff
+    (CompleteLoopVoteTree.xN V ρ z a n)
+    (kN V ρ z n / vIn V qfun v n) quota S hWedge
+
+
 end CommonEquilibriumCorrespondence
