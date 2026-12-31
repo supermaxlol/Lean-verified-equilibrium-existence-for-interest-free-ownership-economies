@@ -31370,6 +31370,1061 @@ largeness at equilibrium prices, issuance, default, leaf
 spot markets and terminal value remain open. Schedule
 values credit no one and no quantity is paid twice. -/
 
+/-! R21 household value recursion. Status: PROVED as
+stated under `jointLeafBoxLarge`, PARTIAL as dynamic
+programming. Audit caveats, worst first. First, utility
+`TreeEconomy.U` is an arbitrary continuous concave
+strictly monotone function of the whole consumption
+plan, with no additive separability across nodes, no
+discount factor and no probabilities, so a per node
+Bellman decomposition into independent node values is
+false in general and is not stated. The recursion proved
+here is two stage: a root leg of root goods, root strip,
+contingent purchases and bond holdings chosen against a
+continuation value maximising over all intermediate node
+legs jointly, plus context dependent node reoptimisation
+holding the rest of the plan fixed. The bond price
+`rho d` is a price, not a preference discount, and the
+continuation is a joint maximum over dated commodities,
+not an expectation. Second, strip prices may be zero, so
+uncapped holdings can make utility unbounded and the
+supremum convention meaningless; the value functions are
+over supply capped deviations, holdings at most one,
+which equilibrium plans satisfy by exact clearing and
+nonnegativity. The cap is a supply bound, not a budget,
+and the NEGATIVE below shows it is load bearing. Third,
+inside one household value function the bond counterparty,
+resale buyer and strip seller are NOWHERE; clearing holds
+only in the retained equilibrium conjunctions. Fourth,
+prices are given in the standalone lemmas and existential
+in the headline, composed from R20 by name; no price
+formation, no marginal value equals price claim, no Euler
+equality and no differentiability is proved, and the
+inherited firm implication may be vacuous. Fifth, leaf
+goods are traded forward at the intermediate node, there
+is no leaf value function, and deeper or infinite horizon
+recursion, boundary continuity and concavity or continuity
+of the continuation value in the state remain OPEN.
+Values are in utility units, credit no one, and adding a
+value to wealth or profit would double count. Investment
+is charged once in root and node resources and is not
+charged again in either stage; dividends are paid in kind
+once through the plan; sector profit receiver, output
+buyer and investment supplier as cash counterparties remain
+NOWHERE as in R13 to R20. -/
+
+/-- Utility of a sequential plan at supplied dividend
+bundles, paid in kind through the plan. -/
+def hhUtility (J : JointLeafEconomy I K D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) (plan : SeqPlan D L G K) : ℝ :=
+  J.E.U i (planLeafWithDividends dm dl (seqBundle plan))
+
+/-- Supply capped sequential feasibility: sequential
+feasibility with every strip holding at most one, the
+total supply cleared in equilibrium. -/
+def hhCappedFeasible (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (plan : SeqPlan D L G K) : Prop :=
+  seqFeasible J P z i plan
+    ∧ (∀ k, plan.a0 k ≤ 1)
+    ∧ (∀ d k, plan.a1 d k ≤ 1)
+    ∧ ∀ d k, plan.c1 d k ≤ 1
+
+/-- Continuation feasibility at a fixed root leg: node
+legs nonnegative, final holdings supply capped, every
+node budget met, and root goods, root strip, contingent
+purchases and bond holdings equal to the root leg. The
+root budget is imposed at the root stage, not here. -/
+def hhContFeasible (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (rootLeg plan : SeqPlan D L G K) : Prop :=
+  (∀ d g, 0 ≤ plan.xMid d g)
+    ∧ (∀ d e g, 0 ≤ plan.xLeaf d e g)
+    ∧ (∀ d k, 0 ≤ plan.c1 d k)
+    ∧ (∀ d k, plan.c1 d k ≤ 1)
+    ∧ (∀ d, seqMidBudget J P z i plan d)
+    ∧ plan.xRoot = rootLeg.xRoot
+    ∧ plan.a0 = rootLeg.a0
+    ∧ plan.a1 = rootLeg.a1
+    ∧ plan.b = rootLeg.b
+
+/-- Root leg feasibility: nonnegative root goods and
+strip purchases, supply caps, the root budget, and node
+solvency of the incoming contingent and bond position at
+every node. -/
+def hhRootLegFeasible (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (rootLeg : SeqPlan D L G K) : Prop :=
+  (∀ g, 0 ≤ rootLeg.xRoot g)
+    ∧ (∀ k, 0 ≤ rootLeg.a0 k)
+    ∧ (∀ d k, 0 ≤ rootLeg.a1 d k)
+    ∧ (∀ k, rootLeg.a0 k ≤ 1)
+    ∧ (∀ d k, rootLeg.a1 d k ≤ 1)
+    ∧ seqRootBudget J P z i rootLeg
+    ∧ ∀ d, 0 ≤ seqNodeEndowmentValue J P z i d
+        + (∑ k, P.r1 d k * rootLeg.a1 d k) + rootLeg.b d
+
+/-- Household root value: supremum of utility over supply
+capped sequentially feasible plans at given prices. -/
+def hhRootValue (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) : ℝ :=
+  sSup (hhUtility J dm dl i
+    '' {plan | hhCappedFeasible J P z i plan})
+
+/-- Household continuation value at a fixed root leg:
+supremum of utility over all intermediate node legs
+jointly. This is not a per node value. -/
+def hhContValue (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) (rootLeg : SeqPlan D L G K) : ℝ :=
+  sSup (hhUtility J dm dl i
+    '' {plan | hhContFeasible J P z i rootLeg plan})
+
+/-- Household node value in context: supremum of utility
+over replacements of the node `d` leg only, the rest of
+the base plan fixed, under the node budget and supply
+cap. Context dependent by construction. -/
+def hhNodeValue (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) (base : SeqPlan D L G K) (d : D) : ℝ :=
+  sSup (hhUtility J dm dl i
+    '' {plan | ∃ xMid xLeaf c1,
+        (∀ g, 0 ≤ xMid g) ∧ (∀ e g, 0 ≤ xLeaf e g)
+        ∧ (∀ k, 0 ≤ c1 k) ∧ (∀ k, c1 k ≤ 1)
+        ∧ seqMidBudget J P z i
+            (seqPlanAtNode base d xMid xLeaf c1) d
+        ∧ plan = seqPlanAtNode base d xMid xLeaf c1})
+
+/-- Root spending depends only on the root leg fields. -/
+theorem seqRootSpend_eq_of_rootLeg
+    (P : SeqPrices D L G K)
+    {rootLeg plan : SeqPlan D L G K}
+    (hx : plan.xRoot = rootLeg.xRoot)
+    (ha0 : plan.a0 = rootLeg.a0)
+    (ha1 : plan.a1 = rootLeg.a1)
+    (hb : plan.b = rootLeg.b) :
+    seqRootSpend P plan = seqRootSpend P rootLeg := by
+  unfold seqRootSpend
+  rw [hx, ha0, ha1, hb]
+
+/-- A continuation plan at a feasible root leg is supply
+capped sequentially feasible. -/
+theorem hhCappedFeasible_of_cont
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) {rootLeg plan : SeqPlan D L G K}
+    (hroot : hhRootLegFeasible J P z i rootLeg)
+    (hcont : hhContFeasible J P z i rootLeg plan) :
+    hhCappedFeasible J P z i plan := by
+  obtain ⟨hxMid, hxLeaf, hc1, hc1cap, hmid, hx, ha0, ha1,
+    hb⟩ := hcont
+  refine ⟨⟨?_, hxMid, hxLeaf, ?_, ?_, hc1, ?_, hmid⟩,
+    ?_, ?_, hc1cap⟩
+  · intro g; rw [hx]; exact hroot.1 g
+  · intro k; rw [ha0]; exact hroot.2.1 k
+  · intro d k; rw [ha1]; exact hroot.2.2.1 d k
+  · unfold seqRootBudget at hroot ⊢
+    rwa [seqRootSpend_eq_of_rootLeg P hx ha0 ha1 hb]
+  · intro k; rw [ha0]; exact hroot.2.2.2.1 k
+  · intro d k; rw [ha1]; exact hroot.2.2.2.2.1 d k
+
+/-- The zero node leg is continuation feasible at every
+solvent root leg, so the continuation set is nonempty
+there. -/
+theorem hhContFeasible_nonempty
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) {rootLeg : SeqPlan D L G K}
+    (hroot : hhRootLegFeasible J P z i rootLeg) :
+    ∃ plan, hhContFeasible J P z i rootLeg plan := by
+  refine ⟨{ rootLeg with
+      xMid := fun _ _ => 0
+      xLeaf := fun _ _ _ => 0
+      c1 := fun _ _ => 0 }, ?_, ?_, ?_, ?_, ?_, rfl, rfl,
+    rfl, rfl⟩
+  · intro d g; exact le_refl 0
+  · intro d e g; exact le_refl 0
+  · intro d k; exact le_refl 0
+  · intro d k; exact zero_le_one
+  · intro d
+    unfold seqMidBudget seqMidSpend seqMidResources
+    simp only [mul_zero, Finset.sum_const_zero, add_zero]
+    have h := hroot.2.2.2.2.2.2 d
+    linarith
+
+/-- Continuation utilities are bounded above at any root
+leg: root consumption is fixed, final holdings are supply
+capped, and intermediate and leaf goods are bounded by
+node resources at strictly positive spot prices. -/
+theorem hhContValue_bddAbove
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) (rootLeg : SeqPlan D L G K) :
+    BddAbove (hhUtility J dm dl i
+      '' {plan | hhContFeasible J P z i rootLeg plan}) := by
+  classical
+  set R : D -> ℝ := fun d =>
+    seqNodeEndowmentValue J P z i d
+      + (∑ k, P.r1 d k * rootLeg.a1 d k) + rootLeg.b d
+    with hR
+  set B : ℝ := 1
+    + (∑ g, |rootLeg.xRoot g|)
+    + (∑ d, ∑ g, |R d| / P.piMid d g
+        + ∑ k, |rootLeg.a0 k * dm k d g|)
+    + (∑ d, ∑ e, ∑ g, |R d| / P.piLeaf d e g
+        + ∑ k, |dl k d e g|) with hB
+  have hBnn : 0 ≤ B := by
+    rw [hB]
+    positivity
+  have hcompact : IsCompact
+      (Set.univ.pi fun _ : Node D L =>
+        Set.univ.pi fun _ : G => Set.Icc (-B) B) :=
+    isCompact_univ_pi fun _ =>
+      isCompact_univ_pi fun _ => isCompact_Icc
+  have hbound := hcompact.bddAbove_image
+    (J.E.U_cont i).continuousOn
+  obtain ⟨Ubound, hUbound⟩ := hbound
+  refine ⟨Ubound, ?_⟩
+  rintro _ ⟨plan, hcont, rfl⟩
+  obtain ⟨hxMid, hxLeaf, hc1, hc1cap, hmid, hx, ha0, ha1,
+    hb⟩ := hcont
+  apply hUbound
+  refine ⟨planLeafWithDividends dm dl (seqBundle plan),
+    ?_, rfl⟩
+  intro n _
+  intro g _
+  have hmidbound : ∀ d g,
+      plan.xMid d g ≤ |R d| / P.piMid d g := by
+    intro d g
+    have hterm : P.piMid d g * plan.xMid d g
+        ≤ seqMidSpend P plan d := by
+      unfold seqMidSpend
+      have h1 : P.piMid d g * plan.xMid d g
+          ≤ ∑ g', P.piMid d g' * plan.xMid d g' :=
+        Finset.single_le_sum
+          (fun g' _ => mul_nonneg (P.piMid_pos d g').le
+            (hxMid d g')) (Finset.mem_univ g)
+      have h2 : 0 ≤ ∑ e, ∑ g',
+          P.piLeaf d e g' * plan.xLeaf d e g' :=
+        Finset.sum_nonneg fun e _ =>
+          Finset.sum_nonneg fun g' _ =>
+            mul_nonneg (P.piLeaf_pos d e g').le
+              (hxLeaf d e g')
+      have h3 : 0 ≤ ∑ k, P.r1 d k * plan.c1 d k :=
+        Finset.sum_nonneg fun k _ =>
+          mul_nonneg (P.r1_nonneg d k) (hc1 d k)
+      linarith
+    have hres : seqMidSpend P plan d ≤ R d := by
+      have h := hmid d
+      unfold seqMidBudget seqMidResources at h
+      rw [ha1, hb] at h
+      exact h
+    have hpos := P.piMid_pos d g
+    rw [le_div_iff₀ hpos]
+    calc plan.xMid d g * P.piMid d g
+        = P.piMid d g * plan.xMid d g := by ring
+      _ ≤ R d := le_trans hterm hres
+      _ ≤ |R d| := le_abs_self _
+  have hleafbound : ∀ d e g,
+      plan.xLeaf d e g ≤ |R d| / P.piLeaf d e g := by
+    intro d e g
+    have hterm : P.piLeaf d e g * plan.xLeaf d e g
+        ≤ seqMidSpend P plan d := by
+      unfold seqMidSpend
+      have hinner : P.piLeaf d e g * plan.xLeaf d e g
+          ≤ ∑ g', P.piLeaf d e g' * plan.xLeaf d e g' :=
+        Finset.single_le_sum
+          (fun g' _ => mul_nonneg (P.piLeaf_pos d e g').le
+            (hxLeaf d e g')) (Finset.mem_univ g)
+      have houter : (∑ g', P.piLeaf d e g' * plan.xLeaf d e g')
+          ≤ ∑ e', ∑ g',
+              P.piLeaf d e' g' * plan.xLeaf d e' g' :=
+        Finset.single_le_sum
+          (fun e' _ => Finset.sum_nonneg fun g' _ =>
+            mul_nonneg (P.piLeaf_pos d e' g').le
+              (hxLeaf d e' g')) (Finset.mem_univ e)
+      have h2 : 0 ≤ ∑ g', P.piMid d g' * plan.xMid d g' :=
+        Finset.sum_nonneg fun g' _ =>
+          mul_nonneg (P.piMid_pos d g').le (hxMid d g')
+      have h3 : 0 ≤ ∑ k, P.r1 d k * plan.c1 d k :=
+        Finset.sum_nonneg fun k _ =>
+          mul_nonneg (P.r1_nonneg d k) (hc1 d k)
+      linarith
+    have hres : seqMidSpend P plan d ≤ R d := by
+      have h := hmid d
+      unfold seqMidBudget seqMidResources at h
+      rw [ha1, hb] at h
+      exact h
+    have hpos := P.piLeaf_pos d e g
+    rw [le_div_iff₀ hpos]
+    calc plan.xLeaf d e g * P.piLeaf d e g
+        = P.piLeaf d e g * plan.xLeaf d e g := by ring
+      _ ≤ R d := le_trans hterm hres
+      _ ≤ |R d| := le_abs_self _
+  have hcompnn : ∀ d g, 0 ≤ |R d| / P.piMid d g
+      + ∑ k, |rootLeg.a0 k * dm k d g| := by
+    intro d g
+    refine add_nonneg (div_nonneg (abs_nonneg _)
+      (P.piMid_pos d g).le) ?_
+    exact Finset.sum_nonneg fun k _ => abs_nonneg _
+  have hleafcompnn : ∀ d e g, 0 ≤ |R d| / P.piLeaf d e g
+      + ∑ k, |dl k d e g| := by
+    intro d e g
+    refine add_nonneg (div_nonneg (abs_nonneg _)
+      (P.piLeaf_pos d e g).le) ?_
+    exact Finset.sum_nonneg fun k _ => abs_nonneg _
+  have hrootle : ∀ g, |rootLeg.xRoot g| ≤ B := by
+    intro g
+    have h1 : |rootLeg.xRoot g|
+        ≤ ∑ g', |rootLeg.xRoot g'| :=
+      Finset.single_le_sum (fun g' _ => abs_nonneg _)
+        (Finset.mem_univ g)
+    have h2 : 0 ≤ ∑ d, ∑ g', |R d| / P.piMid d g'
+        + ∑ k, |rootLeg.a0 k * dm k d g'| :=
+      Finset.sum_nonneg fun d _ =>
+        Finset.sum_nonneg fun g' _ => hcompnn d g'
+    have h3 : 0 ≤ ∑ d, ∑ e, ∑ g', |R d| / P.piLeaf d e g'
+        + ∑ k, |dl k d e g'| :=
+      Finset.sum_nonneg fun d _ =>
+        Finset.sum_nonneg fun e _ =>
+          Finset.sum_nonneg fun g' _ => hleafcompnn d e g'
+    rw [hB]; linarith
+  have hmidle : ∀ d g, |R d| / P.piMid d g
+      + ∑ k, |rootLeg.a0 k * dm k d g| ≤ B := by
+    intro d g
+    have h1 : |R d| / P.piMid d g
+          + ∑ k, |rootLeg.a0 k * dm k d g|
+        ≤ ∑ g', |R d| / P.piMid d g'
+            + ∑ k, |rootLeg.a0 k * dm k d g'| :=
+      Finset.single_le_sum (fun g' _ => hcompnn d g')
+        (Finset.mem_univ g)
+    have h2 : (∑ g', |R d| / P.piMid d g'
+          + ∑ k, |rootLeg.a0 k * dm k d g'|)
+        ≤ ∑ d', ∑ g', |R d'| / P.piMid d' g'
+            + ∑ k, |rootLeg.a0 k * dm k d' g'| :=
+      Finset.single_le_sum
+        (fun d' _ => Finset.sum_nonneg fun g' _ =>
+          hcompnn d' g') (Finset.mem_univ d)
+    have h3 : 0 ≤ ∑ g', |rootLeg.xRoot g'| :=
+      Finset.sum_nonneg fun g' _ => abs_nonneg _
+    have h4 : 0 ≤ ∑ d', ∑ e, ∑ g',
+        |R d'| / P.piLeaf d' e g' + ∑ k, |dl k d' e g'| :=
+      Finset.sum_nonneg fun d' _ =>
+        Finset.sum_nonneg fun e _ =>
+          Finset.sum_nonneg fun g' _ => hleafcompnn d' e g'
+    rw [hB]; linarith
+  have hleafle : ∀ d e g, |R d| / P.piLeaf d e g
+      + ∑ k, |dl k d e g| ≤ B := by
+    intro d e g
+    have h1 : |R d| / P.piLeaf d e g + ∑ k, |dl k d e g|
+        ≤ ∑ g', |R d| / P.piLeaf d e g'
+            + ∑ k, |dl k d e g'| :=
+      Finset.single_le_sum (fun g' _ => hleafcompnn d e g')
+        (Finset.mem_univ g)
+    have h2 : (∑ g', |R d| / P.piLeaf d e g'
+          + ∑ k, |dl k d e g'|)
+        ≤ ∑ e', ∑ g', |R d| / P.piLeaf d e' g'
+            + ∑ k, |dl k d e' g'| :=
+      Finset.single_le_sum
+        (fun e' _ => Finset.sum_nonneg fun g' _ =>
+          hleafcompnn d e' g') (Finset.mem_univ e)
+    have h3 : (∑ e', ∑ g', |R d| / P.piLeaf d e' g'
+          + ∑ k, |dl k d e' g'|)
+        ≤ ∑ d', ∑ e', ∑ g', |R d'| / P.piLeaf d' e' g'
+            + ∑ k, |dl k d' e' g'| :=
+      Finset.single_le_sum
+        (fun d' _ => Finset.sum_nonneg fun e' _ =>
+          Finset.sum_nonneg fun g' _ => hleafcompnn d' e' g')
+        (Finset.mem_univ d)
+    have h4 : 0 ≤ ∑ g', |rootLeg.xRoot g'| :=
+      Finset.sum_nonneg fun g' _ => abs_nonneg _
+    have h5 : 0 ≤ ∑ d', ∑ g', |R d'| / P.piMid d' g'
+        + ∑ k, |rootLeg.a0 k * dm k d' g'| :=
+      Finset.sum_nonneg fun d' _ =>
+        Finset.sum_nonneg fun g' _ => hcompnn d' g'
+    rw [hB]; linarith
+  constructor
+  · have habs : |planLeafWithDividends dm dl
+        (seqBundle plan) n g| ≤ B := by
+      cases n with
+      | inl u =>
+          show |plan.xRoot g| ≤ B
+          rw [hx]; exact hrootle g
+      | inr n =>
+          cases n with
+          | inl d =>
+              show |plan.xMid d g
+                + ∑ k, plan.a0 k * dm k d g| ≤ B
+              calc |plan.xMid d g
+                    + ∑ k, plan.a0 k * dm k d g|
+                  ≤ |plan.xMid d g|
+                    + ∑ k, |rootLeg.a0 k * dm k d g| := by
+                    refine le_trans (abs_add _ _) ?_
+                    refine add_le_add_left ?_ _
+                    rw [ha0]
+                    exact Finset.abs_sum_le_sum_abs _ _
+                _ ≤ |R d| / P.piMid d g
+                    + ∑ k, |rootLeg.a0 k * dm k d g| := by
+                    refine add_le_add_right ?_ _
+                    rw [abs_of_nonneg (hxMid d g)]
+                    exact hmidbound d g
+                _ ≤ B := hmidle d g
+          | inr de =>
+              obtain ⟨d, e⟩ := de
+              show |plan.xLeaf d e g
+                + ∑ k, plan.c1 d k * dl k d e g| ≤ B
+              calc |plan.xLeaf d e g
+                    + ∑ k, plan.c1 d k * dl k d e g|
+                  ≤ |plan.xLeaf d e g|
+                    + ∑ k, |dl k d e g| := by
+                    refine le_trans (abs_add _ _) ?_
+                    refine add_le_add_left ?_ _
+                    refine le_trans
+                      (Finset.abs_sum_le_sum_abs _ _) ?_
+                    refine Finset.sum_le_sum fun k _ => ?_
+                    rw [abs_mul, abs_of_nonneg (hc1 d k)]
+                    calc plan.c1 d k * |dl k d e g|
+                        ≤ 1 * |dl k d e g| :=
+                          mul_le_mul_of_nonneg_right
+                            (hc1cap d k) (abs_nonneg _)
+                      _ = |dl k d e g| := one_mul _
+                _ ≤ |R d| / P.piLeaf d e g
+                    + ∑ k, |dl k d e g| := by
+                    refine add_le_add_right ?_ _
+                    rw [abs_of_nonneg (hxLeaf d e g)]
+                    exact hleafbound d e g
+                _ ≤ B := hleafle d e g
+    exact neg_le_of_abs_le habs
+  · have habs : |planLeafWithDividends dm dl
+        (seqBundle plan) n g| ≤ B := by
+      cases n with
+      | inl u =>
+          show |plan.xRoot g| ≤ B
+          rw [hx]; exact hrootle g
+      | inr n =>
+          cases n with
+          | inl d =>
+              show |plan.xMid d g
+                + ∑ k, plan.a0 k * dm k d g| ≤ B
+              calc |plan.xMid d g
+                    + ∑ k, plan.a0 k * dm k d g|
+                  ≤ |plan.xMid d g|
+                    + ∑ k, |rootLeg.a0 k * dm k d g| := by
+                    refine le_trans (abs_add _ _) ?_
+                    refine add_le_add_left ?_ _
+                    rw [ha0]
+                    exact Finset.abs_sum_le_sum_abs _ _
+                _ ≤ |R d| / P.piMid d g
+                    + ∑ k, |rootLeg.a0 k * dm k d g| := by
+                    refine add_le_add_right ?_ _
+                    rw [abs_of_nonneg (hxMid d g)]
+                    exact hmidbound d g
+                _ ≤ B := hmidle d g
+          | inr de =>
+              obtain ⟨d, e⟩ := de
+              show |plan.xLeaf d e g
+                + ∑ k, plan.c1 d k * dl k d e g| ≤ B
+              calc |plan.xLeaf d e g
+                    + ∑ k, plan.c1 d k * dl k d e g|
+                  ≤ |plan.xLeaf d e g|
+                    + ∑ k, |dl k d e g| := by
+                    refine le_trans (abs_add _ _) ?_
+                    refine add_le_add_left ?_ _
+                    refine le_trans
+                      (Finset.abs_sum_le_sum_abs _ _) ?_
+                    refine Finset.sum_le_sum fun k _ => ?_
+                    rw [abs_mul, abs_of_nonneg (hc1 d k)]
+                    calc plan.c1 d k * |dl k d e g|
+                        ≤ 1 * |dl k d e g| :=
+                          mul_le_mul_of_nonneg_right
+                            (hc1cap d k) (abs_nonneg _)
+                      _ = |dl k d e g| := one_mul _
+                _ ≤ |R d| / P.piLeaf d e g
+                    + ∑ k, |dl k d e g| := by
+                    refine add_le_add_right ?_ _
+                    rw [abs_of_nonneg (hxLeaf d e g)]
+                    exact hleafbound d e g
+                _ ≤ B := hleafle d e g
+    exact le_of_abs_le habs
+
+/-- Two stage recursion identity at given prices, under
+bounded root utilities and a nonempty capped feasible
+set: root value is the supremum over feasible root legs
+of the joint continuation value. No continuity of the
+continuation value is used. -/
+theorem hhRootValue_eq_contSup
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I)
+    (hbdd : BddAbove (hhUtility J dm dl i
+      '' {plan | hhCappedFeasible J P z i plan}))
+    (hne : ∃ plan, hhCappedFeasible J P z i plan) :
+    hhRootValue J P z dm dl i
+      = sSup (hhContValue J P z dm dl i
+          '' {rootLeg | hhRootLegFeasible J P z i rootLeg}) := by
+  have hcontle : ∀ rootLeg,
+      hhRootLegFeasible J P z i rootLeg ->
+      hhContValue J P z dm dl i rootLeg
+        ≤ hhRootValue J P z dm dl i := by
+    intro rootLeg hroot
+    obtain ⟨plan0, hplan0⟩ :=
+      hhContFeasible_nonempty J P z i hroot
+    refine csSup_le ⟨hhUtility J dm dl i plan0, plan0,
+      hplan0, rfl⟩ ?_
+    rintro _ ⟨plan, hcont, rfl⟩
+    exact le_csSup hbdd
+      ⟨plan, hhCappedFeasible_of_cont J P z i hroot hcont,
+        rfl⟩
+  apply le_antisymm
+  · obtain ⟨plan0, hplan0⟩ := hne
+    refine csSup_le ⟨hhUtility J dm dl i plan0, plan0,
+      hplan0, rfl⟩ ?_
+    rintro _ ⟨plan, hcap, rfl⟩
+    have hroot : hhRootLegFeasible J P z i plan := by
+      refine ⟨hcap.1.1, hcap.1.2.2.2.1, hcap.1.2.2.2.2.1,
+        hcap.2.1, hcap.2.2.1, hcap.1.2.2.2.2.2.1, ?_⟩
+      intro d
+      have hsolv := seqFeasible_solvent J P z i plan hcap.1 d
+      linarith
+    refine le_trans ?_ (le_csSup ⟨hhRootValue J P z dm dl i,
+      ?_⟩ ⟨plan, hroot, rfl⟩)
+    · exact le_csSup (hhContValue_bddAbove J P z dm dl i plan)
+        ⟨plan, ⟨hcap.1.2.1, hcap.1.2.2.1,
+          hcap.1.2.2.2.2.2.1, hcap.2.2.2, hcap.1.2.2.2.2.2.2,
+          rfl, rfl, rfl, rfl⟩, rfl⟩
+    · rintro _ ⟨rootLeg, hrootLeg, rfl⟩
+      exact hcontle rootLeg hrootLeg
+  · obtain ⟨plan0, hplan0⟩ := hne
+    have hroot0 : hhRootLegFeasible J P z i plan0 := by
+      refine ⟨hplan0.1.1, hplan0.1.2.2.2.1,
+        hplan0.1.2.2.2.2.1, hplan0.2.1, hplan0.2.2.1,
+        hplan0.1.2.2.2.2.2.1, ?_⟩
+      intro d
+      have hsolv :=
+        seqFeasible_solvent J P z i plan0 hplan0.1 d
+      linarith
+    refine csSup_le ⟨hhContValue J P z dm dl i plan0, plan0,
+      hroot0, rfl⟩ ?_
+    rintro _ ⟨rootLeg, hrootLeg, rfl⟩
+    exact hcontle rootLeg hrootLeg
+
+/-- Equilibrium plans are supply capped by exact clearing
+and nonnegativity of every other household. -/
+theorem seqEquilibrium_hhCapped
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) (i : I) :
+    hhCappedFeasible J P z i (plans i) := by
+  have hfeas := (heq.2.1 i).1
+  have hcap : ∀ (f : I -> ℝ), (∀ j, 0 ≤ f j) ->
+      (∑ j, f j) = 1 -> f i ≤ 1 := by
+    intro f hf hsum
+    have h := Finset.single_le_sum (fun j _ => hf j)
+      (Finset.mem_univ i)
+    rw [hsum] at h
+    exact h
+  refine ⟨hfeas, fun k => ?_, fun d k => ?_, fun d k => ?_⟩
+  · exact hcap (fun j => (plans j).a0 k)
+      (fun j => ((heq.2.1 j).1).2.2.2.1 k)
+      (heq.2.2.2.2.2.2.1 k)
+  · exact hcap (fun j => (plans j).a1 d k)
+      (fun j => ((heq.2.1 j).1).2.2.2.2.1 d k)
+      (heq.2.2.2.2.2.2.2.1 d k)
+  · exact hcap (fun j => (plans j).c1 d k)
+      (fun j => ((heq.2.1 j).1).2.2.2.2.2.1 d k)
+      (heq.2.2.2.2.2.2.2.2.1 d k)
+
+/-- Equilibrium utility equals household root value at
+sector output dividends: capped optimality is inherited
+from uncapped equilibrium optimality. -/
+theorem seqEquilibrium_hhRootValue_eq
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) (i : I) :
+    hhUtility J (sectorOutMid z) (sectorOutLeaf z) i
+        (plans i)
+      = hhRootValue J P z (sectorOutMid z)
+          (sectorOutLeaf z) i := by
+  apply le_antisymm
+  · exact le_csSup ⟨hhUtility J (sectorOutMid z)
+        (sectorOutLeaf z) i (plans i), by
+        rintro _ ⟨plan, hcap, rfl⟩
+        exact heq.2.2.1 i plan hcap.1⟩
+      ⟨plans i, seqEquilibrium_hhCapped J P z plans heq i,
+        rfl⟩
+  · refine csSup_le ⟨hhUtility J (sectorOutMid z)
+        (sectorOutLeaf z) i (plans i), plans i,
+        seqEquilibrium_hhCapped J P z plans heq i, rfl⟩ ?_
+    rintro _ ⟨plan, hcap, rfl⟩
+    exact heq.2.2.1 i plan hcap.1
+
+/-- Equilibrium utility equals continuation value at its
+own root leg. -/
+theorem seqEquilibrium_hhContValue_eq
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) (i : I) :
+    hhUtility J (sectorOutMid z) (sectorOutLeaf z) i
+        (plans i)
+      = hhContValue J P z (sectorOutMid z)
+          (sectorOutLeaf z) i (plans i) := by
+  have hfeas := (heq.2.1 i).1
+  have hcap := seqEquilibrium_hhCapped J P z plans heq i
+  have hself : hhContFeasible J P z i (plans i) (plans i) :=
+    ⟨hfeas.2.1, hfeas.2.2.1, hfeas.2.2.2.2.2.1,
+      hcap.2.2.2, hfeas.2.2.2.2.2.2.2, rfl, rfl, rfl, rfl⟩
+  apply le_antisymm
+  · exact le_csSup (hhContValue_bddAbove J P z
+        (sectorOutMid z) (sectorOutLeaf z) i (plans i))
+      ⟨plans i, hself, rfl⟩
+  · refine csSup_le ⟨hhUtility J (sectorOutMid z)
+        (sectorOutLeaf z) i (plans i), plans i, hself,
+        rfl⟩ ?_
+    rintro _ ⟨plan, hcont, rfl⟩
+    have hroot : hhRootLegFeasible J P z i (plans i) := by
+      refine ⟨hfeas.1, hfeas.2.2.2.1, hfeas.2.2.2.2.1,
+        hcap.2.1, hcap.2.2.1, hfeas.2.2.2.2.2.2.1, ?_⟩
+      intro d
+      have hsolv := seqFeasible_solvent J P z i (plans i)
+        hfeas d
+      linarith
+    exact heq.2.2.1 i plan
+      (hhCappedFeasible_of_cont J P z i hroot hcont).1
+
+/-- No feasible root leg gives a higher continuation
+value than the equilibrium root leg. -/
+theorem seqEquilibrium_hhContValue_le
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) (i : I)
+    (rootLeg : SeqPlan D L G K)
+    (hroot : hhRootLegFeasible J P z i rootLeg) :
+    hhContValue J P z (sectorOutMid z) (sectorOutLeaf z)
+        i rootLeg
+      ≤ hhContValue J P z (sectorOutMid z)
+          (sectorOutLeaf z) i (plans i) := by
+  rw [← seqEquilibrium_hhContValue_eq J P z plans heq i]
+  obtain ⟨plan0, hplan0⟩ :=
+    hhContFeasible_nonempty J P z i hroot
+  refine csSup_le ⟨hhUtility J (sectorOutMid z)
+      (sectorOutLeaf z) i plan0, plan0, hplan0, rfl⟩ ?_
+  rintro _ ⟨plan, hcont, rfl⟩
+  exact heq.2.2.1 i plan
+    (hhCappedFeasible_of_cont J P z i hroot hcont).1
+
+/-- Equilibrium utility equals node value in context at
+every intermediate node, composing node reoptimisation
+by name. -/
+theorem seqEquilibrium_hhNodeValue_eq
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) (i : I) (d : D) :
+    hhUtility J (sectorOutMid z) (sectorOutLeaf z) i
+        (plans i)
+      = hhNodeValue J P z (sectorOutMid z)
+          (sectorOutLeaf z) i (plans i) d := by
+  classical
+  have hfeas := (heq.2.1 i).1
+  have hcap := seqEquilibrium_hhCapped J P z plans heq i
+  have hself : ∃ xMid xLeaf c1,
+      (∀ g, 0 ≤ xMid g) ∧ (∀ e g, 0 ≤ xLeaf e g)
+      ∧ (∀ k, 0 ≤ c1 k) ∧ (∀ k, c1 k ≤ 1)
+      ∧ seqMidBudget J P z i
+          (seqPlanAtNode (plans i) d xMid xLeaf c1) d
+      ∧ plans i = seqPlanAtNode (plans i) d xMid xLeaf c1 := by
+    refine ⟨(plans i).xMid d, (plans i).xLeaf d,
+      (plans i).c1 d, hfeas.2.1 d, hfeas.2.2.1 d,
+      hfeas.2.2.2.2.2.1 d, hcap.2.2.2 d, ?_, ?_⟩
+    · have h := hfeas.2.2.2.2.2.2.2 d
+      unfold seqMidBudget seqMidSpend seqMidResources at h ⊢
+      simpa [seqPlanAtNode] using h
+    · ext <;> simp [seqPlanAtNode]
+  apply le_antisymm
+  · refine le_csSup ⟨hhUtility J (sectorOutMid z)
+        (sectorOutLeaf z) i (plans i), ?_⟩
+      ⟨plans i, hself, rfl⟩
+    rintro _ ⟨plan, ⟨xMid, xLeaf, c1, hxMid, hxLeaf, hc1,
+      _hc1cap, hbudget, rfl⟩, rfl⟩
+    exact seqEquilibrium_node_reoptimisation J P z plans heq
+      i d xMid xLeaf c1 hxMid hxLeaf hc1 hbudget
+  · refine csSup_le ⟨hhUtility J (sectorOutMid z)
+        (sectorOutLeaf z) i (plans i), plans i, hself,
+        rfl⟩ ?_
+    rintro _ ⟨plan, ⟨xMid, xLeaf, c1, hxMid, hxLeaf, hc1,
+      _hc1cap, hbudget, rfl⟩, rfl⟩
+    exact seqEquilibrium_node_reoptimisation J P z plans heq
+      i d xMid xLeaf c1 hxMid hxLeaf hc1 hbudget
+
+/-- Continuation value is strictly increasing in the bond
+position at any node at equilibrium: extra node resources
+buy extra intermediate goods, utility strictly rises by
+strict monotonicity, and continuation utilities are
+bounded above by the supply cap argument. -/
+theorem seqEquilibrium_hhContValue_strict_b
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) (i : I) (d : D)
+    {δ : ℝ} (hδ : 0 < δ) :
+    hhContValue J P z (sectorOutMid z) (sectorOutLeaf z)
+        i (plans i)
+      < hhContValue J P z (sectorOutMid z)
+          (sectorOutLeaf z) i
+          { plans i with
+            b := Function.update (plans i).b d
+              ((plans i).b d + δ) } := by
+  classical
+  obtain ⟨g0⟩ := ‹Nonempty G›
+  have hfeas := (heq.2.1 i).1
+  have hcap := seqEquilibrium_hhCapped J P z plans heq i
+  set bumped : SeqPlan D L G K :=
+    { plans i with
+      xMid := Function.update (plans i).xMid d
+        (Function.update ((plans i).xMid d) g0
+          ((plans i).xMid d g0 + δ / P.piMid d g0))
+      b := Function.update (plans i).b d
+        ((plans i).b d + δ) } with hbumped
+  have hcont : hhContFeasible J P z i
+      { plans i with
+        b := Function.update (plans i).b d
+          ((plans i).b d + δ) } bumped := by
+    refine ⟨?_, hfeas.2.2.1, hfeas.2.2.2.2.2.1,
+      hcap.2.2.2, ?_, rfl, rfl, rfl, rfl⟩
+    · intro d' g
+      by_cases hd : d' = d
+      · subst hd
+        by_cases hg : g = g0
+        · subst hg
+          simp only [hbumped, Function.update_self]
+          have hpos : 0 < δ / P.piMid d g0 :=
+            div_pos hδ (P.piMid_pos d g0)
+          linarith [hfeas.2.1 d g0]
+        · simp only [hbumped, Function.update_self,
+            Function.update_of_ne hg]
+          exact hfeas.2.1 d g
+      · simp only [hbumped, Function.update_of_ne hd]
+        exact hfeas.2.1 d' g
+    · intro d'
+      have hold := hfeas.2.2.2.2.2.2.2 d'
+      unfold seqMidBudget seqMidSpend seqMidResources at hold ⊢
+      by_cases hd : d' = d
+      · subst hd
+        have hsum : (∑ g, P.piMid d g * bumped.xMid d g)
+            = (∑ g, P.piMid d g * (plans i).xMid d g) + δ := by
+          rw [Finset.sum_eq_add_sum_diff_singleton
+            (Finset.mem_univ g0)
+            (fun g => P.piMid d g * bumped.xMid d g),
+            Finset.sum_eq_add_sum_diff_singleton
+            (Finset.mem_univ g0)
+            (fun g => P.piMid d g * (plans i).xMid d g)]
+          have hdiff : (∑ g ∈ Finset.univ \ {g0},
+                P.piMid d g * bumped.xMid d g)
+              = ∑ g ∈ Finset.univ \ {g0},
+                P.piMid d g * (plans i).xMid d g := by
+            refine Finset.sum_congr rfl fun g hg => ?_
+            have hg0 : g ≠ g0 := by
+              simpa using (Finset.mem_sdiff.mp hg).2
+            simp [hbumped, Function.update_of_ne hg0]
+          rw [hdiff]
+          simp only [hbumped, Function.update_self]
+          field_simp
+          ring
+        simp only [hbumped, Function.update_self] at hsum ⊢
+        linarith
+      · have hx : bumped.xMid d' = (plans i).xMid d' := by
+          simp [hbumped, Function.update_of_ne hd]
+        have hb' : bumped.b d' = (plans i).b d' := by
+          simp [hbumped, Function.update_of_ne hd]
+        simp only [hbumped] at hold ⊢
+        rw [hx, hb']
+        exact hold
+  have hutil : hhUtility J (sectorOutMid z)
+        (sectorOutLeaf z) i (plans i)
+      < hhUtility J (sectorOutMid z) (sectorOutLeaf z)
+          i bumped := by
+    unfold hhUtility
+    refine J.E.U_mono i _ _ ?_ ?_
+    · intro n g
+      cases n with
+      | inl u => exact le_refl _
+      | inr n =>
+          cases n with
+          | inl d' =>
+              by_cases hd : d' = d
+              · subst hd
+                by_cases hg : g = g0
+                · subst hg
+                  show (plans i).xMid d g0
+                      + ∑ k, (plans i).a0 k
+                          * sectorOutMid z k d g0
+                    ≤ bumped.xMid d g0
+                      + ∑ k, bumped.a0 k
+                          * sectorOutMid z k d g0
+                  simp only [hbumped, Function.update_self]
+                  have hpos : 0 < δ / P.piMid d g0 :=
+                    div_pos hδ (P.piMid_pos d g0)
+                  linarith
+                · show (plans i).xMid d g
+                      + ∑ k, (plans i).a0 k
+                          * sectorOutMid z k d g
+                    ≤ bumped.xMid d g
+                      + ∑ k, bumped.a0 k
+                          * sectorOutMid z k d g
+                  simp [hbumped, Function.update_of_ne hg]
+              · show (plans i).xMid d' g
+                    + ∑ k, (plans i).a0 k
+                        * sectorOutMid z k d' g
+                  ≤ bumped.xMid d' g
+                    + ∑ k, bumped.a0 k
+                        * sectorOutMid z k d' g
+                simp [hbumped, Function.update_of_ne hd]
+          | inr de => exact le_refl _
+    · refine ⟨Sum.inr (Sum.inl d), g0, ?_⟩
+      show (plans i).xMid d g0
+          + ∑ k, (plans i).a0 k * sectorOutMid z k d g0
+        < bumped.xMid d g0
+          + ∑ k, bumped.a0 k * sectorOutMid z k d g0
+      simp only [hbumped, Function.update_self]
+      have hpos : 0 < δ / P.piMid d g0 :=
+        div_pos hδ (P.piMid_pos d g0)
+      linarith
+  rw [← seqEquilibrium_hhContValue_eq J P z plans heq i]
+  exact lt_of_lt_of_le hutil
+    (le_csSup (hhContValue_bddAbove J P z (sectorOutMid z)
+      (sectorOutLeaf z) i _)
+      ⟨bumped, hcont, rfl⟩)
+
+/-- R21 headline, composing the R20 schedule equilibrium
+join by name and retaining every conjunction, plus
+household root, continuation and node value identification
+at the returned prices, root leg optimality of the
+continuation value, and strict increase in each bond
+position. -/
+theorem jointLeaf_household_value_recursion_exists
+    {I : Type uI} {D L : Type uDL} {G : Type uG}
+    {K : Type uK}
+    [Fintype I] [Fintype K] [Fintype D] [Fintype L]
+    [Fintype G] [Nonempty I] [Nonempty D] [Nonempty L]
+    [Nonempty G] [DecidableEq D] [DecidableEq G]
+    [DecidableEq K] [DecidableEq L]
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J) :
+    ∃ (P : SeqPrices D L G K)
+      (z : K -> TreeTuple D L G)
+      (plans : I -> SeqPlan D L G K),
+      seqEquilibrium J P z plans
+      ∧ sectorCashBudgets J P z plans
+      ∧ (∀ k d, sectorNodeOptimal J.S P k d ((z k).1 d)
+            (sectorContOf (z k) d))
+      ∧ (∀ k, (∀ g, (z k).2.2.1 g
+              = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+                  (fun _ => (z k).1) k g)
+            ∧ ∀ d g, (z k).2.2.2.1 d g
+                = reqMid J.S.Δ (fun _ => (z k).1)
+                    (fun _ => (z k).2.1) k d g)
+      ∧ ((∀ k, P.q0 k
+              = seqDivValueRoot P (sectorOutMid z) k)
+            ∧ (∀ d k, P.r1 d k
+                = seqDivValueMid P (sectorOutLeaf z) d k)
+            ∧ (∑ d, P.rho d) ≤ 1
+            -> ∃ firmPlans : I -> SeqPlan D L G K,
+                firmEquilibrium J P z
+                    (firmFullPayoutPolicy P z) firmPlans
+                  ∧ ∀ i, firmConsumption (firmPlans i)
+                      = planLeafWithDividends
+                          (sectorOutMid z) (sectorOutLeaf z)
+                          (seqBundle (plans i))))
+      ∧ (∀ k, seqSectorProfit P (z k)
+            = sectorRootValue J.S P k (z k).1 (z k).2.2.1
+          ∧ (∀ d, sectorNodeValue P d
+                (sectorContOf (z k) d)
+              = sectorValueMid J.S P k d ((z k).1 d))
+          ∧ (∀ (s : D -> G -> ℝ) (invRoot : G -> ℝ),
+              sectorRootFeasible J.S k s invRoot ->
+              sectorRootValue J.S P k s invRoot
+                ≤ sectorRootValue J.S P k (z k).1
+                    (z k).2.2.1)
+          ∧ seqSectorProfit P (z k)
+              = sectorValueRoot J.S P k
+          ∧ firmEquityValueAt P k
+              (firmFullPayoutPolicy P z)
+              = sectorValueRoot J.S P k)
+      ∧ (∀ k, sectorValueRegularity J.S P k)
+      ∧ (∀ k, sectorScheduleDepth2Join J.S P k
+          ∧ seqSectorProfit P (z k)
+              = sectorScheduleValue J.S k 2
+                  (sectorScheduleRootPrices P)
+                  (J.S.stockRoot k)
+          ∧ ∀ d, sectorNodeValue P d
+                (sectorContOf (z k) d)
+              = sectorScheduleValue J.S k 1
+                  (sectorScheduleMidPrices P d) ((z k).1 d))
+      ∧ ∀ i, hhCappedFeasible J P z i (plans i)
+          ∧ hhUtility J (sectorOutMid z) (sectorOutLeaf z)
+              i (plans i)
+            = hhRootValue J P z (sectorOutMid z)
+                (sectorOutLeaf z) i
+          ∧ hhUtility J (sectorOutMid z) (sectorOutLeaf z)
+              i (plans i)
+            = hhContValue J P z (sectorOutMid z)
+                (sectorOutLeaf z) i (plans i)
+          ∧ (∀ d, hhUtility J (sectorOutMid z)
+                (sectorOutLeaf z) i (plans i)
+              = hhNodeValue J P z (sectorOutMid z)
+                  (sectorOutLeaf z) i (plans i) d)
+          ∧ (∀ rootLeg : SeqPlan D L G K,
+              hhRootLegFeasible J P z i rootLeg ->
+              hhContValue J P z (sectorOutMid z)
+                  (sectorOutLeaf z) i rootLeg
+                ≤ hhContValue J P z (sectorOutMid z)
+                    (sectorOutLeaf z) i (plans i))
+          ∧ ∀ (d : D) (δ : ℝ), 0 < δ ->
+              hhContValue J P z (sectorOutMid z)
+                  (sectorOutLeaf z) i (plans i)
+                < hhContValue J P z (sectorOutMid z)
+                    (sectorOutLeaf z) i
+                    { plans i with
+                      b := Function.update (plans i).b d
+                        ((plans i).b d + δ) } := by
+  obtain ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
+    hrec, hreg, hjoin⟩ :=
+    jointLeaf_schedule_equilibrium_join_exists J hM
+  refine ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
+    hrec, hreg, hjoin, fun i => ?_⟩
+  exact ⟨seqEquilibrium_hhCapped J P z plans heq i,
+    seqEquilibrium_hhRootValue_eq J P z plans heq i,
+    seqEquilibrium_hhContValue_eq J P z plans heq i,
+    fun d => seqEquilibrium_hhNodeValue_eq J P z plans heq
+      i d,
+    fun rootLeg hroot =>
+      seqEquilibrium_hhContValue_le J P z plans heq i
+        rootLeg hroot,
+    fun d δ hδ =>
+      seqEquilibrium_hhContValue_strict_b J P z plans heq
+        i d hδ⟩
+
+/-- R21 witness, applying the headline by name to
+`jointLeafWitnessEconomy` and retaining every conjunction,
+with box bound `10` and initial holdings one half. -/
+theorem jointLeaf_household_value_recursion_witness :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium jointLeafWitnessEconomy P z plans
+      ∧ (∀ i, hhCappedFeasible jointLeafWitnessEconomy P z
+            i (plans i)
+          ∧ hhUtility jointLeafWitnessEconomy
+              (sectorOutMid z) (sectorOutLeaf z) i (plans i)
+            = hhRootValue jointLeafWitnessEconomy P z
+                (sectorOutMid z) (sectorOutLeaf z) i
+          ∧ hhUtility jointLeafWitnessEconomy
+              (sectorOutMid z) (sectorOutLeaf z) i (plans i)
+            = hhContValue jointLeafWitnessEconomy P z
+                (sectorOutMid z) (sectorOutLeaf z) i (plans i)
+          ∧ ∀ (d : Bool) (δ : ℝ), 0 < δ ->
+              hhContValue jointLeafWitnessEconomy P z
+                  (sectorOutMid z) (sectorOutLeaf z) i
+                  (plans i)
+                < hhContValue jointLeafWitnessEconomy P z
+                    (sectorOutMid z) (sectorOutLeaf z) i
+                    { plans i with
+                      b := Function.update (plans i).b d
+                        ((plans i).b d + δ) })
+      ∧ jointLeafWitnessEconomy.M = 10
+      ∧ ∀ i k, leafWitnessEconomy.theta i k = 1 / 2 := by
+  obtain ⟨P, z, plans, heq, _hcash, _hnode, _hreq, _hcond,
+    _hrec, _hreg, _hjoin, hhh⟩ :=
+    jointLeaf_household_value_recursion_exists
+      jointLeafWitnessEconomy jointLeafWitness_boxLarge
+  exact ⟨P, z, plans, heq,
+    fun i => ⟨(hhh i).1, (hhh i).2.1, (hhh i).2.2.1,
+      (hhh i).2.2.2.2.2⟩, rfl, fun i k => rfl⟩
+
+/-- NEGATIVE, dropping exactly the supply cap on the root
+strip: at zero strip prices with unit intermediate
+dividends, root and node spending stay at zero while
+utility is unbounded above in the root strip holding, so
+no attainer exists and the uncapped supremum convention
+carries no value. The supply cap is load bearing. -/
+theorem household_value_cap_NEGATIVE :
+    ∀ B : ℝ, ∃ plan : SeqPlan Bool Bool Unit Unit,
+      (∀ g, 0 ≤ plan.xRoot g)
+      ∧ (∀ d g, 0 ≤ plan.xMid d g)
+      ∧ (∀ d e g, 0 ≤ plan.xLeaf d e g)
+      ∧ (∀ k, 0 ≤ plan.a0 k)
+      ∧ (∀ d k, 0 ≤ plan.a1 d k)
+      ∧ (∀ d k, 0 ≤ plan.c1 d k)
+      ∧ seqRootSpend sectorValueWitnessPrices plan = 0
+      ∧ (∀ d, seqMidSpend sectorValueWitnessPrices plan d
+          = 0)
+      ∧ B < hhUtility jointLeafWitnessEconomy
+          (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0 plan := by
+  intro B
+  refine ⟨{ xRoot := fun _ => 0
+            xMid := fun _ _ => 0
+            xLeaf := fun _ _ _ => 0
+            a0 := fun _ => max B 0 + 1
+            a1 := fun _ _ => 0
+            c1 := fun _ _ => 0
+            b := fun _ => 0 },
+    fun _ => le_refl 0, fun _ _ => le_refl 0,
+    fun _ _ _ => le_refl 0,
+    fun _ => by positivity, fun _ _ => le_refl 0,
+    fun _ _ => le_refl 0, ?_, ?_, ?_⟩
+  · simp [seqRootSpend, sectorValueWitnessPrices]
+  · intro d
+    simp [seqMidSpend, sectorValueWitnessPrices]
+  · have hutil : hhUtility jointLeafWitnessEconomy
+        (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+        { xRoot := fun _ => 0
+          xMid := fun _ _ => 0
+          xLeaf := fun _ _ _ => 0
+          a0 := fun _ => max B 0 + 1
+          a1 := fun _ _ => 0
+          c1 := fun _ _ => 0
+          b := fun _ => 0 }
+        = 4 * (max B 0 + 1) := by
+      simp [hhUtility, jointLeafWitnessEconomy,
+        leafWitnessEconomy, witnessEconomy,
+        planLeafWithDividends, seqBundle]
+      ring
+    rw [hutil]
+    have h1 : B ≤ max B 0 := le_max_left B 0
+    linarith
+
+/-! R21 closing limits. Proved in this round: supply
+capped household root, joint continuation and context
+node value functions; the two stage recursion identity at
+given prices under bounded root utilities; equilibrium
+identification of root, continuation and node values
+composing R20 and node reoptimisation by name; root leg
+optimality; strict increase of continuation value in each
+bond position; the headline and witness retaining every
+conjunction; and the supply cap NEGATIVE. PARTIAL and
+OPEN: no per node Bellman equation and no additive
+decomposition, because utility is nonseparable; no leaf
+value function; no separability, probabilities or
+discounting; supply capped deviations; prices given or
+existential, not formed; continuation value regularity in
+the state, boundary continuity, Euler equality,
+differentiability, deeper and infinite horizon recursion,
+issuance, default, leaf spot markets and terminal value
+remain open. Values credit no one and no quantity is
+paid twice. -/
+
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -32000,3 +33055,24 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.sector_schedule_join_maximality_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_schedule_equilibrium_join_witness
 #print axioms GeneralOwnershipTreeTrade.sectorScheduleDepth2Join_attained_euler
+#print axioms GeneralOwnershipTreeTrade.hhUtility
+#print axioms GeneralOwnershipTreeTrade.hhCappedFeasible
+#print axioms GeneralOwnershipTreeTrade.hhContFeasible
+#print axioms GeneralOwnershipTreeTrade.hhRootLegFeasible
+#print axioms GeneralOwnershipTreeTrade.hhRootValue
+#print axioms GeneralOwnershipTreeTrade.hhContValue
+#print axioms GeneralOwnershipTreeTrade.hhNodeValue
+#print axioms GeneralOwnershipTreeTrade.seqRootSpend_eq_of_rootLeg
+#print axioms GeneralOwnershipTreeTrade.hhCappedFeasible_of_cont
+#print axioms GeneralOwnershipTreeTrade.hhContFeasible_nonempty
+#print axioms GeneralOwnershipTreeTrade.hhContValue_bddAbove
+#print axioms GeneralOwnershipTreeTrade.hhRootValue_eq_contSup
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_hhCapped
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_hhRootValue_eq
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_hhContValue_eq
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_hhContValue_le
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_hhNodeValue_eq
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_hhContValue_strict_b
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_household_value_recursion_exists
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_household_value_recursion_witness
+#print axioms GeneralOwnershipTreeTrade.household_value_cap_NEGATIVE
