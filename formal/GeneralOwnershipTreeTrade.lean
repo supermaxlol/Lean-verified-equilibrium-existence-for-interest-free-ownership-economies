@@ -35365,11 +35365,16 @@ theorem hhStateValue_continuousOn_solventSet
           (hhPlanOfStateLeg (u n).1 (hhScaleLeg t leg0)))
         Filter.atTop
         (nhds (hhUtility J dm dl i
-          (hhPlanOfStateLeg s0.1 (hhScaleLeg t leg0)))) :=
-      ((hhUtility_stateLeg_continuous J dm dl i).tendsto
-        (s0.1, hhScaleLeg t leg0)).comp
-        (hstate.prodMk
-          (tendsto_const_nhds (x := hhScaleLeg t leg0)))
+          (hhPlanOfStateLeg s0.1 (hhScaleLeg t leg0)))) := by
+      have hpair : Filter.Tendsto
+          (fun n => ((u n).1, hhScaleLeg t leg0))
+          Filter.atTop (nhds (s0.1, hhScaleLeg t leg0)) :=
+        hstate.prodMk
+          (tendsto_const_nhds (x := hhScaleLeg t leg0))
+      have hcomp := ((hhUtility_stateLeg_continuous
+        J dm dl i).tendsto
+        (s0.1, hhScaleLeg t leg0)).comp hpair
+      simpa only [Function.comp_apply] using hcomp
     have hlower : ∀ᶠ n in Filter.atTop,
         hhStateValue J P z dm dl i s0.1 - ε
           < hhStateValue J P z dm dl i (u n).1 := by
@@ -35462,10 +35467,14 @@ theorem hhStateValue_continuousOn_solventSet
             (hhPlanOfStateLeg (u (m n)).1 (legn (m n))))
           Filter.atTop
           (nhds (hhUtility J dm dl i
-            (hhPlanOfStateLeg s0.1 legstar))) :=
-        ((hhUtility_stateLeg_continuous J dm dl i).tendsto
-          (s0.1, legstar)).comp
-          (hstate_m.prodMk hleg_m)
+            (hhPlanOfStateLeg s0.1 legstar))) := by
+        have hpair : Filter.Tendsto
+            (fun n => ((u (m n)).1, legn (m n)))
+            Filter.atTop (nhds (s0.1, legstar)) :=
+          hstate_m.prodMk hleg_m
+        have hcomp := ((hhUtility_stateLeg_continuous
+          J dm dl i).tendsto (s0.1, legstar)).comp hpair
+        simpa only [Function.comp_apply] using hcomp
       have hge : hhStateValue J P z dm dl i s0.1 + ε
           ≤ hhUtility J dm dl i
               (hhPlanOfStateLeg s0.1 legstar) := by
@@ -35819,7 +35828,10 @@ theorem household_value_boundary_NEGATIVE :
       have h := tendsto_one_div_add_atTop_nhds_zero_nat
         (𝕜 := ℝ)
       simpa [Nat.cast_add, Nat.cast_one] using h
-    have h2 := tendsto_const_nhds.sub h1
+    have h2 : Filter.Tendsto
+        (fun n : ℕ => (-3 : ℝ) - 1 / (n + 1 : ℝ))
+        Filter.atTop (nhds (-3 - 0)) :=
+      tendsto_const_nhds.sub h1
     simpa using h2
   have hseq_val : Filter.Tendsto
       (fun n : ℕ => hhStateValue jointLeafWitnessEconomy
