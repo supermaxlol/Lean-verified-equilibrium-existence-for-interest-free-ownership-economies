@@ -16393,7 +16393,7 @@ theorem strip0_partial_replication_le_price
               = if dg ∈ A
                   then -(ε * (midPricesLeaf p dg.1 dg.2
                     * dm k0 dg.1 dg.2)) else 0 from by
-            by_cases hdg : dg ∈ A <;> simp [hdg] <;> ring),
+            by_cases hdg : dg ∈ A <;> simp [hdg] ; ring),
           Finset.sum_ite_mem, Finset.univ_inter]
       have hsplit : (∑ d, ∑ g, midPricesLeaf p d g
             * (if (d, g) ∈ A then -(ε * dm k0 d g) else 0))
@@ -16698,10 +16698,10 @@ theorem strip1_partial_replication_le_price [DecidableEq L]
       rw [Finset.sum_congr rfl (fun d _ =>
         Finset.sum_congr rfl (fun e _ =>
           Finset.sum_congr rfl (fun g _ => hterm d e g)))]
-      rw [Finset.sum_eq_single d0]
-      · simp only [if_true]
-      · intro d _ hd
-        simp [hd]
+      rw [Finset.sum_eq_single d0
+        (fun d _ hd => by simp [hd])
+        (fun h => absurd (Finset.mem_univ d0) h)]
+      simp only [eq_self_iff_true, ite_true]
       have hprod : (∑ e, ∑ g, if (e, g) ∈ A
             then -(ε * ((leafPrices p) d0 e g
               * dl k0 d0 e g)) else 0)
