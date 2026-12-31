@@ -21,9 +21,15 @@ Here `A_j` is household ownership, `K` physical capital, and `V` incoming claims
 Canonical candidate: let `A_n = sum_j A_j(n)` and, when `A_n > 0`, define
 `s_j(n) = A_j(n) / A_n`.
 
-Under physical clearing `A_n = K_n), this recovers `xN`. Under claims clearing `A_n = V_n`, it recovers `xM`. It does not imply `K_n = V_n`. When both systems evaluate the same numerator against distinct bases, `xM_j = (K_n/V_n) xN_j`; the valuation wedge remains explicit.
+Under physical clearing, the aggregate of incoming household units equals physical capital, so the normalised register projects to `xN`.
 
-Proof obligations: define a shared ownership register; prove both clearing projections; prove denominator positivity at every node; retain price-adjusted coalition thresholds. A majority under one denominator need not remain a majority under another.
+The claims system requires more care. At a non-root node, the numerator is the same incoming household-unit allocation, whose aggregate is the previous node's claims issuance `v(parent)`; the denominator in `xM` is `vIn = q(parent, v(parent))`, the valuation reader applied to the claims amount. Thus, when the same underlying allocation is used,
+
+`xM_j = [v(parent) / q(parent, v(parent))] * s_j`.
+
+At the root, both incoming bases are the initial physical capital. The claims-based voting weight is therefore not automatically the normalised ownership share: it includes the valuation-reader factor. Only under an additional identity condition such as `q(parent, v(parent)) = v(parent)` do the two weights coincide. This is precisely the kind of representation map we want to formalise, not assume.
+
+Proof obligations: define a shared incoming-unit register; prove the physical clearing projection; prove the claims issuance projection separately; prove denominator positivity at every node; derive the exact valuation-reader factor; retain price-adjusted coalition thresholds. A majority under one weighting need not remain a majority under another.
 
 Status: exact candidate representation, not yet a Lean definition or theorem.
 
