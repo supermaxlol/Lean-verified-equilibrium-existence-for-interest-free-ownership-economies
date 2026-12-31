@@ -1,0 +1,14626 @@
+/-
+Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Shehzad Ahmed
+-/
+import GeneralOwnershipClaimTrade
+
+set_option linter.unusedSectionVars false
+
+/-!
+# Depth-two dated-commodity strip trade with definitional production dividends, sector best response, and joint same-price round
+
+Status: headline PROVED as stated, PARTIAL as general Module 1.
+The headline does not assert that holdings differ from initial
+holdings or that any trade occurs. It is vacuous as a trade
+statement when the sector set `K` is empty or a singleton with
+the single holding forced by clearing, and in general the
+equilibrium holdings may equal `theta`. The witness below is a
+specialisation in which the chosen root holdings do differ; that
+difference is a witness fact, not a headline conclusion.
+
+The tree has a root node, intermediate shock nodes `d`, and leaf
+nodes `(d, e)`. Households choose root consumption, intermediate
+consumption at every `d`, root holdings `alpha0 i k`, and
+contingent intermediate holdings `alpha1 i d k` jointly in one
+root budget. `alpha0` and `alpha1` are unlinked dividend strips
+chosen at the root: `alpha0` pays only the intermediate dividend
+and `alpha1 d` pays only the leaf dividend below `d`. There is no
+resale, no rebalancing trade after `d` is known, no link forcing
+`alpha1` to be bought out of `alpha0`, no separate
+intermediate-node budget, no borrowing constraint at `d`, and no
+Euler equation. Root claim prices `q0 k` and contingent
+intermediate claim prices `q1 d k` are existential Arrow prices
+for root-traded strips, derived by composing
+`ArrowDebreu.Economy.competitive_equilibrium` by name on the
+extended commodity space. They are not spot prices, are not
+asserted to equal `GeneralOwnershipSequential.claimValue`, and no
+resale receiver is claimed. Leaf goods are unpriced: leaf
+consumption is leaf endowment plus leaf dividends in kind, and
+the leaf endowment carries no budget charge. There is no
+terminal stock value and no root dividend.
+
+Dividends are definitional from a primitive stock path, not
+chosen production. Sector `k` has primitive stocks `stockRoot`,
+`stockMid d`, `stockLeaf d e`, an operator `Δ`, and a function
+`F`. The dividend at an intermediate node is defined as
+`divMid k d g = F k (stockMid k d) g`, and at a leaf as
+`divLeaf k d e g = F k (stockLeaf k d e) g`. `F` is unrestricted
+except nonnegativity on nonnegative stock and positivity
+somewhere at the primitive stocks; a constant `F` is allowed, so
+dividends need not respond to stock at all. No production input
+is deducted anywhere, so double counting is permitted: the same
+stock can pay a dividend at the intermediate node and again at
+the leaf with no input charged at either node. `Δ` is arbitrary
+with no hypotheses at all in `TreeEconomy`; depreciation is a
+label only, and `Δ` can create stock, since nothing bounds
+`Δ k s` by `s`. The required investment `reqRoot` and `reqMid`
+is the componentwise minimum formal leg sustaining the primitive
+stock path: one shared maximum over all branches below the node,
+so investment is sized for the worst branch and any excess stock
+on other branches is free disposal, not a chosen quantity.
+Initial owners pay this leg through reduced root and
+intermediate goods endowments in proportion to `theta`, under
+per-good per-household affordability hypotheses stronger than a
+value affordability condition. There is no sector agent and no
+sector budget in the headline: firms are `Empty` in `toArrow`,
+the investment receiver as an agent is NOWHERE, and sector
+profit is NOWHERE in the headline.
+
+Strong hypotheses, named. `theta_pos` says every household owns
+every sector initially. Dividend positivity somewhere at every
+sector and node is load-bearing for positive claim prices `q0`
+and `q1`. Affordability is per good and per household, stronger
+than value affordability. Root and intermediate endowments are
+positive for every household and good. Utility is continuous,
+concave and strictly monotone over the whole plan space. There
+are no probabilities on shocks: nodes are dated commodities, not
+states weighted by a measure.
+
+Closing claim of the headline, exactly: joint choice of
+consumption and both dividend strips in one root budget, exact
+clearing of root goods, intermediate goods and both strips,
+positive Arrow prices, budget exhaustion, and aggregate
+intermediate and leaf consumption naming the whole definitional
+dividend bundles. It is not sequential resale, not sector
+choice, and not a spot market at intermediate or leaf nodes.
+
+Sector choice round (R2), separate from the headline.
+`SectorTech` mirrors `GeneralOwnership.ProdEconomy` technology
+on the depth-two tree: `Δ` continuous, monotone, nonnegative,
+below stock and concave; set-valued output map `Φ` with
+nonnegative outputs, zero output feasible, zero stock allowing
+only zero output, convex closed graph through
+`GeneralOwnership.productionGraph`, output bound and investment
+cap. `treeFeasible` chooses intermediate and leaf stocks, root
+and intermediate investment, and intermediate and leaf outputs
+in `Φ k stock 0`. `sector_best_response` is PROVED as stated and
+PARTIAL as sector choice: at supplied node state prices with
+positive root and intermediate prices and nonnegative leaf
+prices, a capped feasible tuple maximises `sectorProfit`, profit
+is nonnegative, and investment equals the `reqRoot` and `reqMid`
+minima for the chosen stocks, reusing `reqRoot_le_of_feasible`,
+`stockMid_le_reqRoot`, `reqMid_le_of_feasible` and
+`stockLeaf_le_reqMid` by name. Prices are supplied, not derived
+from household equilibrium; there is no household equilibrium
+and no alpha trade in R2. Investment is stock-building only with
+no current production input, output is `Φ k stock 0`, the bound
+and cap are primitives, and no monotonicity of `Φ` in stock is
+assumed. The sector witness has nonzero required investment at
+both legs and profit `7` at unit prices. The cap NEGATIVE shows
+only that dropping the cap destroys compactness of the feasible
+set in the witness technology; it does not show a maximiser
+fails to exist.
+
+Joint same-price round (R3), PARTIAL.
+`joint_household_sector_same_prices` composes
+`TreeEconomy.tree_trade_equilibrium_exists` and
+`sector_best_response` by name. Households jointly choose
+consumption and both alpha strips optimally and clear root
+goods, intermediate goods and both strips at positive Arrow
+prices, and at the same endogenous root and intermediate
+prices every sector tuple is capped feasible, maximises
+`sectorProfit`, has nonnegative profit and invests exactly the
+required minima for its chosen stocks. Compatibility of the
+depreciation operator and root stock is a named hypothesis.
+Leaf prices are supplied nonnegative, not derived, because
+leaf goods are unpriced in the headline. Sector choice does
+not feed back into dividends, stocks or clearing, so this is
+not a firm equilibrium: chosen stocks and outputs need not
+equal the primitive stock path and definitional dividends.
+`sectorProfit_eq_dividend_value_add_gaps` splits profit into
+dividend value less household-paid required investment value,
+counted once, plus exact output-less-dividend and
+sector-investment-less-paid-investment gap terms. Only under
+the assumed stock and output match in the final conditional
+conjunct do the gaps vanish, sector investment equal the
+household-paid leg and profit equal dividend value less paid
+investment. The match is assumed there, not derived. A fixed
+point in which sector output is the dividend bundle while
+alpha holdings multiply it, a bilinear term, remains OPEN,
+as do a firm equilibrium with sector choice inside the
+household economy, endogenous leaf prices, resale and
+rebalancing. `joint_witness` applies the R3 theorem by name
+to `witnessEconomy` and the compatible `jointWitnessTech`.
+`joint_consistency_NEGATIVE` drops compatibility and the
+match in the same witness types: sector best response at unit
+prices invests `1` and earns profit `7`, while household-paid
+required root investment is `0` and dividend value less paid
+investment at unit prices is `6`, so separate optima do not
+derive consistency and counting both without the match would
+double count.
+
+Leak table, headline.
+* Root and contingent intermediate strip purchases: PAID by
+  buyers to selling households through the root budget; aggregate
+  net purchases are zero by exact strip clearing with initial
+  holdings summing to one.
+* Intermediate and leaf dividends: created in kind by the
+  definition `F k stock` and PAID in kind to strip holders;
+  production cost is NOWHERE, no input is deducted, and double
+  counting across nodes is permitted.
+* Required investment: PAID as a deduction from initial owners
+  goods endowments in proportion to `theta`; the receiver as an
+  agent is NOWHERE, and sector profit is NOWHERE.
+* Leaf endowment budget charge: NOWHERE. Initial stock payment,
+  terminal stock value and root dividend: NOWHERE. Excess stock
+  above the shared branch maximum, depreciation loss and
+  production input: NOWHERE.
+* Resale proceeds, capital gains, issuance proceeds and leaf
+  spot purchases: NOWHERE, and none is claimed.
+
+Leak table, R2 sector choice.
+* Sector output value in `sectorProfit`: output buyer NOWHERE.
+* Investment cost in `sectorProfit`: investment supplier
+  NOWHERE. Stock slack value, initial stock payment, terminal
+  stock value and profit receiver: NOWHERE.
+
+Leak table, R3 joint same-price round.
+* Alpha strip purchases and household-paid required
+  investment: PAID as in the headline, receiver as an agent
+  NOWHERE. Dividends: PAID in kind to strip holders by
+  definition, production cost NOWHERE.
+* Sector output value and investment cost in `sectorProfit`:
+  output buyer NOWHERE, investment supplier NOWHERE, profit
+  receiver NOWHERE. The gap terms in
+  `sectorProfit_eq_dividend_value_add_gaps` are CANCELS only
+  under the assumed stock and output match; without it they
+  are unpaid differences, not payments.
+* Leaf price value, stock slack value, initial stock payment
+  and terminal stock value: NOWHERE. No quantity is counted
+  twice in the identity: profit is dividend value less paid
+  investment plus gaps, and the gaps are exactly the part
+  with no payer or receiver.
+
+Witness. Two households, one sector, shocks `Bool` at both
+levels, one good, initial holdings one half each, unit
+endowments, unit stock at every node, identity `Δ` and constant
+unit `F`, so required investment is zero and every dividend is
+one by definition. This witness is a strip specialisation only:
+production and investment are vacuous in it, since constant `F`
+does not respond to stock and `req` is zero. Applying the
+headline by name and joint optimality forces chosen root
+holdings `(1, 0)` for the intermediate strip and `(0, 1)` for
+each leaf strip. Both strips are chosen at the root; there is
+no resale at the intermediate node. No unique price is claimed.
+
+NEGATIVE. A standalone scalar accounting analogue, not the same
+model: unit endowments, zero investment, initial holdings one
+quarter each summing to one half. Exact goods clearing, exact
+strip clearing, budget exhaustion and positive strip prices
+cannot hold together, since aggregate budgets leave half the
+strip value unpaid. Optimality is not assumed in the NEGATIVE.
+The headline cannot drop the holdings sum hypothesis because
+`theta_sum` is a structure field of `TreeEconomy`, not a
+hypothesis of the headline theorem; the scalar analogue is the
+available check that the accounting is load-bearing.
+
+Excess demand assembly round (R5), PARTIAL.
+`joint_excess_demand_equilibrium_exists` assembles the R4
+ingredients by name on the merged `JointEconomy` structure:
+sector investment is charged once to initial owners through
+joint wealth, sector output is paid in kind once through
+alpha holdings multiplying sector output, excess demand and
+the exact Walras identity are proved, and a Kakutani fixed
+point gives boxed household optimality, sector profit
+maximality at simplex prices and supplied leaf prices, and
+free disposal clearing. Prices may be zero, the household
+box may bind, budget exhaustion and exact clearing are not
+claimed, leaf prices are supplied, cap affordability is a
+strong named hypothesis, and sector profit receiver is
+NOWHERE. Full statement, leak table, witness and cap
+affordability NEGATIVE are in the R5 section at the end of
+the file.
+
+Box nonbinding round (R6), PARTIAL.
+`joint_boxLarge_equilibrium_exists` upgrades the R5 tuple
+under `jointBoxLarge`: the box bound exceeds total root
+endowment, total intermediate endowment at every node, and
+strip supply one. Then the box is strictly nonbinding at
+the equilibrium allocation, root and intermediate goods
+prices are positive, budget exhaustion and unboxed
+household optimality hold, root and intermediate goods and
+positive price strips clear exactly, and sector investment
+equals the required minima for the chosen stocks. Strip
+prices are not positive unconditionally: each strip price
+is positive or the corresponding sector output is
+identically zero, and exact clearing of every extended
+commodity holds after labelled reallocation of zero price
+strips to initial holdings, with plan and value unchanged.
+Leaf prices are supplied, the sector cap may bind, cap
+affordability and `jointBoxLarge` are strong named
+hypotheses, and sector profit receiver is NOWHERE. Full
+statement, leak table, witness and box largeness NEGATIVE
+are in the R6 section at the end of the file.
+
+Cap large round (R7), PARTIAL.
+`sector_capLarge_best_response` removes the sector cap
+where it is large at the prices in question: under
+`sectorCapLarge`, the cap value at root prices and at
+every intermediate price exceeds the value of the output
+bound at intermediate and leaf prices, a capped profit
+maximiser from `sector_best_response` by name is strictly
+below the cap at both investment legs and maximises
+profit over every uncapped feasible tuple, so removing
+the cap changes neither maximiser nor maximum. The joint
+form `joint_boxLarge_capSlack_uncapped` composes
+`joint_boxLarge_equilibrium_exists` by name and gives
+uncapped sector optimality conditional on strict cap
+slack at the equilibrium tuples; slack there is not
+derived, and cap affordability points against cap
+largeness at equilibrium prices. Leaf prices remain
+supplied: leaf goods are not in the extended commodity
+space and leaf consumption has no choice or budget
+charge, so no household leaf demand exists from which to
+derive them, and endogenous leaf prices remain OPEN.
+Full statement, leak table, witness and cap largeness
+NEGATIVE are in the R7 section at the end of the file.
+
+Leaf goods market round (R8), PARTIAL.
+`leaf_market_equilibrium_exists` makes the model change left
+OPEN in R7: leaf goods are root-traded dated commodities
+mirroring intermediate goods, households choose leaf goods
+jointly with root and intermediate goods and both strips in
+one root budget, leaf consumption is chosen leaf goods plus
+the leaf dividend in kind, and the leaf endowment is charged
+in wealth at the derived leaf price under the named
+hypothesis `hendowLeaf_pos`. Leaf prices are positive derived
+Arrow prices jointly normalised with all other prices, exact
+leaf clearing holds against aggregate leaf endowment, and
+the leaf strip price is at most leaf dividend value by
+replication, with equality OPEN.
+`leaf_market_sector_same_prices` composes the headline with
+`sector_best_response` by name at the derived prices and
+retains the conditional uncapped conclusion from
+`sector_capLarge_best_response` by name. Sector choice does
+not feed back into dividends or clearing, joining the leaf
+commodity to the Kakutani fixed point of R5 to R7 remains
+OPEN, and sector profit receiver is NOWHERE. Full statement,
+leak table, witness and leaf endowment positivity NEGATIVE
+are in the R8 section at the end of the file.
+
+Kakutani leaf join round (R9), PARTIAL.
+`jointLeaf_boxLarge_equilibrium_exists` joins the leaf
+commodity to the joint Kakutani fixed point: leaf goods
+are commodity coordinates on the enlarged simplex, leaf
+prices are endogenous, sector output feeds dividends and
+clearing at the same fixed point, investment is charged
+once to initial owners, output is paid in kind once on
+top of chosen goods, leaf endowment is charged in wealth
+at derived leaf prices, the Walras identity is exact, the
+box is nonbinding under `jointLeafBoxLarge`, root,
+intermediate and leaf goods prices are positive, root,
+intermediate and leaf goods and reallocated strips clear
+exactly, strip prices obey the dichotomy and are at most
+dividend value by replication with equality OPEN, and
+conditional uncapped sector choice holds under
+`sectorCapLarge` at derived prices or strict cap slack.
+Resale, rebalancing, intermediate budgets and Euler
+equations remain OPEN, and sector profit receiver, output
+buyer and investment supplier are NOWHERE. Full statement,
+leak table, witness and box largeness NEGATIVE are in the
+R9 section at the end of the file.
+
+-/
+
+noncomputable section
+
+open scoped BigOperators
+
+namespace GeneralOwnershipTreeTrade
+
+open GeneralOwnershipClaimTrade (rootValue claimPortfolioValue)
+
+variable {I K D L G : Type*} [Fintype I] [Fintype K] [Fintype D]
+  [Fintype L] [Fintype G] [Nonempty I] [Nonempty D] [Nonempty L]
+  [Nonempty G] [DecidableEq D] [DecidableEq G] [DecidableEq K]
+
+/-- Nodes of the depth-two tree: root, intermediate shock `d`, and
+leaf `(d, e)`. -/
+abbrev Node (D E : Type*) := Unit ⊕ D ⊕ (D × E)
+
+/-- Extended root-traded commodities: root goods, intermediate
+goods, root claims, and contingent intermediate claims. -/
+abbrev Commodity (G D K : Type*) :=
+  G ⊕ ((D × G) ⊕ (K ⊕ (D × K)))
+
+/-- Componentwise minimum formal investment leg sustaining every
+intermediate stock from the root stock under the arbitrary
+operator `Δ`: one shared maximum over all intermediate branches,
+so branches below the maximum carry excess stock by free
+disposal. `Δ` has no hypotheses here and can create stock. -/
+def reqRoot (Δ : K -> (G -> ℝ) -> G -> ℝ) (stockRoot : K -> G -> ℝ)
+    (stockMid : K -> D -> G -> ℝ) (k : K) (g : G) : ℝ :=
+  max 0 ((Finset.univ.image
+    fun d => stockMid k d g - Δ k (stockRoot k) g).max'
+    (Finset.image_nonempty.mpr
+      ⟨Classical.arbitrary D, Finset.mem_univ _⟩))
+
+/-- Componentwise minimum formal investment leg at node `d`
+sustaining every leaf stock below `d`: one shared maximum over
+all leaf branches, excess stock on other branches by free
+disposal. `Δ` is unconstrained and can create stock. -/
+def reqMid (Δ : K -> (G -> ℝ) -> G -> ℝ)
+    (stockMid : K -> D -> G -> ℝ)
+    (stockLeaf : K -> D -> L -> G -> ℝ) (k : K) (d : D) (g : G) : ℝ :=
+  max 0 ((Finset.univ.image
+    fun e => stockLeaf k d e g - Δ k (stockMid k d) g).max'
+    (Finset.image_nonempty.mpr
+      ⟨Classical.arbitrary L, Finset.mem_univ _⟩))
+
+theorem reqRoot_nonneg (Δ : K -> (G -> ℝ) -> G -> ℝ)
+    (stockRoot : K -> G -> ℝ) (stockMid : K -> D -> G -> ℝ)
+    (k : K) (g : G) : 0 ≤ reqRoot Δ stockRoot stockMid k g :=
+  le_max_left _ _
+
+theorem reqMid_nonneg (Δ : K -> (G -> ℝ) -> G -> ℝ)
+    (stockMid : K -> D -> G -> ℝ)
+    (stockLeaf : K -> D -> L -> G -> ℝ) (k : K) (d : D) (g : G) :
+    0 ≤ reqMid Δ stockMid stockLeaf k d g :=
+  le_max_left _ _
+
+theorem stockMid_le_reqRoot (Δ : K -> (G -> ℝ) -> G -> ℝ)
+    (stockRoot : K -> G -> ℝ) (stockMid : K -> D -> G -> ℝ)
+    (k : K) (d : D) (g : G) :
+    stockMid k d g
+      ≤ Δ k (stockRoot k) g + reqRoot Δ stockRoot stockMid k g := by
+  have h : stockMid k d g - Δ k (stockRoot k) g
+      ≤ reqRoot Δ stockRoot stockMid k g := by
+    refine le_max_of_le_right ?_
+    exact Finset.le_max' _ _
+      (Finset.mem_image.mpr ⟨d, Finset.mem_univ d, rfl⟩ :
+        stockMid k d g - Δ k (stockRoot k) g
+          ∈ Finset.univ.image
+            (fun d => stockMid k d g - Δ k (stockRoot k) g))
+  linarith
+
+theorem stockLeaf_le_reqMid (Δ : K -> (G -> ℝ) -> G -> ℝ)
+    (stockMid : K -> D -> G -> ℝ)
+    (stockLeaf : K -> D -> L -> G -> ℝ)
+    (k : K) (d : D) (e : L) (g : G) :
+    stockLeaf k d e g
+      ≤ Δ k (stockMid k d) g
+        + reqMid Δ stockMid stockLeaf k d g := by
+  have h : stockLeaf k d e g - Δ k (stockMid k d) g
+      ≤ reqMid Δ stockMid stockLeaf k d g := by
+    refine le_max_of_le_right ?_
+    exact Finset.le_max' _ _
+      (Finset.mem_image.mpr ⟨e, Finset.mem_univ e, rfl⟩ :
+        stockLeaf k d e g - Δ k (stockMid k d) g
+          ∈ Finset.univ.image
+            (fun e => stockLeaf k d e g
+              - Δ k (stockMid k d) g))
+  linarith
+
+theorem reqRoot_le_of_feasible (Δ : K -> (G -> ℝ) -> G -> ℝ)
+    (stockRoot : K -> G -> ℝ) (stockMid : K -> D -> G -> ℝ)
+    (k : K) (g : G) {inv : ℝ} (hinv : 0 ≤ inv)
+    (hfeas : ∀ d, stockMid k d g ≤ Δ k (stockRoot k) g + inv) :
+    reqRoot Δ stockRoot stockMid k g ≤ inv := by
+  refine max_le hinv ?_
+  refine Finset.max'_le _ _ _ ?_
+  intro y hy
+  obtain ⟨d, _, rfl⟩ := Finset.mem_image.mp hy
+  have h := hfeas d
+  linarith
+
+theorem reqMid_le_of_feasible (Δ : K -> (G -> ℝ) -> G -> ℝ)
+    (stockMid : K -> D -> G -> ℝ)
+    (stockLeaf : K -> D -> L -> G -> ℝ)
+    (k : K) (d : D) (g : G) {inv : ℝ} (hinv : 0 ≤ inv)
+    (hfeas : ∀ e, stockLeaf k d e g
+      ≤ Δ k (stockMid k d) g + inv) :
+    reqMid Δ stockMid stockLeaf k d g ≤ inv := by
+  refine max_le hinv ?_
+  refine Finset.max'_le _ _ _ ?_
+  intro y hy
+  obtain ⟨e, _, rfl⟩ := Finset.mem_image.mp hy
+  have h := hfeas e
+  linarith
+
+/-- Depth-two tree economy. Utilities are over consumption plans
+on tree nodes, continuous, concave and strictly monotone.
+Dividends are definitional: `F` applied to the primitive stock
+path, with `F` unrestricted except nonnegativity and positivity
+somewhere, constant `F` allowed, no input deducted. `Δ` is
+arbitrary with no hypotheses. Required investment is the
+componentwise minimum formal leg, deducted from initial owners
+endowments; there is no sector agent. `theta_pos` gives every
+household a positive initial holding in every sector, and
+affordability is per good and per household. -/
+structure TreeEconomy (I K D L G : Type*) [Fintype I] [Fintype K]
+    [Fintype D] [Fintype L] [Fintype G] [Nonempty D] [Nonempty L]
+    where
+  U : I -> (Node D L -> G -> ℝ) -> ℝ
+  U_cont : ∀ i, Continuous (U i)
+  U_concave : ∀ i, ConcaveOn ℝ Set.univ (U i)
+  U_mono : ∀ i (c c' : Node D L -> G -> ℝ),
+    (∀ n g, c n g ≤ c' n g) -> (∃ n g, c n g < c' n g) ->
+    U i c < U i c'
+  omegaRoot : I -> G -> ℝ
+  omegaRoot_pos : ∀ i g, 0 < omegaRoot i g
+  omegaMid : I -> D -> G -> ℝ
+  omegaMid_pos : ∀ i d g, 0 < omegaMid i d g
+  endowLeaf : I -> D -> L -> G -> ℝ
+  endowLeaf_nonneg : ∀ i d e g, 0 ≤ endowLeaf i d e g
+  theta : I -> K -> ℝ
+  theta_pos : ∀ i k, 0 < theta i k
+  theta_sum : ∀ k, ∑ i, theta i k = 1
+  Δ : K -> (G -> ℝ) -> G -> ℝ
+  stockRoot : K -> G -> ℝ
+  stockRoot_nonneg : ∀ k g, 0 ≤ stockRoot k g
+  stockMid : K -> D -> G -> ℝ
+  stockMid_nonneg : ∀ k d g, 0 ≤ stockMid k d g
+  stockLeaf : K -> D -> L -> G -> ℝ
+  stockLeaf_nonneg : ∀ k d e g, 0 ≤ stockLeaf k d e g
+  F : K -> (G -> ℝ) -> G -> ℝ
+  F_nonneg : ∀ k (s : G -> ℝ), (∀ g, 0 ≤ s g) -> ∀ g, 0 ≤ F k s g
+  divMid_pos_somewhere : ∀ k, ∃ d g, 0 < F k (stockMid k d) g
+  divLeaf_pos_somewhere : ∀ k d, ∃ e g, 0 < F k (stockLeaf k d e) g
+  affordRoot : ∀ i g,
+    (∑ k, theta i k * reqRoot Δ stockRoot stockMid k g)
+      < omegaRoot i g
+  affordMid : ∀ i d g,
+    (∑ k, theta i k * reqMid Δ stockMid stockLeaf k d g)
+      < omegaMid i d g
+
+namespace TreeEconomy
+
+variable (E : TreeEconomy I K D L G)
+
+/-- Definitional dividend bundle at an intermediate node: `F`
+applied to the primitive intermediate stock, no input deducted. -/
+def divMid (k : K) (d : D) (g : G) : ℝ :=
+  E.F k (E.stockMid k d) g
+
+/-- Definitional dividend bundle at a leaf node: `F` applied to
+the primitive leaf stock, no input deducted. -/
+def divLeaf (k : K) (d : D) (e : L) (g : G) : ℝ :=
+  E.F k (E.stockLeaf k d e) g
+
+theorem divMid_nonneg (k : K) (d : D) (g : G) :
+    0 ≤ E.divMid k d g :=
+  E.F_nonneg k _ (fun g' => E.stockMid_nonneg k d g') g
+
+theorem divLeaf_nonneg (k : K) (d : D) (e : L) (g : G) :
+    0 ≤ E.divLeaf k d e g :=
+  E.F_nonneg k _ (fun g' => E.stockLeaf_nonneg k d e g') g
+
+/-- Root goods endowment after deducting the initial-owner share
+of required root investment. The deduction is PAID by initial
+owners; the receiver as an agent is NOWHERE. -/
+def endowRoot (i : I) (g : G) : ℝ :=
+  E.omegaRoot i g
+    - ∑ k, E.theta i k
+        * reqRoot E.Δ E.stockRoot E.stockMid k g
+
+/-- Intermediate goods endowment after deducting the
+initial-owner share of required intermediate investment. The
+receiver as an agent is NOWHERE. -/
+def endowMid (i : I) (d : D) (g : G) : ℝ :=
+  E.omegaMid i d g
+    - ∑ k, E.theta i k
+        * reqMid E.Δ E.stockMid E.stockLeaf k d g
+
+theorem endowRoot_pos (i : I) (g : G) : 0 < E.endowRoot i g := by
+  unfold endowRoot
+  have h := E.affordRoot i g
+  linarith
+
+theorem endowMid_pos (i : I) (d : D) (g : G) :
+    0 < E.endowMid i d g := by
+  unfold endowMid
+  have h := E.affordMid i d g
+  linarith
+
+/-- Consumption plan on the depth-two tree. The unlinked root
+strip `alpha0` pays the intermediate dividend and the unlinked
+contingent strip `alpha1 d` pays the leaf dividend below `d`;
+both are chosen at the root, with no resale between them. Leaf
+consumption adds the leaf endowment, which is unpriced and
+carries no budget charge. -/
+def plan (i : I) (xRoot : G -> ℝ) (xMid : D -> G -> ℝ)
+    (alpha0 : K -> ℝ) (alpha1 : D -> K -> ℝ) :
+    Node D L -> G -> ℝ :=
+  fun n g => match n with
+    | Sum.inl _ => xRoot g
+    | Sum.inr (Sum.inl d) =>
+        xMid d g + ∑ k, alpha0 k * E.divMid k d g
+    | Sum.inr (Sum.inr (d, e)) =>
+        E.endowLeaf i d e g + ∑ k, alpha1 d k * E.divLeaf k d e g
+
+/-- Utility as a function of the extended root bundle. -/
+def utilityOf (i : I) (z : Commodity G D K -> ℝ) : ℝ :=
+  E.U i (E.plan i (fun g => z (Sum.inl g))
+    (fun d g => z (Sum.inr (Sum.inl (d, g))))
+    (fun k => z (Sum.inr (Sum.inr (Sum.inl k))))
+    (fun d k => z (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+
+/-- Extended endowment: root and intermediate goods after the
+investment deduction, together with initial holdings of both
+dividend strips. The leaf endowment is not in the extended
+endowment and is never charged in the budget. -/
+def endowment (i : I) : Commodity G D K -> ℝ :=
+  fun s => match s with
+    | Sum.inl g => E.endowRoot i g
+    | Sum.inr (Sum.inl (d, g)) => E.endowMid i d g
+    | Sum.inr (Sum.inr (Sum.inl k)) => E.theta i k
+    | Sum.inr (Sum.inr (Sum.inr (_d, k))) => E.theta i k
+
+theorem plan_root (i : I) (xRoot : G -> ℝ) (xMid : D -> G -> ℝ)
+    (alpha0 : K -> ℝ) (alpha1 : D -> K -> ℝ) (g : G) :
+    E.plan i xRoot xMid alpha0 alpha1 (Sum.inl ()) g = xRoot g := rfl
+
+theorem plan_mid (i : I) (xRoot : G -> ℝ) (xMid : D -> G -> ℝ)
+    (alpha0 : K -> ℝ) (alpha1 : D -> K -> ℝ) (d : D) (g : G) :
+    E.plan i xRoot xMid alpha0 alpha1 (Sum.inr (Sum.inl d)) g
+      = xMid d g + ∑ k, alpha0 k * E.divMid k d g := rfl
+
+theorem plan_leaf (i : I) (xRoot : G -> ℝ) (xMid : D -> G -> ℝ)
+    (alpha0 : K -> ℝ) (alpha1 : D -> K -> ℝ) (d : D) (e : L)
+    (g : G) :
+    E.plan i xRoot xMid alpha0 alpha1 (Sum.inr (Sum.inr (d, e))) g
+      = E.endowLeaf i d e g
+        + ∑ k, alpha1 d k * E.divLeaf k d e g := rfl
+
+
+theorem plan_affine (i : I) (z w : Commodity G D K -> ℝ)
+    (a b : ℝ) (hab : a + b = 1) :
+    E.plan i (fun g => (a • z + b • w) (Sum.inl g))
+        (fun d g => (a • z + b • w) (Sum.inr (Sum.inl (d, g))))
+        (fun k => (a • z + b • w) (Sum.inr (Sum.inr (Sum.inl k))))
+        (fun d k =>
+          (a • z + b • w) (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+      = a • E.plan i (fun g => z (Sum.inl g))
+            (fun d g => z (Sum.inr (Sum.inl (d, g))))
+            (fun k => z (Sum.inr (Sum.inr (Sum.inl k))))
+            (fun d k => z (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        + b • E.plan i (fun g => w (Sum.inl g))
+            (fun d g => w (Sum.inr (Sum.inl (d, g))))
+            (fun k => w (Sum.inr (Sum.inr (Sum.inl k))))
+            (fun d k => w (Sum.inr (Sum.inr (Sum.inr (d, k))))) := by
+  funext n g
+  have hsum : ∀ (u v : K -> ℝ) (div : K -> ℝ),
+      (∑ k, (a * u k + b * v k) * div k)
+        = a * (∑ k, u k * div k) + b * (∑ k, v k * div k) := by
+    intro u v div
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun k _ => by ring
+  cases n with
+  | inl _ =>
+      simp [plan, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  | inr n =>
+      cases n with
+      | inl d =>
+          simp only [plan, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+          rw [hsum]
+          ring
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          simp only [plan, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+          rw [hsum]
+          have he : a * E.endowLeaf i d e g
+              + b * E.endowLeaf i d e g = E.endowLeaf i d e g := by
+            rw [← add_mul, hab, one_mul]
+          linarith [he]
+
+theorem utilityOf_continuous (i : I) :
+    Continuous (E.utilityOf i) := by
+  unfold utilityOf
+  apply (E.U_cont i).comp
+  apply continuous_pi
+  intro n
+  apply continuous_pi
+  intro g
+  cases n with
+  | inl _ => exact continuous_apply (Sum.inl g)
+  | inr n =>
+      cases n with
+      | inl d =>
+          simp only [plan]
+          exact (continuous_apply (Sum.inr (Sum.inl (d, g)))).add
+            (continuous_finsetSum _ fun k _ =>
+              (continuous_apply
+                (Sum.inr (Sum.inr (Sum.inl k)))).mul
+                continuous_const)
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          simp only [plan]
+          exact continuous_const.add
+            (continuous_finsetSum _ fun k _ =>
+              (continuous_apply
+                (Sum.inr (Sum.inr (Sum.inr (d, k))))).mul
+                continuous_const)
+
+theorem utilityOf_concave (i : I) :
+    ConcaveOn ℝ Set.univ (E.utilityOf i) := by
+  refine ⟨convex_univ, ?_⟩
+  intro z _ w _ a b ha hb hab
+  have h := (E.U_concave i).2
+    (x := E.plan i (fun g => z (Sum.inl g))
+      (fun d g => z (Sum.inr (Sum.inl (d, g))))
+      (fun k => z (Sum.inr (Sum.inr (Sum.inl k))))
+      (fun d k => z (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+    (y := E.plan i (fun g => w (Sum.inl g))
+      (fun d g => w (Sum.inr (Sum.inl (d, g))))
+      (fun k => w (Sum.inr (Sum.inr (Sum.inl k))))
+      (fun d k => w (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+    (Set.mem_univ _) (Set.mem_univ _) ha hb hab
+  rw [← E.plan_affine i z w a b hab] at h
+  exact h
+
+theorem utilityOf_semistrict (i : I) :
+    ∀ z z' : Commodity G D K -> ℝ,
+      E.utilityOf i z < E.utilityOf i z' ->
+      ∀ t : ℝ, 0 < t -> t < 1 ->
+        E.utilityOf i z
+          < E.utilityOf i ((1 - t) • z + t • z') :=
+  ArrowDebreu.semistrict_of_concave _ (E.utilityOf_concave i)
+
+theorem utilityOf_nonsatiation (i : I) :
+    ∀ z : Commodity G D K -> ℝ, (∀ s, 0 ≤ z s) ->
+      ∃ z' : Commodity G D K -> ℝ, (∀ s, 0 ≤ z' s) ∧
+        E.utilityOf i z < E.utilityOf i z' := by
+  intro z hz
+  obtain ⟨g0⟩ := ‹Nonempty G›
+  refine ⟨z + fun s => match s with
+      | Sum.inl g => if g = g0 then 1 else 0
+      | Sum.inr _ => 0, fun s => ?_, ?_⟩
+  · cases s with
+    | inl g =>
+        simp only [Pi.add_apply]
+        split_ifs <;> linarith [hz (Sum.inl g)]
+    | inr s =>
+        simp [hz (Sum.inr s)]
+  · apply E.U_mono i
+    · intro n g
+      cases n with
+      | inl _ =>
+          simp only [plan, Pi.add_apply]
+          split_ifs <;> linarith
+      | inr n =>
+          cases n with
+          | inl d => simp [plan]
+          | inr de =>
+              obtain ⟨d, e⟩ := de
+              simp [plan]
+    · exact ⟨Sum.inl (), g0, by simp [plan]⟩
+
+/-- The extended-commodity Arrow-Debreu economy underneath `E`.
+Firms are `Empty`: there is no sector agent, no sector budget
+and no sector profit. Required investment is a deduction from
+goods endowments with receiver NOWHERE as an agent, and the two
+dividend strips are root-traded commodities. -/
+def toArrow : ArrowDebreu.Economy I Empty (Commodity G D K) where
+  U := E.utilityOf
+  U_cont := E.utilityOf_continuous
+  U_qc := fun i => (E.utilityOf_concave i).quasiconcaveOn
+  ω := E.endowment
+  ω_pos := by
+    intro i s
+    cases s with
+    | inl g => exact E.endowRoot_pos i g
+    | inr s =>
+        cases s with
+        | inl dg =>
+            obtain ⟨d, g⟩ := dg
+            exact E.endowMid_pos i d g
+        | inr s =>
+            cases s with
+            | inl k => exact E.theta_pos i k
+            | inr dk =>
+                obtain ⟨d, k⟩ := dk
+                exact E.theta_pos i k
+  θ := fun _ j => Empty.elim j
+  θ_nonneg := fun _ j => Empty.elim j
+  θ_sum := fun j => Empty.elim j
+  Y := fun j => Empty.elim j
+  Y_compact := fun j => Empty.elim j
+  Y_convex := fun j => Empty.elim j
+  Y_zero := fun j => Empty.elim j
+  M := 0
+  M_nonneg := le_rfl
+
+end TreeEconomy
+
+/-- Value of intermediate consumption at intermediate prices. -/
+def midValue (pMid : D -> G -> ℝ) (xMid : D -> G -> ℝ) : ℝ :=
+  ∑ d, ∑ g, pMid d g * xMid d g
+
+/-- Value of a root bundle: root goods, intermediate goods, root
+claims and contingent intermediate claims. -/
+def valueOf (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (q0 : K -> ℝ) (q1 : D -> K -> ℝ)
+    (xRoot : G -> ℝ) (xMid : D -> G -> ℝ)
+    (alpha0 : K -> ℝ) (alpha1 : D -> K -> ℝ) : ℝ :=
+  rootValue pRoot xRoot + midValue pMid xMid
+    + claimPortfolioValue q0 alpha0
+    + ∑ d, claimPortfolioValue (q1 d) (alpha1 d)
+
+/-- Household wealth in the root budget: root and intermediate
+endowment value and initial strip value, less the initial-owner
+share of required investment cost at Arrow prices. Leaf
+endowment value, terminal stock value and any root dividend are
+NOWHERE in wealth. -/
+def wealthOf (E : TreeEconomy I K D L G) (pRoot : G -> ℝ)
+    (pMid : D -> G -> ℝ) (q0 : K -> ℝ) (q1 : D -> K -> ℝ)
+    (i : I) : ℝ :=
+  valueOf pRoot pMid q0 q1 (E.omegaRoot i) (E.omegaMid i)
+      (E.theta i) (fun _ => E.theta i)
+    - ∑ k, E.theta i k
+        * (rootValue pRoot
+            (reqRoot E.Δ E.stockRoot E.stockMid k)
+          + midValue pMid
+            (fun d g => reqMid E.Δ E.stockMid E.stockLeaf k d g))
+
+theorem val_extended (P z : Commodity G D K -> ℝ) :
+    MaximumTheorem.val P z
+      = valueOf (fun g => P (Sum.inl g))
+          (fun d g => P (Sum.inr (Sum.inl (d, g))))
+          (fun k => P (Sum.inr (Sum.inr (Sum.inl k))))
+          (fun d k => P (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+          (fun g => z (Sum.inl g))
+          (fun d g => z (Sum.inr (Sum.inl (d, g))))
+          (fun k => z (Sum.inr (Sum.inr (Sum.inl k))))
+          (fun d k => z (Sum.inr (Sum.inr (Sum.inr (d, k))))) := by
+  unfold MaximumTheorem.val valueOf midValue rootValue
+    claimPortfolioValue
+  rw [Fintype.sum_sum_type, Fintype.sum_sum_type,
+    Fintype.sum_sum_type, Fintype.sum_prod_type,
+    Fintype.sum_prod_type]
+  ring
+
+theorem midValue_indicator (pMid xMid : D -> G -> ℝ)
+    (d0 : D) (g0 : G) (t : ℝ) :
+    midValue pMid
+        (fun d g => xMid d g + if d = d0 ∧ g = g0 then t else 0)
+      = midValue pMid xMid + pMid d0 g0 * t := by
+  unfold midValue
+  have hterm : ∀ d g, pMid d g
+        * (xMid d g + if d = d0 ∧ g = g0 then t else 0)
+      = pMid d g * xMid d g
+        + if d = d0 ∧ g = g0 then pMid d0 g0 * t else 0 := by
+    intro d g
+    by_cases h : d = d0 ∧ g = g0
+    · obtain ⟨rfl, rfl⟩ := h
+      simp
+      ring
+    · simp [h]
+  rw [Finset.sum_congr rfl (fun d _ =>
+    Finset.sum_congr rfl (fun g _ => hterm d g))]
+  rw [Finset.sum_congr rfl (fun d _ => Finset.sum_add_distrib),
+    Finset.sum_add_distrib]
+  congr 1
+  rw [Finset.sum_eq_single d0]
+  · rw [Finset.sum_eq_single g0]
+    · simp
+    · intro g _ hg
+      simp [hg]
+    · simp
+  · intro d _ hd
+    apply Finset.sum_eq_zero
+    intro g _
+    simp [hd]
+  · simp
+
+theorem claimSum_indicator (q1 : D -> K -> ℝ)
+    (alpha1 : D -> K -> ℝ) (d0 : D) (k0 : K) (t : ℝ) :
+    (∑ d, claimPortfolioValue (q1 d)
+        (fun k => alpha1 d k
+          + if d = d0 ∧ k = k0 then t else 0))
+      = (∑ d, claimPortfolioValue (q1 d) (alpha1 d))
+        + q1 d0 k0 * t := by
+  have hterm : ∀ d, claimPortfolioValue (q1 d)
+        (fun k => alpha1 d k
+          + if d = d0 ∧ k = k0 then t else 0)
+      = claimPortfolioValue (q1 d) (alpha1 d)
+        + if d = d0 then q1 d0 k0 * t else 0 := by
+    intro d
+    by_cases hd : d = d0
+    · rw [hd]
+      simp only [true_and, ite_true]
+      exact GeneralOwnershipClaimTrade.claimPortfolioValue_indicator
+        (q1 d0) (alpha1 d0) k0 t
+    · simp [hd]
+  rw [Finset.sum_congr rfl (fun d _ => hterm d),
+    Finset.sum_add_distrib]
+  congr 1
+  simp
+
+theorem rootValue_sub_theta_req (E : TreeEconomy I K D L G)
+    (pRoot : G -> ℝ) (i : I) :
+    rootValue pRoot (E.endowRoot i)
+      = rootValue pRoot (E.omegaRoot i)
+        - ∑ k, E.theta i k
+            * rootValue pRoot
+                (reqRoot E.Δ E.stockRoot E.stockMid k) := by
+  unfold rootValue TreeEconomy.endowRoot
+  rw [Finset.sum_congr rfl (fun g _ => mul_sub (pRoot g) _ _),
+    Finset.sum_sub_distrib]
+  congr 1
+  have hterm : ∀ g, pRoot g
+        * (∑ k, E.theta i k
+            * reqRoot E.Δ E.stockRoot E.stockMid k g)
+      = ∑ k, E.theta i k
+          * (pRoot g
+            * reqRoot E.Δ E.stockRoot E.stockMid k g) := by
+    intro g
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun k _ => by ring
+  rw [Finset.sum_congr rfl (fun g _ => hterm g), Finset.sum_comm]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Finset.mul_sum]
+
+theorem midValue_sub_theta_req (E : TreeEconomy I K D L G)
+    (pMid : D -> G -> ℝ) (i : I) :
+    midValue pMid (E.endowMid i)
+      = midValue pMid (E.omegaMid i)
+        - ∑ k, E.theta i k
+            * midValue pMid
+                (fun d g =>
+                  reqMid E.Δ E.stockMid E.stockLeaf k d g) := by
+  unfold midValue TreeEconomy.endowMid
+  have hterm : ∀ d g, pMid d g
+        * (E.omegaMid i d g
+          - ∑ k, E.theta i k
+              * reqMid E.Δ E.stockMid E.stockLeaf k d g)
+      = pMid d g * E.omegaMid i d g
+        - ∑ k, E.theta i k
+            * (pMid d g
+              * reqMid E.Δ E.stockMid E.stockLeaf k d g) := by
+    intro d g
+    rw [mul_sub, Finset.mul_sum]
+    congr 1
+    refine Finset.sum_congr rfl fun k _ => ?_
+    ring
+  rw [Finset.sum_congr rfl (fun d _ =>
+    Finset.sum_congr rfl (fun g _ => hterm d g))]
+  simp only [Finset.sum_sub_distrib]
+  congr 1
+  show (∑ d, ∑ g, ∑ k, E.theta i k
+        * (pMid d g
+          * reqMid E.Δ E.stockMid E.stockLeaf k d g))
+      = ∑ k, E.theta i k * ∑ d, ∑ g, pMid d g
+          * reqMid E.Δ E.stockMid E.stockLeaf k d g
+  rw [Finset.sum_congr rfl (fun d _ => Finset.sum_comm),
+    Finset.sum_comm]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun d _ => ?_
+  rw [Finset.mul_sum]
+
+theorem valueOf_endowment (E : TreeEconomy I K D L G)
+    (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (q0 : K -> ℝ) (q1 : D -> K -> ℝ) (i : I) :
+    valueOf pRoot pMid q0 q1 (E.endowRoot i) (E.endowMid i)
+        (E.theta i) (fun _ => E.theta i)
+      = wealthOf E pRoot pMid q0 q1 i := by
+  unfold wealthOf valueOf
+  rw [rootValue_sub_theta_req E pRoot i,
+    midValue_sub_theta_req E pMid i]
+  rw [Finset.sum_congr rfl (fun k _ =>
+    mul_add (E.theta i k) _ _), Finset.sum_add_distrib]
+  ring
+
+namespace TreeEconomy
+
+variable (E : TreeEconomy I K D L G)
+
+/-- **Depth-two dated-commodity strip trade with definitional
+production dividends.** Root and intermediate Arrow prices and
+both strip prices are positive and jointly normalised; these are
+root budget Arrow prices, not spot prices. Both unlinked strips
+are chosen jointly with consumption at the root and clear
+exactly; there is no resale and no sector choice. The statement
+does not assert holdings differ from `theta` or that trade
+occurs, and is vacuous as a trade statement for empty or
+singleton `K`. Goods clear exactly after the investment
+deduction; budgets bind; optimality is joint; aggregate
+intermediate and leaf consumption name the whole definitional
+dividend bundles; the formal investment legs are componentwise
+minimal for the primitive stock path. -/
+theorem tree_trade_equilibrium_exists :
+    ∃ (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+      (q0 : K -> ℝ) (q1 : D -> K -> ℝ)
+      (xRoot : I -> G -> ℝ) (xMid : I -> D -> G -> ℝ)
+      (alpha0 : I -> K -> ℝ) (alpha1 : I -> D -> K -> ℝ),
+      (∀ g, 0 < pRoot g) ∧ (∀ d g, 0 < pMid d g) ∧
+      (∀ k, 0 < q0 k) ∧ (∀ d k, 0 < q1 d k) ∧
+      (∑ g, pRoot g) + (∑ d, ∑ g, pMid d g)
+        + (∑ k, q0 k) + (∑ d, ∑ k, q1 d k) = 1 ∧
+      (∀ i g, 0 ≤ xRoot i g) ∧ (∀ i d g, 0 ≤ xMid i d g) ∧
+      (∀ i k, 0 ≤ alpha0 i k) ∧ (∀ i d k, 0 ≤ alpha1 i d k) ∧
+      (∀ i, valueOf pRoot pMid q0 q1 (xRoot i) (xMid i)
+          (alpha0 i) (alpha1 i)
+        = wealthOf E pRoot pMid q0 q1 i) ∧
+      (∀ i (xRoot' : G -> ℝ) (xMid' : D -> G -> ℝ)
+          (alpha0' : K -> ℝ) (alpha1' : D -> K -> ℝ),
+        (∀ g, 0 ≤ xRoot' g) -> (∀ d g, 0 ≤ xMid' d g) ->
+        (∀ k, 0 ≤ alpha0' k) -> (∀ d k, 0 ≤ alpha1' d k) ->
+        valueOf pRoot pMid q0 q1 xRoot' xMid' alpha0' alpha1'
+          ≤ wealthOf E pRoot pMid q0 q1 i ->
+        E.U i (E.plan i xRoot' xMid' alpha0' alpha1')
+          ≤ E.U i (E.plan i (xRoot i) (xMid i)
+              (alpha0 i) (alpha1 i))) ∧
+      (∀ g, ∑ i, xRoot i g
+        = (∑ i, E.omegaRoot i g)
+          - ∑ k, reqRoot E.Δ E.stockRoot E.stockMid k g) ∧
+      (∀ d g, ∑ i, xMid i d g
+        = (∑ i, E.omegaMid i d g)
+          - ∑ k, reqMid E.Δ E.stockMid E.stockLeaf k d g) ∧
+      (∀ k, ∑ i, alpha0 i k = 1) ∧
+      (∀ d k, ∑ i, alpha1 i d k = 1) ∧
+      (∀ d g, ∑ i, E.plan i (xRoot i) (xMid i) (alpha0 i)
+            (alpha1 i) (Sum.inr (Sum.inl d)) g
+        = ((∑ i, E.omegaMid i d g)
+            - ∑ k, reqMid E.Δ E.stockMid E.stockLeaf k d g)
+          + ∑ k, E.divMid k d g) ∧
+      (∀ d e g, ∑ i, E.plan i (xRoot i) (xMid i) (alpha0 i)
+            (alpha1 i) (Sum.inr (Sum.inr (d, e))) g
+        = (∑ i, E.endowLeaf i d e g)
+          + ∑ k, E.divLeaf k d e g) ∧
+      (∀ k d g, E.divMid k d g = E.F k (E.stockMid k d) g) ∧
+      (∀ k d e g, E.divLeaf k d e g
+        = E.F k (E.stockLeaf k d e) g) ∧
+      (∀ k d g, E.stockMid k d g
+        ≤ E.Δ k (E.stockRoot k) g
+          + reqRoot E.Δ E.stockRoot E.stockMid k g) ∧
+      (∀ k d e g, E.stockLeaf k d e g
+        ≤ E.Δ k (E.stockMid k d) g
+          + reqMid E.Δ E.stockMid E.stockLeaf k d g) ∧
+      (∀ k g (inv : ℝ), 0 ≤ inv ->
+        (∀ d, E.stockMid k d g
+          ≤ E.Δ k (E.stockRoot k) g + inv) ->
+        reqRoot E.Δ E.stockRoot E.stockMid k g ≤ inv) ∧
+      (∀ k d g (inv : ℝ), 0 ≤ inv ->
+        (∀ e, E.stockLeaf k d e g
+          ≤ E.Δ k (E.stockMid k d) g + inv) ->
+        reqMid E.Δ E.stockMid E.stockLeaf k d g ≤ inv) ∧
+      (∑ i, ((claimPortfolioValue q0 (alpha0 i)
+            + ∑ d, claimPortfolioValue (q1 d) (alpha1 i d))
+          - (claimPortfolioValue q0 (E.theta i)
+            + ∑ d, claimPortfolioValue (q1 d) (E.theta i)))) = 0 := by
+  obtain ⟨P, hP, z, y, _hy, hz, hclear, hcs⟩ :=
+    E.toArrow.competitive_equilibrium
+      (fun i => E.utilityOf_semistrict i)
+      (fun i => E.utilityOf_nonsatiation i)
+  set pRoot : G -> ℝ := fun g => P (Sum.inl g) with hpRoot_def
+  set pMid : D -> G -> ℝ :=
+    fun d g => P (Sum.inr (Sum.inl (d, g))) with hpMid_def
+  set q0 : K -> ℝ :=
+    fun k => P (Sum.inr (Sum.inr (Sum.inl k))) with hq0_def
+  set q1 : D -> K -> ℝ :=
+    fun d k => P (Sum.inr (Sum.inr (Sum.inr (d, k)))) with hq1_def
+  set xRoot : I -> G -> ℝ :=
+    fun i g => z i (Sum.inl g) with hxRoot_def
+  set xMid : I -> D -> G -> ℝ :=
+    fun i d g => z i (Sum.inr (Sum.inl (d, g))) with hxMid_def
+  set alpha0 : I -> K -> ℝ :=
+    fun i k => z i (Sum.inr (Sum.inr (Sum.inl k))) with ha0_def
+  set alpha1 : I -> D -> K -> ℝ :=
+    fun i d k => z i (Sum.inr (Sum.inr (Sum.inr (d, k))))
+    with ha1_def
+  have hP_nonneg : ∀ s, 0 ≤ P s := hP.1
+  have hP_sum : (∑ g, pRoot g) + (∑ d, ∑ g, pMid d g)
+      + (∑ k, q0 k) + (∑ d, ∑ k, q1 d k) = 1 := by
+    have h := hP.2
+    rw [Fintype.sum_sum_type, Fintype.sum_sum_type,
+      Fintype.sum_sum_type, Fintype.sum_prod_type,
+      Fintype.sum_prod_type] at h
+    linarith [h]
+  have hxRoot_nonneg : ∀ i g, 0 ≤ xRoot i g :=
+    fun i g => (hz i).1.1 (Sum.inl g)
+  have hxMid_nonneg : ∀ i d g, 0 ≤ xMid i d g :=
+    fun i d g => (hz i).1.1 (Sum.inr (Sum.inl (d, g)))
+  have ha0_nonneg : ∀ i k, 0 ≤ alpha0 i k :=
+    fun i k => (hz i).1.1 (Sum.inr (Sum.inr (Sum.inl k)))
+  have ha1_nonneg : ∀ i d k, 0 ≤ alpha1 i d k :=
+    fun i d k => (hz i).1.1 (Sum.inr (Sum.inr (Sum.inr (d, k))))
+  have hwealth : ∀ i, MaximumTheorem.val P (E.toArrow.ω i)
+      + ∑ j : Empty, E.toArrow.θ i j
+          * MaximumTheorem.val P (y j)
+      = wealthOf E pRoot pMid q0 q1 i := by
+    intro i
+    simp only [Finset.univ_eq_empty, Finset.sum_empty, add_zero]
+    rw [val_extended P (E.toArrow.ω i)]
+    show valueOf pRoot pMid q0 q1 (E.endowRoot i) (E.endowMid i)
+        (E.theta i) (fun _ => E.theta i)
+      = wealthOf E pRoot pMid q0 q1 i
+    exact valueOf_endowment E pRoot pMid q0 q1 i
+  have hvalue_z : ∀ i, MaximumTheorem.val P (z i)
+      = valueOf pRoot pMid q0 q1 (xRoot i) (xMid i)
+          (alpha0 i) (alpha1 i) := fun i => val_extended P (z i)
+  have hbudget_le : ∀ i, valueOf pRoot pMid q0 q1 (xRoot i)
+        (xMid i) (alpha0 i) (alpha1 i)
+      ≤ wealthOf E pRoot pMid q0 q1 i := by
+    intro i
+    have h := (hz i).1.2
+    rw [hwealth i, hvalue_z i] at h
+    exact h
+  have hopt : ∀ i (xRoot' : G -> ℝ) (xMid' : D -> G -> ℝ)
+        (alpha0' : K -> ℝ) (alpha1' : D -> K -> ℝ),
+      (∀ g, 0 ≤ xRoot' g) -> (∀ d g, 0 ≤ xMid' d g) ->
+      (∀ k, 0 ≤ alpha0' k) -> (∀ d k, 0 ≤ alpha1' d k) ->
+      valueOf pRoot pMid q0 q1 xRoot' xMid' alpha0' alpha1'
+        ≤ wealthOf E pRoot pMid q0 q1 i ->
+      E.U i (E.plan i xRoot' xMid' alpha0' alpha1')
+        ≤ E.U i (E.plan i (xRoot i) (xMid i)
+            (alpha0 i) (alpha1 i)) := by
+    intro i xRoot' xMid' alpha0' alpha1' hxR hxM ha0 ha1 hbud
+    have hmem : (fun s => match s with
+          | Sum.inl g => xRoot' g
+          | Sum.inr (Sum.inl (d, g)) => xMid' d g
+          | Sum.inr (Sum.inr (Sum.inl k)) => alpha0' k
+          | Sum.inr (Sum.inr (Sum.inr (d, k))) => alpha1' d k)
+        ∈ ArrowDebreu.budgetU P
+          (MaximumTheorem.val P (E.toArrow.ω i)
+            + ∑ j : Empty, E.toArrow.θ i j
+                * MaximumTheorem.val P (y j)) := by
+      refine ⟨fun s => ?_, ?_⟩
+      · cases s with
+        | inl g => exact hxR g
+        | inr s =>
+            cases s with
+            | inl dg =>
+                obtain ⟨d, g⟩ := dg
+                exact hxM d g
+            | inr s =>
+                cases s with
+                | inl k => exact ha0 k
+                | inr dk =>
+                    obtain ⟨d, k⟩ := dk
+                    exact ha1 d k
+      · rw [hwealth i, val_extended]
+        exact hbud
+    have h := (hz i).2 _ hmem
+    exact h
+  -- Positive prices from joint optimality.
+  have hpRoot_pos : ∀ g, 0 < pRoot g := by
+    intro g0
+    refine lt_of_le_of_ne (hP_nonneg (Sum.inl g0)) ?_
+    intro hzero
+    obtain ⟨i⟩ := ‹Nonempty I›
+    have hle := hopt i
+      (fun g => xRoot i g + if g = g0 then 1 else 0)
+      (xMid i) (alpha0 i) (alpha1 i)
+      (fun g => by
+        split_ifs <;> linarith [hxRoot_nonneg i g])
+      (hxMid_nonneg i) (ha0_nonneg i) (ha1_nonneg i)
+      (by
+        have hval : valueOf pRoot pMid q0 q1
+              (fun g => xRoot i g + if g = g0 then 1 else 0)
+              (xMid i) (alpha0 i) (alpha1 i)
+            = valueOf pRoot pMid q0 q1 (xRoot i) (xMid i)
+                (alpha0 i) (alpha1 i) + pRoot g0 := by
+          unfold valueOf
+          rw [GeneralOwnershipClaimTrade.rootValue_indicator]
+          ring
+        have hpg : pRoot g0 = 0 := hzero.symm
+        rw [hval, hpg, add_zero]
+        exact hbudget_le i)
+    have hgt : E.U i (E.plan i (xRoot i) (xMid i)
+          (alpha0 i) (alpha1 i))
+        < E.U i (E.plan i
+            (fun g => xRoot i g + if g = g0 then 1 else 0)
+            (xMid i) (alpha0 i) (alpha1 i)) := by
+      apply E.U_mono i
+      · intro n g
+        cases n with
+        | inl _ =>
+            simp only [plan]
+            split_ifs <;> linarith
+        | inr n =>
+            cases n with
+            | inl d => simp [plan]
+            | inr de =>
+                obtain ⟨d, e⟩ := de
+                simp [plan]
+      · exact ⟨Sum.inl (), g0, by simp [plan]⟩
+    linarith
+  have hpMid_pos : ∀ d g, 0 < pMid d g := by
+    intro d0 g0
+    refine lt_of_le_of_ne
+      (hP_nonneg (Sum.inr (Sum.inl (d0, g0)))) ?_
+    intro hzero
+    obtain ⟨i⟩ := ‹Nonempty I›
+    have hle := hopt i (xRoot i)
+      (fun d g => xMid i d g
+        + if d = d0 ∧ g = g0 then 1 else 0)
+      (alpha0 i) (alpha1 i)
+      (hxRoot_nonneg i)
+      (fun d g => by
+        split_ifs <;> linarith [hxMid_nonneg i d g])
+      (ha0_nonneg i) (ha1_nonneg i)
+      (by
+        have hval : valueOf pRoot pMid q0 q1 (xRoot i)
+              (fun d g => xMid i d g
+                + if d = d0 ∧ g = g0 then 1 else 0)
+              (alpha0 i) (alpha1 i)
+            = valueOf pRoot pMid q0 q1 (xRoot i) (xMid i)
+                (alpha0 i) (alpha1 i) + pMid d0 g0 := by
+          unfold valueOf
+          rw [midValue_indicator]
+          ring
+        have hpg : pMid d0 g0 = 0 := hzero.symm
+        rw [hval, hpg, add_zero]
+        exact hbudget_le i)
+    have hgt : E.U i (E.plan i (xRoot i) (xMid i)
+          (alpha0 i) (alpha1 i))
+        < E.U i (E.plan i (xRoot i)
+            (fun d g => xMid i d g
+              + if d = d0 ∧ g = g0 then 1 else 0)
+            (alpha0 i) (alpha1 i)) := by
+      apply E.U_mono i
+      · intro n g
+        cases n with
+        | inl _ => simp [plan]
+        | inr n =>
+            cases n with
+            | inl d =>
+                simp only [plan]
+                split_ifs <;> linarith
+            | inr de =>
+                obtain ⟨d, e⟩ := de
+                simp [plan]
+      · exact ⟨Sum.inr (Sum.inl d0), g0, by simp [plan]⟩
+    linarith
+  have hq0_pos : ∀ k, 0 < q0 k := by
+    intro k0
+    refine lt_of_le_of_ne
+      (hP_nonneg (Sum.inr (Sum.inr (Sum.inl k0)))) ?_
+    intro hzero
+    obtain ⟨i⟩ := ‹Nonempty I›
+    obtain ⟨d0, g0, hdiv⟩ := E.divMid_pos_somewhere k0
+    have hle := hopt i (xRoot i) (xMid i)
+      (fun k => alpha0 i k + if k = k0 then 1 else 0)
+      (alpha1 i)
+      (hxRoot_nonneg i) (hxMid_nonneg i)
+      (fun k => by
+        split_ifs <;> linarith [ha0_nonneg i k])
+      (ha1_nonneg i)
+      (by
+        have hval : valueOf pRoot pMid q0 q1 (xRoot i) (xMid i)
+              (fun k => alpha0 i k + if k = k0 then 1 else 0)
+              (alpha1 i)
+            = valueOf pRoot pMid q0 q1 (xRoot i) (xMid i)
+                (alpha0 i) (alpha1 i) + q0 k0 := by
+          unfold valueOf
+          rw [GeneralOwnershipClaimTrade.claimPortfolioValue_indicator]
+          ring
+        have hqk : q0 k0 = 0 := hzero.symm
+        rw [hval, hqk, add_zero]
+        exact hbudget_le i)
+    have hsum_eq : ∀ d g,
+        (∑ k, (alpha0 i k + if k = k0 then (1 : ℝ) else 0)
+            * E.divMid k d g)
+          = (∑ k, alpha0 i k * E.divMid k d g)
+            + E.divMid k0 d g := by
+      intro d g
+      calc (∑ k, (alpha0 i k + if k = k0 then (1 : ℝ) else 0)
+              * E.divMid k d g)
+          = ∑ k, (alpha0 i k * E.divMid k d g
+              + if k = k0 then E.divMid k0 d g else 0) := by
+            refine Finset.sum_congr rfl fun k _ => ?_
+            by_cases h : k = k0
+            · subst h
+              simp
+              ring
+            · simp [h]
+        _ = (∑ k, alpha0 i k * E.divMid k d g)
+            + ∑ k, (if k = k0 then E.divMid k0 d g else 0) :=
+            Finset.sum_add_distrib
+        _ = (∑ k, alpha0 i k * E.divMid k d g)
+            + E.divMid k0 d g := by simp
+    have hgt : E.U i (E.plan i (xRoot i) (xMid i)
+          (alpha0 i) (alpha1 i))
+        < E.U i (E.plan i (xRoot i) (xMid i)
+            (fun k => alpha0 i k + if k = k0 then 1 else 0)
+            (alpha1 i)) := by
+      apply E.U_mono i
+      · intro n g
+        cases n with
+        | inl _ => simp [plan]
+        | inr n =>
+            cases n with
+            | inl d =>
+                simp only [plan]
+                rw [hsum_eq d g]
+                have hdivnn := E.divMid_nonneg k0 d g
+                linarith
+            | inr de =>
+                obtain ⟨d, e⟩ := de
+                simp [plan]
+      · refine ⟨Sum.inr (Sum.inl d0), g0, ?_⟩
+        simp only [plan]
+        rw [hsum_eq d0 g0]
+        have hdiv' : 0 < E.divMid k0 d0 g0 := hdiv
+        linarith
+    linarith
+  have hq1_pos : ∀ d k, 0 < q1 d k := by
+    intro d0 k0
+    refine lt_of_le_of_ne
+      (hP_nonneg (Sum.inr (Sum.inr (Sum.inr (d0, k0))))) ?_
+    intro hzero
+    obtain ⟨i⟩ := ‹Nonempty I›
+    obtain ⟨e0, g0, hdiv⟩ := E.divLeaf_pos_somewhere k0 d0
+    have hle := hopt i (xRoot i) (xMid i) (alpha0 i)
+      (fun d k => alpha1 i d k
+        + if d = d0 ∧ k = k0 then 1 else 0)
+      (hxRoot_nonneg i) (hxMid_nonneg i) (ha0_nonneg i)
+      (fun d k => by
+        split_ifs <;> linarith [ha1_nonneg i d k])
+      (by
+        have hval : valueOf pRoot pMid q0 q1 (xRoot i) (xMid i)
+              (alpha0 i)
+              (fun d k => alpha1 i d k
+                + if d = d0 ∧ k = k0 then 1 else 0)
+            = valueOf pRoot pMid q0 q1 (xRoot i) (xMid i)
+                (alpha0 i) (alpha1 i) + q1 d0 k0 := by
+          unfold valueOf
+          rw [claimSum_indicator]
+          ring
+        have hqk : q1 d0 k0 = 0 := hzero.symm
+        rw [hval, hqk, add_zero]
+        exact hbudget_le i)
+    have hsum_eq : ∀ d e g,
+        (∑ k, (alpha1 i d k
+              + if d = d0 ∧ k = k0 then (1 : ℝ) else 0)
+            * E.divLeaf k d e g)
+          = (∑ k, alpha1 i d k * E.divLeaf k d e g)
+            + if d = d0 then E.divLeaf k0 d e g else 0 := by
+      intro d e g
+      by_cases hd : d = d0
+      · rw [hd]
+        simp only [true_and, ite_true]
+        calc (∑ k, (alpha1 i d0 k
+                + if k = k0 then (1 : ℝ) else 0)
+              * E.divLeaf k d0 e g)
+            = ∑ k, (alpha1 i d0 k * E.divLeaf k d0 e g
+                + if k = k0 then E.divLeaf k0 d0 e g else 0) := by
+              refine Finset.sum_congr rfl fun k _ => ?_
+              by_cases h : k = k0
+              · subst h
+                simp
+                ring
+              · simp [h]
+          _ = (∑ k, alpha1 i d0 k * E.divLeaf k d0 e g)
+              + ∑ k, (if k = k0 then E.divLeaf k0 d0 e g
+                  else 0) := Finset.sum_add_distrib
+          _ = (∑ k, alpha1 i d0 k * E.divLeaf k d0 e g)
+              + E.divLeaf k0 d0 e g := by simp
+      · simp [hd]
+    have hgt : E.U i (E.plan i (xRoot i) (xMid i)
+          (alpha0 i) (alpha1 i))
+        < E.U i (E.plan i (xRoot i) (xMid i) (alpha0 i)
+            (fun d k => alpha1 i d k
+              + if d = d0 ∧ k = k0 then 1 else 0)) := by
+      apply E.U_mono i
+      · intro n g
+        cases n with
+        | inl _ => simp [plan]
+        | inr n =>
+            cases n with
+            | inl d => simp [plan]
+            | inr de =>
+                obtain ⟨d, e⟩ := de
+                simp only [plan]
+                rw [hsum_eq d e g]
+                split_ifs with hd
+                · have hdivnn := E.divLeaf_nonneg k0 d e g
+                  linarith
+                · linarith
+      · refine ⟨Sum.inr (Sum.inr (d0, e0)), g0, ?_⟩
+        simp only [plan, true_and]
+        have hsum0 := hsum_eq d0 e0 g0
+        simp only [true_and, ite_true] at hsum0
+        rw [hsum0]
+        have hdiv' : 0 < E.divLeaf k0 d0 e0 g0 := hdiv
+        linarith
+    linarith
+  -- Budget exhaustion.
+  have hbudget_eq : ∀ i, valueOf pRoot pMid q0 q1 (xRoot i)
+        (xMid i) (alpha0 i) (alpha1 i)
+      = wealthOf E pRoot pMid q0 q1 i := by
+    intro i
+    have h := ArrowDebreu.budget_binds (E.utilityOf i)
+      (E.utilityOf_semistrict i) (E.utilityOf_nonsatiation i) P
+      (MaximumTheorem.val P (E.toArrow.ω i)
+        + ∑ j : Empty, E.toArrow.θ i j
+            * MaximumTheorem.val P (y j))
+      (z i) (hz i).1 (hz i).2
+    rw [hwealth i, hvalue_z i] at h
+    exact h
+  -- Exact clearing from complementary slackness and positive prices.
+  have hPpos : ∀ s, 0 < P s := by
+    intro s
+    cases s with
+    | inl g => exact hpRoot_pos g
+    | inr s =>
+        cases s with
+        | inl dg =>
+            obtain ⟨d, g⟩ := dg
+            exact hpMid_pos d g
+        | inr s =>
+            cases s with
+            | inl k => exact hq0_pos k
+            | inr dk =>
+                obtain ⟨d, k⟩ := dk
+                exact hq1_pos d k
+  have hclear_exact : ∀ s, ∑ i, z i s = ∑ i, E.endowment i s := by
+    intro s
+    have h := hcs s
+    simp only [Finset.univ_eq_empty, Finset.sum_empty,
+      add_zero] at h
+    have hdiff : (∑ i, E.endowment i s) - ∑ i, z i s = 0 :=
+      (mul_eq_zero.mp h).resolve_left (hPpos s).ne'
+    linarith
+  have hroot_clear : ∀ g, ∑ i, xRoot i g
+      = (∑ i, E.omegaRoot i g)
+        - ∑ k, reqRoot E.Δ E.stockRoot E.stockMid k g := by
+    intro g
+    have h := hclear_exact (Sum.inl g)
+    have hsum : (∑ i, E.endowment i (Sum.inl g))
+        = (∑ i, E.omegaRoot i g)
+          - ∑ k, reqRoot E.Δ E.stockRoot E.stockMid k g := by
+      show (∑ i, E.endowRoot i g) = _
+      unfold endowRoot
+      rw [Finset.sum_sub_distrib]
+      congr 1
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [← Finset.sum_mul, E.theta_sum k, one_mul]
+    rw [hsum] at h
+    exact h
+  have hmid_clear : ∀ d g, ∑ i, xMid i d g
+      = (∑ i, E.omegaMid i d g)
+        - ∑ k, reqMid E.Δ E.stockMid E.stockLeaf k d g := by
+    intro d g
+    have h := hclear_exact (Sum.inr (Sum.inl (d, g)))
+    have hsum : (∑ i, E.endowment i (Sum.inr (Sum.inl (d, g))))
+        = (∑ i, E.omegaMid i d g)
+          - ∑ k, reqMid E.Δ E.stockMid E.stockLeaf k d g := by
+      show (∑ i, E.endowMid i d g) = _
+      unfold endowMid
+      rw [Finset.sum_sub_distrib]
+      congr 1
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [← Finset.sum_mul, E.theta_sum k, one_mul]
+    rw [hsum] at h
+    exact h
+  have ha0_clear : ∀ k, ∑ i, alpha0 i k = 1 := by
+    intro k
+    have h := hclear_exact (Sum.inr (Sum.inr (Sum.inl k)))
+    show (∑ i, alpha0 i k) = 1
+    have hsum : (∑ i, E.endowment i
+          (Sum.inr (Sum.inr (Sum.inl k))))
+        = ∑ i, E.theta i k := rfl
+    rw [hsum, E.theta_sum k] at h
+    exact h
+  have ha1_clear : ∀ d k, ∑ i, alpha1 i d k = 1 := by
+    intro d k
+    have h := hclear_exact (Sum.inr (Sum.inr (Sum.inr (d, k))))
+    have hsum : (∑ i, E.endowment i
+          (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        = ∑ i, E.theta i k := rfl
+    rw [hsum, E.theta_sum k] at h
+    exact h
+  have hmid_agg : ∀ d g, ∑ i, E.plan i (xRoot i) (xMid i)
+        (alpha0 i) (alpha1 i) (Sum.inr (Sum.inl d)) g
+      = ((∑ i, E.omegaMid i d g)
+          - ∑ k, reqMid E.Δ E.stockMid E.stockLeaf k d g)
+        + ∑ k, E.divMid k d g := by
+    intro d g
+    simp only [plan, Finset.sum_add_distrib]
+    rw [hmid_clear d g]
+    congr 1
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [← Finset.sum_mul, ha0_clear k, one_mul]
+  have hleaf_agg : ∀ d e g, ∑ i, E.plan i (xRoot i) (xMid i)
+        (alpha0 i) (alpha1 i) (Sum.inr (Sum.inr (d, e))) g
+      = (∑ i, E.endowLeaf i d e g)
+        + ∑ k, E.divLeaf k d e g := by
+    intro d e g
+    simp only [plan, Finset.sum_add_distrib]
+    congr 1
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [← Finset.sum_mul, ha1_clear d k, one_mul]
+  have hnet_agg : (∑ i, ((claimPortfolioValue q0 (alpha0 i)
+          + ∑ d, claimPortfolioValue (q1 d) (alpha1 i d))
+        - (claimPortfolioValue q0 (E.theta i)
+          + ∑ d, claimPortfolioValue (q1 d) (E.theta i)))) = 0 := by
+    have hclaim_sum : ∀ (q : K -> ℝ) (a : I -> K -> ℝ),
+        (∀ k, ∑ i, a i k = 1) ->
+        ∑ i, claimPortfolioValue q (a i) = ∑ k, q k := by
+      intro q a ha
+      unfold claimPortfolioValue
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [← Finset.mul_sum, ha k, mul_one]
+    have h1 : ∑ i, (claimPortfolioValue q0 (alpha0 i)
+          + ∑ d, claimPortfolioValue (q1 d) (alpha1 i d))
+        = (∑ k, q0 k) + ∑ d, ∑ k, q1 d k := by
+      rw [Finset.sum_add_distrib, hclaim_sum q0 alpha0 ha0_clear]
+      congr 1
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun d _ => ?_
+      exact hclaim_sum (q1 d) (fun i => alpha1 i d)
+        (fun k => ha1_clear d k)
+    have h2 : ∑ i, (claimPortfolioValue q0 (E.theta i)
+          + ∑ d, claimPortfolioValue (q1 d) (E.theta i))
+        = (∑ k, q0 k) + ∑ d, ∑ k, q1 d k := by
+      rw [Finset.sum_add_distrib,
+        hclaim_sum q0 E.theta E.theta_sum]
+      congr 1
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun d _ => ?_
+      exact hclaim_sum (q1 d) E.theta E.theta_sum
+    rw [Finset.sum_sub_distrib, h1, h2, sub_self]
+  exact ⟨pRoot, pMid, q0, q1, xRoot, xMid, alpha0, alpha1,
+    hpRoot_pos, hpMid_pos, hq0_pos, hq1_pos, hP_sum,
+    hxRoot_nonneg, hxMid_nonneg, ha0_nonneg, ha1_nonneg,
+    hbudget_eq, hopt, hroot_clear, hmid_clear, ha0_clear,
+    ha1_clear, hmid_agg, hleaf_agg,
+    fun k d g => rfl, fun k d e g => rfl,
+    fun k d g => stockMid_le_reqRoot E.Δ E.stockRoot E.stockMid
+      k d g,
+    fun k d e g => stockLeaf_le_reqMid E.Δ E.stockMid E.stockLeaf
+      k d e g,
+    fun k g inv hinv hfeas =>
+      reqRoot_le_of_feasible E.Δ E.stockRoot E.stockMid k g
+        hinv hfeas,
+    fun k d g inv hinv hfeas =>
+      reqMid_le_of_feasible E.Δ E.stockMid E.stockLeaf k d g
+        hinv hfeas,
+    hnet_agg⟩
+
+end TreeEconomy
+
+/-! ### Witness: chosen root strips differ, no resale -/
+
+/-- Two households, one sector, intermediate and leaf shocks
+`Bool`, one good. Household zero weights intermediate consumption
+heavily; household one weights leaf consumption heavily. Stock is
+unit at every node, `Δ` is identity, and `F` is constant unit,
+so dividends are one by definition and required investment is
+zero: production and investment are vacuous in this witness. -/
+def witnessEconomy : TreeEconomy (Fin 2) Unit Bool Bool Unit where
+  U := fun i c => if i = 0 then
+      4 * c (Sum.inl ()) ()
+        + 2 * (c (Sum.inr (Sum.inl false)) ()
+            + c (Sum.inr (Sum.inl true)) ())
+        + (1 / 4) * (c (Sum.inr (Sum.inr (false, false))) ()
+            + c (Sum.inr (Sum.inr (false, true))) ()
+            + c (Sum.inr (Sum.inr (true, false))) ()
+            + c (Sum.inr (Sum.inr (true, true))) ())
+    else
+      4 * c (Sum.inl ()) ()
+        + (1 / 2) * (c (Sum.inr (Sum.inl false)) ()
+            + c (Sum.inr (Sum.inl true)) ())
+        + (c (Sum.inr (Sum.inr (false, false))) ()
+            + c (Sum.inr (Sum.inr (false, true))) ()
+            + c (Sum.inr (Sum.inr (true, false))) ()
+            + c (Sum.inr (Sum.inr (true, true))) ())
+  U_cont := by
+    intro i
+    by_cases h : i = 0 <;> simp only [h, ite_true, ite_false] <;>
+      continuity
+  U_concave := by
+    intro i
+    refine ⟨convex_univ, ?_⟩
+    intro c _ c' _ a b _ _ _
+    by_cases h : i = 0 <;>
+      simp only [h, ite_true, ite_false, Pi.add_apply,
+        Pi.smul_apply, smul_eq_mul] <;>
+      apply le_of_eq <;> ring
+  U_mono := by
+    intro i c c' hle hlt
+    obtain ⟨n, g, hn⟩ := hlt
+    have hroot := hle (Sum.inl ()) ()
+    have hmidF := hle (Sum.inr (Sum.inl false)) ()
+    have hmidT := hle (Sum.inr (Sum.inl true)) ()
+    have hleafFF := hle (Sum.inr (Sum.inr (false, false))) ()
+    have hleafFT := hle (Sum.inr (Sum.inr (false, true))) ()
+    have hleafTF := hle (Sum.inr (Sum.inr (true, false))) ()
+    have hleafTT := hle (Sum.inr (Sum.inr (true, true))) ()
+    have hstrict : c (Sum.inl ()) () < c' (Sum.inl ()) ()
+        ∨ c (Sum.inr (Sum.inl false)) ()
+            < c' (Sum.inr (Sum.inl false)) ()
+        ∨ c (Sum.inr (Sum.inl true)) ()
+            < c' (Sum.inr (Sum.inl true)) ()
+        ∨ c (Sum.inr (Sum.inr (false, false))) ()
+            < c' (Sum.inr (Sum.inr (false, false))) ()
+        ∨ c (Sum.inr (Sum.inr (false, true))) ()
+            < c' (Sum.inr (Sum.inr (false, true))) ()
+        ∨ c (Sum.inr (Sum.inr (true, false))) ()
+            < c' (Sum.inr (Sum.inr (true, false))) ()
+        ∨ c (Sum.inr (Sum.inr (true, true))) ()
+            < c' (Sum.inr (Sum.inr (true, true))) () := by
+      cases g
+      cases n with
+      | inl u =>
+          cases u
+          exact Or.inl hn
+      | inr n =>
+          cases n with
+          | inl d =>
+              cases d with
+              | false => exact Or.inr (Or.inl hn)
+              | true => exact Or.inr (Or.inr (Or.inl hn))
+          | inr de =>
+              obtain ⟨d, e⟩ := de
+              cases d with
+              | false =>
+                  cases e with
+                  | false =>
+                      exact Or.inr (Or.inr (Or.inr (Or.inl hn)))
+                  | true =>
+                      exact Or.inr (Or.inr (Or.inr
+                        (Or.inr (Or.inl hn))))
+              | true =>
+                  cases e with
+                  | false =>
+                      exact Or.inr (Or.inr (Or.inr
+                        (Or.inr (Or.inr (Or.inl hn)))))
+                  | true =>
+                      exact Or.inr (Or.inr (Or.inr
+                        (Or.inr (Or.inr (Or.inr hn)))))
+    by_cases h : i = 0 <;> simp only [h, ite_true, ite_false] <;>
+      rcases hstrict with hs | hs | hs | hs | hs | hs | hs <;>
+      linarith
+  omegaRoot := fun _ _ => 1
+  omegaRoot_pos := fun _ _ => one_pos
+  omegaMid := fun _ _ _ => 1
+  omegaMid_pos := fun _ _ _ => one_pos
+  endowLeaf := fun _ _ _ _ => 0
+  endowLeaf_nonneg := fun _ _ _ _ => le_rfl
+  theta := fun _ _ => 1 / 2
+  theta_pos := fun _ _ => by norm_num
+  theta_sum := by
+    intro k
+    norm_num [Fin.sum_univ_two]
+  Δ := fun _ s => s
+  stockRoot := fun _ _ => 1
+  stockRoot_nonneg := fun _ _ => zero_le_one
+  stockMid := fun _ _ _ => 1
+  stockMid_nonneg := fun _ _ _ => zero_le_one
+  stockLeaf := fun _ _ _ _ => 1
+  stockLeaf_nonneg := fun _ _ _ _ => zero_le_one
+  F := fun _ _ _ => 1
+  F_nonneg := fun _ _ _ _ => zero_le_one
+  divMid_pos_somewhere := fun _ => ⟨false, (), one_pos⟩
+  divLeaf_pos_somewhere := fun _ _ => ⟨false, (), one_pos⟩
+  affordRoot := by
+    intro i g
+    have hreq : reqRoot
+        ((fun _ s => s) : Unit -> (Unit -> ℝ) -> Unit -> ℝ)
+        ((fun _ _ => 1) : Unit -> Unit -> ℝ)
+        ((fun _ _ _ => 1) : Unit -> Bool -> Unit -> ℝ) () g = 0 := by
+      simp [reqRoot]
+    simp [hreq]
+  affordMid := by
+    intro i d g
+    have hreq : reqMid
+        ((fun _ s => s) : Unit -> (Unit -> ℝ) -> Unit -> ℝ)
+        ((fun _ _ _ => 1) : Unit -> Bool -> Unit -> ℝ)
+        ((fun _ _ _ _ => 1) :
+          Unit -> Bool -> Bool -> Unit -> ℝ) () d g = 0 := by
+      simp [reqMid]
+    simp [hreq]
+
+theorem witness_reqRoot (k g : Unit) :
+    reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+        witnessEconomy.stockMid k g = 0 := by
+  cases k
+  cases g
+  simp [reqRoot, witnessEconomy]
+
+theorem witness_reqMid (k : Unit) (d : Bool) (g : Unit) :
+    reqMid witnessEconomy.Δ witnessEconomy.stockMid
+        witnessEconomy.stockLeaf k d g = 0 := by
+  cases k
+  cases g
+  simp [reqMid, witnessEconomy]
+
+theorem witness_divMid (k : Unit) (d : Bool) (g : Unit) :
+    witnessEconomy.divMid k d g = 1 := rfl
+
+theorem witness_divLeaf (k : Unit) (d e : Bool) (g : Unit) :
+    witnessEconomy.divLeaf k d e g = 1 := rfl
+
+/-- Applying the headline to the witness economy forces the
+chosen root strips to `(1, 0)` for the intermediate dividend and
+`(0, 1)` for every leaf dividend strip. Both strips are chosen
+at the root in one budget; there is no resale at the
+intermediate node and no sequential holding period. Dividends
+are one by definition from constant `F` and required investment
+is zero, so production and investment are vacuous here. No
+unique price is claimed. -/
+theorem witness_tree_trade :
+    ∃ (pRoot : Unit -> ℝ) (pMid : Bool -> Unit -> ℝ)
+      (q0 : Unit -> ℝ) (q1 : Bool -> Unit -> ℝ)
+      (_xRoot : Fin 2 -> Unit -> ℝ)
+      (_xMid : Fin 2 -> Bool -> Unit -> ℝ)
+      (alpha0 : Fin 2 -> Unit -> ℝ)
+      (alpha1 : Fin 2 -> Bool -> Unit -> ℝ),
+      (∀ g, 0 < pRoot g) ∧ (∀ d g, 0 < pMid d g) ∧
+      (∀ k, 0 < q0 k) ∧ (∀ d k, 0 < q1 d k) ∧
+      alpha0 0 () = 1 ∧ alpha0 1 () = 0 ∧
+      (∀ d, alpha1 0 d () = 0) ∧ (∀ d, alpha1 1 d () = 1) ∧
+      (∀ d, alpha1 0 d () ≠ alpha0 0 ()) ∧
+      alpha0 ≠ witnessEconomy.theta ∧
+      (∀ k, ∑ i, alpha0 i k = 1) ∧
+      (∀ d k, ∑ i, alpha1 i d k = 1) ∧
+      (∀ k d g, witnessEconomy.divMid k d g = 1) ∧
+      (∀ k d e g, witnessEconomy.divLeaf k d e g = 1) ∧
+      (∀ k g, reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+          witnessEconomy.stockMid k g = 0) ∧
+      (∀ k d g, reqMid witnessEconomy.Δ witnessEconomy.stockMid
+          witnessEconomy.stockLeaf k d g = 0) := by
+  obtain ⟨pRoot, pMid, q0, q1, xRoot, xMid, alpha0, alpha1,
+    hpR, hpM, hq0, hq1, _hsum, hxR0, hxM0, ha00, ha10,
+    hbudget, hopt, hrootclear, hmidclear, ha0clear, ha1clear,
+    _hmidagg, _hleafagg, _hdivM, _hdivL, _hstockM, _hstockL,
+    _hreqM, _hreqL, _hnet⟩ :=
+    witnessEconomy.tree_trade_equilibrium_exists
+  have hpR' : 0 < pRoot () := hpR ()
+  have hq0' : 0 < q0 () := hq0 ()
+  have hq1' : ∀ d, 0 < q1 d () := fun d => hq1 d ()
+  have hpM' : ∀ d, 0 < pMid d () := fun d => hpM d ()
+  have hroot2 : xRoot 0 () + xRoot 1 () = 2 := by
+    have h := hrootclear ()
+    rw [Fin.sum_univ_two] at h
+    simp only [Finset.univ_unique, Finset.sum_singleton,
+      witness_reqRoot, sub_zero] at h
+    have homega : (∑ i, witnessEconomy.omegaRoot i ()) = 2 := by
+      simp [witnessEconomy]
+    rw [homega] at h
+    exact h
+  have hmid2 : ∀ d, xMid 0 d () + xMid 1 d () = 2 := by
+    intro d
+    have h := hmidclear d ()
+    rw [Fin.sum_univ_two] at h
+    simp only [Finset.univ_unique, Finset.sum_singleton,
+      witness_reqMid, sub_zero] at h
+    have homega : (∑ i, witnessEconomy.omegaMid i d ()) = 2 := by
+      simp [witnessEconomy]
+    rw [homega] at h
+    exact h
+  have ha0sum : alpha0 0 () + alpha0 1 () = 1 := by
+    have h := ha0clear ()
+    rwa [Fin.sum_univ_two] at h
+  have ha1sum : ∀ d, alpha1 0 d () + alpha1 1 d () = 1 := by
+    intro d
+    have h := ha1clear d ()
+    rwa [Fin.sum_univ_two] at h
+  have hbud : ∀ i, pRoot () * xRoot i ()
+        + pMid false () * xMid i false ()
+        + pMid true () * xMid i true ()
+        + q0 () * alpha0 i ()
+        + q1 false () * alpha1 i false ()
+        + q1 true () * alpha1 i true ()
+      = pRoot () + pMid false () + pMid true ()
+        + (q0 () + q1 false () + q1 true ()) / 2 := by
+    intro i
+    have h := hbudget i
+    simp only [valueOf, wealthOf, rootValue, midValue,
+      claimPortfolioValue, Finset.univ_unique, Finset.sum_singleton,
+      Fintype.sum_bool, witness_reqRoot, witness_reqMid] at h
+    simp only [witnessEconomy] at h
+    linarith only [h]
+  have hutil : ∀ (i : Fin 2) (xR : Unit -> ℝ)
+        (xM : Bool -> Unit -> ℝ) (a0 : Unit -> ℝ)
+        (a1 : Bool -> Unit -> ℝ),
+      witnessEconomy.U i (witnessEconomy.plan i xR xM a0 a1)
+        = if i = 0 then
+            4 * xR () + 2 * xM false () + 2 * xM true ()
+              + 4 * a0 () + (1 / 2) * a1 false ()
+              + (1 / 2) * a1 true ()
+          else
+            4 * xR () + (1 / 2) * xM false ()
+              + (1 / 2) * xM true ()
+              + a0 () + 2 * a1 false () + 2 * a1 true () := by
+    intro i xR xM a0 a1
+    by_cases h : i = 0 <;>
+      simp [witnessEconomy, TreeEconomy.plan, TreeEconomy.divMid,
+        TreeEconomy.divLeaf, h] <;> ring
+  -- One perturbation principle for the witness: a budget-feasible
+  -- change in root goods, intermediate goods and holdings cannot
+  -- raise linear utility.
+  have hperturb : ∀ (i : Fin 2) (dxR dxMF dxMT da0 da1F da1T : ℝ),
+      0 ≤ xRoot i () + dxR ->
+      0 ≤ xMid i false () + dxMF ->
+      0 ≤ xMid i true () + dxMT ->
+      0 ≤ alpha0 i () + da0 ->
+      0 ≤ alpha1 i false () + da1F ->
+      0 ≤ alpha1 i true () + da1T ->
+      pRoot () * dxR + pMid false () * dxMF
+          + pMid true () * dxMT + q0 () * da0
+          + q1 false () * da1F + q1 true () * da1T ≤ 0 ->
+      (if i = 0 then
+          4 * dxR + 2 * dxMF + 2 * dxMT + 4 * da0
+            + (1 / 2) * da1F + (1 / 2) * da1T
+        else
+          4 * dxR + (1 / 2) * dxMF + (1 / 2) * dxMT + da0
+            + 2 * da1F + 2 * da1T) ≤ 0 := by
+    intro i dxR dxMF dxMT da0 da1F da1T h1 h2 h3 h4 h5 h6 hchange
+    have hle := hopt i
+      (fun _ => xRoot i () + dxR)
+      (fun d _ => xMid i d ()
+        + match d with | false => dxMF | true => dxMT)
+      (fun _ => alpha0 i () + da0)
+      (fun d _ => alpha1 i d ()
+        + match d with | false => da1F | true => da1T)
+      (fun g => by cases g; exact h1)
+      (fun d g => by
+        cases g
+        cases d with
+        | false => simpa using h2
+        | true => simpa using h3)
+      (fun k => by cases k; exact h4)
+      (fun d k => by
+        cases k
+        cases d with
+        | false => simpa using h5
+        | true => simpa using h6)
+      (by
+        have hval : valueOf pRoot pMid q0 q1
+              (fun _ => xRoot i () + dxR)
+              (fun d _ => xMid i d ()
+                + match d with | false => dxMF | true => dxMT)
+              (fun _ => alpha0 i () + da0)
+              (fun d _ => alpha1 i d ()
+                + match d with | false => da1F | true => da1T)
+            = valueOf pRoot pMid q0 q1 (xRoot i) (xMid i)
+                (alpha0 i) (alpha1 i)
+              + (pRoot () * dxR + pMid false () * dxMF
+                + pMid true () * dxMT + q0 () * da0
+                + q1 false () * da1F + q1 true () * da1T) := by
+          simp only [valueOf, rootValue, midValue,
+            claimPortfolioValue, Finset.univ_unique,
+            Finset.sum_singleton, Fintype.sum_bool]
+          simp
+          ring
+        rw [hval, hbudget i]
+        linarith only [hchange])
+    rw [hutil i, hutil i] at hle
+    by_cases hi : i = 0 <;> simp only [hi, ite_true, ite_false]
+      at hle ⊢ <;> linarith only [hle]
+  have hpRne : pRoot () ≠ 0 := hpR'.ne'
+  have hq0ne : q0 () ≠ 0 := hq0'.ne'
+  have hq1F : 0 < q1 false () := hq1' false
+  have hq1T : 0 < q1 true () := hq1' true
+  -- Price bounds from selling a held claim for root goods, and
+  -- from buying a claim with root goods.
+  have hq0_le_of_alpha01_pos : 0 < alpha0 1 () ->
+      q0 () ≤ pRoot () / 4 := by
+    intro ha
+    have hchange := hperturb 1
+      (q0 () * (alpha0 1 () / 2) / pRoot ()) 0 0
+      (-(alpha0 1 () / 2)) 0 0
+      (add_nonneg (hxR0 1 ())
+        (div_nonneg (mul_nonneg hq0'.le (by linarith))
+          hpR'.le))
+      (by simp [hxM0 1 false ()])
+      (by simp [hxM0 1 true ()])
+      (by linarith only [ha00 1 ()])
+      (by simp [ha10 1 false ()])
+      (by simp [ha10 1 true ()])
+      (by field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne']; linarith only [ha])
+    norm_num at hchange
+    have hmul := mul_le_mul_of_nonneg_right hchange hpR'.le
+    field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] at hmul
+    nlinarith only [hmul, ha, hpR', hq0']
+  have hq0_ge_of_xRoot0_pos : 0 < xRoot 0 () ->
+      pRoot () ≤ q0 () := by
+    intro hx
+    have hchange := hperturb 0 (-(xRoot 0 () / 2)) 0 0
+      (pRoot () * xRoot 0 () / (2 * q0 ())) 0 0
+      (by linarith only [hxR0 0 ()])
+      (by simp [hxM0 0 false ()])
+      (by simp [hxM0 0 true ()])
+      (add_nonneg (ha00 0 ())
+        (div_nonneg (mul_nonneg hpR'.le hx.le)
+          (by positivity)))
+      (by simp [ha10 0 false ()])
+      (by simp [ha10 0 true ()])
+      (by field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne']; linarith only [hx])
+    norm_num at hchange
+    have hmul := mul_le_mul_of_nonneg_right hchange hq0'.le
+    field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] at hmul
+    nlinarith only [hmul, hx, hpR', hq0']
+  have hq1_le_of_alpha10_pos : ∀ d, 0 < alpha1 0 d () ->
+      q1 d () ≤ pRoot () / 8 := by
+    intro d ha
+    have hchange := hperturb 0
+      (q1 d () * (alpha1 0 d () / 2) / pRoot ()) 0 0 0
+      (if d = false then -(alpha1 0 d () / 2) else 0)
+      (if d = false then 0 else -(alpha1 0 d () / 2))
+      (add_nonneg (hxR0 0 ())
+        (div_nonneg (mul_nonneg (hq1' d).le (by linarith))
+          hpR'.le))
+      (by simp [hxM0 0 false ()])
+      (by simp [hxM0 0 true ()])
+      (by simp [ha00 0 ()])
+      (by cases d <;> simp <;> linarith only [ha10 0 false (), ha])
+      (by cases d <;> simp <;> linarith only [ha10 0 true (), ha])
+      (by cases d <;> simp <;> field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] <;> linarith only [ha])
+    cases d <;> norm_num at hchange
+    · have hmul := mul_le_mul_of_nonneg_right hchange hpR'.le
+      field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] at hmul
+      nlinarith only [hmul, ha, hpR', hq1F]
+    · have hmul := mul_le_mul_of_nonneg_right hchange hpR'.le
+      field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] at hmul
+      nlinarith only [hmul, ha, hpR', hq1T]
+  have hq1_ge_of_xRoot1_pos : ∀ d, 0 < xRoot 1 () ->
+      pRoot () / 2 ≤ q1 d () := by
+    intro d hx
+    have hchange := hperturb 1 (-(xRoot 1 () / 2)) 0 0 0
+      (if d = false
+        then pRoot () * xRoot 1 () / (2 * q1 d ()) else 0)
+      (if d = false then 0
+        else pRoot () * xRoot 1 () / (2 * q1 d ()))
+      (by linarith only [hxR0 1 ()])
+      (by simp [hxM0 1 false ()])
+      (by simp [hxM0 1 true ()])
+      (by simp [ha00 1 ()])
+      (by
+        cases d <;> simp
+        · exact add_nonneg (ha10 1 false ())
+            (div_nonneg (mul_nonneg hpR'.le hx.le)
+              (by positivity))
+        · exact ha10 1 false ())
+      (by
+        cases d <;> simp
+        · exact ha10 1 true ()
+        · exact add_nonneg (ha10 1 true ())
+            (div_nonneg (mul_nonneg hpR'.le hx.le)
+              (by positivity)))
+      (by cases d <;> simp <;> field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] <;> linarith only [hx])
+    cases d <;> norm_num at hchange
+    · have hmul := mul_le_mul_of_nonneg_right hchange hq1F.le
+      field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] at hmul
+      nlinarith only [hmul, hx, hpR', hq1F]
+    · have hmul := mul_le_mul_of_nonneg_right hchange hq1T.le
+      field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] at hmul
+      nlinarith only [hmul, hx, hpR', hq1T]
+  have hclaim1_bound : ∀ d,
+      q1 d () * alpha1 1 d () ≤ pRoot () / 2 := by
+    intro d
+    by_cases ha : alpha1 1 d () = 0
+    · simp only [ha, mul_zero]
+      linarith only [hpR']
+    · have hapos : 0 < alpha1 1 d () :=
+        lt_of_le_of_ne (ha10 1 d ()) (Ne.symm ha)
+      have hchange := hperturb 1
+        (q1 d () * (alpha1 1 d () / 2) / pRoot ()) 0 0 0
+        (if d = false then -(alpha1 1 d () / 2) else 0)
+        (if d = false then 0 else -(alpha1 1 d () / 2))
+        (add_nonneg (hxR0 1 ())
+          (div_nonneg (mul_nonneg (hq1' d).le (by linarith))
+            hpR'.le))
+        (by simp [hxM0 1 false ()])
+        (by simp [hxM0 1 true ()])
+        (by simp [ha00 1 ()])
+        (by cases d <;> simp <;>
+          linarith only [ha10 1 false (), hapos])
+        (by cases d <;> simp <;>
+          linarith only [ha10 1 true (), hapos])
+        (by cases d <;> simp <;> field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] <;>
+          linarith only [hapos])
+      have hq1le : q1 d () ≤ pRoot () / 2 := by
+        cases d <;> norm_num at hchange
+        · have hmul :=
+            mul_le_mul_of_nonneg_right hchange hpR'.le
+          field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] at hmul
+          nlinarith only [hmul, hapos, hpR', hq1F]
+        · have hmul :=
+            mul_le_mul_of_nonneg_right hchange hpR'.le
+          field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] at hmul
+          nlinarith only [hmul, hapos, hpR', hq1T]
+      have hale : alpha1 1 d () ≤ 1 := by
+        have h := ha1sum d
+        linarith only [ha10 0 d (), h]
+      nlinarith only [hq1le, hale, hapos, hpR', hq1' d,
+        mul_le_mul hq1le hale hapos.le (by linarith only [hpR'])]
+  -- Root holdings are forced to household zero.
+  have ha01 : alpha0 1 () = 0 := by
+    by_contra hne
+    have ha01pos : 0 < alpha0 1 () :=
+      lt_of_le_of_ne (ha00 1 ()) (Ne.symm hne)
+    have hq0le : q0 () ≤ pRoot () / 4 :=
+      hq0_le_of_alpha01_pos ha01pos
+    by_cases hx0 : xRoot 0 () = 0
+    · have hx1 : xRoot 1 () = 2 := by linarith only [hroot2, hx0]
+      have hq1ge : ∀ d, pRoot () / 2 ≤ q1 d () :=
+        fun d => hq1_ge_of_xRoot1_pos d (by linarith only [hx1])
+      have ha10zero : ∀ d, alpha1 0 d () = 0 := by
+        intro d
+        by_contra hne1
+        have hapos : 0 < alpha1 0 d () :=
+          lt_of_le_of_ne (ha10 0 d ()) (Ne.symm hne1)
+        have hchange := hperturb 0 0 0 0
+          (q1 d () * (alpha1 0 d () / 2) / q0 ())
+          (if d = false then -(alpha1 0 d () / 2) else 0)
+          (if d = false then 0 else -(alpha1 0 d () / 2))
+          (by simp [hxR0 0 ()])
+          (by simp [hxM0 0 false ()])
+          (by simp [hxM0 0 true ()])
+          (add_nonneg (ha00 0 ())
+            (div_nonneg
+              (mul_nonneg (hq1' d).le (by linarith)) hq0'.le))
+          (by cases d <;> simp <;>
+            linarith only [ha10 0 false (), hapos])
+          (by cases d <;> simp <;>
+            linarith only [ha10 0 true (), hapos])
+          (by cases d <;> simp <;> field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] <;>
+            linarith only [hapos])
+        have hq1le : q1 d () ≤ q0 () / 8 := by
+          cases d <;> norm_num at hchange
+          · have hmul :=
+              mul_le_mul_of_nonneg_right hchange hq0'.le
+            field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] at hmul
+            nlinarith only [hmul, hapos, hq0', hq1F]
+          · have hmul :=
+              mul_le_mul_of_nonneg_right hchange hq0'.le
+            field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] at hmul
+            nlinarith only [hmul, hapos, hq0', hq1T]
+        have h1 := hq1ge d
+        linarith only [hq1le, hq0le, h1, hpR']
+      have hmidbound : ∀ d,
+          pMid d () * xMid 0 d () ≤ pRoot () / 4 := by
+        intro d
+        by_cases hx : xMid 0 d () = 0
+        · simp only [hx, mul_zero]
+          linarith only [hpR']
+        · have hxpos : 0 < xMid 0 d () :=
+            lt_of_le_of_ne (hxM0 0 d ()) (Ne.symm hx)
+          have hchange := hperturb 0 0
+            (if d = false then -(xMid 0 d () / 2) else 0)
+            (if d = false then 0 else -(xMid 0 d () / 2))
+            (pMid d () * (xMid 0 d () / 2) / q0 ()) 0 0
+            (by simp [hxR0 0 ()])
+            (by cases d <;> simp <;>
+              linarith only [hxM0 0 false (), hxpos])
+            (by cases d <;> simp <;>
+              linarith only [hxM0 0 true (), hxpos])
+            (add_nonneg (ha00 0 ())
+              (div_nonneg
+                (mul_nonneg (hpM' d).le (by linarith)) hq0'.le))
+            (by simp [ha10 0 false ()])
+            (by simp [ha10 0 true ()])
+            (by cases d <;> simp <;> field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] <;>
+              linarith only [hxpos])
+          have hple : pMid d () ≤ q0 () / 2 := by
+            cases d <;> norm_num at hchange
+            · have hmul :=
+                mul_le_mul_of_nonneg_right hchange hq0'.le
+              field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] at hmul
+              nlinarith only [hmul, hxpos, hq0', hpM' false]
+            · have hmul :=
+                mul_le_mul_of_nonneg_right hchange hq0'.le
+              field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] at hmul
+              nlinarith only [hmul, hxpos, hq0', hpM' true]
+          have hxle : xMid 0 d () ≤ 2 := by
+            have h := hmid2 d
+            linarith only [hxM0 1 d (), h]
+          have hprod := mul_le_mul hple hxle hxpos.le
+            (by linarith only [hq0'])
+          nlinarith only [hprod, hq0le, hpR']
+      have ha00le : alpha0 0 () ≤ 1 := by
+        linarith only [ha0sum, ha00 1 ()]
+      have hbud0 := hbud 0
+      rw [hx0, ha10zero false, ha10zero true] at hbud0
+      have hbF := hmidbound false
+      have hbT := hmidbound true
+      have hq1Fge := hq1ge false
+      have hq1Tge := hq1ge true
+      nlinarith only [hbud0, hbF, hbT, hq0le, ha00le, hpR', hq0',
+        hpM' false, hpM' true, hq1Fge, hq1Tge,
+        mul_le_mul_of_nonneg_left ha00le hq0'.le]
+    · have hx0pos : 0 < xRoot 0 () :=
+        lt_of_le_of_ne (hxR0 0 ()) (Ne.symm hx0)
+      have hq0ge := hq0_ge_of_xRoot0_pos hx0pos
+      linarith only [hq0le, hq0ge, hpR']
+  have ha00eq : alpha0 0 () = 1 := by linarith only [ha0sum, ha01]
+  -- Intermediate holdings are forced to household one.
+  have ha10zero : ∀ d, alpha1 0 d () = 0 := by
+    intro d
+    by_contra hne
+    have hapos : 0 < alpha1 0 d () :=
+      lt_of_le_of_ne (ha10 0 d ()) (Ne.symm hne)
+    have hq1le : q1 d () ≤ pRoot () / 8 :=
+      hq1_le_of_alpha10_pos d hapos
+    by_cases hx1 : xRoot 1 () = 0
+    · have hx0 : xRoot 0 () = 2 := by linarith only [hroot2, hx1]
+      have hq0ge : pRoot () ≤ q0 () :=
+        hq0_ge_of_xRoot0_pos (by linarith only [hx0])
+      have ha01zero : alpha0 1 () = 0 := ha01
+      have hmidbound : ∀ d',
+          pMid d' () * xMid 1 d' () ≤ pRoot () / 16 := by
+        intro d'
+        by_cases hx : xMid 1 d' () = 0
+        · simp only [hx, mul_zero]
+          linarith only [hpR']
+        · have hxpos : 0 < xMid 1 d' () :=
+            lt_of_le_of_ne (hxM0 1 d' ()) (Ne.symm hx)
+          have hchange := hperturb 1 0
+            (if d' = false then -(xMid 1 d' () / 2) else 0)
+            (if d' = false then 0 else -(xMid 1 d' () / 2)) 0
+            (if d = false
+              then pMid d' () * (xMid 1 d' () / 2) / q1 d ()
+              else 0)
+            (if d = false then 0
+              else pMid d' () * (xMid 1 d' () / 2) / q1 d ())
+            (by simp [hxR0 1 ()])
+            (by cases d' <;> simp <;>
+              linarith only [hxM0 1 false (), hxpos])
+            (by cases d' <;> simp <;>
+              linarith only [hxM0 1 true (), hxpos])
+            (by simp [ha00 1 ()])
+            (by
+              cases d <;> simp
+              · exact add_nonneg (ha10 1 false ())
+                  (div_nonneg
+                    (mul_nonneg (hpM' d').le (by linarith only [hxpos]))
+                    hq1F.le)
+              · exact ha10 1 false ())
+            (by
+              cases d <;> simp
+              · exact ha10 1 true ()
+              · exact add_nonneg (ha10 1 true ())
+                  (div_nonneg
+                    (mul_nonneg (hpM' d').le (by linarith only [hxpos]))
+                    hq1T.le))
+            (by cases d <;> cases d' <;> simp <;> field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] <;>
+              linarith only [hxpos])
+          have hchange2 : -(xMid 1 d' () / 4)
+              + 2 * (pMid d' () * (xMid 1 d' () / 2)
+                  / q1 d ()) ≤ 0 := by
+            cases d <;> cases d' <;> norm_num at hchange ⊢ <;>
+              linarith only [hchange]
+          have hple : pMid d' () ≤ q1 d () / 4 := by
+            have heq : 2 * (pMid d' () * (xMid 1 d' () / 2)
+                  / q1 d ())
+                = pMid d' () * xMid 1 d' () / q1 d () := by
+              field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne']
+            rw [heq] at hchange2
+            have hdiv : pMid d' () * xMid 1 d' () / q1 d ()
+                ≤ xMid 1 d' () / 4 := by
+              linarith only [hchange2]
+            have hmul := (div_le_iff₀ (hq1' d)).mp hdiv
+            have hmul2 : pMid d' () * xMid 1 d' ()
+                ≤ (q1 d () / 4) * xMid 1 d' () := by
+              linarith only [hmul]
+            exact le_of_mul_le_mul_right hmul2 hxpos
+          have hxle : xMid 1 d' () ≤ 2 := by
+            have h := hmid2 d'
+            linarith only [hxM0 0 d' (), h]
+          have hprod := mul_le_mul hple hxle hxpos.le
+            (by linarith only [hq1' d])
+          nlinarith only [hprod, hq1le, hpR']
+      have hbud1 := hbud 1
+      rw [hx1, ha01zero] at hbud1
+      have hbF := hmidbound false
+      have hbT := hmidbound true
+      have hcF := hclaim1_bound false
+      have hcT := hclaim1_bound true
+      have hcd : q1 d () * alpha1 1 d () ≤ pRoot () / 8 := by
+        have hale : alpha1 1 d () ≤ 1 := by
+          have h := ha1sum d
+          linarith only [ha10 0 d (), h]
+        nlinarith only [hq1le, hale, ha10 1 d (), hpR', hq1' d,
+          mul_le_mul hq1le hale (ha10 1 d ()) (by linarith)]
+      have hcsum : q1 false () * alpha1 1 false ()
+          + q1 true () * alpha1 1 true ()
+          ≤ 5 * pRoot () / 8 := by
+        cases d
+        · linarith only [hcd, hcT]
+        · linarith only [hcd, hcF]
+      nlinarith only [hbud1, hbF, hbT, hcsum, hq0ge, hpR', hq0',
+        hpM' false, hpM' true, hq1F, hq1T]
+    · have hx1pos : 0 < xRoot 1 () :=
+        lt_of_le_of_ne (hxR0 1 ()) (Ne.symm hx1)
+      have hq1ge := hq1_ge_of_xRoot1_pos d hx1pos
+      linarith only [hq1le, hq1ge, hpR']
+  have ha11 : ∀ d, alpha1 1 d () = 1 := by
+    intro d
+    have h := ha1sum d
+    rw [ha10zero d] at h
+    linarith only [h]
+  refine ⟨pRoot, pMid, q0, q1, xRoot, xMid, alpha0, alpha1,
+    hpR, hpM, hq0, hq1, ha00eq, ha01, ha10zero, ha11,
+    fun d => by rw [ha10zero d, ha00eq]; norm_num,
+    ?_, ha0clear, ha1clear,
+    fun k d g => witness_divMid k d g,
+    fun k d e g => witness_divLeaf k d e g,
+    fun k g => witness_reqRoot k g,
+    fun k d g => witness_reqMid k d g⟩
+  intro hEq
+  have h := congrFun (congrFun hEq 0) ()
+  rw [ha00eq] at h
+  have htheta : witnessEconomy.theta 0 () = 1 / 2 := rfl
+  rw [htheta] at h
+  norm_num at h
+
+/-- NEGATIVE: standalone scalar analogue, not the same model.
+Unit endowments, zero investment, initial holdings one quarter
+each summing to one half cannot support exact goods clearing,
+exact strip clearing, budget exhaustion and positive strip
+prices; half the strip value is unpaid. Optimality is not
+assumed. `theta_sum` is a structure field, so the headline
+itself cannot drop it; this analogue checks the accounting. -/
+theorem theta_sum_NEGATIVE :
+    ¬ ∃ (pR pM q0 q1 xR0 xR1 xM0 xM1 a00 a01 a10 a11 : ℝ),
+      0 < q0 ∧ 0 < q1 ∧
+      pR * xR0 + pM * xM0 + q0 * a00 + q1 * a10
+        = pR + pM + (q0 + q1) / 4 ∧
+      pR * xR1 + pM * xM1 + q0 * a01 + q1 * a11
+        = pR + pM + (q0 + q1) / 4 ∧
+      xR0 + xR1 = 2 ∧ xM0 + xM1 = 2 ∧
+      a00 + a01 = 1 ∧ a10 + a11 = 1 := by
+  rintro ⟨pR, pM, q0, q1, xR0, xR1, xM0, xM1, a00, a01, a10,
+    a11, hq0, hq1, hb0, hb1, hroot, hmid, ha0, ha1⟩
+  have hsum : pR * (xR0 + xR1) + pM * (xM0 + xM1)
+        + q0 * (a00 + a01) + q1 * (a10 + a11)
+      = 2 * pR + 2 * pM + (q0 + q1) / 2 := by
+    linarith only [hb0, hb1]
+  rw [hroot, hmid, ha0, ha1] at hsum
+  linarith only [hsum, hq0, hq1]
+
+/-! ### Sector choice on the depth-two tree (R2) -/
+
+/-- Sector technology on the depth-two tree, mirroring
+`GeneralOwnership.ProdEconomy`: depreciation operator with
+continuity, monotonicity, nonnegativity, below-stock and
+concavity; primitive root stock; set-valued output map `Φ` with
+nonnegative outputs, zero output feasible, zero stock allowing
+only zero output, convex closed graph, output bound and
+investment cap. Output in `treeFeasible` is `Φ k stock 0`:
+investment builds stock only and is not a current input. -/
+structure SectorTech (K D L G : Type*) [Fintype K] [Fintype D]
+    [Fintype L] [Fintype G] [Nonempty D] [Nonempty L] where
+  Δ : K -> (G -> ℝ) -> G -> ℝ
+  Δ_cont : ∀ k, Continuous (Δ k)
+  Δ_mono : ∀ k (s s' : G -> ℝ), (∀ g, s g ≤ s' g) ->
+    ∀ g, Δ k s g ≤ Δ k s' g
+  Δ_nonneg : ∀ k (s : G -> ℝ), (∀ g, 0 ≤ s g) ->
+    ∀ g, 0 ≤ Δ k s g
+  Δ_le : ∀ k (s : G -> ℝ), (∀ g, 0 ≤ s g) -> ∀ g, Δ k s g ≤ s g
+  Δ_concave : ∀ k (s s' : G -> ℝ) (a b : ℝ), 0 ≤ a -> 0 ≤ b ->
+    a + b = 1 -> ∀ g,
+      a * Δ k s g + b * Δ k s' g ≤ Δ k (a • s + b • s') g
+  stockRoot : K -> G -> ℝ
+  stockRoot_nonneg : ∀ k g, 0 ≤ stockRoot k g
+  Φ : K -> (G -> ℝ) -> (G -> ℝ) -> Set (G -> ℝ)
+  Φ_nonneg : ∀ k (s inv out : G -> ℝ), out ∈ Φ k s inv ->
+    ∀ g, 0 ≤ out g
+  Φ_zero : ∀ k (s : G -> ℝ), (∀ g, 0 ≤ s g) -> (0 : G -> ℝ) ∈ Φ k s 0
+  Φ_zero_stock : ∀ k (inv out : G -> ℝ), out ∈ Φ k 0 inv ->
+    ∀ g, out g = 0
+  Φ_graph_convex : ∀ k,
+    Convex ℝ (GeneralOwnership.productionGraph (Φ k))
+  Φ_graph_closed : ∀ k,
+    IsClosed (GeneralOwnership.productionGraph (Φ k))
+  bound : K -> G -> ℝ
+  Φ_bound : ∀ k (s inv out : G -> ℝ), out ∈ Φ k s inv ->
+    ∀ g, out g ≤ bound k g
+  cap : K -> G -> ℝ
+  cap_nonneg : ∀ k g, 0 ≤ cap k g
+
+/-- Sector tuple on the tree: intermediate stock, leaf stock,
+root investment, intermediate investment, intermediate output,
+leaf output. -/
+abbrev TreeTuple (D L G : Type*) :=
+  (D -> G -> ℝ) × (D -> L -> G -> ℝ) × (G -> ℝ) ×
+    (D -> G -> ℝ) × (D -> G -> ℝ) × (D -> L -> G -> ℝ)
+
+/-- Feasible sector tuple for sector `k`: nonnegative stocks and
+investment, outputs in `Φ k stock 0`, and stock recursion at
+both legs. No cap here; the cap is in `treeTupleSet`. -/
+def treeFeasible (S : SectorTech K D L G) (k : K)
+    (z : TreeTuple D L G) : Prop :=
+  (∀ d g, 0 ≤ z.1 d g) ∧ (∀ d e g, 0 ≤ z.2.1 d e g) ∧
+  (∀ g, 0 ≤ z.2.2.1 g) ∧ (∀ d g, 0 ≤ z.2.2.2.1 d g) ∧
+  (∀ d, z.2.2.2.2.1 d ∈ S.Φ k (z.1 d) 0) ∧
+  (∀ d e, z.2.2.2.2.2 d e ∈ S.Φ k (z.2.1 d e) 0) ∧
+  (∀ d g, z.1 d g ≤ S.Δ k (S.stockRoot k) g + z.2.2.1 g) ∧
+  (∀ d e g, z.2.1 d e g ≤ S.Δ k (z.1 d) g + z.2.2.2.1 d g)
+
+/-- Capped feasible sector tuples, written as an intersection so
+closedness is factor by factor, as in `ProdEconomy.pathTupleSet`.
+Use `mem_treeTupleSet` for the feasible-plus-cap form. -/
+def treeTupleSet (S : SectorTech K D L G) (k : K) :
+    Set (TreeTuple D L G) :=
+  (⋂ d, ⋂ g, {z | 0 ≤ z.1 d g}) ∩
+  ((⋂ d, ⋂ e, ⋂ g, {z | 0 ≤ z.2.1 d e g}) ∩
+  ((⋂ g, {z | 0 ≤ z.2.2.1 g}) ∩
+  ((⋂ d, ⋂ g, {z | 0 ≤ z.2.2.2.1 d g}) ∩
+  ((⋂ d, {z | (z.1 d, (0 : G -> ℝ), z.2.2.2.2.1 d) ∈
+      GeneralOwnership.productionGraph (S.Φ k)}) ∩
+  ((⋂ d, ⋂ e, {z | (z.2.1 d e, (0 : G -> ℝ), z.2.2.2.2.2 d e) ∈
+      GeneralOwnership.productionGraph (S.Φ k)}) ∩
+  ((⋂ d, ⋂ g, {z | z.1 d g
+      ≤ S.Δ k (S.stockRoot k) g + z.2.2.1 g}) ∩
+  ((⋂ d, ⋂ e, ⋂ g, {z | z.2.1 d e g
+      ≤ S.Δ k (z.1 d) g + z.2.2.2.1 d g}) ∩
+  ((⋂ g, {z | z.2.2.1 g ≤ S.cap k g}) ∩
+  (⋂ d, ⋂ g, {z | z.2.2.2.1 d g ≤ S.cap k g})))))))))
+
+theorem mem_treeTupleSet {S : SectorTech K D L G} {k : K}
+    {z : TreeTuple D L G} :
+    z ∈ treeTupleSet S k ↔ treeFeasible S k z ∧
+      (∀ g, z.2.2.1 g ≤ S.cap k g) ∧
+      (∀ d g, z.2.2.2.1 d g ≤ S.cap k g) := by
+  constructor
+  · intro hz
+    obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩ := hz
+    refine ⟨⟨fun d g => Set.mem_iInter.mp (Set.mem_iInter.mp h1 d) g,
+      fun d e g => Set.mem_iInter.mp
+        (Set.mem_iInter.mp (Set.mem_iInter.mp h2 d) e) g,
+      fun g => Set.mem_iInter.mp h3 g,
+      fun d g => Set.mem_iInter.mp (Set.mem_iInter.mp h4 d) g,
+      fun d => (Set.mem_iInter.mp h5 d).2.2,
+      fun d e => (Set.mem_iInter.mp
+        (Set.mem_iInter.mp h6 d) e).2.2,
+      fun d g => Set.mem_iInter.mp (Set.mem_iInter.mp h7 d) g,
+      fun d e g => Set.mem_iInter.mp
+        (Set.mem_iInter.mp (Set.mem_iInter.mp h8 d) e) g⟩,
+      fun g => Set.mem_iInter.mp h9 g,
+      fun d g => Set.mem_iInter.mp (Set.mem_iInter.mp h10 d) g⟩
+  · rintro ⟨⟨h1, h2, h3, h4, h5, h6, h7, h8⟩, h9, h10⟩
+    refine ⟨Set.mem_iInter.mpr fun d => Set.mem_iInter.mpr
+        fun g => h1 d g,
+      Set.mem_iInter.mpr fun d => Set.mem_iInter.mpr fun e =>
+        Set.mem_iInter.mpr fun g => h2 d e g,
+      Set.mem_iInter.mpr fun g => h3 g,
+      Set.mem_iInter.mpr fun d => Set.mem_iInter.mpr
+        fun g => h4 d g,
+      Set.mem_iInter.mpr fun d =>
+        ⟨h1 d, fun g => by simp, h5 d⟩,
+      Set.mem_iInter.mpr fun d => Set.mem_iInter.mpr fun e =>
+        ⟨h2 d e, fun g => by simp, h6 d e⟩,
+      Set.mem_iInter.mpr fun d => Set.mem_iInter.mpr
+        fun g => h7 d g,
+      Set.mem_iInter.mpr fun d => Set.mem_iInter.mpr fun e =>
+        Set.mem_iInter.mpr fun g => h8 d e g,
+      Set.mem_iInter.mpr fun g => h9 g,
+      Set.mem_iInter.mpr fun d => Set.mem_iInter.mpr
+        fun g => h10 d g⟩
+
+/-- Sector profit at node state prices: intermediate and leaf
+output value less root and intermediate investment value.
+Output buyer NOWHERE, investment supplier NOWHERE, profit
+receiver NOWHERE. -/
+def sectorProfit (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (pLeaf : D -> L -> G -> ℝ) (z : TreeTuple D L G) : ℝ :=
+  (∑ d, ∑ g, pMid d g * z.2.2.2.2.1 d g)
+    + (∑ d, ∑ e, ∑ g, pLeaf d e g * z.2.2.2.2.2 d e g)
+    - (∑ g, pRoot g * z.2.2.1 g)
+    - (∑ d, ∑ g, pMid d g * z.2.2.2.1 d g)
+
+theorem treeTupleSet_zero_mem (S : SectorTech K D L G) (k : K) :
+    ((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 0),
+      (fun _ _ => 0), (fun _ _ => 0), (fun _ _ _ => 0)) ∈
+      treeTupleSet S k := by
+  rw [mem_treeTupleSet]
+  refine ⟨⟨fun d g => le_refl 0, fun d e g => le_refl 0,
+    fun g => le_refl 0, fun d g => le_refl 0,
+    fun d => S.Φ_zero k 0 (fun g => by simp),
+    fun d e => S.Φ_zero k 0 (fun g => by simp),
+    fun d g => ?_, fun d e g => ?_⟩,
+    fun g => S.cap_nonneg k g, fun d g => S.cap_nonneg k g⟩
+  · have h := S.Δ_nonneg k (S.stockRoot k)
+      (fun g' => S.stockRoot_nonneg k g') g
+    linarith
+  · have h := S.Δ_nonneg k (fun _ => 0) (fun g' => le_refl 0) g
+    linarith
+
+theorem treeTupleSet_nonempty (S : SectorTech K D L G) (k : K) :
+    (treeTupleSet S k).Nonempty :=
+  ⟨_, treeTupleSet_zero_mem S k⟩
+
+/-- `treeTupleSet` is convex: graph convexity mixes outputs and
+`Δ_concave` makes the leaf stock recursion survive mixing. -/
+theorem treeTupleSet_convex (S : SectorTech K D L G) (k : K) :
+    Convex ℝ (treeTupleSet S k) := by
+  intro z hz z' hz' a b ha hb hab
+  rw [mem_treeTupleSet] at hz hz' ⊢
+  obtain ⟨⟨hsM, hsL, hiR, hiM, hoM, hoL, hrecM, hrecL⟩,
+    hcapR, hcapM⟩ := hz
+  obtain ⟨⟨hsM', hsL', hiR', hiM', hoM', hoL', hrecM', hrecL'⟩,
+    hcapR', hcapM'⟩ := hz'
+  refine ⟨⟨fun d g => ?_, fun d e g => ?_, fun g => ?_,
+    fun d g => ?_, fun d => ?_, fun d e => ?_,
+    fun d g => ?_, fun d e g => ?_⟩,
+    fun g => ?_, fun d g => ?_⟩
+  · simp only [Prod.fst_add, Prod.smul_fst, Pi.add_apply,
+      Pi.smul_apply, smul_eq_mul]
+    exact add_nonneg (mul_nonneg ha (hsM d g))
+      (mul_nonneg hb (hsM' d g))
+  · simp only [Prod.snd_add, Prod.smul_snd, Prod.fst_add,
+      Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    exact add_nonneg (mul_nonneg ha (hsL d e g))
+      (mul_nonneg hb (hsL' d e g))
+  · simp only [Prod.snd_add, Prod.smul_snd, Prod.fst_add,
+      Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    exact add_nonneg (mul_nonneg ha (hiR g))
+      (mul_nonneg hb (hiR' g))
+  · simp only [Prod.snd_add, Prod.smul_snd, Prod.fst_add,
+      Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    exact add_nonneg (mul_nonneg ha (hiM d g))
+      (mul_nonneg hb (hiM' d g))
+  · have hgraph := S.Φ_graph_convex k
+      (x := (z.1 d, (0 : G -> ℝ), z.2.2.2.2.1 d))
+      (y := (z'.1 d, (0 : G -> ℝ), z'.2.2.2.2.1 d))
+      ⟨hsM d, fun g => by simp, hoM d⟩
+      ⟨hsM' d, fun g => by simp, hoM' d⟩ ha hb hab
+    have hout := hgraph.2.2
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+      Prod.smul_snd, smul_zero, add_zero] at hout
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+      Prod.smul_snd, Pi.add_apply, Pi.smul_apply]
+    exact hout
+  · have hgraph := S.Φ_graph_convex k
+      (x := (z.2.1 d e, (0 : G -> ℝ), z.2.2.2.2.2 d e))
+      (y := (z'.2.1 d e, (0 : G -> ℝ), z'.2.2.2.2.2 d e))
+      ⟨hsL d e, fun g => by simp, hoL d e⟩
+      ⟨hsL' d e, fun g => by simp, hoL' d e⟩ ha hb hab
+    have hout := hgraph.2.2
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+      Prod.smul_snd, smul_zero, add_zero] at hout
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+      Prod.smul_snd, Pi.add_apply, Pi.smul_apply]
+    exact hout
+  · simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+      Prod.smul_snd, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    have h1 := mul_le_mul_of_nonneg_left (hrecM d g) ha
+    have h2 := mul_le_mul_of_nonneg_left (hrecM' d g) hb
+    have hΔ : a * S.Δ k (S.stockRoot k) g
+        + b * S.Δ k (S.stockRoot k) g
+        = S.Δ k (S.stockRoot k) g := by
+      rw [← add_mul, hab, one_mul]
+    linarith
+  · simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+      Prod.smul_snd, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    have hconc := S.Δ_concave k (z.1 d) (z'.1 d) a b ha hb hab g
+    have h1 := mul_le_mul_of_nonneg_left (hrecL d e g) ha
+    have h2 := mul_le_mul_of_nonneg_left (hrecL' d e g) hb
+    linarith
+  · simp only [Prod.snd_add, Prod.smul_snd, Prod.fst_add,
+      Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    have h1 := mul_le_mul_of_nonneg_left (hcapR g) ha
+    have h2 := mul_le_mul_of_nonneg_left (hcapR' g) hb
+    have h3 : a * S.cap k g + b * S.cap k g = S.cap k g := by
+      rw [← add_mul, hab, one_mul]
+    linarith
+  · simp only [Prod.snd_add, Prod.smul_snd, Prod.fst_add,
+      Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    have h1 := mul_le_mul_of_nonneg_left (hcapM d g) ha
+    have h2 := mul_le_mul_of_nonneg_left (hcapM' d g) hb
+    have h3 : a * S.cap k g + b * S.cap k g = S.cap k g := by
+      rw [← add_mul, hab, one_mul]
+    linarith
+
+/-- `treeTupleSet` is closed: every factor is closed, using the
+closed production graph and continuity of `Δ`. -/
+theorem treeTupleSet_closed (S : SectorTech K D L G) (k : K) :
+    IsClosed (treeTupleSet S k) := by
+  have hc1 : ∀ d g, Continuous
+      fun z : TreeTuple D L G => z.1 d g :=
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp continuous_fst)
+  have hc2 : ∀ d e g, Continuous
+      fun z : TreeTuple D L G => z.2.1 d e g :=
+    fun d e g => (continuous_apply g).comp
+      ((continuous_apply e).comp
+        ((continuous_apply d).comp
+          (continuous_fst.comp continuous_snd)))
+  have hc3 : ∀ g, Continuous
+      fun z : TreeTuple D L G => z.2.2.1 g :=
+    fun g => (continuous_apply g).comp
+      (continuous_fst.comp
+        (continuous_snd.comp continuous_snd))
+  have hc4 : ∀ d g, Continuous
+      fun z : TreeTuple D L G => z.2.2.2.1 d g :=
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
+        (continuous_fst.comp
+          (continuous_snd.comp
+            (continuous_snd.comp continuous_snd))))
+  unfold treeTupleSet
+  refine IsClosed.inter ?_ (IsClosed.inter ?_ (IsClosed.inter ?_
+    (IsClosed.inter ?_ (IsClosed.inter ?_ (IsClosed.inter ?_
+    (IsClosed.inter ?_ (IsClosed.inter ?_ (IsClosed.inter ?_
+    ?_))))))))
+  · exact isClosed_iInter fun d => isClosed_iInter fun g =>
+      isClosed_le continuous_const (hc1 d g)
+  · exact isClosed_iInter fun d => isClosed_iInter fun e =>
+      isClosed_iInter fun g =>
+        isClosed_le continuous_const (hc2 d e g)
+  · exact isClosed_iInter fun g =>
+      isClosed_le continuous_const (hc3 g)
+  · exact isClosed_iInter fun d => isClosed_iInter fun g =>
+      isClosed_le continuous_const (hc4 d g)
+  · exact isClosed_iInter fun d =>
+      (S.Φ_graph_closed k).preimage
+        (((continuous_apply d).comp continuous_fst).prodMk
+          (continuous_const.prodMk
+            ((continuous_apply d).comp
+              (continuous_fst.comp
+                (continuous_snd.comp
+                  (continuous_snd.comp
+                    (continuous_snd.comp continuous_snd)))))))
+  · exact isClosed_iInter fun d => isClosed_iInter fun e =>
+      (S.Φ_graph_closed k).preimage
+        (((continuous_apply e).comp
+            ((continuous_apply d).comp
+              (continuous_fst.comp continuous_snd))).prodMk
+          (continuous_const.prodMk
+            ((continuous_apply e).comp
+              ((continuous_apply d).comp
+                (continuous_snd.comp
+                  (continuous_snd.comp
+                    (continuous_snd.comp
+                      (continuous_snd.comp continuous_snd))))))))
+  · exact isClosed_iInter fun d => isClosed_iInter fun g =>
+      isClosed_le (hc1 d g) (continuous_const.add (hc3 g))
+  · exact isClosed_iInter fun d => isClosed_iInter fun e =>
+      isClosed_iInter fun g =>
+        isClosed_le (hc2 d e g)
+          (((continuous_apply g).comp
+              ((S.Δ_cont k).comp
+                ((continuous_apply d).comp
+                  continuous_fst))).add (hc4 d g))
+  · exact isClosed_iInter fun g =>
+      isClosed_le (hc3 g) continuous_const
+  · exact isClosed_iInter fun d => isClosed_iInter fun g =>
+      isClosed_le (hc4 d g) continuous_const
+
+/-- `treeTupleSet` is compact: closed and inside the box from
+the investment cap, the output bound and the stock bounds
+`stockRoot + cap` and `stockRoot + 2 * cap` from `Δ_le`. -/
+theorem treeTupleSet_compact (S : SectorTech K D L G) (k : K) :
+    IsCompact (treeTupleSet S k) := by
+  have hbox : IsCompact
+      ((Set.univ.pi fun _ : D => Set.univ.pi fun g =>
+          Set.Icc 0 (S.stockRoot k g + S.cap k g)) ×ˢ
+        (Set.univ.pi fun _ : D => Set.univ.pi fun _ : L =>
+          Set.univ.pi fun g =>
+            Set.Icc 0 (S.stockRoot k g + 2 * S.cap k g)) ×ˢ
+        (Set.univ.pi fun g => Set.Icc 0 (S.cap k g)) ×ˢ
+        (Set.univ.pi fun _ : D => Set.univ.pi fun g =>
+          Set.Icc 0 (S.cap k g)) ×ˢ
+        (Set.univ.pi fun _ : D => Set.univ.pi fun g =>
+          Set.Icc 0 (S.bound k g)) ×ˢ
+        (Set.univ.pi fun _ : D => Set.univ.pi fun _ : L =>
+          Set.univ.pi fun g => Set.Icc 0 (S.bound k g))) :=
+    (isCompact_univ_pi fun _ => isCompact_univ_pi fun _ =>
+        isCompact_Icc).prod
+      ((isCompact_univ_pi fun _ => isCompact_univ_pi fun _ =>
+          isCompact_univ_pi fun _ => isCompact_Icc).prod
+        ((isCompact_univ_pi fun _ => isCompact_Icc).prod
+          ((isCompact_univ_pi fun _ => isCompact_univ_pi fun _ =>
+              isCompact_Icc).prod
+            ((isCompact_univ_pi fun _ => isCompact_univ_pi fun _ =>
+                isCompact_Icc).prod
+              (isCompact_univ_pi fun _ => isCompact_univ_pi fun _ =>
+                isCompact_univ_pi fun _ => isCompact_Icc)))))
+  refine hbox.of_isClosed_subset (treeTupleSet_closed S k) ?_
+  intro z hz
+  rw [mem_treeTupleSet] at hz
+  obtain ⟨⟨hsM, hsL, hiR, hiM, hoM, hoL, hrecM, hrecL⟩,
+    hcapR, hcapM⟩ := hz
+  have hstockM : ∀ d g,
+      z.1 d g ≤ S.stockRoot k g + S.cap k g := by
+    intro d g
+    have h1 := hrecM d g
+    have h2 := S.Δ_le k (S.stockRoot k)
+      (fun g' => S.stockRoot_nonneg k g') g
+    have h3 := hcapR g
+    linarith
+  refine ⟨Set.mem_univ_pi.mpr fun d => Set.mem_univ_pi.mpr
+      fun g => ⟨hsM d g, hstockM d g⟩,
+    Set.mem_univ_pi.mpr fun d => Set.mem_univ_pi.mpr fun e =>
+      Set.mem_univ_pi.mpr fun g => ⟨hsL d e g, ?_⟩,
+    Set.mem_univ_pi.mpr fun g => ⟨hiR g, hcapR g⟩,
+    Set.mem_univ_pi.mpr fun d => Set.mem_univ_pi.mpr
+      fun g => ⟨hiM d g, hcapM d g⟩,
+    Set.mem_univ_pi.mpr fun d => Set.mem_univ_pi.mpr fun g =>
+      ⟨S.Φ_nonneg k _ _ _ (hoM d) g, S.Φ_bound k _ _ _ (hoM d) g⟩,
+    Set.mem_univ_pi.mpr fun d => Set.mem_univ_pi.mpr fun e =>
+      Set.mem_univ_pi.mpr fun g =>
+        ⟨S.Φ_nonneg k _ _ _ (hoL d e) g,
+          S.Φ_bound k _ _ _ (hoL d e) g⟩⟩
+  have h1 := hrecL d e g
+  have h2 := S.Δ_le k (z.1 d) (fun g' => hsM d g') g
+  have h3 := hstockM d g
+  have h4 := hcapM d g
+  linarith
+
+theorem sectorProfit_continuous (pRoot : G -> ℝ)
+    (pMid : D -> G -> ℝ) (pLeaf : D -> L -> G -> ℝ) :
+    Continuous (sectorProfit pRoot pMid pLeaf) := by
+  have hcR : ∀ g, Continuous
+      fun z : TreeTuple D L G => z.2.2.1 g :=
+    fun g => (continuous_apply g).comp
+      (continuous_fst.comp
+        (continuous_snd.comp continuous_snd))
+  have hcM : ∀ d g, Continuous
+      fun z : TreeTuple D L G => z.2.2.2.1 d g :=
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
+        (continuous_fst.comp
+          (continuous_snd.comp
+            (continuous_snd.comp continuous_snd))))
+  have hcOM : ∀ d g, Continuous
+      fun z : TreeTuple D L G => z.2.2.2.2.1 d g :=
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
+        (continuous_fst.comp
+          (continuous_snd.comp
+            (continuous_snd.comp
+              (continuous_snd.comp continuous_snd)))))
+  have hcOL : ∀ d e g, Continuous
+      fun z : TreeTuple D L G => z.2.2.2.2.2 d e g :=
+    fun d e g => (continuous_apply g).comp
+      ((continuous_apply e).comp
+        ((continuous_apply d).comp
+          (continuous_snd.comp
+            (continuous_snd.comp
+              (continuous_snd.comp
+                (continuous_snd.comp continuous_snd))))))
+  unfold sectorProfit
+  refine Continuous.sub (Continuous.sub (Continuous.add ?_ ?_) ?_) ?_
+  · exact continuous_finsetSum _ fun d _ =>
+      continuous_finsetSum _ fun g _ =>
+        continuous_const.mul (hcOM d g)
+  · exact continuous_finsetSum _ fun d _ =>
+      continuous_finsetSum _ fun e _ =>
+        continuous_finsetSum _ fun g _ =>
+          continuous_const.mul (hcOL d e g)
+  · exact continuous_finsetSum _ fun g _ =>
+      continuous_const.mul (hcR g)
+  · exact continuous_finsetSum _ fun d _ =>
+      continuous_finsetSum _ fun g _ =>
+        continuous_const.mul (hcM d g)
+
+/-- **Sector best response at supplied node state prices.**
+PROVED as stated, PARTIAL as sector choice: a capped feasible
+tuple maximises `sectorProfit`, profit is nonnegative, and
+investment equals the `reqRoot` and `reqMid` minima for the
+chosen stocks. Prices are supplied; there is no household
+equilibrium and no alpha trade here. Investment is
+stock-building only, output is `Φ k stock 0`, bound and cap are
+primitives, and no monotonicity of `Φ` in stock is assumed.
+Output buyer NOWHERE, investment supplier NOWHERE, slack,
+initial and terminal stock value and profit receiver NOWHERE. -/
+theorem sector_best_response (S : SectorTech K D L G) (k : K)
+    (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (pLeaf : D -> L -> G -> ℝ)
+    (hpRoot : ∀ g, 0 < pRoot g) (hpMid : ∀ d g, 0 < pMid d g)
+    (_hpLeaf : ∀ d e g, 0 ≤ pLeaf d e g) :
+    ∃ z : TreeTuple D L G, z ∈ treeTupleSet S k ∧
+      (∀ z' : TreeTuple D L G, z' ∈ treeTupleSet S k ->
+        sectorProfit pRoot pMid pLeaf z'
+          ≤ sectorProfit pRoot pMid pLeaf z) ∧
+      0 ≤ sectorProfit pRoot pMid pLeaf z ∧
+      (∀ g, z.2.2.1 g
+        = reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1) k g) ∧
+      (∀ d g, z.2.2.2.1 d g
+        = reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g) := by
+  obtain ⟨z, hz, hmax⟩ :=
+    (treeTupleSet_compact S k).exists_isMaxOn
+      (treeTupleSet_nonempty S k)
+      (sectorProfit_continuous pRoot pMid pLeaf).continuousOn
+  rw [mem_treeTupleSet] at hz
+  obtain ⟨⟨hsM, hsL, hiR, hiM, hoM, hoL, hrecM, hrecL⟩,
+    hcapR, hcapM⟩ := hz
+  have hz_mem : z ∈ treeTupleSet S k := by
+    rw [mem_treeTupleSet]
+    exact ⟨⟨hsM, hsL, hiR, hiM, hoM, hoL, hrecM, hrecL⟩,
+      hcapR, hcapM⟩
+  have hreqR_le : ∀ g,
+      reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1) k g
+        ≤ z.2.2.1 g :=
+    fun g => reqRoot_le_of_feasible S.Δ
+      (fun _ => S.stockRoot k) (fun _ => z.1) k g (hiR g)
+      (fun d => hrecM d g)
+  have hreqM_le : ∀ d g,
+      reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g
+        ≤ z.2.2.2.1 d g :=
+    fun d g => reqMid_le_of_feasible S.Δ
+      (fun _ => z.1) (fun _ => z.2.1) k d g (hiM d g)
+      (fun e => hrecL d e g)
+  have hcomp_mem : (z.1, z.2.1,
+      (fun g => reqRoot S.Δ (fun _ => S.stockRoot k)
+        (fun _ => z.1) k g),
+      (fun d g => reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1)
+        k d g),
+      z.2.2.2.2.1, z.2.2.2.2.2) ∈ treeTupleSet S k := by
+    rw [mem_treeTupleSet]
+    refine ⟨⟨hsM, hsL,
+      fun g => reqRoot_nonneg S.Δ (fun _ => S.stockRoot k)
+        (fun _ => z.1) k g,
+      fun d g => reqMid_nonneg S.Δ (fun _ => z.1)
+        (fun _ => z.2.1) k d g,
+      hoM, hoL,
+      fun d g => stockMid_le_reqRoot S.Δ
+        (fun _ => S.stockRoot k) (fun _ => z.1) k d g,
+      fun d e g => stockLeaf_le_reqMid S.Δ
+        (fun _ => z.1) (fun _ => z.2.1) k d e g⟩,
+      fun g => le_trans (hreqR_le g) (hcapR g),
+      fun d g => le_trans (hreqM_le d g) (hcapM d g)⟩
+  have hsumR : (∑ g, pRoot g
+        * reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1)
+            k g)
+      = (∑ g, pRoot g * z.2.2.1 g)
+        - ∑ g, pRoot g * (z.2.2.1 g
+            - reqRoot S.Δ (fun _ => S.stockRoot k)
+                (fun _ => z.1) k g) := by
+    rw [← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun g _ => by ring
+  have hsumM : (∑ d, ∑ g, pMid d g
+        * reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g)
+      = (∑ d, ∑ g, pMid d g * z.2.2.2.1 d g)
+        - ∑ d, ∑ g, pMid d g * (z.2.2.2.1 d g
+            - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1)
+                k d g) := by
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun d _ => ?_
+    rw [← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun g _ => by ring
+  have hprofit_comp : sectorProfit pRoot pMid pLeaf
+        (z.1, z.2.1,
+          (fun g => reqRoot S.Δ (fun _ => S.stockRoot k)
+            (fun _ => z.1) k g),
+          (fun d g => reqMid S.Δ (fun _ => z.1)
+            (fun _ => z.2.1) k d g),
+          z.2.2.2.2.1, z.2.2.2.2.2)
+      = sectorProfit pRoot pMid pLeaf z
+        + (∑ g, pRoot g * (z.2.2.1 g
+            - reqRoot S.Δ (fun _ => S.stockRoot k)
+                (fun _ => z.1) k g))
+        + (∑ d, ∑ g, pMid d g * (z.2.2.2.1 d g
+            - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1)
+                k d g)) := by
+    unfold sectorProfit
+    rw [hsumR, hsumM]
+    ring
+  have hnonnegR : 0 ≤ ∑ g, pRoot g * (z.2.2.1 g
+      - reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1)
+          k g) :=
+    Finset.sum_nonneg fun g _ =>
+      mul_nonneg (hpRoot g).le (sub_nonneg.mpr (hreqR_le g))
+  have hnonnegM : 0 ≤ ∑ d, ∑ g, pMid d g * (z.2.2.2.1 d g
+      - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g) :=
+    Finset.sum_nonneg fun d _ => Finset.sum_nonneg fun g _ =>
+      mul_nonneg (hpMid d g).le (sub_nonneg.mpr (hreqM_le d g))
+  have hle_comp : sectorProfit pRoot pMid pLeaf
+        (z.1, z.2.1,
+          (fun g => reqRoot S.Δ (fun _ => S.stockRoot k)
+            (fun _ => z.1) k g),
+          (fun d g => reqMid S.Δ (fun _ => z.1)
+            (fun _ => z.2.1) k d g),
+          z.2.2.2.2.1, z.2.2.2.2.2)
+      ≤ sectorProfit pRoot pMid pLeaf z := hmax hcomp_mem
+  rw [hprofit_comp] at hle_comp
+  have hsumR_zero : (∑ g, pRoot g * (z.2.2.1 g
+      - reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1)
+          k g)) = 0 := by linarith
+  have hsumM_zero : (∑ d, ∑ g, pMid d g * (z.2.2.2.1 d g
+      - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g))
+      = 0 := by linarith
+  have htermR : ∀ g, pRoot g * (z.2.2.1 g
+      - reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1)
+          k g) = 0 :=
+    fun g => (Finset.sum_eq_zero_iff_of_nonneg
+      (fun g _ => mul_nonneg (hpRoot g).le
+        (sub_nonneg.mpr (hreqR_le g)))).mp hsumR_zero g
+      (Finset.mem_univ g)
+  have htermM : ∀ d g, pMid d g * (z.2.2.2.1 d g
+      - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g)
+      = 0 := by
+    intro d g
+    have hinner : (∑ g, pMid d g * (z.2.2.2.1 d g
+        - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g))
+        = 0 :=
+      (Finset.sum_eq_zero_iff_of_nonneg
+        (fun d _ => Finset.sum_nonneg fun g _ =>
+          mul_nonneg (hpMid d g).le
+            (sub_nonneg.mpr (hreqM_le d g)))).mp hsumM_zero d
+        (Finset.mem_univ d)
+    exact (Finset.sum_eq_zero_iff_of_nonneg
+      (fun g _ => mul_nonneg (hpMid d g).le
+        (sub_nonneg.mpr (hreqM_le d g)))).mp hinner g
+      (Finset.mem_univ g)
+  have hprofit_nonneg : 0 ≤ sectorProfit pRoot pMid pLeaf z := by
+    have hzero_le : sectorProfit pRoot pMid pLeaf
+          ((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 0),
+            (fun _ _ => 0), (fun _ _ => 0), (fun _ _ _ => 0))
+        ≤ sectorProfit pRoot pMid pLeaf z :=
+      hmax (treeTupleSet_zero_mem S k)
+    have hzero_profit : sectorProfit pRoot pMid pLeaf
+        ((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 0),
+          (fun _ _ => 0), (fun _ _ => 0), (fun _ _ _ => 0))
+        = 0 := by
+      simp [sectorProfit]
+    rw [hzero_profit] at hzero_le
+    exact hzero_le
+  refine ⟨z, hz_mem, fun z' hz' => hmax hz', hprofit_nonneg,
+    fun g => ?_, fun d g => ?_⟩
+  · have h := htermR g
+    rcases mul_eq_zero.mp h with hp | hdiff
+    · exact absurd hp (hpRoot g).ne'
+    · linarith [sub_eq_zero.mp hdiff]
+  · have h := htermM d g
+    rcases mul_eq_zero.mp h with hp | hdiff
+    · exact absurd hp (hpMid d g).ne'
+    · linarith [sub_eq_zero.mp hdiff]
+
+/-- Sector witness technology: one sector, shocks `Bool` at both
+levels, one good, depreciation halving stock, unit root stock,
+output nonnegative, at most stock and at most `10`, cap `1`. -/
+def sectorWitnessTech : SectorTech Unit Bool Bool Unit where
+  Δ := fun _ s g => s g / 2
+  Δ_cont := by
+    intro k
+    continuity
+  Δ_mono := by
+    intro k s s' h g
+    have h1 := h g
+    show s g / 2 ≤ s' g / 2
+    linarith
+  Δ_nonneg := by
+    intro k s hs g
+    have h1 := hs g
+    show 0 ≤ s g / 2
+    linarith
+  Δ_le := by
+    intro k s hs g
+    have h1 := hs g
+    show s g / 2 ≤ s g
+    linarith
+  Δ_concave := by
+    intro k s s' a b _ha _hb _hab g
+    show a * (s g / 2) + b * (s' g / 2)
+      ≤ (a • s + b • s') g / 2
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    apply le_of_eq
+    ring
+  stockRoot := fun _ _ => 1
+  stockRoot_nonneg := fun _ _ => zero_le_one
+  Φ := fun _ s _inv => {out | ∀ g, 0 ≤ out g ∧ out g ≤ s g ∧
+    out g ≤ 10}
+  Φ_nonneg := by
+    intro k s inv out hout g
+    have h : ∀ g, 0 ≤ out g ∧ out g ≤ s g ∧ out g ≤ 10 := hout
+    exact (h g).1
+  Φ_zero := by
+    intro k s hs g
+    refine ⟨by simp, by simpa using hs g, by simp⟩
+  Φ_zero_stock := by
+    intro k inv out hout g
+    have h : 0 ≤ out g ∧ out g ≤ (0 : Unit -> ℝ) g ∧
+        out g ≤ 10 := hout g
+    simp only [Pi.zero_apply] at h
+    linarith [h.1, h.2.1]
+  Φ_graph_convex := by
+    intro k w hw w' hw' a b ha hb hab
+    obtain ⟨hw1, hw2, hw3⟩ := hw
+    obtain ⟨hw1', hw2', hw3'⟩ := hw'
+    refine ⟨fun g => ?_, fun g => ?_, ?_⟩
+    · simp only [Prod.fst_add, Prod.smul_fst, Pi.add_apply,
+        Pi.smul_apply, smul_eq_mul]
+      exact add_nonneg (mul_nonneg ha (hw1 g))
+        (mul_nonneg hb (hw1' g))
+    · simp only [Prod.snd_add, Prod.smul_snd, Prod.fst_add,
+        Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      exact add_nonneg (mul_nonneg ha (hw2 g))
+        (mul_nonneg hb (hw2' g))
+    · intro g
+      refine ⟨?_, ?_, ?_⟩ <;>
+        simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+          Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
+          smul_eq_mul]
+      · exact add_nonneg (mul_nonneg ha (hw3 g).1)
+          (mul_nonneg hb (hw3' g).1)
+      · have h1 := mul_le_mul_of_nonneg_left (hw3 g).2.1 ha
+        have h2 := mul_le_mul_of_nonneg_left (hw3' g).2.1 hb
+        linarith
+      · have h1 := mul_le_mul_of_nonneg_left (hw3 g).2.2 ha
+        have h2 := mul_le_mul_of_nonneg_left (hw3' g).2.2 hb
+        have h3 : a * (10 : ℝ) + b * 10 = 10 := by
+          rw [← add_mul, hab, one_mul]
+        linarith
+  Φ_graph_closed := by
+    intro k
+    have hcFst : ∀ g, Continuous
+        fun w : (Unit -> ℝ) × (Unit -> ℝ) × (Unit -> ℝ) =>
+          w.1 g :=
+      fun g => (continuous_apply g).comp continuous_fst
+    have hcMid : ∀ g, Continuous
+        fun w : (Unit -> ℝ) × (Unit -> ℝ) × (Unit -> ℝ) =>
+          w.2.1 g :=
+      fun g => (continuous_apply g).comp
+        (continuous_fst.comp continuous_snd)
+    have hcOut : ∀ g, Continuous
+        fun w : (Unit -> ℝ) × (Unit -> ℝ) × (Unit -> ℝ) =>
+          w.2.2 g :=
+      fun g => (continuous_apply g).comp
+        (continuous_snd.comp continuous_snd)
+    show IsClosed (GeneralOwnership.productionGraph
+      (fun s _inv => {out : Unit -> ℝ | ∀ g, 0 ≤ out g ∧
+        out g ≤ s g ∧ out g ≤ 10}))
+    have hset : GeneralOwnership.productionGraph
+          (fun s _inv => {out : Unit -> ℝ | ∀ g, 0 ≤ out g ∧
+            out g ≤ s g ∧ out g ≤ 10})
+        = (⋂ g, {w : (Unit -> ℝ) × (Unit -> ℝ) × (Unit -> ℝ) |
+              0 ≤ w.1 g}) ∩
+          ((⋂ g, {w : (Unit -> ℝ) × (Unit -> ℝ) × (Unit -> ℝ) |
+              0 ≤ w.2.1 g}) ∩
+          (⋂ g, {w : (Unit -> ℝ) × (Unit -> ℝ) × (Unit -> ℝ) |
+              0 ≤ w.2.2 g} ∩
+            ({w : (Unit -> ℝ) × (Unit -> ℝ) × (Unit -> ℝ) |
+                w.2.2 g ≤ w.1 g} ∩
+              {w : (Unit -> ℝ) × (Unit -> ℝ) × (Unit -> ℝ) |
+                w.2.2 g ≤ 10}))) := by
+      ext w
+      simp only [GeneralOwnership.productionGraph,
+        Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter]
+    rw [hset]
+    refine IsClosed.inter ?_ (IsClosed.inter ?_ ?_)
+    · exact isClosed_iInter fun g =>
+        isClosed_le continuous_const (hcFst g)
+    · exact isClosed_iInter fun g =>
+        isClosed_le continuous_const (hcMid g)
+    · exact isClosed_iInter fun g =>
+        IsClosed.inter
+          (isClosed_le continuous_const (hcOut g))
+          (IsClosed.inter
+            (isClosed_le (hcOut g) (hcFst g))
+            (isClosed_le (hcOut g) continuous_const))
+  bound := fun _ _ => 10
+  Φ_bound := by
+    intro k s inv out hout g
+    have h : ∀ g, 0 ≤ out g ∧ out g ≤ s g ∧ out g ≤ 10 := hout
+    exact (h g).2.2
+  cap := fun _ _ => 1
+  cap_nonneg := fun _ _ => zero_le_one
+
+/-- Profit upper bound in the sector witness at unit prices,
+keeping the investment terms so equality forces full
+investment. -/
+theorem sectorWitness_profit_le {z : TreeTuple Bool Bool Unit}
+    (hz : z ∈ treeTupleSet sectorWitnessTech ()) :
+    sectorProfit (fun _ => 1) (fun _ _ => 1) (fun _ _ _ => 1) z
+      ≤ 2 + 3 * z.2.2.1 ()
+        + (z.2.2.2.1 false () + z.2.2.2.1 true ()) ∧
+    sectorProfit (fun _ => 1) (fun _ _ => 1) (fun _ _ _ => 1) z
+      ≤ 7 := by
+  rw [mem_treeTupleSet] at hz
+  obtain ⟨⟨_hsM, _hsL, _hiR, _hiM, hoM, hoL, hrecM, hrecL⟩,
+    hcapR, hcapM⟩ := hz
+  have houtM : ∀ d, z.2.2.2.2.1 d () ≤ z.1 d () := by
+    intro d
+    have h : ∀ g, 0 ≤ z.2.2.2.2.1 d g ∧
+        z.2.2.2.2.1 d g ≤ z.1 d g ∧ z.2.2.2.2.1 d g ≤ 10 :=
+      hoM d
+    exact (h ()).2.1
+  have houtL : ∀ d e, z.2.2.2.2.2 d e () ≤ z.2.1 d e () := by
+    intro d e
+    have h : ∀ g, 0 ≤ z.2.2.2.2.2 d e g ∧
+        z.2.2.2.2.2 d e g ≤ z.2.1 d e g ∧
+        z.2.2.2.2.2 d e g ≤ 10 := hoL d e
+    exact (h ()).2.1
+  have hrecM' : ∀ d, z.1 d () ≤ 1 / 2 + z.2.2.1 () :=
+    fun d => hrecM d ()
+  have hrecL' : ∀ d e,
+      z.2.1 d e () ≤ z.1 d () / 2 + z.2.2.2.1 d () :=
+    fun d e => hrecL d e ()
+  have hcapR' : z.2.2.1 () ≤ 1 := hcapR ()
+  have hcapM' : ∀ d, z.2.2.2.1 d () ≤ 1 := fun d => hcapM d ()
+  have hprofit : sectorProfit (fun _ => 1) (fun _ _ => 1)
+        (fun _ _ _ => 1) z
+      = (z.2.2.2.2.1 false () + z.2.2.2.2.1 true ())
+        + (z.2.2.2.2.2 false false ()
+          + z.2.2.2.2.2 false true ()
+          + z.2.2.2.2.2 true false ()
+          + z.2.2.2.2.2 true true ())
+        - z.2.2.1 ()
+        - (z.2.2.2.1 false () + z.2.2.2.1 true ()) := by
+    simp [sectorProfit]
+    ring
+  rw [hprofit]
+  constructor <;>
+    linarith [houtM false, houtM true,
+      houtL false false, houtL false true,
+      houtL true false, houtL true true,
+      hrecM' false, hrecM' true,
+      hrecL' false false, hrecL' false true,
+      hrecL' true false, hrecL' true true,
+      hcapR', hcapM' false, hcapM' true]
+
+/-- Sector witness: applying `sector_best_response` by name at
+unit prices, the comparator tuple with stocks `3 / 2` and
+`7 / 4`, full investment and output equal to stock has profit
+`7`, the upper bound forces profit `7` and full investment at
+both legs, and required investment is `1`, hence nonzero, at
+both legs. Zero stock allows only zero output. -/
+theorem sectorWitness_best_response :
+    ∃ z : TreeTuple Bool Bool Unit,
+      z ∈ treeTupleSet sectorWitnessTech () ∧
+      sectorProfit (fun _ => 1) (fun _ _ => 1) (fun _ _ _ => 1) z
+        = 7 ∧
+      z.2.2.1 () = 1 ∧ (∀ d, z.2.2.2.1 d () = 1) ∧
+      reqRoot sectorWitnessTech.Δ
+          (fun _ => sectorWitnessTech.stockRoot ()) (fun _ => z.1)
+          () () = 1 ∧
+      (∀ d, reqMid sectorWitnessTech.Δ (fun _ => z.1)
+          (fun _ => z.2.1) () d () = 1) ∧
+      (∀ (inv out : Unit -> ℝ),
+        out ∈ sectorWitnessTech.Φ () 0 inv -> ∀ g, out g = 0) := by
+  obtain ⟨z, hz, hmax, _hprofit_nonneg, hreqR, hreqM⟩ :=
+    sector_best_response sectorWitnessTech ()
+      (fun _ => 1) (fun _ _ => 1) (fun _ _ _ => 1)
+      (fun _ => one_pos) (fun _ _ => one_pos)
+      (fun _ _ _ => zero_le_one)
+  have hcomp_mem : ((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4),
+      (fun _ => 1), (fun _ _ => 1), (fun _ _ => 3 / 2),
+      (fun _ _ _ => 7 / 4)) ∈
+      treeTupleSet sectorWitnessTech () := by
+    rw [mem_treeTupleSet]
+    refine ⟨⟨fun d g => by norm_num, fun d e g => by norm_num,
+      fun g => zero_le_one, fun d g => zero_le_one,
+      fun d => by
+        intro g
+        exact ⟨by norm_num, le_refl _, by norm_num⟩,
+      fun d e => by
+        intro g
+        exact ⟨by norm_num, le_refl _, by norm_num⟩,
+      fun d g => ?_, fun d e g => ?_⟩,
+      fun g => le_refl 1, fun d g => le_refl 1⟩
+    · show (3 / 2 : ℝ) ≤ 1 / 2 + 1
+      norm_num
+    · show (7 / 4 : ℝ) ≤ (3 / 2) / 2 + 1
+      norm_num
+  have hcomp_profit : sectorProfit (fun _ : Unit => (1 : ℝ))
+        (fun _ : Bool => fun _ : Unit => (1 : ℝ))
+        (fun _ : Bool => fun _ : Bool => fun _ : Unit => (1 : ℝ))
+        (((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4),
+          (fun _ => 1), (fun _ _ => 1), (fun _ _ => 3 / 2),
+          (fun _ _ _ => 7 / 4)) : TreeTuple Bool Bool Unit)
+        = 7 := by
+    simp [sectorProfit]
+    norm_num
+  have hge : (7 : ℝ) ≤ sectorProfit (fun _ => 1) (fun _ _ => 1)
+      (fun _ _ _ => 1) z := by
+    have h : sectorProfit (fun _ : Unit => (1 : ℝ))
+          (fun _ : Bool => fun _ : Unit => (1 : ℝ))
+          (fun _ : Bool => fun _ : Bool => fun _ : Unit => (1 : ℝ))
+          (((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4),
+            (fun _ => 1), (fun _ _ => 1), (fun _ _ => 3 / 2),
+            (fun _ _ _ => 7 / 4)) : TreeTuple Bool Bool Unit)
+        ≤ sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) z := hmax _ hcomp_mem
+    rw [hcomp_profit] at h
+    exact h
+  obtain ⟨hupper, hle7⟩ := sectorWitness_profit_le hz
+  have hprofit_eq : sectorProfit (fun _ => 1) (fun _ _ => 1)
+      (fun _ _ _ => 1) z = 7 := le_antisymm hle7 hge
+  rw [mem_treeTupleSet] at hz
+  obtain ⟨_hfeas, hcapR, hcapM⟩ := hz
+  have hcapR' : z.2.2.1 () ≤ 1 := hcapR ()
+  have hcapMF : z.2.2.2.1 false () ≤ 1 := hcapM false ()
+  have hcapMT : z.2.2.2.1 true () ≤ 1 := hcapM true ()
+  have hinvR : z.2.2.1 () = 1 := by
+    rw [hprofit_eq] at hupper
+    linarith
+  have hinvM : ∀ d, z.2.2.2.1 d () = 1 := by
+    intro d
+    rw [hprofit_eq] at hupper
+    cases d <;> linarith
+  have hz_mem : z ∈ treeTupleSet sectorWitnessTech () := by
+    rw [mem_treeTupleSet]
+    exact ⟨_hfeas, hcapR, hcapM⟩
+  refine ⟨z, hz_mem, hprofit_eq, hinvR, hinvM, ?_, ?_,
+    fun inv out hout g =>
+      sectorWitnessTech.Φ_zero_stock () inv out hout g⟩
+  · have h := hreqR ()
+    rw [hinvR] at h
+    exact h.symm
+  · intro d
+    have h := hreqM d ()
+    rw [hinvM d] at h
+    exact h.symm
+
+/-- NEGATIVE, cap dropped: in the witness technology the
+uncapped feasible set is not compact, since root investment is
+unbounded above. Scope: this is about compactness and the
+maximisation route only; it does not show that a profit
+maximiser fails to exist without the cap. -/
+theorem sector_cap_NEGATIVE :
+    ¬ IsCompact {z : TreeTuple Bool Bool Unit |
+      treeFeasible sectorWitnessTech () z} := by
+  intro hcomp
+  have hzero_feas : treeFeasible sectorWitnessTech ()
+      ((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 0),
+        (fun _ _ => 0), (fun _ _ => 0), (fun _ _ _ => 0)) :=
+    ((mem_treeTupleSet.mp
+      (treeTupleSet_zero_mem sectorWitnessTech ())).1)
+  obtain ⟨z0, hz0, hmax⟩ := hcomp.exists_isMaxOn
+    ⟨_, hzero_feas⟩
+    (((continuous_apply ()).comp
+      (continuous_fst.comp
+        (continuous_snd.comp continuous_snd)) :
+      Continuous fun z : TreeTuple Bool Bool Unit =>
+        z.2.2.1 ()).continuousOn)
+  have hiR0 : 0 ≤ z0.2.2.1 () := hz0.2.2.1 ()
+  have ht_feas : treeFeasible sectorWitnessTech ()
+      ((fun _ _ => 0), (fun _ _ _ => 0),
+        (fun _ => z0.2.2.1 () + 1), (fun _ _ => 0),
+        (fun _ _ => 0), (fun _ _ _ => 0)) := by
+    refine ⟨fun d g => le_refl 0, fun d e g => le_refl 0,
+      fun g => by linarith, fun d g => le_refl 0,
+      fun d => sectorWitnessTech.Φ_zero () 0 (fun g => by simp),
+      fun d e =>
+        sectorWitnessTech.Φ_zero () 0 (fun g => by simp),
+      fun d g => ?_, fun d e g => ?_⟩
+    · show (0 : ℝ) ≤ 1 / 2 + (z0.2.2.1 () + 1)
+      linarith
+    · show (0 : ℝ) ≤ (0 : ℝ) / 2 + 0
+      norm_num
+  have hle : z0.2.2.1 () + 1 ≤ z0.2.2.1 () := hmax ht_feas
+  linarith
+
+
+/-- R3 accounting identity, pure algebra. Sector profit at node
+prices splits into the dividend value less the household-paid
+required investment value, counted once, plus four gap terms:
+output less dividend at intermediate and leaf nodes, and sector
+investment less household-paid required investment at root and
+intermediate nodes. The identity itself pays nobody: output
+buyer, investment supplier and profit receiver remain NOWHERE
+until the gap terms are zero and the dividend and investment
+legs are the household legs. -/
+theorem sectorProfit_eq_dividend_value_add_gaps
+    (E : TreeEconomy I K D L G) (k : K)
+    (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (pLeaf : D -> L -> G -> ℝ) (z : TreeTuple D L G) :
+    sectorProfit pRoot pMid pLeaf z
+      = ((∑ d, ∑ g, pMid d g * E.divMid k d g)
+          + (∑ d, ∑ e, ∑ g, pLeaf d e g * E.divLeaf k d e g)
+          - (∑ g, pRoot g
+              * reqRoot E.Δ E.stockRoot E.stockMid k g)
+          - (∑ d, ∑ g, pMid d g
+              * reqMid E.Δ E.stockMid E.stockLeaf k d g))
+        + ((∑ d, ∑ g, pMid d g
+              * (z.2.2.2.2.1 d g - E.divMid k d g))
+          + (∑ d, ∑ e, ∑ g, pLeaf d e g
+              * (z.2.2.2.2.2 d e g - E.divLeaf k d e g))
+          - (∑ g, pRoot g * (z.2.2.1 g
+              - reqRoot E.Δ E.stockRoot E.stockMid k g))
+          - (∑ d, ∑ g, pMid d g * (z.2.2.2.1 d g
+              - reqMid E.Δ E.stockMid E.stockLeaf k d g))) := by
+  unfold sectorProfit
+  simp only [mul_sub, Finset.sum_sub_distrib]
+  ring
+
+/-- R3 joint same-price round. PROVED as stated, PARTIAL as a
+joint alpha and sector equilibrium. Composing
+`TreeEconomy.tree_trade_equilibrium_exists` and
+`sector_best_response` by name: households jointly choose
+consumption and both alpha strips optimally and clear root
+goods, intermediate goods and both strips at positive Arrow
+prices, and at the same endogenous root and intermediate
+prices every sector tuple is capped feasible, maximises
+`sectorProfit`, has nonnegative profit and invests exactly the
+required minima for its chosen stocks. Compatibility of the
+depreciation operator and root stock between the household
+economy and the sector technology is a named hypothesis and is
+used to state sector investment with the household operator.
+Leaf prices are supplied nonnegative, not derived, because
+leaf goods are unpriced in the household headline. Sector
+choice does not feed back into dividends, stocks or clearing:
+the chosen stocks and outputs need not equal the primitive
+stock path and definitional dividends, and the profit identity
+names the resulting output and investment gaps exactly. The
+final conditional conjunct is the consistency payoff only: if
+chosen stocks and outputs do match the primitive path and
+dividends, then sector investment equals the household-paid
+required investment and profit equals dividend value less
+paid investment value, counted once. That match is assumed in
+the conditional, not derived. A fixed point in which sector
+output is the dividend bundle multiplying alpha holdings, a
+bilinear term, remains OPEN. -/
+theorem joint_household_sector_same_prices
+    (E : TreeEconomy I K D L G) (S : SectorTech K D L G)
+    (pLeaf : D -> L -> G -> ℝ)
+    (hpLeaf : ∀ d e g, 0 ≤ pLeaf d e g)
+    (hΔ : S.Δ = E.Δ) (hstock : S.stockRoot = E.stockRoot) :
+    ∃ (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+      (q0 : K -> ℝ) (q1 : D -> K -> ℝ)
+      (xRoot : I -> G -> ℝ) (xMid : I -> D -> G -> ℝ)
+      (alpha0 : I -> K -> ℝ) (alpha1 : I -> D -> K -> ℝ)
+      (z : K -> TreeTuple D L G),
+      (∀ g, 0 < pRoot g) ∧ (∀ d g, 0 < pMid d g) ∧
+      (∀ k, 0 < q0 k) ∧ (∀ d k, 0 < q1 d k) ∧
+      (∀ i, valueOf pRoot pMid q0 q1 (xRoot i) (xMid i)
+          (alpha0 i) (alpha1 i)
+        = wealthOf E pRoot pMid q0 q1 i) ∧
+      (∀ i (xRoot' : G -> ℝ) (xMid' : D -> G -> ℝ)
+          (alpha0' : K -> ℝ) (alpha1' : D -> K -> ℝ),
+        (∀ g, 0 ≤ xRoot' g) -> (∀ d g, 0 ≤ xMid' d g) ->
+        (∀ k, 0 ≤ alpha0' k) -> (∀ d k, 0 ≤ alpha1' d k) ->
+        valueOf pRoot pMid q0 q1 xRoot' xMid' alpha0' alpha1'
+          ≤ wealthOf E pRoot pMid q0 q1 i ->
+        E.U i (E.plan i xRoot' xMid' alpha0' alpha1')
+          ≤ E.U i (E.plan i (xRoot i) (xMid i)
+              (alpha0 i) (alpha1 i))) ∧
+      (∀ g, ∑ i, xRoot i g
+        = (∑ i, E.omegaRoot i g)
+          - ∑ k, reqRoot E.Δ E.stockRoot E.stockMid k g) ∧
+      (∀ d g, ∑ i, xMid i d g
+        = (∑ i, E.omegaMid i d g)
+          - ∑ k, reqMid E.Δ E.stockMid E.stockLeaf k d g) ∧
+      (∀ k, ∑ i, alpha0 i k = 1) ∧
+      (∀ d k, ∑ i, alpha1 i d k = 1) ∧
+      (∀ d g, ∑ i, E.plan i (xRoot i) (xMid i) (alpha0 i)
+            (alpha1 i) (Sum.inr (Sum.inl d)) g
+        = ((∑ i, E.omegaMid i d g)
+            - ∑ k, reqMid E.Δ E.stockMid E.stockLeaf k d g)
+          + ∑ k, E.divMid k d g) ∧
+      (∀ d e g, ∑ i, E.plan i (xRoot i) (xMid i) (alpha0 i)
+            (alpha1 i) (Sum.inr (Sum.inr (d, e))) g
+        = (∑ i, E.endowLeaf i d e g)
+          + ∑ k, E.divLeaf k d e g) ∧
+      (∀ k, z k ∈ treeTupleSet S k) ∧
+      (∀ k (z' : TreeTuple D L G), z' ∈ treeTupleSet S k ->
+        sectorProfit pRoot pMid pLeaf z'
+          ≤ sectorProfit pRoot pMid pLeaf (z k)) ∧
+      (∀ k, 0 ≤ sectorProfit pRoot pMid pLeaf (z k)) ∧
+      (∀ k g, (z k).2.2.1 g
+        = reqRoot E.Δ (fun _ => E.stockRoot k)
+            (fun _ => (z k).1) k g) ∧
+      (∀ k d g, (z k).2.2.2.1 d g
+        = reqMid E.Δ (fun _ => (z k).1)
+            (fun _ => (z k).2.1) k d g) ∧
+      (∀ k, sectorProfit pRoot pMid pLeaf (z k)
+        = ((∑ d, ∑ g, pMid d g * E.divMid k d g)
+            + (∑ d, ∑ e, ∑ g, pLeaf d e g * E.divLeaf k d e g)
+            - (∑ g, pRoot g
+                * reqRoot E.Δ E.stockRoot E.stockMid k g)
+            - (∑ d, ∑ g, pMid d g
+                * reqMid E.Δ E.stockMid E.stockLeaf k d g))
+          + ((∑ d, ∑ g, pMid d g
+                * ((z k).2.2.2.2.1 d g - E.divMid k d g))
+            + (∑ d, ∑ e, ∑ g, pLeaf d e g
+                * ((z k).2.2.2.2.2 d e g - E.divLeaf k d e g))
+            - (∑ g, pRoot g * ((z k).2.2.1 g
+                - reqRoot E.Δ E.stockRoot E.stockMid k g))
+            - (∑ d, ∑ g, pMid d g * ((z k).2.2.2.1 d g
+                - reqMid E.Δ E.stockMid E.stockLeaf k d g)))) ∧
+      (∀ k, (∀ d g, (z k).1 d g = E.stockMid k d g) ->
+        (∀ d e g, (z k).2.1 d e g = E.stockLeaf k d e g) ->
+        (∀ d g, (z k).2.2.2.2.1 d g = E.divMid k d g) ->
+        (∀ d e g, (z k).2.2.2.2.2 d e g = E.divLeaf k d e g) ->
+        (∀ g, (z k).2.2.1 g
+          = reqRoot E.Δ E.stockRoot E.stockMid k g) ∧
+        (∀ d g, (z k).2.2.2.1 d g
+          = reqMid E.Δ E.stockMid E.stockLeaf k d g) ∧
+        sectorProfit pRoot pMid pLeaf (z k)
+          = (∑ d, ∑ g, pMid d g * E.divMid k d g)
+            + (∑ d, ∑ e, ∑ g, pLeaf d e g * E.divLeaf k d e g)
+            - (∑ g, pRoot g
+                * reqRoot E.Δ E.stockRoot E.stockMid k g)
+            - (∑ d, ∑ g, pMid d g
+                * reqMid E.Δ E.stockMid E.stockLeaf k d g)) := by
+  obtain ⟨pRoot, pMid, q0, q1, xRoot, xMid, alpha0, alpha1,
+    hpRoot, hpMid, hq0, hq1, _hsum, _hxRoot, _hxMid, _ha0, _ha1,
+    hbudget, hopt, hclearRoot, hclearMid, hclearA0, hclearA1,
+    haggMid, haggLeaf, _hdivMid, _hdivLeaf, _hstockMidLe,
+    _hstockLeafLe, _hreqRootMin, _hreqMidMin, _hclaimNet⟩ :=
+    E.tree_trade_equilibrium_exists
+  have hsector : ∀ k, ∃ z : TreeTuple D L G,
+      z ∈ treeTupleSet S k ∧
+      (∀ z' : TreeTuple D L G, z' ∈ treeTupleSet S k ->
+        sectorProfit pRoot pMid pLeaf z'
+          ≤ sectorProfit pRoot pMid pLeaf z) ∧
+      0 ≤ sectorProfit pRoot pMid pLeaf z ∧
+      (∀ g, z.2.2.1 g
+        = reqRoot S.Δ (fun _ => S.stockRoot k)
+            (fun _ => z.1) k g) ∧
+      (∀ d g, z.2.2.2.1 d g
+        = reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g) :=
+    fun k => sector_best_response S k pRoot pMid pLeaf
+      hpRoot hpMid hpLeaf
+  choose z hzmem hzmax hzprofit hzreqR hzreqM using hsector
+  have hzreqR' : ∀ k g, (z k).2.2.1 g
+      = reqRoot E.Δ (fun _ => E.stockRoot k)
+          (fun _ => (z k).1) k g := by
+    intro k g
+    have h := hzreqR k g
+    rwa [hΔ, hstock] at h
+  have hzreqM' : ∀ k d g, (z k).2.2.2.1 d g
+      = reqMid E.Δ (fun _ => (z k).1)
+          (fun _ => (z k).2.1) k d g := by
+    intro k d g
+    have h := hzreqM k d g
+    rwa [hΔ] at h
+  refine ⟨pRoot, pMid, q0, q1, xRoot, xMid, alpha0, alpha1, z,
+    hpRoot, hpMid, hq0, hq1, hbudget, hopt, hclearRoot,
+    hclearMid, hclearA0, hclearA1, haggMid, haggLeaf, hzmem,
+    hzmax, hzprofit, hzreqR', hzreqM',
+    fun k => sectorProfit_eq_dividend_value_add_gaps E k
+      pRoot pMid pLeaf (z k), ?_⟩
+  intro k hmatchMid hmatchLeaf houtMid houtLeaf
+  have hinvR : ∀ g, (z k).2.2.1 g
+      = reqRoot E.Δ E.stockRoot E.stockMid k g := by
+    intro g
+    rw [hzreqR' k g]
+    apply le_antisymm
+    · refine reqRoot_le_of_feasible E.Δ (fun _ => E.stockRoot k)
+        (fun _ => (z k).1) k g
+        (reqRoot_nonneg E.Δ E.stockRoot E.stockMid k g) ?_
+      intro d
+      show (z k).1 d g
+        ≤ E.Δ k (E.stockRoot k) g
+          + reqRoot E.Δ E.stockRoot E.stockMid k g
+      rw [hmatchMid d g]
+      exact stockMid_le_reqRoot E.Δ E.stockRoot E.stockMid k d g
+    · refine reqRoot_le_of_feasible E.Δ E.stockRoot E.stockMid
+        k g
+        (reqRoot_nonneg E.Δ (fun _ => E.stockRoot k)
+          (fun _ => (z k).1) k g) ?_
+      intro d
+      show E.stockMid k d g
+        ≤ E.Δ k (E.stockRoot k) g
+          + reqRoot E.Δ (fun _ => E.stockRoot k)
+              (fun _ => (z k).1) k g
+      rw [← hmatchMid d g]
+      exact stockMid_le_reqRoot E.Δ (fun _ => E.stockRoot k)
+        (fun _ => (z k).1) k d g
+  have hinvM : ∀ d g, (z k).2.2.2.1 d g
+      = reqMid E.Δ E.stockMid E.stockLeaf k d g := by
+    intro d g
+    rw [hzreqM' k d g]
+    have hstockMidEq : (z k).1 d = E.stockMid k d :=
+      funext fun g' => hmatchMid d g'
+    apply le_antisymm
+    · refine reqMid_le_of_feasible E.Δ (fun _ => (z k).1)
+        (fun _ => (z k).2.1) k d g
+        (reqMid_nonneg E.Δ E.stockMid E.stockLeaf k d g) ?_
+      intro e
+      show (z k).2.1 d e g
+        ≤ E.Δ k ((z k).1 d) g
+          + reqMid E.Δ E.stockMid E.stockLeaf k d g
+      rw [hmatchLeaf d e g, hstockMidEq]
+      exact stockLeaf_le_reqMid E.Δ E.stockMid E.stockLeaf
+        k d e g
+    · refine reqMid_le_of_feasible E.Δ E.stockMid E.stockLeaf
+        k d g
+        (reqMid_nonneg E.Δ (fun _ => (z k).1)
+          (fun _ => (z k).2.1) k d g) ?_
+      intro e
+      show E.stockLeaf k d e g
+        ≤ E.Δ k (E.stockMid k d) g
+          + reqMid E.Δ (fun _ => (z k).1)
+              (fun _ => (z k).2.1) k d g
+      rw [← hmatchLeaf d e g, ← hstockMidEq]
+      exact stockLeaf_le_reqMid E.Δ (fun _ => (z k).1)
+        (fun _ => (z k).2.1) k d e g
+  refine ⟨hinvR, hinvM, ?_⟩
+  rw [sectorProfit_eq_dividend_value_add_gaps E k pRoot pMid
+    pLeaf (z k)]
+  simp only [houtMid, houtLeaf, hinvR, hinvM, sub_self, mul_zero,
+    Finset.sum_const_zero, add_zero]
+
+/-- Sector technology compatible with `witnessEconomy`: identity
+depreciation and unit root stock, with the output set, bound
+and cap of `sectorWitnessTech`. -/
+def jointWitnessTech : SectorTech Unit Bool Bool Unit :=
+  { sectorWitnessTech with
+    Δ := fun _ s => s
+    Δ_cont := fun _ => continuous_id
+    Δ_mono := fun _ _s _s' h g => h g
+    Δ_nonneg := fun _ _s hs g => hs g
+    Δ_le := fun _ _s _hs _g => le_refl _
+    Δ_concave := by
+      intro _k s s' a b _ha _hb _hab g
+      show a * s g + b * s' g ≤ (a • s + b • s') g
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      exact le_refl _ }
+
+/-- R3 witness: applying `joint_household_sector_same_prices`
+by name to `witnessEconomy` and `jointWitnessTech`, whose
+depreciation and root stock match the witness economy by
+definition, at supplied unit leaf prices. Households clear
+both alpha strips at positive prices and the sector tuple is
+capped feasible and profit maximising at the same endogenous
+root and intermediate prices, with investment equal to the
+required minimum for its chosen stocks. Dividends are one by
+definition and household-paid required investment is zero in
+the witness economy, so the consistency match is not asserted
+here. -/
+theorem joint_witness :
+    ∃ (pRoot : Unit -> ℝ) (pMid : Bool -> Unit -> ℝ)
+      (q0 : Unit -> ℝ) (q1 : Bool -> Unit -> ℝ)
+      (alpha0 : Fin 2 -> Unit -> ℝ)
+      (alpha1 : Fin 2 -> Bool -> Unit -> ℝ)
+      (z : TreeTuple Bool Bool Unit),
+      (∀ g, 0 < pRoot g) ∧ (∀ d g, 0 < pMid d g) ∧
+      (∀ k, 0 < q0 k) ∧ (∀ d k, 0 < q1 d k) ∧
+      (∀ k, ∑ i, alpha0 i k = 1) ∧
+      (∀ d k, ∑ i, alpha1 i d k = 1) ∧
+      z ∈ treeTupleSet jointWitnessTech () ∧
+      (∀ z' : TreeTuple Bool Bool Unit,
+        z' ∈ treeTupleSet jointWitnessTech () ->
+        sectorProfit pRoot pMid (fun _ _ _ => 1) z'
+          ≤ sectorProfit pRoot pMid (fun _ _ _ => 1) z) ∧
+      0 ≤ sectorProfit pRoot pMid (fun _ _ _ => 1) z ∧
+      (∀ g, z.2.2.1 g
+        = reqRoot witnessEconomy.Δ
+            (fun _ => witnessEconomy.stockRoot ())
+            (fun _ => z.1) () g) ∧
+      (∀ d, witnessEconomy.divMid () d () = 1) := by
+  obtain ⟨pRoot, pMid, q0, q1, _xRoot, _xMid, alpha0, alpha1, z,
+    hpRoot, hpMid, hq0, hq1, _hbudget, _hopt, _hclearRoot,
+    _hclearMid, hclearA0, hclearA1, _haggMid, _haggLeaf, hzmem,
+    hzmax, hzprofit, hzreqR, _hzreqM, _hidentity, _hcond⟩ :=
+    joint_household_sector_same_prices witnessEconomy
+      jointWitnessTech (fun _ _ _ => 1)
+      (fun _ _ _ => zero_le_one) rfl rfl
+  exact ⟨pRoot, pMid, q0, q1, alpha0, alpha1, z (), hpRoot,
+    hpMid, hq0, hq1, hclearA0, hclearA1, hzmem (), hzmax (),
+    hzprofit (), hzreqR (), fun d => witness_divMid () d ()⟩
+
+/-- NEGATIVE, compatibility and stock-output match dropped.
+In the same witness types, the sector best response of
+`sectorWitnessTech` at unit prices invests `1` at the root
+and earns profit `7`, while the household economy
+`witnessEconomy` pays required root investment `0` and its
+dividend value less paid investment value at unit prices is
+`6`. Separate household and sector optima therefore do not
+derive the consistency match: sector investment need not
+equal household-paid investment and sector profit need not
+equal dividend value less paid investment. Counting both
+without the match would double count. -/
+theorem joint_consistency_NEGATIVE :
+    ∃ z : TreeTuple Bool Bool Unit,
+      z ∈ treeTupleSet sectorWitnessTech () ∧
+      sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) z = 7 ∧
+      z.2.2.1 () = 1 ∧
+      reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+          witnessEconomy.stockMid () () = 0 ∧
+      z.2.2.1 ()
+        ≠ reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+            witnessEconomy.stockMid () () ∧
+      sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) z
+        ≠ ((∑ d, ∑ g, (1 : ℝ) * witnessEconomy.divMid () d g)
+          + (∑ d, ∑ e, ∑ g,
+              (1 : ℝ) * witnessEconomy.divLeaf () d e g)
+          - (∑ g, (1 : ℝ)
+              * reqRoot witnessEconomy.Δ
+                  witnessEconomy.stockRoot
+                  witnessEconomy.stockMid () g)
+          - (∑ d, ∑ g, (1 : ℝ)
+              * reqMid witnessEconomy.Δ
+                  witnessEconomy.stockMid
+                  witnessEconomy.stockLeaf () d g)) := by
+  obtain ⟨z, hz, hprofit, hinvR, _hinvM, _hreqR, _hreqM,
+    _hzero⟩ := sectorWitness_best_response
+  have hvalue : ((∑ d, ∑ g, (1 : ℝ)
+        * witnessEconomy.divMid () d g)
+      + (∑ d, ∑ e, ∑ g,
+          (1 : ℝ) * witnessEconomy.divLeaf () d e g)
+      - (∑ g, (1 : ℝ)
+          * reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+              witnessEconomy.stockMid () g)
+      - (∑ d, ∑ g, (1 : ℝ)
+          * reqMid witnessEconomy.Δ witnessEconomy.stockMid
+              witnessEconomy.stockLeaf () d g)) = 6 := by
+    simp only [witness_divMid, witness_divLeaf, witness_reqRoot,
+      witness_reqMid, mul_one, mul_zero, Finset.sum_const_zero,
+      sub_zero]
+    norm_num [Finset.sum_const, Finset.card_univ]
+  refine ⟨z, hz, hprofit, hinvR, witness_reqRoot () (), ?_, ?_⟩
+  · rw [hinvR, witness_reqRoot]
+    norm_num
+  · rw [hprofit, hvalue]
+    norm_num
+
+
+/-! ### R4: strong witness, match NEGATIVE, Kakutani ingredients
+
+Status: PARTIAL. This round strengthens the R3 witness so that
+budget exhaustion, joint household optimality, goods clearing,
+strip clearing, aggregate consumption, sector feasibility,
+sector maximality, the profit identity and the conditional
+match payoff are all retained together with concrete witness
+numbers. It then gives a NEGATIVE in which exactly one named
+item is dropped, the stock and output match, while
+compatibility, supplied leaf price nonnegativity, sector
+maximality, price normalisation, chosen bundle nonnegativity,
+budget exhaustion, joint optimality and every clearing
+equation are retained at endogenous normalised household
+prices. The consistency equalities fail there, so the match
+is load bearing and is not derived from separate household
+and sector optima at the same prices. The match is the
+antecedent of the conditional conjunct of
+`joint_household_sector_same_prices`, not a hypothesis of
+that theorem; the NEGATIVE is labelled accordingly.
+
+For the full joint fixed point this round proves Kakutani
+ingredients only: the sector best response correspondence in
+root and intermediate prices at supplied leaf prices, with
+nonempty convex compact values and closed graph jointly in
+prices and tuples; household demand parametric in the
+dividend bundles, prices and wealth, with nonempty convex
+compact values and closed graph jointly in all parameters
+and the chosen bundle; and a joint price and sector tuple
+domain that is compact, convex and nonempty. No excess
+demand correspondence is assembled, no Walras identity for
+the joint economy is proved, no fixed point is claimed, and
+sector output does not yet feed back into household
+dividends in any existence theorem. OPEN: assembling excess
+demand from these correspondences with wealth charged once
+to initial owners for sector investment, output paid in
+kind once through alpha holdings multiplying sector output,
+a box bound that does not bind at the fixed point, exact
+clearing from free disposal, strip prices positive or the
+corresponding output zero, endogenous leaf prices, resale
+and rebalancing, and receivers for sector profit, sector
+output buyers and investment suppliers.
+
+Leak table, R4. The strong witness and the NEGATIVE inherit
+the R3 leak table unchanged: alpha purchases and household
+paid required investment are PAID through the household
+budget with receiver as an agent NOWHERE, dividends are
+PAID in kind by definition, and sector output value,
+investment cost and profit in `sectorProfit` have output
+buyer, investment supplier and profit receiver NOWHERE. In
+the NEGATIVE the gap between sector profit and dividend
+value less paid investment is an unpaid difference with no
+payer and no receiver, not a payment. The correspondence
+ingredients move no quantity and pay nobody: they are
+regularity statements about argmax sets, and every receiver
+named OPEN above remains NOWHERE in this round. -/
+
+/-- R4 strong witness. Applying
+`joint_household_sector_same_prices` by name to
+`witnessEconomy` and `jointWitnessTech` at supplied unit
+leaf prices, retaining the full conclusion together: positive
+prices, budget exhaustion for every household, joint
+optimality over root goods, intermediate goods and both
+alpha strips, exact root and intermediate goods clearing,
+exact clearing of both strips, aggregate intermediate and
+leaf consumption naming the dividend bundles, sector
+feasibility, sector profit maximality at the same endogenous
+root and intermediate prices, nonnegative sector profit,
+sector investment equal to the required minima for the
+chosen stocks, the profit identity with gap terms, and the
+conditional match payoff. Concrete witness numbers are
+retained beside them: dividends are `1`, household paid
+required investment is `0`, aggregate root and intermediate
+goods consumption are `2`, aggregate intermediate plan
+consumption is `3`, aggregate leaf plan consumption is `1`,
+and each household budget expands with unit endowments and
+initial holdings one half. Price normalisation and chosen
+bundle nonnegativity are not conclusions of the R3 theorem
+and are not claimed here; they are retained in
+`joint_match_NEGATIVE`, which composes the household
+headline directly. The consistency match is not asserted. -/
+theorem joint_witness_strong :
+    ∃ (pRoot : Unit -> ℝ) (pMid : Bool -> Unit -> ℝ)
+      (q0 : Unit -> ℝ) (q1 : Bool -> Unit -> ℝ)
+      (xRoot : Fin 2 -> Unit -> ℝ)
+      (xMid : Fin 2 -> Bool -> Unit -> ℝ)
+      (alpha0 : Fin 2 -> Unit -> ℝ)
+      (alpha1 : Fin 2 -> Bool -> Unit -> ℝ)
+      (z : Unit -> TreeTuple Bool Bool Unit),
+      (∀ g, 0 < pRoot g) ∧ (∀ d g, 0 < pMid d g) ∧
+      (∀ k, 0 < q0 k) ∧ (∀ d k, 0 < q1 d k) ∧
+      (∀ i, valueOf pRoot pMid q0 q1 (xRoot i) (xMid i)
+          (alpha0 i) (alpha1 i)
+        = wealthOf witnessEconomy pRoot pMid q0 q1 i) ∧
+      (∀ i (xRoot' : Unit -> ℝ) (xMid' : Bool -> Unit -> ℝ)
+          (alpha0' : Unit -> ℝ) (alpha1' : Bool -> Unit -> ℝ),
+        (∀ g, 0 ≤ xRoot' g) -> (∀ d g, 0 ≤ xMid' d g) ->
+        (∀ k, 0 ≤ alpha0' k) -> (∀ d k, 0 ≤ alpha1' d k) ->
+        valueOf pRoot pMid q0 q1 xRoot' xMid' alpha0' alpha1'
+          ≤ wealthOf witnessEconomy pRoot pMid q0 q1 i ->
+        witnessEconomy.U i
+            (witnessEconomy.plan i xRoot' xMid' alpha0' alpha1')
+          ≤ witnessEconomy.U i
+            (witnessEconomy.plan i (xRoot i) (xMid i)
+              (alpha0 i) (alpha1 i))) ∧
+      (∀ g, ∑ i, xRoot i g
+        = (∑ i, witnessEconomy.omegaRoot i g)
+          - ∑ k, reqRoot witnessEconomy.Δ
+              witnessEconomy.stockRoot witnessEconomy.stockMid
+              k g) ∧
+      (∀ d g, ∑ i, xMid i d g
+        = (∑ i, witnessEconomy.omegaMid i d g)
+          - ∑ k, reqMid witnessEconomy.Δ
+              witnessEconomy.stockMid witnessEconomy.stockLeaf
+              k d g) ∧
+      (∀ k, ∑ i, alpha0 i k = 1) ∧
+      (∀ d k, ∑ i, alpha1 i d k = 1) ∧
+      (∀ d g, ∑ i, witnessEconomy.plan i (xRoot i) (xMid i)
+            (alpha0 i) (alpha1 i) (Sum.inr (Sum.inl d)) g
+        = ((∑ i, witnessEconomy.omegaMid i d g)
+            - ∑ k, reqMid witnessEconomy.Δ
+                witnessEconomy.stockMid
+                witnessEconomy.stockLeaf k d g)
+          + ∑ k, witnessEconomy.divMid k d g) ∧
+      (∀ d e g, ∑ i, witnessEconomy.plan i (xRoot i) (xMid i)
+            (alpha0 i) (alpha1 i) (Sum.inr (Sum.inr (d, e))) g
+        = (∑ i, witnessEconomy.endowLeaf i d e g)
+          + ∑ k, witnessEconomy.divLeaf k d e g) ∧
+      (∀ k, z k ∈ treeTupleSet jointWitnessTech k) ∧
+      (∀ k (z' : TreeTuple Bool Bool Unit),
+        z' ∈ treeTupleSet jointWitnessTech k ->
+        sectorProfit pRoot pMid (fun _ _ _ => 1) z'
+          ≤ sectorProfit pRoot pMid (fun _ _ _ => 1) (z k)) ∧
+      (∀ k, 0 ≤ sectorProfit pRoot pMid (fun _ _ _ => 1)
+        (z k)) ∧
+      (∀ k g, (z k).2.2.1 g
+        = reqRoot witnessEconomy.Δ
+            (fun _ => witnessEconomy.stockRoot k)
+            (fun _ => (z k).1) k g) ∧
+      (∀ k d g, (z k).2.2.2.1 d g
+        = reqMid witnessEconomy.Δ (fun _ => (z k).1)
+            (fun _ => (z k).2.1) k d g) ∧
+      (∀ k, sectorProfit pRoot pMid (fun _ _ _ => 1) (z k)
+        = ((∑ d, ∑ g, pMid d g * witnessEconomy.divMid k d g)
+            + (∑ d, ∑ e, ∑ g,
+                (1 : ℝ) * witnessEconomy.divLeaf k d e g)
+            - (∑ g, pRoot g
+                * reqRoot witnessEconomy.Δ
+                    witnessEconomy.stockRoot
+                    witnessEconomy.stockMid k g)
+            - (∑ d, ∑ g, pMid d g
+                * reqMid witnessEconomy.Δ
+                    witnessEconomy.stockMid
+                    witnessEconomy.stockLeaf k d g))
+          + ((∑ d, ∑ g, pMid d g
+                * ((z k).2.2.2.2.1 d g
+                  - witnessEconomy.divMid k d g))
+            + (∑ d, ∑ e, ∑ g, (1 : ℝ)
+                * ((z k).2.2.2.2.2 d e g
+                  - witnessEconomy.divLeaf k d e g))
+            - (∑ g, pRoot g * ((z k).2.2.1 g
+                - reqRoot witnessEconomy.Δ
+                    witnessEconomy.stockRoot
+                    witnessEconomy.stockMid k g))
+            - (∑ d, ∑ g, pMid d g * ((z k).2.2.2.1 d g
+                - reqMid witnessEconomy.Δ
+                    witnessEconomy.stockMid
+                    witnessEconomy.stockLeaf k d g)))) ∧
+      (∀ k, (∀ d g, (z k).1 d g
+            = witnessEconomy.stockMid k d g) ->
+        (∀ d e g, (z k).2.1 d e g
+            = witnessEconomy.stockLeaf k d e g) ->
+        (∀ d g, (z k).2.2.2.2.1 d g
+            = witnessEconomy.divMid k d g) ->
+        (∀ d e g, (z k).2.2.2.2.2 d e g
+            = witnessEconomy.divLeaf k d e g) ->
+        (∀ g, (z k).2.2.1 g
+          = reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+              witnessEconomy.stockMid k g) ∧
+        (∀ d g, (z k).2.2.2.1 d g
+          = reqMid witnessEconomy.Δ witnessEconomy.stockMid
+              witnessEconomy.stockLeaf k d g) ∧
+        sectorProfit pRoot pMid (fun _ _ _ => 1) (z k)
+          = (∑ d, ∑ g, pMid d g * witnessEconomy.divMid k d g)
+            + (∑ d, ∑ e, ∑ g,
+                (1 : ℝ) * witnessEconomy.divLeaf k d e g)
+            - (∑ g, pRoot g
+                * reqRoot witnessEconomy.Δ
+                    witnessEconomy.stockRoot
+                    witnessEconomy.stockMid k g)
+            - (∑ d, ∑ g, pMid d g
+                * reqMid witnessEconomy.Δ
+                    witnessEconomy.stockMid
+                    witnessEconomy.stockLeaf k d g)) ∧
+      (∀ d g, witnessEconomy.divMid () d g = 1) ∧
+      (∀ d e g, witnessEconomy.divLeaf () d e g = 1) ∧
+      (∀ g, reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+          witnessEconomy.stockMid () g = 0) ∧
+      (∀ d g, reqMid witnessEconomy.Δ witnessEconomy.stockMid
+          witnessEconomy.stockLeaf () d g = 0) ∧
+      (∀ g, ∑ i, xRoot i g = 2) ∧
+      (∀ d g, ∑ i, xMid i d g = 2) ∧
+      (∀ d g, ∑ i, witnessEconomy.plan i (xRoot i) (xMid i)
+          (alpha0 i) (alpha1 i) (Sum.inr (Sum.inl d)) g = 3) ∧
+      (∀ d e g, ∑ i, witnessEconomy.plan i (xRoot i) (xMid i)
+          (alpha0 i) (alpha1 i) (Sum.inr (Sum.inr (d, e))) g
+        = 1) ∧
+      (∀ i, pRoot () * xRoot i ()
+          + pMid false () * xMid i false ()
+          + pMid true () * xMid i true ()
+          + q0 () * alpha0 i ()
+          + q1 false () * alpha1 i false ()
+          + q1 true () * alpha1 i true ()
+        = pRoot () + pMid false () + pMid true ()
+          + (q0 () + q1 false () + q1 true ()) / 2) := by
+  obtain ⟨pRoot, pMid, q0, q1, xRoot, xMid, alpha0, alpha1, z,
+    hpRoot, hpMid, hq0, hq1, hbudget, hopt, hclearRoot,
+    hclearMid, hclearA0, hclearA1, haggMid, haggLeaf, hzmem,
+    hzmax, hzprofit, hzreqR, hzreqM, hidentity, hcond⟩ :=
+    joint_household_sector_same_prices witnessEconomy
+      jointWitnessTech (fun _ _ _ => 1)
+      (fun _ _ _ => zero_le_one) rfl rfl
+  refine ⟨pRoot, pMid, q0, q1, xRoot, xMid, alpha0, alpha1, z,
+    hpRoot, hpMid, hq0, hq1, hbudget, hopt, hclearRoot,
+    hclearMid, hclearA0, hclearA1, haggMid, haggLeaf, hzmem,
+    hzmax, hzprofit, hzreqR, hzreqM, hidentity, hcond,
+    fun d g => witness_divMid () d g,
+    fun d e g => witness_divLeaf () d e g,
+    fun g => witness_reqRoot () g,
+    fun d g => witness_reqMid () d g, ?_, ?_, ?_, ?_, ?_⟩
+  · intro g
+    have h := hclearRoot g
+    have homega : (∑ i, witnessEconomy.omegaRoot i g) = 2 := by
+      simp [witnessEconomy]
+    rw [homega] at h
+    simp only [Finset.univ_unique, Finset.sum_singleton,
+      witness_reqRoot, sub_zero] at h
+    exact h
+  · intro d g
+    have h := hclearMid d g
+    have homega : (∑ i, witnessEconomy.omegaMid i d g) = 2 := by
+      simp [witnessEconomy]
+    rw [homega] at h
+    simp only [Finset.univ_unique, Finset.sum_singleton,
+      witness_reqMid, sub_zero] at h
+    exact h
+  · intro d g
+    have h := haggMid d g
+    have homega : (∑ i, witnessEconomy.omegaMid i d g) = 2 := by
+      simp [witnessEconomy]
+    rw [homega] at h
+    simp only [Finset.univ_unique, Finset.sum_singleton,
+      witness_reqMid, witness_divMid, sub_zero] at h
+    linarith
+  · intro d e g
+    have h := haggLeaf d e g
+    have hendow : (∑ i, witnessEconomy.endowLeaf i d e g)
+        = 0 := by
+      simp [witnessEconomy]
+    rw [hendow] at h
+    simp only [Finset.univ_unique, Finset.sum_singleton,
+      witness_divLeaf, zero_add] at h
+    exact h
+  · intro i
+    have h := hbudget i
+    simp only [valueOf, wealthOf, rootValue, midValue,
+      claimPortfolioValue, Finset.univ_unique, Finset.sum_singleton,
+      Fintype.sum_bool, witness_reqRoot, witness_reqMid] at h
+    simp only [witnessEconomy] at h
+    linarith only [h]
+
+/-- NEGATIVE, exactly one named item dropped: the stock and
+output match. Everything else is retained in the same
+witness types. Compatibility holds by definition
+(`jointWitnessTech.Δ = witnessEconomy.Δ` and equal root
+stocks), supplied leaf prices are unit and nonnegative,
+household prices are endogenous and jointly normalised with
+chosen bundles nonnegative, budgets bind, joint optimality
+holds, root goods, intermediate goods and both strips clear
+exactly, aggregate consumption names the dividend bundles,
+and the sector tuple is capped feasible and profit
+maximising at the same endogenous root and intermediate
+prices with nonnegative profit and investment equal to the
+required minima for its chosen stocks. Composing
+`TreeEconomy.tree_trade_equilibrium_exists` and
+`sector_best_response` by name. The comparator tuple with
+intermediate stock and output `2`, leaf stock and output
+`3` and full investment `1` at both legs earns profit
+`pMid false () + pMid true () + 12 - pRoot ()`, while
+dividend value less household paid investment value is
+`pMid false () + pMid true () + 4`, since dividends are `1`
+and household paid required investment is `0`. Normalisation
+bounds `pRoot ()` by `1`, so the maximiser earns strictly
+more than dividend value less paid investment, its root
+investment is strictly positive and therefore differs from
+household paid required root investment `0`, and the stock
+and output match fails. Separate optima at the same
+endogenous prices do not derive consistency: counting sector
+profit and dividend value less paid investment as the same
+quantity without the match would double count, and the gap
+has no payer and no receiver. -/
+theorem joint_match_NEGATIVE :
+    ∃ (pRoot : Unit -> ℝ) (pMid : Bool -> Unit -> ℝ)
+      (q0 : Unit -> ℝ) (q1 : Bool -> Unit -> ℝ)
+      (xRoot : Fin 2 -> Unit -> ℝ)
+      (xMid : Fin 2 -> Bool -> Unit -> ℝ)
+      (alpha0 : Fin 2 -> Unit -> ℝ)
+      (alpha1 : Fin 2 -> Bool -> Unit -> ℝ)
+      (z : TreeTuple Bool Bool Unit),
+      jointWitnessTech.Δ = witnessEconomy.Δ ∧
+      jointWitnessTech.stockRoot = witnessEconomy.stockRoot ∧
+      (∀ (_ : Bool) (_ : Bool) (_ : Unit), 0 ≤ (1 : ℝ)) ∧
+      (∀ g, 0 < pRoot g) ∧ (∀ d g, 0 < pMid d g) ∧
+      (∀ k, 0 < q0 k) ∧ (∀ d k, 0 < q1 d k) ∧
+      (∑ g, pRoot g) + (∑ d, ∑ g, pMid d g)
+        + (∑ k, q0 k) + (∑ d, ∑ k, q1 d k) = 1 ∧
+      (∀ i g, 0 ≤ xRoot i g) ∧ (∀ i d g, 0 ≤ xMid i d g) ∧
+      (∀ i k, 0 ≤ alpha0 i k) ∧
+      (∀ i d k, 0 ≤ alpha1 i d k) ∧
+      (∀ i, valueOf pRoot pMid q0 q1 (xRoot i) (xMid i)
+          (alpha0 i) (alpha1 i)
+        = wealthOf witnessEconomy pRoot pMid q0 q1 i) ∧
+      (∀ i (xRoot' : Unit -> ℝ) (xMid' : Bool -> Unit -> ℝ)
+          (alpha0' : Unit -> ℝ) (alpha1' : Bool -> Unit -> ℝ),
+        (∀ g, 0 ≤ xRoot' g) -> (∀ d g, 0 ≤ xMid' d g) ->
+        (∀ k, 0 ≤ alpha0' k) -> (∀ d k, 0 ≤ alpha1' d k) ->
+        valueOf pRoot pMid q0 q1 xRoot' xMid' alpha0' alpha1'
+          ≤ wealthOf witnessEconomy pRoot pMid q0 q1 i ->
+        witnessEconomy.U i
+            (witnessEconomy.plan i xRoot' xMid' alpha0' alpha1')
+          ≤ witnessEconomy.U i
+            (witnessEconomy.plan i (xRoot i) (xMid i)
+              (alpha0 i) (alpha1 i))) ∧
+      (∀ g, ∑ i, xRoot i g
+        = (∑ i, witnessEconomy.omegaRoot i g)
+          - ∑ k, reqRoot witnessEconomy.Δ
+              witnessEconomy.stockRoot witnessEconomy.stockMid
+              k g) ∧
+      (∀ d g, ∑ i, xMid i d g
+        = (∑ i, witnessEconomy.omegaMid i d g)
+          - ∑ k, reqMid witnessEconomy.Δ
+              witnessEconomy.stockMid witnessEconomy.stockLeaf
+              k d g) ∧
+      (∀ k, ∑ i, alpha0 i k = 1) ∧
+      (∀ d k, ∑ i, alpha1 i d k = 1) ∧
+      (∀ d g, ∑ i, witnessEconomy.plan i (xRoot i) (xMid i)
+            (alpha0 i) (alpha1 i) (Sum.inr (Sum.inl d)) g
+        = ((∑ i, witnessEconomy.omegaMid i d g)
+            - ∑ k, reqMid witnessEconomy.Δ
+                witnessEconomy.stockMid
+                witnessEconomy.stockLeaf k d g)
+          + ∑ k, witnessEconomy.divMid k d g) ∧
+      (∀ d e g, ∑ i, witnessEconomy.plan i (xRoot i) (xMid i)
+            (alpha0 i) (alpha1 i) (Sum.inr (Sum.inr (d, e))) g
+        = (∑ i, witnessEconomy.endowLeaf i d e g)
+          + ∑ k, witnessEconomy.divLeaf k d e g) ∧
+      z ∈ treeTupleSet jointWitnessTech () ∧
+      (∀ z' : TreeTuple Bool Bool Unit,
+        z' ∈ treeTupleSet jointWitnessTech () ->
+        sectorProfit pRoot pMid (fun _ _ _ => 1) z'
+          ≤ sectorProfit pRoot pMid (fun _ _ _ => 1) z) ∧
+      0 ≤ sectorProfit pRoot pMid (fun _ _ _ => 1) z ∧
+      (∀ g, z.2.2.1 g
+        = reqRoot witnessEconomy.Δ
+            (fun _ => witnessEconomy.stockRoot ())
+            (fun _ => z.1) () g) ∧
+      (∀ d g, z.2.2.2.1 d g
+        = reqMid witnessEconomy.Δ (fun _ => z.1)
+            (fun _ => z.2.1) () d g) ∧
+      ¬ ((∀ d g, z.1 d g = witnessEconomy.stockMid () d g) ∧
+        (∀ d e g, z.2.1 d e g
+          = witnessEconomy.stockLeaf () d e g) ∧
+        (∀ d g, z.2.2.2.2.1 d g
+          = witnessEconomy.divMid () d g) ∧
+        (∀ d e g, z.2.2.2.2.2 d e g
+          = witnessEconomy.divLeaf () d e g)) ∧
+      0 < z.2.2.1 () ∧
+      z.2.2.1 ()
+        ≠ reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+            witnessEconomy.stockMid () () ∧
+      ((∑ d, ∑ g, pMid d g * witnessEconomy.divMid () d g)
+          + (∑ d, ∑ e, ∑ g,
+              (1 : ℝ) * witnessEconomy.divLeaf () d e g)
+          - (∑ g, pRoot g
+              * reqRoot witnessEconomy.Δ
+                  witnessEconomy.stockRoot
+                  witnessEconomy.stockMid () g)
+          - (∑ d, ∑ g, pMid d g
+              * reqMid witnessEconomy.Δ
+                  witnessEconomy.stockMid
+                  witnessEconomy.stockLeaf () d g))
+        < sectorProfit pRoot pMid (fun _ _ _ => 1) z ∧
+      sectorProfit pRoot pMid (fun _ _ _ => 1) z
+        ≠ ((∑ d, ∑ g, pMid d g * witnessEconomy.divMid () d g)
+          + (∑ d, ∑ e, ∑ g,
+              (1 : ℝ) * witnessEconomy.divLeaf () d e g)
+          - (∑ g, pRoot g
+              * reqRoot witnessEconomy.Δ
+                  witnessEconomy.stockRoot
+                  witnessEconomy.stockMid () g)
+          - (∑ d, ∑ g, pMid d g
+              * reqMid witnessEconomy.Δ
+                  witnessEconomy.stockMid
+                  witnessEconomy.stockLeaf () d g)) := by
+  obtain ⟨pRoot, pMid, q0, q1, xRoot, xMid, alpha0, alpha1,
+    hpRoot, hpMid, hq0, hq1, hnorm, hxRoot, hxMid, ha0, ha1,
+    hbudget, hopt, hclearRoot, hclearMid, hclearA0, hclearA1,
+    haggMid, haggLeaf, _hdivMid, _hdivLeaf, _hstockMidLe,
+    _hstockLeafLe, _hreqRootMin, _hreqMidMin, _hclaimNet⟩ :=
+    witnessEconomy.tree_trade_equilibrium_exists
+  obtain ⟨z, hzmem, hzmax, hzprofit, hzreqR, hzreqM⟩ :=
+    sector_best_response jointWitnessTech () pRoot pMid
+      (fun _ _ _ => 1) hpRoot hpMid (fun _ _ _ => zero_le_one)
+  have hnorm' : pRoot () + (pMid false () + pMid true ())
+      + q0 () + (q1 false () + q1 true ()) = 1 := by
+    have h := hnorm
+    simp only [Finset.univ_unique, Finset.sum_singleton,
+      Fintype.sum_bool] at h
+    linarith only [h]
+  have hpRoot_le : pRoot () ≤ 1 := by
+    linarith [hnorm', hpMid false (), hpMid true (), hq0 (),
+      hq1 false (), hq1 true ()]
+  have hcomp_mem : ((fun _ _ => 2), (fun _ _ _ => 3),
+      (fun _ => 1), (fun _ _ => 1), (fun _ _ => 2),
+      (fun _ _ _ => 3)) ∈ treeTupleSet jointWitnessTech () := by
+    rw [mem_treeTupleSet]
+    refine ⟨⟨fun d g => by norm_num, fun d e g => by norm_num,
+      fun g => zero_le_one, fun d g => zero_le_one,
+      fun d g => ⟨by norm_num, le_refl _, by norm_num⟩,
+      fun d e g => ⟨by norm_num, le_refl _, by norm_num⟩,
+      fun d g => by
+        show (2 : ℝ) ≤ 1 + 1
+        norm_num,
+      fun d e g => by
+        show (3 : ℝ) ≤ 2 + 1
+        norm_num⟩,
+      fun g => le_refl 1, fun d g => le_refl 1⟩
+  have hcomp_profit : sectorProfit pRoot pMid (fun _ _ _ => 1)
+        (((fun _ _ => 2), (fun _ _ _ => 3), (fun _ => 1),
+          (fun _ _ => 1), (fun _ _ => 2),
+          (fun _ _ _ => 3)) : TreeTuple Bool Bool Unit)
+      = pMid false () + pMid true () + 12 - pRoot () := by
+    simp only [sectorProfit, Finset.univ_unique,
+      Finset.sum_singleton, Fintype.sum_bool]
+    ring
+  have hprofit_ge : pMid false () + pMid true () + 12 - pRoot ()
+      ≤ sectorProfit pRoot pMid (fun _ _ _ => 1) z := by
+    have h := hzmax _ hcomp_mem
+    rwa [hcomp_profit] at h
+  have hdiv_value : ((∑ d, ∑ g, pMid d g
+        * witnessEconomy.divMid () d g)
+      + (∑ d, ∑ e, ∑ g,
+          (1 : ℝ) * witnessEconomy.divLeaf () d e g)
+      - (∑ g, pRoot g
+          * reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+              witnessEconomy.stockMid () g)
+      - (∑ d, ∑ g, pMid d g
+          * reqMid witnessEconomy.Δ witnessEconomy.stockMid
+              witnessEconomy.stockLeaf () d g))
+      = pMid false () + pMid true () + 4 := by
+    simp only [Finset.univ_unique, Finset.sum_singleton,
+      Fintype.sum_bool, witness_divMid, witness_divLeaf,
+      witness_reqRoot, witness_reqMid, mul_one, mul_zero,
+      add_zero, sub_zero]
+    ring
+  have hdiv_lt : ((∑ d, ∑ g, pMid d g
+        * witnessEconomy.divMid () d g)
+      + (∑ d, ∑ e, ∑ g,
+          (1 : ℝ) * witnessEconomy.divLeaf () d e g)
+      - (∑ g, pRoot g
+          * reqRoot witnessEconomy.Δ witnessEconomy.stockRoot
+              witnessEconomy.stockMid () g)
+      - (∑ d, ∑ g, pMid d g
+          * reqMid witnessEconomy.Δ witnessEconomy.stockMid
+              witnessEconomy.stockLeaf () d g))
+      < sectorProfit pRoot pMid (fun _ _ _ => 1) z := by
+    rw [hdiv_value]
+    linarith [hprofit_ge, hpRoot_le]
+  -- Upper bound on maximiser profit in terms of root
+  -- investment, from output at most stock and the stock
+  -- recursion with identity depreciation and unit root stock.
+  have hzfeas := (mem_treeTupleSet.mp hzmem).1
+  obtain ⟨_hsM, _hsL, hiR, hiM, hoM, hoL, hrecM, hrecL⟩ :=
+    hzfeas
+  have hcapM : ∀ d, z.2.2.2.1 d () ≤ 1 :=
+    fun d => (mem_treeTupleSet.mp hzmem).2.2 d ()
+  have houtM : ∀ d, z.2.2.2.2.1 d () ≤ 1 + z.2.2.1 () := by
+    intro d
+    have h1 : z.2.2.2.2.1 d () ≤ z.1 d () := (hoM d ()).2.1
+    have h2 : z.1 d () ≤ 1 + z.2.2.1 () := hrecM d ()
+    linarith
+  have houtL : ∀ d e, z.2.2.2.2.2 d e ()
+      ≤ 2 + z.2.2.1 () := by
+    intro d e
+    have h1 : z.2.2.2.2.2 d e () ≤ z.2.1 d e () :=
+      (hoL d e ()).2.1
+    have h2 : z.2.1 d e () ≤ z.1 d () + z.2.2.2.1 d () :=
+      hrecL d e ()
+    have h3 : z.1 d () ≤ 1 + z.2.2.1 () := hrecM d ()
+    have h4 := hcapM d
+    linarith
+  have hprofit_le : sectorProfit pRoot pMid (fun _ _ _ => 1) z
+      ≤ pMid false () + pMid true () + 8
+        + z.2.2.1 () * (pMid false () + pMid true () + 4) := by
+    have hexp : sectorProfit pRoot pMid (fun _ _ _ => 1) z
+        = pMid false () * z.2.2.2.2.1 false ()
+          + pMid true () * z.2.2.2.2.1 true ()
+          + (z.2.2.2.2.2 false false ()
+            + z.2.2.2.2.2 false true ()
+            + z.2.2.2.2.2 true false ()
+            + z.2.2.2.2.2 true true ())
+          - pRoot () * z.2.2.1 ()
+          - (pMid false () * z.2.2.2.1 false ()
+            + pMid true () * z.2.2.2.1 true ()) := by
+      simp only [sectorProfit, Finset.univ_unique,
+        Finset.sum_singleton, Fintype.sum_bool, one_mul]
+      ring
+    have hmF : pMid false () * z.2.2.2.2.1 false ()
+        ≤ pMid false () * (1 + z.2.2.1 ()) :=
+      mul_le_mul_of_nonneg_left (houtM false) (hpMid false ()).le
+    have hmT : pMid true () * z.2.2.2.2.1 true ()
+        ≤ pMid true () * (1 + z.2.2.1 ()) :=
+      mul_le_mul_of_nonneg_left (houtM true) (hpMid true ()).le
+    have hroot_nonneg : 0 ≤ pRoot () * z.2.2.1 () :=
+      mul_nonneg (hpRoot ()).le (hiR ())
+    have hmid_nonneg : 0 ≤ pMid false () * z.2.2.2.1 false ()
+        + pMid true () * z.2.2.2.1 true () :=
+      add_nonneg
+        (mul_nonneg (hpMid false ()).le (hiM false ()))
+        (mul_nonneg (hpMid true ()).le (hiM true ()))
+    rw [hexp]
+    nlinarith [hmF, hmT, houtL false false, houtL false true,
+      houtL true false, houtL true true, hroot_nonneg,
+      hmid_nonneg]
+  have hinv_pos : 0 < z.2.2.1 () := by
+    by_contra h
+    have hinv_eq : z.2.2.1 () = 0 :=
+      le_antisymm (le_of_not_gt h) (hiR ())
+    rw [hinv_eq] at hprofit_le
+    simp only [zero_mul, add_zero] at hprofit_le
+    linarith [hprofit_ge, hprofit_le, hpRoot_le]
+  have hmatch_fail : ¬ ((∀ d g, z.1 d g
+        = witnessEconomy.stockMid () d g) ∧
+      (∀ d e g, z.2.1 d e g
+        = witnessEconomy.stockLeaf () d e g) ∧
+      (∀ d g, z.2.2.2.2.1 d g
+        = witnessEconomy.divMid () d g) ∧
+      (∀ d e g, z.2.2.2.2.2 d e g
+        = witnessEconomy.divLeaf () d e g)) := by
+    rintro ⟨hmatchMid, -, -, -⟩
+    have hstock1 : ∀ d, z.1 d () = 1 := fun d => hmatchMid d ()
+    have hreq_zero : reqRoot witnessEconomy.Δ
+          (fun _ => witnessEconomy.stockRoot ())
+          (fun _ => z.1) () () = 0 := by
+      simp [reqRoot, witnessEconomy, hstock1]
+    have hinv_eq : z.2.2.1 () = 0 := by
+      rw [hzreqR ()]
+      exact hreq_zero
+    linarith [hinv_pos, hinv_eq]
+  refine ⟨pRoot, pMid, q0, q1, xRoot, xMid, alpha0, alpha1, z,
+    rfl, rfl, fun _ _ _ => zero_le_one, hpRoot, hpMid, hq0,
+    hq1, hnorm, hxRoot, hxMid, ha0, ha1, hbudget, hopt,
+    hclearRoot, hclearMid, hclearA0, hclearA1, haggMid,
+    haggLeaf, hzmem, hzmax, hzprofit, hzreqR, hzreqM,
+    hmatch_fail, hinv_pos, ?_, hdiv_lt, ne_of_gt hdiv_lt⟩
+  rw [witness_reqRoot]
+  exact ne_of_gt hinv_pos
+
+/-- Sector best response correspondence at supplied leaf
+prices: profit maximising capped feasible tuples as a
+function of root and intermediate prices, defined by
+composing `MaximumTheorem.argmax` by name over the constant
+constraint set `treeTupleSet S k`. Leaf prices are a fixed
+parameter here, not derived; deriving them is OPEN. -/
+def sectorBestResponseSet (S : SectorTech K D L G) (k : K)
+    (pLeaf : D -> L -> G -> ℝ)
+    (prices : (G -> ℝ) × (D -> G -> ℝ)) :
+    Set (TreeTuple D L G) :=
+  MaximumTheorem.argmax
+    (fun pr : ((G -> ℝ) × (D -> G -> ℝ))
+        × TreeTuple D L G =>
+      sectorProfit pr.1.1 pr.1.2 pLeaf pr.2)
+    (fun _ => treeTupleSet S k) prices
+
+theorem mem_sectorBestResponseSet (S : SectorTech K D L G)
+    (k : K) (pLeaf : D -> L -> G -> ℝ)
+    (prices : (G -> ℝ) × (D -> G -> ℝ))
+    (z : TreeTuple D L G) :
+    z ∈ sectorBestResponseSet S k pLeaf prices ↔
+      z ∈ treeTupleSet S k ∧
+      ∀ z' : TreeTuple D L G, z' ∈ treeTupleSet S k ->
+        sectorProfit prices.1 prices.2 pLeaf z'
+          ≤ sectorProfit prices.1 prices.2 pLeaf z :=
+  Iff.rfl
+
+/-- Sector profit is jointly continuous in root prices,
+intermediate prices and the sector tuple, at fixed supplied
+leaf prices. This is the joint continuity the closed graph
+of the sector correspondence needs; continuity in the tuple
+alone at fixed prices is `sectorProfit_continuous`. -/
+theorem sectorProfit_continuous_pair
+    (pLeaf : D -> L -> G -> ℝ) :
+    Continuous
+      (fun pr : ((G -> ℝ) × (D -> G -> ℝ))
+          × TreeTuple D L G =>
+        sectorProfit pr.1.1 pr.1.2 pLeaf pr.2) := by
+  have hpR : ∀ g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ))
+          × TreeTuple D L G => pr.1.1 g :=
+    fun g => (continuous_apply g).comp
+      (continuous_fst.comp continuous_fst)
+  have hpM : ∀ d g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ))
+          × TreeTuple D L G => pr.1.2 d g :=
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
+        (continuous_snd.comp continuous_fst))
+  have hcR : ∀ g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ))
+          × TreeTuple D L G => pr.2.2.2.1 g :=
+    fun g => (continuous_apply g).comp
+      (continuous_fst.comp
+        (continuous_snd.comp
+          (continuous_snd.comp continuous_snd)))
+  have hcM : ∀ d g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ))
+          × TreeTuple D L G => pr.2.2.2.2.1 d g :=
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
+        (continuous_fst.comp
+          (continuous_snd.comp
+            (continuous_snd.comp
+              (continuous_snd.comp continuous_snd)))))
+  have hcOM : ∀ d g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ))
+          × TreeTuple D L G => pr.2.2.2.2.2.1 d g :=
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
+        (continuous_fst.comp
+          (continuous_snd.comp
+            (continuous_snd.comp
+              (continuous_snd.comp
+                (continuous_snd.comp continuous_snd))))))
+  have hcOL : ∀ d e g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ))
+          × TreeTuple D L G => pr.2.2.2.2.2.2 d e g :=
+    fun d e g => (continuous_apply g).comp
+      ((continuous_apply e).comp
+        ((continuous_apply d).comp
+          (continuous_snd.comp
+            (continuous_snd.comp
+              (continuous_snd.comp
+                (continuous_snd.comp
+                  (continuous_snd.comp continuous_snd)))))))
+  unfold sectorProfit
+  refine Continuous.sub (Continuous.sub
+    (Continuous.add ?_ ?_) ?_) ?_
+  · exact continuous_finsetSum _ fun d _ =>
+      continuous_finsetSum _ fun g _ =>
+        (hpM d g).mul (hcOM d g)
+  · exact continuous_finsetSum _ fun d _ =>
+      continuous_finsetSum _ fun e _ =>
+        continuous_finsetSum _ fun g _ =>
+          continuous_const.mul (hcOL d e g)
+  · exact continuous_finsetSum _ fun g _ =>
+      (hpR g).mul (hcR g)
+  · exact continuous_finsetSum _ fun d _ =>
+      continuous_finsetSum _ fun g _ =>
+        (hpM d g).mul (hcM d g)
+
+/-- Sector profit is linear in the tuple: mixing tuples mixes
+profit with the same weights. No price sign is needed. -/
+theorem sectorProfit_mix (pRoot : G -> ℝ)
+    (pMid : D -> G -> ℝ) (pLeaf : D -> L -> G -> ℝ)
+    (z w : TreeTuple D L G) (a b : ℝ) :
+    sectorProfit pRoot pMid pLeaf (a • z + b • w)
+      = a * sectorProfit pRoot pMid pLeaf z
+        + b * sectorProfit pRoot pMid pLeaf w := by
+  have hsumG : ∀ (p u v : G -> ℝ),
+      (∑ g, p g * (a * u g + b * v g))
+        = a * (∑ g, p g * u g) + b * (∑ g, p g * v g) := by
+    intro p u v
+    rw [Finset.mul_sum, Finset.mul_sum,
+      ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun g _ => by ring
+  have hsumDG : ∀ (p : D -> G -> ℝ) (u v : D -> G -> ℝ),
+      (∑ d, ∑ g, p d g * (a * u d g + b * v d g))
+        = a * (∑ d, ∑ g, p d g * u d g)
+          + b * (∑ d, ∑ g, p d g * v d g) := by
+    intro p u v
+    calc (∑ d, ∑ g, p d g * (a * u d g + b * v d g))
+        = ∑ d, (a * (∑ g, p d g * u d g)
+            + b * (∑ g, p d g * v d g)) :=
+          Finset.sum_congr rfl fun d _ =>
+            hsumG (p d) (u d) (v d)
+      _ = a * (∑ d, ∑ g, p d g * u d g)
+            + b * (∑ d, ∑ g, p d g * v d g) := by
+          rw [Finset.sum_add_distrib, ← Finset.mul_sum,
+            ← Finset.mul_sum]
+  have hsumLG : ∀ (p : L -> G -> ℝ) (u v : L -> G -> ℝ),
+      (∑ e, ∑ g, p e g * (a * u e g + b * v e g))
+        = a * (∑ e, ∑ g, p e g * u e g)
+          + b * (∑ e, ∑ g, p e g * v e g) := by
+    intro p u v
+    calc (∑ e, ∑ g, p e g * (a * u e g + b * v e g))
+        = ∑ e, (a * (∑ g, p e g * u e g)
+            + b * (∑ g, p e g * v e g)) :=
+          Finset.sum_congr rfl fun e _ =>
+            hsumG (p e) (u e) (v e)
+      _ = a * (∑ e, ∑ g, p e g * u e g)
+            + b * (∑ e, ∑ g, p e g * v e g) := by
+          rw [Finset.sum_add_distrib, ← Finset.mul_sum,
+            ← Finset.mul_sum]
+  have hsum3 : ∀ (p : D -> L -> G -> ℝ)
+      (u v : D -> L -> G -> ℝ),
+      (∑ d, ∑ e, ∑ g, p d e g * (a * u d e g + b * v d e g))
+        = a * (∑ d, ∑ e, ∑ g, p d e g * u d e g)
+          + b * (∑ d, ∑ e, ∑ g, p d e g * v d e g) := by
+    intro p u v
+    calc (∑ d, ∑ e, ∑ g, p d e g * (a * u d e g + b * v d e g))
+        = ∑ d, (a * (∑ e, ∑ g, p d e g * u d e g)
+            + b * (∑ e, ∑ g, p d e g * v d e g)) :=
+          Finset.sum_congr rfl fun d _ =>
+            hsumLG (p d) (u d) (v d)
+      _ = a * (∑ d, ∑ e, ∑ g, p d e g * u d e g)
+            + b * (∑ d, ∑ e, ∑ g, p d e g * v d e g) := by
+          rw [Finset.sum_add_distrib, ← Finset.mul_sum,
+            ← Finset.mul_sum]
+  unfold sectorProfit
+  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+    Prod.smul_snd, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  rw [hsumDG, hsum3, hsumG, hsumDG]
+  ring
+
+theorem sectorBestResponseSet_nonempty
+    (S : SectorTech K D L G) (k : K)
+    (pLeaf : D -> L -> G -> ℝ)
+    (prices : (G -> ℝ) × (D -> G -> ℝ)) :
+    (sectorBestResponseSet S k pLeaf prices).Nonempty :=
+  MaximumTheorem.argmax_nonempty _ _ prices
+    (treeTupleSet_compact S k) (treeTupleSet_nonempty S k)
+    (sectorProfit_continuous prices.1 prices.2 pLeaf)
+
+theorem sectorBestResponseSet_convex
+    (S : SectorTech K D L G) (k : K)
+    (pLeaf : D -> L -> G -> ℝ)
+    (prices : (G -> ℝ) × (D -> G -> ℝ)) :
+    Convex ℝ (sectorBestResponseSet S k pLeaf prices) := by
+  intro z hz w hw a b ha hb hab
+  rw [mem_sectorBestResponseSet] at hz hw ⊢
+  refine ⟨treeTupleSet_convex S k hz.1 hw.1 ha hb hab,
+    fun z' hz' => ?_⟩
+  rw [sectorProfit_mix]
+  have h1 := mul_le_mul_of_nonneg_left (hz.2 z' hz') ha
+  have h2 := mul_le_mul_of_nonneg_left (hw.2 z' hz') hb
+  have h3 : a * sectorProfit prices.1 prices.2 pLeaf z'
+      + b * sectorProfit prices.1 prices.2 pLeaf z'
+      = sectorProfit prices.1 prices.2 pLeaf z' := by
+    rw [← add_mul, hab, one_mul]
+  linarith
+
+/-- Closed graph of the sector best response correspondence
+jointly in root prices, intermediate prices and tuples, at
+fixed supplied leaf prices, composing
+`MaximumTheorem.argmax_closedGraph` by name. The constraint
+set does not depend on prices, so lower hemicontinuity is
+the constant sequence. No price positivity or normalisation
+is needed for this regularity statement, and none is
+claimed: at zero or negative prices the argmax set is still
+nonempty, convex, compact and closed graph, but investment
+need not equal the required minima there. -/
+theorem sectorBestResponseSet_closedGraph
+    (S : SectorTech K D L G) (k : K)
+    (pLeaf : D -> L -> G -> ℝ) :
+    IsClosed {pr : ((G -> ℝ) × (D -> G -> ℝ))
+        × TreeTuple D L G |
+      pr.2 ∈ sectorBestResponseSet S k pLeaf pr.1} :=
+  MaximumTheorem.argmax_closedGraph _
+    (sectorProfit_continuous_pair pLeaf) _
+    ((treeTupleSet_closed S k).preimage continuous_snd)
+    (fun _ y hy _ _ =>
+      ⟨fun _ => y, fun _ => hy, tendsto_const_nhds⟩)
+
+theorem sectorBestResponseSet_compact
+    (S : SectorTech K D L G) (k : K)
+    (pLeaf : D -> L -> G -> ℝ)
+    (prices : (G -> ℝ) × (D -> G -> ℝ)) :
+    IsCompact (sectorBestResponseSet S k pLeaf prices) := by
+  have hclosed : IsClosed
+      (sectorBestResponseSet S k pLeaf prices) := by
+    have h := (sectorBestResponseSet_closedGraph S k pLeaf).preimage
+      (continuous_const.prodMk continuous_id :
+        Continuous fun z : TreeTuple D L G => (prices, z))
+    exact h
+  exact (treeTupleSet_compact S k).of_isClosed_subset hclosed
+    (fun z hz => ((mem_sectorBestResponseSet S k pLeaf prices
+      z).mp hz).1)
+
+/-- Witness for the sector correspondence, composing
+`sectorWitness_best_response` by name: at unit prices the
+sector witness best response tuple, with profit `7`, lies in
+the correspondence value, which is nonempty, convex and
+compact there. -/
+theorem sectorBestResponseSet_witness :
+    ∃ z : TreeTuple Bool Bool Unit,
+      z ∈ sectorBestResponseSet sectorWitnessTech ()
+          (fun _ _ _ => 1) ((fun _ => 1), (fun _ _ => 1)) ∧
+      sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) z = 7 ∧
+      Convex ℝ (sectorBestResponseSet sectorWitnessTech ()
+        (fun _ _ _ => 1) ((fun _ => 1), (fun _ _ => 1))) ∧
+      IsCompact (sectorBestResponseSet sectorWitnessTech ()
+        (fun _ _ _ => 1) ((fun _ => 1), (fun _ _ => 1))) := by
+  obtain ⟨z, hz, hprofit, -, -, -, -, -⟩ :=
+    sectorWitness_best_response
+  obtain ⟨z', hz'mem, hz'max, -, -, -⟩ :=
+    sector_best_response sectorWitnessTech () (fun _ => 1)
+      (fun _ _ => 1) (fun _ _ _ => 1) (fun _ => one_pos)
+      (fun _ _ => one_pos) (fun _ _ _ => zero_le_one)
+  have hz'mem' : z' ∈ sectorBestResponseSet sectorWitnessTech ()
+        (fun _ _ _ => 1) ((fun _ => 1), (fun _ _ => 1)) :=
+    (mem_sectorBestResponseSet sectorWitnessTech ()
+      (fun _ _ _ => 1) ((fun _ => 1), (fun _ _ => 1)) z').mpr
+      ⟨hz'mem, hz'max⟩
+  have hprofit' : sectorProfit (fun _ => 1) (fun _ _ => 1)
+        (fun _ _ _ => 1) z' = 7 :=
+    le_antisymm ((sectorWitness_profit_le hz'mem).2)
+      (by
+        have h := hz'max z hz
+        rwa [hprofit] at h)
+  exact ⟨z', hz'mem', hprofit',
+    sectorBestResponseSet_convex sectorWitnessTech ()
+      (fun _ _ _ => 1) ((fun _ => 1), (fun _ _ => 1)),
+    sectorBestResponseSet_compact sectorWitnessTech ()
+      (fun _ _ _ => 1) ((fun _ => 1), (fun _ _ => 1))⟩
+
+/-- Consumption plan with dividend bundles as parameters
+instead of the definitional dividends of `E`: the root strip
+holdings in the extended bundle `z` multiply the parameter
+intermediate dividend bundle and the contingent strip
+holdings multiply the parameter leaf dividend bundle. This
+is the bilinear term of the full joint fixed point, here as
+a parameter of household demand. Leaf endowment is still
+unpriced and carries no budget charge. -/
+def planWithDividends (E : TreeEconomy I K D L G) (i : I)
+    (divMidParam : K -> D -> G -> ℝ)
+    (divLeafParam : K -> D -> L -> G -> ℝ)
+    (z : Commodity G D K -> ℝ) : Node D L -> G -> ℝ :=
+  fun n g => match n with
+    | Sum.inl _ => z (Sum.inl g)
+    | Sum.inr (Sum.inl d) =>
+        z (Sum.inr (Sum.inl (d, g)))
+          + ∑ k, z (Sum.inr (Sum.inr (Sum.inl k)))
+              * divMidParam k d g
+    | Sum.inr (Sum.inr (d, e)) =>
+        E.endowLeaf i d e g
+          + ∑ k, z (Sum.inr (Sum.inr (Sum.inr (d, k))))
+              * divLeafParam k d e g
+
+theorem planWithDividends_affine (E : TreeEconomy I K D L G)
+    (i : I) (divMidParam : K -> D -> G -> ℝ)
+    (divLeafParam : K -> D -> L -> G -> ℝ)
+    (z w : Commodity G D K -> ℝ) (a b : ℝ) (hab : a + b = 1) :
+    planWithDividends E i divMidParam divLeafParam
+        (a • z + b • w)
+      = a • planWithDividends E i divMidParam divLeafParam z
+        + b • planWithDividends E i divMidParam divLeafParam w := by
+  have hsum : ∀ (u v div : K -> ℝ),
+      (∑ k, (a * u k + b * v k) * div k)
+        = a * (∑ k, u k * div k) + b * (∑ k, v k * div k) := by
+    intro u v div
+    rw [Finset.mul_sum, Finset.mul_sum,
+      ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun k _ => by ring
+  funext n g
+  cases n with
+  | inl _ =>
+      simp [planWithDividends, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+  | inr n =>
+      cases n with
+      | inl d =>
+          simp only [planWithDividends, Pi.add_apply,
+            Pi.smul_apply, smul_eq_mul]
+          rw [hsum (fun k => z (Sum.inr (Sum.inr (Sum.inl k))))
+            (fun k => w (Sum.inr (Sum.inr (Sum.inl k))))
+            (fun k => divMidParam k d g)]
+          ring
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          simp only [planWithDividends, Pi.add_apply,
+            Pi.smul_apply, smul_eq_mul]
+          rw [hsum
+            (fun k => z (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+            (fun k => w (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+            (fun k => divLeafParam k d e g)]
+          have he : a * E.endowLeaf i d e g
+              + b * E.endowLeaf i d e g
+              = E.endowLeaf i d e g := by
+            rw [← add_mul, hab, one_mul]
+          linarith [he]
+
+theorem utilityWithDividends_concave
+    (E : TreeEconomy I K D L G) (i : I)
+    (divMidParam : K -> D -> G -> ℝ)
+    (divLeafParam : K -> D -> L -> G -> ℝ) :
+    ConcaveOn ℝ Set.univ
+      (fun z : Commodity G D K -> ℝ =>
+        E.U i (planWithDividends E i divMidParam
+          divLeafParam z)) := by
+  refine ⟨convex_univ, ?_⟩
+  intro z _ w _ a b ha hb hab
+  have h := (E.U_concave i).2
+    (x := planWithDividends E i divMidParam divLeafParam z)
+    (y := planWithDividends E i divMidParam divLeafParam w)
+    (Set.mem_univ _) (Set.mem_univ _) ha hb hab
+  rw [← planWithDividends_affine E i divMidParam divLeafParam
+    z w a b hab] at h
+  exact h
+
+/-- Household budget set in the extended commodity space at
+parameter prices and parameter wealth, inside the box
+`[0, M]`. Wealth is a parameter here: in the full joint
+economy it must be derived from endowments, initial
+holdings and investment charged once to initial owners, and
+that derivation is OPEN. -/
+def budgetWithDividends (M : ℝ)
+    (price : Commodity G D K -> ℝ) (wealth : ℝ) :
+    Set (Commodity G D K -> ℝ) :=
+  {z | (∀ s, 0 ≤ z s ∧ z s ≤ M)
+    ∧ MaximumTheorem.val price z ≤ wealth}
+
+theorem budgetWithDividends_convex (M : ℝ)
+    (price : Commodity G D K -> ℝ) (wealth : ℝ) :
+    Convex ℝ (budgetWithDividends M price wealth) := by
+  intro z hz w hw a b ha hb hab
+  refine ⟨fun s => ⟨?_, ?_⟩, ?_⟩
+  · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    exact add_nonneg (mul_nonneg ha (hz.1 s).1)
+      (mul_nonneg hb (hw.1 s).1)
+  · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    have h1 := mul_le_mul_of_nonneg_left (hz.1 s).2 ha
+    have h2 := mul_le_mul_of_nonneg_left (hw.1 s).2 hb
+    have h3 : a * M + b * M = M := by
+      rw [← add_mul, hab, one_mul]
+    linarith
+  · rw [MaximumTheorem.val_lin]
+    have h1 := mul_le_mul_of_nonneg_left hz.2 ha
+    have h2 := mul_le_mul_of_nonneg_left hw.2 hb
+    have h3 : a * wealth + b * wealth = wealth := by
+      rw [← add_mul, hab, one_mul]
+    linarith
+
+theorem budgetWithDividends_compact (M : ℝ)
+    (price : Commodity G D K -> ℝ) (wealth : ℝ) :
+    IsCompact (budgetWithDividends M price wealth) := by
+  have hclosed : IsClosed (budgetWithDividends M price wealth) := by
+    show IsClosed ({z : Commodity G D K -> ℝ |
+          ∀ s, 0 ≤ z s ∧ z s ≤ M}
+        ∩ {z : Commodity G D K -> ℝ |
+          MaximumTheorem.val price z ≤ wealth})
+    refine IsClosed.inter ?_
+      (isClosed_le (MaximumTheorem.val_continuous_right price)
+        continuous_const)
+    simp only [Set.ofPred_forall, Set.ofPred_and]
+    exact isClosed_iInter fun s =>
+      (isClosed_le continuous_const (continuous_apply s)).inter
+        (isClosed_le (continuous_apply s) continuous_const)
+  have hsub : budgetWithDividends M price wealth
+      ⊆ Set.pi Set.univ (fun _ : Commodity G D K =>
+          Set.Icc (0 : ℝ) M) :=
+    fun z hz s _ => hz.1 s
+  exact (isCompact_univ_pi fun _ =>
+    isCompact_Icc).of_isClosed_subset hclosed hsub
+
+theorem budgetWithDividends_nonempty (M wealth : ℝ)
+    (hM : 0 ≤ M) (hwealth : 0 ≤ wealth)
+    (price : Commodity G D K -> ℝ) :
+    (budgetWithDividends M price wealth).Nonempty := by
+  refine ⟨0, fun s => ⟨le_refl 0, ?_⟩, ?_⟩
+  · show (0 : Commodity G D K -> ℝ) s ≤ M
+    simp only [Pi.zero_apply]
+    exact hM
+  · simp only [MaximumTheorem.val, Pi.zero_apply, mul_zero,
+      Finset.sum_const_zero]
+    exact hwealth
+
+/-- Household demand parametric in prices, dividend bundles
+and wealth, composing `MaximumTheorem.argmax` by name.
+Wealth is restricted to be strictly positive in the
+parameter subtype: that positivity is what the lower
+hemicontinuity scaling argument uses, and
+`budgetWithDividends_NEGATIVE` shows the budget can be
+empty without it. The box bound `M` is a parameter: that it
+does not bind at a joint fixed point is OPEN. -/
+def demandWithDividends (E : TreeEconomy I K D L G) (i : I)
+    (M : ℝ)
+    (pr : {q : (Commodity G D K -> ℝ) × (K -> D -> G -> ℝ)
+        × (K -> D -> L -> G -> ℝ) × ℝ // 0 < q.2.2.2}) :
+    Set (Commodity G D K -> ℝ) :=
+  MaximumTheorem.argmax
+    (fun q : {q : (Commodity G D K -> ℝ) × (K -> D -> G -> ℝ)
+          × (K -> D -> L -> G -> ℝ) × ℝ // 0 < q.2.2.2}
+        × (Commodity G D K -> ℝ) =>
+      E.U i (planWithDividends E i q.1.1.2.1 q.1.1.2.2.1 q.2))
+    (fun q => budgetWithDividends M q.1.1 q.1.2.2.2) pr
+
+theorem mem_demandWithDividends (E : TreeEconomy I K D L G)
+    (i : I) (M : ℝ)
+    (pr : {q : (Commodity G D K -> ℝ) × (K -> D -> G -> ℝ)
+        × (K -> D -> L -> G -> ℝ) × ℝ // 0 < q.2.2.2})
+    (z : Commodity G D K -> ℝ) :
+    z ∈ demandWithDividends E i M pr ↔
+      z ∈ budgetWithDividends M pr.1.1 pr.1.2.2.2 ∧
+      ∀ z' : Commodity G D K -> ℝ,
+        z' ∈ budgetWithDividends M pr.1.1 pr.1.2.2.2 ->
+        E.U i (planWithDividends E i pr.1.2.1 pr.1.2.2.1 z')
+          ≤ E.U i (planWithDividends E i pr.1.2.1 pr.1.2.2.1
+              z) :=
+  Iff.rfl
+
+/-- The demand objective is jointly continuous in prices,
+dividend bundles, wealth and the chosen bundle. The
+dividend bundle coordinates enter through the bilinear
+terms holdings times dividend bundle in
+`planWithDividends`; this joint continuity is the part the
+black box household equilibrium theorem does not supply. -/
+theorem demandObjective_continuous (E : TreeEconomy I K D L G)
+    (i : I) :
+    Continuous
+      (fun q : {q : (Commodity G D K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (Commodity G D K -> ℝ) =>
+        E.U i (planWithDividends E i q.1.1.2.1 q.1.1.2.2.1
+          q.2)) := by
+  have hchoice : ∀ s : Commodity G D K, Continuous
+      (fun q : {q : (Commodity G D K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (Commodity G D K -> ℝ) => q.2 s) :=
+    fun s => (continuous_apply s).comp continuous_snd
+  have hdivMid : ∀ k d g, Continuous
+      (fun q : {q : (Commodity G D K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (Commodity G D K -> ℝ) => q.1.1.2.1 k d g) :=
+    fun k d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
+        ((continuous_apply k).comp
+          (continuous_fst.comp
+            (continuous_snd.comp
+              (continuous_subtype_val.comp
+                continuous_fst)))))
+  have hdivLeaf : ∀ k d e g, Continuous
+      (fun q : {q : (Commodity G D K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (Commodity G D K -> ℝ) => q.1.1.2.2.1 k d e g) :=
+    fun k d e g => (continuous_apply g).comp
+      ((continuous_apply e).comp
+        ((continuous_apply d).comp
+          ((continuous_apply k).comp
+            (continuous_fst.comp
+              (continuous_snd.comp
+                (continuous_snd.comp
+                  (continuous_subtype_val.comp
+                    continuous_fst)))))))
+  apply (E.U_cont i).comp
+  apply continuous_pi
+  intro n
+  apply continuous_pi
+  intro g
+  cases n with
+  | inl _ =>
+      show Continuous
+        (fun q : {q : (Commodity G D K -> ℝ)
+              × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+              × ℝ // 0 < q.2.2.2}
+            × (Commodity G D K -> ℝ) =>
+          q.2 (Sum.inl g))
+      exact hchoice (Sum.inl g)
+  | inr n =>
+      cases n with
+      | inl d =>
+          show Continuous
+            (fun q : {q : (Commodity G D K -> ℝ)
+                  × (K -> D -> G -> ℝ)
+                  × (K -> D -> L -> G -> ℝ) × ℝ
+                  // 0 < q.2.2.2}
+                × (Commodity G D K -> ℝ) =>
+              q.2 (Sum.inr (Sum.inl (d, g)))
+                + ∑ k, q.2 (Sum.inr (Sum.inr (Sum.inl k)))
+                    * q.1.1.2.1 k d g)
+          exact (hchoice (Sum.inr (Sum.inl (d, g)))).add
+            (continuous_finsetSum _ fun k _ =>
+              (hchoice (Sum.inr (Sum.inr (Sum.inl k)))).mul
+                (hdivMid k d g))
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          show Continuous
+            (fun q : {q : (Commodity G D K -> ℝ)
+                  × (K -> D -> G -> ℝ)
+                  × (K -> D -> L -> G -> ℝ) × ℝ
+                  // 0 < q.2.2.2}
+                × (Commodity G D K -> ℝ) =>
+              E.endowLeaf i d e g
+                + ∑ k, q.2 (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                    * q.1.1.2.2.1 k d e g)
+          exact continuous_const.add
+            (continuous_finsetSum _ fun k _ =>
+              (hchoice (Sum.inr (Sum.inr (Sum.inr (d, k))))).mul
+                (hdivLeaf k d e g))
+
+theorem budgetWithDividends_closedGraph (M : ℝ) :
+    IsClosed {q : {q : (Commodity G D K -> ℝ)
+          × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+          × ℝ // 0 < q.2.2.2}
+        × (Commodity G D K -> ℝ) |
+      q.2 ∈ budgetWithDividends M q.1.1.1 q.1.1.2.2.2} := by
+  have hprice : Continuous
+      (fun q : {q : (Commodity G D K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (Commodity G D K -> ℝ) => q.1.1.1) :=
+    continuous_fst.comp
+      (continuous_subtype_val.comp continuous_fst)
+  have hwealth : Continuous
+      (fun q : {q : (Commodity G D K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (Commodity G D K -> ℝ) => q.1.1.2.2.2) :=
+    continuous_snd.comp
+      (continuous_snd.comp
+        (continuous_snd.comp
+          (continuous_subtype_val.comp continuous_fst)))
+  have hval : Continuous
+      (fun q : {q : (Commodity G D K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (Commodity G D K -> ℝ) =>
+        MaximumTheorem.val q.1.1.1 q.2) :=
+    MaximumTheorem.val_continuous_pair.comp
+      (hprice.prodMk continuous_snd)
+  show IsClosed ({q : {q : (Commodity G D K -> ℝ)
+          × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+          × ℝ // 0 < q.2.2.2}
+        × (Commodity G D K -> ℝ) |
+        ∀ s, 0 ≤ q.2 s ∧ q.2 s ≤ M}
+      ∩ {q : {q : (Commodity G D K -> ℝ)
+          × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+          × ℝ // 0 < q.2.2.2}
+        × (Commodity G D K -> ℝ) |
+        MaximumTheorem.val q.1.1.1 q.2 ≤ q.1.1.2.2.2})
+  refine IsClosed.inter ?_ (isClosed_le hval hwealth)
+  simp only [Set.ofPred_forall, Set.ofPred_and]
+  exact isClosed_iInter fun s =>
+    (isClosed_le continuous_const
+      ((continuous_apply s).comp continuous_snd)).inter
+        (isClosed_le ((continuous_apply s).comp continuous_snd)
+          continuous_const)
+
+/-- Lower hemicontinuity of the parameter budget
+correspondence, by the scaling argument: a budget bundle at
+the limit parameter scaled by wealth over the maximum of
+its value and wealth is a budget bundle at each nearby
+parameter and converges back, using strictly positive
+wealth at the limit. Dividend bundles do not enter the
+budget, so only prices and wealth move here; dividend
+bundles move the objective, handled by
+`demandObjective_continuous`. -/
+theorem budgetWithDividends_lhc (M : ℝ)
+    (p : {q : (Commodity G D K -> ℝ) × (K -> D -> G -> ℝ)
+        × (K -> D -> L -> G -> ℝ) × ℝ // 0 < q.2.2.2})
+    (y : Commodity G D K -> ℝ)
+    (hy : y ∈ budgetWithDividends M p.1.1 p.1.2.2.2)
+    (qseq : ℕ -> {q : (Commodity G D K -> ℝ)
+        × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+        × ℝ // 0 < q.2.2.2})
+    (hq : Filter.Tendsto qseq Filter.atTop (nhds p)) :
+    ∃ w : ℕ -> Commodity G D K -> ℝ,
+      (∀ n, w n ∈ budgetWithDividends M (qseq n).1.1
+        (qseq n).1.2.2.2) ∧
+      Filter.Tendsto w Filter.atTop (nhds y) := by
+  have hscale_nonneg : ∀ n, 0 ≤ (qseq n).1.2.2.2
+      / max (MaximumTheorem.val (qseq n).1.1 y)
+          (qseq n).1.2.2.2 :=
+    fun n => div_nonneg (qseq n).2.le
+      (lt_max_of_lt_right (qseq n).2).le
+  have hscale_le_one : ∀ n, (qseq n).1.2.2.2
+        / max (MaximumTheorem.val (qseq n).1.1 y)
+            (qseq n).1.2.2.2 ≤ 1 :=
+    fun n => (div_le_one
+      (lt_max_of_lt_right (qseq n).2)).2 (le_max_right _ _)
+  refine ⟨fun n s => ((qseq n).1.2.2.2
+        / max (MaximumTheorem.val (qseq n).1.1 y)
+            (qseq n).1.2.2.2) * y s, fun n => ⟨fun s => ⟨?_, ?_⟩,
+      ?_⟩, ?_⟩
+  · exact mul_nonneg (hscale_nonneg n) (hy.1 s).1
+  · calc ((qseq n).1.2.2.2
+          / max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2) * y s
+        ≤ 1 * y s :=
+          mul_le_mul_of_nonneg_right (hscale_le_one n)
+            (hy.1 s).1
+      _ = y s := one_mul _
+      _ ≤ M := (hy.1 s).2
+  · have hval_eq : MaximumTheorem.val (qseq n).1.1
+          (fun s => ((qseq n).1.2.2.2
+            / max (MaximumTheorem.val (qseq n).1.1 y)
+                (qseq n).1.2.2.2) * y s)
+        = ((qseq n).1.2.2.2
+            / max (MaximumTheorem.val (qseq n).1.1 y)
+                (qseq n).1.2.2.2)
+          * MaximumTheorem.val (qseq n).1.1 y := by
+      unfold MaximumTheorem.val
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun s _ => by ring
+    rw [hval_eq]
+    have h1 : ((qseq n).1.2.2.2
+          / max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2)
+        * MaximumTheorem.val (qseq n).1.1 y
+        ≤ ((qseq n).1.2.2.2
+          / max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2)
+          * max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2 :=
+      mul_le_mul_of_nonneg_left (le_max_left _ _)
+        (hscale_nonneg n)
+    have h2 : ((qseq n).1.2.2.2
+          / max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2)
+        * max (MaximumTheorem.val (qseq n).1.1 y)
+            (qseq n).1.2.2.2
+        = (qseq n).1.2.2.2 :=
+      div_mul_cancel₀ _
+        (lt_max_of_lt_right (qseq n).2).ne'
+    linarith
+  · have hwealth_tendsto : Filter.Tendsto
+        (fun n => (qseq n).1.2.2.2) Filter.atTop
+        (nhds p.1.2.2.2) :=
+      ((continuous_snd.comp
+        (continuous_snd.comp
+          (continuous_snd.comp
+            continuous_subtype_val))).tendsto p).comp hq
+    have hprice_tendsto : Filter.Tendsto
+        (fun n => (qseq n).1.1) Filter.atTop (nhds p.1.1) :=
+      ((continuous_fst.comp
+        continuous_subtype_val).tendsto p).comp hq
+    have hval_tendsto : Filter.Tendsto
+        (fun n => MaximumTheorem.val (qseq n).1.1 y)
+        Filter.atTop (nhds (MaximumTheorem.val p.1.1 y)) :=
+      ((MaximumTheorem.val_continuous y).tendsto p.1.1).comp
+        hprice_tendsto
+    have hmax_eq : max (MaximumTheorem.val p.1.1 y) p.1.2.2.2
+        = p.1.2.2.2 :=
+      max_eq_right hy.2
+    have hscale_tendsto : Filter.Tendsto
+        (fun n => (qseq n).1.2.2.2
+          / max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2)
+        Filter.atTop (nhds 1) := by
+      have h := hwealth_tendsto.div
+        (hval_tendsto.max hwealth_tendsto)
+        (by rw [hmax_eq]; exact p.2.ne')
+      rw [hmax_eq, div_self p.2.ne'] at h
+      exact h
+    rw [tendsto_pi_nhds]
+    intro s
+    have h := hscale_tendsto.mul_const (y s)
+    simpa using h
+
+/-- Closed graph of household demand jointly in prices,
+dividend bundles, wealth and the chosen bundle, composing
+`MaximumTheorem.argmax_closedGraph` by name with
+`demandObjective_continuous`, `budgetWithDividends_closedGraph`
+and `budgetWithDividends_lhc`. This is the parametric
+closed graph in the dividend bundle that the black box
+household equilibrium theorem does not supply. It is a
+regularity statement only: no clearing, no feedback from
+sector output to the dividend bundle parameters, and no
+fixed point is claimed here. -/
+theorem demandWithDividends_closedGraph
+    (E : TreeEconomy I K D L G) (i : I) (M : ℝ) :
+    IsClosed {q : {q : (Commodity G D K -> ℝ)
+          × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+          × ℝ // 0 < q.2.2.2}
+        × (Commodity G D K -> ℝ) |
+      q.2 ∈ demandWithDividends E i M q.1} :=
+  MaximumTheorem.argmax_closedGraph _
+    (demandObjective_continuous E i) _
+    (budgetWithDividends_closedGraph M)
+    (budgetWithDividends_lhc M)
+
+theorem demandWithDividends_nonempty
+    (E : TreeEconomy I K D L G) (i : I) (M : ℝ) (hM : 0 ≤ M)
+    (pr : {q : (Commodity G D K -> ℝ) × (K -> D -> G -> ℝ)
+        × (K -> D -> L -> G -> ℝ) × ℝ // 0 < q.2.2.2}) :
+    (demandWithDividends E i M pr).Nonempty :=
+  MaximumTheorem.argmax_nonempty _ _ pr
+    (budgetWithDividends_compact M pr.1.1 pr.1.2.2.2)
+    (budgetWithDividends_nonempty M pr.1.2.2.2 hM pr.2.le
+      pr.1.1)
+    ((demandObjective_continuous E i).comp
+      (continuous_const.prodMk continuous_id))
+
+theorem demandWithDividends_convex
+    (E : TreeEconomy I K D L G) (i : I) (M : ℝ)
+    (pr : {q : (Commodity G D K -> ℝ) × (K -> D -> G -> ℝ)
+        × (K -> D -> L -> G -> ℝ) × ℝ // 0 < q.2.2.2}) :
+    Convex ℝ (demandWithDividends E i M pr) := by
+  apply MaximumTheorem.argmax_convex
+  intro r z hz w hw a b ha hb hab
+  refine ⟨budgetWithDividends_convex M pr.1.1 pr.1.2.2.2
+      hz.1 hw.1 ha hb hab, ?_⟩
+  have hquasi := (utilityWithDividends_concave E i pr.1.2.1
+    pr.1.2.2.1).quasiconcaveOn
+  exact (hquasi r ⟨Set.mem_univ z, hz.2⟩
+    ⟨Set.mem_univ w, hw.2⟩ ha hb hab).2
+
+theorem demandWithDividends_compact
+    (E : TreeEconomy I K D L G) (i : I) (M : ℝ)
+    (pr : {q : (Commodity G D K -> ℝ) × (K -> D -> G -> ℝ)
+        × (K -> D -> L -> G -> ℝ) × ℝ // 0 < q.2.2.2}) :
+    IsCompact (demandWithDividends E i M pr) := by
+  have hclosed : IsClosed (demandWithDividends E i M pr) := by
+    have h := (demandWithDividends_closedGraph E i M).preimage
+      (continuous_const.prodMk continuous_id :
+        Continuous fun z : Commodity G D K -> ℝ => (pr, z))
+    exact h
+  exact (budgetWithDividends_compact M pr.1.1
+    pr.1.2.2.2).of_isClosed_subset hclosed
+    (fun z hz => ((mem_demandWithDividends E i M pr z).mp hz).1)
+
+/-- Witness for parametric demand: at unit prices, unit
+dividend bundles, unit wealth and box bound `1`, household
+zero of the witness economy has a demand bundle in the
+budget set, optimal against every budget bundle for the
+parameter plan, and the demand value is convex and compact.
+The dividend bundles here are parameters equal to `1`, not
+sector output; that identification is the OPEN feedback. -/
+theorem demandWithDividends_witness :
+    ∃ z : Commodity Unit Bool Unit -> ℝ,
+      z ∈ demandWithDividends witnessEconomy 0 1
+        ⟨((fun _ => 1), (fun _ _ _ => 1), (fun _ _ _ _ => 1),
+          (1 : ℝ)), one_pos⟩ ∧
+      z ∈ budgetWithDividends 1
+        (fun _ : Commodity Unit Bool Unit => (1 : ℝ)) 1 ∧
+      (∀ z' : Commodity Unit Bool Unit -> ℝ,
+        z' ∈ budgetWithDividends 1
+            (fun _ : Commodity Unit Bool Unit => (1 : ℝ)) 1 ->
+        witnessEconomy.U 0
+            (planWithDividends witnessEconomy 0
+              (fun _ _ _ => 1) (fun _ _ _ _ => 1) z')
+          ≤ witnessEconomy.U 0
+            (planWithDividends witnessEconomy 0
+              (fun _ _ _ => 1) (fun _ _ _ _ => 1) z)) ∧
+      Convex ℝ (demandWithDividends witnessEconomy 0 1
+        ⟨((fun _ => 1), (fun _ _ _ => 1), (fun _ _ _ _ => 1),
+          (1 : ℝ)), one_pos⟩) ∧
+      IsCompact (demandWithDividends witnessEconomy 0 1
+        ⟨((fun _ => 1), (fun _ _ _ => 1), (fun _ _ _ _ => 1),
+          (1 : ℝ)), one_pos⟩) := by
+  obtain ⟨z, hz⟩ := demandWithDividends_nonempty witnessEconomy
+    0 1 zero_le_one
+    ⟨((fun _ => 1), (fun _ _ _ => 1), (fun _ _ _ _ => 1),
+      (1 : ℝ)), one_pos⟩
+  have hmem := (mem_demandWithDividends witnessEconomy 0 1
+    ⟨((fun _ => 1), (fun _ _ _ => 1), (fun _ _ _ _ => 1),
+      (1 : ℝ)), one_pos⟩ z).mp hz
+  exact ⟨z, hz, hmem.1, hmem.2,
+    demandWithDividends_convex witnessEconomy 0 1 _,
+    demandWithDividends_compact witnessEconomy 0 1 _⟩
+
+/-- NEGATIVE, wealth positivity dropped: at unit prices and
+wealth `-1` the parameter budget set is empty, since every
+box bundle has nonnegative value at unit prices. Wealth
+positivity in the demand parameter subtype is therefore
+load bearing for nonempty demand and for the scaling lower
+hemicontinuity argument. -/
+theorem budgetWithDividends_NEGATIVE :
+    ¬ (budgetWithDividends 1
+      (fun _ : Commodity Unit Bool Unit => (1 : ℝ))
+      (-1)).Nonempty := by
+  rintro ⟨z, hz⟩
+  have hval : 0 ≤ MaximumTheorem.val
+      (fun _ : Commodity Unit Bool Unit => (1 : ℝ)) z := by
+    unfold MaximumTheorem.val
+    simp only [one_mul]
+    exact Finset.sum_nonneg fun s _ => (hz.1 s).1
+  linarith [hz.2, hval]
+
+/-- Joint Kakutani domain for the excess demand route:
+extended commodity prices on the simplex together with a
+capped feasible sector tuple for every sector. Household
+bundles are not in this domain; they are values of
+`demandWithDividends`. Leaf prices are not in this domain
+either, because leaf goods are unpriced in the household
+economy; deriving leaf prices, or valuing leaf output
+through contingent strip prices, is OPEN. -/
+def jointKakutaniDomain (S : SectorTech K D L G) :
+    Set ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)) :=
+  GEOverlap.priceSimplex (Commodity G D K)
+    ×ˢ Set.pi Set.univ (fun k => treeTupleSet S k)
+
+/-- The joint domain is compact, convex and nonempty,
+composing `GEOverlap.priceSimplex_compact`,
+`GEOverlap.priceSimplex_convex`,
+`GEOverlap.priceSimplex_nonempty`, `treeTupleSet_compact`,
+`treeTupleSet_convex` and `treeTupleSet_zero_mem` by name.
+This is a domain for a future fixed point argument only:
+no correspondence on it is assembled here, no excess demand
+or Walras identity is proved, and no fixed point, clearing
+or feedback from sector output to household dividends is
+claimed. -/
+theorem jointKakutaniDomain_compact_convex_nonempty
+    (S : SectorTech K D L G) :
+    IsCompact (jointKakutaniDomain S) ∧
+    Convex ℝ (jointKakutaniDomain S) ∧
+    (jointKakutaniDomain S).Nonempty := by
+  refine ⟨?_, ?_, ?_⟩
+  · exact GEOverlap.priceSimplex_compact.prod
+      (isCompact_univ_pi fun k => treeTupleSet_compact S k)
+  · exact GEOverlap.priceSimplex_convex.prod
+      (convex_pi fun k _ => treeTupleSet_convex S k)
+  · exact GEOverlap.priceSimplex_nonempty.prod
+      ⟨fun k => ((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 0),
+          (fun _ _ => 0), (fun _ _ => 0), (fun _ _ _ => 0)),
+        fun k _ => treeTupleSet_zero_mem S k⟩
+
+/-! R4 closing limits. Proved in this round: the strong
+witness with budget, optimality, clearing and sector
+maximality retained together; the match NEGATIVE with
+exactly the match dropped and compatibility, maximality,
+normalisation, nonnegativity, budget, optimality and
+clearing retained at endogenous prices; sector best
+response correspondence regularity jointly in prices and
+tuples at supplied leaf prices; household demand regularity
+jointly in prices, dividend bundles, wealth and chosen
+bundle at positive wealth inside a box; and compactness,
+convexity and nonemptiness of the joint price and sector
+tuple domain. PARTIAL as a joint equilibrium and OPEN as a
+full joint fixed point: excess demand assembly, wealth
+derived with investment charged once to initial owners and
+shown positive and continuous in prices and sector tuples,
+output paid in kind once through alpha holdings multiplying
+sector output at the fixed point, the box bound shown not
+to bind, exact clearing from free disposal, strip prices
+positive or corresponding output zero, endogenous leaf
+prices, resale and rebalancing, and receivers for profit,
+output and investment all remain to be proved or supplied.
+No quantity in this round is paid twice, and the receivers
+just named remain NOWHERE until that work is done. -/
+
+
+/-! ### R5: excess demand assembly and boxed joint fixed point
+
+Status: PROVED as stated, PARTIAL as a full joint equilibrium.
+This round assembles the R4 ingredients by name into one
+excess demand correspondence and one Kakutani fixed point.
+The merged structure `JointEconomy` carries the household
+economy, the sector technology, supplied nonnegative leaf
+prices, a household box bound `M`, and one cap affordability
+hypothesis: the initial owner share of the sector investment
+cap is below goods endowments at both legs. Compatibility of
+the depreciation operators is not assumed and not used here,
+because sector investment itself, not the required investment
+for the primitive stock path, is charged to initial owners,
+and sector output itself, not the definitional dividend
+`F k stock`, is paid in kind through the alpha strips. The
+primitive stock path, `F`, `reqRoot` and `reqMid` of the
+household economy play no role in this round.
+
+At a price vector on the extended commodity simplex and a
+capped feasible sector tuple for every sector, household
+wealth is the value of the joint endowment: root and
+intermediate goods endowments less the initial owner share
+`theta i k` of sector investment at the corresponding leg,
+plus initial holdings `theta i k` of both strips. Investment
+is therefore charged once, to initial owners, in proportion
+to initial holdings. Household demand is
+`demandWithDividends` with dividend bundles equal to sector
+intermediate and leaf output, so output is paid in kind once
+through alpha holdings multiplying sector output, the
+bilinear term of the earlier rounds. Sector choice is
+`sectorBestResponseSet` at the root and intermediate prices
+extracted from the simplex price and at the supplied leaf
+prices. Excess demand is aggregate household demand less
+aggregate joint endowment, componentwise root goods demand
+plus sector root investment less root endowment, intermediate
+goods demand plus sector intermediate investment less
+intermediate endowment, and strip demand less one. The
+Walras identity `jointExcess_walras` is exact: priced excess
+demand equals aggregate household spending less aggregate
+wealth, hence is nonpositive at budget feasible demand. The
+correspondence on `jointDomain`, price adjustment toward
+excess demand times sector best response times household
+demand, has nonempty convex values inside the compact convex
+nonempty domain and closed graph, composing
+`SetValuedGND.priceAdjust_nonempty`,
+`SetValuedGND.priceAdjust_convex`,
+`sectorBestResponseSet_nonempty`,
+`sectorBestResponseSet_convex`,
+`sectorBestResponseSet_closedGraph`,
+`demandWithDividends_nonempty`, `demandWithDividends_convex`
+and `demandWithDividends_closedGraph` by name, and
+`kakutani_fixed_point` gives the fixed point. Price
+adjustment maximality with the Walras inequality then gives
+excess demand nonpositive in every extended commodity: free
+disposal clearing at both goods legs and both strips.
+
+Limits, exactly. Household optimality is inside the box
+`[0, M]` and the budget set only: that the box does not bind
+is not proved, so optimality against unboxed budget bundles
+is OPEN. Prices are on the simplex and may be zero: positive
+root, intermediate and strip prices are not proved, budget
+exhaustion is not proved, and exact clearing is not proved,
+only free disposal inequalities. At zero root or intermediate
+prices sector investment need not equal the required minima
+for the chosen stocks, and that equality is not claimed.
+Leaf prices are supplied, not derived, and leaf goods carry
+no budget charge. There is no resale, no rebalancing, no
+intermediate node budget and no Euler equation. Sector profit
+is an accounting value at root, intermediate and supplied
+leaf prices; its receiver is NOWHERE, and it is not paid to
+households on top of output in kind, since that would double
+count output. Cap affordability is a strong hypothesis on
+the cap relative to endowments, stronger than affordability
+of the required investment for a primitive stock path.
+
+Leak table, R5.
+* Sector root and intermediate investment: PAID once by
+  initial owners through the wealth deduction in proportion
+  to `theta`, and counted once in goods excess demand as a
+  use of root and intermediate goods. The investment supplier
+  as an agent is NOWHERE. The investment cost term inside
+  `sectorProfit` is accounting only and is not a second
+  charge: CANCELS against nothing, it is simply not paid
+  again.
+* Sector intermediate and leaf output: PAID in kind once to
+  strip holders through alpha holdings multiplying sector
+  output in `planWithDividends`. The output value terms
+  inside `sectorProfit` are accounting only, output buyer
+  NOWHERE, and are not also paid in goods or wealth.
+* Strip purchases: PAID by buyers to selling households
+  through the household budget, with initial holdings in
+  wealth and aggregate strip demand at most one by free
+  disposal clearing. Any unsold strip share and any free
+  disposal goods slack have receiver NOWHERE.
+* Sector profit receiver, leaf endowment budget charge,
+  initial stock payment, terminal stock value, stock slack
+  value, resale proceeds and issuance proceeds: NOWHERE, and
+  none is claimed. No quantity is counted twice: wealth
+  charges investment once, output is received in kind once,
+  and profit is never added to wealth. -/
+
+/-- Merged joint economy for the excess demand assembly:
+household economy, sector technology, supplied nonnegative
+leaf prices, household box bound, and cap affordability.
+Cap affordability says the initial owner share of the sector
+investment cap is below goods endowments at both legs; it is
+what makes joint endowment strictly positive in every
+extended commodity and wealth strictly positive at every
+simplex price and capped feasible sector tuple. -/
+structure JointEconomy (I K D L G : Type*) [Fintype I]
+    [Fintype K] [Fintype D] [Fintype L] [Fintype G]
+    [Nonempty D] [Nonempty L] where
+  E : TreeEconomy I K D L G
+  S : SectorTech K D L G
+  pLeaf : D -> L -> G -> ℝ
+  pLeaf_nonneg : ∀ d e g, 0 ≤ pLeaf d e g
+  M : ℝ
+  M_pos : 0 < M
+  affordCap :
+    (∀ i g, (∑ k, E.theta i k * S.cap k g)
+        < E.omegaRoot i g)
+      ∧ ∀ i d g, (∑ k, E.theta i k * S.cap k g)
+          < E.omegaMid i d g
+
+/-- Root goods prices extracted from an extended commodity
+price vector. -/
+def rootPrices (p : Commodity G D K -> ℝ) : G -> ℝ :=
+  fun g => p (Sum.inl g)
+
+/-- Intermediate goods prices extracted from an extended
+commodity price vector. -/
+def midPrices (p : Commodity G D K -> ℝ) : D -> G -> ℝ :=
+  fun d g => p (Sum.inr (Sum.inl (d, g)))
+
+/-- Sector intermediate output as the dividend bundle paid in
+kind to root strip holders. -/
+def sectorOutMid (z : K -> TreeTuple D L G) :
+    K -> D -> G -> ℝ :=
+  fun k d g => (z k).2.2.2.2.1 d g
+
+/-- Sector leaf output as the dividend bundle paid in kind to
+contingent strip holders. -/
+def sectorOutLeaf (z : K -> TreeTuple D L G) :
+    K -> D -> L -> G -> ℝ :=
+  fun k d e g => (z k).2.2.2.2.2 d e g
+
+/-- Joint endowment of a household economy at sector tuples
+`z`: goods endowments less the initial owner share of sector
+investment at the corresponding leg, plus initial holdings
+of both strips. Investment is charged once here, to initial
+owners. Stated for a bare household economy so the cap
+affordability NEGATIVE can evaluate it where cap
+affordability fails and no `JointEconomy` exists. -/
+def jointEndowmentOf (E : TreeEconomy I K D L G)
+    (z : K -> TreeTuple D L G) (i : I) :
+    Commodity G D K -> ℝ :=
+  fun s => match s with
+    | Sum.inl g => E.omegaRoot i g
+        - ∑ k, E.theta i k * (z k).2.2.1 g
+    | Sum.inr (Sum.inl (d, g)) => E.omegaMid i d g
+        - ∑ k, E.theta i k * (z k).2.2.2.1 d g
+    | Sum.inr (Sum.inr (Sum.inl k)) => E.theta i k
+    | Sum.inr (Sum.inr (Sum.inr (_d, k))) => E.theta i k
+
+/-- Joint endowment in a merged joint economy. -/
+def jointEndowment (J : JointEconomy I K D L G)
+    (z : K -> TreeTuple D L G) (i : I) :
+    Commodity G D K -> ℝ :=
+  jointEndowmentOf J.E z i
+
+/-- Household wealth at simplex prices and sector tuples: the
+value of the joint endowment. No sector profit is added to
+wealth, since output is already paid in kind through the
+strips and adding profit would double count it. -/
+def jointWealth (J : JointEconomy I K D L G)
+    (p : Commodity G D K -> ℝ) (z : K -> TreeTuple D L G)
+    (i : I) : ℝ :=
+  MaximumTheorem.val p (jointEndowment J z i)
+
+/-- Aggregate excess demand: aggregate household demand less
+aggregate joint endowment. Component formulas are
+`jointExcess_root`, `jointExcess_mid`, `jointExcess_strip0`
+and `jointExcess_strip1`. -/
+def jointExcess (J : JointEconomy I K D L G)
+    (x : I -> Commodity G D K -> ℝ)
+    (z : K -> TreeTuple D L G) : Commodity G D K -> ℝ :=
+  (∑ i, x i) - ∑ i, jointEndowment J z i
+
+theorem jointEndowment_pos (J : JointEconomy I K D L G)
+    {z : K -> TreeTuple D L G}
+    (hz : ∀ k, z k ∈ treeTupleSet J.S k) (i : I)
+    (s : Commodity G D K) : 0 < jointEndowment J z i s := by
+  cases s with
+  | inl g =>
+      show 0 < J.E.omegaRoot i g
+        - ∑ k, J.E.theta i k * (z k).2.2.1 g
+      have hsum : (∑ k, J.E.theta i k * (z k).2.2.1 g)
+          ≤ ∑ k, J.E.theta i k * J.S.cap k g :=
+        Finset.sum_le_sum fun k _ =>
+          mul_le_mul_of_nonneg_left
+            ((mem_treeTupleSet.mp (hz k)).2.1 g)
+            (J.E.theta_pos i k).le
+      have h := J.affordCap.1 i g
+      linarith
+  | inr s =>
+      cases s with
+      | inl dg =>
+          obtain ⟨d, g⟩ := dg
+          show 0 < J.E.omegaMid i d g
+            - ∑ k, J.E.theta i k * (z k).2.2.2.1 d g
+          have hsum :
+              (∑ k, J.E.theta i k * (z k).2.2.2.1 d g)
+                ≤ ∑ k, J.E.theta i k * J.S.cap k g :=
+            Finset.sum_le_sum fun k _ =>
+              mul_le_mul_of_nonneg_left
+                ((mem_treeTupleSet.mp (hz k)).2.2 d g)
+                (J.E.theta_pos i k).le
+          have h := J.affordCap.2 i d g
+          linarith
+      | inr s =>
+          cases s with
+          | inl k => exact J.E.theta_pos i k
+          | inr dk =>
+              obtain ⟨_d, k⟩ := dk
+              exact J.E.theta_pos i k
+
+theorem jointWealth_pos (J : JointEconomy I K D L G)
+    {p : Commodity G D K -> ℝ}
+    (hp : p ∈ GEOverlap.priceSimplex (Commodity G D K))
+    {z : K -> TreeTuple D L G}
+    (hz : ∀ k, z k ∈ treeTupleSet J.S k) (i : I) :
+    0 < jointWealth J p z i := by
+  obtain ⟨s0, hs0⟩ : ∃ s, 0 < p s := by
+    by_contra h
+    push Not at h
+    have hsum : (∑ s, p s) ≤ 0 :=
+      Finset.sum_nonpos fun s _ => h s
+    rw [hp.2] at hsum
+    norm_num at hsum
+  unfold jointWealth MaximumTheorem.val
+  refine Finset.sum_pos' (fun s _ =>
+    mul_nonneg (hp.1 s) (jointEndowment_pos J hz i s).le)
+    ⟨s0, Finset.mem_univ s0, ?_⟩
+  exact mul_pos hs0 (jointEndowment_pos J hz i s0)
+
+theorem jointExcess_root (J : JointEconomy I K D L G)
+    (x : I -> Commodity G D K -> ℝ)
+    (z : K -> TreeTuple D L G) (g : G) :
+    jointExcess J x z (Sum.inl g)
+      = (∑ i, x i (Sum.inl g))
+        + (∑ k, (z k).2.2.1 g)
+        - ∑ i, J.E.omegaRoot i g := by
+  have hswap : (∑ i, ∑ k, J.E.theta i k * (z k).2.2.1 g)
+      = ∑ k, (z k).2.2.1 g := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [← Finset.sum_mul, J.E.theta_sum k, one_mul]
+  simp only [jointExcess, jointEndowment, jointEndowmentOf, Pi.sub_apply,
+    Finset.sum_apply, Finset.sum_sub_distrib]
+  rw [hswap]
+  ring
+
+theorem jointExcess_mid (J : JointEconomy I K D L G)
+    (x : I -> Commodity G D K -> ℝ)
+    (z : K -> TreeTuple D L G) (d : D) (g : G) :
+    jointExcess J x z (Sum.inr (Sum.inl (d, g)))
+      = (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+        + (∑ k, (z k).2.2.2.1 d g)
+        - ∑ i, J.E.omegaMid i d g := by
+  have hswap :
+      (∑ i, ∑ k, J.E.theta i k * (z k).2.2.2.1 d g)
+        = ∑ k, (z k).2.2.2.1 d g := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [← Finset.sum_mul, J.E.theta_sum k, one_mul]
+  simp only [jointExcess, jointEndowment, jointEndowmentOf, Pi.sub_apply,
+    Finset.sum_apply, Finset.sum_sub_distrib]
+  rw [hswap]
+  ring
+
+theorem jointExcess_strip0 (J : JointEconomy I K D L G)
+    (x : I -> Commodity G D K -> ℝ)
+    (z : K -> TreeTuple D L G) (k : K) :
+    jointExcess J x z (Sum.inr (Sum.inr (Sum.inl k)))
+      = (∑ i, x i (Sum.inr (Sum.inr (Sum.inl k)))) - 1 := by
+  simp only [jointExcess, jointEndowment, jointEndowmentOf, Pi.sub_apply,
+    Finset.sum_apply]
+  rw [J.E.theta_sum k]
+
+theorem jointExcess_strip1 (J : JointEconomy I K D L G)
+    (x : I -> Commodity G D K -> ℝ)
+    (z : K -> TreeTuple D L G) (d : D) (k : K) :
+    jointExcess J x z (Sum.inr (Sum.inr (Sum.inr (d, k))))
+      = (∑ i, x i (Sum.inr (Sum.inr (Sum.inr (d, k))))) - 1 := by
+  simp only [jointExcess, jointEndowment, jointEndowmentOf, Pi.sub_apply,
+    Finset.sum_apply]
+  rw [J.E.theta_sum k]
+
+/-- Exact Walras identity for the assembled excess demand:
+priced excess demand equals aggregate household spending less
+aggregate wealth. Investment charged once through wealth and
+counted once as a use of goods is what makes the identity
+exact with no residual term. -/
+theorem jointExcess_walras (J : JointEconomy I K D L G)
+    (p : Commodity G D K -> ℝ)
+    (x : I -> Commodity G D K -> ℝ)
+    (z : K -> TreeTuple D L G) :
+    (∑ s, p s * jointExcess J x z s)
+      = ∑ i, (MaximumTheorem.val p (x i)
+          - jointWealth J p z i) := by
+  have hval : ∀ y : I -> Commodity G D K -> ℝ,
+      (∑ s, p s * (∑ i, y i s))
+        = ∑ i, MaximumTheorem.val p (y i) := by
+    intro y
+    unfold MaximumTheorem.val
+    simp only [Finset.mul_sum]
+    rw [Finset.sum_comm]
+  simp only [jointExcess, Pi.sub_apply, Finset.sum_apply,
+    mul_sub, Finset.sum_sub_distrib]
+  rw [hval x, hval (jointEndowment J z)]
+  simp only [jointWealth]
+
+/-- Joint Kakutani domain with household bundles included:
+simplex prices, capped feasible sector tuples, and boxed
+household bundles. This extends `jointKakutaniDomain` by the
+household factor that demand values live in. -/
+abbrev jointDomain (J : JointEconomy I K D L G) :
+    Set ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
+      × (I -> Commodity G D K -> ℝ)) :=
+  GEOverlap.priceSimplex (Commodity G D K)
+    ×ˢ (Set.pi Set.univ fun k => treeTupleSet J.S k)
+    ×ˢ (Set.pi Set.univ fun _i =>
+      Set.pi Set.univ fun _s => Set.Icc (0 : ℝ) J.M)
+
+theorem jointDomain_compact_convex_nonempty
+    (J : JointEconomy I K D L G) :
+    IsCompact (jointDomain J) ∧ Convex ℝ (jointDomain J)
+      ∧ (jointDomain J).Nonempty := by
+  refine ⟨?_, ?_, ?_⟩
+  · exact GEOverlap.priceSimplex_compact.prod
+      ((isCompact_univ_pi fun k =>
+        treeTupleSet_compact J.S k).prod
+        (isCompact_univ_pi fun _i =>
+          isCompact_univ_pi fun _s => isCompact_Icc))
+  · exact GEOverlap.priceSimplex_convex.prod
+      ((convex_pi fun k _ =>
+        treeTupleSet_convex J.S k).prod
+        (convex_pi fun _i _ =>
+          convex_pi fun _s _ => convex_Icc (0 : ℝ) J.M))
+  · exact Set.Nonempty.prod GEOverlap.priceSimplex_nonempty
+      (Set.Nonempty.prod
+        ⟨fun k => ((fun _ _ => 0), (fun _ _ _ => 0),
+            (fun _ => 0), (fun _ _ => 0), (fun _ _ => 0),
+            (fun _ _ _ => 0)),
+          fun k _ => treeTupleSet_zero_mem J.S k⟩
+        ⟨fun _i _s => 0, fun _i _ _s _ =>
+          ⟨le_refl 0, J.M_pos.le⟩⟩)
+
+/-- Household demand parameter at a joint domain point:
+prices, sector output as dividend bundles, and joint wealth,
+with wealth positivity from `jointWealth_pos`. -/
+def jointDemandParam (J : JointEconomy I K D L G)
+    (w : jointDomain J) (i : I) :
+    {q : (Commodity G D K -> ℝ) × (K -> D -> G -> ℝ)
+        × (K -> D -> L -> G -> ℝ) × ℝ // 0 < q.2.2.2} :=
+  ⟨(w.1.1, sectorOutMid w.1.2.1, sectorOutLeaf w.1.2.1,
+      jointWealth J w.1.1 w.1.2.1 i),
+    jointWealth_pos J w.2.1
+      (fun k => w.2.2.1 k (Set.mem_univ k)) i⟩
+
+/-- Assembled joint correspondence: price adjustment toward
+excess demand, sector best response at extracted root and
+intermediate prices and supplied leaf prices, and household
+demand with sector output as dividend bundles and joint
+wealth. -/
+abbrev jointCorrespondence (J : JointEconomy I K D L G)
+    (w : jointDomain J) :
+    Set ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
+      × (I -> Commodity G D K -> ℝ)) :=
+  SetValuedGND.priceAdjust
+      (jointExcess J w.1.2.2 w.1.2.1)
+    ×ˢ (Set.pi Set.univ fun k =>
+      sectorBestResponseSet J.S k J.pLeaf
+        (rootPrices w.1.1, midPrices w.1.1))
+    ×ˢ (Set.pi Set.univ fun i =>
+      demandWithDividends J.E i J.M (jointDemandParam J w i))
+
+theorem jointCorrespondence_values
+    (J : JointEconomy I K D L G) (w : jointDomain J) :
+    jointCorrespondence J w ⊆ jointDomain J
+      ∧ Convex ℝ (jointCorrespondence J w)
+      ∧ (jointCorrespondence J w).Nonempty := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro y hy
+    refine ⟨hy.1.1, fun k _ => ?_, fun i _ s _ => ?_⟩
+    · exact ((mem_sectorBestResponseSet J.S k J.pLeaf
+        (rootPrices w.1.1, midPrices w.1.1) (y.2.1 k)).mp
+        (hy.2.1 k (Set.mem_univ k))).1
+    · have hmem := (mem_demandWithDividends J.E i J.M
+        (jointDemandParam J w i) (y.2.2 i)).mp
+        (hy.2.2 i (Set.mem_univ i))
+      exact hmem.1.1 s
+  · exact (SetValuedGND.priceAdjust_convex _).prod
+      ((convex_pi fun k _ =>
+        sectorBestResponseSet_convex J.S k J.pLeaf _).prod
+        (convex_pi fun i _ =>
+          demandWithDividends_convex J.E i J.M _))
+  · exact (SetValuedGND.priceAdjust_nonempty _).prod
+      ((Set.univ_pi_nonempty_iff.mpr fun k =>
+        sectorBestResponseSet_nonempty J.S k J.pLeaf _).prod
+        (Set.univ_pi_nonempty_iff.mpr fun i =>
+          demandWithDividends_nonempty J.E i J.M J.M_pos.le _))
+
+theorem jointEndowment_continuous (J : JointEconomy I K D L G)
+    (i : I) :
+    Continuous fun z : K -> TreeTuple D L G =>
+      jointEndowment J z i := by
+  apply continuous_pi
+  intro s
+  cases s with
+  | inl g =>
+      show Continuous fun z : K -> TreeTuple D L G =>
+        J.E.omegaRoot i g
+          - ∑ k, J.E.theta i k * (z k).2.2.1 g
+      exact continuous_const.sub
+        (continuous_finsetSum _ fun k _ =>
+          continuous_const.mul
+            ((continuous_apply g).comp
+              ((continuous_fst.comp
+                (continuous_snd.comp continuous_snd)).comp
+                (continuous_apply k))))
+  | inr s =>
+      cases s with
+      | inl dg =>
+          obtain ⟨d, g⟩ := dg
+          show Continuous fun z : K -> TreeTuple D L G =>
+            J.E.omegaMid i d g
+              - ∑ k, J.E.theta i k * (z k).2.2.2.1 d g
+          exact continuous_const.sub
+            (continuous_finsetSum _ fun k _ =>
+              continuous_const.mul
+                ((continuous_apply g).comp
+                  ((continuous_apply d).comp
+                    ((continuous_fst.comp
+                      (continuous_snd.comp
+                        (continuous_snd.comp
+                          continuous_snd))).comp
+                      (continuous_apply k)))))
+      | inr s =>
+          cases s with
+          | inl k => exact continuous_const
+          | inr dk =>
+              obtain ⟨_d, k⟩ := dk
+              exact continuous_const
+
+theorem jointWealth_continuous (J : JointEconomy I K D L G)
+    (i : I) :
+    Continuous
+      fun pr : (Commodity G D K -> ℝ)
+          × (K -> TreeTuple D L G) =>
+        jointWealth J pr.1 pr.2 i :=
+  MaximumTheorem.val_continuous_pair.comp
+    (continuous_fst.prodMk
+      ((jointEndowment_continuous J i).comp continuous_snd))
+
+theorem jointExcess_continuous (J : JointEconomy I K D L G) :
+    Continuous
+      fun pr : (I -> Commodity G D K -> ℝ)
+          × (K -> TreeTuple D L G) =>
+        jointExcess J pr.1 pr.2 := by
+  apply continuous_pi
+  intro s
+  show Continuous
+    fun pr : (I -> Commodity G D K -> ℝ)
+        × (K -> TreeTuple D L G) =>
+      jointExcess J pr.1 pr.2 s
+  simp only [jointExcess, Pi.sub_apply, Finset.sum_apply]
+  exact (continuous_finsetSum _ fun i _ =>
+      (continuous_apply s).comp
+        ((continuous_apply i).comp continuous_fst)).sub
+    (continuous_finsetSum _ fun i _ =>
+      (continuous_apply s).comp
+        ((jointEndowment_continuous J i).comp continuous_snd))
+
+instance : TopologicalSpace (Commodity G D K -> ℝ) :=
+  Pi.topologicalSpace
+
+instance : TopologicalSpace (TreeTuple D L G) :=
+  instTopologicalSpaceProd
+
+instance : TopologicalSpace (K -> TreeTuple D L G) :=
+  Pi.topologicalSpace
+
+instance : TopologicalSpace (I -> Commodity G D K -> ℝ) :=
+  Pi.topologicalSpace
+
+instance : TopologicalSpace
+    ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
+      × (I -> Commodity G D K -> ℝ)) :=
+  instTopologicalSpaceProd
+
+instance (J : JointEconomy I K D L G) :
+    TopologicalSpace (jointDomain J) :=
+  instTopologicalSpaceSubtype
+
+instance (J : JointEconomy I K D L G) :
+    TopologicalSpace (jointDomain J
+      × ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
+        × (I -> Commodity G D K -> ℝ))) :=
+  instTopologicalSpaceProd
+
+set_option maxHeartbeats 800000 in
+theorem jointCorrespondence_closedGraph
+    (J : JointEconomy I K D L G) :
+    closedGraph (jointCorrespondence J) := by
+  have hp : Continuous
+      fun w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) => w.1.1.1 :=
+    continuous_fst.comp
+      (continuous_subtype_val.comp continuous_fst)
+  have hz : Continuous
+      fun w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) => w.1.1.2.1 :=
+    continuous_fst.comp
+      (continuous_snd.comp
+        (continuous_subtype_val.comp continuous_fst))
+  have hx : Continuous
+      fun w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) => w.1.1.2.2 :=
+    continuous_snd.comp
+      (continuous_snd.comp
+        (continuous_subtype_val.comp continuous_fst))
+  have hp' : Continuous
+      fun w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) => w.2.1 :=
+    continuous_fst.comp continuous_snd
+  have hexcess : Continuous
+      fun w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) =>
+        jointExcess J w.1.1.2.2 w.1.1.2.1 :=
+    (jointExcess_continuous J).comp (hx.prodMk hz)
+  have hprice : IsClosed
+      {w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) |
+        w.2.1 ∈ SetValuedGND.priceAdjust
+          (jointExcess J w.1.1.2.2 w.1.1.2.1)} := by
+    have heq : {w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) |
+          w.2.1 ∈ SetValuedGND.priceAdjust
+            (jointExcess J w.1.1.2.2 w.1.1.2.1)}
+        = {w : jointDomain J
+              × ((Commodity G D K -> ℝ)
+                × (K -> TreeTuple D L G)
+                × (I -> Commodity G D K -> ℝ)) |
+            w.2.1 ∈ GEOverlap.priceSimplex
+              (Commodity G D K)}
+          ∩ {w : jointDomain J
+                × ((Commodity G D K -> ℝ)
+                  × (K -> TreeTuple D L G)
+                  × (I -> Commodity G D K -> ℝ)) |
+              ∀ q' ∈ GEOverlap.priceSimplex
+                  (Commodity G D K),
+                (∑ s, q' s
+                    * jointExcess J w.1.1.2.2 w.1.1.2.1 s)
+                  ≤ ∑ s, w.2.1 s
+                      * jointExcess J w.1.1.2.2
+                          w.1.1.2.1 s} := by
+      ext w
+      exact Iff.rfl
+    rw [heq]
+    refine IsClosed.inter
+      (GEOverlap.priceSimplex_compact.isClosed.preimage hp')
+      ?_
+    have hrw : {w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) |
+          ∀ q' ∈ GEOverlap.priceSimplex (Commodity G D K),
+            (∑ s, q' s
+                * jointExcess J w.1.1.2.2 w.1.1.2.1 s)
+              ≤ ∑ s, w.2.1 s
+                  * jointExcess J w.1.1.2.2 w.1.1.2.1 s}
+        = ⋂ q', ⋂ (_ : q' ∈ GEOverlap.priceSimplex
+              (Commodity G D K)),
+            {w : jointDomain J
+                × ((Commodity G D K -> ℝ)
+                  × (K -> TreeTuple D L G)
+                  × (I -> Commodity G D K -> ℝ)) |
+              (∑ s, q' s
+                  * jointExcess J w.1.1.2.2 w.1.1.2.1 s)
+                ≤ ∑ s, w.2.1 s
+                    * jointExcess J w.1.1.2.2 w.1.1.2.1 s} := by
+      ext w
+      simp only [Set.mem_iInter, Set.mem_ofPred_eq]
+    rw [hrw]
+    refine isClosed_iInter fun q' =>
+      isClosed_iInter fun _ => isClosed_le ?_ ?_
+    · exact continuous_finsetSum _ fun s _ =>
+        continuous_const.mul
+          ((continuous_apply s).comp hexcess)
+    · exact continuous_finsetSum _ fun s _ =>
+        ((continuous_apply s).comp hp').mul
+          ((continuous_apply s).comp hexcess)
+  have hsector : ∀ k, IsClosed
+      {w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) |
+        w.2.2.1 k ∈ sectorBestResponseSet J.S k J.pLeaf
+          (rootPrices w.1.1.1, midPrices w.1.1.1)} := by
+    intro k
+    have hroot : Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          rootPrices w.1.1.1 :=
+      continuous_pi fun g =>
+        (continuous_apply (Sum.inl g)).comp hp
+    have hmid : Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          midPrices w.1.1.1 :=
+      continuous_pi fun d => continuous_pi fun g =>
+        (continuous_apply (Sum.inr (Sum.inl (d, g)))).comp hp
+    have hz' : Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          w.2.2.1 k :=
+      (continuous_apply k).comp
+        (continuous_fst.comp
+          (continuous_snd.comp continuous_snd))
+    exact (sectorBestResponseSet_closedGraph J.S k
+      J.pLeaf).preimage
+      ((hroot.prodMk hmid).prodMk hz')
+  have hdemand : ∀ i, IsClosed
+      {w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) |
+        w.2.2.2 i ∈ demandWithDividends J.E i J.M
+          (jointDemandParam J w.1 i)} := by
+    intro i
+    have houtMid : Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          sectorOutMid w.1.1.2.1 := by
+      apply continuous_pi
+      intro k
+      apply continuous_pi
+      intro d
+      apply continuous_pi
+      intro g
+      show Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          (w.1.1.2.1 k).2.2.2.2.1 d g
+      exact (continuous_apply g).comp
+        ((continuous_apply d).comp
+          ((continuous_fst.comp
+            (continuous_snd.comp
+              (continuous_snd.comp
+                (continuous_snd.comp
+                  continuous_snd)))).comp
+            ((continuous_apply k).comp hz)))
+    have houtLeaf : Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          sectorOutLeaf w.1.1.2.1 := by
+      apply continuous_pi
+      intro k
+      apply continuous_pi
+      intro d
+      apply continuous_pi
+      intro e
+      apply continuous_pi
+      intro g
+      show Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          (w.1.1.2.1 k).2.2.2.2.2 d e g
+      exact (continuous_apply g).comp
+        ((continuous_apply e).comp
+          ((continuous_apply d).comp
+            ((continuous_snd.comp
+              (continuous_snd.comp
+                (continuous_snd.comp
+                  (continuous_snd.comp
+                    continuous_snd)))).comp
+              ((continuous_apply k).comp hz))))
+    have hwealth : Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          jointWealth J w.1.1.1 w.1.1.2.1 i :=
+      (jointWealth_continuous J i).comp (hp.prodMk hz)
+    have hparam : Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          jointDemandParam J w.1 i := by
+      show Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          (⟨(w.1.1.1, sectorOutMid w.1.1.2.1,
+              sectorOutLeaf w.1.1.2.1,
+              jointWealth J w.1.1.1 w.1.1.2.1 i),
+            jointWealth_pos J w.1.2.1
+              (fun k => w.1.2.2.1 k (Set.mem_univ k)) i⟩ :
+            {q : (Commodity G D K -> ℝ)
+                × (K -> D -> G -> ℝ)
+                × (K -> D -> L -> G -> ℝ) × ℝ //
+              0 < q.2.2.2})
+      exact Continuous.subtype_mk
+        (hp.prodMk (houtMid.prodMk
+          (houtLeaf.prodMk hwealth)))
+        (fun w => jointWealth_pos J w.1.2.1
+          (fun k => w.1.2.2.1 k (Set.mem_univ k)) i)
+    have hx' : Continuous
+        fun w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) =>
+          w.2.2.2 i :=
+      (continuous_apply i).comp
+        (continuous_snd.comp
+          (continuous_snd.comp continuous_snd))
+    exact (demandWithDividends_closedGraph J.E i
+      J.M).preimage (hparam.prodMk hx')
+  show IsClosed
+    {w : jointDomain J
+        × ((Commodity G D K -> ℝ)
+          × (K -> TreeTuple D L G)
+          × (I -> Commodity G D K -> ℝ)) |
+      w.2 ∈ jointCorrespondence J w.1}
+  have heq : {w : jointDomain J
+          × ((Commodity G D K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> Commodity G D K -> ℝ)) |
+        w.2 ∈ jointCorrespondence J w.1}
+      = {w : jointDomain J
+            × ((Commodity G D K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> Commodity G D K -> ℝ)) |
+          w.2.1 ∈ SetValuedGND.priceAdjust
+            (jointExcess J w.1.1.2.2 w.1.1.2.1)}
+        ∩ ((⋂ k, {w : jointDomain J
+              × ((Commodity G D K -> ℝ)
+                × (K -> TreeTuple D L G)
+                × (I -> Commodity G D K -> ℝ)) |
+            w.2.2.1 k ∈ sectorBestResponseSet J.S k J.pLeaf
+              (rootPrices w.1.1.1, midPrices w.1.1.1)})
+          ∩ ⋂ i, {w : jointDomain J
+              × ((Commodity G D K -> ℝ)
+                × (K -> TreeTuple D L G)
+                × (I -> Commodity G D K -> ℝ)) |
+            w.2.2.2 i ∈ demandWithDividends J.E i J.M
+              (jointDemandParam J w.1 i)}) := by
+    ext w
+    simp only [jointCorrespondence, Set.mem_prod, Set.mem_pi,
+      Set.mem_univ, forall_true_left, Set.mem_inter_iff,
+      Set.mem_iInter, Set.mem_ofPred_eq]
+  rw [heq]
+  exact hprice.inter
+    ((isClosed_iInter hsector).inter
+      (isClosed_iInter hdemand))
+
+instance : NormedAddCommGroup (Commodity G D K -> ℝ) :=
+  Pi.normedAddCommGroup
+
+instance : NormedSpace ℝ (Commodity G D K -> ℝ) :=
+  Pi.normedSpace
+
+instance : NormedAddCommGroup (TreeTuple D L G) :=
+  Prod.normedAddCommGroup
+
+instance : NormedSpace ℝ (TreeTuple D L G) :=
+  Prod.normedSpace
+
+instance : NormedAddCommGroup (K -> TreeTuple D L G) :=
+  Pi.normedAddCommGroup
+
+instance : NormedSpace ℝ (K -> TreeTuple D L G) :=
+  Pi.normedSpace
+
+instance : NormedAddCommGroup
+    (I -> Commodity G D K -> ℝ) :=
+  Pi.normedAddCommGroup
+
+instance : NormedSpace ℝ (I -> Commodity G D K -> ℝ) :=
+  Pi.normedSpace
+
+instance : NormedAddCommGroup
+    ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
+      × (I -> Commodity G D K -> ℝ)) :=
+  Prod.normedAddCommGroup
+
+instance : NormedSpace ℝ
+    ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
+      × (I -> Commodity G D K -> ℝ)) :=
+  Prod.normedSpace
+
+set_option synthInstance.maxHeartbeats 400000 in
+instance : Module.Finite ℝ (Commodity G D K -> ℝ) :=
+  inferInstance
+
+set_option synthInstance.maxHeartbeats 400000 in
+instance : Module.Finite ℝ (TreeTuple D L G) :=
+  inferInstance
+
+set_option synthInstance.maxHeartbeats 400000 in
+instance : Module.Finite ℝ (K -> TreeTuple D L G) :=
+  inferInstance
+
+set_option synthInstance.maxHeartbeats 400000 in
+instance : Module.Finite ℝ (I -> Commodity G D K -> ℝ) :=
+  inferInstance
+
+set_option synthInstance.maxHeartbeats 400000 in
+instance : FiniteDimensional ℝ
+    ((Commodity G D K -> ℝ) × (K -> TreeTuple D L G)
+      × (I -> Commodity G D K -> ℝ)) :=
+  inferInstance
+
+/-- Fixed point of the assembled joint correspondence,
+composing `kakutani_fixed_point` by name with
+`jointDomain_compact_convex_nonempty`,
+`jointCorrespondence_closedGraph` and
+`jointCorrespondence_values`. -/
+theorem jointCorrespondence_fixed_point
+    (J : JointEconomy I K D L G) :
+    ∃ w : jointDomain J,
+      w.1 ∈ jointCorrespondence J w := by
+  obtain ⟨hcompact, hconvex, hnonempty⟩ :=
+    jointDomain_compact_convex_nonempty J
+  exact kakutani_fixed_point (jointDomain J)
+    hconvex hcompact hnonempty (jointCorrespondence J)
+    (jointCorrespondence_closedGraph J)
+    (jointCorrespondence_values J)
+
+set_option maxHeartbeats 800000 in
+/-- R5 headline, PROVED as stated and PARTIAL as a full joint
+equilibrium. There are simplex prices, capped feasible sector
+tuples and boxed household bundles such that every sector
+tuple maximises sector profit at the extracted root and
+intermediate prices and supplied leaf prices with nonnegative
+profit, every household bundle is optimal in its box and
+budget set for the plan with sector output paid in kind
+through the strips at joint wealth with investment charged
+once to initial owners, wealth is strictly positive, the
+exact Walras identity holds with priced excess demand
+nonpositive, excess demand is nonpositive in every extended
+commodity, root and intermediate goods clear with free
+disposal after sector investment, both strips clear with
+free disposal, and aggregate intermediate and leaf plan
+consumption are at most goods available after investment
+plus sector output, respectively leaf endowment plus sector
+leaf output. Prices may be zero, the box may bind, budget
+exhaustion and exact clearing are not claimed, leaf prices
+are supplied, and sector profit receiver is NOWHERE. -/
+theorem joint_excess_demand_equilibrium_exists
+    (J : JointEconomy I K D L G) :
+    ∃ (p : Commodity G D K -> ℝ)
+      (z : K -> TreeTuple D L G)
+      (x : I -> Commodity G D K -> ℝ),
+      p ∈ GEOverlap.priceSimplex (Commodity G D K) ∧
+      (∀ k, z k ∈ treeTupleSet J.S k ∧
+        (∀ z' : TreeTuple D L G,
+          z' ∈ treeTupleSet J.S k ->
+          sectorProfit (rootPrices p) (midPrices p) J.pLeaf z'
+            ≤ sectorProfit (rootPrices p) (midPrices p)
+                J.pLeaf (z k)) ∧
+        0 ≤ sectorProfit (rootPrices p) (midPrices p)
+            J.pLeaf (z k)) ∧
+      (∀ i, 0 < jointWealth J p z i ∧
+        x i ∈ budgetWithDividends J.M p
+            (jointWealth J p z i) ∧
+        ∀ x' : Commodity G D K -> ℝ,
+          x' ∈ budgetWithDividends J.M p
+              (jointWealth J p z i) ->
+          J.E.U i (planWithDividends J.E i
+              (sectorOutMid z) (sectorOutLeaf z) x')
+            ≤ J.E.U i (planWithDividends J.E i
+                (sectorOutMid z) (sectorOutLeaf z) (x i))) ∧
+      (∀ s, jointExcess J x z s ≤ 0) ∧
+      ((∑ s, p s * jointExcess J x z s)
+          = ∑ i, (MaximumTheorem.val p (x i)
+              - jointWealth J p z i)
+        ∧ (∑ s, p s * jointExcess J x z s) ≤ 0) ∧
+      (∀ g, (∑ i, x i (Sum.inl g))
+          + ∑ k, (z k).2.2.1 g
+        ≤ ∑ i, J.E.omegaRoot i g) ∧
+      (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g
+        ≤ ∑ i, J.E.omegaMid i d g) ∧
+      (∀ k, (∑ i, x i (Sum.inr (Sum.inr (Sum.inl k))))
+        ≤ 1) ∧
+      (∀ d k, (∑ i, x i
+          (Sum.inr (Sum.inr (Sum.inr (d, k))))) ≤ 1) ∧
+      (∀ d g, (∑ i, planWithDividends J.E i
+            (sectorOutMid z) (sectorOutLeaf z) (x i)
+            (Sum.inr (Sum.inl d)) g)
+        ≤ ((∑ i, J.E.omegaMid i d g)
+            - ∑ k, (z k).2.2.2.1 d g)
+          + ∑ k, sectorOutMid z k d g) ∧
+      (∀ d e g, (∑ i, planWithDividends J.E i
+            (sectorOutMid z) (sectorOutLeaf z) (x i)
+            (Sum.inr (Sum.inr (d, e))) g)
+        ≤ (∑ i, J.E.endowLeaf i d e g)
+          + ∑ k, sectorOutLeaf z k d e g) := by
+  obtain ⟨w, hw⟩ := jointCorrespondence_fixed_point J
+  have hsector : ∀ k, w.1.2.1 k ∈ treeTupleSet J.S k ∧
+      (∀ z' : TreeTuple D L G,
+        z' ∈ treeTupleSet J.S k ->
+        sectorProfit (rootPrices w.1.1) (midPrices w.1.1)
+            J.pLeaf z'
+          ≤ sectorProfit (rootPrices w.1.1)
+              (midPrices w.1.1) J.pLeaf (w.1.2.1 k)) ∧
+      0 ≤ sectorProfit (rootPrices w.1.1) (midPrices w.1.1)
+          J.pLeaf (w.1.2.1 k) := by
+    intro k
+    have hmem := (mem_sectorBestResponseSet J.S k J.pLeaf
+      (rootPrices w.1.1, midPrices w.1.1) (w.1.2.1 k)).mp
+      (hw.2.1 k (Set.mem_univ k))
+    refine ⟨hmem.1, hmem.2, ?_⟩
+    have hzero := hmem.2
+      ((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 0),
+        (fun _ _ => 0), (fun _ _ => 0), (fun _ _ _ => 0))
+      (treeTupleSet_zero_mem J.S k)
+    have hprofit0 : sectorProfit (rootPrices w.1.1)
+        (midPrices w.1.1) J.pLeaf
+        (((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 0),
+          (fun _ _ => 0), (fun _ _ => 0),
+          (fun _ _ _ => 0)) : TreeTuple D L G) = 0 := by
+      simp [sectorProfit]
+    rw [hprofit0] at hzero
+    exact hzero
+  have hhouse : ∀ i, 0 < jointWealth J w.1.1 w.1.2.1 i ∧
+      w.1.2.2 i ∈ budgetWithDividends J.M w.1.1
+          (jointWealth J w.1.1 w.1.2.1 i) ∧
+      ∀ x' : Commodity G D K -> ℝ,
+        x' ∈ budgetWithDividends J.M w.1.1
+            (jointWealth J w.1.1 w.1.2.1 i) ->
+        J.E.U i (planWithDividends J.E i
+            (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1) x')
+          ≤ J.E.U i (planWithDividends J.E i
+              (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1)
+              (w.1.2.2 i)) := by
+    intro i
+    have hmem := (mem_demandWithDividends J.E i J.M
+      (jointDemandParam J w i) (w.1.2.2 i)).mp
+      (hw.2.2 i (Set.mem_univ i))
+    exact ⟨jointWealth_pos J w.2.1
+      (fun k => w.2.2.1 k (Set.mem_univ k)) i, hmem.1,
+      hmem.2⟩
+  have hwal : (∑ s, w.1.1 s
+      * jointExcess J w.1.2.2 w.1.2.1 s) ≤ 0 := by
+    rw [jointExcess_walras]
+    refine Finset.sum_nonpos fun i _ => ?_
+    have h := (hhouse i).2.1.2
+    linarith
+  have hexcess : ∀ s, jointExcess J w.1.2.2 w.1.2.1 s
+      ≤ 0 := by
+    intro t
+    classical
+    set et : Commodity G D K -> ℝ :=
+      fun s => if s = t then 1 else 0 with het_def
+    have het : et ∈ GEOverlap.priceSimplex
+        (Commodity G D K) := by
+      refine ⟨fun s => ?_, ?_⟩
+      · by_cases h : s = t <;> simp [het_def, h]
+      · simp [het_def, Finset.sum_ite_eq']
+    have hb := hw.1.2 et het
+    have hetval : (∑ s, et s
+        * jointExcess J w.1.2.2 w.1.2.1 s)
+        = jointExcess J w.1.2.2 w.1.2.1 t := by
+      simp only [het_def, ite_mul, one_mul, zero_mul]
+      rw [Finset.sum_ite_eq']
+      simp
+    rw [hetval] at hb
+    linarith
+  have hstrip0 : ∀ k, (∑ i, w.1.2.2 i
+      (Sum.inr (Sum.inr (Sum.inl k)))) ≤ 1 := by
+    intro k
+    have h := hexcess (Sum.inr (Sum.inr (Sum.inl k)))
+    rw [jointExcess_strip0] at h
+    linarith
+  have hstrip1 : ∀ d k, (∑ i, w.1.2.2 i
+      (Sum.inr (Sum.inr (Sum.inr (d, k))))) ≤ 1 := by
+    intro d k
+    have h := hexcess (Sum.inr (Sum.inr (Sum.inr (d, k))))
+    rw [jointExcess_strip1] at h
+    linarith
+  refine ⟨w.1.1, w.1.2.1, w.1.2.2, w.2.1, hsector, hhouse,
+    hexcess,
+    ⟨jointExcess_walras J w.1.1 w.1.2.2 w.1.2.1, hwal⟩,
+    ?_, ?_, hstrip0, hstrip1, ?_, ?_⟩
+  · intro g
+    have h := hexcess (Sum.inl g)
+    rw [jointExcess_root] at h
+    linarith
+  · intro d g
+    have h := hexcess (Sum.inr (Sum.inl (d, g)))
+    rw [jointExcess_mid] at h
+    linarith
+  · intro d g
+    have hplan : (∑ i, planWithDividends J.E i
+          (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1)
+          (w.1.2.2 i) (Sum.inr (Sum.inl d)) g)
+        = (∑ i, w.1.2.2 i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (∑ i, w.1.2.2 i
+              (Sum.inr (Sum.inr (Sum.inl k))))
+            * sectorOutMid w.1.2.1 k d g := by
+      have h0 : (∑ i, planWithDividends J.E i
+            (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1)
+            (w.1.2.2 i) (Sum.inr (Sum.inl d)) g)
+          = ∑ i, (w.1.2.2 i (Sum.inr (Sum.inl (d, g)))
+              + ∑ k, w.1.2.2 i
+                  (Sum.inr (Sum.inr (Sum.inl k)))
+                * sectorOutMid w.1.2.1 k d g) :=
+        Finset.sum_congr rfl fun i _ => rfl
+      rw [h0, Finset.sum_add_distrib]
+      congr 1
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      exact (Finset.sum_mul _ _ _).symm
+    have hout : ∀ k, 0 ≤ sectorOutMid w.1.2.1 k d g := by
+      intro k
+      have hfeas := (mem_treeTupleSet.mp
+        (hsector k).1).1
+      exact J.S.Φ_nonneg k _ _ _ (hfeas.2.2.2.2.1 d) g
+    have hbound : (∑ k, (∑ i, w.1.2.2 i
+          (Sum.inr (Sum.inr (Sum.inl k))))
+        * sectorOutMid w.1.2.1 k d g)
+        ≤ ∑ k, sectorOutMid w.1.2.1 k d g :=
+      Finset.sum_le_sum fun k _ =>
+        mul_le_of_le_one_left (hout k) (hstrip0 k)
+    have hgoods := hexcess (Sum.inr (Sum.inl (d, g)))
+    rw [jointExcess_mid] at hgoods
+    rw [hplan]
+    linarith
+  · intro d e g
+    have hplan : (∑ i, planWithDividends J.E i
+          (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1)
+          (w.1.2.2 i) (Sum.inr (Sum.inr (d, e))) g)
+        = (∑ i, J.E.endowLeaf i d e g)
+          + ∑ k, (∑ i, w.1.2.2 i
+              (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+            * sectorOutLeaf w.1.2.1 k d e g := by
+      have h0 : (∑ i, planWithDividends J.E i
+            (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1)
+            (w.1.2.2 i) (Sum.inr (Sum.inr (d, e))) g)
+          = ∑ i, (J.E.endowLeaf i d e g
+              + ∑ k, w.1.2.2 i
+                  (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                * sectorOutLeaf w.1.2.1 k d e g) :=
+        Finset.sum_congr rfl fun i _ => rfl
+      rw [h0, Finset.sum_add_distrib]
+      congr 1
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      exact (Finset.sum_mul _ _ _).symm
+    have hout : ∀ k, 0 ≤ sectorOutLeaf w.1.2.1 k d e g := by
+      intro k
+      have hfeas := (mem_treeTupleSet.mp
+        (hsector k).1).1
+      exact J.S.Φ_nonneg k _ _ _ (hfeas.2.2.2.2.2.1 d e) g
+    have hbound : (∑ k, (∑ i, w.1.2.2 i
+          (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        * sectorOutLeaf w.1.2.1 k d e g)
+        ≤ ∑ k, sectorOutLeaf w.1.2.1 k d e g :=
+      Finset.sum_le_sum fun k _ =>
+        mul_le_of_le_one_left (hout k) (hstrip1 d k)
+    rw [hplan]
+    linarith
+
+/-- Witness merged joint economy: `witnessEconomy` and
+`jointWitnessTech`, unit supplied leaf prices, box bound
+`10`, and cap affordability since initial holdings are one
+half, the cap is one and goods endowments are one. -/
+def jointWitnessEconomy :
+    JointEconomy (Fin 2) Unit Bool Bool Unit where
+  E := witnessEconomy
+  S := jointWitnessTech
+  pLeaf := fun _ _ _ => 1
+  pLeaf_nonneg := fun _ _ _ => zero_le_one
+  M := 10
+  M_pos := by norm_num
+  affordCap := by
+    constructor
+    · intro i g
+      norm_num [witnessEconomy, jointWitnessTech,
+        sectorWitnessTech]
+    · intro i d g
+      norm_num [witnessEconomy, jointWitnessTech,
+        sectorWitnessTech]
+
+/-- R5 witness, applying
+`joint_excess_demand_equilibrium_exists` by name to
+`jointWitnessEconomy` and retaining the conclusions with
+witness numbers: simplex prices, sector feasibility and
+profit maximality at unit supplied leaf prices, strictly
+positive wealth, boxed budget optimality with sector output
+paid in kind, excess demand nonpositive, root and
+intermediate goods clearing with free disposal against
+aggregate endowment `2`, strip clearing against one, box
+bound `10`, cap `1`, initial holdings one half and unit
+goods endowments. No price positivity, exact clearing or
+box nonbinding is claimed in the witness. -/
+theorem joint_witness_excess :
+    ∃ (p : Commodity Unit Bool Unit -> ℝ)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (x : Fin 2 -> Commodity Unit Bool Unit -> ℝ),
+      p ∈ GEOverlap.priceSimplex (Commodity Unit Bool Unit) ∧
+      (∀ k, z k ∈ treeTupleSet jointWitnessTech k ∧
+        ∀ z' : TreeTuple Bool Bool Unit,
+          z' ∈ treeTupleSet jointWitnessTech k ->
+          sectorProfit (rootPrices p) (midPrices p)
+              (fun _ _ _ => 1) z'
+            ≤ sectorProfit (rootPrices p) (midPrices p)
+                (fun _ _ _ => 1) (z k)) ∧
+      (∀ i, 0 < jointWealth jointWitnessEconomy p z i ∧
+        x i ∈ budgetWithDividends 10 p
+            (jointWealth jointWitnessEconomy p z i) ∧
+        ∀ x' : Commodity Unit Bool Unit -> ℝ,
+          x' ∈ budgetWithDividends 10 p
+              (jointWealth jointWitnessEconomy p z i) ->
+          witnessEconomy.U i (planWithDividends
+              witnessEconomy i (sectorOutMid z)
+              (sectorOutLeaf z) x')
+            ≤ witnessEconomy.U i (planWithDividends
+                witnessEconomy i (sectorOutMid z)
+                (sectorOutLeaf z) (x i))) ∧
+      (∀ s, jointExcess jointWitnessEconomy x z s ≤ 0) ∧
+      (∀ g, (∑ i, x i (Sum.inl g))
+          + ∑ k, (z k).2.2.1 g ≤ 2) ∧
+      (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g ≤ 2) ∧
+      (∀ k, (∑ i, x i (Sum.inr (Sum.inr (Sum.inl k))))
+        ≤ 1) ∧
+      jointWitnessEconomy.M = 10 ∧
+      (∀ k g, jointWitnessTech.cap k g = 1) ∧
+      (∀ i k, witnessEconomy.theta i k = 1 / 2) ∧
+      (∀ i g, witnessEconomy.omegaRoot i g = 1) := by
+  obtain ⟨p, z, x, hp, hsector, hhouse, hexcess, _hwal,
+    hroot, hmid, hstrip0, _hstrip1, _haggMid,
+    _haggLeaf⟩ :=
+    joint_excess_demand_equilibrium_exists
+      jointWitnessEconomy
+  refine ⟨p, z, x, hp,
+    fun k => ⟨(hsector k).1, (hsector k).2.1⟩, hhouse,
+    hexcess, ?_, ?_, hstrip0, rfl, fun k g => rfl,
+    fun i k => rfl, fun i g => rfl⟩
+  · intro g
+    have h := hroot g
+    simpa [jointWitnessEconomy, witnessEconomy] using h
+  · intro d g
+    have h := hmid d g
+    simpa [jointWitnessEconomy, witnessEconomy] using h
+
+/-- Sector technology for the cap affordability NEGATIVE:
+`jointWitnessTech` with cap raised from one to four, every
+other field unchanged. -/
+def jointCapNegativeTech : SectorTech Unit Bool Bool Unit :=
+  { jointWitnessTech with
+    cap := fun _ _ => 4
+    cap_nonneg := fun _ _ => by norm_num }
+
+/-- NEGATIVE, exactly one named hypothesis dropped: cap
+affordability. The household economy, supplied unit leaf
+prices and box bound `10` are retained, the sector
+technology differs from `jointWitnessTech` only in cap
+four in place of one, and the tuple with zero stocks, zero
+outputs and investment four at both legs is capped feasible.
+Cap affordability fails, since initial holdings one half
+times cap four is two, above unit root endowment, and the
+joint endowment root component is `-1`, so the endowment
+positivity conclusion of `jointEndowment_pos`, and with it
+wealth positivity at every simplex price and the demand
+parameter subtype, cannot be derived without cap
+affordability. Scope: this does not show that no joint
+equilibrium exists without cap affordability, only that
+this assembly route breaks there. -/
+theorem joint_affordCap_NEGATIVE :
+    ∃ z : TreeTuple Bool Bool Unit,
+      z ∈ treeTupleSet jointCapNegativeTech () ∧
+      (∀ (_d : Bool) (_e : Bool) (_g : Unit),
+        0 ≤ (1 : ℝ)) ∧ (0 : ℝ) < 10 ∧
+      z.2.2.1 () = 4 ∧ (∀ d, z.2.2.2.1 d () = 4) ∧
+      ¬ ((∑ k, witnessEconomy.theta 0 k
+            * jointCapNegativeTech.cap k ())
+          < witnessEconomy.omegaRoot 0 ()) ∧
+      jointEndowmentOf witnessEconomy (fun _ => z) 0
+          (Sum.inl ()) = -1 ∧
+      jointEndowmentOf witnessEconomy (fun _ => z) 0
+          (Sum.inl ()) < 0 := by
+  refine ⟨((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 4),
+      (fun _ _ => 4), (fun _ _ => 0), (fun _ _ _ => 0)),
+    ?_, fun _ _ _ => zero_le_one, by norm_num, rfl,
+    fun _ => rfl, ?_, ?_, ?_⟩
+  · rw [mem_treeTupleSet]
+    refine ⟨⟨fun d g => le_refl 0, fun d e g => le_refl 0,
+      fun g => by norm_num, fun d g => by norm_num,
+      fun d => jointCapNegativeTech.Φ_zero () 0
+        (fun g => le_refl 0),
+      fun d e => jointCapNegativeTech.Φ_zero () 0
+        (fun g => le_refl 0),
+      fun d g => ?_, fun d e g => ?_⟩,
+      fun g => le_refl 4, fun d g => le_refl 4⟩
+    · show (0 : ℝ) ≤ jointCapNegativeTech.Δ ()
+          (jointCapNegativeTech.stockRoot ()) g + 4
+      norm_num [jointCapNegativeTech, jointWitnessTech,
+        sectorWitnessTech]
+    · show (0 : ℝ) ≤ jointCapNegativeTech.Δ ()
+          ((fun _ _ => (0 : ℝ)) d) g + 4
+      norm_num [jointCapNegativeTech, jointWitnessTech]
+  · norm_num [witnessEconomy, jointCapNegativeTech]
+  · norm_num [jointEndowmentOf, witnessEconomy]
+  · norm_num [jointEndowmentOf, witnessEconomy]
+
+/-! R5 closing limits. Proved in this round: the merged
+structure with cap affordability, joint endowment with
+investment charged once to initial owners, joint wealth
+with no profit added, excess demand with component formulas
+and the exact Walras identity, the joint domain with
+household bundles, the assembled correspondence with
+nonempty convex values and closed graph composing the R4
+regularity theorems and price adjustment by name, the boxed
+joint fixed point with free disposal clearing and aggregate
+plan consumption bounds, the witness applying the headline
+by name, and the cap affordability NEGATIVE with exactly
+that hypothesis dropped. PARTIAL as a full joint equilibrium
+and OPEN: box bound shown not to bind and unboxed household
+optimality, positive prices, budget exhaustion, exact
+clearing in place of free disposal, sector investment equal
+to required minima at possibly zero prices, endogenous leaf
+prices, resale and rebalancing with intermediate node
+budgets and Euler equations, and receivers for sector
+profit, output buyers and investment suppliers. No quantity
+is paid twice in this round: investment is charged once in
+wealth, output is paid in kind once through the strips, and
+sector profit is accounting only with receiver NOWHERE. -/
+
+
+/-! ### R6: box nonbinding, positive goods prices, exact clearing
+
+Status: PROVED as stated under the named box hypothesis
+`jointBoxLarge`, PARTIAL as a full joint equilibrium. This
+round upgrades any tuple satisfying the R5 conclusions, and
+therefore the tuple from
+`joint_excess_demand_equilibrium_exists` by name, under one
+extra economically meaningful hypothesis: the household box
+bound `J.M` exceeds total root goods endowment, total
+intermediate goods endowment at every node, and total strip
+supply one. This is the standard truncation condition that
+the box is larger than the whole economy supply of every
+extended commodity. It is a strong hypothesis on `J.M`
+relative to endowments, in the same way cap affordability is
+strong, and neither is derived here.
+
+Under that hypothesis the box is strictly nonbinding at the
+equilibrium allocation: aggregate free disposal clearing and
+nonnegative bundles bound every household coordinate by total
+supply, hence below `J.M`. Root and intermediate goods
+prices are strictly positive, by a small bump in that goods
+coordinate using strict monotonicity of utility in the plan.
+Strip prices are not claimed positive unconditionally, and
+that claim is false in general: the proved dichotomy is
+that each root strip price is positive or the corresponding
+sector intermediate output is identically zero, and each
+contingent strip price is positive or the corresponding
+sector leaf output is identically zero. A zero price strip
+therefore pays a zero dividend bundle in kind. Budget
+exhaustion holds for every household, again by a small root
+goods bump inside the strictly nonbinding box. The exact
+Walras identity then forces priced excess demand to vanish
+commodity by commodity at every positive price, so root
+goods, intermediate goods and positive price strips clear
+exactly for the original allocation. For zero price strips
+the allocation is reallocated to initial holdings `theta`
+by `jointReallocate`: worthless strips are returned to
+initial holders. The reallocated allocation has the same
+plan, the same value at prices, the same budget exhaustion
+and the same unboxed optimality, is strictly inside the
+box, and clears every extended commodity exactly, with
+aggregate intermediate and leaf plan consumption equal to
+goods available after investment plus sector output,
+respectively leaf endowment plus sector leaf output.
+Unboxed optimality is proved by the segment argument: a
+small convex combination toward any nonnegative budget
+bundle stays in the box because the equilibrium bundle is
+strictly inside it, boxed optimality bounds the combination,
+and concavity of utility in the bundle, composing
+`utilityWithDividends_concave` by name, bounds the target
+bundle. Sector investment equals the `reqRoot` and
+`reqMid` minima for the chosen stocks, because root and
+intermediate prices are now positive and the given sector
+tuple is a profit maximiser: the comparison tuple with
+required investment is feasible and maximality at positive
+prices forces every investment gap to vanish. This adapts
+the comparison inside `sector_best_response` to a given
+maximiser; it does not compose that existence theorem,
+which would only give some other maximiser.
+
+Limits, exactly. Leaf prices are supplied, not derived, and
+leaf goods carry no budget charge. The sector investment
+cap may bind: capped feasibility is retained and no
+uncapped sector choice is claimed. Cap affordability and
+`jointBoxLarge` are strong named hypotheses. Original
+allocation strip clearing is exact only at positive strip
+prices; at zero strip prices exact strip clearing holds
+for the reallocated allocation, labelled as such, not for
+the original allocation. There is no resale, no
+rebalancing, no intermediate node budget and no Euler
+equation. Sector profit is accounting only.
+
+Leak table, R6. No new quantity is introduced and no
+quantity changes payer or receiver in this round.
+* Sector root and intermediate investment: PAID once by
+  initial owners through the wealth deduction in proportion
+  to `theta`, counted once in goods excess demand, and now
+  equal to the required minima for the chosen stocks. The
+  investment supplier as an agent is NOWHERE. The
+  investment cost term inside `sectorProfit` is accounting
+  only: CANCELS against nothing, it is not paid again.
+* Sector intermediate and leaf output: PAID in kind once
+  to strip holders through alpha holdings multiplying
+  sector output. Output value inside `sectorProfit` is
+  accounting only, output buyer NOWHERE, and is not also
+  paid in goods or wealth. At a zero strip price the
+  corresponding output bundle is identically zero, so the
+  reallocation to `theta` pays no extra dividend: the
+  dividend term is zero before and after, CANCELS exactly.
+* Strip purchases: PAID by buyers to selling households
+  through the household budget. Reallocated zero price
+  strips have value zero at prices before and after, so no
+  payment is created or destroyed: CANCELS exactly. Any
+  unsold strip share in the original allocation at a zero
+  price has receiver NOWHERE until the labelled
+  reallocation returns it to initial holders.
+* Sector profit receiver, leaf endowment budget charge,
+  initial stock payment, terminal stock value, stock slack
+  value, resale proceeds and issuance proceeds: NOWHERE,
+  and none is claimed. Budget exhaustion is exact, so no
+  unspent wealth remains with a missing receiver. -/
+
+/-- Box bound larger than total supply of every extended
+commodity: total root endowment, total intermediate
+endowment at every node, and total strip supply one. -/
+def jointBoxLarge (J : JointEconomy I K D L G) : Prop :=
+  (∀ g, (∑ i, J.E.omegaRoot i g) < J.M)
+    ∧ (∀ d g, (∑ i, J.E.omegaMid i d g) < J.M)
+    ∧ 1 < J.M
+
+/-- Small bump in one extended commodity coordinate strictly
+raises utility when dividend bundles are nonnegative and,
+for strip coordinates, the corresponding dividend bundle is
+positive somewhere. Goods coordinates need no positivity
+hypothesis because goods enter the plan directly. -/
+theorem planWithDividends_bump_utility_strict
+    (E : TreeEconomy I K D L G) (i : I)
+    {dm : K -> D -> G -> ℝ} {dl : K -> D -> L -> G -> ℝ}
+    (hdm : ∀ k d g, 0 ≤ dm k d g)
+    (hdl : ∀ k d e g, 0 ≤ dl k d e g)
+    (z : Commodity G D K -> ℝ) (s : Commodity G D K)
+    {δ : ℝ} (hδ : 0 < δ)
+    (hpos :
+      (∀ k, s = Sum.inr (Sum.inr (Sum.inl k)) ->
+        ∃ d g, 0 < dm k d g)
+        ∧ ∀ d k, s = Sum.inr (Sum.inr (Sum.inr (d, k))) ->
+          ∃ e g, 0 < dl k d e g) :
+    E.U i (planWithDividends E i dm dl z)
+      < E.U i (planWithDividends E i dm dl
+          ((z + fun t => if t = s then δ else 0) : Commodity G D K -> ℝ)) := by
+  apply E.U_mono i
+  · intro n g
+    have hind : ∀ t : Commodity G D K,
+        0 ≤ (if t = s then δ else 0) := by
+      intro t
+      split_ifs
+      · exact hδ.le
+      · exact le_refl 0
+    cases n with
+    | inl _u =>
+        show z (Sum.inl g)
+          ≤ ((z + fun t => if t = s then δ else 0) : Commodity G D K -> ℝ)
+              (Sum.inl g)
+        simp only [Pi.add_apply]
+        have h := hind (Sum.inl g)
+        linarith
+    | inr n =>
+        cases n with
+        | inl d =>
+            show z (Sum.inr (Sum.inl (d, g)))
+                + ∑ k, z (Sum.inr (Sum.inr (Sum.inl k)))
+                    * dm k d g
+              ≤ ((z + fun t => if t = s then δ else 0) : Commodity G D K -> ℝ)
+                    (Sum.inr (Sum.inl (d, g)))
+                + ∑ k, ((z + fun t => if t = s then δ else 0) : Commodity G D K -> ℝ)
+                    (Sum.inr (Sum.inr (Sum.inl k)))
+                    * dm k d g
+            refine add_le_add ?_ ?_
+            · simp only [Pi.add_apply]
+              have h := hind (Sum.inr (Sum.inl (d, g)))
+              linarith
+            · refine Finset.sum_le_sum fun k _ => ?_
+              simp only [Pi.add_apply]
+              exact mul_le_mul_of_nonneg_right
+                (by have h := hind
+                      (Sum.inr (Sum.inr (Sum.inl k)))
+                    linarith) (hdm k d g)
+        | inr de =>
+            obtain ⟨d, e⟩ := de
+            show E.endowLeaf i d e g
+                + ∑ k, z (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                    * dl k d e g
+              ≤ E.endowLeaf i d e g
+                + ∑ k, ((z + fun t => if t = s then δ else 0) : Commodity G D K -> ℝ)
+                    (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                    * dl k d e g
+            refine add_le_add le_rfl ?_
+            refine Finset.sum_le_sum fun k _ => ?_
+            simp only [Pi.add_apply]
+            exact mul_le_mul_of_nonneg_right
+              (by have h := hind
+                    (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                  linarith) (hdl k d e g)
+  · cases s with
+    | inl g0 =>
+        refine ⟨Sum.inl (), g0, ?_⟩
+        show z (Sum.inl g0)
+          < ((z + fun t => if t = Sum.inl g0 then δ else 0) : Commodity G D K -> ℝ)
+              (Sum.inl g0)
+        simp only [Pi.add_apply, ↓reduceIte]
+        linarith
+    | inr s =>
+        cases s with
+        | inl dg =>
+            obtain ⟨d0, g0⟩ := dg
+            refine ⟨Sum.inr (Sum.inl d0), g0, ?_⟩
+            show z (Sum.inr (Sum.inl (d0, g0)))
+                + ∑ k, z (Sum.inr (Sum.inr (Sum.inl k)))
+                    * dm k d0 g0
+              < ((z + fun t =>
+                    if t = Sum.inr (Sum.inl (d0, g0))
+                    then δ else 0) : Commodity G D K -> ℝ)
+                    (Sum.inr (Sum.inl (d0, g0)))
+                + ∑ k, ((z + fun t =>
+                    if t = Sum.inr (Sum.inl (d0, g0))
+                    then δ else 0) : Commodity G D K -> ℝ)
+                    (Sum.inr (Sum.inr (Sum.inl k)))
+                    * dm k d0 g0
+            have hsum : (∑ k, ((z + fun t =>
+                    if t = Sum.inr (Sum.inl (d0, g0))
+                    then δ else 0) : Commodity G D K -> ℝ)
+                    (Sum.inr (Sum.inr (Sum.inl k)))
+                    * dm k d0 g0)
+                = ∑ k, z (Sum.inr (Sum.inr (Sum.inl k)))
+                    * dm k d0 g0 := by
+              refine Finset.sum_congr rfl fun k _ => ?_
+              simp only [Pi.add_apply]
+              rw [ite_eq_right (by simp)]
+              ring
+            rw [hsum]
+            simp only [Pi.add_apply, ↓reduceIte]
+            linarith
+        | inr s =>
+            cases s with
+            | inl k0 =>
+                obtain ⟨d, g, hg⟩ := hpos.1 k0 rfl
+                refine ⟨Sum.inr (Sum.inl d), g, ?_⟩
+                show z (Sum.inr (Sum.inl (d, g)))
+                    + ∑ k, z (Sum.inr (Sum.inr (Sum.inl k)))
+                        * dm k d g
+                  < ((z + fun t =>
+                        if t = Sum.inr (Sum.inr (Sum.inl k0))
+                        then δ else 0) : Commodity G D K -> ℝ)
+                        (Sum.inr (Sum.inl (d, g)))
+                    + ∑ k, ((z + fun t =>
+                        if t = Sum.inr (Sum.inr (Sum.inl k0))
+                        then δ else 0) : Commodity G D K -> ℝ)
+                        (Sum.inr (Sum.inr (Sum.inl k)))
+                        * dm k d g
+                have hsum : (∑ k, ((z + fun t =>
+                        if t = Sum.inr (Sum.inr (Sum.inl k0))
+                        then δ else 0) : Commodity G D K -> ℝ)
+                        (Sum.inr (Sum.inr (Sum.inl k)))
+                        * dm k d g)
+                    = (∑ k, z (Sum.inr (Sum.inr (Sum.inl k)))
+                        * dm k d g) + δ * dm k0 d g := by
+                  have hterm : ∀ k,
+                      ((z + fun t =>
+                          if t = Sum.inr (Sum.inr (Sum.inl k0))
+                          then δ else 0) : Commodity G D K -> ℝ)
+                          (Sum.inr (Sum.inr (Sum.inl k)))
+                          * dm k d g
+                        = z (Sum.inr (Sum.inr (Sum.inl k)))
+                            * dm k d g
+                          + (if k = k0 then δ * dm k0 d g
+                              else 0) := by
+                    intro k
+                    by_cases hk : k = k0
+                    · subst hk
+                      simp only [Pi.add_apply, ↓reduceIte]
+                      ring
+                    · have hne :
+                          (Sum.inr (Sum.inr (Sum.inl k))
+                            : Commodity G D K)
+                            ≠ (Sum.inr (Sum.inr (Sum.inl k0))
+                              : Commodity G D K) := by
+                        intro h
+                        apply hk
+                        injection h with h1
+                        injection h1 with h2
+                        injection h2 with h3
+                      simp only [Pi.add_apply, ite_eq_right hne,
+                        ite_eq_right hk]
+                      ring
+                  rw [Finset.sum_congr rfl
+                    (fun k _ => hterm k),
+                    Finset.sum_add_distrib]
+                  congr 1
+                  simp [Finset.sum_ite_eq']
+                rw [hsum]
+                have hmid : ((z + fun t =>
+                      if t = Sum.inr (Sum.inr (Sum.inl k0))
+                      then δ else 0) : Commodity G D K -> ℝ)
+                      (Sum.inr (Sum.inl (d, g)))
+                    = z (Sum.inr (Sum.inl (d, g))) := by
+                  simp only [Pi.add_apply]
+                  rw [ite_eq_right (by simp)]
+                  ring
+                rw [hmid]
+                have hprod : 0 < δ * dm k0 d g :=
+                  mul_pos hδ hg
+                linarith
+            | inr dk =>
+                obtain ⟨d0, k0⟩ := dk
+                obtain ⟨e, g, hg⟩ := hpos.2 d0 k0 rfl
+                refine ⟨Sum.inr (Sum.inr (d0, e)), g, ?_⟩
+                show E.endowLeaf i d0 e g
+                    + ∑ k, z (Sum.inr (Sum.inr (Sum.inr (d0, k))))
+                        * dl k d0 e g
+                  < E.endowLeaf i d0 e g
+                    + ∑ k, ((z + fun t =>
+                        if t = Sum.inr (Sum.inr
+                            (Sum.inr (d0, k0)))
+                        then δ else 0) : Commodity G D K -> ℝ)
+                        (Sum.inr (Sum.inr (Sum.inr (d0, k))))
+                        * dl k d0 e g
+                have hsum : (∑ k, ((z + fun t =>
+                        if t = Sum.inr (Sum.inr
+                            (Sum.inr (d0, k0)))
+                        then δ else 0) : Commodity G D K -> ℝ)
+                        (Sum.inr (Sum.inr (Sum.inr (d0, k))))
+                        * dl k d0 e g)
+                    = (∑ k, z (Sum.inr (Sum.inr
+                          (Sum.inr (d0, k)))) * dl k d0 e g)
+                      + δ * dl k0 d0 e g := by
+                  have hterm : ∀ k,
+                      ((z + fun t =>
+                          if t = Sum.inr (Sum.inr
+                              (Sum.inr (d0, k0)))
+                          then δ else 0) : Commodity G D K -> ℝ)
+                          (Sum.inr (Sum.inr (Sum.inr (d0, k))))
+                          * dl k d0 e g
+                        = z (Sum.inr (Sum.inr (Sum.inr (d0, k))))
+                            * dl k d0 e g
+                          + (if k = k0 then δ * dl k0 d0 e g
+                              else 0) := by
+                    intro k
+                    by_cases hk : k = k0
+                    · subst hk
+                      simp only [Pi.add_apply, ↓reduceIte]
+                      ring
+                    · have hne :
+                          (Sum.inr (Sum.inr (Sum.inr (d0, k)))
+                            : Commodity G D K)
+                            ≠ (Sum.inr (Sum.inr
+                                (Sum.inr (d0, k0)))
+                              : Commodity G D K) := by
+                        intro h
+                        apply hk
+                        injection h with h1
+                        injection h1 with h2
+                        injection h2 with h3
+                        exact congrArg Prod.snd h3
+                      simp only [Pi.add_apply, ite_eq_right hne,
+                        ite_eq_right hk]
+                      ring
+                  rw [Finset.sum_congr rfl
+                    (fun k _ => hterm k),
+                    Finset.sum_add_distrib]
+                  congr 1
+                  simp [Finset.sum_ite_eq']
+                rw [hsum]
+                have hprod : 0 < δ * dl k0 d0 e g :=
+                  mul_pos hδ hg
+                linarith
+
+/-- Value of a bumped bundle: value rises by price times
+bump size, exactly. -/
+theorem val_bump (p z : Commodity G D K -> ℝ)
+    (s : Commodity G D K) (δ : ℝ) :
+    MaximumTheorem.val p
+        ((z + fun t => if t = s then δ else 0) : Commodity G D K -> ℝ)
+      = MaximumTheorem.val p z + p s * δ := by
+  unfold MaximumTheorem.val
+  have hterm : ∀ t : Commodity G D K,
+      p t * ((z + fun u => if u = s then δ else 0) : Commodity G D K -> ℝ) t
+        = p t * z t + (if t = s then p s * δ else 0) := by
+    intro t
+    by_cases ht : t = s
+    · subst ht
+      simp only [Pi.add_apply, ↓reduceIte]
+      ring
+    · simp only [Pi.add_apply, ite_eq_right ht]
+      ring
+  rw [Finset.sum_congr rfl (fun t _ => hterm t),
+    Finset.sum_add_distrib]
+  congr 1
+  simp [Finset.sum_ite_eq']
+
+/-- A given sector profit maximiser at positive root and
+intermediate prices invests exactly the required minima for
+its chosen stocks. The comparison tuple replaces investment
+by `reqRoot` and `reqMid`, reusing `reqRoot_le_of_feasible`,
+`reqMid_le_of_feasible`, `stockMid_le_reqRoot` and
+`stockLeaf_le_reqMid` by name. -/
+theorem joint_sector_investment_eq_req
+    (S : SectorTech K D L G) (k : K)
+    (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (pLeaf : D -> L -> G -> ℝ)
+    {z : TreeTuple D L G} (hz : z ∈ treeTupleSet S k)
+    (hmax : ∀ z' : TreeTuple D L G,
+      z' ∈ treeTupleSet S k ->
+      sectorProfit pRoot pMid pLeaf z'
+        ≤ sectorProfit pRoot pMid pLeaf z)
+    (hpRoot : ∀ g, 0 < pRoot g)
+    (hpMid : ∀ d g, 0 < pMid d g) :
+    (∀ g, z.2.2.1 g
+      = reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1)
+          k g)
+      ∧ ∀ d g, z.2.2.2.1 d g
+          = reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1)
+              k d g := by
+  rw [mem_treeTupleSet] at hz
+  obtain ⟨⟨hsM, hsL, hiR, hiM, hoM, hoL, hrecM, hrecL⟩,
+    hcapR, hcapM⟩ := hz
+  have hreqR_le : ∀ g,
+      reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1) k g
+        ≤ z.2.2.1 g :=
+    fun g => reqRoot_le_of_feasible S.Δ
+      (fun _ => S.stockRoot k) (fun _ => z.1) k g (hiR g)
+      (fun d => hrecM d g)
+  have hreqM_le : ∀ d g,
+      reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g
+        ≤ z.2.2.2.1 d g :=
+    fun d g => reqMid_le_of_feasible S.Δ
+      (fun _ => z.1) (fun _ => z.2.1) k d g (hiM d g)
+      (fun e => hrecL d e g)
+  have hcomp_mem : (z.1, z.2.1,
+      (fun g => reqRoot S.Δ (fun _ => S.stockRoot k)
+        (fun _ => z.1) k g),
+      (fun d g => reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1)
+        k d g),
+      z.2.2.2.2.1, z.2.2.2.2.2) ∈ treeTupleSet S k := by
+    rw [mem_treeTupleSet]
+    refine ⟨⟨hsM, hsL,
+      fun g => reqRoot_nonneg S.Δ (fun _ => S.stockRoot k)
+        (fun _ => z.1) k g,
+      fun d g => reqMid_nonneg S.Δ (fun _ => z.1)
+        (fun _ => z.2.1) k d g,
+      hoM, hoL,
+      fun d g => stockMid_le_reqRoot S.Δ
+        (fun _ => S.stockRoot k) (fun _ => z.1) k d g,
+      fun d e g => stockLeaf_le_reqMid S.Δ
+        (fun _ => z.1) (fun _ => z.2.1) k d e g⟩,
+      fun g => le_trans (hreqR_le g) (hcapR g),
+      fun d g => le_trans (hreqM_le d g) (hcapM d g)⟩
+  have hsumR : (∑ g, pRoot g
+        * reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1)
+            k g)
+      = (∑ g, pRoot g * z.2.2.1 g)
+        - ∑ g, pRoot g * (z.2.2.1 g
+            - reqRoot S.Δ (fun _ => S.stockRoot k)
+                (fun _ => z.1) k g) := by
+    rw [← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun g _ => by ring
+  have hsumM : (∑ d, ∑ g, pMid d g
+        * reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g)
+      = (∑ d, ∑ g, pMid d g * z.2.2.2.1 d g)
+        - ∑ d, ∑ g, pMid d g * (z.2.2.2.1 d g
+            - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1)
+                k d g) := by
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun d _ => ?_
+    rw [← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun g _ => by ring
+  have hprofit_comp : sectorProfit pRoot pMid pLeaf
+        (z.1, z.2.1,
+          (fun g => reqRoot S.Δ (fun _ => S.stockRoot k)
+            (fun _ => z.1) k g),
+          (fun d g => reqMid S.Δ (fun _ => z.1)
+            (fun _ => z.2.1) k d g),
+          z.2.2.2.2.1, z.2.2.2.2.2)
+      = sectorProfit pRoot pMid pLeaf z
+        + (∑ g, pRoot g * (z.2.2.1 g
+            - reqRoot S.Δ (fun _ => S.stockRoot k)
+                (fun _ => z.1) k g))
+        + (∑ d, ∑ g, pMid d g * (z.2.2.2.1 d g
+            - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1)
+                k d g)) := by
+    unfold sectorProfit
+    rw [hsumR, hsumM]
+    ring
+  have hnonnegR : 0 ≤ ∑ g, pRoot g * (z.2.2.1 g
+      - reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1)
+          k g) :=
+    Finset.sum_nonneg fun g _ =>
+      mul_nonneg (hpRoot g).le (sub_nonneg.mpr (hreqR_le g))
+  have hnonnegM : 0 ≤ ∑ d, ∑ g, pMid d g * (z.2.2.2.1 d g
+      - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g) :=
+    Finset.sum_nonneg fun d _ => Finset.sum_nonneg fun g _ =>
+      mul_nonneg (hpMid d g).le (sub_nonneg.mpr (hreqM_le d g))
+  have hle_comp := hmax _ hcomp_mem
+  rw [hprofit_comp] at hle_comp
+  have hsumR_zero : (∑ g, pRoot g * (z.2.2.1 g
+      - reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1)
+          k g)) = 0 := by linarith
+  have hsumM_zero : (∑ d, ∑ g, pMid d g * (z.2.2.2.1 d g
+      - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g))
+      = 0 := by linarith
+  have htermR : ∀ g, pRoot g * (z.2.2.1 g
+      - reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1)
+          k g) = 0 :=
+    fun g => (Finset.sum_eq_zero_iff_of_nonneg
+      (fun g _ => mul_nonneg (hpRoot g).le
+        (sub_nonneg.mpr (hreqR_le g)))).mp hsumR_zero g
+      (Finset.mem_univ g)
+  have htermM : ∀ d g, pMid d g * (z.2.2.2.1 d g
+      - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g)
+      = 0 := by
+    intro d g
+    have hinner : (∑ g, pMid d g * (z.2.2.2.1 d g
+        - reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g))
+        = 0 :=
+      (Finset.sum_eq_zero_iff_of_nonneg
+        (fun d _ => Finset.sum_nonneg fun g _ =>
+          mul_nonneg (hpMid d g).le
+            (sub_nonneg.mpr (hreqM_le d g)))).mp hsumM_zero d
+        (Finset.mem_univ d)
+    exact (Finset.sum_eq_zero_iff_of_nonneg
+      (fun g _ => mul_nonneg (hpMid d g).le
+        (sub_nonneg.mpr (hreqM_le d g)))).mp hinner g
+      (Finset.mem_univ g)
+  refine ⟨fun g => ?_, fun d g => ?_⟩
+  · have h := htermR g
+    rcases mul_eq_zero.mp h with hp | hdiff
+    · exact absurd hp (hpRoot g).ne'
+    · linarith [sub_eq_zero.mp hdiff]
+  · have h := htermM d g
+    rcases mul_eq_zero.mp h with hp | hdiff
+    · exact absurd hp (hpMid d g).ne'
+    · linarith [sub_eq_zero.mp hdiff]
+
+/-- Reallocation of zero price strips to initial holdings.
+Goods coordinates and positive price strip coordinates are
+unchanged. At a zero strip price the household holding is
+reset to `theta i k`, so aggregate holding is one. -/
+def jointReallocate (J : JointEconomy I K D L G)
+    (p : Commodity G D K -> ℝ)
+    (x : I -> Commodity G D K -> ℝ) (i : I) :
+    Commodity G D K -> ℝ :=
+  fun s => match s with
+    | Sum.inl g => x i (Sum.inl g)
+    | Sum.inr (Sum.inl (d, g)) =>
+        x i (Sum.inr (Sum.inl (d, g)))
+    | Sum.inr (Sum.inr (Sum.inl k)) =>
+        if p (Sum.inr (Sum.inr (Sum.inl k))) = 0
+        then J.E.theta i k
+        else x i (Sum.inr (Sum.inr (Sum.inl k)))
+    | Sum.inr (Sum.inr (Sum.inr (d, k))) =>
+        if p (Sum.inr (Sum.inr (Sum.inr (d, k)))) = 0
+        then J.E.theta i k
+        else x i (Sum.inr (Sum.inr (Sum.inr (d, k))))
+
+
+/-- R6 upgrade, PROVED as stated and PARTIAL as a full joint
+equilibrium. Any tuple satisfying the R5 sector, household
+and free disposal conclusions, under `jointBoxLarge`, has
+strictly nonbinding box, positive root and intermediate
+goods prices, the strip price dichotomy, budget exhaustion,
+unboxed household optimality, exact root and intermediate
+goods clearing, exact clearing at positive price strips,
+and sector investment equal to required minima. The
+reallocated allocation `jointReallocate J p x` is strictly
+inside the box, has the same plan and value, exhausts the
+budget, is unboxed optimal, and clears every extended
+commodity exactly with exact aggregate plan consumption.
+Strip prices may be zero only where sector output is
+identically zero. Leaf prices are supplied, the sector cap
+may bind, and sector profit receiver is NOWHERE. -/
+theorem joint_upgrade_of_boxLarge
+    (J : JointEconomy I K D L G) (hM : jointBoxLarge J)
+    {p : Commodity G D K -> ℝ}
+    {z : K -> TreeTuple D L G}
+    {x : I -> Commodity G D K -> ℝ}
+    (hp : p ∈ GEOverlap.priceSimplex (Commodity G D K))
+    (hsector : ∀ k, z k ∈ treeTupleSet J.S k ∧
+      (∀ z' : TreeTuple D L G,
+        z' ∈ treeTupleSet J.S k ->
+        sectorProfit (rootPrices p) (midPrices p) J.pLeaf z'
+          ≤ sectorProfit (rootPrices p) (midPrices p)
+              J.pLeaf (z k)) ∧
+      0 ≤ sectorProfit (rootPrices p) (midPrices p)
+          J.pLeaf (z k))
+    (hhouse : ∀ i, 0 < jointWealth J p z i ∧
+      x i ∈ budgetWithDividends J.M p (jointWealth J p z i) ∧
+      ∀ x' : Commodity G D K -> ℝ,
+        x' ∈ budgetWithDividends J.M p
+            (jointWealth J p z i) ->
+        J.E.U i (planWithDividends J.E i
+            (sectorOutMid z) (sectorOutLeaf z) x')
+          ≤ J.E.U i (planWithDividends J.E i
+              (sectorOutMid z) (sectorOutLeaf z) (x i)))
+    (hexcess : ∀ s, jointExcess J x z s ≤ 0) :
+    (∀ i s, x i s < J.M) ∧
+    (∀ g, 0 < p (Sum.inl g)) ∧
+    (∀ d g, 0 < p (Sum.inr (Sum.inl (d, g)))) ∧
+    (∀ k, 0 < p (Sum.inr (Sum.inr (Sum.inl k)))
+      ∨ ∀ d g, sectorOutMid z k d g = 0) ∧
+    (∀ d k, 0 < p (Sum.inr (Sum.inr (Sum.inr (d, k))))
+      ∨ ∀ e g, sectorOutLeaf z k d e g = 0) ∧
+    (∀ i, MaximumTheorem.val p (x i)
+      = jointWealth J p z i) ∧
+    (∀ i (x' : Commodity G D K -> ℝ),
+      (∀ s, 0 ≤ x' s) ->
+      MaximumTheorem.val p x' ≤ jointWealth J p z i ->
+      J.E.U i (planWithDividends J.E i
+          (sectorOutMid z) (sectorOutLeaf z) x')
+        ≤ J.E.U i (planWithDividends J.E i
+            (sectorOutMid z) (sectorOutLeaf z) (x i))) ∧
+    (∀ g, (∑ i, x i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+      = ∑ i, J.E.omegaRoot i g) ∧
+    (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+        + ∑ k, (z k).2.2.2.1 d g
+      = ∑ i, J.E.omegaMid i d g) ∧
+    (∀ k, 0 < p (Sum.inr (Sum.inr (Sum.inl k))) ->
+      (∑ i, x i (Sum.inr (Sum.inr (Sum.inl k)))) = 1) ∧
+    (∀ d k, 0 < p (Sum.inr (Sum.inr (Sum.inr (d, k)))) ->
+      (∑ i, x i (Sum.inr (Sum.inr (Sum.inr (d, k))))) = 1) ∧
+    (∀ i s, jointReallocate J p x i s < J.M) ∧
+    (∀ i, MaximumTheorem.val p (jointReallocate J p x i)
+      = jointWealth J p z i) ∧
+    (∀ i, planWithDividends J.E i
+        (sectorOutMid z) (sectorOutLeaf z)
+        (jointReallocate J p x i)
+      = planWithDividends J.E i
+          (sectorOutMid z) (sectorOutLeaf z) (x i)) ∧
+    (∀ i (x' : Commodity G D K -> ℝ),
+      (∀ s, 0 ≤ x' s) ->
+      MaximumTheorem.val p x' ≤ jointWealth J p z i ->
+      J.E.U i (planWithDividends J.E i
+          (sectorOutMid z) (sectorOutLeaf z) x')
+        ≤ J.E.U i (planWithDividends J.E i
+            (sectorOutMid z) (sectorOutLeaf z)
+            (jointReallocate J p x i))) ∧
+    (∀ s, jointExcess J (jointReallocate J p x) z s = 0) ∧
+    (∀ d g, (∑ i, planWithDividends J.E i
+          (sectorOutMid z) (sectorOutLeaf z)
+          (jointReallocate J p x i)
+          (Sum.inr (Sum.inl d)) g)
+      = ((∑ i, J.E.omegaMid i d g)
+          - ∑ k, (z k).2.2.2.1 d g)
+        + ∑ k, sectorOutMid z k d g) ∧
+    (∀ d e g, (∑ i, planWithDividends J.E i
+          (sectorOutMid z) (sectorOutLeaf z)
+          (jointReallocate J p x i)
+          (Sum.inr (Sum.inr (d, e))) g)
+      = (∑ i, J.E.endowLeaf i d e g)
+        + ∑ k, sectorOutLeaf z k d e g) ∧
+    (∀ k, (∀ g, (z k).2.2.1 g
+        = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+            (fun _ => (z k).1) k g)
+      ∧ ∀ d g, (z k).2.2.2.1 d g
+          = reqMid J.S.Δ (fun _ => (z k).1)
+              (fun _ => (z k).2.1) k d g) := by
+  have hx_nonneg : ∀ i s, 0 ≤ x i s :=
+    fun i s => ((hhouse i).2.1.1 s).1
+  have hx_val_le : ∀ i,
+      MaximumTheorem.val p (x i) ≤ jointWealth J p z i :=
+    fun i => (hhouse i).2.1.2
+  have houtMid : ∀ k d g, 0 ≤ sectorOutMid z k d g := by
+    intro k d g
+    have hfeas := (mem_treeTupleSet.mp (hsector k).1).1
+    exact J.S.Φ_nonneg k _ _ _ (hfeas.2.2.2.2.1 d) g
+  have houtLeaf : ∀ k d e g, 0 ≤ sectorOutLeaf z k d e g := by
+    intro k d e g
+    have hfeas := (mem_treeTupleSet.mp (hsector k).1).1
+    exact J.S.Φ_nonneg k _ _ _ (hfeas.2.2.2.2.2.1 d e) g
+  have hinvRoot_nonneg : ∀ k g, 0 ≤ (z k).2.2.1 g :=
+    fun k g => ((mem_treeTupleSet.mp (hsector k).1).1).2.2.1 g
+  have hinvMid_nonneg : ∀ k d g, 0 ≤ (z k).2.2.2.1 d g :=
+    fun k d g =>
+      ((mem_treeTupleSet.mp (hsector k).1).1).2.2.2.1 d g
+  have hagg_le : ∀ i s, x i s ≤ ∑ j, x j s :=
+    fun i s => Finset.single_le_sum
+      (f := fun j => x j s)
+      (fun j _ => hx_nonneg j s) (Finset.mem_univ i)
+  have hx_lt : ∀ i s, x i s < J.M := by
+    intro i s
+    cases s with
+    | inl g =>
+        have h := hexcess (Sum.inl g)
+        rw [jointExcess_root] at h
+        have hinv : 0 ≤ ∑ k, (z k).2.2.1 g :=
+          Finset.sum_nonneg fun k _ => hinvRoot_nonneg k g
+        have h1 := hagg_le i (Sum.inl g)
+        have h2 := hM.1 g
+        linarith
+    | inr s =>
+        cases s with
+        | inl dg =>
+            obtain ⟨d, g⟩ := dg
+            have h := hexcess (Sum.inr (Sum.inl (d, g)))
+            rw [jointExcess_mid] at h
+            have hinv : 0 ≤ ∑ k, (z k).2.2.2.1 d g :=
+              Finset.sum_nonneg fun k _ =>
+                hinvMid_nonneg k d g
+            have h1 := hagg_le i (Sum.inr (Sum.inl (d, g)))
+            have h2 := hM.2.1 d g
+            linarith
+        | inr s =>
+            cases s with
+            | inl k =>
+                have h := hexcess
+                  (Sum.inr (Sum.inr (Sum.inl k)))
+                rw [jointExcess_strip0] at h
+                have h1 := hagg_le i
+                  (Sum.inr (Sum.inr (Sum.inl k)))
+                have h2 := hM.2.2
+                linarith
+            | inr dk =>
+                obtain ⟨d, k⟩ := dk
+                have h := hexcess
+                  (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                rw [jointExcess_strip1] at h
+                have h1 := hagg_le i
+                  (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                have h2 := hM.2.2
+                linarith
+  have hbump_contra : ∀ (i : I) (s : Commodity G D K)
+      {δ : ℝ}, 0 < δ -> x i s + δ ≤ J.M ->
+      MaximumTheorem.val p (x i) + p s * δ
+        ≤ jointWealth J p z i ->
+      (∀ k, s = Sum.inr (Sum.inr (Sum.inl k)) ->
+        ∃ d g, 0 < sectorOutMid z k d g) ->
+      (∀ d k, s = Sum.inr (Sum.inr (Sum.inr (d, k))) ->
+        ∃ e g, 0 < sectorOutLeaf z k d e g) -> False := by
+    intro i s δ hδ hxδ hvalδ hpos0 hpos1
+    have hbump_mem :
+        (x i + fun t => if t = s then δ else 0)
+          ∈ budgetWithDividends J.M p
+              (jointWealth J p z i) := by
+      refine ⟨fun t => ⟨?_, ?_⟩, ?_⟩
+      · simp only [Pi.add_apply]
+        have hind : 0 ≤ (if t = s then δ else 0) := by
+          split_ifs
+          · exact hδ.le
+          · exact le_refl 0
+        have h := hx_nonneg i t
+        linarith
+      · simp only [Pi.add_apply]
+        by_cases ht : t = s
+        · subst ht
+          rw [ite_eq_left rfl]
+          exact hxδ
+        · rw [ite_eq_right ht]
+          have h := hx_lt i t
+          linarith
+      · rw [val_bump]
+        exact hvalδ
+    have hopt := (hhouse i).2.2 _ hbump_mem
+    have hstrict := planWithDividends_bump_utility_strict
+      J.E i houtMid houtLeaf (x i) s hδ ⟨hpos0, hpos1⟩
+    linarith
+  obtain ⟨i0⟩ := ‹Nonempty I›
+  have hprice_root : ∀ g, 0 < p (Sum.inl g) := by
+    intro g
+    by_contra hnot
+    have hp0 : p (Sum.inl g) = 0 :=
+      le_antisymm (le_of_not_gt hnot) (hp.1 _)
+    refine hbump_contra i0 (Sum.inl g)
+      (δ := (J.M - x i0 (Sum.inl g)) / 2)
+      (by have h := hx_lt i0 (Sum.inl g); linarith)
+      (by have h := hx_lt i0 (Sum.inl g); linarith)
+      (by rw [hp0]; simp [hx_val_le i0])
+      (fun k h => by simp at h)
+      (fun d k h => by simp at h)
+  have hprice_mid : ∀ d g,
+      0 < p (Sum.inr (Sum.inl (d, g))) := by
+    intro d g
+    by_contra hnot
+    have hp0 : p (Sum.inr (Sum.inl (d, g))) = 0 :=
+      le_antisymm (le_of_not_gt hnot) (hp.1 _)
+    refine hbump_contra i0 (Sum.inr (Sum.inl (d, g)))
+      (δ := (J.M - x i0 (Sum.inr (Sum.inl (d, g)))) / 2)
+      (by have h := hx_lt i0 (Sum.inr (Sum.inl (d, g)))
+          linarith)
+      (by have h := hx_lt i0 (Sum.inr (Sum.inl (d, g)))
+          linarith)
+      (by rw [hp0]; simp [hx_val_le i0])
+      (fun k h => by simp at h)
+      (fun d' k h => by simp at h)
+  have hdich0 : ∀ k,
+      0 < p (Sum.inr (Sum.inr (Sum.inl k)))
+        ∨ ∀ d g, sectorOutMid z k d g = 0 := by
+    intro k
+    by_cases hp0 : p (Sum.inr (Sum.inr (Sum.inl k))) = 0
+    · refine Or.inr fun d g => ?_
+      by_contra hne
+      have hg : 0 < sectorOutMid z k d g :=
+        lt_of_le_of_ne (houtMid k d g) (Ne.symm hne)
+      refine hbump_contra i0 (Sum.inr (Sum.inr (Sum.inl k)))
+        (δ := (J.M - x i0 (Sum.inr (Sum.inr (Sum.inl k))))
+          / 2)
+        (by have h := hx_lt i0 (Sum.inr (Sum.inr (Sum.inl k)))
+            linarith)
+        (by have h := hx_lt i0 (Sum.inr (Sum.inr (Sum.inl k)))
+            linarith)
+        (by rw [hp0]; simp [hx_val_le i0])
+        (fun k' h => ?_)
+        (fun d' k' h => by simp at h)
+      have hk : k' = k := by
+        injection h with h1
+        injection h1 with h2
+        injection h2 with h3
+        exact h3.symm
+      subst hk
+      exact ⟨d, g, hg⟩
+    · exact Or.inl (lt_of_le_of_ne (hp.1 _) (Ne.symm hp0))
+  have hdich1 : ∀ d k,
+      0 < p (Sum.inr (Sum.inr (Sum.inr (d, k))))
+        ∨ ∀ e g, sectorOutLeaf z k d e g = 0 := by
+    intro d k
+    by_cases hp0 : p (Sum.inr (Sum.inr (Sum.inr (d, k)))) = 0
+    · refine Or.inr fun e g => ?_
+      by_contra hne
+      have hg : 0 < sectorOutLeaf z k d e g :=
+        lt_of_le_of_ne (houtLeaf k d e g) (Ne.symm hne)
+      refine hbump_contra i0
+        (Sum.inr (Sum.inr (Sum.inr (d, k))))
+        (δ := (J.M - x i0
+          (Sum.inr (Sum.inr (Sum.inr (d, k))))) / 2)
+        (by have h := hx_lt i0
+              (Sum.inr (Sum.inr (Sum.inr (d, k))))
+            linarith)
+        (by have h := hx_lt i0
+              (Sum.inr (Sum.inr (Sum.inr (d, k))))
+            linarith)
+        (by rw [hp0]; simp [hx_val_le i0])
+        (fun k' h => by simp at h)
+        (fun d' k' h => ?_)
+      have hdk : d' = d ∧ k' = k := by
+        injection h with h1
+        injection h1 with h2
+        injection h2 with h3
+        exact ⟨(congrArg Prod.fst h3).symm, (congrArg Prod.snd h3).symm⟩
+      obtain ⟨rfl, rfl⟩ := hdk
+      exact ⟨e, g, hg⟩
+    · exact Or.inl (lt_of_le_of_ne (hp.1 _) (Ne.symm hp0))
+  obtain ⟨g0⟩ := ‹Nonempty G›
+  have hexhaust : ∀ i, MaximumTheorem.val p (x i)
+      = jointWealth J p z i := by
+    intro i
+    by_contra hne
+    have hlt : MaximumTheorem.val p (x i)
+        < jointWealth J p z i :=
+      lt_of_le_of_ne (hx_val_le i) hne
+    set δ := min ((J.M - x i (Sum.inl g0)) / 2)
+      ((jointWealth J p z i - MaximumTheorem.val p (x i))
+        / (p (Sum.inl g0) + 1)) with hδ_def
+    have hδ : 0 < δ := by
+      refine lt_min ?_ ?_
+      · have h := hx_lt i (Sum.inl g0)
+        linarith
+      · refine div_pos (by linarith) ?_
+        have h := hp.1 (Sum.inl g0)
+        linarith
+    have hxδ : x i (Sum.inl g0) + δ ≤ J.M := by
+      have h1 : δ ≤ (J.M - x i (Sum.inl g0)) / 2 :=
+        min_le_left _ _
+      have h2 := hx_lt i (Sum.inl g0)
+      linarith
+    have hvalδ : MaximumTheorem.val p (x i)
+        + p (Sum.inl g0) * δ ≤ jointWealth J p z i := by
+      have h1 : δ ≤ (jointWealth J p z i
+            - MaximumTheorem.val p (x i))
+          / (p (Sum.inl g0) + 1) := min_le_right _ _
+      have hp_nonneg := hp.1 (Sum.inl g0)
+      have hden : (0 : ℝ) < p (Sum.inl g0) + 1 := by linarith
+      have h2 : p (Sum.inl g0) * δ
+          ≤ p (Sum.inl g0)
+            * ((jointWealth J p z i
+                - MaximumTheorem.val p (x i))
+              / (p (Sum.inl g0) + 1)) :=
+        mul_le_mul_of_nonneg_left h1 hp_nonneg
+      have h3 : p (Sum.inl g0)
+            * ((jointWealth J p z i
+                - MaximumTheorem.val p (x i))
+              / (p (Sum.inl g0) + 1))
+          ≤ jointWealth J p z i
+            - MaximumTheorem.val p (x i) := by
+        rw [← mul_div_assoc, div_le_iff₀ hden]
+        nlinarith [hlt, hp_nonneg]
+      linarith
+    exact hbump_contra i (Sum.inl g0) hδ hxδ hvalδ
+      (fun k h => by simp at h)
+      (fun d k h => by simp at h)
+  have hterm_zero : ∀ s, p s * jointExcess J x z s = 0 := by
+    have hsum : (∑ s, p s * jointExcess J x z s) = 0 := by
+      rw [jointExcess_walras]
+      refine Finset.sum_eq_zero fun i _ => ?_
+      rw [hexhaust i]
+      ring
+    intro s
+    exact (Finset.sum_eq_zero_iff_of_nonpos
+      (fun s _ => mul_nonpos_of_nonneg_of_nonpos
+        (hp.1 s) (hexcess s))).mp hsum s (Finset.mem_univ s)
+  have hexcess_zero_of_pos : ∀ s, 0 < p s ->
+      jointExcess J x z s = 0 := by
+    intro s hs
+    have h := hterm_zero s
+    rcases mul_eq_zero.mp h with hp0 | he
+    · exact absurd hp0 hs.ne'
+    · exact he
+  have hroot_exact : ∀ g,
+      (∑ i, x i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+        = ∑ i, J.E.omegaRoot i g := by
+    intro g
+    have h := hexcess_zero_of_pos (Sum.inl g) (hprice_root g)
+    rw [jointExcess_root] at h
+    linarith
+  have hmid_exact : ∀ d g,
+      (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+        + ∑ k, (z k).2.2.2.1 d g
+        = ∑ i, J.E.omegaMid i d g := by
+    intro d g
+    have h := hexcess_zero_of_pos (Sum.inr (Sum.inl (d, g)))
+      (hprice_mid d g)
+    rw [jointExcess_mid] at h
+    linarith
+  have hstrip0_exact_of_pos : ∀ k,
+      0 < p (Sum.inr (Sum.inr (Sum.inl k))) ->
+      (∑ i, x i (Sum.inr (Sum.inr (Sum.inl k)))) = 1 := by
+    intro k hk
+    have h := hexcess_zero_of_pos
+      (Sum.inr (Sum.inr (Sum.inl k))) hk
+    rw [jointExcess_strip0] at h
+    linarith
+  have hstrip1_exact_of_pos : ∀ d k,
+      0 < p (Sum.inr (Sum.inr (Sum.inr (d, k)))) ->
+      (∑ i, x i (Sum.inr (Sum.inr (Sum.inr (d, k))))) = 1 := by
+    intro d k hk
+    have h := hexcess_zero_of_pos
+      (Sum.inr (Sum.inr (Sum.inr (d, k)))) hk
+    rw [jointExcess_strip1] at h
+    linarith
+  have hunboxed : ∀ i (x' : Commodity G D K -> ℝ),
+      (∀ s, 0 ≤ x' s) ->
+      MaximumTheorem.val p x' ≤ jointWealth J p z i ->
+      J.E.U i (planWithDividends J.E i
+          (sectorOutMid z) (sectorOutLeaf z) x')
+        ≤ J.E.U i (planWithDividends J.E i
+            (sectorOutMid z) (sectorOutLeaf z) (x i)) := by
+    intro i x' hx'_nonneg hx'_val
+    by_contra hnot
+    have hbetter : J.E.U i (planWithDividends J.E i
+          (sectorOutMid z) (sectorOutLeaf z) (x i))
+        < J.E.U i (planWithDividends J.E i
+            (sectorOutMid z) (sectorOutLeaf z) x') :=
+      lt_of_not_ge hnot
+    set m := Finset.min'
+      (Finset.univ.image fun s => J.M - x i s)
+      (by
+        refine Finset.Nonempty.image ?_ _
+        exact ⟨Classical.arbitrary (Commodity G D K),
+          Finset.mem_univ _⟩) with hm_def
+    have hm_pos : 0 < m := by
+      have hmem := Finset.min'_mem
+        (Finset.univ.image fun s => J.M - x i s)
+        (by
+          refine Finset.Nonempty.image ?_ _
+          exact ⟨Classical.arbitrary (Commodity G D K),
+            Finset.mem_univ _⟩)
+      rw [← hm_def] at hmem
+      obtain ⟨s, _hs, hms⟩ := Finset.mem_image.mp hmem
+      rw [← hms]
+      have h := hx_lt i s
+      linarith
+    have hm_le : ∀ s, m ≤ J.M - x i s := by
+      intro s
+      refine Finset.min'_le _ _ ?_
+      exact Finset.mem_image_of_mem _ (Finset.mem_univ s)
+    set Dd := ∑ s, |x' s - x i s| with hDd_def
+    have hDd_nonneg : 0 ≤ Dd :=
+      Finset.sum_nonneg fun s _ => abs_nonneg _
+    set t := min (1 / 2) (m / (Dd + 1)) with ht_def
+    have ht_pos : 0 < t :=
+      lt_min (by norm_num)
+        (div_pos hm_pos (by linarith))
+    have ht_lt_one : t < 1 := by
+      have h : t ≤ 1 / 2 := min_le_left _ _
+      linarith
+    have hsegment_le : ∀ s,
+        (1 - t) * x i s + t * x' s ≤ J.M := by
+      intro s
+      have hdiff_le : |x' s - x i s| ≤ Dd :=
+        Finset.single_le_sum
+          (f := fun s => |x' s - x i s|)
+          (fun s _ => abs_nonneg _) (Finset.mem_univ s)
+      have ht_le : t ≤ m / (Dd + 1) := min_le_right _ _
+      have hprod : t * (x' s - x i s) ≤ m := by
+        have h1 : t * (x' s - x i s)
+            ≤ t * |x' s - x i s| :=
+          mul_le_mul_of_nonneg_left (le_abs_self _)
+            ht_pos.le
+        have h2 : t * |x' s - x i s|
+            ≤ (m / (Dd + 1)) * Dd :=
+          mul_le_mul ht_le hdiff_le (abs_nonneg _)
+            (by
+              refine div_nonneg hm_pos.le ?_
+              linarith)
+        have h3 : (m / (Dd + 1)) * Dd ≤ m := by
+          rw [div_mul_eq_mul_div, div_le_iff₀ (by linarith :
+            (0 : ℝ) < Dd + 1)]
+          nlinarith [hm_pos, hDd_nonneg]
+        linarith
+      have hgap := hm_le s
+      have heq : (1 - t) * x i s + t * x' s
+          = x i s + t * (x' s - x i s) := by ring
+      rw [heq]
+      linarith
+    have hsegment_mem :
+        ((1 - t) • x i + t • x')
+          ∈ budgetWithDividends J.M p
+              (jointWealth J p z i) := by
+      refine ⟨fun s => ⟨?_, ?_⟩, ?_⟩
+      · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+        exact add_nonneg
+          (mul_nonneg (by linarith) (hx_nonneg i s))
+          (mul_nonneg ht_pos.le (hx'_nonneg s))
+      · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+        exact hsegment_le s
+      · rw [MaximumTheorem.val_lin]
+        have h1 := mul_le_mul_of_nonneg_left (hx_val_le i)
+          (by linarith : (0 : ℝ) ≤ 1 - t)
+        have h2 := mul_le_mul_of_nonneg_left hx'_val
+          ht_pos.le
+        linarith
+    have hopt := (hhouse i).2.2 _ hsegment_mem
+    have hconcave := (utilityWithDividends_concave J.E i
+      (sectorOutMid z) (sectorOutLeaf z)).2
+      (x := x i) (y := x') (Set.mem_univ _) (Set.mem_univ _)
+      (by linarith : (0 : ℝ) ≤ 1 - t) ht_pos.le (by ring)
+    simp only [smul_eq_mul] at hconcave
+    have hgain : 0 < t * (J.E.U i (planWithDividends J.E i
+          (sectorOutMid z) (sectorOutLeaf z) x')
+        - J.E.U i (planWithDividends J.E i
+            (sectorOutMid z) (sectorOutLeaf z) (x i))) :=
+      mul_pos ht_pos (sub_pos.mpr hbetter)
+    linarith
+  have htheta_le_one : ∀ i k, J.E.theta i k ≤ 1 := by
+    intro i k
+    have h := Finset.single_le_sum
+      (f := fun j => J.E.theta j k)
+      (fun j _ => (J.E.theta_pos j k).le) (Finset.mem_univ i)
+    rw [J.E.theta_sum k] at h
+    exact h
+  have hrealloc_lt : ∀ i s, jointReallocate J p x i s < J.M := by
+    intro i s
+    cases s with
+    | inl g => exact hx_lt i (Sum.inl g)
+    | inr s =>
+        cases s with
+        | inl dg =>
+            obtain ⟨d, g⟩ := dg
+            exact hx_lt i (Sum.inr (Sum.inl (d, g)))
+        | inr s =>
+            cases s with
+            | inl k =>
+                show (if p (Sum.inr (Sum.inr (Sum.inl k))) = 0
+                    then J.E.theta i k
+                    else x i (Sum.inr (Sum.inr (Sum.inl k))))
+                  < J.M
+                split_ifs
+                · have h1 := htheta_le_one i k
+                  have h2 := hM.2.2
+                  linarith
+                · exact hx_lt i (Sum.inr (Sum.inr (Sum.inl k)))
+            | inr dk =>
+                obtain ⟨d, k⟩ := dk
+                show (if p (Sum.inr (Sum.inr
+                        (Sum.inr (d, k)))) = 0
+                    then J.E.theta i k
+                    else x i (Sum.inr (Sum.inr
+                        (Sum.inr (d, k))))) < J.M
+                split_ifs
+                · have h1 := htheta_le_one i k
+                  have h2 := hM.2.2
+                  linarith
+                · exact hx_lt i
+                    (Sum.inr (Sum.inr (Sum.inr (d, k))))
+  have hrealloc_val : ∀ i,
+      MaximumTheorem.val p (jointReallocate J p x i)
+        = jointWealth J p z i := by
+    intro i
+    have hval_eq : MaximumTheorem.val p
+          (jointReallocate J p x i)
+        = MaximumTheorem.val p (x i) := by
+      unfold MaximumTheorem.val
+      refine Finset.sum_congr rfl fun s _ => ?_
+      cases s with
+      | inl g => rfl
+      | inr s =>
+          cases s with
+          | inl dg =>
+              obtain ⟨d, g⟩ := dg
+              rfl
+          | inr s =>
+              cases s with
+              | inl k =>
+                  show p (Sum.inr (Sum.inr (Sum.inl k)))
+                      * (if p (Sum.inr (Sum.inr (Sum.inl k)))
+                          = 0 then J.E.theta i k
+                        else x i (Sum.inr (Sum.inr (Sum.inl k))))
+                    = p (Sum.inr (Sum.inr (Sum.inl k)))
+                      * x i (Sum.inr (Sum.inr (Sum.inl k)))
+                  split_ifs with h
+                  · rw [h]
+                    ring
+                  · rfl
+              | inr dk =>
+                  obtain ⟨d, k⟩ := dk
+                  show p (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                      * (if p (Sum.inr (Sum.inr
+                              (Sum.inr (d, k)))) = 0
+                          then J.E.theta i k
+                        else x i (Sum.inr (Sum.inr
+                              (Sum.inr (d, k)))))
+                    = p (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                      * x i (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                  split_ifs with h
+                  · rw [h]
+                    ring
+                  · rfl
+    rw [hval_eq]
+    exact hexhaust i
+  have hrealloc_plan : ∀ i,
+      planWithDividends J.E i (sectorOutMid z)
+          (sectorOutLeaf z) (jointReallocate J p x i)
+        = planWithDividends J.E i (sectorOutMid z)
+            (sectorOutLeaf z) (x i) := by
+    intro i
+    funext n g
+    cases n with
+    | inl _u => rfl
+    | inr n =>
+        cases n with
+        | inl d =>
+            show jointReallocate J p x i
+                  (Sum.inr (Sum.inl (d, g)))
+                + ∑ k, jointReallocate J p x i
+                    (Sum.inr (Sum.inr (Sum.inl k)))
+                    * sectorOutMid z k d g
+              = x i (Sum.inr (Sum.inl (d, g)))
+                + ∑ k, x i (Sum.inr (Sum.inr (Sum.inl k)))
+                    * sectorOutMid z k d g
+            congr 1
+            refine Finset.sum_congr rfl fun k _ => ?_
+            show (if p (Sum.inr (Sum.inr (Sum.inl k))) = 0
+                  then J.E.theta i k
+                  else x i (Sum.inr (Sum.inr (Sum.inl k))))
+                * sectorOutMid z k d g
+              = x i (Sum.inr (Sum.inr (Sum.inl k)))
+                * sectorOutMid z k d g
+            split_ifs with h
+            · have hout : sectorOutMid z k d g = 0 := by
+                rcases hdich0 k with hpos | hzero
+                · rw [h] at hpos
+                  exact absurd hpos (lt_irrefl 0)
+                · exact hzero d g
+              rw [hout]
+              ring
+            · rfl
+        | inr de =>
+            obtain ⟨d, e⟩ := de
+            show J.E.endowLeaf i d e g
+                + ∑ k, jointReallocate J p x i
+                    (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                    * sectorOutLeaf z k d e g
+              = J.E.endowLeaf i d e g
+                + ∑ k, x i (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                    * sectorOutLeaf z k d e g
+            congr 1
+            refine Finset.sum_congr rfl fun k _ => ?_
+            show (if p (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                  = 0 then J.E.theta i k
+                  else x i (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+                * sectorOutLeaf z k d e g
+              = x i (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                * sectorOutLeaf z k d e g
+            split_ifs with h
+            · have hout : sectorOutLeaf z k d e g = 0 := by
+                rcases hdich1 d k with hpos | hzero
+                · rw [h] at hpos
+                  exact absurd hpos (lt_irrefl 0)
+                · exact hzero e g
+              rw [hout]
+              ring
+            · rfl
+  have hrealloc_unboxed : ∀ i
+      (x' : Commodity G D K -> ℝ),
+      (∀ s, 0 ≤ x' s) ->
+      MaximumTheorem.val p x' ≤ jointWealth J p z i ->
+      J.E.U i (planWithDividends J.E i
+          (sectorOutMid z) (sectorOutLeaf z) x')
+        ≤ J.E.U i (planWithDividends J.E i
+            (sectorOutMid z) (sectorOutLeaf z)
+            (jointReallocate J p x i)) := by
+    intro i x' hx'_nonneg hx'_val
+    rw [hrealloc_plan i]
+    exact hunboxed i x' hx'_nonneg hx'_val
+  have hrealloc_strip0 : ∀ k,
+      (∑ i, jointReallocate J p x i
+        (Sum.inr (Sum.inr (Sum.inl k)))) = 1 := by
+    intro k
+    by_cases hp0 : p (Sum.inr (Sum.inr (Sum.inl k))) = 0
+    · have hterm : ∀ i, jointReallocate J p x i
+          (Sum.inr (Sum.inr (Sum.inl k))) = J.E.theta i k := by
+        intro i
+        show (if p (Sum.inr (Sum.inr (Sum.inl k))) = 0
+            then J.E.theta i k
+            else x i (Sum.inr (Sum.inr (Sum.inl k))))
+          = J.E.theta i k
+        rw [ite_eq_left hp0]
+      rw [Finset.sum_congr rfl (fun i _ => hterm i)]
+      exact J.E.theta_sum k
+    · have hterm : ∀ i, jointReallocate J p x i
+          (Sum.inr (Sum.inr (Sum.inl k)))
+          = x i (Sum.inr (Sum.inr (Sum.inl k))) := by
+        intro i
+        show (if p (Sum.inr (Sum.inr (Sum.inl k))) = 0
+            then J.E.theta i k
+            else x i (Sum.inr (Sum.inr (Sum.inl k))))
+          = x i (Sum.inr (Sum.inr (Sum.inl k)))
+        rw [ite_eq_right hp0]
+      rw [Finset.sum_congr rfl (fun i _ => hterm i)]
+      exact hstrip0_exact_of_pos k
+        (lt_of_le_of_ne (hp.1 _) (Ne.symm hp0))
+  have hrealloc_strip1 : ∀ d k,
+      (∑ i, jointReallocate J p x i
+        (Sum.inr (Sum.inr (Sum.inr (d, k))))) = 1 := by
+    intro d k
+    by_cases hp0 : p (Sum.inr (Sum.inr (Sum.inr (d, k)))) = 0
+    · have hterm : ∀ i, jointReallocate J p x i
+          (Sum.inr (Sum.inr (Sum.inr (d, k))))
+          = J.E.theta i k := by
+        intro i
+        show (if p (Sum.inr (Sum.inr (Sum.inr (d, k)))) = 0
+            then J.E.theta i k
+            else x i (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+          = J.E.theta i k
+        rw [ite_eq_left hp0]
+      rw [Finset.sum_congr rfl (fun i _ => hterm i)]
+      exact J.E.theta_sum k
+    · have hterm : ∀ i, jointReallocate J p x i
+          (Sum.inr (Sum.inr (Sum.inr (d, k))))
+          = x i (Sum.inr (Sum.inr (Sum.inr (d, k)))) := by
+        intro i
+        show (if p (Sum.inr (Sum.inr (Sum.inr (d, k)))) = 0
+            then J.E.theta i k
+            else x i (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+          = x i (Sum.inr (Sum.inr (Sum.inr (d, k))))
+        rw [ite_eq_right hp0]
+      rw [Finset.sum_congr rfl (fun i _ => hterm i)]
+      exact hstrip1_exact_of_pos d k
+        (lt_of_le_of_ne (hp.1 _) (Ne.symm hp0))
+  have hrealloc_excess_zero : ∀ s,
+      jointExcess J (jointReallocate J p x) z s = 0 := by
+    intro s
+    cases s with
+    | inl g =>
+        rw [jointExcess_root]
+        have hagg : (∑ i, jointReallocate J p x i
+              (Sum.inl g)) = ∑ i, x i (Sum.inl g) :=
+          Finset.sum_congr rfl fun i _ => rfl
+        rw [hagg]
+        have h := hroot_exact g
+        linarith
+    | inr s =>
+        cases s with
+        | inl dg =>
+            obtain ⟨d, g⟩ := dg
+            rw [jointExcess_mid]
+            have hagg : (∑ i, jointReallocate J p x i
+                  (Sum.inr (Sum.inl (d, g))))
+                = ∑ i, x i (Sum.inr (Sum.inl (d, g))) :=
+              Finset.sum_congr rfl fun i _ => rfl
+            rw [hagg]
+            have h := hmid_exact d g
+            linarith
+        | inr s =>
+            cases s with
+            | inl k =>
+                rw [jointExcess_strip0, hrealloc_strip0 k]
+                ring
+            | inr dk =>
+                obtain ⟨d, k⟩ := dk
+                rw [jointExcess_strip1, hrealloc_strip1 d k]
+                ring
+  have hrealloc_agg_mid : ∀ d g,
+      (∑ i, planWithDividends J.E i
+          (sectorOutMid z) (sectorOutLeaf z)
+          (jointReallocate J p x i)
+          (Sum.inr (Sum.inl d)) g)
+        = ((∑ i, J.E.omegaMid i d g)
+            - ∑ k, (z k).2.2.2.1 d g)
+          + ∑ k, sectorOutMid z k d g := by
+    intro d g
+    have hplan : (∑ i, planWithDividends J.E i
+          (sectorOutMid z) (sectorOutLeaf z)
+          (jointReallocate J p x i)
+          (Sum.inr (Sum.inl d)) g)
+        = (∑ i, jointReallocate J p x i
+              (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (∑ i, jointReallocate J p x i
+              (Sum.inr (Sum.inr (Sum.inl k))))
+            * sectorOutMid z k d g := by
+      have h0 : (∑ i, planWithDividends J.E i
+            (sectorOutMid z) (sectorOutLeaf z)
+            (jointReallocate J p x i)
+            (Sum.inr (Sum.inl d)) g)
+          = ∑ i, (jointReallocate J p x i
+                (Sum.inr (Sum.inl (d, g)))
+              + ∑ k, jointReallocate J p x i
+                  (Sum.inr (Sum.inr (Sum.inl k)))
+                * sectorOutMid z k d g) :=
+        Finset.sum_congr rfl fun i _ => rfl
+      rw [h0, Finset.sum_add_distrib]
+      congr 1
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      exact (Finset.sum_mul _ _ _).symm
+    rw [hplan]
+    have hagg : (∑ i, jointReallocate J p x i
+          (Sum.inr (Sum.inl (d, g))))
+        = ∑ i, x i (Sum.inr (Sum.inl (d, g))) :=
+      Finset.sum_congr rfl fun i _ => rfl
+    rw [hagg]
+    have hstrip : (∑ k, (∑ i, jointReallocate J p x i
+          (Sum.inr (Sum.inr (Sum.inl k))))
+        * sectorOutMid z k d g)
+        = ∑ k, sectorOutMid z k d g := by
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [hrealloc_strip0 k]
+      ring
+    rw [hstrip]
+    have h := hmid_exact d g
+    linarith
+  have hrealloc_agg_leaf : ∀ d e g,
+      (∑ i, planWithDividends J.E i
+          (sectorOutMid z) (sectorOutLeaf z)
+          (jointReallocate J p x i)
+          (Sum.inr (Sum.inr (d, e))) g)
+        = (∑ i, J.E.endowLeaf i d e g)
+          + ∑ k, sectorOutLeaf z k d e g := by
+    intro d e g
+    have hplan : (∑ i, planWithDividends J.E i
+          (sectorOutMid z) (sectorOutLeaf z)
+          (jointReallocate J p x i)
+          (Sum.inr (Sum.inr (d, e))) g)
+        = (∑ i, J.E.endowLeaf i d e g)
+          + ∑ k, (∑ i, jointReallocate J p x i
+              (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+            * sectorOutLeaf z k d e g := by
+      have h0 : (∑ i, planWithDividends J.E i
+            (sectorOutMid z) (sectorOutLeaf z)
+            (jointReallocate J p x i)
+            (Sum.inr (Sum.inr (d, e))) g)
+          = ∑ i, (J.E.endowLeaf i d e g
+              + ∑ k, jointReallocate J p x i
+                  (Sum.inr (Sum.inr (Sum.inr (d, k))))
+                * sectorOutLeaf z k d e g) :=
+        Finset.sum_congr rfl fun i _ => rfl
+      rw [h0, Finset.sum_add_distrib]
+      congr 1
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      exact (Finset.sum_mul _ _ _).symm
+    rw [hplan]
+    have hstrip : (∑ k, (∑ i, jointReallocate J p x i
+          (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        * sectorOutLeaf z k d e g)
+        = ∑ k, sectorOutLeaf z k d e g := by
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [hrealloc_strip1 d k]
+      ring
+    rw [hstrip]
+  have hinvestment_req : ∀ k,
+      (∀ g, (z k).2.2.1 g
+        = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+            (fun _ => (z k).1) k g)
+      ∧ ∀ d g, (z k).2.2.2.1 d g
+          = reqMid J.S.Δ (fun _ => (z k).1)
+              (fun _ => (z k).2.1) k d g := by
+    intro k
+    exact joint_sector_investment_eq_req J.S k
+      (rootPrices p) (midPrices p) J.pLeaf
+      (hsector k).1 (hsector k).2.1
+      (fun g => hprice_root g) (fun d g => hprice_mid d g)
+  exact ⟨hx_lt, hprice_root, hprice_mid, hdich0, hdich1,
+    hexhaust, hunboxed, hroot_exact, hmid_exact,
+    hstrip0_exact_of_pos, hstrip1_exact_of_pos,
+    hrealloc_lt, hrealloc_val, hrealloc_plan,
+    hrealloc_unboxed, hrealloc_excess_zero,
+    hrealloc_agg_mid, hrealloc_agg_leaf, hinvestment_req⟩
+
+
+/-- R6 headline, PROVED as stated under `jointBoxLarge` and
+PARTIAL as a full joint equilibrium. Composing
+`joint_excess_demand_equilibrium_exists` and
+`joint_upgrade_of_boxLarge` by name: there are simplex
+prices, capped feasible sector tuples maximising sector
+profit at extracted root and intermediate prices and
+supplied leaf prices with nonnegative profit and investment
+equal to required minima, and boxed household bundles with
+strictly positive wealth, strictly nonbinding box, budget
+exhaustion and unboxed optimality, such that root and
+intermediate goods prices are positive, strip prices obey
+the dichotomy, root and intermediate goods and positive
+price strips clear exactly, and the reallocated allocation
+is strictly inside the box, has the same plan and value,
+exhausts budgets, is unboxed optimal, and clears every
+extended commodity exactly with exact aggregate plan
+consumption. Leaf prices are supplied, the sector cap may
+bind, cap affordability and `jointBoxLarge` are strong
+named hypotheses, and sector profit receiver is NOWHERE. -/
+theorem joint_boxLarge_equilibrium_exists
+    (J : JointEconomy I K D L G) (hM : jointBoxLarge J) :
+    ∃ (p : Commodity G D K -> ℝ)
+      (z : K -> TreeTuple D L G)
+      (x : I -> Commodity G D K -> ℝ),
+      p ∈ GEOverlap.priceSimplex (Commodity G D K) ∧
+      (∀ k, z k ∈ treeTupleSet J.S k ∧
+        (∀ z' : TreeTuple D L G,
+          z' ∈ treeTupleSet J.S k ->
+          sectorProfit (rootPrices p) (midPrices p) J.pLeaf z'
+            ≤ sectorProfit (rootPrices p) (midPrices p)
+                J.pLeaf (z k)) ∧
+        0 ≤ sectorProfit (rootPrices p) (midPrices p)
+            J.pLeaf (z k)) ∧
+      (∀ i, 0 < jointWealth J p z i ∧
+        x i ∈ budgetWithDividends J.M p
+            (jointWealth J p z i) ∧
+        ∀ x' : Commodity G D K -> ℝ,
+          x' ∈ budgetWithDividends J.M p
+              (jointWealth J p z i) ->
+          J.E.U i (planWithDividends J.E i
+              (sectorOutMid z) (sectorOutLeaf z) x')
+            ≤ J.E.U i (planWithDividends J.E i
+                (sectorOutMid z) (sectorOutLeaf z) (x i))) ∧
+      (∀ s, jointExcess J x z s ≤ 0) ∧
+      (∀ i s, x i s < J.M) ∧
+      (∀ g, 0 < p (Sum.inl g)) ∧
+      (∀ d g, 0 < p (Sum.inr (Sum.inl (d, g)))) ∧
+      (∀ k, 0 < p (Sum.inr (Sum.inr (Sum.inl k)))
+        ∨ ∀ d g, sectorOutMid z k d g = 0) ∧
+      (∀ d k, 0 < p (Sum.inr (Sum.inr (Sum.inr (d, k))))
+        ∨ ∀ e g, sectorOutLeaf z k d e g = 0) ∧
+      (∀ i, MaximumTheorem.val p (x i)
+        = jointWealth J p z i) ∧
+      (∀ i (x' : Commodity G D K -> ℝ),
+        (∀ s, 0 ≤ x' s) ->
+        MaximumTheorem.val p x' ≤ jointWealth J p z i ->
+        J.E.U i (planWithDividends J.E i
+            (sectorOutMid z) (sectorOutLeaf z) x')
+          ≤ J.E.U i (planWithDividends J.E i
+              (sectorOutMid z) (sectorOutLeaf z) (x i))) ∧
+      (∀ g, (∑ i, x i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+        = ∑ i, J.E.omegaRoot i g) ∧
+      (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g
+        = ∑ i, J.E.omegaMid i d g) ∧
+      (∀ i s, jointReallocate J p x i s < J.M) ∧
+      (∀ i, MaximumTheorem.val p (jointReallocate J p x i)
+        = jointWealth J p z i) ∧
+      (∀ i, planWithDividends J.E i
+          (sectorOutMid z) (sectorOutLeaf z)
+          (jointReallocate J p x i)
+        = planWithDividends J.E i
+            (sectorOutMid z) (sectorOutLeaf z) (x i)) ∧
+      (∀ s, jointExcess J (jointReallocate J p x) z s = 0) ∧
+      (∀ d g, (∑ i, planWithDividends J.E i
+            (sectorOutMid z) (sectorOutLeaf z)
+            (jointReallocate J p x i)
+            (Sum.inr (Sum.inl d)) g)
+        = ((∑ i, J.E.omegaMid i d g)
+            - ∑ k, (z k).2.2.2.1 d g)
+          + ∑ k, sectorOutMid z k d g) ∧
+      (∀ d e g, (∑ i, planWithDividends J.E i
+            (sectorOutMid z) (sectorOutLeaf z)
+            (jointReallocate J p x i)
+            (Sum.inr (Sum.inr (d, e))) g)
+        = (∑ i, J.E.endowLeaf i d e g)
+          + ∑ k, sectorOutLeaf z k d e g) ∧
+      (∀ k, (∀ g, (z k).2.2.1 g
+          = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+              (fun _ => (z k).1) k g)
+        ∧ ∀ d g, (z k).2.2.2.1 d g
+            = reqMid J.S.Δ (fun _ => (z k).1)
+                (fun _ => (z k).2.1) k d g) := by
+  obtain ⟨p, z, x, hp, hsector, hhouse, hexcess, _hwal,
+    _hroot, _hmid, _hstrip0, _hstrip1, _haggMid,
+    _haggLeaf⟩ :=
+    joint_excess_demand_equilibrium_exists J
+  obtain ⟨hx_lt, hprice_root, hprice_mid, hdich0, hdich1,
+    hexhaust, hunboxed, hroot_exact, hmid_exact,
+    _hstrip0_pos, _hstrip1_pos, hrealloc_lt, hrealloc_val,
+    hrealloc_plan, _hrealloc_unboxed, hrealloc_excess,
+    hrealloc_agg_mid, hrealloc_agg_leaf,
+    hinvestment_req⟩ :=
+    joint_upgrade_of_boxLarge J hM hp hsector hhouse hexcess
+  exact ⟨p, z, x, hp, hsector, hhouse, hexcess, hx_lt,
+    hprice_root, hprice_mid, hdich0, hdich1, hexhaust,
+    hunboxed, hroot_exact, hmid_exact, hrealloc_lt,
+    hrealloc_val, hrealloc_plan, hrealloc_excess,
+    hrealloc_agg_mid, hrealloc_agg_leaf, hinvestment_req⟩
+
+/-- The witness economy satisfies `jointBoxLarge`: box bound
+`10` exceeds total root endowment `2`, total intermediate
+endowment `2` at every node, and strip supply one. -/
+theorem jointWitness_boxLarge :
+    jointBoxLarge jointWitnessEconomy := by
+  refine ⟨fun g => ?_, fun d g => ?_, by norm_num
+    [jointWitnessEconomy]⟩
+  · norm_num [jointWitnessEconomy, witnessEconomy,
+      Fin.sum_univ_two]
+  · norm_num [jointWitnessEconomy, witnessEconomy,
+      Fin.sum_univ_two]
+
+/-- R6 witness, applying `joint_boxLarge_equilibrium_exists`
+by name to `jointWitnessEconomy` with
+`jointWitness_boxLarge` and retaining the conclusions with
+witness numbers: simplex prices with positive root and
+intermediate goods prices, strip price dichotomy with no
+unconditional strip price positivity claimed, sector
+feasibility and profit maximality at unit supplied leaf
+prices with investment equal to required minima, strictly
+positive wealth, strictly nonbinding box bound `10`, budget
+exhaustion, unboxed optimality, exact root and intermediate
+goods clearing against aggregate endowment `2`, and exact
+clearing of every extended commodity after reallocation of
+zero price strips to initial holdings one half. -/
+theorem joint_witness_boxLarge :
+    ∃ (p : Commodity Unit Bool Unit -> ℝ)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (x : Fin 2 -> Commodity Unit Bool Unit -> ℝ),
+      p ∈ GEOverlap.priceSimplex (Commodity Unit Bool Unit) ∧
+      (∀ g, 0 < p (Sum.inl g)) ∧
+      (∀ d g, 0 < p (Sum.inr (Sum.inl (d, g)))) ∧
+      (∀ k, 0 < p (Sum.inr (Sum.inr (Sum.inl k)))
+        ∨ ∀ d g, sectorOutMid z k d g = 0) ∧
+      (∀ d k, 0 < p (Sum.inr (Sum.inr (Sum.inr (d, k))))
+        ∨ ∀ e g, sectorOutLeaf z k d e g = 0) ∧
+      (∀ k, z k ∈ treeTupleSet jointWitnessTech k ∧
+        (∀ z' : TreeTuple Bool Bool Unit,
+          z' ∈ treeTupleSet jointWitnessTech k ->
+          sectorProfit (rootPrices p) (midPrices p)
+              (fun _ _ _ => 1) z'
+            ≤ sectorProfit (rootPrices p) (midPrices p)
+                (fun _ _ _ => 1) (z k)) ∧
+        (∀ g, (z k).2.2.1 g
+          = reqRoot jointWitnessTech.Δ
+              (fun _ => jointWitnessTech.stockRoot k)
+              (fun _ => (z k).1) k g)) ∧
+      (∀ i, 0 < jointWealth jointWitnessEconomy p z i ∧
+        (∀ s, x i s < 10) ∧
+        MaximumTheorem.val p (x i)
+          = jointWealth jointWitnessEconomy p z i ∧
+        ∀ x' : Commodity Unit Bool Unit -> ℝ,
+          (∀ s, 0 ≤ x' s) ->
+          MaximumTheorem.val p x'
+            ≤ jointWealth jointWitnessEconomy p z i ->
+          witnessEconomy.U i (planWithDividends
+              witnessEconomy i (sectorOutMid z)
+              (sectorOutLeaf z) x')
+            ≤ witnessEconomy.U i (planWithDividends
+                witnessEconomy i (sectorOutMid z)
+                (sectorOutLeaf z) (x i))) ∧
+      (∀ g, (∑ i, x i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+        = 2) ∧
+      (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g = 2) ∧
+      (∀ s, jointExcess jointWitnessEconomy
+          (jointReallocate jointWitnessEconomy p x) z s
+        = 0) ∧
+      jointWitnessEconomy.M = 10 ∧
+      (∀ k g, jointWitnessTech.cap k g = 1) ∧
+      (∀ i k, witnessEconomy.theta i k = 1 / 2) ∧
+      (∀ i g, witnessEconomy.omegaRoot i g = 1) := by
+  obtain ⟨p, z, x, hp, hsector, hhouse, _hexcess, hx_lt,
+    hprice_root, hprice_mid, hdich0, hdich1, hexhaust,
+    hunboxed, hroot_exact, hmid_exact, _hrealloc_lt,
+    _hrealloc_val, _hrealloc_plan, hrealloc_excess,
+    _hrealloc_agg_mid, _hrealloc_agg_leaf,
+    hinvestment_req⟩ :=
+    joint_boxLarge_equilibrium_exists jointWitnessEconomy
+      jointWitness_boxLarge
+  refine ⟨p, z, x, hp, hprice_root, hprice_mid, hdich0,
+    hdich1, fun k => ⟨(hsector k).1, (hsector k).2.1,
+      (hinvestment_req k).1⟩,
+    fun i => ⟨(hhouse i).1, fun s => hx_lt i s,
+      hexhaust i, hunboxed i⟩,
+    ?_, ?_, hrealloc_excess, rfl, fun k g => rfl,
+    fun i k => rfl, fun i g => rfl⟩
+  · intro g
+    have h := hroot_exact g
+    simpa [jointWitnessEconomy, witnessEconomy,
+      Fin.sum_univ_two] using h
+  · intro d g
+    have h := hmid_exact d g
+    simpa [jointWitnessEconomy, witnessEconomy,
+      Fin.sum_univ_two] using h
+
+/-- NEGATIVE, exactly one named hypothesis dropped:
+`jointBoxLarge`, in its strip part `1 < J.M`. With box bound
+`1 / 4` and two households, every boxed allocation has
+aggregate root strip holding at most `1 / 2`, so exact
+strip clearing against supply one is impossible regardless
+of prices, optimality or sector choice. The box bound and
+strip supply one are retained; only the box largeness
+hypothesis fails, since `1 < 1 / 4` is false. Scope: this
+shows the strip part of `jointBoxLarge` is load-bearing
+for exact strip clearing inside the box, not that no
+equilibrium notion with a smaller box could be defined. -/
+theorem joint_boxLarge_NEGATIVE :
+    ¬ (1 : ℝ) < 1 / 4 ∧
+    ∀ x : Fin 2 -> Commodity Unit Bool Unit -> ℝ,
+      (∀ i s, x i s ≤ 1 / 4) ->
+      (∑ i, x i (Sum.inr (Sum.inr (Sum.inl ()))))
+          ≤ 1 / 2 ∧
+        ¬ (∑ i, x i (Sum.inr (Sum.inr (Sum.inl ())))) = 1 := by
+  refine ⟨by norm_num, fun x hx => ⟨?_, ?_⟩⟩
+  · rw [Fin.sum_univ_two]
+    have h0 := hx 0 (Sum.inr (Sum.inr (Sum.inl ())))
+    have h1 := hx 1 (Sum.inr (Sum.inr (Sum.inl ())))
+    linarith
+  · intro h
+    rw [Fin.sum_univ_two] at h
+    have h0 := hx 0 (Sum.inr (Sum.inr (Sum.inl ())))
+    have h1 := hx 1 (Sum.inr (Sum.inr (Sum.inl ())))
+    linarith
+
+/-! R6 closing limits. Proved in this round under
+`jointBoxLarge`: strictly nonbinding box at the equilibrium
+allocation, positive root and intermediate goods prices,
+strip price dichotomy with zero price only at identically
+zero sector output, budget exhaustion, unboxed household
+optimality by segment and concavity, exact root and
+intermediate goods clearing, exact clearing at positive
+price strips, exact clearing of every extended commodity
+after labelled reallocation of zero price strips to initial
+holdings with plan and value unchanged, exact aggregate
+plan consumption, sector investment equal to required
+minima at the given profit maximiser, the witness applying
+the headline by name, and the box largeness NEGATIVE with
+exactly that hypothesis dropped. PARTIAL as a full joint
+equilibrium and OPEN: endogenous leaf prices, uncapped
+sector choice where the cap may bind, deriving cap
+affordability or `jointBoxLarge` from primitives, positive
+strip prices without a positive output hypothesis, exact
+strip clearing for the original allocation at zero strip
+prices, resale and rebalancing with intermediate node
+budgets and Euler equations, and receivers for sector
+profit, output buyers and investment suppliers. No quantity
+is paid twice in this round: investment is charged once in
+wealth, output is paid in kind once through the strips,
+reallocated zero price strips change neither plan nor
+value, and sector profit is accounting only with receiver
+NOWHERE. -/
+
+/-! ### R7: cap large nonbinding, uncapped sector choice
+
+Status: PROVED as stated under the named cap hypothesis
+`sectorCapLarge`, PARTIAL as a full joint equilibrium. This
+round removes the sector investment cap where the cap is
+large relative to the value of the output bound at the
+prices in question. It does not derive endogenous leaf
+prices: leaf goods are not in the extended commodity space,
+leaf consumption in the plan is leaf endowment plus strip
+holdings times sector leaf output with no leaf consumption
+choice and no leaf budget charge, so there is no household
+leaf demand from which a leaf price could be derived in
+this model. Leaf prices remain supplied nonnegative
+primitives entering `sectorProfit` only. Deriving them
+needs a leaf goods market, which is a different model and
+remains OPEN.
+
+The argument has three steps, each composing an existing
+result by name. First, `treeFeasible_mix` is convexity of
+the uncapped feasible set, obtained from
+`treeTupleSet_convex` by name at an enlarged cap that
+contains both tuples; the cap is the only difference
+between the two sets. Second,
+`sectorProfit_add_investment_le` bounds profit plus both
+investment cost terms by `sectorOutputValueBound`, the
+value of the primitive output bound at intermediate and
+leaf prices, using `Φ_bound` coordinate by coordinate.
+Hence a profit nonnegative tuple at positive root and
+intermediate prices invests strictly below any cap whose
+value at those prices exceeds the output bound value:
+investment at or above such a cap would cost more than
+the whole output value bound and force profit negative.
+Third, `sector_uncapped_of_capSlack` is the segment
+argument: a capped profit maximiser strictly below the
+cap at both legs also maximises over every uncapped
+feasible tuple, because a small convex combination toward
+any uncapped tuple stays capped feasible by strict slack,
+its profit is the same combination by `sectorProfit_mix`
+by name, and capped maximality then bounds the target.
+`sector_capLarge_best_response` composes
+`sector_best_response` by name with the second and third
+steps: under `sectorCapLarge` there is a capped feasible
+tuple with nonnegative profit and required minimum
+investment which is strictly below the cap at both legs
+and maximises profit over all uncapped feasible tuples.
+The cap is nonbinding there in the exact sense that
+removing it does not change the maximiser or the maximum.
+
+Joint form. `joint_sector_uncapped_of_capSlack` applies
+the segment step sector by sector at the extracted root
+and intermediate prices and the supplied leaf prices.
+`joint_boxLarge_capSlack_uncapped` composes
+`joint_boxLarge_equilibrium_exists` by name and retains
+simplex prices, capped sector maximality, positive root
+and intermediate goods prices and exact root and
+intermediate goods clearing, together with the conditional
+conclusion that if the equilibrium sector investment is
+strictly below the cap at both legs then every sector
+tuple maximises profit over all uncapped feasible tuples
+at those prices. Slack at the joint equilibrium is not
+derived: cap affordability bounds the holdings weighted
+cap below goods endowments, so a cap large in the
+`sectorCapLarge` sense at equilibrium prices is not
+available from the joint primitives, and whether the cap
+binds at the joint equilibrium remains OPEN. The sector
+theorem is where cap largeness is proved to make the cap
+nonbinding; the joint theorem is exactly the conditional
+upgrade and no more.
+
+Leak table, R7. No new quantity is introduced.
+* Sector output value inside `sectorProfit` and inside
+  `sectorOutputValueBound`: accounting bound only, output
+  buyer NOWHERE. The bound value is not paid to anyone.
+* Sector investment cost inside `sectorProfit`:
+  accounting only, investment supplier NOWHERE, and in
+  the joint form investment is still PAID once by initial
+  owners through the wealth deduction, not again here.
+* Sector profit: receiver NOWHERE. Leaf price value,
+  stock slack value, initial stock payment and terminal
+  stock value: NOWHERE. Removing the cap in the
+  conclusion creates no payment: the maximiser and the
+  maximum are unchanged, so every quantity CANCELS
+  between the capped and uncapped statements. -/
+
+/-- Convexity of the uncapped feasible set, composing
+`treeTupleSet_convex` by name at an enlarged cap containing
+both tuples. The enlarged cap is a proof device only; no
+cap hypothesis is imposed on the conclusion. -/
+theorem treeFeasible_mix (S : SectorTech K D L G) (k : K)
+    {z w : TreeTuple D L G} (hz : treeFeasible S k z)
+    (hw : treeFeasible S k w) {a b : ℝ} (ha : 0 ≤ a)
+    (hb : 0 ≤ b) (hab : a + b = 1) :
+    treeFeasible S k (a • z + b • w) := by
+  have hzR : ∀ g, 0 ≤ z.2.2.1 g := hz.2.2.1
+  have hwR : ∀ g, 0 ≤ w.2.2.1 g := hw.2.2.1
+  have hzM : ∀ d g, 0 ≤ z.2.2.2.1 d g := hz.2.2.2.1
+  have hwM : ∀ d g, 0 ≤ w.2.2.2.1 d g := hw.2.2.2.1
+  set C : G -> ℝ := fun g => z.2.2.1 g + w.2.2.1 g
+    + ∑ d, (z.2.2.2.1 d g + w.2.2.2.1 d g) with hC
+  have hCnn : ∀ g, 0 ≤ C g := by
+    intro g
+    refine add_nonneg (add_nonneg (hzR g) (hwR g)) ?_
+    exact Finset.sum_nonneg fun d _ =>
+      add_nonneg (hzM d g) (hwM d g)
+  let S' : SectorTech K D L G :=
+    { S with
+      cap := fun _ g => C g
+      cap_nonneg := fun _ g => hCnn g }
+  have hsum_nn : ∀ g,
+      0 ≤ ∑ d, (z.2.2.2.1 d g + w.2.2.2.1 d g) :=
+    fun g => Finset.sum_nonneg fun d _ =>
+      add_nonneg (hzM d g) (hwM d g)
+  have hz_mem : z ∈ treeTupleSet S' k := by
+    rw [mem_treeTupleSet]
+    refine ⟨hz, fun g => ?_, fun d g => ?_⟩
+    · show z.2.2.1 g ≤ C g
+      have h := hsum_nn g
+      have h2 := hwR g
+      simp only [hC]
+      linarith
+    · show z.2.2.2.1 d g ≤ C g
+      have hsingle : z.2.2.2.1 d g + w.2.2.2.1 d g
+          ≤ ∑ d', (z.2.2.2.1 d' g + w.2.2.2.1 d' g) :=
+        Finset.single_le_sum
+          (fun d' _ => add_nonneg (hzM d' g) (hwM d' g))
+          (Finset.mem_univ d)
+      have h2 := hwM d g
+      have h3 := add_nonneg (hzR g) (hwR g)
+      simp only [hC]
+      linarith
+  have hw_mem : w ∈ treeTupleSet S' k := by
+    rw [mem_treeTupleSet]
+    refine ⟨hw, fun g => ?_, fun d g => ?_⟩
+    · show w.2.2.1 g ≤ C g
+      have h := hsum_nn g
+      have h2 := hzR g
+      simp only [hC]
+      linarith
+    · show w.2.2.2.1 d g ≤ C g
+      have hsingle : z.2.2.2.1 d g + w.2.2.2.1 d g
+          ≤ ∑ d', (z.2.2.2.1 d' g + w.2.2.2.1 d' g) :=
+        Finset.single_le_sum
+          (fun d' _ => add_nonneg (hzM d' g) (hwM d' g))
+          (Finset.mem_univ d)
+      have h2 := hzM d g
+      have h3 := add_nonneg (hzR g) (hwR g)
+      simp only [hC]
+      linarith
+  have hmix := treeTupleSet_convex S' k hz_mem hw_mem ha hb hab
+  exact (mem_treeTupleSet.mp hmix).1
+
+/-- Value of the primitive output bound at intermediate and
+leaf prices. Accounting bound only: output buyer NOWHERE,
+and this value is paid to no one. -/
+def sectorOutputValueBound (S : SectorTech K D L G) (k : K)
+    (pMid : D -> G -> ℝ) (pLeaf : D -> L -> G -> ℝ) : ℝ :=
+  (∑ d, ∑ g, pMid d g * S.bound k g)
+    + ∑ d, ∑ e, ∑ g, pLeaf d e g * S.bound k g
+
+/-- Cap large at given prices: the cap value at root prices
+and at every intermediate price exceeds the whole output
+bound value. Strong named hypothesis on the cap relative
+to prices and the output bound; not derived from sector
+primitives, and in the joint economy it is not asserted at
+equilibrium prices. -/
+def sectorCapLarge (S : SectorTech K D L G) (k : K)
+    (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (pLeaf : D -> L -> G -> ℝ) : Prop :=
+  (∀ g, sectorOutputValueBound S k pMid pLeaf
+      < pRoot g * S.cap k g)
+    ∧ ∀ d g, sectorOutputValueBound S k pMid pLeaf
+      < pMid d g * S.cap k g
+
+/-- Profit plus both investment cost terms is at most the
+output bound value, for every uncapped feasible tuple at
+nonnegative intermediate and leaf prices. Root prices are
+unrestricted here because the root investment term is
+carried on the left. -/
+theorem sectorProfit_add_investment_le (S : SectorTech K D L G)
+    (k : K) {z : TreeTuple D L G} (hz : treeFeasible S k z)
+    (pRoot : G -> ℝ) {pMid : D -> G -> ℝ}
+    {pLeaf : D -> L -> G -> ℝ}
+    (hpMid : ∀ d g, 0 ≤ pMid d g)
+    (hpLeaf : ∀ d e g, 0 ≤ pLeaf d e g) :
+    sectorProfit pRoot pMid pLeaf z
+        + (∑ g, pRoot g * z.2.2.1 g)
+        + (∑ d, ∑ g, pMid d g * z.2.2.2.1 d g)
+      ≤ sectorOutputValueBound S k pMid pLeaf := by
+  have hmid : (∑ d, ∑ g, pMid d g * z.2.2.2.2.1 d g)
+      ≤ ∑ d, ∑ g, pMid d g * S.bound k g :=
+    Finset.sum_le_sum fun d _ => Finset.sum_le_sum fun g _ =>
+      mul_le_mul_of_nonneg_left
+        (S.Φ_bound k (z.1 d) 0 _ (hz.2.2.2.2.1 d) g)
+        (hpMid d g)
+  have hleaf : (∑ d, ∑ e, ∑ g, pLeaf d e g * z.2.2.2.2.2 d e g)
+      ≤ ∑ d, ∑ e, ∑ g, pLeaf d e g * S.bound k g :=
+    Finset.sum_le_sum fun d _ => Finset.sum_le_sum fun e _ =>
+      Finset.sum_le_sum fun g _ =>
+        mul_le_mul_of_nonneg_left
+          (S.Φ_bound k (z.2.1 d e) 0 _
+            (hz.2.2.2.2.2.1 d e) g)
+          (hpLeaf d e g)
+  unfold sectorProfit sectorOutputValueBound
+  linarith
+
+/-- Profit is at most the output bound value less one root
+investment coordinate cost, at nonnegative prices. -/
+theorem sectorProfit_le_bound_sub_root (S : SectorTech K D L G)
+    (k : K) {z : TreeTuple D L G} (hz : treeFeasible S k z)
+    {pRoot : G -> ℝ} {pMid : D -> G -> ℝ}
+    {pLeaf : D -> L -> G -> ℝ}
+    (hpRoot : ∀ g, 0 ≤ pRoot g) (hpMid : ∀ d g, 0 ≤ pMid d g)
+    (hpLeaf : ∀ d e g, 0 ≤ pLeaf d e g) (g : G) :
+    sectorProfit pRoot pMid pLeaf z
+      ≤ sectorOutputValueBound S k pMid pLeaf
+        - pRoot g * z.2.2.1 g := by
+  have hmain := sectorProfit_add_investment_le S k hz pRoot
+    hpMid hpLeaf
+  have hsingle : pRoot g * z.2.2.1 g
+      ≤ ∑ g', pRoot g' * z.2.2.1 g' :=
+    Finset.single_le_sum
+      (fun g' _ => mul_nonneg (hpRoot g') (hz.2.2.1 g'))
+      (Finset.mem_univ g)
+  have hmid_nn : 0 ≤ ∑ d, ∑ g', pMid d g' * z.2.2.2.1 d g' :=
+    Finset.sum_nonneg fun d _ => Finset.sum_nonneg fun g' _ =>
+      mul_nonneg (hpMid d g') (hz.2.2.2.1 d g')
+  linarith
+
+/-- Profit is at most the output bound value less one
+intermediate investment coordinate cost, at nonnegative
+prices. -/
+theorem sectorProfit_le_bound_sub_mid (S : SectorTech K D L G)
+    (k : K) {z : TreeTuple D L G} (hz : treeFeasible S k z)
+    {pRoot : G -> ℝ} {pMid : D -> G -> ℝ}
+    {pLeaf : D -> L -> G -> ℝ}
+    (hpRoot : ∀ g, 0 ≤ pRoot g) (hpMid : ∀ d g, 0 ≤ pMid d g)
+    (hpLeaf : ∀ d e g, 0 ≤ pLeaf d e g) (d : D) (g : G) :
+    sectorProfit pRoot pMid pLeaf z
+      ≤ sectorOutputValueBound S k pMid pLeaf
+        - pMid d g * z.2.2.2.1 d g := by
+  have hmain := sectorProfit_add_investment_le S k hz pRoot
+    hpMid hpLeaf
+  have hsingle_g : pMid d g * z.2.2.2.1 d g
+      ≤ ∑ g', pMid d g' * z.2.2.2.1 d g' :=
+    Finset.single_le_sum
+      (fun g' _ => mul_nonneg (hpMid d g') (hz.2.2.2.1 d g'))
+      (Finset.mem_univ g)
+  have hsingle_d : (∑ g', pMid d g' * z.2.2.2.1 d g')
+      ≤ ∑ d', ∑ g', pMid d' g' * z.2.2.2.1 d' g' :=
+    Finset.single_le_sum
+      (fun d' _ => Finset.sum_nonneg fun g' _ =>
+        mul_nonneg (hpMid d' g') (hz.2.2.2.1 d' g'))
+      (Finset.mem_univ d)
+  have hroot_nn : 0 ≤ ∑ g', pRoot g' * z.2.2.1 g' :=
+    Finset.sum_nonneg fun g' _ =>
+      mul_nonneg (hpRoot g') (hz.2.2.1 g')
+  linarith
+
+/-- Segment step: a capped profit maximiser strictly below
+the cap at both investment legs maximises profit over
+every uncapped feasible tuple. No price sign hypothesis is
+needed; strict slack and convexity of the uncapped feasible
+set, composing `treeFeasible_mix` and `sectorProfit_mix`
+by name, are the whole argument. -/
+theorem sector_uncapped_of_capSlack (S : SectorTech K D L G)
+    (k : K) (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (pLeaf : D -> L -> G -> ℝ) {z : TreeTuple D L G}
+    (hz : z ∈ treeTupleSet S k)
+    (hmax : ∀ z' : TreeTuple D L G, z' ∈ treeTupleSet S k ->
+      sectorProfit pRoot pMid pLeaf z'
+        ≤ sectorProfit pRoot pMid pLeaf z)
+    (hslackR : ∀ g, z.2.2.1 g < S.cap k g)
+    (hslackM : ∀ d g, z.2.2.2.1 d g < S.cap k g)
+    {w : TreeTuple D L G} (hw : treeFeasible S k w) :
+    sectorProfit pRoot pMid pLeaf w
+      ≤ sectorProfit pRoot pMid pLeaf z := by
+  by_contra hlt
+  push Not at hlt
+  have hz_feas : treeFeasible S k z :=
+    (mem_treeTupleSet.mp hz).1
+  set ratioR : G -> ℝ := fun g =>
+    w.2.2.1 g / (S.cap k g - z.2.2.1 g) with hratioR
+  set ratioM : D -> G -> ℝ := fun d g =>
+    w.2.2.2.1 d g / (S.cap k g - z.2.2.2.1 d g) with hratioM
+  set Dden : ℝ := 1 + (∑ g, ratioR g)
+    + ∑ d, ∑ g, ratioM d g with hDden
+  have hratioR_nn : ∀ g, 0 ≤ ratioR g :=
+    fun g => div_nonneg (hw.2.2.1 g)
+      (sub_pos.mpr (hslackR g)).le
+  have hratioM_nn : ∀ d g, 0 ≤ ratioM d g :=
+    fun d g => div_nonneg (hw.2.2.2.1 d g)
+      (sub_pos.mpr (hslackM d g)).le
+  have hsumR_nn : 0 ≤ ∑ g, ratioR g :=
+    Finset.sum_nonneg fun g _ => hratioR_nn g
+  have hsumM_nn : 0 ≤ ∑ d, ∑ g, ratioM d g :=
+    Finset.sum_nonneg fun d _ =>
+      Finset.sum_nonneg fun g _ => hratioM_nn d g
+  have hDden_pos : 0 < Dden := by
+    simp only [hDden]
+    linarith
+  have hDden_ge_one : 1 ≤ Dden := by
+    simp only [hDden]
+    linarith
+  set t : ℝ := 1 / Dden with ht
+  have ht_pos : 0 < t := by
+    rw [ht]
+    exact one_div_pos.mpr hDden_pos
+  have ht_le_one : t ≤ 1 := by
+    rw [ht]
+    exact div_le_one_of_le₀ hDden_ge_one hDden_pos.le
+  have ht_ratioR : ∀ g, t * ratioR g ≤ 1 := by
+    intro g
+    have hle : ratioR g ≤ Dden := by
+      have hsingle : ratioR g ≤ ∑ g', ratioR g' :=
+        Finset.single_le_sum (fun g' _ => hratioR_nn g')
+          (Finset.mem_univ g)
+      simp only [hDden]
+      linarith
+    have heq : t * ratioR g = ratioR g / Dden := by
+      rw [ht]
+      ring
+    rw [heq]
+    exact div_le_one_of_le₀ hle hDden_pos.le
+  have ht_ratioM : ∀ d g, t * ratioM d g ≤ 1 := by
+    intro d g
+    have hle : ratioM d g ≤ Dden := by
+      have hsingle_g : ratioM d g ≤ ∑ g', ratioM d g' :=
+        Finset.single_le_sum (fun g' _ => hratioM_nn d g')
+          (Finset.mem_univ g)
+      have hsingle_d : (∑ g', ratioM d g')
+          ≤ ∑ d', ∑ g', ratioM d' g' :=
+        Finset.single_le_sum
+          (fun d' _ => Finset.sum_nonneg fun g' _ =>
+            hratioM_nn d' g')
+          (Finset.mem_univ d)
+      simp only [hDden]
+      linarith
+    have heq : t * ratioM d g = ratioM d g / Dden := by
+      rw [ht]
+      ring
+    rw [heq]
+    exact div_le_one_of_le₀ hle hDden_pos.le
+  have hcapR_mix : ∀ g,
+      ((1 - t) • z + t • w).2.2.1 g ≤ S.cap k g := by
+    intro g
+    have hcoord : ((1 - t) • z + t • w).2.2.1 g
+        = (1 - t) * z.2.2.1 g + t * w.2.2.1 g := by
+      simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+        Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+    rw [hcoord]
+    have hslack_pos : 0 < S.cap k g - z.2.2.1 g :=
+      sub_pos.mpr (hslackR g)
+    have htw : t * w.2.2.1 g
+        = (t * ratioR g) * (S.cap k g - z.2.2.1 g) := by
+      have hslack_ne : S.cap k g - z.2.2.1 g ≠ 0 :=
+        ne_of_gt hslack_pos
+      simp only [hratioR]
+      field_simp
+    have htw_le : t * w.2.2.1 g
+        ≤ S.cap k g - z.2.2.1 g := by
+      rw [htw]
+      exact mul_le_of_le_one_left hslack_pos.le
+        (ht_ratioR g)
+    have hz_le : (1 - t) * z.2.2.1 g ≤ z.2.2.1 g :=
+      mul_le_of_le_one_left (hz_feas.2.2.1 g)
+        (by linarith : 1 - t ≤ 1)
+    linarith
+  have hcapM_mix : ∀ d g,
+      ((1 - t) • z + t • w).2.2.2.1 d g ≤ S.cap k g := by
+    intro d g
+    have hcoord : ((1 - t) • z + t • w).2.2.2.1 d g
+        = (1 - t) * z.2.2.2.1 d g + t * w.2.2.2.1 d g := by
+      simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+        Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+    rw [hcoord]
+    have hslack_pos : 0 < S.cap k g - z.2.2.2.1 d g :=
+      sub_pos.mpr (hslackM d g)
+    have htw : t * w.2.2.2.1 d g
+        = (t * ratioM d g) * (S.cap k g - z.2.2.2.1 d g) := by
+      have hslack_ne : S.cap k g - z.2.2.2.1 d g ≠ 0 :=
+        ne_of_gt hslack_pos
+      simp only [hratioM]
+      field_simp
+    have htw_le : t * w.2.2.2.1 d g
+        ≤ S.cap k g - z.2.2.2.1 d g := by
+      rw [htw]
+      exact mul_le_of_le_one_left hslack_pos.le
+        (ht_ratioM d g)
+    have hz_le : (1 - t) * z.2.2.2.1 d g ≤ z.2.2.2.1 d g :=
+      mul_le_of_le_one_left (hz_feas.2.2.2.1 d g)
+        (by linarith : 1 - t ≤ 1)
+    linarith
+  have hmix_mem : (1 - t) • z + t • w ∈ treeTupleSet S k := by
+    rw [mem_treeTupleSet]
+    refine ⟨treeFeasible_mix S k hz_feas hw
+      (by linarith : 0 ≤ 1 - t) ht_pos.le (by ring),
+      hcapR_mix, hcapM_mix⟩
+  have hmix_le := hmax _ hmix_mem
+  rw [sectorProfit_mix] at hmix_le
+  have hgain : 0 < t * (sectorProfit pRoot pMid pLeaf w
+      - sectorProfit pRoot pMid pLeaf z) :=
+    mul_pos ht_pos (sub_pos.mpr hlt)
+  linarith
+
+/-- **Cap large sector best response, cap nonbinding.**
+PROVED as stated under `sectorCapLarge`, PARTIAL as sector
+choice in the joint economy. Composing
+`sector_best_response` by name: the capped maximiser has
+nonnegative profit, invests exactly the required minima,
+is strictly below the cap at both legs, and maximises
+profit over every uncapped feasible tuple, so removing
+the cap changes neither the maximiser nor the maximum.
+Prices are supplied, leaf prices included; output buyer,
+investment supplier and profit receiver are NOWHERE. -/
+theorem sector_capLarge_best_response (S : SectorTech K D L G)
+    (k : K) (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (pLeaf : D -> L -> G -> ℝ)
+    (hpRoot : ∀ g, 0 < pRoot g) (hpMid : ∀ d g, 0 < pMid d g)
+    (hpLeaf : ∀ d e g, 0 ≤ pLeaf d e g)
+    (hcap : sectorCapLarge S k pRoot pMid pLeaf) :
+    ∃ z : TreeTuple D L G, z ∈ treeTupleSet S k ∧
+      (∀ w : TreeTuple D L G, treeFeasible S k w ->
+        sectorProfit pRoot pMid pLeaf w
+          ≤ sectorProfit pRoot pMid pLeaf z) ∧
+      0 ≤ sectorProfit pRoot pMid pLeaf z ∧
+      (∀ g, z.2.2.1 g < S.cap k g) ∧
+      (∀ d g, z.2.2.2.1 d g < S.cap k g) ∧
+      (∀ g, z.2.2.1 g
+        = reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1)
+            k g) ∧
+      ∀ d g, z.2.2.2.1 d g
+        = reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g := by
+  obtain ⟨z, hz, hmax, hprofit, hreqR, hreqM⟩ :=
+    sector_best_response S k pRoot pMid pLeaf hpRoot hpMid
+      hpLeaf
+  have hz_feas : treeFeasible S k z :=
+    (mem_treeTupleSet.mp hz).1
+  have hslackR : ∀ g, z.2.2.1 g < S.cap k g := by
+    intro g
+    have hle := sectorProfit_le_bound_sub_root S k hz_feas
+      (fun g' => (hpRoot g').le) (fun d g' => (hpMid d g').le)
+      hpLeaf g
+    have hlt : pRoot g * z.2.2.1 g < pRoot g * S.cap k g := by
+      have hcap_g := hcap.1 g
+      linarith
+    exact lt_of_mul_lt_mul_left hlt (hpRoot g).le
+  have hslackM : ∀ d g, z.2.2.2.1 d g < S.cap k g := by
+    intro d g
+    have hle := sectorProfit_le_bound_sub_mid S k hz_feas
+      (fun g' => (hpRoot g').le) (fun d' g' => (hpMid d' g').le)
+      hpLeaf d g
+    have hlt : pMid d g * z.2.2.2.1 d g
+        < pMid d g * S.cap k g := by
+      have hcap_dg := hcap.2 d g
+      linarith
+    exact lt_of_mul_lt_mul_left hlt (hpMid d g).le
+  refine ⟨z, hz, fun w hw =>
+    sector_uncapped_of_capSlack S k pRoot pMid pLeaf hz hmax
+      hslackR hslackM hw, hprofit, hslackR, hslackM, hreqR,
+    hreqM⟩
+
+/-- Witness technology for the cap large round:
+`sectorWitnessTech` with cap raised from one to `100`,
+every other field unchanged, so the output bound is still
+`10` and the output bound value at unit prices is `60`,
+below cap value `100`. -/
+def sectorCapLargeWitnessTech : SectorTech Unit Bool Bool Unit :=
+  { sectorWitnessTech with
+    cap := fun _ _ => 100
+    cap_nonneg := fun _ _ => by norm_num }
+
+/-- The witness technology satisfies `sectorCapLarge` at
+unit prices: output bound value `60` is below cap value
+`100` at the root and at every intermediate node. -/
+theorem sectorCapLargeWitness_capLarge :
+    sectorCapLarge sectorCapLargeWitnessTech ()
+      (fun _ => 1) (fun _ _ => 1) (fun _ _ _ => 1) := by
+  constructor
+  · intro g
+    simp only [sectorOutputValueBound, Finset.univ_unique,
+      Finset.sum_singleton, Fintype.sum_bool]
+    norm_num [sectorCapLargeWitnessTech, sectorWitnessTech]
+  · intro d g
+    simp only [sectorOutputValueBound, Finset.univ_unique,
+      Finset.sum_singleton, Fintype.sum_bool]
+    norm_num [sectorCapLargeWitnessTech, sectorWitnessTech]
+
+/-- R7 witness, applying `sector_capLarge_best_response`
+by name to `sectorCapLargeWitnessTech` at unit prices with
+`sectorCapLargeWitness_capLarge`: the maximiser is capped
+feasible with cap `100`, strictly below the cap at both
+legs, invests the required minima, and maximises profit
+over every uncapped feasible tuple. Profit is at least
+`7`, since the comparator tuple with stocks `3 / 2` and
+`7 / 4`, unit investment at both legs and output equal to
+stock is uncapped feasible with profit `7`, the same
+comparator as in `sectorWitness_best_response`. -/
+theorem sector_capLarge_witness :
+    ∃ z : TreeTuple Bool Bool Unit,
+      z ∈ treeTupleSet sectorCapLargeWitnessTech () ∧
+      (∀ w : TreeTuple Bool Bool Unit,
+        treeFeasible sectorCapLargeWitnessTech () w ->
+        sectorProfit (fun _ => 1) (fun _ _ => 1)
+            (fun _ _ _ => 1) w
+          ≤ sectorProfit (fun _ => 1) (fun _ _ => 1)
+              (fun _ _ _ => 1) z) ∧
+      7 ≤ sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) z ∧
+      (∀ g, z.2.2.1 g < 100) ∧
+      (∀ d g, z.2.2.2.1 d g < 100) ∧
+      ∀ k g, sectorCapLargeWitnessTech.cap k g = 100 := by
+  obtain ⟨z, hz, huncapped, _hprofit, hslackR, hslackM,
+    _hreqR, _hreqM⟩ :=
+    sector_capLarge_best_response sectorCapLargeWitnessTech ()
+      (fun _ => 1) (fun _ _ => 1) (fun _ _ _ => 1)
+      (fun _ => one_pos) (fun _ _ => one_pos)
+      (fun _ _ _ => zero_le_one)
+      sectorCapLargeWitness_capLarge
+  have hcomp_feas : treeFeasible sectorCapLargeWitnessTech ()
+      ((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4), (fun _ => 1),
+        (fun _ _ => 1), (fun _ _ => 3 / 2),
+        (fun _ _ _ => 7 / 4)) := by
+    refine ⟨fun d g => by norm_num, fun d e g => by norm_num,
+      fun g => zero_le_one, fun d g => zero_le_one,
+      fun d => ?_, fun d e => ?_, fun d g => ?_,
+      fun d e g => ?_⟩
+    · intro g
+      exact ⟨by norm_num, le_refl _, by norm_num⟩
+    · intro g
+      exact ⟨by norm_num, le_refl _, by norm_num⟩
+    · show (3 / 2 : ℝ) ≤ 1 / 2 + 1
+      norm_num
+    · show (7 / 4 : ℝ) ≤ 3 / 2 / 2 + 1
+      norm_num
+  have hcomp_profit : sectorProfit (fun _ : Unit => (1 : ℝ))
+        (fun _ : Bool => fun _ : Unit => (1 : ℝ))
+        (fun _ : Bool => fun _ : Bool => fun _ : Unit => (1 : ℝ))
+        (((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4), (fun _ => 1),
+          (fun _ _ => 1), (fun _ _ => 3 / 2),
+          (fun _ _ _ => 7 / 4)) : TreeTuple Bool Bool Unit)
+        = 7 := by
+    simp only [sectorProfit, Finset.univ_unique,
+      Finset.sum_singleton, Fintype.sum_bool]
+    norm_num
+  refine ⟨z, hz, huncapped, ?_, hslackR, hslackM,
+    fun k g => rfl⟩
+  rw [← hcomp_profit]
+  exact huncapped _ hcomp_feas
+
+/-- NEGATIVE, exactly one named hypothesis dropped:
+`sectorCapLarge`. Prices are unit and positive and leaf
+prices are unit and nonnegative, as in the witness, but
+the technology is `sectorWitnessTech` with cap one, where
+the output bound value `60` is not below cap value one.
+Every capped feasible tuple has profit at most `7`,
+composing `sectorWitness_profit_le` by name, while the
+uncapped feasible tuple with intermediate stock `3 / 2`,
+leaf stock `11 / 4`, root investment one, intermediate
+investment two at every node and output equal to stock
+has profit `9` and is not capped feasible. So the capped
+maximum is not the uncapped maximum there: cap largeness,
+or strict slack at the maximiser, is load-bearing for
+uncapped sector choice. Scope: this does not show the cap
+binds at every joint equilibrium, only that uncapped
+optimality cannot be derived without a cap hypothesis. -/
+theorem sector_capLarge_NEGATIVE :
+    ¬ sectorCapLarge sectorWitnessTech ()
+        (fun _ => 1) (fun _ _ => 1) (fun _ _ _ => 1) ∧
+    (∀ z : TreeTuple Bool Bool Unit,
+      z ∈ treeTupleSet sectorWitnessTech () ->
+      sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) z ≤ 7) ∧
+    ∃ w : TreeTuple Bool Bool Unit,
+      treeFeasible sectorWitnessTech () w ∧
+      sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) w = 9 ∧
+      w ∉ treeTupleSet sectorWitnessTech () ∧
+      w.2.2.1 () = 1 ∧ ∀ d, w.2.2.2.1 d () = 2 := by
+  refine ⟨?_, fun z hz => (sectorWitness_profit_le hz).2,
+    ((fun _ _ => 3 / 2), (fun _ _ _ => 11 / 4), (fun _ => 1),
+      (fun _ _ => 2), (fun _ _ => 3 / 2),
+      (fun _ _ _ => 11 / 4)), ?_, ?_, ?_, rfl, fun d => rfl⟩
+  · intro hcap
+    have h := hcap.1 ()
+    simp only [sectorOutputValueBound, Finset.univ_unique,
+      Finset.sum_singleton, Fintype.sum_bool] at h
+    norm_num [sectorWitnessTech] at h
+  · refine ⟨fun d g => by norm_num, fun d e g => by norm_num,
+      fun g => zero_le_one, fun d g => by norm_num,
+      fun d => ?_, fun d e => ?_, fun d g => ?_,
+      fun d e g => ?_⟩
+    · intro g
+      exact ⟨by norm_num, le_refl _, by norm_num⟩
+    · intro g
+      exact ⟨by norm_num, le_refl _, by norm_num⟩
+    · show (3 / 2 : ℝ) ≤ 1 / 2 + 1
+      norm_num
+    · show (11 / 4 : ℝ) ≤ 3 / 2 / 2 + 2
+      norm_num
+  · simp only [sectorProfit, Finset.univ_unique,
+      Finset.sum_singleton, Fintype.sum_bool]
+    norm_num
+  · intro hmem
+    have hcapM := (mem_treeTupleSet.mp hmem).2.2
+    have h := hcapM false ()
+    have h' : (2 : ℝ) ≤ 1 := h
+    norm_num at h'
+
+/-- Joint sector upgrade: if sector tuples maximise profit
+over capped feasible tuples at extracted root and
+intermediate prices and supplied leaf prices, and
+investment is strictly below the cap at both legs, then
+every sector tuple maximises profit over all uncapped
+feasible tuples at those prices, composing
+`sector_uncapped_of_capSlack` by name sector by sector.
+Slack is a hypothesis here, not derived. -/
+theorem joint_sector_uncapped_of_capSlack
+    (J : JointEconomy I K D L G)
+    (p : Commodity G D K -> ℝ) {z : K -> TreeTuple D L G}
+    (hz : ∀ k, z k ∈ treeTupleSet J.S k)
+    (hmax : ∀ k, ∀ z' : TreeTuple D L G,
+      z' ∈ treeTupleSet J.S k ->
+      sectorProfit (rootPrices p) (midPrices p) J.pLeaf z'
+        ≤ sectorProfit (rootPrices p) (midPrices p)
+            J.pLeaf (z k))
+    (hslackR : ∀ k g, (z k).2.2.1 g < J.S.cap k g)
+    (hslackM : ∀ k d g, (z k).2.2.2.1 d g < J.S.cap k g) :
+    ∀ k, ∀ w : TreeTuple D L G, treeFeasible J.S k w ->
+      sectorProfit (rootPrices p) (midPrices p) J.pLeaf w
+        ≤ sectorProfit (rootPrices p) (midPrices p)
+            J.pLeaf (z k) :=
+  fun k _w hw => sector_uncapped_of_capSlack J.S k
+    (rootPrices p) (midPrices p) J.pLeaf (hz k) (hmax k)
+    (hslackR k) (hslackM k) hw
+
+/-- Joint cap slack form, PROVED as stated under
+`jointBoxLarge` and PARTIAL as a full joint equilibrium.
+Composing `joint_boxLarge_equilibrium_exists` by name:
+simplex prices, capped sector profit maximality at
+extracted root and intermediate prices and supplied leaf
+prices, positive root and intermediate goods prices, and
+exact root and intermediate goods clearing, together with
+the conditional uncapped sector conclusion under strict
+cap slack at the equilibrium tuples, composing
+`joint_sector_uncapped_of_capSlack` by name. Slack at the
+equilibrium is not derived and cap largeness at
+equilibrium prices is not asserted; leaf prices are
+supplied and sector profit receiver is NOWHERE. -/
+theorem joint_boxLarge_capSlack_uncapped
+    (J : JointEconomy I K D L G) (hM : jointBoxLarge J) :
+    ∃ (p : Commodity G D K -> ℝ)
+      (z : K -> TreeTuple D L G)
+      (x : I -> Commodity G D K -> ℝ),
+      p ∈ GEOverlap.priceSimplex (Commodity G D K) ∧
+      (∀ k, z k ∈ treeTupleSet J.S k ∧
+        ∀ z' : TreeTuple D L G, z' ∈ treeTupleSet J.S k ->
+          sectorProfit (rootPrices p) (midPrices p) J.pLeaf z'
+            ≤ sectorProfit (rootPrices p) (midPrices p)
+                J.pLeaf (z k)) ∧
+      (∀ g, 0 < p (Sum.inl g)) ∧
+      (∀ d g, 0 < p (Sum.inr (Sum.inl (d, g)))) ∧
+      (∀ g, (∑ i, x i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+        = ∑ i, J.E.omegaRoot i g) ∧
+      (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g
+        = ∑ i, J.E.omegaMid i d g) ∧
+      ((∀ k g, (z k).2.2.1 g < J.S.cap k g) ∧
+        (∀ k d g, (z k).2.2.2.1 d g < J.S.cap k g) ->
+        ∀ k, ∀ w : TreeTuple D L G, treeFeasible J.S k w ->
+          sectorProfit (rootPrices p) (midPrices p) J.pLeaf w
+            ≤ sectorProfit (rootPrices p) (midPrices p)
+                J.pLeaf (z k)) := by
+  obtain ⟨p, z, x, hp, hsector, _hhouse, _hexcess, _hx_lt,
+    hprice_root, hprice_mid, _hdich0, _hdich1, _hexhaust,
+    _hunboxed, hroot_exact, hmid_exact, _hrealloc_lt,
+    _hrealloc_val, _hrealloc_plan, _hrealloc_excess,
+    _hrealloc_agg_mid, _hrealloc_agg_leaf,
+    _hinvestment_req⟩ :=
+    joint_boxLarge_equilibrium_exists J hM
+  refine ⟨p, z, x, hp,
+    fun k => ⟨(hsector k).1, (hsector k).2.1⟩,
+    hprice_root, hprice_mid, hroot_exact, hmid_exact,
+    fun hslack => joint_sector_uncapped_of_capSlack J p
+      (fun k => (hsector k).1) (fun k => (hsector k).2.1)
+      hslack.1 hslack.2⟩
+
+/-- R7 joint witness, applying
+`joint_boxLarge_capSlack_uncapped` by name to
+`jointWitnessEconomy` with `jointWitness_boxLarge`:
+simplex prices with positive root and intermediate goods
+prices, exact root goods clearing against aggregate
+endowment `2`, cap one, and the conditional uncapped
+sector conclusion at unit supplied leaf prices under
+strict cap slack. Slack itself is not asserted in the
+witness, since cap one may bind there. -/
+theorem joint_witness_capSlack :
+    ∃ (p : Commodity Unit Bool Unit -> ℝ)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (x : Fin 2 -> Commodity Unit Bool Unit -> ℝ),
+      p ∈ GEOverlap.priceSimplex (Commodity Unit Bool Unit) ∧
+      (∀ g, 0 < p (Sum.inl g)) ∧
+      (∀ d g, 0 < p (Sum.inr (Sum.inl (d, g)))) ∧
+      (∀ g, (∑ i, x i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+        = 2) ∧
+      (∀ k g, jointWitnessTech.cap k g = 1) ∧
+      ((∀ k g, (z k).2.2.1 g < jointWitnessTech.cap k g) ∧
+        (∀ k d g, (z k).2.2.2.1 d g
+          < jointWitnessTech.cap k g) ->
+        ∀ k, ∀ w : TreeTuple Bool Bool Unit,
+          treeFeasible jointWitnessTech k w ->
+          sectorProfit (rootPrices p) (midPrices p)
+              (fun _ _ _ => 1) w
+            ≤ sectorProfit (rootPrices p) (midPrices p)
+                (fun _ _ _ => 1) (z k)) := by
+  obtain ⟨p, z, x, hp, _hsector, hprice_root, hprice_mid,
+    hroot_exact, _hmid_exact, hcond⟩ :=
+    joint_boxLarge_capSlack_uncapped jointWitnessEconomy
+      jointWitness_boxLarge
+  refine ⟨p, z, x, hp, hprice_root, hprice_mid, ?_,
+    fun k g => rfl, hcond⟩
+  intro g
+  have h := hroot_exact g
+  simpa [jointWitnessEconomy, witnessEconomy,
+    Fin.sum_univ_two] using h
+
+/-! R7 closing limits. Proved in this round: convexity of
+the uncapped feasible set from `treeTupleSet_convex` by
+name, the output bound value bound on profit plus
+investment cost, strict cap slack at a profit nonnegative
+capped maximiser under `sectorCapLarge`, uncapped sector
+optimality from strict slack by the segment argument, the
+cap large sector headline composing `sector_best_response`
+by name, the cap `100` witness with profit at least `7`
+applying the headline by name, the NEGATIVE dropping
+exactly `sectorCapLarge` with capped maximum `7` below
+uncapped feasible profit `9`, and the joint conditional
+upgrade composing `joint_boxLarge_equilibrium_exists` by
+name with its witness. PARTIAL as a full joint equilibrium
+and OPEN: endogenous leaf prices, which need a leaf goods
+market since leaf consumption is currently endowment plus
+strip holdings times sector leaf output with no leaf
+choice or budget charge; whether the cap binds or is
+slack at the joint equilibrium, and deriving
+`sectorCapLarge` or slack at equilibrium prices from
+joint primitives, where cap affordability points the other
+way; deriving cap affordability or `jointBoxLarge` from
+primitives; resale and rebalancing with intermediate node
+budgets and Euler equations; and receivers for sector
+profit, output buyers and investment suppliers. No
+quantity is paid twice in this round: output value and
+investment cost inside `sectorProfit` are accounting only
+with buyer, supplier and profit receiver NOWHERE, joint
+investment remains PAID once through wealth, and removing
+the cap under the proved hypotheses changes neither the
+maximiser nor the maximum, so the capped and uncapped
+statements CANCELS exactly against each other. -/
+
+/-! ### Leaf goods market round (R8): endogenous leaf prices
+
+Status: headline PROVED as stated, PARTIAL as a full joint
+equilibrium. This round makes the model change left OPEN in
+R5 to R7. Leaf goods are now root-traded dated commodities,
+mirroring intermediate goods: households choose leaf goods
+`xLeaf d e g` jointly with root goods, intermediate goods and
+both dividend strips in one root budget, leaf consumption is
+chosen leaf goods plus the leaf dividend in kind, and the leaf
+endowment is a priced endowment coordinate charged in wealth
+at the derived leaf price. The named hypothesis
+`hendowLeaf_pos` strengthens the structure field
+`endowLeaf_nonneg` to strict positivity for every household,
+leaf node and good, exactly as root and intermediate
+endowments are positive in `TreeEconomy`. Leaf prices are
+existential Arrow prices on the enlarged commodity space,
+derived by composing
+`ArrowDebreu.Economy.competitive_equilibrium` by name, jointly
+normalised with every other price, and proved strictly
+positive from joint optimality and strict monotonicity, not
+supplied and not scale free. Exact leaf clearing holds:
+aggregate chosen leaf goods equal aggregate leaf endowment at
+every leaf node and good, and aggregate leaf plan consumption
+is aggregate leaf endowment plus the whole leaf dividend
+bundle. Budget exhaustion and joint optimality include the
+leaf goods charge on both sides of the budget.
+
+Strip price against dividend value. The replication
+perturbation is proved for the leaf strip: `q1 d k` is at
+most the leaf dividend value at `pLeaf`. A holder of a
+positive strip quantity can sell a small strip quantity, buy
+the dividend bundle as leaf goods, keep the same plan, and
+spend the saving on root goods, so a strip price above
+dividend value contradicts optimality. Equality is OPEN: the
+reverse perturbation needs a household whose chosen leaf
+goods holdings dominate a small multiple of the dividend
+bundle componentwise, which exact clearing and positive
+aggregate endowment do not give for one household, so no
+equality, no Euler equation and no resale price is claimed.
+
+Sector form. `leaf_market_sector_same_prices` composes the
+headline by name with `sector_best_response` by name at the
+derived root, intermediate and leaf prices, and retains the
+conditional uncapped conclusion from
+`sector_capLarge_best_response` by name under
+`sectorCapLarge` at those derived prices. Cap largeness at
+derived prices is not derived. Sector choice still does not
+feed back into dividends, stocks or clearing: chosen sector
+leaf output need not equal `divLeaf`, leaf clearing is
+against leaf endowment with the dividend paid in kind on
+top, and this is not a firm equilibrium. The Kakutani joint
+economy of R5 to R7 is unchanged:
+`joint_boxLarge_equilibrium_exists` still has supplied leaf
+prices there, and joining the leaf commodity to that fixed
+point with sector output feeding household dividends remains
+OPEN, as do resale, rebalancing, intermediate node budgets
+and receivers for sector profit.
+
+Leak table, R8.
+* Leaf goods purchases: PAID by buyers to selling households
+  through the root budget at derived `pLeaf`; aggregate net
+  purchases are zero by exact leaf clearing. The leaf
+  endowment budget charge is PAID in wealth at `pLeaf`, and
+  its value is strictly positive for every household.
+* Leaf dividends: created in kind by the definition
+  `F k stockLeaf` and PAID in kind to strip holders on top of
+  chosen leaf goods; production cost is NOWHERE and no input
+  is deducted, as in the headline.
+* Strip purchases and required investment: PAID as in the
+  headline, receiver as an agent NOWHERE. The gap between
+  the leaf strip price and its dividend value is not paid to
+  anyone: the proved inequality leaves that difference
+  NOWHERE, and equality is OPEN.
+* Sector output value and investment cost in `sectorProfit`
+  at derived prices: output buyer NOWHERE, investment
+  supplier NOWHERE, profit receiver NOWHERE. No quantity is
+  counted twice: leaf goods clearing counts endowment goods
+  once, the dividend in kind is a separate definitional
+  bundle, and sector leaf output value is accounting only
+  unless a stock and output match is assumed, which it is
+  not here.
+
+Witness. `leafWitnessEconomy` is `witnessEconomy` with unit
+leaf endowment at every leaf node, so `hendowLeaf_pos`
+holds. `leaf_witness` applies the headline by name and
+retains positive derived leaf prices, exact leaf clearing
+against aggregate endowment `2`, aggregate leaf plan
+consumption `3`, positive leaf endowment value in wealth,
+and the strip price inequality. `leaf_sector_witness`
+applies the sector form by name with `sectorWitnessTech`.
+
+NEGATIVE. Dropping `hendowLeaf_pos` in the same model:
+`witnessEconomy` has zero leaf endowment, and
+`leaf_endowment_pos_NEGATIVE` shows exact leaf clearing with
+nonnegative chosen leaf goods then forces every chosen leaf
+goods quantity to zero and leaf endowment value to zero, so
+the leaf goods market is empty and the positive leaf
+endowment value conclusion fails. Positivity of the leaf
+endowment is load-bearing for a nonvacuous leaf market. -/
+
+/-- Enlarged root-traded commodities with leaf goods: root
+goods, intermediate goods, leaf goods, root claims, and
+contingent intermediate claims. -/
+abbrev CommodityLeaf (G D L K : Type*) :=
+  G ⊕ ((D × G) ⊕ (((D × L) × G) ⊕ (K ⊕ (D × K))))
+
+/-- Consumption plan with chosen leaf goods. Leaf consumption
+is chosen leaf goods plus the leaf dividend in kind; the leaf
+endowment is not added here, because it is a priced endowment
+coordinate that households trade at the root. -/
+def planLeafGoods (E : TreeEconomy I K D L G)
+    (xRoot : G -> ℝ) (xMid : D -> G -> ℝ)
+    (xLeaf : D -> L -> G -> ℝ) (alpha0 : K -> ℝ)
+    (alpha1 : D -> K -> ℝ) : Node D L -> G -> ℝ :=
+  fun n g => match n with
+    | Sum.inl _ => xRoot g
+    | Sum.inr (Sum.inl d) =>
+        xMid d g + ∑ k, alpha0 k * E.divMid k d g
+    | Sum.inr (Sum.inr (d, e)) =>
+        xLeaf d e g + ∑ k, alpha1 d k * E.divLeaf k d e g
+
+theorem planLeafGoods_leaf (E : TreeEconomy I K D L G)
+    (xRoot : G -> ℝ) (xMid : D -> G -> ℝ)
+    (xLeaf : D -> L -> G -> ℝ) (alpha0 : K -> ℝ)
+    (alpha1 : D -> K -> ℝ) (d : D) (e : L) (g : G) :
+    planLeafGoods E xRoot xMid xLeaf alpha0 alpha1
+        (Sum.inr (Sum.inr (d, e))) g
+      = xLeaf d e g
+        + ∑ k, alpha1 d k * E.divLeaf k d e g := rfl
+
+/-- Utility as a function of the enlarged root bundle with
+leaf goods. -/
+def utilityLeafGoods (E : TreeEconomy I K D L G) (i : I)
+    (z : CommodityLeaf G D L K -> ℝ) : ℝ :=
+  E.U i (planLeafGoods E (fun g => z (Sum.inl g))
+    (fun d g => z (Sum.inr (Sum.inl (d, g))))
+    (fun d e g => z (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+    (fun k => z (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+    (fun d k =>
+      z (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))))
+
+/-- Enlarged endowment: root and intermediate goods after the
+investment deduction, leaf endowment, and initial holdings of
+both dividend strips. The leaf endowment coordinate is charged
+in the budget at the derived leaf price. -/
+def endowmentLeafGoods (E : TreeEconomy I K D L G) (i : I) :
+    CommodityLeaf G D L K -> ℝ :=
+  fun s => match s with
+    | Sum.inl g => E.endowRoot i g
+    | Sum.inr (Sum.inl (d, g)) => E.endowMid i d g
+    | Sum.inr (Sum.inr (Sum.inl ((d, e), g))) =>
+        E.endowLeaf i d e g
+    | Sum.inr (Sum.inr (Sum.inr (Sum.inl k))) => E.theta i k
+    | Sum.inr (Sum.inr (Sum.inr (Sum.inr (_d, k)))) =>
+        E.theta i k
+
+/-- Value of leaf goods at leaf prices. -/
+def leafValue (pLeaf : D -> L -> G -> ℝ)
+    (xLeaf : D -> L -> G -> ℝ) : ℝ :=
+  ∑ d, ∑ e, ∑ g, pLeaf d e g * xLeaf d e g
+
+/-- Value of an enlarged root bundle: the headline value plus
+leaf goods value at derived leaf prices. -/
+def valueLeafGoods (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (pLeaf : D -> L -> G -> ℝ) (q0 : K -> ℝ)
+    (q1 : D -> K -> ℝ) (xRoot : G -> ℝ)
+    (xMid : D -> G -> ℝ) (xLeaf : D -> L -> G -> ℝ)
+    (alpha0 : K -> ℝ) (alpha1 : D -> K -> ℝ) : ℝ :=
+  valueOf pRoot pMid q0 q1 xRoot xMid alpha0 alpha1
+    + leafValue pLeaf xLeaf
+
+/-- Household wealth with the leaf endowment charge: headline
+wealth plus leaf endowment value at derived leaf prices. -/
+def wealthLeafGoods (E : TreeEconomy I K D L G)
+    (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (pLeaf : D -> L -> G -> ℝ) (q0 : K -> ℝ)
+    (q1 : D -> K -> ℝ) (i : I) : ℝ :=
+  wealthOf E pRoot pMid q0 q1 i
+    + leafValue pLeaf (E.endowLeaf i)
+
+theorem planLeafGoods_affine (E : TreeEconomy I K D L G)
+    (z w : CommodityLeaf G D L K -> ℝ) (a b : ℝ)
+    (_hab : a + b = 1) :
+    planLeafGoods E (fun g => (a • z + b • w) (Sum.inl g))
+        (fun d g => (a • z + b • w) (Sum.inr (Sum.inl (d, g))))
+        (fun d e g =>
+          (a • z + b • w) (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+        (fun k =>
+          (a • z + b • w) (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+        (fun d k =>
+          (a • z + b • w)
+            (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+      = a • planLeafGoods E (fun g => z (Sum.inl g))
+            (fun d g => z (Sum.inr (Sum.inl (d, g))))
+            (fun d e g =>
+              z (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+            (fun k => z (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+            (fun d k =>
+              z (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+        + b • planLeafGoods E (fun g => w (Sum.inl g))
+            (fun d g => w (Sum.inr (Sum.inl (d, g))))
+            (fun d e g =>
+              w (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+            (fun k => w (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+            (fun d k =>
+              w (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))) := by
+  funext n g
+  have hsum : ∀ (u v : K -> ℝ) (div : K -> ℝ),
+      (∑ k, (a * u k + b * v k) * div k)
+        = a * (∑ k, u k * div k) + b * (∑ k, v k * div k) := by
+    intro u v div
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun k _ => by ring
+  cases n with
+  | inl _ =>
+      simp [planLeafGoods, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+  | inr n =>
+      cases n with
+      | inl d =>
+          simp only [planLeafGoods, Pi.add_apply, Pi.smul_apply,
+            smul_eq_mul]
+          rw [hsum]
+          ring
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          simp only [planLeafGoods, Pi.add_apply, Pi.smul_apply,
+            smul_eq_mul]
+          rw [hsum]
+          ring
+
+theorem utilityLeafGoods_continuous (E : TreeEconomy I K D L G)
+    (i : I) : Continuous (utilityLeafGoods E i) := by
+  unfold utilityLeafGoods
+  apply (E.U_cont i).comp
+  apply continuous_pi
+  intro n
+  apply continuous_pi
+  intro g
+  cases n with
+  | inl _ => exact continuous_apply (Sum.inl g)
+  | inr n =>
+      cases n with
+      | inl d =>
+          simp only [planLeafGoods]
+          exact (continuous_apply (Sum.inr (Sum.inl (d, g)))).add
+            (continuous_finsetSum _ fun k _ =>
+              (continuous_apply
+                (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))).mul
+                continuous_const)
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          simp only [planLeafGoods]
+          exact (continuous_apply
+              (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))).add
+            (continuous_finsetSum _ fun k _ =>
+              (continuous_apply
+                (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))).mul
+                continuous_const)
+
+theorem utilityLeafGoods_concave (E : TreeEconomy I K D L G)
+    (i : I) :
+    ConcaveOn ℝ Set.univ (utilityLeafGoods E i) := by
+  refine ⟨convex_univ, ?_⟩
+  intro z _ w _ a b ha hb hab
+  have h := (E.U_concave i).2
+    (x := planLeafGoods E (fun g => z (Sum.inl g))
+      (fun d g => z (Sum.inr (Sum.inl (d, g))))
+      (fun d e g => z (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+      (fun k => z (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+      (fun d k =>
+        z (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))))
+    (y := planLeafGoods E (fun g => w (Sum.inl g))
+      (fun d g => w (Sum.inr (Sum.inl (d, g))))
+      (fun d e g => w (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+      (fun k => w (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+      (fun d k =>
+        w (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))))
+    (Set.mem_univ _) (Set.mem_univ _) ha hb hab
+  rw [← planLeafGoods_affine E z w a b hab] at h
+  exact h
+
+theorem utilityLeafGoods_semistrict (E : TreeEconomy I K D L G)
+    (i : I) :
+    ∀ z z' : CommodityLeaf G D L K -> ℝ,
+      utilityLeafGoods E i z < utilityLeafGoods E i z' ->
+      ∀ t : ℝ, 0 < t -> t < 1 ->
+        utilityLeafGoods E i z
+          < utilityLeafGoods E i ((1 - t) • z + t • z') :=
+  ArrowDebreu.semistrict_of_concave _
+    (utilityLeafGoods_concave E i)
+
+theorem utilityLeafGoods_nonsatiation
+    (E : TreeEconomy I K D L G) (i : I) :
+    ∀ z : CommodityLeaf G D L K -> ℝ, (∀ s, 0 ≤ z s) ->
+      ∃ z' : CommodityLeaf G D L K -> ℝ, (∀ s, 0 ≤ z' s) ∧
+        utilityLeafGoods E i z < utilityLeafGoods E i z' := by
+  intro z hz
+  obtain ⟨g0⟩ := ‹Nonempty G›
+  refine ⟨z + fun s => match s with
+      | Sum.inl g => if g = g0 then 1 else 0
+      | Sum.inr _ => 0, fun s => ?_, ?_⟩
+  · cases s with
+    | inl g =>
+        simp only [Pi.add_apply]
+        split_ifs <;> linarith [hz (Sum.inl g)]
+    | inr s =>
+        simp [hz (Sum.inr s)]
+  · apply E.U_mono i
+    · intro n g
+      cases n with
+      | inl _ =>
+          simp only [planLeafGoods, Pi.add_apply]
+          split_ifs <;> linarith
+      | inr n =>
+          cases n with
+          | inl d => simp [planLeafGoods]
+          | inr de =>
+              obtain ⟨d, e⟩ := de
+              simp [planLeafGoods]
+    · exact ⟨Sum.inl (), g0, by simp [planLeafGoods]⟩
+
+/-- The enlarged Arrow economy with leaf goods. Firms are
+`Empty`: there is no sector agent in the headline. Leaf
+endowment positivity is the named hypothesis
+`hendowLeaf_pos`, strengthening `endowLeaf_nonneg`. -/
+def toArrowLeafGoods (E : TreeEconomy I K D L G)
+    (hendowLeaf_pos : ∀ i d e g, 0 < E.endowLeaf i d e g) :
+    ArrowDebreu.Economy I Empty (CommodityLeaf G D L K) where
+  U := utilityLeafGoods E
+  U_cont := utilityLeafGoods_continuous E
+  U_qc := fun i => (utilityLeafGoods_concave E i).quasiconcaveOn
+  ω := endowmentLeafGoods E
+  ω_pos := by
+    intro i s
+    cases s with
+    | inl g => exact E.endowRoot_pos i g
+    | inr s =>
+        cases s with
+        | inl dg =>
+            obtain ⟨d, g⟩ := dg
+            exact E.endowMid_pos i d g
+        | inr s =>
+            cases s with
+            | inl deg =>
+                obtain ⟨⟨d, e⟩, g⟩ := deg
+                exact hendowLeaf_pos i d e g
+            | inr s =>
+                cases s with
+                | inl k => exact E.theta_pos i k
+                | inr dk =>
+                    obtain ⟨d, k⟩ := dk
+                    exact E.theta_pos i k
+  θ := fun _ j => Empty.elim j
+  θ_nonneg := fun _ j => Empty.elim j
+  θ_sum := fun j => Empty.elim j
+  Y := fun j => Empty.elim j
+  Y_compact := fun j => Empty.elim j
+  Y_convex := fun j => Empty.elim j
+  Y_zero := fun j => Empty.elim j
+  M := 0
+  M_nonneg := le_rfl
+
+theorem val_extendedLeafGoods
+    (P z : CommodityLeaf G D L K -> ℝ) :
+    MaximumTheorem.val P z
+      = valueLeafGoods (fun g => P (Sum.inl g))
+          (fun d g => P (Sum.inr (Sum.inl (d, g))))
+          (fun d e g =>
+            P (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+          (fun k => P (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+          (fun d k =>
+            P (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+          (fun g => z (Sum.inl g))
+          (fun d g => z (Sum.inr (Sum.inl (d, g))))
+          (fun d e g =>
+            z (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+          (fun k => z (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+          (fun d k =>
+            z (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))) := by
+  unfold MaximumTheorem.val valueLeafGoods leafValue valueOf
+    midValue rootValue claimPortfolioValue
+  rw [Fintype.sum_sum_type, Fintype.sum_sum_type,
+    Fintype.sum_sum_type, Fintype.sum_sum_type,
+    Fintype.sum_prod_type, Fintype.sum_prod_type,
+    Fintype.sum_prod_type, Fintype.sum_prod_type]
+  ring
+
+theorem valueLeafGoods_endowment (E : TreeEconomy I K D L G)
+    (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (pLeaf : D -> L -> G -> ℝ) (q0 : K -> ℝ)
+    (q1 : D -> K -> ℝ) (i : I) :
+    valueLeafGoods pRoot pMid pLeaf q0 q1 (E.endowRoot i)
+        (E.endowMid i) (E.endowLeaf i) (E.theta i)
+        (fun _ => E.theta i)
+      = wealthLeafGoods E pRoot pMid pLeaf q0 q1 i := by
+  unfold valueLeafGoods wealthLeafGoods
+  rw [valueOf_endowment E pRoot pMid q0 q1 i]
+
+theorem leafValue_pos_of_pos (pLeaf : D -> L -> G -> ℝ)
+    (xLeaf : D -> L -> G -> ℝ)
+    (hp : ∀ d e g, 0 < pLeaf d e g)
+    (hx : ∀ d e g, 0 < xLeaf d e g) :
+    0 < leafValue pLeaf xLeaf := by
+  unfold leafValue
+  apply Finset.sum_pos
+  · intro d _
+    apply Finset.sum_pos
+    · intro e _
+      exact Finset.sum_pos
+        (fun g _ => mul_pos (hp d e g) (hx d e g))
+        Finset.univ_nonempty
+    · exact Finset.univ_nonempty
+  · exact Finset.univ_nonempty
+
+theorem leafValue_add_div (pLeaf : D -> L -> G -> ℝ)
+    (xLeaf : D -> L -> G -> ℝ) (div : D -> L -> G -> ℝ)
+    (d0 : D) (ε : ℝ) :
+    leafValue pLeaf
+        (fun d e g => xLeaf d e g
+          + if d = d0 then ε * div d e g else 0)
+      = leafValue pLeaf xLeaf
+        + ε * ∑ e, ∑ g, pLeaf d0 e g * div d0 e g := by
+  unfold leafValue
+  have hterm : ∀ d e g, pLeaf d e g
+        * (xLeaf d e g + if d = d0 then ε * div d e g else 0)
+      = pLeaf d e g * xLeaf d e g
+        + if d = d0 then ε * (pLeaf d e g * div d e g) else 0 := by
+    intro d e g
+    by_cases h : d = d0
+    · simp [h]
+      ring
+    · simp [h]
+  rw [Finset.sum_congr rfl (fun d _ =>
+    Finset.sum_congr rfl (fun e _ =>
+      Finset.sum_congr rfl (fun g _ => hterm d e g)))]
+  simp only [Finset.sum_add_distrib]
+  congr 1
+  rw [Finset.sum_eq_single d0]
+  · rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun e _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun g _ => ?_
+    simp
+  · intro d _ hd
+    apply Finset.sum_eq_zero
+    intro e _
+    apply Finset.sum_eq_zero
+    intro g _
+    simp [hd]
+  · simp
+
+theorem val_bump_leafGoods [DecidableEq L]
+    (p z : CommodityLeaf G D L K -> ℝ)
+    (s : CommodityLeaf G D L K) (δ : ℝ) :
+    MaximumTheorem.val p
+        ((z + fun t => if t = s then δ else 0) :
+          CommodityLeaf G D L K -> ℝ)
+      = MaximumTheorem.val p z + p s * δ := by
+  unfold MaximumTheorem.val
+  have hterm : ∀ t : CommodityLeaf G D L K,
+      p t * ((z + fun u => if u = s then δ else 0) :
+          CommodityLeaf G D L K -> ℝ) t
+        = p t * z t + (if t = s then p s * δ else 0) := by
+    intro t
+    by_cases ht : t = s
+    · subst ht
+      simp only [Pi.add_apply, ↓reduceIte]
+      ring
+    · simp only [Pi.add_apply, ite_eq_right ht]
+      ring
+  rw [Finset.sum_congr rfl (fun t _ => hterm t),
+    Finset.sum_add_distrib]
+  congr 1
+  simp [Finset.sum_ite_eq']
+
+/-- Bumping any enlarged commodity coordinate by a positive
+amount strictly raises utility: goods coordinates raise plan
+consumption at their node, and strip coordinates raise plan
+consumption where the dividend is positive somewhere. -/
+theorem utilityLeafGoods_bump_strict [DecidableEq L]
+    (E : TreeEconomy I K D L G) (i : I)
+    (z : CommodityLeaf G D L K -> ℝ)
+    (s : CommodityLeaf G D L K) {δ : ℝ} (hδ : 0 < δ) :
+    utilityLeafGoods E i z
+      < utilityLeafGoods E i
+          ((z + fun t => if t = s then δ else 0) :
+            CommodityLeaf G D L K -> ℝ) := by
+  have hind : ∀ t : CommodityLeaf G D L K,
+      0 ≤ (if t = s then δ else 0) := by
+    intro t
+    split_ifs
+    · exact hδ.le
+    · exact le_refl 0
+  have hcoord : ∀ t : CommodityLeaf G D L K,
+      z t ≤ ((z + fun u => if u = s then δ else 0) :
+        CommodityLeaf G D L K -> ℝ) t := by
+    intro t
+    simp only [Pi.add_apply]
+    have h := hind t
+    linarith
+  have hsum_le : ∀ (a b : K -> ℝ) (div : K -> ℝ),
+      (∀ k, a k ≤ b k) -> (∀ k, 0 ≤ div k) ->
+      (∑ k, a k * div k) ≤ ∑ k, b k * div k :=
+    fun a b div hab hdiv =>
+      Finset.sum_le_sum fun k _ =>
+        mul_le_mul_of_nonneg_right (hab k) (hdiv k)
+  apply E.U_mono i
+  · intro n g
+    cases n with
+    | inl _ =>
+        show (fun g => z (Sum.inl g)) g
+          ≤ (fun g => ((z + fun t => if t = s then δ else 0) :
+              CommodityLeaf G D L K -> ℝ) (Sum.inl g)) g
+        exact hcoord (Sum.inl g)
+    | inr n =>
+        cases n with
+        | inl d =>
+            simp only [planLeafGoods]
+            have h1 := hcoord (Sum.inr (Sum.inl (d, g)))
+            have h2 := hsum_le
+              (fun k => z (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+              (fun k => ((z + fun t => if t = s then δ else 0) :
+                CommodityLeaf G D L K -> ℝ)
+                (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+              (fun k => E.divMid k d g)
+              (fun k => hcoord _)
+              (fun k => E.divMid_nonneg k d g)
+            linarith
+        | inr de =>
+            obtain ⟨d, e⟩ := de
+            simp only [planLeafGoods]
+            have h1 := hcoord
+              (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+            have h2 := hsum_le
+              (fun k =>
+                z (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+              (fun k => ((z + fun t => if t = s then δ else 0) :
+                CommodityLeaf G D L K -> ℝ)
+                (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+              (fun k => E.divLeaf k d e g)
+              (fun k => hcoord _)
+              (fun k => E.divLeaf_nonneg k d e g)
+            linarith
+  · cases s with
+    | inl g0 =>
+        refine ⟨Sum.inl (), g0, ?_⟩
+        simp only [planLeafGoods]
+        have h1 : ((z + fun t => if t = Sum.inl g0 then δ else 0) :
+            CommodityLeaf G D L K -> ℝ) (Sum.inl g0)
+          = z (Sum.inl g0) + δ := by simp
+        rw [h1]
+        linarith
+    | inr s =>
+        cases s with
+        | inl dg =>
+            obtain ⟨d0, g0⟩ := dg
+            refine ⟨Sum.inr (Sum.inl d0), g0, ?_⟩
+            simp only [planLeafGoods]
+            have h1 : ((z + fun t => if t =
+                  Sum.inr (Sum.inl (d0, g0)) then δ else 0) :
+                CommodityLeaf G D L K -> ℝ)
+                (Sum.inr (Sum.inl (d0, g0)))
+              = z (Sum.inr (Sum.inl (d0, g0))) + δ := by simp
+            have h2 := hsum_le
+              (fun k => z (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+              (fun k => ((z + fun t => if t =
+                  Sum.inr (Sum.inl (d0, g0)) then δ else 0) :
+                CommodityLeaf G D L K -> ℝ)
+                (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+              (fun k => E.divMid k d0 g0)
+              (fun k => hcoord _)
+              (fun k => E.divMid_nonneg k d0 g0)
+            rw [h1]
+            linarith
+        | inr s =>
+            cases s with
+            | inl deg =>
+                obtain ⟨⟨d0, e0⟩, g0⟩ := deg
+                refine ⟨Sum.inr (Sum.inr (d0, e0)), g0, ?_⟩
+                simp only [planLeafGoods]
+                have h1 : ((z + fun t => if t =
+                      Sum.inr (Sum.inr (Sum.inl ((d0, e0), g0)))
+                      then δ else 0) :
+                    CommodityLeaf G D L K -> ℝ)
+                    (Sum.inr (Sum.inr (Sum.inl ((d0, e0), g0))))
+                  = z (Sum.inr (Sum.inr (Sum.inl ((d0, e0), g0))))
+                    + δ := by simp
+                have h2 := hsum_le
+                  (fun k => z (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inr (d0, k))))))
+                  (fun k => ((z + fun t => if t =
+                      Sum.inr (Sum.inr (Sum.inl ((d0, e0), g0)))
+                      then δ else 0) :
+                    CommodityLeaf G D L K -> ℝ)
+                    (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d0, k))))))
+                  (fun k => E.divLeaf k d0 e0 g0)
+                  (fun k => hcoord _)
+                  (fun k => E.divLeaf_nonneg k d0 e0 g0)
+                rw [h1]
+                linarith
+            | inr s =>
+                cases s with
+                | inl k0 =>
+                    obtain ⟨d0, g0, hdiv⟩ :=
+                      E.divMid_pos_somewhere k0
+                    refine ⟨Sum.inr (Sum.inl d0), g0, ?_⟩
+                    simp only [planLeafGoods]
+                    have h1 := hcoord (Sum.inr (Sum.inl (d0, g0)))
+                    have hsum_eq :
+                        (∑ k, ((z + fun t => if t =
+                            Sum.inr (Sum.inr (Sum.inr (Sum.inl k0)))
+                            then δ else 0) :
+                          CommodityLeaf G D L K -> ℝ)
+                          (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                            * E.divMid k d0 g0)
+                        = (∑ k, z (Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inl k))))
+                            * E.divMid k d0 g0)
+                          + δ * E.divMid k0 d0 g0 := by
+                      calc (∑ k, ((z + fun t => if t =
+                              Sum.inr (Sum.inr (Sum.inr (Sum.inl k0)))
+                              then δ else 0) :
+                            CommodityLeaf G D L K -> ℝ)
+                            (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                              * E.divMid k d0 g0)
+                          = ∑ k, (z (Sum.inr (Sum.inr
+                                (Sum.inr (Sum.inl k))))
+                              * E.divMid k d0 g0
+                            + if k = k0 then δ * E.divMid k0 d0 g0
+                              else 0) := by
+                            refine Finset.sum_congr rfl fun k _ => ?_
+                            by_cases hk : k = k0
+                            · subst hk
+                              simp only [Pi.add_apply, ↓reduceIte]
+                              ring
+                            · simp [Pi.add_apply, hk]
+                        _ = (∑ k, z (Sum.inr (Sum.inr
+                                (Sum.inr (Sum.inl k))))
+                              * E.divMid k d0 g0)
+                            + ∑ k, (if k = k0
+                                then δ * E.divMid k0 d0 g0 else 0) :=
+                            Finset.sum_add_distrib
+                        _ = (∑ k, z (Sum.inr (Sum.inr
+                                (Sum.inr (Sum.inl k))))
+                              * E.divMid k d0 g0)
+                            + δ * E.divMid k0 d0 g0 := by simp
+                    rw [hsum_eq]
+                    have hpos : 0 < δ * E.divMid k0 d0 g0 :=
+                      mul_pos hδ hdiv
+                    linarith
+                | inr dk =>
+                    obtain ⟨d0, k0⟩ := dk
+                    obtain ⟨e0, g0, hdiv⟩ :=
+                      E.divLeaf_pos_somewhere k0 d0
+                    refine ⟨Sum.inr (Sum.inr (d0, e0)), g0, ?_⟩
+                    simp only [planLeafGoods]
+                    have h1 := hcoord
+                      (Sum.inr (Sum.inr (Sum.inl ((d0, e0), g0))))
+                    have hsum_eq :
+                        (∑ k, ((z + fun t => if t =
+                            Sum.inr (Sum.inr (Sum.inr
+                              (Sum.inr (d0, k0))))
+                            then δ else 0) :
+                          CommodityLeaf G D L K -> ℝ)
+                          (Sum.inr (Sum.inr (Sum.inr
+                            (Sum.inr (d0, k)))))
+                            * E.divLeaf k d0 e0 g0)
+                        = (∑ k, z (Sum.inr (Sum.inr (Sum.inr
+                              (Sum.inr (d0, k)))))
+                            * E.divLeaf k d0 e0 g0)
+                          + δ * E.divLeaf k0 d0 e0 g0 := by
+                      calc (∑ k, ((z + fun t => if t =
+                              Sum.inr (Sum.inr (Sum.inr
+                                (Sum.inr (d0, k0))))
+                              then δ else 0) :
+                            CommodityLeaf G D L K -> ℝ)
+                            (Sum.inr (Sum.inr (Sum.inr
+                              (Sum.inr (d0, k)))))
+                              * E.divLeaf k d0 e0 g0)
+                          = ∑ k, (z (Sum.inr (Sum.inr (Sum.inr
+                                (Sum.inr (d0, k)))))
+                              * E.divLeaf k d0 e0 g0
+                            + if k = k0
+                                then δ * E.divLeaf k0 d0 e0 g0
+                              else 0) := by
+                            refine Finset.sum_congr rfl fun k _ => ?_
+                            by_cases hk : k = k0
+                            · subst hk
+                              simp only [Pi.add_apply, ↓reduceIte]
+                              ring
+                            · simp [Pi.add_apply, hk]
+                        _ = (∑ k, z (Sum.inr (Sum.inr (Sum.inr
+                                (Sum.inr (d0, k)))))
+                              * E.divLeaf k d0 e0 g0)
+                            + ∑ k, (if k = k0
+                                then δ * E.divLeaf k0 d0 e0 g0
+                                else 0) :=
+                            Finset.sum_add_distrib
+                        _ = (∑ k, z (Sum.inr (Sum.inr (Sum.inr
+                                (Sum.inr (d0, k)))))
+                              * E.divLeaf k d0 e0 g0)
+                            + δ * E.divLeaf k0 d0 e0 g0 := by simp
+                    rw [hsum_eq]
+                    have hpos : 0 < δ * E.divLeaf k0 d0 e0 g0 :=
+                      mul_pos hδ hdiv
+                    linarith
+
+/-- Leaf market equilibrium conclusions at derived prices:
+positive jointly normalised root, intermediate, leaf and
+strip prices, nonnegative choices, budget exhaustion with the
+leaf goods charge, joint optimality over root, intermediate
+and leaf goods and both strips, exact clearing of root,
+intermediate and leaf goods and both strips, aggregate plan
+consumption naming the dividend bundles, positive leaf
+endowment value, and the leaf strip price at most leaf
+dividend value. Equality of strip price and dividend value
+is not included and remains OPEN. -/
+abbrev LeafMarketEquilibrium (E : TreeEconomy I K D L G)
+    (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+    (pLeaf : D -> L -> G -> ℝ) (q0 : K -> ℝ)
+    (q1 : D -> K -> ℝ) (xRoot : I -> G -> ℝ)
+    (xMid : I -> D -> G -> ℝ) (xLeaf : I -> D -> L -> G -> ℝ)
+    (alpha0 : I -> K -> ℝ) (alpha1 : I -> D -> K -> ℝ) :
+    Prop :=
+  (∀ g, 0 < pRoot g) ∧ (∀ d g, 0 < pMid d g) ∧
+  (∀ d e g, 0 < pLeaf d e g) ∧
+  (∀ k, 0 < q0 k) ∧ (∀ d k, 0 < q1 d k) ∧
+  (∑ g, pRoot g) + (∑ d, ∑ g, pMid d g)
+    + (∑ d, ∑ e, ∑ g, pLeaf d e g)
+    + (∑ k, q0 k) + (∑ d, ∑ k, q1 d k) = 1 ∧
+  (∀ i g, 0 ≤ xRoot i g) ∧ (∀ i d g, 0 ≤ xMid i d g) ∧
+  (∀ i d e g, 0 ≤ xLeaf i d e g) ∧
+  (∀ i k, 0 ≤ alpha0 i k) ∧ (∀ i d k, 0 ≤ alpha1 i d k) ∧
+  (∀ i, valueLeafGoods pRoot pMid pLeaf q0 q1 (xRoot i)
+      (xMid i) (xLeaf i) (alpha0 i) (alpha1 i)
+    = wealthLeafGoods E pRoot pMid pLeaf q0 q1 i) ∧
+  (∀ i (xRoot' : G -> ℝ) (xMid' : D -> G -> ℝ)
+      (xLeaf' : D -> L -> G -> ℝ) (alpha0' : K -> ℝ)
+      (alpha1' : D -> K -> ℝ),
+    (∀ g, 0 ≤ xRoot' g) -> (∀ d g, 0 ≤ xMid' d g) ->
+    (∀ d e g, 0 ≤ xLeaf' d e g) ->
+    (∀ k, 0 ≤ alpha0' k) -> (∀ d k, 0 ≤ alpha1' d k) ->
+    valueLeafGoods pRoot pMid pLeaf q0 q1 xRoot' xMid'
+        xLeaf' alpha0' alpha1'
+      ≤ wealthLeafGoods E pRoot pMid pLeaf q0 q1 i ->
+    E.U i (planLeafGoods E xRoot' xMid' xLeaf' alpha0' alpha1')
+      ≤ E.U i (planLeafGoods E (xRoot i) (xMid i) (xLeaf i)
+          (alpha0 i) (alpha1 i))) ∧
+  (∀ g, ∑ i, xRoot i g
+    = (∑ i, E.omegaRoot i g)
+      - ∑ k, reqRoot E.Δ E.stockRoot E.stockMid k g) ∧
+  (∀ d g, ∑ i, xMid i d g
+    = (∑ i, E.omegaMid i d g)
+      - ∑ k, reqMid E.Δ E.stockMid E.stockLeaf k d g) ∧
+  (∀ d e g, ∑ i, xLeaf i d e g
+    = ∑ i, E.endowLeaf i d e g) ∧
+  (∀ k, ∑ i, alpha0 i k = 1) ∧
+  (∀ d k, ∑ i, alpha1 i d k = 1) ∧
+  (∀ d g, ∑ i, planLeafGoods E (xRoot i) (xMid i) (xLeaf i)
+        (alpha0 i) (alpha1 i) (Sum.inr (Sum.inl d)) g
+    = ((∑ i, E.omegaMid i d g)
+        - ∑ k, reqMid E.Δ E.stockMid E.stockLeaf k d g)
+      + ∑ k, E.divMid k d g) ∧
+  (∀ d e g, ∑ i, planLeafGoods E (xRoot i) (xMid i)
+        (xLeaf i) (alpha0 i) (alpha1 i)
+        (Sum.inr (Sum.inr (d, e))) g
+    = (∑ i, E.endowLeaf i d e g)
+      + ∑ k, E.divLeaf k d e g) ∧
+  (∀ i, 0 < leafValue pLeaf (E.endowLeaf i)) ∧
+  (∀ d k, q1 d k
+    ≤ ∑ e, ∑ g, pLeaf d e g * E.divLeaf k d e g)
+
+/-- **Leaf goods market equilibrium with endogenous leaf
+prices.** PROVED as stated, PARTIAL as a full joint
+equilibrium. Leaf goods are root-traded dated commodities
+chosen jointly with root and intermediate goods and both
+strips in one budget; leaf prices are positive derived Arrow
+prices jointly normalised with all other prices; leaf goods
+clear exactly against leaf endowment; the leaf endowment is
+charged in wealth and has positive value. The leaf strip
+price is at most leaf dividend value by replication;
+equality is OPEN. Sector choice does not feed back here; the
+sector form is `leaf_market_sector_same_prices`. -/
+theorem leaf_market_equilibrium_exists [DecidableEq L]
+    (E : TreeEconomy I K D L G)
+    (hendowLeaf_pos : ∀ i d e g, 0 < E.endowLeaf i d e g) :
+    ∃ (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+      (pLeaf : D -> L -> G -> ℝ) (q0 : K -> ℝ)
+      (q1 : D -> K -> ℝ) (xRoot : I -> G -> ℝ)
+      (xMid : I -> D -> G -> ℝ)
+      (xLeaf : I -> D -> L -> G -> ℝ)
+      (alpha0 : I -> K -> ℝ) (alpha1 : I -> D -> K -> ℝ),
+      LeafMarketEquilibrium E pRoot pMid pLeaf q0 q1 xRoot
+        xMid xLeaf alpha0 alpha1 := by
+  obtain ⟨P, hP, z, y, _hy, hz, _hclear, hcs⟩ :=
+    (toArrowLeafGoods E hendowLeaf_pos).competitive_equilibrium
+      (fun i => utilityLeafGoods_semistrict E i)
+      (fun i => utilityLeafGoods_nonsatiation E i)
+  set pRoot : G -> ℝ := fun g => P (Sum.inl g) with hpRoot_def
+  set pMid : D -> G -> ℝ :=
+    fun d g => P (Sum.inr (Sum.inl (d, g))) with hpMid_def
+  set pLeaf : D -> L -> G -> ℝ :=
+    fun d e g => P (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+    with hpLeaf_def
+  set q0 : K -> ℝ :=
+    fun k => P (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+    with hq0_def
+  set q1 : D -> K -> ℝ :=
+    fun d k => P (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+    with hq1_def
+  set xRoot : I -> G -> ℝ :=
+    fun i g => z i (Sum.inl g) with hxRoot_def
+  set xMid : I -> D -> G -> ℝ :=
+    fun i d g => z i (Sum.inr (Sum.inl (d, g))) with hxMid_def
+  set xLeaf : I -> D -> L -> G -> ℝ :=
+    fun i d e g =>
+      z i (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+    with hxLeaf_def
+  set alpha0 : I -> K -> ℝ :=
+    fun i k => z i (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+    with ha0_def
+  set alpha1 : I -> D -> K -> ℝ :=
+    fun i d k =>
+      z i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+    with ha1_def
+  have hP_sum : (∑ g, pRoot g) + (∑ d, ∑ g, pMid d g)
+      + (∑ d, ∑ e, ∑ g, pLeaf d e g)
+      + (∑ k, q0 k) + (∑ d, ∑ k, q1 d k) = 1 := by
+    have h := hP.2
+    rw [Fintype.sum_sum_type, Fintype.sum_sum_type,
+      Fintype.sum_sum_type, Fintype.sum_sum_type,
+      Fintype.sum_prod_type, Fintype.sum_prod_type,
+      Fintype.sum_prod_type, Fintype.sum_prod_type] at h
+    linarith [h]
+  have hxRoot_nonneg : ∀ i g, 0 ≤ xRoot i g :=
+    fun i g => (hz i).1.1 (Sum.inl g)
+  have hxMid_nonneg : ∀ i d g, 0 ≤ xMid i d g :=
+    fun i d g => (hz i).1.1 (Sum.inr (Sum.inl (d, g)))
+  have hxLeaf_nonneg : ∀ i d e g, 0 ≤ xLeaf i d e g :=
+    fun i d e g =>
+      (hz i).1.1 (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+  have ha0_nonneg : ∀ i k, 0 ≤ alpha0 i k :=
+    fun i k =>
+      (hz i).1.1 (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+  have ha1_nonneg : ∀ i d k, 0 ≤ alpha1 i d k :=
+    fun i d k =>
+      (hz i).1.1 (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+  have hwealth : ∀ i,
+      MaximumTheorem.val P ((toArrowLeafGoods E
+          hendowLeaf_pos).ω i)
+        + ∑ j : Empty, (toArrowLeafGoods E hendowLeaf_pos).θ i j
+            * MaximumTheorem.val P (y j)
+      = wealthLeafGoods E pRoot pMid pLeaf q0 q1 i := by
+    intro i
+    simp only [Finset.univ_eq_empty, Finset.sum_empty, add_zero]
+    rw [val_extendedLeafGoods P
+      ((toArrowLeafGoods E hendowLeaf_pos).ω i)]
+    show valueLeafGoods pRoot pMid pLeaf q0 q1 (E.endowRoot i)
+        (E.endowMid i) (E.endowLeaf i) (E.theta i)
+        (fun _ => E.theta i)
+      = wealthLeafGoods E pRoot pMid pLeaf q0 q1 i
+    exact valueLeafGoods_endowment E pRoot pMid pLeaf q0 q1 i
+  have hvalue_z : ∀ i, MaximumTheorem.val P (z i)
+      = valueLeafGoods pRoot pMid pLeaf q0 q1 (xRoot i)
+          (xMid i) (xLeaf i) (alpha0 i) (alpha1 i) :=
+    fun i => val_extendedLeafGoods P (z i)
+  have hopt : ∀ i (xRoot' : G -> ℝ) (xMid' : D -> G -> ℝ)
+        (xLeaf' : D -> L -> G -> ℝ) (alpha0' : K -> ℝ)
+        (alpha1' : D -> K -> ℝ),
+      (∀ g, 0 ≤ xRoot' g) -> (∀ d g, 0 ≤ xMid' d g) ->
+      (∀ d e g, 0 ≤ xLeaf' d e g) ->
+      (∀ k, 0 ≤ alpha0' k) -> (∀ d k, 0 ≤ alpha1' d k) ->
+      valueLeafGoods pRoot pMid pLeaf q0 q1 xRoot' xMid'
+          xLeaf' alpha0' alpha1'
+        ≤ wealthLeafGoods E pRoot pMid pLeaf q0 q1 i ->
+      E.U i (planLeafGoods E xRoot' xMid' xLeaf' alpha0' alpha1')
+        ≤ E.U i (planLeafGoods E (xRoot i) (xMid i) (xLeaf i)
+            (alpha0 i) (alpha1 i)) := by
+    intro i xRoot' xMid' xLeaf' alpha0' alpha1'
+      hxR hxM hxL ha0 ha1 hbud
+    have hmem : (fun s => match s with
+          | Sum.inl g => xRoot' g
+          | Sum.inr (Sum.inl (d, g)) => xMid' d g
+          | Sum.inr (Sum.inr (Sum.inl ((d, e), g))) =>
+              xLeaf' d e g
+          | Sum.inr (Sum.inr (Sum.inr (Sum.inl k))) =>
+              alpha0' k
+          | Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) =>
+              alpha1' d k)
+        ∈ ArrowDebreu.budgetU P
+          (MaximumTheorem.val P
+            ((toArrowLeafGoods E hendowLeaf_pos).ω i)
+            + ∑ j : Empty,
+                (toArrowLeafGoods E hendowLeaf_pos).θ i j
+                  * MaximumTheorem.val P (y j)) := by
+      refine ⟨fun s => ?_, ?_⟩
+      · cases s with
+        | inl g => exact hxR g
+        | inr s =>
+            cases s with
+            | inl dg =>
+                obtain ⟨d, g⟩ := dg
+                exact hxM d g
+            | inr s =>
+                cases s with
+                | inl deg =>
+                    obtain ⟨⟨d, e⟩, g⟩ := deg
+                    exact hxL d e g
+                | inr s =>
+                    cases s with
+                    | inl k => exact ha0 k
+                    | inr dk =>
+                        obtain ⟨d, k⟩ := dk
+                        exact ha1 d k
+      · rw [hwealth i, val_extendedLeafGoods]
+        exact hbud
+    have h := (hz i).2 _ hmem
+    exact h
+  have hPpos : ∀ s, 0 < P s := by
+    intro s
+    refine lt_of_le_of_ne (hP.1 s) ?_
+    intro hzero
+    obtain ⟨i⟩ := ‹Nonempty I›
+    have hmem : ((z i + fun t => if t = s then (1 : ℝ) else 0) :
+          CommodityLeaf G D L K -> ℝ)
+        ∈ ArrowDebreu.budgetU P
+          (MaximumTheorem.val P
+            ((toArrowLeafGoods E hendowLeaf_pos).ω i)
+            + ∑ j : Empty,
+                (toArrowLeafGoods E hendowLeaf_pos).θ i j
+                  * MaximumTheorem.val P (y j)) := by
+      refine ⟨fun t => ?_, ?_⟩
+      · simp only [Pi.add_apply]
+        split_ifs
+        · linarith [(hz i).1.1 t]
+        · simpa using (hz i).1.1 t
+      · rw [val_bump_leafGoods]
+        have hPs : P s = 0 := hzero.symm
+        rw [hPs, zero_mul, add_zero]
+        exact (hz i).1.2
+    have hle := (hz i).2 _ hmem
+    have hgt := utilityLeafGoods_bump_strict E i (z i) s one_pos
+    exact absurd hle (not_le.mpr hgt)
+  have hpRoot_pos : ∀ g, 0 < pRoot g :=
+    fun g => hPpos (Sum.inl g)
+  have hpMid_pos : ∀ d g, 0 < pMid d g :=
+    fun d g => hPpos (Sum.inr (Sum.inl (d, g)))
+  have hpLeaf_pos : ∀ d e g, 0 < pLeaf d e g :=
+    fun d e g =>
+      hPpos (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+  have hq0_pos : ∀ k, 0 < q0 k :=
+    fun k => hPpos (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+  have hq1_pos : ∀ d k, 0 < q1 d k :=
+    fun d k =>
+      hPpos (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+  have hbudget_eq : ∀ i,
+      valueLeafGoods pRoot pMid pLeaf q0 q1 (xRoot i)
+          (xMid i) (xLeaf i) (alpha0 i) (alpha1 i)
+        = wealthLeafGoods E pRoot pMid pLeaf q0 q1 i := by
+    intro i
+    have h := ArrowDebreu.budget_binds (utilityLeafGoods E i)
+      (utilityLeafGoods_semistrict E i)
+      (utilityLeafGoods_nonsatiation E i) P
+      (MaximumTheorem.val P
+        ((toArrowLeafGoods E hendowLeaf_pos).ω i)
+        + ∑ j : Empty, (toArrowLeafGoods E hendowLeaf_pos).θ i j
+            * MaximumTheorem.val P (y j))
+      (z i) (hz i).1 (hz i).2
+    rw [hwealth i, hvalue_z i] at h
+    exact h
+  have hclear_exact : ∀ s, ∑ i, z i s
+      = ∑ i, endowmentLeafGoods E i s := by
+    intro s
+    have h := hcs s
+    simp only [Finset.univ_eq_empty, Finset.sum_empty,
+      add_zero] at h
+    have hdiff : (∑ i, endowmentLeafGoods E i s)
+        - ∑ i, z i s = 0 :=
+      (mul_eq_zero.mp h).resolve_left (hPpos s).ne'
+    linarith
+  have hroot_clear : ∀ g, ∑ i, xRoot i g
+      = (∑ i, E.omegaRoot i g)
+        - ∑ k, reqRoot E.Δ E.stockRoot E.stockMid k g := by
+    intro g
+    have h := hclear_exact (Sum.inl g)
+    have hsum : (∑ i, endowmentLeafGoods E i (Sum.inl g))
+        = (∑ i, E.omegaRoot i g)
+          - ∑ k, reqRoot E.Δ E.stockRoot E.stockMid k g := by
+      show (∑ i, E.endowRoot i g) = _
+      unfold TreeEconomy.endowRoot
+      rw [Finset.sum_sub_distrib]
+      congr 1
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [← Finset.sum_mul, E.theta_sum k, one_mul]
+    rw [hsum] at h
+    exact h
+  have hmid_clear : ∀ d g, ∑ i, xMid i d g
+      = (∑ i, E.omegaMid i d g)
+        - ∑ k, reqMid E.Δ E.stockMid E.stockLeaf k d g := by
+    intro d g
+    have h := hclear_exact (Sum.inr (Sum.inl (d, g)))
+    have hsum :
+        (∑ i, endowmentLeafGoods E i (Sum.inr (Sum.inl (d, g))))
+        = (∑ i, E.omegaMid i d g)
+          - ∑ k, reqMid E.Δ E.stockMid E.stockLeaf k d g := by
+      show (∑ i, E.endowMid i d g) = _
+      unfold TreeEconomy.endowMid
+      rw [Finset.sum_sub_distrib]
+      congr 1
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [← Finset.sum_mul, E.theta_sum k, one_mul]
+    rw [hsum] at h
+    exact h
+  have hleaf_clear : ∀ d e g, ∑ i, xLeaf i d e g
+      = ∑ i, E.endowLeaf i d e g := by
+    intro d e g
+    have h := hclear_exact
+      (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+    exact h
+  have ha0_clear : ∀ k, ∑ i, alpha0 i k = 1 := by
+    intro k
+    have h := hclear_exact (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+    have hsum : (∑ i, endowmentLeafGoods E i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+        = ∑ i, E.theta i k := rfl
+    rw [hsum, E.theta_sum k] at h
+    exact h
+  have ha1_clear : ∀ d k, ∑ i, alpha1 i d k = 1 := by
+    intro d k
+    have h := hclear_exact
+      (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+    have hsum : (∑ i, endowmentLeafGoods E i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+        = ∑ i, E.theta i k := rfl
+    rw [hsum, E.theta_sum k] at h
+    exact h
+  have hmid_agg : ∀ d g,
+      ∑ i, planLeafGoods E (xRoot i) (xMid i) (xLeaf i)
+          (alpha0 i) (alpha1 i) (Sum.inr (Sum.inl d)) g
+      = ((∑ i, E.omegaMid i d g)
+          - ∑ k, reqMid E.Δ E.stockMid E.stockLeaf k d g)
+        + ∑ k, E.divMid k d g := by
+    intro d g
+    simp only [planLeafGoods, Finset.sum_add_distrib]
+    rw [hmid_clear d g]
+    congr 1
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [← Finset.sum_mul, ha0_clear k, one_mul]
+  have hleaf_agg : ∀ d e g,
+      ∑ i, planLeafGoods E (xRoot i) (xMid i) (xLeaf i)
+          (alpha0 i) (alpha1 i) (Sum.inr (Sum.inr (d, e))) g
+      = (∑ i, E.endowLeaf i d e g)
+        + ∑ k, E.divLeaf k d e g := by
+    intro d e g
+    simp only [planLeafGoods, Finset.sum_add_distrib]
+    rw [hleaf_clear d e g]
+    congr 1
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [← Finset.sum_mul, ha1_clear d k, one_mul]
+  have hleaf_value_pos : ∀ i,
+      0 < leafValue pLeaf (E.endowLeaf i) :=
+    fun i => leafValue_pos_of_pos pLeaf (E.endowLeaf i)
+      hpLeaf_pos (fun d e g => hendowLeaf_pos i d e g)
+  have hq1_le : ∀ d k, q1 d k
+      ≤ ∑ e, ∑ g, pLeaf d e g * E.divLeaf k d e g := by
+    intro d0 k0
+    by_contra hcon
+    push Not at hcon
+    have hex : ∃ i, 0 < alpha1 i d0 k0 := by
+      by_contra hnone
+      push Not at hnone
+      have hsum_le : (∑ i, alpha1 i d0 k0) ≤ 0 :=
+        Finset.sum_nonpos fun i _ => hnone i
+      rw [ha1_clear d0 k0] at hsum_le
+      linarith
+    obtain ⟨i, hi⟩ := hex
+    obtain ⟨g0⟩ := ‹Nonempty G›
+    set ε : ℝ := alpha1 i d0 k0 / 2 with hε_def
+    have hε : 0 < ε := by linarith
+    set t : ℝ := ε * (q1 d0 k0
+      - ∑ e, ∑ g, pLeaf d0 e g * E.divLeaf k0 d0 e g)
+      / (2 * pRoot g0) with ht_def
+    have ht : 0 < t := by
+      apply div_pos _ (by linarith [hpRoot_pos g0])
+      exact mul_pos hε (sub_pos.mpr hcon)
+    have hval_alt :
+        valueLeafGoods pRoot pMid pLeaf q0 q1
+            (fun g => xRoot i g + if g = g0 then t else 0)
+            (xMid i)
+            (fun d e g => xLeaf i d e g
+              + if d = d0 then ε * E.divLeaf k0 d e g else 0)
+            (alpha0 i)
+            (fun d k => alpha1 i d k
+              + if d = d0 ∧ k = k0 then -ε else 0)
+          = valueLeafGoods pRoot pMid pLeaf q0 q1 (xRoot i)
+              (xMid i) (xLeaf i) (alpha0 i) (alpha1 i)
+            + pRoot g0 * t
+            + ε * (∑ e, ∑ g, pLeaf d0 e g
+                * E.divLeaf k0 d0 e g)
+            - ε * q1 d0 k0 := by
+      unfold valueLeafGoods valueOf
+      rw [GeneralOwnershipClaimTrade.rootValue_indicator,
+        leafValue_add_div, claimSum_indicator]
+      ring
+    have hbud_alt :
+        valueLeafGoods pRoot pMid pLeaf q0 q1
+            (fun g => xRoot i g + if g = g0 then t else 0)
+            (xMid i)
+            (fun d e g => xLeaf i d e g
+              + if d = d0 then ε * E.divLeaf k0 d e g else 0)
+            (alpha0 i)
+            (fun d k => alpha1 i d k
+              + if d = d0 ∧ k = k0 then -ε else 0)
+          ≤ wealthLeafGoods E pRoot pMid pLeaf q0 q1 i := by
+      rw [hval_alt, hbudget_eq i]
+      have hpt : pRoot g0 * t
+          = ε * (q1 d0 k0
+            - ∑ e, ∑ g, pLeaf d0 e g * E.divLeaf k0 d0 e g)
+            / 2 := by
+        rw [ht_def]
+        field_simp [(hpRoot_pos g0).ne']
+      rw [hpt]
+      have hgap : 0 < ε * (q1 d0 k0
+          - ∑ e, ∑ g, pLeaf d0 e g * E.divLeaf k0 d0 e g) :=
+        mul_pos hε (sub_pos.mpr hcon)
+      linarith
+    have hle := hopt i
+      (fun g => xRoot i g + if g = g0 then t else 0)
+      (xMid i)
+      (fun d e g => xLeaf i d e g
+        + if d = d0 then ε * E.divLeaf k0 d e g else 0)
+      (alpha0 i)
+      (fun d k => alpha1 i d k
+        + if d = d0 ∧ k = k0 then -ε else 0)
+      (fun g => by
+        split_ifs <;> linarith [hxRoot_nonneg i g, ht.le])
+      (hxMid_nonneg i)
+      (fun d e g => by
+        split_ifs with hd
+        · have hdiv := E.divLeaf_nonneg k0 d e g
+          have hprod : 0 ≤ ε * E.divLeaf k0 d e g :=
+            mul_nonneg hε.le hdiv
+          linarith [hxLeaf_nonneg i d e g]
+        · simpa using hxLeaf_nonneg i d e g)
+      (ha0_nonneg i)
+      (fun d k => by
+        by_cases h : d = d0 ∧ k = k0
+        · obtain ⟨rfl, rfl⟩ := h
+          simp only [true_and, ite_true]
+          linarith [hi, hε]
+        · simp [h, ha1_nonneg i d k])
+      hbud_alt
+    have hgt : E.U i (planLeafGoods E (xRoot i) (xMid i)
+          (xLeaf i) (alpha0 i) (alpha1 i))
+        < E.U i (planLeafGoods E
+            (fun g => xRoot i g + if g = g0 then t else 0)
+            (xMid i)
+            (fun d e g => xLeaf i d e g
+              + if d = d0 then ε * E.divLeaf k0 d e g else 0)
+            (alpha0 i)
+            (fun d k => alpha1 i d k
+              + if d = d0 ∧ k = k0 then -ε else 0)) := by
+      apply E.U_mono i
+      · intro n g
+        cases n with
+        | inl _ =>
+            simp only [planLeafGoods]
+            split_ifs <;> linarith [ht.le]
+        | inr n =>
+            cases n with
+            | inl d => simp [planLeafGoods]
+            | inr de =>
+                obtain ⟨d, e⟩ := de
+                simp only [planLeafGoods]
+                by_cases hd : d = d0
+                · have hsum_eq :
+                      (∑ k, (alpha1 i d k
+                          + if d = d0 ∧ k = k0 then -ε else 0)
+                        * E.divLeaf k d e g)
+                      = (∑ k, alpha1 i d k
+                            * E.divLeaf k d e g)
+                        - ε * E.divLeaf k0 d e g := by
+                    calc (∑ k, (alpha1 i d k
+                            + if d = d0 ∧ k = k0 then -ε else 0)
+                          * E.divLeaf k d e g)
+                        = ∑ k, (alpha1 i d k * E.divLeaf k d e g
+                            + if k = k0
+                                then -ε * E.divLeaf k0 d e g
+                              else 0) := by
+                          refine Finset.sum_congr rfl fun k _ => ?_
+                          by_cases hk : k = k0
+                          · subst hk
+                            simp [hd]
+                            ring
+                          · simp [hk]
+                      _ = (∑ k, alpha1 i d k * E.divLeaf k d e g)
+                          + ∑ k, (if k = k0
+                              then -ε * E.divLeaf k0 d e g
+                              else 0) :=
+                          Finset.sum_add_distrib
+                      _ = (∑ k, alpha1 i d k * E.divLeaf k d e g)
+                          - ε * E.divLeaf k0 d e g := by
+                        simp
+                        ring
+                  rw [ite_eq_left hd, hsum_eq]
+                  linarith
+                · simp [hd]
+      · refine ⟨Sum.inl (), g0, ?_⟩
+        simp [planLeafGoods, ht]
+    linarith
+  exact ⟨pRoot, pMid, pLeaf, q0, q1, xRoot, xMid, xLeaf,
+    alpha0, alpha1, hpRoot_pos, hpMid_pos, hpLeaf_pos,
+    hq0_pos, hq1_pos, hP_sum, hxRoot_nonneg, hxMid_nonneg,
+    hxLeaf_nonneg, ha0_nonneg, ha1_nonneg, hbudget_eq, hopt,
+    hroot_clear, hmid_clear, hleaf_clear, ha0_clear, ha1_clear,
+    hmid_agg, hleaf_agg, hleaf_value_pos, hq1_le⟩
+
+/-- Sector form at derived leaf prices, PROVED as stated and
+PARTIAL as a full joint equilibrium. Composing
+`leaf_market_equilibrium_exists` by name with
+`sector_best_response` by name at the derived root,
+intermediate and leaf prices: every sector tuple is capped
+feasible, maximises `sectorProfit` at those prices, has
+nonnegative profit and invests exactly the required minima.
+The final conditional conjunct composes
+`sector_capLarge_best_response` by name: under
+`sectorCapLarge` at the derived prices, an uncapped
+maximiser exists strictly below the cap. Cap largeness at
+derived prices is not derived, sector choice does not feed
+back into dividends or clearing, chosen sector leaf output
+need not equal `divLeaf`, and sector profit receiver is
+NOWHERE. -/
+theorem leaf_market_sector_same_prices [DecidableEq L]
+    (E : TreeEconomy I K D L G)
+    (hendowLeaf_pos : ∀ i d e g, 0 < E.endowLeaf i d e g)
+    (S : SectorTech K D L G) :
+    ∃ (pRoot : G -> ℝ) (pMid : D -> G -> ℝ)
+      (pLeaf : D -> L -> G -> ℝ) (q0 : K -> ℝ)
+      (q1 : D -> K -> ℝ) (xRoot : I -> G -> ℝ)
+      (xMid : I -> D -> G -> ℝ)
+      (xLeaf : I -> D -> L -> G -> ℝ)
+      (alpha0 : I -> K -> ℝ) (alpha1 : I -> D -> K -> ℝ)
+      (z : K -> TreeTuple D L G),
+      LeafMarketEquilibrium E pRoot pMid pLeaf q0 q1 xRoot
+          xMid xLeaf alpha0 alpha1 ∧
+      (∀ k, z k ∈ treeTupleSet S k ∧
+        (∀ z' : TreeTuple D L G, z' ∈ treeTupleSet S k ->
+          sectorProfit pRoot pMid pLeaf z'
+            ≤ sectorProfit pRoot pMid pLeaf (z k)) ∧
+        0 ≤ sectorProfit pRoot pMid pLeaf (z k) ∧
+        (∀ g, (z k).2.2.1 g
+          = reqRoot S.Δ (fun _ => S.stockRoot k)
+              (fun _ => (z k).1) k g) ∧
+        (∀ d g, (z k).2.2.2.1 d g
+          = reqMid S.Δ (fun _ => (z k).1)
+              (fun _ => (z k).2.1) k d g)) ∧
+      ((∀ k, sectorCapLarge S k pRoot pMid pLeaf) ->
+        ∀ k, ∃ w : TreeTuple D L G, w ∈ treeTupleSet S k ∧
+          (∀ w' : TreeTuple D L G, treeFeasible S k w' ->
+            sectorProfit pRoot pMid pLeaf w'
+              ≤ sectorProfit pRoot pMid pLeaf w) ∧
+          0 ≤ sectorProfit pRoot pMid pLeaf w ∧
+          (∀ g, w.2.2.1 g < S.cap k g) ∧
+          (∀ d g, w.2.2.2.1 d g < S.cap k g)) := by
+  obtain ⟨pRoot, pMid, pLeaf, q0, q1, xRoot, xMid, xLeaf,
+    alpha0, alpha1, hleaf⟩ :=
+    leaf_market_equilibrium_exists E hendowLeaf_pos
+  have hpRoot : ∀ g, 0 < pRoot g := hleaf.1
+  have hpMid : ∀ d g, 0 < pMid d g := hleaf.2.1
+  have hpLeaf : ∀ d e g, 0 < pLeaf d e g := hleaf.2.2.1
+  have hchoice : ∀ k, ∃ z : TreeTuple D L G,
+      z ∈ treeTupleSet S k ∧
+      (∀ z' : TreeTuple D L G, z' ∈ treeTupleSet S k ->
+        sectorProfit pRoot pMid pLeaf z'
+          ≤ sectorProfit pRoot pMid pLeaf z) ∧
+      0 ≤ sectorProfit pRoot pMid pLeaf z ∧
+      (∀ g, z.2.2.1 g
+        = reqRoot S.Δ (fun _ => S.stockRoot k) (fun _ => z.1)
+            k g) ∧
+      (∀ d g, z.2.2.2.1 d g
+        = reqMid S.Δ (fun _ => z.1) (fun _ => z.2.1) k d g) :=
+    fun k => sector_best_response S k pRoot pMid pLeaf hpRoot
+      hpMid (fun d e g => (hpLeaf d e g).le)
+  choose z hz using hchoice
+  refine ⟨pRoot, pMid, pLeaf, q0, q1, xRoot, xMid, xLeaf,
+    alpha0, alpha1, z, hleaf, hz, fun hcap k => ?_⟩
+  obtain ⟨w, hw, huncapped, hprofit, hslackR, hslackM,
+    _hreqR, _hreqM⟩ :=
+    sector_capLarge_best_response S k pRoot pMid pLeaf hpRoot
+      hpMid (fun d e g => (hpLeaf d e g).le) (hcap k)
+  exact ⟨w, hw, huncapped, hprofit, hslackR, hslackM⟩
+
+/-- Leaf witness economy: `witnessEconomy` with unit leaf
+endowment at every leaf node, every other field unchanged,
+so leaf endowment positivity holds. -/
+def leafWitnessEconomy :
+    TreeEconomy (Fin 2) Unit Bool Bool Unit :=
+  { witnessEconomy with
+    endowLeaf := fun _ _ _ _ => 1
+    endowLeaf_nonneg := fun _ _ _ _ => zero_le_one }
+
+theorem leafWitness_endowLeaf_pos :
+    ∀ i d e g, 0 < leafWitnessEconomy.endowLeaf i d e g :=
+  fun _ _ _ _ => one_pos
+
+theorem leafWitness_endowLeaf (i : Fin 2) (d e : Bool)
+    (g : Unit) : leafWitnessEconomy.endowLeaf i d e g = 1 :=
+  rfl
+
+theorem leafWitness_divLeaf (k : Unit) (d e : Bool) (g : Unit) :
+    leafWitnessEconomy.divLeaf k d e g = 1 := rfl
+
+/-- R8 witness, applying `leaf_market_equilibrium_exists` by
+name to `leafWitnessEconomy` with
+`leafWitness_endowLeaf_pos`: positive derived leaf prices,
+exact leaf clearing against aggregate endowment `2`,
+aggregate leaf plan consumption `3`, positive leaf endowment
+value, budget exhaustion with the leaf charge, and the strip
+price at most leaf dividend value. No unique price and no
+strip price equality is claimed. -/
+theorem leaf_witness :
+    ∃ (pRoot : Unit -> ℝ) (pMid : Bool -> Unit -> ℝ)
+      (pLeaf : Bool -> Bool -> Unit -> ℝ) (q0 : Unit -> ℝ)
+      (q1 : Bool -> Unit -> ℝ) (xRoot : Fin 2 -> Unit -> ℝ)
+      (xMid : Fin 2 -> Bool -> Unit -> ℝ)
+      (xLeaf : Fin 2 -> Bool -> Bool -> Unit -> ℝ)
+      (alpha0 : Fin 2 -> Unit -> ℝ)
+      (alpha1 : Fin 2 -> Bool -> Unit -> ℝ),
+      (∀ d e g, 0 < pLeaf d e g) ∧
+      (∀ d e g, ∑ i, xLeaf i d e g = 2) ∧
+      (∀ d e g, ∑ i, planLeafGoods leafWitnessEconomy
+          (xRoot i) (xMid i) (xLeaf i) (alpha0 i) (alpha1 i)
+          (Sum.inr (Sum.inr (d, e))) g = 3) ∧
+      (∀ i, 0 < leafValue pLeaf
+          (leafWitnessEconomy.endowLeaf i)) ∧
+      (∀ i, valueLeafGoods pRoot pMid pLeaf q0 q1 (xRoot i)
+          (xMid i) (xLeaf i) (alpha0 i) (alpha1 i)
+        = wealthLeafGoods leafWitnessEconomy pRoot pMid pLeaf
+            q0 q1 i) ∧
+      (∀ d k, q1 d k
+        ≤ ∑ e, ∑ g, pLeaf d e g
+            * leafWitnessEconomy.divLeaf k d e g) ∧
+      (∑ g, pRoot g) + (∑ d, ∑ g, pMid d g)
+        + (∑ d, ∑ e, ∑ g, pLeaf d e g)
+        + (∑ k, q0 k) + (∑ d, ∑ k, q1 d k) = 1 := by
+  obtain ⟨pRoot, pMid, pLeaf, q0, q1, xRoot, xMid, xLeaf,
+    alpha0, alpha1, _hpR, _hpM, hpLeaf, _hq0, _hq1, hsum,
+    _hxR, _hxM, _hxL, _ha0, _ha1, hbudget, _hopt,
+    _hrootclear, _hmidclear, hleafclear, _ha0clear, _ha1clear,
+    _hmidagg, hleafagg, hleafval, hq1le⟩ :=
+    leaf_market_equilibrium_exists leafWitnessEconomy
+      leafWitness_endowLeaf_pos
+  refine ⟨pRoot, pMid, pLeaf, q0, q1, xRoot, xMid, xLeaf,
+    alpha0, alpha1, hpLeaf, fun d e g => ?_,
+    fun d e g => ?_, hleafval, hbudget, hq1le, hsum⟩
+  · have h := hleafclear d e g
+    rw [h]
+    simp only [leafWitness_endowLeaf, Fin.sum_univ_two]
+    norm_num
+  · have h := hleafagg d e g
+    rw [h]
+    simp only [leafWitness_endowLeaf, leafWitness_divLeaf,
+      Fin.sum_univ_two, Finset.univ_unique, Finset.sum_singleton]
+    norm_num
+
+/-- R8 sector witness, applying
+`leaf_market_sector_same_prices` by name to
+`leafWitnessEconomy` and `sectorWitnessTech`: positive
+derived leaf prices, exact leaf clearing against aggregate
+endowment `2`, and a capped feasible sector tuple maximising
+`sectorProfit` at the derived prices with nonnegative
+profit. -/
+theorem leaf_sector_witness :
+    ∃ (pRoot : Unit -> ℝ) (pMid : Bool -> Unit -> ℝ)
+      (pLeaf : Bool -> Bool -> Unit -> ℝ)
+      (xLeaf : Fin 2 -> Bool -> Bool -> Unit -> ℝ)
+      (z : Unit -> TreeTuple Bool Bool Unit),
+      (∀ d e g, 0 < pLeaf d e g) ∧
+      (∀ d e g, ∑ i, xLeaf i d e g = 2) ∧
+      (∀ k, z k ∈ treeTupleSet sectorWitnessTech k ∧
+        (∀ z' : TreeTuple Bool Bool Unit,
+          z' ∈ treeTupleSet sectorWitnessTech k ->
+          sectorProfit pRoot pMid pLeaf z'
+            ≤ sectorProfit pRoot pMid pLeaf (z k)) ∧
+        0 ≤ sectorProfit pRoot pMid pLeaf (z k)) := by
+  obtain ⟨pRoot, pMid, pLeaf, _q0, _q1, _xRoot, _xMid, xLeaf,
+    _alpha0, _alpha1, z, hleaf, hsector, _hcap⟩ :=
+    leaf_market_sector_same_prices leafWitnessEconomy
+      leafWitness_endowLeaf_pos sectorWitnessTech
+  obtain ⟨_hpR, _hpM, hpLeaf, _hq0, _hq1, _hsum, _hxR, _hxM,
+    _hxL, _ha0, _ha1, _hbudget, _hopt, _hrootclear,
+    _hmidclear, hleafclear, _ha0clear, _ha1clear, _hmidagg,
+    _hleafagg, _hleafval, _hq1le⟩ := hleaf
+  refine ⟨pRoot, pMid, pLeaf, xLeaf, z, hpLeaf,
+    fun d e g => ?_, fun k => ?_⟩
+  · have h := hleafclear d e g
+    rw [h]
+    simp only [leafWitness_endowLeaf, Fin.sum_univ_two]
+    norm_num
+  · obtain ⟨hz, hmax, hprofit, _hreqR, _hreqM⟩ := hsector k
+    exact ⟨hz, hmax, hprofit⟩
+
+/-- NEGATIVE dropping `hendowLeaf_pos` in the same model:
+`witnessEconomy` has zero leaf endowment, so exact leaf
+clearing with nonnegative chosen leaf goods forces every
+chosen leaf goods quantity to zero and leaf endowment value
+to zero at any leaf prices. The leaf goods market is empty
+without leaf endowment positivity, and the positive leaf
+endowment value conclusion of the headline fails. -/
+theorem leaf_endowment_pos_NEGATIVE
+    (pLeaf : Bool -> Bool -> Unit -> ℝ)
+    (xLeaf : Fin 2 -> Bool -> Bool -> Unit -> ℝ)
+    (hxLeaf : ∀ i d e g, 0 ≤ xLeaf i d e g)
+    (hclear : ∀ d e g, ∑ i, xLeaf i d e g
+      = ∑ i, witnessEconomy.endowLeaf i d e g) :
+    (∀ i d e g, xLeaf i d e g = 0) ∧
+    ∀ i, leafValue pLeaf (witnessEconomy.endowLeaf i) = 0 := by
+  constructor
+  · intro i d e g
+    have h := hclear d e g
+    have hzero : (∑ j, xLeaf j d e g) = 0 := by
+      rw [h]
+      simp [witnessEconomy]
+    exact (Finset.sum_eq_zero_iff_of_nonneg
+      (fun j _ => hxLeaf j d e g)).mp hzero i (Finset.mem_univ i)
+  · intro i
+    unfold leafValue
+    simp [witnessEconomy]
+
+/-! R8 closing limits. Proved in this round: leaf goods as
+root-traded dated commodities with chosen leaf goods in the
+plan, leaf endowment positivity as a named hypothesis, the
+leaf endowment budget charge in wealth, positive derived
+leaf prices jointly normalised with all other prices, exact
+leaf clearing, aggregate leaf plan consumption, budget
+exhaustion and joint optimality including leaf goods, the
+leaf strip price at most leaf dividend value by replication,
+sector best response at the derived prices composing
+`sector_best_response` by name, and the conditional uncapped
+sector conclusion composing `sector_capLarge_best_response`
+by name under cap largeness at derived prices. PARTIAL as a
+full joint equilibrium and OPEN: strip price equality with
+dividend value, since the reverse replication needs one
+household goods holdings dominating the dividend bundle;
+sector output feeding back into dividends and clearing, so
+chosen sector leaf output need not equal `divLeaf` and this
+is not a firm equilibrium; joining the leaf commodity to the
+Kakutani fixed point of R5 to R7, where
+`joint_boxLarge_equilibrium_exists` still has supplied leaf
+prices and cap largeness or slack at equilibrium prices is
+not derived; resale, rebalancing, intermediate node budgets
+and Euler equations; and receivers for sector profit, output
+buyers and investment suppliers. No quantity is paid twice:
+leaf goods purchases are PAID through the budget with net
+zero by exact clearing, leaf dividends are PAID in kind by
+definition with production cost NOWHERE, the strip price gap
+below dividend value is NOWHERE, and sector output value in
+`sectorProfit` remains accounting only with buyer, supplier
+and profit receiver NOWHERE. -/
+
+
+/-! ### Kakutani leaf join round (R9): leaf goods inside the
+joint fixed point
+
+Status: headline PROVED as stated under the named box
+hypothesis `jointLeafBoxLarge`, PARTIAL as a full joint
+equilibrium. This round joins the leaf commodity of R8 to
+the Kakutani fixed point of R5 to R7. Leaf goods are
+commodity coordinates inside the fixed point: the price
+vector lives on the enlarged simplex over `CommodityLeaf`,
+so the leaf price `leafPrices p` is endogenous, extracted
+from the fixed point price, not supplied. Sector choice is
+the argmax correspondence jointly in root, intermediate
+and leaf prices, household demand is over root,
+intermediate and leaf goods and both strips with sector
+intermediate and leaf output as the dividend bundles, so
+sector output feeds dividends and clearing at the same
+fixed point. Investment is charged once to initial owners
+through joint wealth and counted once as a use of root and
+intermediate goods in excess demand; output is paid in
+kind once through strip holdings multiplying sector
+output, on top of chosen intermediate and leaf goods;
+leaf goods clear against aggregate leaf endowment, which
+is charged in wealth at the derived leaf price under
+`hendowLeaf_pos` in `JointLeafEconomy`. The exact Walras
+identity holds, the box is strictly nonbinding under
+`jointLeafBoxLarge`, root, intermediate and leaf goods
+prices are positive, root, intermediate and leaf goods
+clear exactly, positive price strips clear exactly, zero
+price strips are reallocated to initial holdings with
+plan and value unchanged and then every enlarged
+commodity clears exactly, budget exhaustion and unboxed
+household optimality hold, and sector investment equals
+the required minima for the chosen stocks. Each strip
+price is positive or the corresponding sector output is
+identically zero, and each strip price is at most the
+value of its sector output dividend bundle at derived
+goods prices, by replication. Equality of strip price
+and dividend value is OPEN, as in R8: the reverse
+replication needs one household goods holdings dominating
+the dividend bundle. Conditional uncapped sector choice
+holds under `sectorCapLarge` at the derived prices or
+under strict cap slack at the equilibrium tuples; cap
+largeness and slack at equilibrium prices are not
+derived, and cap affordability points against them.
+Resale, rebalancing, intermediate node budgets and Euler
+equations remain OPEN. Sector profit is accounting only:
+profit receiver, output buyer and investment supplier are
+NOWHERE. The supplied leaf price theorem
+`joint_boxLarge_equilibrium_exists` is not composed for
+the headline, because its commodity space has no leaf
+coordinate and its leaf prices are supplied; it is
+composed by name only in the labelled supplied price
+comparison `jointLeaf_suppliedLeaf_comparison`. The leaf
+market machinery of R8 is reused through `CommodityLeaf`,
+`planLeafGoods`, `leafValue` and the replication form;
+`sector_best_response` is reused through
+`sector_capLarge_best_response` in the conditional
+uncapped conclusion, and the Kakutani ingredients are the
+sector argmax closed graph and household demand closed
+graph, here jointly in derived leaf prices.
+
+Leak table, R9.
+* Sector root and intermediate investment: PAID once by
+  initial owners through the wealth deduction in
+  proportion to `theta`, counted once in root and
+  intermediate goods excess demand, and equal to the
+  required minima at the headline. Investment supplier
+  as an agent NOWHERE. The investment cost term inside
+  `sectorProfit` is accounting only and is not a second
+  charge.
+* Sector intermediate and leaf output: PAID in kind once
+  to strip holders through holdings multiplying sector
+  output in `planLeafWithDividends`, on top of chosen
+  goods. Output value inside `sectorProfit` is accounting
+  only, output buyer NOWHERE, and is not also paid in
+  goods or wealth.
+* Leaf goods purchases: PAID by buyers to selling
+  households through the root budget at derived leaf
+  prices; aggregate net purchases are zero by exact leaf
+  clearing. Leaf endowment value is PAID in wealth at
+  derived leaf prices and is strictly positive.
+* Strip purchases: PAID by buyers to selling households
+  through the household budget, with initial holdings in
+  wealth. Reallocated zero price strips have value zero
+  before and after and pay zero dividend, CANCELS
+  exactly. The gap between a strip price and its
+  dividend value is paid to no one: NOWHERE, and equality
+  is OPEN.
+* Sector profit receiver, initial stock payment,
+  terminal stock value, stock slack value, resale
+  proceeds and issuance proceeds: NOWHERE, and none is
+  claimed. No quantity is counted twice: investment is
+  charged once, output is received in kind once, leaf
+  endowment goods are counted once in clearing, and
+  profit is never added to wealth.
+
+Witness. `jointLeafWitnessEconomy` is `leafWitnessEconomy`
+with `jointWitnessTech` and box bound `10`.
+`jointLeaf_witness` applies the headline by name and
+retains positive derived leaf prices, exact leaf clearing
+against aggregate leaf endowment `2`, exact root and
+intermediate clearing against `2` after sector investment,
+strip dichotomy and strip price inequalities, budget
+exhaustion, unboxed optimality and exact clearing of
+every enlarged commodity after reallocation. No unique
+price and no strip price equality is claimed.
+
+NEGATIVE. Dropping exactly `jointLeafBoxLarge` in its
+strip part: with box bound `1 / 4` and two households,
+every boxed allocation has aggregate root strip holding
+at most `1 / 2`, so exact strip clearing against supply
+one inside the box is impossible. -/
+
+/-- Root goods prices extracted from an enlarged commodity
+price vector with leaf goods. -/
+def rootPricesLeaf (p : CommodityLeaf G D L K -> ℝ) :
+    G -> ℝ :=
+  fun g => p (Sum.inl g)
+
+/-- Intermediate goods prices extracted from an enlarged
+commodity price vector with leaf goods. -/
+def midPricesLeaf (p : CommodityLeaf G D L K -> ℝ) :
+    D -> G -> ℝ :=
+  fun d g => p (Sum.inr (Sum.inl (d, g)))
+
+/-- Leaf goods prices extracted from an enlarged commodity
+price vector. At the R9 fixed point these prices are
+endogenous coordinates of the simplex price, not supplied. -/
+def leafPrices (p : CommodityLeaf G D L K -> ℝ) :
+    D -> L -> G -> ℝ :=
+  fun d e g => p (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+
+/-- Sector best response correspondence jointly in root,
+intermediate and leaf prices, composing
+`MaximumTheorem.argmax` by name over the constant
+constraint set `treeTupleSet S k`. Unlike
+`sectorBestResponseSet`, leaf prices are a variable of
+the correspondence here, so the closed graph is joint in
+derived leaf prices. -/
+def sectorBestResponseSetLeaf (S : SectorTech K D L G)
+    (k : K)
+    (prices : (G -> ℝ) × (D -> G -> ℝ)
+      × (D -> L -> G -> ℝ)) :
+    Set (TreeTuple D L G) :=
+  MaximumTheorem.argmax
+    (fun pr : ((G -> ℝ) × (D -> G -> ℝ)
+        × (D -> L -> G -> ℝ)) × TreeTuple D L G =>
+      sectorProfit pr.1.1 pr.1.2.1 pr.1.2.2 pr.2)
+    (fun _ => treeTupleSet S k) prices
+
+theorem mem_sectorBestResponseSetLeaf
+    (S : SectorTech K D L G) (k : K)
+    (prices : (G -> ℝ) × (D -> G -> ℝ)
+      × (D -> L -> G -> ℝ))
+    (z : TreeTuple D L G) :
+    z ∈ sectorBestResponseSetLeaf S k prices ↔
+      z ∈ treeTupleSet S k ∧
+      ∀ z' : TreeTuple D L G, z' ∈ treeTupleSet S k ->
+        sectorProfit prices.1 prices.2.1 prices.2.2 z'
+          ≤ sectorProfit prices.1 prices.2.1 prices.2.2 z :=
+  Iff.rfl
+
+/-- Sector profit is jointly continuous in root,
+intermediate and leaf prices and the sector tuple. The
+leaf term is now a product of leaf price and leaf output,
+both variables. -/
+theorem sectorProfit_continuous_triple :
+    Continuous
+      (fun pr : ((G -> ℝ) × (D -> G -> ℝ)
+          × (D -> L -> G -> ℝ)) × TreeTuple D L G =>
+        sectorProfit pr.1.1 pr.1.2.1 pr.1.2.2 pr.2) := by
+  have hpR : ∀ g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ)
+          × (D -> L -> G -> ℝ)) × TreeTuple D L G =>
+        pr.1.1 g :=
+    fun g => (continuous_apply g).comp
+      (continuous_fst.comp continuous_fst)
+  have hpM : ∀ d g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ)
+          × (D -> L -> G -> ℝ)) × TreeTuple D L G =>
+        pr.1.2.1 d g :=
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
+        (continuous_fst.comp
+          (continuous_snd.comp continuous_fst)))
+  have hpL : ∀ d e g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ)
+          × (D -> L -> G -> ℝ)) × TreeTuple D L G =>
+        pr.1.2.2 d e g :=
+    fun d e g => (continuous_apply g).comp
+      ((continuous_apply e).comp
+        ((continuous_apply d).comp
+          (continuous_snd.comp
+            (continuous_snd.comp continuous_fst))))
+  have hcR : ∀ g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ)
+          × (D -> L -> G -> ℝ)) × TreeTuple D L G =>
+        pr.2.2.2.1 g :=
+    fun g => (continuous_apply g).comp
+      (continuous_fst.comp
+        (continuous_snd.comp
+          (continuous_snd.comp continuous_snd)))
+  have hcM : ∀ d g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ)
+          × (D -> L -> G -> ℝ)) × TreeTuple D L G =>
+        pr.2.2.2.2.1 d g :=
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
+        (continuous_fst.comp
+          (continuous_snd.comp
+            (continuous_snd.comp
+              (continuous_snd.comp continuous_snd)))))
+  have hcOM : ∀ d g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ)
+          × (D -> L -> G -> ℝ)) × TreeTuple D L G =>
+        pr.2.2.2.2.2.1 d g :=
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
+        (continuous_fst.comp
+          (continuous_snd.comp
+            (continuous_snd.comp
+              (continuous_snd.comp
+                (continuous_snd.comp continuous_snd))))))
+  have hcOL : ∀ d e g, Continuous
+      fun pr : ((G -> ℝ) × (D -> G -> ℝ)
+          × (D -> L -> G -> ℝ)) × TreeTuple D L G =>
+        pr.2.2.2.2.2.2 d e g :=
+    fun d e g => (continuous_apply g).comp
+      ((continuous_apply e).comp
+        ((continuous_apply d).comp
+          (continuous_snd.comp
+            (continuous_snd.comp
+              (continuous_snd.comp
+                (continuous_snd.comp
+                  (continuous_snd.comp continuous_snd)))))))
+  unfold sectorProfit
+  refine Continuous.sub (Continuous.sub
+    (Continuous.add ?_ ?_) ?_) ?_
+  · exact continuous_finsetSum _ fun d _ =>
+      continuous_finsetSum _ fun g _ =>
+        (hpM d g).mul (hcOM d g)
+  · exact continuous_finsetSum _ fun d _ =>
+      continuous_finsetSum _ fun e _ =>
+        continuous_finsetSum _ fun g _ =>
+          (hpL d e g).mul (hcOL d e g)
+  · exact continuous_finsetSum _ fun g _ =>
+      (hpR g).mul (hcR g)
+  · exact continuous_finsetSum _ fun d _ =>
+      continuous_finsetSum _ fun g _ =>
+        (hpM d g).mul (hcM d g)
+
+theorem sectorBestResponseSetLeaf_nonempty
+    (S : SectorTech K D L G) (k : K)
+    (prices : (G -> ℝ) × (D -> G -> ℝ)
+      × (D -> L -> G -> ℝ)) :
+    (sectorBestResponseSetLeaf S k prices).Nonempty :=
+  MaximumTheorem.argmax_nonempty _ _ prices
+    (treeTupleSet_compact S k) (treeTupleSet_nonempty S k)
+    (sectorProfit_continuous prices.1 prices.2.1 prices.2.2)
+
+theorem sectorBestResponseSetLeaf_convex
+    (S : SectorTech K D L G) (k : K)
+    (prices : (G -> ℝ) × (D -> G -> ℝ)
+      × (D -> L -> G -> ℝ)) :
+    Convex ℝ (sectorBestResponseSetLeaf S k prices) := by
+  intro z hz w hw a b ha hb hab
+  rw [mem_sectorBestResponseSetLeaf] at hz hw ⊢
+  refine ⟨treeTupleSet_convex S k hz.1 hw.1 ha hb hab,
+    fun z' hz' => ?_⟩
+  rw [sectorProfit_mix]
+  have h1 := mul_le_mul_of_nonneg_left (hz.2 z' hz') ha
+  have h2 := mul_le_mul_of_nonneg_left (hw.2 z' hz') hb
+  have h3 : a * sectorProfit prices.1 prices.2.1 prices.2.2 z'
+      + b * sectorProfit prices.1 prices.2.1 prices.2.2 z'
+      = sectorProfit prices.1 prices.2.1 prices.2.2 z' := by
+    rw [← add_mul, hab, one_mul]
+  linarith
+
+/-- Closed graph of the sector best response correspondence
+jointly in root, intermediate and leaf prices and tuples,
+composing `MaximumTheorem.argmax_closedGraph` by name with
+`sectorProfit_continuous_triple`. -/
+theorem sectorBestResponseSetLeaf_closedGraph
+    (S : SectorTech K D L G) (k : K) :
+    IsClosed {pr : ((G -> ℝ) × (D -> G -> ℝ)
+        × (D -> L -> G -> ℝ)) × TreeTuple D L G |
+      pr.2 ∈ sectorBestResponseSetLeaf S k pr.1} :=
+  MaximumTheorem.argmax_closedGraph _
+    sectorProfit_continuous_triple _
+    ((treeTupleSet_closed S k).preimage continuous_snd)
+    (fun _ y hy _ _ =>
+      ⟨fun _ => y, fun _ => hy, tendsto_const_nhds⟩)
+
+theorem sectorBestResponseSetLeaf_compact
+    (S : SectorTech K D L G) (k : K)
+    (prices : (G -> ℝ) × (D -> G -> ℝ)
+      × (D -> L -> G -> ℝ)) :
+    IsCompact (sectorBestResponseSetLeaf S k prices) := by
+  have hclosed : IsClosed
+      (sectorBestResponseSetLeaf S k prices) := by
+    have h := (sectorBestResponseSetLeaf_closedGraph S k).preimage
+      (continuous_const.prodMk continuous_id :
+        Continuous fun z : TreeTuple D L G => (prices, z))
+    exact h
+  exact (treeTupleSet_compact S k).of_isClosed_subset hclosed
+    (fun z hz => ((mem_sectorBestResponseSetLeaf S k prices
+      z).mp hz).1)
+
+/-- Consumption plan over the enlarged bundle with dividend
+bundles as parameters: chosen root goods, chosen
+intermediate goods plus root strip holdings times the
+parameter intermediate dividend bundle, and chosen leaf
+goods plus contingent strip holdings times the parameter
+leaf dividend bundle. The leaf endowment is not added,
+because it is a priced endowment coordinate traded at the
+root, as in `planLeafGoods`. At the definitional dividend
+bundles this is `planLeafGoods`, by
+`planLeafWithDividends_eq_planLeafGoods`. -/
+def planLeafWithDividends
+    (divMidParam : K -> D -> G -> ℝ)
+    (divLeafParam : K -> D -> L -> G -> ℝ)
+    (z : CommodityLeaf G D L K -> ℝ) : Node D L -> G -> ℝ :=
+  fun n g => match n with
+    | Sum.inl _ => z (Sum.inl g)
+    | Sum.inr (Sum.inl d) =>
+        z (Sum.inr (Sum.inl (d, g)))
+          + ∑ k, z (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+              * divMidParam k d g
+    | Sum.inr (Sum.inr (d, e)) =>
+        z (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+          + ∑ k, z (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inr (d, k)))))
+              * divLeafParam k d e g
+
+theorem planLeafWithDividends_eq_planLeafGoods
+    (E : TreeEconomy I K D L G)
+    (z : CommodityLeaf G D L K -> ℝ) :
+    planLeafWithDividends E.divMid E.divLeaf z
+      = planLeafGoods E (fun g => z (Sum.inl g))
+          (fun d g => z (Sum.inr (Sum.inl (d, g))))
+          (fun d e g =>
+            z (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+          (fun k =>
+            z (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+          (fun d k =>
+            z (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k)))))) := rfl
+
+theorem planLeafWithDividends_affine
+    (divMidParam : K -> D -> G -> ℝ)
+    (divLeafParam : K -> D -> L -> G -> ℝ)
+    (z w : CommodityLeaf G D L K -> ℝ) (a b : ℝ)
+    (_hab : a + b = 1) :
+    planLeafWithDividends divMidParam divLeafParam
+        (a • z + b • w)
+      = a • planLeafWithDividends divMidParam divLeafParam z
+        + b • planLeafWithDividends divMidParam divLeafParam w := by
+  have hsum : ∀ (u v div : K -> ℝ),
+      (∑ k, (a * u k + b * v k) * div k)
+        = a * (∑ k, u k * div k) + b * (∑ k, v k * div k) := by
+    intro u v div
+    rw [Finset.mul_sum, Finset.mul_sum,
+      ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun k _ => by ring
+  funext n g
+  cases n with
+  | inl _ =>
+      simp [planLeafWithDividends, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+  | inr n =>
+      cases n with
+      | inl d =>
+          simp only [planLeafWithDividends, Pi.add_apply,
+            Pi.smul_apply, smul_eq_mul]
+          rw [hsum]
+          ring
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          simp only [planLeafWithDividends, Pi.add_apply,
+            Pi.smul_apply, smul_eq_mul]
+          rw [hsum]
+          ring
+
+theorem utilityLeafWithDividends_concave
+    (E : TreeEconomy I K D L G) (i : I)
+    (divMidParam : K -> D -> G -> ℝ)
+    (divLeafParam : K -> D -> L -> G -> ℝ) :
+    ConcaveOn ℝ Set.univ
+      (fun z : CommodityLeaf G D L K -> ℝ =>
+        E.U i (planLeafWithDividends divMidParam
+          divLeafParam z)) := by
+  refine ⟨convex_univ, ?_⟩
+  intro z _ w _ a b ha hb hab
+  have h := (E.U_concave i).2
+    (x := planLeafWithDividends divMidParam divLeafParam z)
+    (y := planLeafWithDividends divMidParam divLeafParam w)
+    (Set.mem_univ _) (Set.mem_univ _) ha hb hab
+  rw [← planLeafWithDividends_affine divMidParam divLeafParam
+    z w a b hab] at h
+  exact h
+
+/-- Household budget set in the enlarged commodity space at
+parameter prices and parameter wealth, inside the box
+`[0, M]`. -/
+def budgetLeafBox (M : ℝ)
+    (price : CommodityLeaf G D L K -> ℝ) (wealth : ℝ) :
+    Set (CommodityLeaf G D L K -> ℝ) :=
+  {z | (∀ s, 0 ≤ z s ∧ z s ≤ M)
+    ∧ MaximumTheorem.val price z ≤ wealth}
+
+theorem budgetLeafBox_convex (M : ℝ)
+    (price : CommodityLeaf G D L K -> ℝ) (wealth : ℝ) :
+    Convex ℝ (budgetLeafBox M price wealth) := by
+  intro z hz w hw a b ha hb hab
+  refine ⟨fun s => ⟨?_, ?_⟩, ?_⟩
+  · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    exact add_nonneg (mul_nonneg ha (hz.1 s).1)
+      (mul_nonneg hb (hw.1 s).1)
+  · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    have h1 := mul_le_mul_of_nonneg_left (hz.1 s).2 ha
+    have h2 := mul_le_mul_of_nonneg_left (hw.1 s).2 hb
+    have h3 : a * M + b * M = M := by
+      rw [← add_mul, hab, one_mul]
+    linarith
+  · rw [MaximumTheorem.val_lin]
+    have h1 := mul_le_mul_of_nonneg_left hz.2 ha
+    have h2 := mul_le_mul_of_nonneg_left hw.2 hb
+    have h3 : a * wealth + b * wealth = wealth := by
+      rw [← add_mul, hab, one_mul]
+    linarith
+
+theorem budgetLeafBox_compact (M : ℝ)
+    (price : CommodityLeaf G D L K -> ℝ) (wealth : ℝ) :
+    IsCompact (budgetLeafBox M price wealth) := by
+  have hclosed : IsClosed (budgetLeafBox M price wealth) := by
+    show IsClosed ({z : CommodityLeaf G D L K -> ℝ |
+          ∀ s, 0 ≤ z s ∧ z s ≤ M}
+        ∩ {z : CommodityLeaf G D L K -> ℝ |
+          MaximumTheorem.val price z ≤ wealth})
+    refine IsClosed.inter ?_
+      (isClosed_le (MaximumTheorem.val_continuous_right price)
+        continuous_const)
+    simp only [Set.ofPred_forall, Set.ofPred_and]
+    exact isClosed_iInter fun s =>
+      (isClosed_le continuous_const (continuous_apply s)).inter
+        (isClosed_le (continuous_apply s) continuous_const)
+  have hsub : budgetLeafBox M price wealth
+      ⊆ Set.pi Set.univ (fun _ : CommodityLeaf G D L K =>
+          Set.Icc (0 : ℝ) M) :=
+    fun z hz s _ => hz.1 s
+  exact (isCompact_univ_pi fun _ =>
+    isCompact_Icc).of_isClosed_subset hclosed hsub
+
+theorem budgetLeafBox_nonempty (M wealth : ℝ)
+    (hM : 0 ≤ M) (hwealth : 0 ≤ wealth)
+    (price : CommodityLeaf G D L K -> ℝ) :
+    (budgetLeafBox M price wealth).Nonempty := by
+  refine ⟨0, fun s => ⟨le_refl 0, ?_⟩, ?_⟩
+  · show (0 : CommodityLeaf G D L K -> ℝ) s ≤ M
+    simp only [Pi.zero_apply]
+    exact hM
+  · simp only [MaximumTheorem.val, Pi.zero_apply, mul_zero,
+      Finset.sum_const_zero]
+    exact hwealth
+
+/-- Household demand over the enlarged bundle, parametric in
+prices, dividend bundles and wealth, composing
+`MaximumTheorem.argmax` by name. Wealth is strictly
+positive in the parameter subtype, as in
+`demandWithDividends`. -/
+def demandLeafWithDividends (E : TreeEconomy I K D L G)
+    (i : I) (M : ℝ)
+    (pr : {q : (CommodityLeaf G D L K -> ℝ)
+        × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+        × ℝ // 0 < q.2.2.2}) :
+    Set (CommodityLeaf G D L K -> ℝ) :=
+  MaximumTheorem.argmax
+    (fun q : {q : (CommodityLeaf G D L K -> ℝ)
+          × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+          × ℝ // 0 < q.2.2.2}
+        × (CommodityLeaf G D L K -> ℝ) =>
+      E.U i (planLeafWithDividends q.1.1.2.1 q.1.1.2.2.1
+        q.2))
+    (fun q => budgetLeafBox M q.1.1 q.1.2.2.2) pr
+
+theorem mem_demandLeafWithDividends
+    (E : TreeEconomy I K D L G) (i : I) (M : ℝ)
+    (pr : {q : (CommodityLeaf G D L K -> ℝ)
+        × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+        × ℝ // 0 < q.2.2.2})
+    (z : CommodityLeaf G D L K -> ℝ) :
+    z ∈ demandLeafWithDividends E i M pr ↔
+      z ∈ budgetLeafBox M pr.1.1 pr.1.2.2.2 ∧
+      ∀ z' : CommodityLeaf G D L K -> ℝ,
+        z' ∈ budgetLeafBox M pr.1.1 pr.1.2.2.2 ->
+        E.U i (planLeafWithDividends pr.1.2.1 pr.1.2.2.1 z')
+          ≤ E.U i (planLeafWithDividends pr.1.2.1
+              pr.1.2.2.1 z) :=
+  Iff.rfl
+
+/-- The enlarged demand objective is jointly continuous in
+prices, dividend bundles, wealth and the chosen bundle,
+including chosen leaf goods and the bilinear strip terms. -/
+theorem demandLeafObjective_continuous
+    (E : TreeEconomy I K D L G) (i : I) :
+    Continuous
+      (fun q : {q : (CommodityLeaf G D L K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (CommodityLeaf G D L K -> ℝ) =>
+        E.U i (planLeafWithDividends q.1.1.2.1 q.1.1.2.2.1
+          q.2)) := by
+  have hchoice : ∀ s : CommodityLeaf G D L K, Continuous
+      (fun q : {q : (CommodityLeaf G D L K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (CommodityLeaf G D L K -> ℝ) => q.2 s) :=
+    fun s => (continuous_apply s).comp continuous_snd
+  have hdivMid : ∀ k d g, Continuous
+      (fun q : {q : (CommodityLeaf G D L K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (CommodityLeaf G D L K -> ℝ) =>
+        q.1.1.2.1 k d g) :=
+    fun k d g => (continuous_apply g).comp
+      ((continuous_apply d).comp
+        ((continuous_apply k).comp
+          (continuous_fst.comp
+            (continuous_snd.comp
+              (continuous_subtype_val.comp
+                continuous_fst)))))
+  have hdivLeaf : ∀ k d e g, Continuous
+      (fun q : {q : (CommodityLeaf G D L K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (CommodityLeaf G D L K -> ℝ) =>
+        q.1.1.2.2.1 k d e g) :=
+    fun k d e g => (continuous_apply g).comp
+      ((continuous_apply e).comp
+        ((continuous_apply d).comp
+          ((continuous_apply k).comp
+            (continuous_fst.comp
+              (continuous_snd.comp
+                (continuous_snd.comp
+                  (continuous_subtype_val.comp
+                    continuous_fst)))))))
+  apply (E.U_cont i).comp
+  apply continuous_pi
+  intro n
+  apply continuous_pi
+  intro g
+  cases n with
+  | inl _ =>
+      show Continuous
+        (fun q : {q : (CommodityLeaf G D L K -> ℝ)
+              × (K -> D -> G -> ℝ)
+              × (K -> D -> L -> G -> ℝ) × ℝ
+              // 0 < q.2.2.2}
+            × (CommodityLeaf G D L K -> ℝ) =>
+          q.2 (Sum.inl g))
+      exact hchoice (Sum.inl g)
+  | inr n =>
+      cases n with
+      | inl d =>
+          show Continuous
+            (fun q : {q : (CommodityLeaf G D L K -> ℝ)
+                  × (K -> D -> G -> ℝ)
+                  × (K -> D -> L -> G -> ℝ) × ℝ
+                  // 0 < q.2.2.2}
+                × (CommodityLeaf G D L K -> ℝ) =>
+              q.2 (Sum.inr (Sum.inl (d, g)))
+                + ∑ k, q.2 (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inl k))))
+                    * q.1.1.2.1 k d g)
+          exact (hchoice (Sum.inr (Sum.inl (d, g)))).add
+            (continuous_finsetSum _ fun k _ =>
+              (hchoice (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inl k))))).mul
+                (hdivMid k d g))
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          show Continuous
+            (fun q : {q : (CommodityLeaf G D L K -> ℝ)
+                  × (K -> D -> G -> ℝ)
+                  × (K -> D -> L -> G -> ℝ) × ℝ
+                  // 0 < q.2.2.2}
+                × (CommodityLeaf G D L K -> ℝ) =>
+              q.2 (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+                + ∑ k, q.2 (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d, k)))))
+                    * q.1.1.2.2.1 k d e g)
+          exact (hchoice (Sum.inr (Sum.inr
+              (Sum.inl ((d, e), g))))).add
+            (continuous_finsetSum _ fun k _ =>
+              (hchoice (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inr (d, k)))))).mul
+                (hdivLeaf k d e g))
+
+theorem budgetLeafBox_closedGraph (M : ℝ) :
+    IsClosed {q : {q : (CommodityLeaf G D L K -> ℝ)
+          × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+          × ℝ // 0 < q.2.2.2}
+        × (CommodityLeaf G D L K -> ℝ) |
+      q.2 ∈ budgetLeafBox M q.1.1.1 q.1.1.2.2.2} := by
+  have hprice : Continuous
+      (fun q : {q : (CommodityLeaf G D L K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (CommodityLeaf G D L K -> ℝ) => q.1.1.1) :=
+    continuous_fst.comp
+      (continuous_subtype_val.comp continuous_fst)
+  have hwealth : Continuous
+      (fun q : {q : (CommodityLeaf G D L K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (CommodityLeaf G D L K -> ℝ) => q.1.1.2.2.2) :=
+    continuous_snd.comp
+      (continuous_snd.comp
+        (continuous_snd.comp
+          (continuous_subtype_val.comp continuous_fst)))
+  have hval : Continuous
+      (fun q : {q : (CommodityLeaf G D L K -> ℝ)
+            × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+            × ℝ // 0 < q.2.2.2}
+          × (CommodityLeaf G D L K -> ℝ) =>
+        MaximumTheorem.val q.1.1.1 q.2) :=
+    MaximumTheorem.val_continuous_pair.comp
+      (hprice.prodMk continuous_snd)
+  show IsClosed ({q : {q : (CommodityLeaf G D L K -> ℝ)
+          × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+          × ℝ // 0 < q.2.2.2}
+        × (CommodityLeaf G D L K -> ℝ) |
+        ∀ s, 0 ≤ q.2 s ∧ q.2 s ≤ M}
+      ∩ {q : {q : (CommodityLeaf G D L K -> ℝ)
+          × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+          × ℝ // 0 < q.2.2.2}
+        × (CommodityLeaf G D L K -> ℝ) |
+        MaximumTheorem.val q.1.1.1 q.2 ≤ q.1.1.2.2.2})
+  refine IsClosed.inter ?_ (isClosed_le hval hwealth)
+  simp only [Set.ofPred_forall, Set.ofPred_and]
+  exact isClosed_iInter fun s =>
+    (isClosed_le continuous_const
+      ((continuous_apply s).comp continuous_snd)).inter
+        (isClosed_le ((continuous_apply s).comp continuous_snd)
+          continuous_const)
+
+/-- Lower hemicontinuity of the enlarged parameter budget
+correspondence, by the same scaling argument as
+`budgetWithDividends_lhc`, using strictly positive wealth
+at the limit. -/
+theorem budgetLeafBox_lhc (M : ℝ)
+    (p : {q : (CommodityLeaf G D L K -> ℝ)
+        × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+        × ℝ // 0 < q.2.2.2})
+    (y : CommodityLeaf G D L K -> ℝ)
+    (hy : y ∈ budgetLeafBox M p.1.1 p.1.2.2.2)
+    (qseq : ℕ -> {q : (CommodityLeaf G D L K -> ℝ)
+        × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+        × ℝ // 0 < q.2.2.2})
+    (hq : Filter.Tendsto qseq Filter.atTop (nhds p)) :
+    ∃ w : ℕ -> CommodityLeaf G D L K -> ℝ,
+      (∀ n, w n ∈ budgetLeafBox M (qseq n).1.1
+        (qseq n).1.2.2.2) ∧
+      Filter.Tendsto w Filter.atTop (nhds y) := by
+  have hscale_nonneg : ∀ n, 0 ≤ (qseq n).1.2.2.2
+      / max (MaximumTheorem.val (qseq n).1.1 y)
+          (qseq n).1.2.2.2 :=
+    fun n => div_nonneg (qseq n).2.le
+      (lt_max_of_lt_right (qseq n).2).le
+  have hscale_le_one : ∀ n, (qseq n).1.2.2.2
+        / max (MaximumTheorem.val (qseq n).1.1 y)
+            (qseq n).1.2.2.2 ≤ 1 :=
+    fun n => (div_le_one
+      (lt_max_of_lt_right (qseq n).2)).2 (le_max_right _ _)
+  refine ⟨fun n s => ((qseq n).1.2.2.2
+        / max (MaximumTheorem.val (qseq n).1.1 y)
+            (qseq n).1.2.2.2) * y s, fun n => ⟨fun s => ⟨?_, ?_⟩,
+      ?_⟩, ?_⟩
+  · exact mul_nonneg (hscale_nonneg n) (hy.1 s).1
+  · calc ((qseq n).1.2.2.2
+          / max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2) * y s
+        ≤ 1 * y s :=
+          mul_le_mul_of_nonneg_right (hscale_le_one n)
+            (hy.1 s).1
+      _ = y s := one_mul _
+      _ ≤ M := (hy.1 s).2
+  · have hval_eq : MaximumTheorem.val (qseq n).1.1
+          (fun s => ((qseq n).1.2.2.2
+            / max (MaximumTheorem.val (qseq n).1.1 y)
+                (qseq n).1.2.2.2) * y s)
+        = ((qseq n).1.2.2.2
+            / max (MaximumTheorem.val (qseq n).1.1 y)
+                (qseq n).1.2.2.2)
+          * MaximumTheorem.val (qseq n).1.1 y := by
+      unfold MaximumTheorem.val
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun s _ => by ring
+    rw [hval_eq]
+    have h1 : ((qseq n).1.2.2.2
+          / max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2)
+        * MaximumTheorem.val (qseq n).1.1 y
+        ≤ ((qseq n).1.2.2.2
+          / max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2)
+          * max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2 :=
+      mul_le_mul_of_nonneg_left (le_max_left _ _)
+        (hscale_nonneg n)
+    have h2 : ((qseq n).1.2.2.2
+          / max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2)
+        * max (MaximumTheorem.val (qseq n).1.1 y)
+            (qseq n).1.2.2.2
+        = (qseq n).1.2.2.2 :=
+      div_mul_cancel₀ _
+        (lt_max_of_lt_right (qseq n).2).ne'
+    linarith
+  · have hwealth_tendsto : Filter.Tendsto
+        (fun n => (qseq n).1.2.2.2) Filter.atTop
+        (nhds p.1.2.2.2) :=
+      ((continuous_snd.comp
+        (continuous_snd.comp
+          (continuous_snd.comp
+            continuous_subtype_val))).tendsto p).comp hq
+    have hprice_tendsto : Filter.Tendsto
+        (fun n => (qseq n).1.1) Filter.atTop (nhds p.1.1) :=
+      ((continuous_fst.comp
+        continuous_subtype_val).tendsto p).comp hq
+    have hval_tendsto : Filter.Tendsto
+        (fun n => MaximumTheorem.val (qseq n).1.1 y)
+        Filter.atTop (nhds (MaximumTheorem.val p.1.1 y)) :=
+      ((MaximumTheorem.val_continuous y).tendsto p.1.1).comp
+        hprice_tendsto
+    have hmax_eq : max (MaximumTheorem.val p.1.1 y) p.1.2.2.2
+        = p.1.2.2.2 :=
+      max_eq_right hy.2
+    have hscale_tendsto : Filter.Tendsto
+        (fun n => (qseq n).1.2.2.2
+          / max (MaximumTheorem.val (qseq n).1.1 y)
+              (qseq n).1.2.2.2)
+        Filter.atTop (nhds 1) := by
+      have h := hwealth_tendsto.div
+        (hval_tendsto.max hwealth_tendsto)
+        (by rw [hmax_eq]; exact p.2.ne')
+      rw [hmax_eq, div_self p.2.ne'] at h
+      exact h
+    rw [tendsto_pi_nhds]
+    intro s
+    have h := hscale_tendsto.mul_const (y s)
+    simpa using h
+
+/-- Closed graph of enlarged household demand jointly in
+prices, dividend bundles, wealth and the chosen bundle,
+composing `MaximumTheorem.argmax_closedGraph` by name with
+`demandLeafObjective_continuous`,
+`budgetLeafBox_closedGraph` and `budgetLeafBox_lhc`. -/
+theorem demandLeafWithDividends_closedGraph
+    (E : TreeEconomy I K D L G) (i : I) (M : ℝ) :
+    IsClosed {q : {q : (CommodityLeaf G D L K -> ℝ)
+          × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+          × ℝ // 0 < q.2.2.2}
+        × (CommodityLeaf G D L K -> ℝ) |
+      q.2 ∈ demandLeafWithDividends E i M q.1} :=
+  MaximumTheorem.argmax_closedGraph _
+    (demandLeafObjective_continuous E i) _
+    (budgetLeafBox_closedGraph M)
+    (budgetLeafBox_lhc M)
+
+theorem demandLeafWithDividends_nonempty
+    (E : TreeEconomy I K D L G) (i : I) (M : ℝ)
+    (hM : 0 ≤ M)
+    (pr : {q : (CommodityLeaf G D L K -> ℝ)
+        × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+        × ℝ // 0 < q.2.2.2}) :
+    (demandLeafWithDividends E i M pr).Nonempty :=
+  MaximumTheorem.argmax_nonempty _ _ pr
+    (budgetLeafBox_compact M pr.1.1 pr.1.2.2.2)
+    (budgetLeafBox_nonempty M pr.1.2.2.2 hM pr.2.le pr.1.1)
+    ((demandLeafObjective_continuous E i).comp
+      (continuous_const.prodMk continuous_id))
+
+theorem demandLeafWithDividends_convex
+    (E : TreeEconomy I K D L G) (i : I) (M : ℝ)
+    (pr : {q : (CommodityLeaf G D L K -> ℝ)
+        × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+        × ℝ // 0 < q.2.2.2}) :
+    Convex ℝ (demandLeafWithDividends E i M pr) := by
+  apply MaximumTheorem.argmax_convex
+  intro r z hz w hw a b ha hb hab
+  refine ⟨budgetLeafBox_convex M pr.1.1 pr.1.2.2.2
+      hz.1 hw.1 ha hb hab, ?_⟩
+  have hquasi := (utilityLeafWithDividends_concave E i
+    pr.1.2.1 pr.1.2.2.1).quasiconcaveOn
+  exact (hquasi r ⟨Set.mem_univ z, hz.2⟩
+    ⟨Set.mem_univ w, hw.2⟩ ha hb hab).2
+
+theorem demandLeafWithDividends_compact
+    (E : TreeEconomy I K D L G) (i : I) (M : ℝ)
+    (pr : {q : (CommodityLeaf G D L K -> ℝ)
+        × (K -> D -> G -> ℝ) × (K -> D -> L -> G -> ℝ)
+        × ℝ // 0 < q.2.2.2}) :
+    IsCompact (demandLeafWithDividends E i M pr) := by
+  have hclosed : IsClosed (demandLeafWithDividends E i M pr) := by
+    have h := (demandLeafWithDividends_closedGraph E i
+      M).preimage
+      (continuous_const.prodMk continuous_id :
+        Continuous fun z : CommodityLeaf G D L K -> ℝ =>
+          (pr, z))
+    exact h
+  exact (budgetLeafBox_compact M pr.1.1
+    pr.1.2.2.2).of_isClosed_subset hclosed
+    (fun z hz => ((mem_demandLeafWithDividends E i M pr
+      z).mp hz).1)
+
+/-- Strip holdings perturbation sum: bumping one holding by
+`δ` bumps the dividend sum by `δ` times that dividend. -/
+theorem sum_strip_bump (a div : K -> ℝ) (k0 : K) (δ : ℝ) :
+    (∑ k, (a k + if k = k0 then δ else 0) * div k)
+      = (∑ k, a k * div k) + δ * div k0 := by
+  have hterm : ∀ k, (a k + if k = k0 then δ else 0) * div k
+      = a k * div k + (if k = k0 then δ * div k0 else 0) := by
+    intro k
+    by_cases hk : k = k0
+    · subst hk
+      simp
+      ring
+    · simp [hk]
+  rw [Finset.sum_congr rfl (fun k _ => hterm k),
+    Finset.sum_add_distrib]
+  congr 1
+  simp
+
+/-- Decidable equality on the enlarged commodity space,
+from decidable equality on each coordinate type. -/
+instance jointLeafDecidableEq [DecidableEq L] :
+    DecidableEq (CommodityLeaf G D L K) :=
+  instDecidableEqSum
+
+/-- Value of a bumped bundle over any finite commodity
+space: value rises by price times bump size, exactly.
+Generalises `val_bump` to the enlarged commodity space. -/
+theorem val_bump_gen {C : Type*} [Fintype C] [DecidableEq C]
+    (p z : C -> ℝ) (s : C) (δ : ℝ) :
+    MaximumTheorem.val p
+        ((z + fun t => if t = s then δ else 0) : C -> ℝ)
+      = MaximumTheorem.val p z + p s * δ := by
+  unfold MaximumTheorem.val
+  have hterm : ∀ t : C,
+      p t * ((z + fun u => if u = s then δ else 0) : C -> ℝ) t
+        = p t * z t + (if t = s then p s * δ else 0) := by
+    intro t
+    by_cases ht : t = s
+    · subst ht
+      simp only [Pi.add_apply, ↓reduceIte]
+      ring
+    · simp only [Pi.add_apply, ite_eq_right ht]
+      ring
+  rw [Finset.sum_congr rfl (fun t _ => hterm t),
+    Finset.sum_add_distrib]
+  congr 1
+  simp [Finset.sum_ite_eq']
+
+/-- Small bump in one enlarged commodity coordinate strictly
+raises utility when dividend bundles are nonnegative and,
+for strip coordinates, the corresponding dividend bundle
+is positive somewhere. Root, intermediate and leaf goods
+coordinates need no positivity hypothesis because goods
+enter the plan directly. -/
+theorem planLeafWithDividends_bump_utility_strict [DecidableEq L]
+    (E : TreeEconomy I K D L G) (i : I)
+    {dm : K -> D -> G -> ℝ} {dl : K -> D -> L -> G -> ℝ}
+    (hdm : ∀ k d g, 0 ≤ dm k d g)
+    (hdl : ∀ k d e g, 0 ≤ dl k d e g)
+    (z : CommodityLeaf G D L K -> ℝ)
+    (s : CommodityLeaf G D L K)
+    {δ : ℝ} (hδ : 0 < δ)
+    (hpos :
+      (∀ k, s = Sum.inr (Sum.inr (Sum.inr (Sum.inl k))) ->
+        ∃ d g, 0 < dm k d g)
+        ∧ ∀ d k, s = Sum.inr (Sum.inr
+            (Sum.inr (Sum.inr (d, k)))) ->
+          ∃ e g, 0 < dl k d e g) :
+    E.U i (planLeafWithDividends dm dl z)
+      < E.U i (planLeafWithDividends dm dl
+          ((z + fun t => if t = s then δ else 0) :
+            CommodityLeaf G D L K -> ℝ)) := by
+  have hind : ∀ t : CommodityLeaf G D L K,
+      0 ≤ (if t = s then δ else 0) := by
+    intro t
+    split_ifs
+    · exact hδ.le
+    · exact le_refl 0
+  have hcoord : ∀ t : CommodityLeaf G D L K,
+      z t ≤ ((z + fun u => if u = s then δ else 0) :
+        CommodityLeaf G D L K -> ℝ) t := by
+    intro t
+    simp only [Pi.add_apply]
+    have h := hind t
+    linarith
+  apply E.U_mono i
+  · intro n g
+    cases n with
+    | inl _u => exact hcoord (Sum.inl g)
+    | inr n =>
+        cases n with
+        | inl d =>
+            show z (Sum.inr (Sum.inl (d, g)))
+                + ∑ k, z (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inl k)))) * dm k d g
+              ≤ ((z + fun t => if t = s then δ else 0) :
+                    CommodityLeaf G D L K -> ℝ)
+                  (Sum.inr (Sum.inl (d, g)))
+                + ∑ k, ((z + fun t => if t = s then δ else 0) :
+                      CommodityLeaf G D L K -> ℝ)
+                    (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                    * dm k d g
+            refine add_le_add (hcoord _) ?_
+            refine Finset.sum_le_sum fun k _ => ?_
+            exact mul_le_mul_of_nonneg_right
+              (hcoord _) (hdm k d g)
+        | inr de =>
+            obtain ⟨d, e⟩ := de
+            show z (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+                + ∑ k, z (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inr (d, k)))))
+                    * dl k d e g
+              ≤ ((z + fun t => if t = s then δ else 0) :
+                    CommodityLeaf G D L K -> ℝ)
+                  (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+                + ∑ k, ((z + fun t => if t = s then δ else 0) :
+                      CommodityLeaf G D L K -> ℝ)
+                    (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d, k)))))
+                    * dl k d e g
+            refine add_le_add (hcoord _) ?_
+            refine Finset.sum_le_sum fun k _ => ?_
+            exact mul_le_mul_of_nonneg_right
+              (hcoord _) (hdl k d e g)
+  · cases s with
+    | inl g0 =>
+        refine ⟨Sum.inl (), g0, ?_⟩
+        show z (Sum.inl g0)
+          < ((z + fun t => if t = Sum.inl g0 then δ else 0) :
+              CommodityLeaf G D L K -> ℝ) (Sum.inl g0)
+        simp only [Pi.add_apply, ↓reduceIte]
+        linarith
+    | inr s =>
+        cases s with
+        | inl dg =>
+            obtain ⟨d0, g0⟩ := dg
+            refine ⟨Sum.inr (Sum.inl d0), g0, ?_⟩
+            show z (Sum.inr (Sum.inl (d0, g0)))
+                + ∑ k, z (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inl k)))) * dm k d0 g0
+              < ((z + fun t => if t = Sum.inr
+                    (Sum.inl (d0, g0)) then δ else 0) :
+                    CommodityLeaf G D L K -> ℝ)
+                  (Sum.inr (Sum.inl (d0, g0)))
+                + ∑ k, ((z + fun t => if t = Sum.inr
+                      (Sum.inl (d0, g0)) then δ else 0) :
+                      CommodityLeaf G D L K -> ℝ)
+                    (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                    * dm k d0 g0
+            have hsum : (∑ k, ((z + fun t => if t = Sum.inr
+                    (Sum.inl (d0, g0)) then δ else 0) :
+                    CommodityLeaf G D L K -> ℝ)
+                    (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                    * dm k d0 g0)
+                = ∑ k, z (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inl k)))) * dm k d0 g0 := by
+              refine Finset.sum_congr rfl fun k _ => ?_
+              simp only [Pi.add_apply]
+              rw [ite_eq_right (by simp)]
+              ring
+            rw [hsum]
+            simp only [Pi.add_apply, ↓reduceIte]
+            linarith
+        | inr s =>
+            cases s with
+            | inl deg =>
+                obtain ⟨⟨d0, e0⟩, g0⟩ := deg
+                refine ⟨Sum.inr (Sum.inr (d0, e0)), g0, ?_⟩
+                show z (Sum.inr (Sum.inr
+                      (Sum.inl ((d0, e0), g0))))
+                    + ∑ k, z (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d0, k)))))
+                        * dl k d0 e0 g0
+                  < ((z + fun t => if t = Sum.inr (Sum.inr
+                        (Sum.inl ((d0, e0), g0)))
+                        then δ else 0) :
+                        CommodityLeaf G D L K -> ℝ)
+                      (Sum.inr (Sum.inr
+                        (Sum.inl ((d0, e0), g0))))
+                    + ∑ k, ((z + fun t => if t = Sum.inr
+                          (Sum.inr (Sum.inl ((d0, e0), g0)))
+                          then δ else 0) :
+                          CommodityLeaf G D L K -> ℝ)
+                        (Sum.inr (Sum.inr
+                          (Sum.inr (Sum.inr (d0, k)))))
+                        * dl k d0 e0 g0
+                have hsum : (∑ k, ((z + fun t => if t = Sum.inr
+                        (Sum.inr (Sum.inl ((d0, e0), g0)))
+                        then δ else 0) :
+                        CommodityLeaf G D L K -> ℝ)
+                        (Sum.inr (Sum.inr
+                          (Sum.inr (Sum.inr (d0, k)))))
+                        * dl k d0 e0 g0)
+                    = ∑ k, z (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d0, k)))))
+                        * dl k d0 e0 g0 := by
+                  refine Finset.sum_congr rfl fun k _ => ?_
+                  simp only [Pi.add_apply]
+                  rw [ite_eq_right (by simp)]
+                  ring
+                rw [hsum]
+                simp only [Pi.add_apply, ↓reduceIte]
+                linarith
+            | inr s =>
+                cases s with
+                | inl k0 =>
+                    obtain ⟨d, g, hg⟩ := hpos.1 k0 rfl
+                    refine ⟨Sum.inr (Sum.inl d), g, ?_⟩
+                    show z (Sum.inr (Sum.inl (d, g)))
+                        + ∑ k, z (Sum.inr (Sum.inr
+                            (Sum.inr (Sum.inl k))))
+                            * dm k d g
+                      < ((z + fun t => if t = Sum.inr (Sum.inr
+                            (Sum.inr (Sum.inl k0)))
+                            then δ else 0) :
+                            CommodityLeaf G D L K -> ℝ)
+                          (Sum.inr (Sum.inl (d, g)))
+                        + ∑ k, ((z + fun t => if t = Sum.inr
+                              (Sum.inr (Sum.inr (Sum.inl k0)))
+                              then δ else 0) :
+                              CommodityLeaf G D L K -> ℝ)
+                            (Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inl k))))
+                            * dm k d g
+                    have hterm : ∀ k,
+                        ((z + fun t => if t = Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inl k0)))
+                              then δ else 0) :
+                              CommodityLeaf G D L K -> ℝ)
+                            (Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inl k))))
+                          = z (Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inl k))))
+                            + (if k = k0 then δ else 0) := by
+                      intro k
+                      by_cases hk : k = k0
+                      · subst hk
+                        simp
+                      · have hne : (Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inl k))) :
+                              CommodityLeaf G D L K)
+                            ≠ Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inl k0))) := by
+                          intro h
+                          apply hk
+                          injection h with h1
+                          injection h1 with h2
+                          injection h2 with h3
+                          injection h3 with h4
+                        simp only [Pi.add_apply,
+                          ite_eq_right hne, ite_eq_right hk]
+                    have hsum : (∑ k, ((z + fun t =>
+                            if t = Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inl k0)))
+                              then δ else 0) :
+                              CommodityLeaf G D L K -> ℝ)
+                            (Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inl k))))
+                            * dm k d g)
+                        = (∑ k, z (Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inl k))))
+                              * dm k d g)
+                          + δ * dm k0 d g := by
+                      rw [Finset.sum_congr rfl
+                        (fun k _ => by rw [hterm k])]
+                      exact sum_strip_bump _ _ k0 δ
+                    have hmid : ((z + fun t => if t = Sum.inr
+                            (Sum.inr (Sum.inr (Sum.inl k0)))
+                            then δ else 0) :
+                            CommodityLeaf G D L K -> ℝ)
+                          (Sum.inr (Sum.inl (d, g)))
+                        = z (Sum.inr (Sum.inl (d, g))) := by
+                      simp only [Pi.add_apply]
+                      rw [ite_eq_right (by simp)]
+                      ring
+                    rw [hsum, hmid]
+                    have hprod : 0 < δ * dm k0 d g :=
+                      mul_pos hδ hg
+                    linarith
+                | inr dk =>
+                    obtain ⟨d0, k0⟩ := dk
+                    obtain ⟨e, g, hg⟩ := hpos.2 d0 k0 rfl
+                    refine ⟨Sum.inr (Sum.inr (d0, e)), g, ?_⟩
+                    show z (Sum.inr (Sum.inr
+                          (Sum.inl ((d0, e), g))))
+                        + ∑ k, z (Sum.inr (Sum.inr
+                            (Sum.inr (Sum.inr (d0, k)))))
+                            * dl k d0 e g
+                      < ((z + fun t => if t = Sum.inr (Sum.inr
+                            (Sum.inr (Sum.inr (d0, k0))))
+                            then δ else 0) :
+                            CommodityLeaf G D L K -> ℝ)
+                          (Sum.inr (Sum.inr
+                            (Sum.inl ((d0, e), g))))
+                        + ∑ k, ((z + fun t => if t = Sum.inr
+                              (Sum.inr (Sum.inr
+                                (Sum.inr (d0, k0))))
+                              then δ else 0) :
+                              CommodityLeaf G D L K -> ℝ)
+                            (Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inr (d0, k)))))
+                            * dl k d0 e g
+                    have hterm : ∀ k,
+                        ((z + fun t => if t = Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inr (d0, k0))))
+                              then δ else 0) :
+                              CommodityLeaf G D L K -> ℝ)
+                            (Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inr (d0, k)))))
+                          = z (Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inr (d0, k)))))
+                            + (if k = k0 then δ else 0) := by
+                      intro k
+                      by_cases hk : k = k0
+                      · subst hk
+                        simp
+                      · have hne : (Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inr (d0, k)))) :
+                              CommodityLeaf G D L K)
+                            ≠ Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inr (d0, k0)))) := by
+                          intro h
+                          apply hk
+                          injection h with h1
+                          injection h1 with h2
+                          injection h2 with h3
+                          injection h3 with h4
+                          exact congrArg Prod.snd h4
+                        simp only [Pi.add_apply,
+                          ite_eq_right hne, ite_eq_right hk]
+                    have hsum : (∑ k, ((z + fun t =>
+                            if t = Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inr (d0, k0))))
+                              then δ else 0) :
+                              CommodityLeaf G D L K -> ℝ)
+                            (Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inr (d0, k)))))
+                            * dl k d0 e g)
+                        = (∑ k, z (Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inr (d0, k)))))
+                              * dl k d0 e g)
+                          + δ * dl k0 d0 e g := by
+                      rw [Finset.sum_congr rfl
+                        (fun k _ => by rw [hterm k])]
+                      exact sum_strip_bump _ _ k0 δ
+                    have hleaf : ((z + fun t => if t = Sum.inr
+                            (Sum.inr (Sum.inr
+                              (Sum.inr (d0, k0))))
+                            then δ else 0) :
+                            CommodityLeaf G D L K -> ℝ)
+                          (Sum.inr (Sum.inr
+                            (Sum.inl ((d0, e), g))))
+                        = z (Sum.inr (Sum.inr
+                            (Sum.inl ((d0, e), g)))) := by
+                      simp only [Pi.add_apply]
+                      rw [ite_eq_right (by simp)]
+                      ring
+                    rw [hsum, hleaf]
+                    have hprod : 0 < δ * dl k0 d0 e g :=
+                      mul_pos hδ hg
+                    linarith
+
+/-- Merged joint economy with leaf goods inside the fixed
+point: household economy, sector technology, household box
+bound, cap affordability, and leaf endowment positivity.
+There is no leaf price field: leaf prices are coordinates
+of the fixed point price vector. Cap affordability makes
+joint endowment strictly positive at root and intermediate
+goods, leaf endowment positivity at leaf goods, and
+`theta_pos` at both strips. -/
+structure JointLeafEconomy (I K D L G : Type*) [Fintype I]
+    [Fintype K] [Fintype D] [Fintype L] [Fintype G]
+    [Nonempty D] [Nonempty L] where
+  E : TreeEconomy I K D L G
+  S : SectorTech K D L G
+  M : ℝ
+  M_pos : 0 < M
+  affordCap :
+    (∀ i g, (∑ k, E.theta i k * S.cap k g)
+        < E.omegaRoot i g)
+      ∧ ∀ i d g, (∑ k, E.theta i k * S.cap k g)
+          < E.omegaMid i d g
+  hendowLeaf_pos : ∀ i d e g, 0 < E.endowLeaf i d e g
+
+/-- Joint leaf endowment of a household economy at sector
+tuples `z`: root and intermediate goods endowments less
+the initial owner share of sector investment at the
+corresponding leg, leaf endowment, and initial holdings
+of both strips. Investment is charged once here, to
+initial owners, and leaf endowment is charged in wealth
+at the derived leaf price. -/
+def jointLeafEndowmentOf (E : TreeEconomy I K D L G)
+    (z : K -> TreeTuple D L G) (i : I) :
+    CommodityLeaf G D L K -> ℝ :=
+  fun s => match s with
+    | Sum.inl g => E.omegaRoot i g
+        - ∑ k, E.theta i k * (z k).2.2.1 g
+    | Sum.inr (Sum.inl (d, g)) => E.omegaMid i d g
+        - ∑ k, E.theta i k * (z k).2.2.2.1 d g
+    | Sum.inr (Sum.inr (Sum.inl ((d, e), g))) =>
+        E.endowLeaf i d e g
+    | Sum.inr (Sum.inr (Sum.inr (Sum.inl k))) => E.theta i k
+    | Sum.inr (Sum.inr (Sum.inr (Sum.inr (_d, k)))) =>
+        E.theta i k
+
+/-- Joint leaf endowment in a merged joint leaf economy. -/
+def jointLeafEndowment (J : JointLeafEconomy I K D L G)
+    (z : K -> TreeTuple D L G) (i : I) :
+    CommodityLeaf G D L K -> ℝ :=
+  jointLeafEndowmentOf J.E z i
+
+/-- Household wealth at enlarged simplex prices and sector
+tuples: the value of the joint leaf endowment, including
+leaf endowment value at derived leaf prices. No sector
+profit is added to wealth, since output is already paid
+in kind through the strips. -/
+def jointLeafWealth (J : JointLeafEconomy I K D L G)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G) (i : I) : ℝ :=
+  MaximumTheorem.val p (jointLeafEndowment J z i)
+
+/-- Aggregate excess demand on the enlarged commodity
+space: aggregate household demand less aggregate joint
+leaf endowment. -/
+def jointLeafExcess (J : JointLeafEconomy I K D L G)
+    (x : I -> CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G) :
+    CommodityLeaf G D L K -> ℝ :=
+  (∑ i, x i) - ∑ i, jointLeafEndowment J z i
+
+theorem jointLeafEndowment_pos
+    (J : JointLeafEconomy I K D L G)
+    {z : K -> TreeTuple D L G}
+    (hz : ∀ k, z k ∈ treeTupleSet J.S k) (i : I)
+    (s : CommodityLeaf G D L K) :
+    0 < jointLeafEndowment J z i s := by
+  cases s with
+  | inl g =>
+      show 0 < J.E.omegaRoot i g
+        - ∑ k, J.E.theta i k * (z k).2.2.1 g
+      have hsum : (∑ k, J.E.theta i k * (z k).2.2.1 g)
+          ≤ ∑ k, J.E.theta i k * J.S.cap k g :=
+        Finset.sum_le_sum fun k _ =>
+          mul_le_mul_of_nonneg_left
+            ((mem_treeTupleSet.mp (hz k)).2.1 g)
+            (J.E.theta_pos i k).le
+      have h := J.affordCap.1 i g
+      linarith
+  | inr s =>
+      cases s with
+      | inl dg =>
+          obtain ⟨d, g⟩ := dg
+          show 0 < J.E.omegaMid i d g
+            - ∑ k, J.E.theta i k * (z k).2.2.2.1 d g
+          have hsum :
+              (∑ k, J.E.theta i k * (z k).2.2.2.1 d g)
+                ≤ ∑ k, J.E.theta i k * J.S.cap k g :=
+            Finset.sum_le_sum fun k _ =>
+              mul_le_mul_of_nonneg_left
+                ((mem_treeTupleSet.mp (hz k)).2.2 d g)
+                (J.E.theta_pos i k).le
+          have h := J.affordCap.2 i d g
+          linarith
+      | inr s =>
+          cases s with
+          | inl deg =>
+              obtain ⟨⟨d, e⟩, g⟩ := deg
+              exact J.hendowLeaf_pos i d e g
+          | inr s =>
+              cases s with
+              | inl k => exact J.E.theta_pos i k
+              | inr dk =>
+                  obtain ⟨_d, k⟩ := dk
+                  exact J.E.theta_pos i k
+
+theorem jointLeafWealth_pos (J : JointLeafEconomy I K D L G)
+    {p : CommodityLeaf G D L K -> ℝ}
+    (hp : p ∈ GEOverlap.priceSimplex (CommodityLeaf G D L K))
+    {z : K -> TreeTuple D L G}
+    (hz : ∀ k, z k ∈ treeTupleSet J.S k) (i : I) :
+    0 < jointLeafWealth J p z i := by
+  obtain ⟨s0, hs0⟩ : ∃ s, 0 < p s := by
+    by_contra h
+    push Not at h
+    have hsum : (∑ s, p s) ≤ 0 :=
+      Finset.sum_nonpos fun s _ => h s
+    rw [hp.2] at hsum
+    norm_num at hsum
+  unfold jointLeafWealth MaximumTheorem.val
+  refine Finset.sum_pos' (fun s _ =>
+    mul_nonneg (hp.1 s)
+      (jointLeafEndowment_pos J hz i s).le)
+    ⟨s0, Finset.mem_univ s0, ?_⟩
+  exact mul_pos hs0 (jointLeafEndowment_pos J hz i s0)
+
+theorem jointLeafExcess_root (J : JointLeafEconomy I K D L G)
+    (x : I -> CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G) (g : G) :
+    jointLeafExcess J x z (Sum.inl g)
+      = (∑ i, x i (Sum.inl g))
+        + (∑ k, (z k).2.2.1 g)
+        - ∑ i, J.E.omegaRoot i g := by
+  have hswap : (∑ i, ∑ k, J.E.theta i k * (z k).2.2.1 g)
+      = ∑ k, (z k).2.2.1 g := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [← Finset.sum_mul, J.E.theta_sum k, one_mul]
+  simp only [jointLeafExcess, jointLeafEndowment,
+    jointLeafEndowmentOf, Pi.sub_apply,
+    Finset.sum_apply, Finset.sum_sub_distrib]
+  rw [hswap]
+  ring
+
+theorem jointLeafExcess_mid (J : JointLeafEconomy I K D L G)
+    (x : I -> CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G) (d : D) (g : G) :
+    jointLeafExcess J x z (Sum.inr (Sum.inl (d, g)))
+      = (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+        + (∑ k, (z k).2.2.2.1 d g)
+        - ∑ i, J.E.omegaMid i d g := by
+  have hswap :
+      (∑ i, ∑ k, J.E.theta i k * (z k).2.2.2.1 d g)
+        = ∑ k, (z k).2.2.2.1 d g := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [← Finset.sum_mul, J.E.theta_sum k, one_mul]
+  simp only [jointLeafExcess, jointLeafEndowment,
+    jointLeafEndowmentOf, Pi.sub_apply,
+    Finset.sum_apply, Finset.sum_sub_distrib]
+  rw [hswap]
+  ring
+
+theorem jointLeafExcess_leaf (J : JointLeafEconomy I K D L G)
+    (x : I -> CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G) (d : D) (e : L) (g : G) :
+    jointLeafExcess J x z
+        (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+      = (∑ i, x i (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+        - ∑ i, J.E.endowLeaf i d e g := by
+  simp only [jointLeafExcess, jointLeafEndowment,
+    jointLeafEndowmentOf, Pi.sub_apply, Finset.sum_apply]
+
+theorem jointLeafExcess_strip0
+    (J : JointLeafEconomy I K D L G)
+    (x : I -> CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G) (k : K) :
+    jointLeafExcess J x z
+        (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+      = (∑ i, x i (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+        - 1 := by
+  simp only [jointLeafExcess, jointLeafEndowment,
+    jointLeafEndowmentOf, Pi.sub_apply, Finset.sum_apply]
+  rw [J.E.theta_sum k]
+
+theorem jointLeafExcess_strip1
+    (J : JointLeafEconomy I K D L G)
+    (x : I -> CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G) (d : D) (k : K) :
+    jointLeafExcess J x z
+        (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+      = (∑ i, x i (Sum.inr (Sum.inr
+            (Sum.inr (Sum.inr (d, k)))))) - 1 := by
+  simp only [jointLeafExcess, jointLeafEndowment,
+    jointLeafEndowmentOf, Pi.sub_apply, Finset.sum_apply]
+  rw [J.E.theta_sum k]
+
+/-- Exact Walras identity for the enlarged excess demand:
+priced excess demand equals aggregate household spending
+less aggregate joint leaf wealth, with leaf goods priced
+at derived leaf prices and no residual term. -/
+theorem jointLeafExcess_walras
+    (J : JointLeafEconomy I K D L G)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (x : I -> CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G) :
+    (∑ s, p s * jointLeafExcess J x z s)
+      = ∑ i, (MaximumTheorem.val p (x i)
+          - jointLeafWealth J p z i) := by
+  have hval : ∀ y : I -> CommodityLeaf G D L K -> ℝ,
+      (∑ s, p s * (∑ i, y i s))
+        = ∑ i, MaximumTheorem.val p (y i) := by
+    intro y
+    unfold MaximumTheorem.val
+    simp only [Finset.mul_sum]
+    rw [Finset.sum_comm]
+  simp only [jointLeafExcess, Pi.sub_apply, Finset.sum_apply,
+    mul_sub, Finset.sum_sub_distrib]
+  rw [hval x, hval (jointLeafEndowment J z)]
+  simp only [jointLeafWealth]
+
+/-- Joint leaf Kakutani domain: enlarged simplex prices
+with leaf coordinates, capped feasible sector tuples, and
+boxed household bundles over the enlarged commodity
+space. -/
+abbrev jointLeafDomain (J : JointLeafEconomy I K D L G) :
+    Set ((CommodityLeaf G D L K -> ℝ)
+      × (K -> TreeTuple D L G)
+      × (I -> CommodityLeaf G D L K -> ℝ)) :=
+  GEOverlap.priceSimplex (CommodityLeaf G D L K)
+    ×ˢ (Set.pi Set.univ fun k => treeTupleSet J.S k)
+    ×ˢ (Set.pi Set.univ fun _i =>
+      Set.pi Set.univ fun _s => Set.Icc (0 : ℝ) J.M)
+
+theorem jointLeafDomain_compact_convex_nonempty
+    (J : JointLeafEconomy I K D L G) :
+    IsCompact (jointLeafDomain J)
+      ∧ Convex ℝ (jointLeafDomain J)
+      ∧ (jointLeafDomain J).Nonempty := by
+  refine ⟨?_, ?_, ?_⟩
+  · exact GEOverlap.priceSimplex_compact.prod
+      ((isCompact_univ_pi fun k =>
+        treeTupleSet_compact J.S k).prod
+        (isCompact_univ_pi fun _i =>
+          isCompact_univ_pi fun _s => isCompact_Icc))
+  · exact GEOverlap.priceSimplex_convex.prod
+      ((convex_pi fun k _ =>
+        treeTupleSet_convex J.S k).prod
+        (convex_pi fun _i _ =>
+          convex_pi fun _s _ => convex_Icc (0 : ℝ) J.M))
+  · exact Set.Nonempty.prod GEOverlap.priceSimplex_nonempty
+      (Set.Nonempty.prod
+        ⟨fun k => ((fun _ _ => 0), (fun _ _ _ => 0),
+            (fun _ => 0), (fun _ _ => 0), (fun _ _ => 0),
+            (fun _ _ _ => 0)),
+          fun k _ => treeTupleSet_zero_mem J.S k⟩
+        ⟨fun _i _s => 0, fun _i _ _s _ =>
+          ⟨le_refl 0, J.M_pos.le⟩⟩)
+
+/-- Household demand parameter at a joint leaf domain
+point: enlarged prices, sector output as dividend
+bundles, and joint leaf wealth, with wealth positivity
+from `jointLeafWealth_pos`. -/
+def jointLeafDemandParam (J : JointLeafEconomy I K D L G)
+    (w : jointLeafDomain J) (i : I) :
+    {q : (CommodityLeaf G D L K -> ℝ) × (K -> D -> G -> ℝ)
+        × (K -> D -> L -> G -> ℝ) × ℝ // 0 < q.2.2.2} :=
+  ⟨(w.1.1, sectorOutMid w.1.2.1, sectorOutLeaf w.1.2.1,
+      jointLeafWealth J w.1.1 w.1.2.1 i),
+    jointLeafWealth_pos J w.2.1
+      (fun k => w.2.2.1 k (Set.mem_univ k)) i⟩
+
+/-- Assembled joint leaf correspondence: price adjustment
+toward enlarged excess demand, sector best response at
+extracted root, intermediate and leaf prices, and
+household demand with sector output as dividend bundles
+and joint leaf wealth. Leaf prices move inside the
+correspondence through the price coordinate. -/
+abbrev jointLeafCorrespondence
+    (J : JointLeafEconomy I K D L G)
+    (w : jointLeafDomain J) :
+    Set ((CommodityLeaf G D L K -> ℝ)
+      × (K -> TreeTuple D L G)
+      × (I -> CommodityLeaf G D L K -> ℝ)) :=
+  SetValuedGND.priceAdjust
+      (jointLeafExcess J w.1.2.2 w.1.2.1)
+    ×ˢ (Set.pi Set.univ fun k =>
+      sectorBestResponseSetLeaf J.S k
+        (rootPricesLeaf w.1.1, midPricesLeaf w.1.1,
+          leafPrices w.1.1))
+    ×ˢ (Set.pi Set.univ fun i =>
+      demandLeafWithDividends J.E i J.M
+        (jointLeafDemandParam J w i))
+
+theorem jointLeafCorrespondence_values
+    (J : JointLeafEconomy I K D L G) (w : jointLeafDomain J) :
+    jointLeafCorrespondence J w ⊆ jointLeafDomain J
+      ∧ Convex ℝ (jointLeafCorrespondence J w)
+      ∧ (jointLeafCorrespondence J w).Nonempty := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro y hy
+    refine ⟨hy.1.1, fun k _ => ?_, fun i _ s _ => ?_⟩
+    · exact ((mem_sectorBestResponseSetLeaf J.S k
+        (rootPricesLeaf w.1.1, midPricesLeaf w.1.1,
+          leafPrices w.1.1) (y.2.1 k)).mp
+        (hy.2.1 k (Set.mem_univ k))).1
+    · have hmem := (mem_demandLeafWithDividends J.E i J.M
+        (jointLeafDemandParam J w i) (y.2.2 i)).mp
+        (hy.2.2 i (Set.mem_univ i))
+      exact hmem.1.1 s
+  · exact (SetValuedGND.priceAdjust_convex _).prod
+      ((convex_pi fun k _ =>
+        sectorBestResponseSetLeaf_convex J.S k _).prod
+        (convex_pi fun i _ =>
+          demandLeafWithDividends_convex J.E i J.M _))
+  · exact (SetValuedGND.priceAdjust_nonempty _).prod
+      ((Set.univ_pi_nonempty_iff.mpr fun k =>
+        sectorBestResponseSetLeaf_nonempty J.S k _).prod
+        (Set.univ_pi_nonempty_iff.mpr fun i =>
+          demandLeafWithDividends_nonempty J.E i J.M
+            J.M_pos.le _))
+
+theorem jointLeafEndowment_continuous
+    (J : JointLeafEconomy I K D L G) (i : I) :
+    Continuous fun z : K -> TreeTuple D L G =>
+      jointLeafEndowment J z i := by
+  apply continuous_pi
+  intro s
+  cases s with
+  | inl g =>
+      show Continuous fun z : K -> TreeTuple D L G =>
+        J.E.omegaRoot i g
+          - ∑ k, J.E.theta i k * (z k).2.2.1 g
+      exact continuous_const.sub
+        (continuous_finsetSum _ fun k _ =>
+          continuous_const.mul
+            ((continuous_apply g).comp
+              ((continuous_fst.comp
+                (continuous_snd.comp continuous_snd)).comp
+                (continuous_apply k))))
+  | inr s =>
+      cases s with
+      | inl dg =>
+          obtain ⟨d, g⟩ := dg
+          show Continuous fun z : K -> TreeTuple D L G =>
+            J.E.omegaMid i d g
+              - ∑ k, J.E.theta i k * (z k).2.2.2.1 d g
+          exact continuous_const.sub
+            (continuous_finsetSum _ fun k _ =>
+              continuous_const.mul
+                ((continuous_apply g).comp
+                  ((continuous_apply d).comp
+                    ((continuous_fst.comp
+                      (continuous_snd.comp
+                        (continuous_snd.comp
+                          continuous_snd))).comp
+                      (continuous_apply k)))))
+      | inr s =>
+          cases s with
+          | inl deg =>
+              obtain ⟨⟨_d, _e⟩, _g⟩ := deg
+              exact continuous_const
+          | inr s =>
+              cases s with
+              | inl k => exact continuous_const
+              | inr dk =>
+                  obtain ⟨_d, k⟩ := dk
+                  exact continuous_const
+
+theorem jointLeafWealth_continuous
+    (J : JointLeafEconomy I K D L G) (i : I) :
+    Continuous
+      fun pr : (CommodityLeaf G D L K -> ℝ)
+          × (K -> TreeTuple D L G) =>
+        jointLeafWealth J pr.1 pr.2 i :=
+  MaximumTheorem.val_continuous_pair.comp
+    (continuous_fst.prodMk
+      ((jointLeafEndowment_continuous J i).comp
+        continuous_snd))
+
+theorem jointLeafExcess_continuous
+    (J : JointLeafEconomy I K D L G) :
+    Continuous
+      fun pr : (I -> CommodityLeaf G D L K -> ℝ)
+          × (K -> TreeTuple D L G) =>
+        jointLeafExcess J pr.1 pr.2 := by
+  apply continuous_pi
+  intro s
+  show Continuous
+    fun pr : (I -> CommodityLeaf G D L K -> ℝ)
+        × (K -> TreeTuple D L G) =>
+      jointLeafExcess J pr.1 pr.2 s
+  simp only [jointLeafExcess, Pi.sub_apply, Finset.sum_apply]
+  exact (continuous_finsetSum _ fun i _ =>
+      (continuous_apply s).comp
+        ((continuous_apply i).comp continuous_fst)).sub
+    (continuous_finsetSum _ fun i _ =>
+      (continuous_apply s).comp
+        ((jointLeafEndowment_continuous J i).comp
+          continuous_snd))
+
+instance : TopologicalSpace (CommodityLeaf G D L K -> ℝ) :=
+  Pi.topologicalSpace
+
+instance : TopologicalSpace
+    (I -> CommodityLeaf G D L K -> ℝ) :=
+  Pi.topologicalSpace
+
+instance : TopologicalSpace
+    ((CommodityLeaf G D L K -> ℝ) × (K -> TreeTuple D L G)
+      × (I -> CommodityLeaf G D L K -> ℝ)) :=
+  instTopologicalSpaceProd
+
+instance (J : JointLeafEconomy I K D L G) :
+    TopologicalSpace (jointLeafDomain J) :=
+  instTopologicalSpaceSubtype
+
+instance (J : JointLeafEconomy I K D L G) :
+    TopologicalSpace (jointLeafDomain J
+      × ((CommodityLeaf G D L K -> ℝ)
+        × (K -> TreeTuple D L G)
+        × (I -> CommodityLeaf G D L K -> ℝ))) :=
+  instTopologicalSpaceProd
+
+set_option maxHeartbeats 800000 in
+theorem jointLeafCorrespondence_closedGraph
+    (J : JointLeafEconomy I K D L G) :
+    closedGraph (jointLeafCorrespondence J) := by
+  have hp : Continuous
+      fun w : jointLeafDomain J
+          × ((CommodityLeaf G D L K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> CommodityLeaf G D L K -> ℝ)) =>
+        w.1.1.1 :=
+    continuous_fst.comp
+      (continuous_subtype_val.comp continuous_fst)
+  have hz : Continuous
+      fun w : jointLeafDomain J
+          × ((CommodityLeaf G D L K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> CommodityLeaf G D L K -> ℝ)) =>
+        w.1.1.2.1 :=
+    continuous_fst.comp
+      (continuous_snd.comp
+        (continuous_subtype_val.comp continuous_fst))
+  have hx : Continuous
+      fun w : jointLeafDomain J
+          × ((CommodityLeaf G D L K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> CommodityLeaf G D L K -> ℝ)) =>
+        w.1.1.2.2 :=
+    continuous_snd.comp
+      (continuous_snd.comp
+        (continuous_subtype_val.comp continuous_fst))
+  have hp' : Continuous
+      fun w : jointLeafDomain J
+          × ((CommodityLeaf G D L K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> CommodityLeaf G D L K -> ℝ)) =>
+        w.2.1 :=
+    continuous_fst.comp continuous_snd
+  have hexcess : Continuous
+      fun w : jointLeafDomain J
+          × ((CommodityLeaf G D L K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> CommodityLeaf G D L K -> ℝ)) =>
+        jointLeafExcess J w.1.1.2.2 w.1.1.2.1 :=
+    (jointLeafExcess_continuous J).comp (hx.prodMk hz)
+  have hprice : IsClosed
+      {w : jointLeafDomain J
+          × ((CommodityLeaf G D L K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> CommodityLeaf G D L K -> ℝ)) |
+        w.2.1 ∈ SetValuedGND.priceAdjust
+          (jointLeafExcess J w.1.1.2.2 w.1.1.2.1)} := by
+    have heq : {w : jointLeafDomain J
+            × ((CommodityLeaf G D L K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> CommodityLeaf G D L K -> ℝ)) |
+          w.2.1 ∈ SetValuedGND.priceAdjust
+            (jointLeafExcess J w.1.1.2.2 w.1.1.2.1)}
+        = {w : jointLeafDomain J
+              × ((CommodityLeaf G D L K -> ℝ)
+                × (K -> TreeTuple D L G)
+                × (I -> CommodityLeaf G D L K -> ℝ)) |
+            w.2.1 ∈ GEOverlap.priceSimplex
+              (CommodityLeaf G D L K)}
+          ∩ {w : jointLeafDomain J
+                × ((CommodityLeaf G D L K -> ℝ)
+                  × (K -> TreeTuple D L G)
+                  × (I -> CommodityLeaf G D L K -> ℝ)) |
+              ∀ q' ∈ GEOverlap.priceSimplex
+                  (CommodityLeaf G D L K),
+                (∑ s, q' s
+                    * jointLeafExcess J w.1.1.2.2
+                        w.1.1.2.1 s)
+                  ≤ ∑ s, w.2.1 s
+                      * jointLeafExcess J w.1.1.2.2
+                          w.1.1.2.1 s} := by
+      ext w
+      exact Iff.rfl
+    rw [heq]
+    refine IsClosed.inter
+      (GEOverlap.priceSimplex_compact.isClosed.preimage hp')
+      ?_
+    have hrw : {w : jointLeafDomain J
+            × ((CommodityLeaf G D L K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> CommodityLeaf G D L K -> ℝ)) |
+          ∀ q' ∈ GEOverlap.priceSimplex
+              (CommodityLeaf G D L K),
+            (∑ s, q' s
+                * jointLeafExcess J w.1.1.2.2 w.1.1.2.1 s)
+              ≤ ∑ s, w.2.1 s
+                  * jointLeafExcess J w.1.1.2.2
+                      w.1.1.2.1 s}
+        = ⋂ q', ⋂ (_ : q' ∈ GEOverlap.priceSimplex
+              (CommodityLeaf G D L K)),
+            {w : jointLeafDomain J
+                × ((CommodityLeaf G D L K -> ℝ)
+                  × (K -> TreeTuple D L G)
+                  × (I -> CommodityLeaf G D L K -> ℝ)) |
+              (∑ s, q' s
+                  * jointLeafExcess J w.1.1.2.2 w.1.1.2.1 s)
+                ≤ ∑ s, w.2.1 s
+                    * jointLeafExcess J w.1.1.2.2
+                        w.1.1.2.1 s} := by
+      ext w
+      simp only [Set.mem_iInter, Set.mem_ofPred_eq]
+    rw [hrw]
+    refine isClosed_iInter fun q' =>
+      isClosed_iInter fun _ => isClosed_le ?_ ?_
+    · exact continuous_finsetSum _ fun s _ =>
+        continuous_const.mul
+          ((continuous_apply s).comp hexcess)
+    · exact continuous_finsetSum _ fun s _ =>
+        ((continuous_apply s).comp hp').mul
+          ((continuous_apply s).comp hexcess)
+  have hsector : ∀ k, IsClosed
+      {w : jointLeafDomain J
+          × ((CommodityLeaf G D L K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> CommodityLeaf G D L K -> ℝ)) |
+        w.2.2.1 k ∈ sectorBestResponseSetLeaf J.S k
+          (rootPricesLeaf w.1.1.1, midPricesLeaf w.1.1.1,
+            leafPrices w.1.1.1)} := by
+    intro k
+    have hroot : Continuous
+        fun w : jointLeafDomain J
+            × ((CommodityLeaf G D L K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> CommodityLeaf G D L K -> ℝ)) =>
+          rootPricesLeaf w.1.1.1 :=
+      continuous_pi fun g =>
+        (continuous_apply (Sum.inl g)).comp hp
+    have hmid : Continuous
+        fun w : jointLeafDomain J
+            × ((CommodityLeaf G D L K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> CommodityLeaf G D L K -> ℝ)) =>
+          midPricesLeaf w.1.1.1 :=
+      continuous_pi fun d => continuous_pi fun g =>
+        (continuous_apply (Sum.inr (Sum.inl (d, g)))).comp hp
+    have hleaf : Continuous
+        fun w : jointLeafDomain J
+            × ((CommodityLeaf G D L K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> CommodityLeaf G D L K -> ℝ)) =>
+          leafPrices w.1.1.1 :=
+      continuous_pi fun d => continuous_pi fun e =>
+        continuous_pi fun g =>
+          (continuous_apply
+            (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))).comp hp
+    have hz' : Continuous
+        fun w : jointLeafDomain J
+            × ((CommodityLeaf G D L K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> CommodityLeaf G D L K -> ℝ)) =>
+          w.2.2.1 k :=
+      (continuous_apply k).comp
+        (continuous_fst.comp
+          (continuous_snd.comp continuous_snd))
+    exact (sectorBestResponseSetLeaf_closedGraph J.S
+      k).preimage
+      ((hroot.prodMk (hmid.prodMk hleaf)).prodMk hz')
+  have hdemand : ∀ i, IsClosed
+      {w : jointLeafDomain J
+          × ((CommodityLeaf G D L K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> CommodityLeaf G D L K -> ℝ)) |
+        w.2.2.2 i ∈ demandLeafWithDividends J.E i J.M
+          (jointLeafDemandParam J w.1 i)} := by
+    intro i
+    have houtMid : Continuous
+        fun w : jointLeafDomain J
+            × ((CommodityLeaf G D L K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> CommodityLeaf G D L K -> ℝ)) =>
+          sectorOutMid w.1.1.2.1 := by
+      apply continuous_pi
+      intro k
+      apply continuous_pi
+      intro d
+      apply continuous_pi
+      intro g
+      show Continuous
+        fun w : jointLeafDomain J
+            × ((CommodityLeaf G D L K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> CommodityLeaf G D L K -> ℝ)) =>
+          (w.1.1.2.1 k).2.2.2.2.1 d g
+      exact (continuous_apply g).comp
+        ((continuous_apply d).comp
+          ((continuous_fst.comp
+            (continuous_snd.comp
+              (continuous_snd.comp
+                (continuous_snd.comp
+                  continuous_snd)))).comp
+            ((continuous_apply k).comp hz)))
+    have houtLeaf : Continuous
+        fun w : jointLeafDomain J
+            × ((CommodityLeaf G D L K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> CommodityLeaf G D L K -> ℝ)) =>
+          sectorOutLeaf w.1.1.2.1 := by
+      apply continuous_pi
+      intro k
+      apply continuous_pi
+      intro d
+      apply continuous_pi
+      intro e
+      apply continuous_pi
+      intro g
+      show Continuous
+        fun w : jointLeafDomain J
+            × ((CommodityLeaf G D L K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> CommodityLeaf G D L K -> ℝ)) =>
+          (w.1.1.2.1 k).2.2.2.2.2 d e g
+      exact (continuous_apply g).comp
+        ((continuous_apply e).comp
+          ((continuous_apply d).comp
+            ((continuous_snd.comp
+              (continuous_snd.comp
+                (continuous_snd.comp
+                  (continuous_snd.comp
+                    continuous_snd)))).comp
+              ((continuous_apply k).comp hz))))
+    have hwealth : Continuous
+        fun w : jointLeafDomain J
+            × ((CommodityLeaf G D L K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> CommodityLeaf G D L K -> ℝ)) =>
+          jointLeafWealth J w.1.1.1 w.1.1.2.1 i :=
+      (jointLeafWealth_continuous J i).comp (hp.prodMk hz)
+    have hparam : Continuous
+        fun w : jointLeafDomain J
+            × ((CommodityLeaf G D L K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> CommodityLeaf G D L K -> ℝ)) =>
+          jointLeafDemandParam J w.1 i := by
+      show Continuous
+        fun w : jointLeafDomain J
+            × ((CommodityLeaf G D L K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> CommodityLeaf G D L K -> ℝ)) =>
+          (⟨(w.1.1.1, sectorOutMid w.1.1.2.1,
+              sectorOutLeaf w.1.1.2.1,
+              jointLeafWealth J w.1.1.1 w.1.1.2.1 i),
+            jointLeafWealth_pos J w.1.2.1
+              (fun k => w.1.2.2.1 k (Set.mem_univ k)) i⟩ :
+            {q : (CommodityLeaf G D L K -> ℝ)
+                × (K -> D -> G -> ℝ)
+                × (K -> D -> L -> G -> ℝ) × ℝ //
+              0 < q.2.2.2})
+      exact Continuous.subtype_mk
+        (hp.prodMk (houtMid.prodMk
+          (houtLeaf.prodMk hwealth)))
+        (fun w => jointLeafWealth_pos J w.1.2.1
+          (fun k => w.1.2.2.1 k (Set.mem_univ k)) i)
+    have hx' : Continuous
+        fun w : jointLeafDomain J
+            × ((CommodityLeaf G D L K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> CommodityLeaf G D L K -> ℝ)) =>
+          w.2.2.2 i :=
+      (continuous_apply i).comp
+        (continuous_snd.comp
+          (continuous_snd.comp continuous_snd))
+    exact (demandLeafWithDividends_closedGraph J.E i
+      J.M).preimage (hparam.prodMk hx')
+  show IsClosed
+    {w : jointLeafDomain J
+        × ((CommodityLeaf G D L K -> ℝ)
+          × (K -> TreeTuple D L G)
+          × (I -> CommodityLeaf G D L K -> ℝ)) |
+      w.2 ∈ jointLeafCorrespondence J w.1}
+  have heq : {w : jointLeafDomain J
+          × ((CommodityLeaf G D L K -> ℝ)
+            × (K -> TreeTuple D L G)
+            × (I -> CommodityLeaf G D L K -> ℝ)) |
+        w.2 ∈ jointLeafCorrespondence J w.1}
+      = {w : jointLeafDomain J
+            × ((CommodityLeaf G D L K -> ℝ)
+              × (K -> TreeTuple D L G)
+              × (I -> CommodityLeaf G D L K -> ℝ)) |
+          w.2.1 ∈ SetValuedGND.priceAdjust
+            (jointLeafExcess J w.1.1.2.2 w.1.1.2.1)}
+        ∩ ((⋂ k, {w : jointLeafDomain J
+              × ((CommodityLeaf G D L K -> ℝ)
+                × (K -> TreeTuple D L G)
+                × (I -> CommodityLeaf G D L K -> ℝ)) |
+            w.2.2.1 k ∈ sectorBestResponseSetLeaf J.S k
+              (rootPricesLeaf w.1.1.1,
+                midPricesLeaf w.1.1.1,
+                leafPrices w.1.1.1)})
+          ∩ ⋂ i, {w : jointLeafDomain J
+              × ((CommodityLeaf G D L K -> ℝ)
+                × (K -> TreeTuple D L G)
+                × (I -> CommodityLeaf G D L K -> ℝ)) |
+            w.2.2.2 i ∈ demandLeafWithDividends J.E i J.M
+              (jointLeafDemandParam J w.1 i)}) := by
+    ext w
+    simp only [jointLeafCorrespondence, Set.mem_prod,
+      Set.mem_pi, Set.mem_univ, forall_true_left,
+      Set.mem_inter_iff, Set.mem_iInter, Set.mem_ofPred_eq]
+  rw [heq]
+  exact hprice.inter
+    ((isClosed_iInter hsector).inter
+      (isClosed_iInter hdemand))
+
+instance : NormedAddCommGroup
+    (CommodityLeaf G D L K -> ℝ) :=
+  Pi.normedAddCommGroup
+
+instance : NormedSpace ℝ (CommodityLeaf G D L K -> ℝ) :=
+  Pi.normedSpace
+
+instance : NormedAddCommGroup
+    (I -> CommodityLeaf G D L K -> ℝ) :=
+  Pi.normedAddCommGroup
+
+instance : NormedSpace ℝ
+    (I -> CommodityLeaf G D L K -> ℝ) :=
+  Pi.normedSpace
+
+instance : NormedAddCommGroup
+    ((CommodityLeaf G D L K -> ℝ) × (K -> TreeTuple D L G)
+      × (I -> CommodityLeaf G D L K -> ℝ)) :=
+  Prod.normedAddCommGroup
+
+instance : NormedSpace ℝ
+    ((CommodityLeaf G D L K -> ℝ) × (K -> TreeTuple D L G)
+      × (I -> CommodityLeaf G D L K -> ℝ)) :=
+  Prod.normedSpace
+
+set_option synthInstance.maxHeartbeats 400000 in
+instance : Module.Finite ℝ (CommodityLeaf G D L K -> ℝ) :=
+  inferInstance
+
+set_option synthInstance.maxHeartbeats 400000 in
+instance : Module.Finite ℝ
+    (I -> CommodityLeaf G D L K -> ℝ) :=
+  inferInstance
+
+set_option synthInstance.maxHeartbeats 400000 in
+instance : FiniteDimensional ℝ
+    ((CommodityLeaf G D L K -> ℝ) × (K -> TreeTuple D L G)
+      × (I -> CommodityLeaf G D L K -> ℝ)) :=
+  inferInstance
+
+/-- Fixed point of the assembled joint leaf correspondence,
+composing `kakutani_fixed_point` by name with
+`jointLeafDomain_compact_convex_nonempty`,
+`jointLeafCorrespondence_closedGraph` and
+`jointLeafCorrespondence_values`. Leaf prices are
+coordinates of the fixed point price. -/
+theorem jointLeafCorrespondence_fixed_point
+    (J : JointLeafEconomy I K D L G) :
+    ∃ w : jointLeafDomain J,
+      w.1 ∈ jointLeafCorrespondence J w := by
+  obtain ⟨hcompact, hconvex, hnonempty⟩ :=
+    jointLeafDomain_compact_convex_nonempty J
+  exact kakutani_fixed_point (jointLeafDomain J)
+    hconvex hcompact hnonempty (jointLeafCorrespondence J)
+    (jointLeafCorrespondence_closedGraph J)
+    (jointLeafCorrespondence_values J)
+
+set_option maxHeartbeats 800000 in
+/-- Boxed joint leaf fixed point, PROVED as stated and
+PARTIAL as a full joint equilibrium. There are enlarged
+simplex prices with endogenous leaf price coordinates,
+capped feasible sector tuples and boxed household bundles
+such that every sector tuple maximises sector profit at
+the extracted root, intermediate and leaf prices with
+nonnegative profit, every household bundle is optimal in
+its box and budget set for the plan with sector output
+paid in kind through the strips on top of chosen goods
+at joint leaf wealth with investment charged once to
+initial owners and leaf endowment charged at derived
+leaf prices, wealth is strictly positive, the exact
+Walras identity holds with priced excess demand
+nonpositive, excess demand is nonpositive in every
+enlarged commodity, root, intermediate and leaf goods
+and both strips clear with free disposal, and aggregate
+intermediate and leaf plan consumption are at most goods
+available after investment plus sector output,
+respectively leaf endowment plus sector leaf output.
+Prices may be zero at this stage, the box may bind, and
+budget exhaustion and exact clearing are not claimed
+here; those are the box large upgrade. Sector profit
+receiver is NOWHERE. -/
+theorem jointLeaf_excess_demand_equilibrium_exists
+    (J : JointLeafEconomy I K D L G) :
+    ∃ (p : CommodityLeaf G D L K -> ℝ)
+      (z : K -> TreeTuple D L G)
+      (x : I -> CommodityLeaf G D L K -> ℝ),
+      p ∈ GEOverlap.priceSimplex (CommodityLeaf G D L K) ∧
+      (∀ k, z k ∈ treeTupleSet J.S k ∧
+        (∀ z' : TreeTuple D L G,
+          z' ∈ treeTupleSet J.S k ->
+          sectorProfit (rootPricesLeaf p) (midPricesLeaf p)
+              (leafPrices p) z'
+            ≤ sectorProfit (rootPricesLeaf p)
+                (midPricesLeaf p) (leafPrices p) (z k)) ∧
+        0 ≤ sectorProfit (rootPricesLeaf p) (midPricesLeaf p)
+            (leafPrices p) (z k)) ∧
+      (∀ i, 0 < jointLeafWealth J p z i ∧
+        x i ∈ budgetLeafBox J.M p (jointLeafWealth J p z i) ∧
+        ∀ x' : CommodityLeaf G D L K -> ℝ,
+          x' ∈ budgetLeafBox J.M p
+              (jointLeafWealth J p z i) ->
+          J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z) x')
+            ≤ J.E.U i (planLeafWithDividends
+                (sectorOutMid z) (sectorOutLeaf z)
+                (x i))) ∧
+      (∀ s, jointLeafExcess J x z s ≤ 0) ∧
+      ((∑ s, p s * jointLeafExcess J x z s)
+          = ∑ i, (MaximumTheorem.val p (x i)
+              - jointLeafWealth J p z i)
+        ∧ (∑ s, p s * jointLeafExcess J x z s) ≤ 0) ∧
+      (∀ g, (∑ i, x i (Sum.inl g))
+          + ∑ k, (z k).2.2.1 g
+        ≤ ∑ i, J.E.omegaRoot i g) ∧
+      (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g
+        ≤ ∑ i, J.E.omegaMid i d g) ∧
+      (∀ d e g, (∑ i, x i
+            (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+        ≤ ∑ i, J.E.endowLeaf i d e g) ∧
+      (∀ k, (∑ i, x i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))) ≤ 1) ∧
+      (∀ d k, (∑ i, x i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+        ≤ 1) ∧
+      (∀ d g, (∑ i, planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) (x i)
+            (Sum.inr (Sum.inl d)) g)
+        ≤ ((∑ i, J.E.omegaMid i d g)
+            - ∑ k, (z k).2.2.2.1 d g)
+          + ∑ k, sectorOutMid z k d g) ∧
+      (∀ d e g, (∑ i, planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) (x i)
+            (Sum.inr (Sum.inr (d, e))) g)
+        ≤ (∑ i, J.E.endowLeaf i d e g)
+          + ∑ k, sectorOutLeaf z k d e g) := by
+  obtain ⟨w, hw⟩ := jointLeafCorrespondence_fixed_point J
+  have hsector : ∀ k, w.1.2.1 k ∈ treeTupleSet J.S k ∧
+      (∀ z' : TreeTuple D L G,
+        z' ∈ treeTupleSet J.S k ->
+        sectorProfit (rootPricesLeaf w.1.1)
+            (midPricesLeaf w.1.1) (leafPrices w.1.1) z'
+          ≤ sectorProfit (rootPricesLeaf w.1.1)
+              (midPricesLeaf w.1.1) (leafPrices w.1.1)
+              (w.1.2.1 k)) ∧
+      0 ≤ sectorProfit (rootPricesLeaf w.1.1)
+          (midPricesLeaf w.1.1) (leafPrices w.1.1)
+          (w.1.2.1 k) := by
+    intro k
+    have hmem := (mem_sectorBestResponseSetLeaf J.S k
+      (rootPricesLeaf w.1.1, midPricesLeaf w.1.1,
+        leafPrices w.1.1) (w.1.2.1 k)).mp
+      (hw.2.1 k (Set.mem_univ k))
+    refine ⟨hmem.1, hmem.2, ?_⟩
+    have hzero := hmem.2
+      ((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 0),
+        (fun _ _ => 0), (fun _ _ => 0), (fun _ _ _ => 0))
+      (treeTupleSet_zero_mem J.S k)
+    have hprofit0 : sectorProfit (rootPricesLeaf w.1.1)
+        (midPricesLeaf w.1.1) (leafPrices w.1.1)
+        (((fun _ _ => 0), (fun _ _ _ => 0), (fun _ => 0),
+          (fun _ _ => 0), (fun _ _ => 0),
+          (fun _ _ _ => 0)) : TreeTuple D L G) = 0 := by
+      simp [sectorProfit]
+    rw [hprofit0] at hzero
+    exact hzero
+  have hhouse : ∀ i, 0 < jointLeafWealth J w.1.1 w.1.2.1 i ∧
+      w.1.2.2 i ∈ budgetLeafBox J.M w.1.1
+          (jointLeafWealth J w.1.1 w.1.2.1 i) ∧
+      ∀ x' : CommodityLeaf G D L K -> ℝ,
+        x' ∈ budgetLeafBox J.M w.1.1
+            (jointLeafWealth J w.1.1 w.1.2.1 i) ->
+        J.E.U i (planLeafWithDividends
+            (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1) x')
+          ≤ J.E.U i (planLeafWithDividends
+              (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1)
+              (w.1.2.2 i)) := by
+    intro i
+    have hmem := (mem_demandLeafWithDividends J.E i J.M
+      (jointLeafDemandParam J w i) (w.1.2.2 i)).mp
+      (hw.2.2 i (Set.mem_univ i))
+    exact ⟨jointLeafWealth_pos J w.2.1
+      (fun k => w.2.2.1 k (Set.mem_univ k)) i, hmem.1,
+      hmem.2⟩
+  have hwal : (∑ s, w.1.1 s
+      * jointLeafExcess J w.1.2.2 w.1.2.1 s) ≤ 0 := by
+    rw [jointLeafExcess_walras]
+    refine Finset.sum_nonpos fun i _ => ?_
+    have h := (hhouse i).2.1.2
+    linarith
+  have hexcess : ∀ s, jointLeafExcess J w.1.2.2 w.1.2.1 s
+      ≤ 0 := by
+    intro t
+    classical
+    set et : CommodityLeaf G D L K -> ℝ :=
+      fun s => if s = t then 1 else 0 with het_def
+    have het : et ∈ GEOverlap.priceSimplex
+        (CommodityLeaf G D L K) := by
+      refine ⟨fun s => ?_, ?_⟩
+      · by_cases h : s = t <;> simp [het_def, h]
+      · rw [Finset.sum_eq_single t]
+        · simp [het_def]
+        · intro s _ hs
+          simp [het_def, hs]
+        · simp
+    have hb := hw.1.2 et het
+    have hetval : (∑ s, et s
+        * jointLeafExcess J w.1.2.2 w.1.2.1 s)
+        = jointLeafExcess J w.1.2.2 w.1.2.1 t := by
+      simp only [het_def, ite_mul, one_mul, zero_mul]
+      rw [Finset.sum_eq_single t]
+      · simp
+      · intro s _ hs
+        simp [hs]
+      · simp
+    rw [hetval] at hb
+    linarith
+  have hstrip0 : ∀ k, (∑ i, w.1.2.2 i
+      (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))) ≤ 1 := by
+    intro k
+    have h := hexcess (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+    rw [jointLeafExcess_strip0] at h
+    linarith
+  have hstrip1 : ∀ d k, (∑ i, w.1.2.2 i
+      (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))) ≤ 1 := by
+    intro d k
+    have h := hexcess
+      (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+    rw [jointLeafExcess_strip1] at h
+    linarith
+  refine ⟨w.1.1, w.1.2.1, w.1.2.2, w.2.1, hsector, hhouse,
+    hexcess,
+    ⟨jointLeafExcess_walras J w.1.1 w.1.2.2 w.1.2.1, hwal⟩,
+    ?_, ?_, ?_, hstrip0, hstrip1, ?_, ?_⟩
+  · intro g
+    have h := hexcess (Sum.inl g)
+    rw [jointLeafExcess_root] at h
+    linarith
+  · intro d g
+    have h := hexcess (Sum.inr (Sum.inl (d, g)))
+    rw [jointLeafExcess_mid] at h
+    linarith
+  · intro d e g
+    have h := hexcess (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+    rw [jointLeafExcess_leaf] at h
+    linarith
+  · intro d g
+    have hplan : (∑ i, planLeafWithDividends
+          (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1)
+          (w.1.2.2 i) (Sum.inr (Sum.inl d)) g)
+        = (∑ i, w.1.2.2 i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (∑ i, w.1.2.2 i
+              (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+            * sectorOutMid w.1.2.1 k d g := by
+      have h0 : (∑ i, planLeafWithDividends
+            (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1)
+            (w.1.2.2 i) (Sum.inr (Sum.inl d)) g)
+          = ∑ i, (w.1.2.2 i (Sum.inr (Sum.inl (d, g)))
+              + ∑ k, w.1.2.2 i
+                  (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                * sectorOutMid w.1.2.1 k d g) :=
+        Finset.sum_congr rfl fun i _ => rfl
+      rw [h0, Finset.sum_add_distrib]
+      congr 1
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      exact (Finset.sum_mul _ _ _).symm
+    have hout : ∀ k, 0 ≤ sectorOutMid w.1.2.1 k d g := by
+      intro k
+      have hfeas := (mem_treeTupleSet.mp
+        (hsector k).1).1
+      exact J.S.Φ_nonneg k _ _ _ (hfeas.2.2.2.2.1 d) g
+    have hbound : (∑ k, (∑ i, w.1.2.2 i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+        * sectorOutMid w.1.2.1 k d g)
+        ≤ ∑ k, sectorOutMid w.1.2.1 k d g :=
+      Finset.sum_le_sum fun k _ =>
+        mul_le_of_le_one_left (hout k) (hstrip0 k)
+    have hgoods := hexcess (Sum.inr (Sum.inl (d, g)))
+    rw [jointLeafExcess_mid] at hgoods
+    rw [hplan]
+    linarith
+  · intro d e g
+    have hplan : (∑ i, planLeafWithDividends
+          (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1)
+          (w.1.2.2 i) (Sum.inr (Sum.inr (d, e))) g)
+        = (∑ i, w.1.2.2 i
+              (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+          + ∑ k, (∑ i, w.1.2.2 i
+              (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inr (d, k))))))
+            * sectorOutLeaf w.1.2.1 k d e g := by
+      have h0 : (∑ i, planLeafWithDividends
+            (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1)
+            (w.1.2.2 i) (Sum.inr (Sum.inr (d, e))) g)
+          = ∑ i, (w.1.2.2 i
+                (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+              + ∑ k, w.1.2.2 i
+                  (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inr (d, k)))))
+                * sectorOutLeaf w.1.2.1 k d e g) :=
+        Finset.sum_congr rfl fun i _ => rfl
+      rw [h0, Finset.sum_add_distrib]
+      congr 1
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      exact (Finset.sum_mul _ _ _).symm
+    have hout : ∀ k, 0 ≤ sectorOutLeaf w.1.2.1 k d e g := by
+      intro k
+      have hfeas := (mem_treeTupleSet.mp
+        (hsector k).1).1
+      exact J.S.Φ_nonneg k _ _ _ (hfeas.2.2.2.2.2.1 d e) g
+    have hbound : (∑ k, (∑ i, w.1.2.2 i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+        * sectorOutLeaf w.1.2.1 k d e g)
+        ≤ ∑ k, sectorOutLeaf w.1.2.1 k d e g :=
+      Finset.sum_le_sum fun k _ =>
+        mul_le_of_le_one_left (hout k) (hstrip1 d k)
+    have hgoods := hexcess
+      (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+    rw [jointLeafExcess_leaf] at hgoods
+    rw [hplan]
+    linarith
+
+/-- Box bound larger than total supply of every enlarged
+commodity: total root endowment, total intermediate
+endowment at every node, total leaf endowment at every
+leaf node, and total strip supply one. -/
+def jointLeafBoxLarge (J : JointLeafEconomy I K D L G) :
+    Prop :=
+  (∀ g, (∑ i, J.E.omegaRoot i g) < J.M)
+    ∧ (∀ d g, (∑ i, J.E.omegaMid i d g) < J.M)
+    ∧ (∀ d e g, (∑ i, J.E.endowLeaf i d e g) < J.M)
+    ∧ 1 < J.M
+
+/-- Reallocation of zero price strips to initial holdings
+on the enlarged commodity space. Goods coordinates,
+leaf goods included, and positive price strip coordinates
+are unchanged. -/
+def jointLeafReallocate (J : JointLeafEconomy I K D L G)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (x : I -> CommodityLeaf G D L K -> ℝ) (i : I) :
+    CommodityLeaf G D L K -> ℝ :=
+  fun s => match s with
+    | Sum.inl g => x i (Sum.inl g)
+    | Sum.inr (Sum.inl (d, g)) =>
+        x i (Sum.inr (Sum.inl (d, g)))
+    | Sum.inr (Sum.inr (Sum.inl ((d, e), g))) =>
+        x i (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+    | Sum.inr (Sum.inr (Sum.inr (Sum.inl k))) =>
+        if p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) = 0
+        then J.E.theta i k
+        else x i (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+    | Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) =>
+        if p (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k))))) = 0
+        then J.E.theta i k
+        else x i (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k)))))
+
+/-- Replication bound for the root strip: a household with
+a positive root strip holding, unboxed optimal at positive
+root prices, faces a root strip price at most the
+intermediate dividend value at derived intermediate
+prices. Selling a small strip quantity, buying the
+dividend bundle as intermediate goods, keeping the same
+plan and spending the saving on root goods contradicts
+optimality above dividend value. Equality is OPEN. -/
+theorem strip0_price_le_dividend_value
+    (E : TreeEconomy I K D L G) (i : I)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (x : CommodityLeaf G D L K -> ℝ)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (hdm : ∀ k d g, 0 ≤ dm k d g)
+    (hx_nonneg : ∀ s, 0 ≤ x s)
+    (hopt : ∀ x' : CommodityLeaf G D L K -> ℝ,
+      (∀ s, 0 ≤ x' s) ->
+      MaximumTheorem.val p x' ≤ MaximumTheorem.val p x ->
+      E.U i (planLeafWithDividends dm dl x')
+        ≤ E.U i (planLeafWithDividends dm dl x))
+    (hpRoot : ∀ g, 0 < p (Sum.inl g))
+    (k0 : K)
+    (hhold : 0 < x (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0))))) :
+    p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0))))
+      ≤ ∑ d, ∑ g, midPricesLeaf p d g * dm k0 d g := by
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨g0⟩ := ‹Nonempty G›
+  set ε : ℝ :=
+    x (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0)))) / 2 with hε_def
+  have hε : 0 < ε := by linarith
+  set divval : ℝ :=
+    ∑ d, ∑ g, midPricesLeaf p d g * dm k0 d g with hdivval_def
+  set t : ℝ := ε * (p (Sum.inr (Sum.inr
+        (Sum.inr (Sum.inl k0)))) - divval)
+      / (2 * p (Sum.inl g0)) with ht_def
+  have ht : 0 < t := by
+    apply div_pos _ (by linarith [hpRoot g0])
+    exact mul_pos hε (sub_pos.mpr hcon)
+  set bump : CommodityLeaf G D L K -> ℝ := fun s => match s with
+    | Sum.inl g => if g = g0 then t else 0
+    | Sum.inr (Sum.inl (d, g)) => ε * dm k0 d g
+    | Sum.inr (Sum.inr (Sum.inl _)) => 0
+    | Sum.inr (Sum.inr (Sum.inr (Sum.inl k))) =>
+        if k = k0 then -ε else 0
+    | Sum.inr (Sum.inr (Sum.inr (Sum.inr _))) => 0 with hbump_def
+  set alt : CommodityLeaf G D L K -> ℝ :=
+    fun s => x s + bump s with halt_def
+  have halt_root : ∀ g, alt (Sum.inl g)
+      = x (Sum.inl g) + (if g = g0 then t else 0) :=
+    fun g => rfl
+  have halt_mid : ∀ d g, alt (Sum.inr (Sum.inl (d, g)))
+      = x (Sum.inr (Sum.inl (d, g))) + ε * dm k0 d g :=
+    fun d g => rfl
+  have halt_leaf : ∀ d e g,
+      alt (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+        = x (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))) :=
+    fun d e g => by simp [halt_def, hbump_def]
+  have halt_strip0 : ∀ k,
+      alt (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+        = x (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+          + (if k = k0 then -ε else 0) :=
+    fun k => rfl
+  have halt_strip1 : ∀ d k,
+      alt (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        = x (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) :=
+    fun d k => by simp [halt_def, hbump_def]
+  have halt_nonneg : ∀ s, 0 ≤ alt s := by
+    intro s
+    cases s with
+    | inl g =>
+        rw [halt_root g]
+        split_ifs <;> linarith [hx_nonneg (Sum.inl g), ht.le]
+    | inr s =>
+        cases s with
+        | inl dg =>
+            obtain ⟨d, g⟩ := dg
+            rw [halt_mid d g]
+            have hprod : 0 ≤ ε * dm k0 d g :=
+              mul_nonneg hε.le (hdm k0 d g)
+            linarith [hx_nonneg (Sum.inr (Sum.inl (d, g)))]
+        | inr s =>
+            cases s with
+            | inl deg =>
+                obtain ⟨⟨d, e⟩, g⟩ := deg
+                rw [halt_leaf d e g]
+                exact hx_nonneg _
+            | inr s =>
+                cases s with
+                | inl k =>
+                    rw [halt_strip0 k]
+                    by_cases hk : k = k0
+                    · subst hk
+                      simp only [↓reduceIte]
+                      linarith [hhold, hε]
+                    · simp only [ite_eq_right hk, add_zero]
+                      exact hx_nonneg _
+                | inr dk =>
+                    obtain ⟨d, k⟩ := dk
+                    rw [halt_strip1 d k]
+                    exact hx_nonneg _
+  have hval_bump : MaximumTheorem.val p bump
+      = p (Sum.inl g0) * t + ε * divval
+        - ε * p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0)))) := by
+    rw [val_extendedLeafGoods]
+    show valueLeafGoods (rootPricesLeaf p) (midPricesLeaf p)
+          (leafPrices p)
+          (fun k => p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+          (fun d k => p (Sum.inr (Sum.inr
+            (Sum.inr (Sum.inr (d, k))))))
+          (fun g => if g = g0 then t else 0)
+          (fun d g => ε * dm k0 d g)
+          (fun _d _e _g => 0)
+          (fun k => if k = k0 then -ε else 0)
+          (fun _d _k => 0)
+        = p (Sum.inl g0) * t + ε * divval
+          - ε * p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0))))
+    unfold valueLeafGoods valueOf midValue leafValue
+    have hroot : rootValue (rootPricesLeaf p)
+          (fun g => if g = g0 then t else 0)
+        = p (Sum.inl g0) * t := by
+      unfold rootValue rootPricesLeaf
+      rw [Finset.sum_eq_single g0]
+      · simp
+      · intro g _ hg
+        simp [hg]
+      · simp
+    have hmid : (∑ d, ∑ g, midPricesLeaf p d g
+          * (ε * dm k0 d g)) = ε * divval := by
+      rw [hdivval_def, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun d _ => ?_
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun g _ => by ring
+    have hclaim0 : claimPortfolioValue
+          (fun k => p (Sum.inr (Sum.inr
+            (Sum.inr (Sum.inl k)))))
+          (fun k => if k = k0 then -ε else 0)
+        = -ε * p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0)))) := by
+      unfold claimPortfolioValue
+      rw [Finset.sum_eq_single k0]
+      · simp
+        ring
+      · intro k _ hk
+        simp [hk]
+      · simp
+    rw [hroot, hmid, hclaim0]
+    simp [claimPortfolioValue]
+    ring
+  have hval_alt : MaximumTheorem.val p alt
+      ≤ MaximumTheorem.val p x := by
+    have hsplit : MaximumTheorem.val p alt
+        = MaximumTheorem.val p x + MaximumTheorem.val p bump := by
+      unfold MaximumTheorem.val
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun s _ => by
+        show p s * (x s + bump s) = p s * x s + p s * bump s
+        ring
+    have hpt : p (Sum.inl g0) * t
+        = ε * (p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0))))
+            - divval) / 2 := by
+      rw [ht_def]
+      field_simp [(hpRoot g0).ne']
+    have hgap : 0 < ε * (p (Sum.inr (Sum.inr
+          (Sum.inr (Sum.inl k0)))) - divval) :=
+      mul_pos hε (sub_pos.mpr hcon)
+    rw [hsplit, hval_bump, hpt]
+    linarith
+  have hle := hopt alt halt_nonneg hval_alt
+  have hgt : E.U i (planLeafWithDividends dm dl x)
+      < E.U i (planLeafWithDividends dm dl alt) := by
+    apply E.U_mono i
+    · intro n g
+      cases n with
+      | inl _u =>
+          show x (Sum.inl g) ≤ alt (Sum.inl g)
+          rw [halt_root g]
+          split_ifs <;> linarith [ht.le]
+      | inr n =>
+          cases n with
+          | inl d =>
+              show x (Sum.inr (Sum.inl (d, g)))
+                  + ∑ k, x (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inl k)))) * dm k d g
+                ≤ alt (Sum.inr (Sum.inl (d, g)))
+                  + ∑ k, alt (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inl k)))) * dm k d g
+              have hsum : (∑ k, alt (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inl k)))) * dm k d g)
+                  = (∑ k, x (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inl k)))) * dm k d g)
+                    - ε * dm k0 d g := by
+                rw [Finset.sum_congr rfl
+                  (fun k _ => by rw [halt_strip0 k])]
+                have h := sum_strip_bump
+                  (fun k => x (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inl k)))))
+                  (fun k => dm k d g) k0 (-ε)
+                rw [h]
+                ring
+              rw [halt_mid d g, hsum]
+              linarith
+          | inr de =>
+              obtain ⟨d, e⟩ := de
+              show x (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+                  + ∑ k, x (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d, k)))))
+                      * dl k d e g
+                ≤ alt (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+                  + ∑ k, alt (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d, k)))))
+                      * dl k d e g
+              rw [halt_leaf d e g]
+              refine add_le_add le_rfl ?_
+              exact Finset.sum_le_sum fun k _ => by
+                rw [halt_strip1 d k]
+    · refine ⟨Sum.inl (), g0, ?_⟩
+      show x (Sum.inl g0) < alt (Sum.inl g0)
+      rw [halt_root g0]
+      simp [ht]
+  linarith
+
+/-- Replication bound for the contingent strip: a household
+with a positive contingent strip holding below `d0`,
+unboxed optimal at positive root prices, faces a strip
+price at most the leaf dividend value at derived leaf
+prices. Equality is OPEN. -/
+theorem strip1_price_le_dividend_value
+    (E : TreeEconomy I K D L G) (i : I)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (x : CommodityLeaf G D L K -> ℝ)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (hdl : ∀ k d e g, 0 ≤ dl k d e g)
+    (hx_nonneg : ∀ s, 0 ≤ x s)
+    (hopt : ∀ x' : CommodityLeaf G D L K -> ℝ,
+      (∀ s, 0 ≤ x' s) ->
+      MaximumTheorem.val p x' ≤ MaximumTheorem.val p x ->
+      E.U i (planLeafWithDividends dm dl x')
+        ≤ E.U i (planLeafWithDividends dm dl x))
+    (hpRoot : ∀ g, 0 < p (Sum.inl g))
+    (d0 : D) (k0 : K)
+    (hhold : 0 < x (Sum.inr (Sum.inr
+      (Sum.inr (Sum.inr (d0, k0)))))) :
+    p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d0, k0)))))
+      ≤ ∑ e, ∑ g, leafPrices p d0 e g * dl k0 d0 e g := by
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨g0⟩ := ‹Nonempty G›
+  set ε : ℝ := x (Sum.inr (Sum.inr
+      (Sum.inr (Sum.inr (d0, k0))))) / 2 with hε_def
+  have hε : 0 < ε := by linarith
+  set divval : ℝ :=
+    ∑ e, ∑ g, leafPrices p d0 e g * dl k0 d0 e g
+    with hdivval_def
+  set t : ℝ := ε * (p (Sum.inr (Sum.inr
+        (Sum.inr (Sum.inr (d0, k0))))) - divval)
+      / (2 * p (Sum.inl g0)) with ht_def
+  have ht : 0 < t := by
+    apply div_pos _ (by linarith [hpRoot g0])
+    exact mul_pos hε (sub_pos.mpr hcon)
+  set bump : CommodityLeaf G D L K -> ℝ := fun s => match s with
+    | Sum.inl g => if g = g0 then t else 0
+    | Sum.inr (Sum.inl _) => 0
+    | Sum.inr (Sum.inr (Sum.inl ((d, e), g))) =>
+        if d = d0 then ε * dl k0 d e g else 0
+    | Sum.inr (Sum.inr (Sum.inr (Sum.inl _))) => 0
+    | Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) =>
+        if d = d0 ∧ k = k0 then -ε else 0 with hbump_def
+  set alt : CommodityLeaf G D L K -> ℝ :=
+    fun s => x s + bump s with halt_def
+  have halt_root : ∀ g, alt (Sum.inl g)
+      = x (Sum.inl g) + (if g = g0 then t else 0) :=
+    fun g => rfl
+  have halt_mid : ∀ d g, alt (Sum.inr (Sum.inl (d, g)))
+      = x (Sum.inr (Sum.inl (d, g))) :=
+    fun d g => by simp [halt_def, hbump_def]
+  have halt_leaf : ∀ d e g,
+      alt (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+        = x (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+          + (if d = d0 then ε * dl k0 d e g else 0) :=
+    fun d e g => rfl
+  have halt_strip0 : ∀ k,
+      alt (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+        = x (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) :=
+    fun k => by simp [halt_def, hbump_def]
+  have halt_strip1 : ∀ d k,
+      alt (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        = x (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+          + (if d = d0 ∧ k = k0 then -ε else 0) :=
+    fun d k => rfl
+  have halt_nonneg : ∀ s, 0 ≤ alt s := by
+    intro s
+    cases s with
+    | inl g =>
+        rw [halt_root g]
+        split_ifs <;> linarith [hx_nonneg (Sum.inl g), ht.le]
+    | inr s =>
+        cases s with
+        | inl dg =>
+            obtain ⟨d, g⟩ := dg
+            rw [halt_mid d g]
+            exact hx_nonneg _
+        | inr s =>
+            cases s with
+            | inl deg =>
+                obtain ⟨⟨d, e⟩, g⟩ := deg
+                rw [halt_leaf d e g]
+                split_ifs with hd
+                · have hprod : 0 ≤ ε * dl k0 d e g :=
+                    mul_nonneg hε.le (hdl k0 d e g)
+                  linarith [hx_nonneg
+                    (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))]
+                · simp only [add_zero]
+                  exact hx_nonneg _
+            | inr s =>
+                cases s with
+                | inl k =>
+                    rw [halt_strip0 k]
+                    exact hx_nonneg _
+                | inr dk =>
+                    obtain ⟨d, k⟩ := dk
+                    rw [halt_strip1 d k]
+                    by_cases h : d = d0 ∧ k = k0
+                    · obtain ⟨rfl, rfl⟩ := h
+                      simp only [true_and, ite_true]
+                      linarith [hhold, hε]
+                    · simp only [ite_eq_right h, add_zero]
+                      exact hx_nonneg _
+  have hval_bump : MaximumTheorem.val p bump
+      = p (Sum.inl g0) * t + ε * divval
+        - ε * p (Sum.inr (Sum.inr
+            (Sum.inr (Sum.inr (d0, k0))))) := by
+    rw [val_extendedLeafGoods]
+    show valueLeafGoods (rootPricesLeaf p) (midPricesLeaf p)
+          (leafPrices p)
+          (fun k => p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+          (fun d k => p (Sum.inr (Sum.inr
+            (Sum.inr (Sum.inr (d, k))))))
+          (fun g => if g = g0 then t else 0)
+          (fun _d _g => 0)
+          (fun d e g => if d = d0 then ε * dl k0 d e g else 0)
+          (fun _k => 0)
+          (fun d k => if d = d0 ∧ k = k0 then -ε else 0)
+        = p (Sum.inl g0) * t + ε * divval
+          - ε * p (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d0, k0)))))
+    unfold valueLeafGoods valueOf midValue
+    have hroot : rootValue (rootPricesLeaf p)
+          (fun g => if g = g0 then t else 0)
+        = p (Sum.inl g0) * t := by
+      unfold rootValue rootPricesLeaf
+      rw [Finset.sum_eq_single g0]
+      · simp
+      · intro g _ hg
+        simp [hg]
+      · simp
+    have hleaf : leafValue (leafPrices p)
+          (fun d e g => if d = d0 then ε * dl k0 d e g else 0)
+        = ε * divval := by
+      have h := leafValue_add_div (leafPrices p)
+        (fun _d _e _g => 0) (fun d e g => dl k0 d e g) d0 ε
+      simp only [zero_add] at h
+      rw [h]
+      simp [leafValue, hdivval_def]
+    have hclaim1 : (∑ d, claimPortfolioValue
+          (fun k => p (Sum.inr (Sum.inr
+            (Sum.inr (Sum.inr (d, k))))))
+          (fun k => if d = d0 ∧ k = k0 then -ε else 0))
+        = -ε * p (Sum.inr (Sum.inr
+            (Sum.inr (Sum.inr (d0, k0))))) := by
+      rw [Finset.sum_eq_single d0]
+      · unfold claimPortfolioValue
+        rw [Finset.sum_eq_single k0]
+        · simp
+          ring
+        · intro k _ hk
+          simp [hk]
+        · simp
+      · intro d _ hd
+        unfold claimPortfolioValue
+        apply Finset.sum_eq_zero
+        intro k _
+        simp [hd]
+      · simp
+    rw [hroot, hleaf, hclaim1]
+    simp [claimPortfolioValue]
+    ring
+  have hval_alt : MaximumTheorem.val p alt
+      ≤ MaximumTheorem.val p x := by
+    have hsplit : MaximumTheorem.val p alt
+        = MaximumTheorem.val p x + MaximumTheorem.val p bump := by
+      unfold MaximumTheorem.val
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun s _ => by
+        show p s * (x s + bump s) = p s * x s + p s * bump s
+        ring
+    have hpt : p (Sum.inl g0) * t
+        = ε * (p (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d0, k0))))) - divval) / 2 := by
+      rw [ht_def]
+      field_simp [(hpRoot g0).ne']
+    have hgap : 0 < ε * (p (Sum.inr (Sum.inr
+          (Sum.inr (Sum.inr (d0, k0))))) - divval) :=
+      mul_pos hε (sub_pos.mpr hcon)
+    rw [hsplit, hval_bump, hpt]
+    linarith
+  have hle := hopt alt halt_nonneg hval_alt
+  have hgt : E.U i (planLeafWithDividends dm dl x)
+      < E.U i (planLeafWithDividends dm dl alt) := by
+    apply E.U_mono i
+    · intro n g
+      cases n with
+      | inl _u =>
+          show x (Sum.inl g) ≤ alt (Sum.inl g)
+          rw [halt_root g]
+          split_ifs <;> linarith [ht.le]
+      | inr n =>
+          cases n with
+          | inl d =>
+              show x (Sum.inr (Sum.inl (d, g)))
+                  + ∑ k, x (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inl k)))) * dm k d g
+                ≤ alt (Sum.inr (Sum.inl (d, g)))
+                  + ∑ k, alt (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inl k)))) * dm k d g
+              rw [halt_mid d g]
+              refine add_le_add le_rfl ?_
+              exact Finset.sum_le_sum fun k _ => by
+                rw [halt_strip0 k]
+          | inr de =>
+              obtain ⟨d, e⟩ := de
+              show x (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+                  + ∑ k, x (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d, k)))))
+                      * dl k d e g
+                ≤ alt (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+                  + ∑ k, alt (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d, k)))))
+                      * dl k d e g
+              by_cases hd : d = d0
+              · obtain rfl : d = d0 := hd
+                have hsum : (∑ k, alt (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d, k)))))
+                        * dl k d e g)
+                    = (∑ k, x (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d, k)))))
+                        * dl k d e g)
+                      - ε * dl k0 d e g := by
+                  have hterm : ∀ k, alt (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d, k)))))
+                      = x (Sum.inr (Sum.inr
+                          (Sum.inr (Sum.inr (d, k)))))
+                        + (if k = k0 then -ε else 0) := by
+                    intro k
+                    rw [halt_strip1 d k]
+                    by_cases hk : k = k0
+                    · subst hk
+                      simp
+                    · simp [hk]
+                  rw [Finset.sum_congr rfl
+                    (fun k _ => by rw [hterm k])]
+                  have h := sum_strip_bump
+                    (fun k => x (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d, k))))))
+                    (fun k => dl k d e g) k0 (-ε)
+                  rw [h]
+                  ring
+                rw [halt_leaf d e g, hsum]
+                simp only [↓reduceIte]
+                linarith
+              · have hsum : (∑ k, alt (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d, k)))))
+                      * dl k d e g)
+                  = ∑ k, x (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d, k)))))
+                      * dl k d e g := by
+                  refine Finset.sum_congr rfl fun k _ => ?_
+                  rw [halt_strip1 d k]
+                  simp [hd]
+                rw [halt_leaf d e g, hsum]
+                simp [hd]
+    · refine ⟨Sum.inl (), g0, ?_⟩
+      show x (Sum.inl g0) < alt (Sum.inl g0)
+      rw [halt_root g0]
+      simp [ht]
+  linarith
+/-- Joint leaf upgrade, PROVED as stated and PARTIAL as a
+full joint equilibrium. Any tuple satisfying the boxed
+joint leaf sector, household and free disposal conclusions,
+under `jointLeafBoxLarge`, has strictly nonbinding box,
+positive root, intermediate and leaf goods prices, the
+strip price dichotomy, strip prices at most dividend value
+by replication, budget exhaustion, unboxed household
+optimality, exact root, intermediate and leaf goods
+clearing, exact clearing at positive price strips,
+positive leaf endowment value at derived leaf prices, and
+sector investment equal to required minima. The
+reallocated allocation `jointLeafReallocate J p x` is
+strictly inside the box, has the same plan and value,
+exhausts the budget, is unboxed optimal, and clears every
+enlarged commodity exactly with exact aggregate plan
+consumption. Strip prices may be zero only where sector
+output is identically zero, and strip price equality with
+dividend value is OPEN. The sector cap may bind and sector
+profit receiver is NOWHERE. -/
+theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
+    (J : JointLeafEconomy I K D L G) (hM : jointLeafBoxLarge J)
+    {p : CommodityLeaf G D L K -> ℝ}
+    {z : K -> TreeTuple D L G}
+    {x : I -> CommodityLeaf G D L K -> ℝ}
+    (hp : p ∈ GEOverlap.priceSimplex (CommodityLeaf G D L K))
+    (hsector : ∀ k, z k ∈ treeTupleSet J.S k ∧
+      (∀ z' : TreeTuple D L G,
+        z' ∈ treeTupleSet J.S k ->
+        sectorProfit (rootPricesLeaf p) (midPricesLeaf p) (leafPrices p) z'
+          ≤ sectorProfit (rootPricesLeaf p) (midPricesLeaf p)
+              (leafPrices p) (z k)) ∧
+      0 ≤ sectorProfit (rootPricesLeaf p) (midPricesLeaf p)
+          (leafPrices p) (z k))
+    (hhouse : ∀ i, 0 < jointLeafWealth J p z i ∧
+      x i ∈ budgetLeafBox J.M p (jointLeafWealth J p z i) ∧
+      ∀ x' : CommodityLeaf G D L K -> ℝ,
+        x' ∈ budgetLeafBox J.M p
+            (jointLeafWealth J p z i) ->
+        J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) x')
+          ≤ J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z) (x i)))
+    (hexcess : ∀ s, jointLeafExcess J x z s ≤ 0) :
+    (∀ i s, x i s < J.M) ∧
+    (∀ g, 0 < p (Sum.inl g)) ∧
+    (∀ d g, 0 < p (Sum.inr (Sum.inl (d, g)))) ∧
+    (∀ d e g, 0 < p (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))) ∧
+    (∀ k, 0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+      ∨ ∀ d g, sectorOutMid z k d g = 0) ∧
+    (∀ d k, 0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+      ∨ ∀ e g, sectorOutLeaf z k d e g = 0) ∧
+    (∀ k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+      ≤ ∑ d, ∑ g, midPricesLeaf p d g
+          * sectorOutMid z k d g) ∧
+    (∀ d k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+      ≤ ∑ e, ∑ g, (leafPrices p) d e g
+          * sectorOutLeaf z k d e g) ∧
+    (∀ i, MaximumTheorem.val p (x i)
+      = jointLeafWealth J p z i) ∧
+    (∀ i (x' : CommodityLeaf G D L K -> ℝ),
+      (∀ s, 0 ≤ x' s) ->
+      MaximumTheorem.val p x' ≤ jointLeafWealth J p z i ->
+      J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z) x')
+        ≤ J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) (x i))) ∧
+    (∀ g, (∑ i, x i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+      = ∑ i, J.E.omegaRoot i g) ∧
+    (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+        + ∑ k, (z k).2.2.2.1 d g
+      = ∑ i, J.E.omegaMid i d g) ∧
+    (∀ d e g, (∑ i, x i
+          (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+      = ∑ i, J.E.endowLeaf i d e g) ∧
+    (∀ i, 0 < leafValue (leafPrices p) (J.E.endowLeaf i)) ∧
+    (∀ k, 0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) ->
+      (∑ i, x i (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))) = 1) ∧
+    (∀ d k, 0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) ->
+      (∑ i, x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))) = 1) ∧
+    (∀ i s, jointLeafReallocate J p x i s < J.M) ∧
+    (∀ i, MaximumTheorem.val p (jointLeafReallocate J p x i)
+      = jointLeafWealth J p z i) ∧
+    (∀ i, planLeafWithDividends
+        (sectorOutMid z) (sectorOutLeaf z)
+        (jointLeafReallocate J p x i)
+      = planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z) (x i)) ∧
+    (∀ i (x' : CommodityLeaf G D L K -> ℝ),
+      (∀ s, 0 ≤ x' s) ->
+      MaximumTheorem.val p x' ≤ jointLeafWealth J p z i ->
+      J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z) x')
+        ≤ J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (jointLeafReallocate J p x i))) ∧
+    (∀ s, jointLeafExcess J (jointLeafReallocate J p x) z s = 0) ∧
+    (∀ d g, (∑ i, planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (jointLeafReallocate J p x i)
+          (Sum.inr (Sum.inl d)) g)
+      = ((∑ i, J.E.omegaMid i d g)
+          - ∑ k, (z k).2.2.2.1 d g)
+        + ∑ k, sectorOutMid z k d g) ∧
+    (∀ d e g, (∑ i, planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (jointLeafReallocate J p x i)
+          (Sum.inr (Sum.inr (d, e))) g)
+      = (∑ i, J.E.endowLeaf i d e g)
+        + ∑ k, sectorOutLeaf z k d e g) ∧
+    (∀ k, (∀ g, (z k).2.2.1 g
+        = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+            (fun _ => (z k).1) k g)
+      ∧ ∀ d g, (z k).2.2.2.1 d g
+          = reqMid J.S.Δ (fun _ => (z k).1)
+              (fun _ => (z k).2.1) k d g) := by
+  have hx_nonneg : ∀ i s, 0 ≤ x i s :=
+    fun i s => ((hhouse i).2.1.1 s).1
+  have hx_val_le : ∀ i,
+      MaximumTheorem.val p (x i) ≤ jointLeafWealth J p z i :=
+    fun i => (hhouse i).2.1.2
+  have houtMid : ∀ k d g, 0 ≤ sectorOutMid z k d g := by
+    intro k d g
+    have hfeas := (mem_treeTupleSet.mp (hsector k).1).1
+    exact J.S.Φ_nonneg k _ _ _ (hfeas.2.2.2.2.1 d) g
+  have houtLeaf : ∀ k d e g, 0 ≤ sectorOutLeaf z k d e g := by
+    intro k d e g
+    have hfeas := (mem_treeTupleSet.mp (hsector k).1).1
+    exact J.S.Φ_nonneg k _ _ _ (hfeas.2.2.2.2.2.1 d e) g
+  have hinvRoot_nonneg : ∀ k g, 0 ≤ (z k).2.2.1 g :=
+    fun k g => ((mem_treeTupleSet.mp (hsector k).1).1).2.2.1 g
+  have hinvMid_nonneg : ∀ k d g, 0 ≤ (z k).2.2.2.1 d g :=
+    fun k d g =>
+      ((mem_treeTupleSet.mp (hsector k).1).1).2.2.2.1 d g
+  have hagg_le : ∀ i s, x i s ≤ ∑ j, x j s :=
+    fun i s => Finset.single_le_sum
+      (f := fun j => x j s)
+      (fun j _ => hx_nonneg j s) (Finset.mem_univ i)
+  have hx_lt : ∀ i s, x i s < J.M := by
+    intro i s
+    cases s with
+    | inl g =>
+        have h := hexcess (Sum.inl g)
+        rw [jointLeafExcess_root] at h
+        have hinv : 0 ≤ ∑ k, (z k).2.2.1 g :=
+          Finset.sum_nonneg fun k _ => hinvRoot_nonneg k g
+        have h1 := hagg_le i (Sum.inl g)
+        have h2 := hM.1 g
+        linarith
+    | inr s =>
+        cases s with
+        | inl dg =>
+            obtain ⟨d, g⟩ := dg
+            have h := hexcess (Sum.inr (Sum.inl (d, g)))
+            rw [jointLeafExcess_mid] at h
+            have hinv : 0 ≤ ∑ k, (z k).2.2.2.1 d g :=
+              Finset.sum_nonneg fun k _ =>
+                hinvMid_nonneg k d g
+            have h1 := hagg_le i (Sum.inr (Sum.inl (d, g)))
+            have h2 := hM.2.1 d g
+            linarith
+        | inr s =>
+            cases s with
+            | inl deg =>
+                obtain ⟨⟨d, e⟩, g⟩ := deg
+                have h := hexcess
+                  (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+                rw [jointLeafExcess_leaf] at h
+                have h1 := hagg_le i
+                  (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+                have h2 := hM.2.2.1 d e g
+                linarith
+            | inr s =>
+                cases s with
+                | inl k =>
+                    have h := hexcess
+                      (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                    rw [jointLeafExcess_strip0] at h
+                    have h1 := hagg_le i
+                      (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                    have h2 := hM.2.2.2
+                    linarith
+                | inr dk =>
+                    obtain ⟨d, k⟩ := dk
+                    have h := hexcess
+                      (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d, k)))))
+                    rw [jointLeafExcess_strip1] at h
+                    have h1 := hagg_le i
+                      (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d, k)))))
+                    have h2 := hM.2.2.2
+                    linarith
+  have hbump_contra : ∀ (i : I) (s : CommodityLeaf G D L K)
+      {δ : ℝ}, 0 < δ -> x i s + δ ≤ J.M ->
+      MaximumTheorem.val p (x i) + p s * δ
+        ≤ jointLeafWealth J p z i ->
+      (∀ k, s = Sum.inr (Sum.inr (Sum.inr (Sum.inl k))) ->
+        ∃ d g, 0 < sectorOutMid z k d g) ->
+      (∀ d k, s = Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) ->
+        ∃ e g, 0 < sectorOutLeaf z k d e g) -> False := by
+    intro i s δ hδ hxδ hvalδ hpos0 hpos1
+    have hbump_mem :
+        (x i + fun t => if t = s then δ else 0)
+          ∈ budgetLeafBox J.M p
+              (jointLeafWealth J p z i) := by
+      refine ⟨fun t => ⟨?_, ?_⟩, ?_⟩
+      · simp only [Pi.add_apply]
+        have hind : 0 ≤ (if t = s then δ else 0) := by
+          split_ifs
+          · exact hδ.le
+          · exact le_refl 0
+        have h := hx_nonneg i t
+        linarith
+      · simp only [Pi.add_apply]
+        by_cases ht : t = s
+        · subst ht
+          rw [ite_eq_left rfl]
+          exact hxδ
+        · rw [ite_eq_right ht]
+          have h := hx_lt i t
+          linarith
+      · rw [val_bump_gen p (x i) s δ]
+        exact hvalδ
+    have hopt := (hhouse i).2.2 _ hbump_mem
+    have hstrict := planLeafWithDividends_bump_utility_strict
+      J.E i houtMid houtLeaf (x i) s hδ ⟨hpos0, hpos1⟩
+    exact absurd hstrict (not_lt.mpr hopt)
+  obtain ⟨i0⟩ := ‹Nonempty I›
+  have hprice_root : ∀ g, 0 < p (Sum.inl g) := by
+    intro g
+    by_contra hnot
+    have hp0 : p (Sum.inl g) = 0 :=
+      le_antisymm (le_of_not_gt hnot) (hp.1 _)
+    refine hbump_contra i0 (Sum.inl g)
+      (δ := (J.M - x i0 (Sum.inl g)) / 2)
+      (by have h := hx_lt i0 (Sum.inl g); linarith)
+      (by have h := hx_lt i0 (Sum.inl g); linarith)
+      (by rw [hp0]; simp [hx_val_le i0])
+      (fun k h => by simp at h)
+      (fun d k h => by simp at h)
+  have hprice_mid : ∀ d g,
+      0 < p (Sum.inr (Sum.inl (d, g))) := by
+    intro d g
+    by_contra hnot
+    have hp0 : p (Sum.inr (Sum.inl (d, g))) = 0 :=
+      le_antisymm (le_of_not_gt hnot) (hp.1 _)
+    refine hbump_contra i0 (Sum.inr (Sum.inl (d, g)))
+      (δ := (J.M - x i0 (Sum.inr (Sum.inl (d, g)))) / 2)
+      (by have h := hx_lt i0 (Sum.inr (Sum.inl (d, g)))
+          linarith)
+      (by have h := hx_lt i0 (Sum.inr (Sum.inl (d, g)))
+          linarith)
+      (by rw [hp0]; simp [hx_val_le i0])
+      (fun k h => by simp at h)
+      (fun d' k h => by simp at h)
+  have hprice_leaf : ∀ d e g,
+      0 < p (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))) := by
+    intro d e g
+    by_contra hnot
+    have hp0 : p (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+        = 0 :=
+      le_antisymm (le_of_not_gt hnot) (hp.1 _)
+    refine hbump_contra i0
+      (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+      (δ := (J.M
+        - x i0 (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))) / 2)
+      (by have h := hx_lt i0
+            (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+          linarith)
+      (by have h := hx_lt i0
+            (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+          linarith)
+      (by rw [hp0]; simp [hx_val_le i0])
+      (fun k h => by simp at h)
+      (fun d' k h => by simp at h)
+  have hdich0 : ∀ k,
+      0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+        ∨ ∀ d g, sectorOutMid z k d g = 0 := by
+    intro k
+    by_cases hp0 : p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) = 0
+    · refine Or.inr fun d g => ?_
+      by_contra hne
+      have hg : 0 < sectorOutMid z k d g :=
+        lt_of_le_of_ne (houtMid k d g) (Ne.symm hne)
+      refine hbump_contra i0 (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+        (δ := (J.M - x i0 (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+          / 2)
+        (by have h := hx_lt i0 (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+            linarith)
+        (by have h := hx_lt i0 (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+            linarith)
+        (by rw [hp0]; simp [hx_val_le i0])
+        (fun k' h => ?_)
+        (fun d' k' h => by simp at h)
+      have hk : k' = k := by
+        injection h with h1
+        injection h1 with h2
+        injection h2 with h3
+        injection h3 with h4
+        exact h4.symm
+      subst hk
+      exact ⟨d, g, hg⟩
+    · exact Or.inl (lt_of_le_of_ne (hp.1 _) (Ne.symm hp0))
+  have hdich1 : ∀ d k,
+      0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        ∨ ∀ e g, sectorOutLeaf z k d e g = 0 := by
+    intro d k
+    by_cases hp0 : p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) = 0
+    · refine Or.inr fun e g => ?_
+      by_contra hne
+      have hg : 0 < sectorOutLeaf z k d e g :=
+        lt_of_le_of_ne (houtLeaf k d e g) (Ne.symm hne)
+      refine hbump_contra i0
+        (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        (δ := (J.M - x i0
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))) / 2)
+        (by have h := hx_lt i0
+              (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+            linarith)
+        (by have h := hx_lt i0
+              (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+            linarith)
+        (by rw [hp0]; simp [hx_val_le i0])
+        (fun k' h => by simp at h)
+        (fun d' k' h => ?_)
+      have hdk : d' = d ∧ k' = k := by
+        injection h with h1
+        injection h1 with h2
+        injection h2 with h3
+        injection h3 with h4
+        exact ⟨(congrArg Prod.fst h4).symm,
+          (congrArg Prod.snd h4).symm⟩
+      obtain ⟨rfl, rfl⟩ := hdk
+      exact ⟨e, g, hg⟩
+    · exact Or.inl (lt_of_le_of_ne (hp.1 _) (Ne.symm hp0))
+  obtain ⟨g0⟩ := ‹Nonempty G›
+  have hexhaust : ∀ i, MaximumTheorem.val p (x i)
+      = jointLeafWealth J p z i := by
+    intro i
+    by_contra hne
+    have hlt : MaximumTheorem.val p (x i)
+        < jointLeafWealth J p z i :=
+      lt_of_le_of_ne (hx_val_le i) hne
+    set δ := min ((J.M - x i (Sum.inl g0)) / 2)
+      ((jointLeafWealth J p z i - MaximumTheorem.val p (x i))
+        / (p (Sum.inl g0) + 1)) with hδ_def
+    have hδ : 0 < δ := by
+      refine lt_min ?_ ?_
+      · have h := hx_lt i (Sum.inl g0)
+        linarith
+      · refine div_pos (by linarith) ?_
+        have h := hp.1 (Sum.inl g0)
+        linarith
+    have hxδ : x i (Sum.inl g0) + δ ≤ J.M := by
+      have h1 : δ ≤ (J.M - x i (Sum.inl g0)) / 2 :=
+        min_le_left _ _
+      have h2 := hx_lt i (Sum.inl g0)
+      linarith
+    have hvalδ : MaximumTheorem.val p (x i)
+        + p (Sum.inl g0) * δ ≤ jointLeafWealth J p z i := by
+      have h1 : δ ≤ (jointLeafWealth J p z i
+            - MaximumTheorem.val p (x i))
+          / (p (Sum.inl g0) + 1) := min_le_right _ _
+      have hp_nonneg := hp.1 (Sum.inl g0)
+      have hden : (0 : ℝ) < p (Sum.inl g0) + 1 := by linarith
+      have h2 : p (Sum.inl g0) * δ
+          ≤ p (Sum.inl g0)
+            * ((jointLeafWealth J p z i
+                - MaximumTheorem.val p (x i))
+              / (p (Sum.inl g0) + 1)) :=
+        mul_le_mul_of_nonneg_left h1 hp_nonneg
+      have h3 : p (Sum.inl g0)
+            * ((jointLeafWealth J p z i
+                - MaximumTheorem.val p (x i))
+              / (p (Sum.inl g0) + 1))
+          ≤ jointLeafWealth J p z i
+            - MaximumTheorem.val p (x i) := by
+        rw [← mul_div_assoc, div_le_iff₀ hden]
+        nlinarith [hlt, hp_nonneg]
+      linarith
+    exact hbump_contra i (Sum.inl g0) hδ hxδ hvalδ
+      (fun k h => by simp at h)
+      (fun d k h => by simp at h)
+  have hterm_zero : ∀ s, p s * jointLeafExcess J x z s = 0 := by
+    have hsum : (∑ s, p s * jointLeafExcess J x z s) = 0 := by
+      rw [jointLeafExcess_walras]
+      refine Finset.sum_eq_zero fun i _ => ?_
+      rw [hexhaust i]
+      ring
+    intro s
+    exact (Finset.sum_eq_zero_iff_of_nonpos
+      (fun s _ => mul_nonpos_of_nonneg_of_nonpos
+        (hp.1 s) (hexcess s))).mp hsum s (Finset.mem_univ s)
+  have hexcess_zero_of_pos : ∀ s, 0 < p s ->
+      jointLeafExcess J x z s = 0 := by
+    intro s hs
+    have h := hterm_zero s
+    rcases mul_eq_zero.mp h with hp0 | he
+    · exact absurd hp0 hs.ne'
+    · exact he
+  have hroot_exact : ∀ g,
+      (∑ i, x i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+        = ∑ i, J.E.omegaRoot i g := by
+    intro g
+    have h := hexcess_zero_of_pos (Sum.inl g) (hprice_root g)
+    rw [jointLeafExcess_root] at h
+    linarith
+  have hmid_exact : ∀ d g,
+      (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+        + ∑ k, (z k).2.2.2.1 d g
+        = ∑ i, J.E.omegaMid i d g := by
+    intro d g
+    have h := hexcess_zero_of_pos (Sum.inr (Sum.inl (d, g)))
+      (hprice_mid d g)
+    rw [jointLeafExcess_mid] at h
+    linarith
+  have hleaf_exact : ∀ d e g,
+      (∑ i, x i (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+        = ∑ i, J.E.endowLeaf i d e g := by
+    intro d e g
+    have h := hexcess_zero_of_pos
+      (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+      (hprice_leaf d e g)
+    rw [jointLeafExcess_leaf] at h
+    linarith
+  have hleaf_value_pos : ∀ i,
+      0 < leafValue (leafPrices p) (J.E.endowLeaf i) :=
+    fun i => leafValue_pos_of_pos (leafPrices p)
+      (J.E.endowLeaf i)
+      (fun d e g => hprice_leaf d e g)
+      (fun d e g => J.hendowLeaf_pos i d e g)
+  have hstrip0_exact_of_pos : ∀ k,
+      0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) ->
+      (∑ i, x i (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))) = 1 := by
+    intro k hk
+    have h := hexcess_zero_of_pos
+      (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) hk
+    rw [jointLeafExcess_strip0] at h
+    linarith
+  have hstrip1_exact_of_pos : ∀ d k,
+      0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) ->
+      (∑ i, x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))) = 1 := by
+    intro d k hk
+    have h := hexcess_zero_of_pos
+      (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) hk
+    rw [jointLeafExcess_strip1] at h
+    linarith
+  have hunboxed : ∀ i (x' : CommodityLeaf G D L K -> ℝ),
+      (∀ s, 0 ≤ x' s) ->
+      MaximumTheorem.val p x' ≤ jointLeafWealth J p z i ->
+      J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z) x')
+        ≤ J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) (x i)) := by
+    intro i x' hx'_nonneg hx'_val
+    by_contra hnot
+    have hbetter : J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z) (x i))
+        < J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) x') :=
+      lt_of_not_ge hnot
+    set m := Finset.min'
+      (Finset.univ.image fun s => J.M - x i s)
+      (by
+        refine Finset.Nonempty.image ?_ _
+        exact ⟨Classical.arbitrary (CommodityLeaf G D L K),
+          Finset.mem_univ _⟩) with hm_def
+    have hm_pos : 0 < m := by
+      have hmem := Finset.min'_mem
+        (Finset.univ.image fun s => J.M - x i s)
+        (by
+          refine Finset.Nonempty.image ?_ _
+          exact ⟨Classical.arbitrary (CommodityLeaf G D L K),
+            Finset.mem_univ _⟩)
+      rw [← hm_def] at hmem
+      obtain ⟨s, _hs, hms⟩ := Finset.mem_image.mp hmem
+      rw [← hms]
+      have h := hx_lt i s
+      linarith
+    have hm_le : ∀ s, m ≤ J.M - x i s := by
+      intro s
+      refine Finset.min'_le _ _ ?_
+      exact Finset.mem_image_of_mem _ (Finset.mem_univ s)
+    set Dd := ∑ s, |x' s - x i s| with hDd_def
+    have hDd_nonneg : 0 ≤ Dd :=
+      Finset.sum_nonneg fun s _ => abs_nonneg _
+    set t := min (1 / 2) (m / (Dd + 1)) with ht_def
+    have ht_pos : 0 < t :=
+      lt_min (by norm_num)
+        (div_pos hm_pos (by linarith))
+    have ht_lt_one : t < 1 := by
+      have h : t ≤ 1 / 2 := min_le_left _ _
+      linarith
+    have hsegment_le : ∀ s,
+        (1 - t) * x i s + t * x' s ≤ J.M := by
+      intro s
+      have hdiff_le : |x' s - x i s| ≤ Dd :=
+        Finset.single_le_sum
+          (f := fun s => |x' s - x i s|)
+          (fun s _ => abs_nonneg _) (Finset.mem_univ s)
+      have ht_le : t ≤ m / (Dd + 1) := min_le_right _ _
+      have hprod : t * (x' s - x i s) ≤ m := by
+        have h1 : t * (x' s - x i s)
+            ≤ t * |x' s - x i s| :=
+          mul_le_mul_of_nonneg_left (le_abs_self _)
+            ht_pos.le
+        have h2 : t * |x' s - x i s|
+            ≤ (m / (Dd + 1)) * Dd :=
+          mul_le_mul ht_le hdiff_le (abs_nonneg _)
+            (by
+              refine div_nonneg hm_pos.le ?_
+              linarith)
+        have h3 : (m / (Dd + 1)) * Dd ≤ m := by
+          rw [div_mul_eq_mul_div, div_le_iff₀ (by linarith :
+            (0 : ℝ) < Dd + 1)]
+          nlinarith [hm_pos, hDd_nonneg]
+        linarith
+      have hgap := hm_le s
+      have heq : (1 - t) * x i s + t * x' s
+          = x i s + t * (x' s - x i s) := by ring
+      rw [heq]
+      linarith
+    have hsegment_mem :
+        ((1 - t) • x i + t • x')
+          ∈ budgetLeafBox J.M p
+              (jointLeafWealth J p z i) := by
+      refine ⟨fun s => ⟨?_, ?_⟩, ?_⟩
+      · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+        exact add_nonneg
+          (mul_nonneg (by linarith) (hx_nonneg i s))
+          (mul_nonneg ht_pos.le (hx'_nonneg s))
+      · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+        exact hsegment_le s
+      · rw [MaximumTheorem.val_lin]
+        have h1 := mul_le_mul_of_nonneg_left (hx_val_le i)
+          (by linarith : (0 : ℝ) ≤ 1 - t)
+        have h2 := mul_le_mul_of_nonneg_left hx'_val
+          ht_pos.le
+        linarith
+    have hopt := (hhouse i).2.2 _ hsegment_mem
+    have hconcave := (utilityLeafWithDividends_concave J.E i
+      (sectorOutMid z) (sectorOutLeaf z)).2
+      (x := x i) (y := x') (Set.mem_univ _) (Set.mem_univ _)
+      (by linarith : (0 : ℝ) ≤ 1 - t) ht_pos.le (by ring)
+    simp only [smul_eq_mul] at hconcave
+    have hgain : 0 < t * (J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z) x')
+        - J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) (x i))) :=
+      mul_pos ht_pos (sub_pos.mpr hbetter)
+    linarith
+  have hstrip0_le : ∀ k,
+      p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+        ≤ ∑ d, ∑ g, midPricesLeaf p d g
+            * sectorOutMid z k d g := by
+    intro k
+    by_cases hp0 :
+        p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) = 0
+    · rw [hp0]
+      exact Finset.sum_nonneg fun d _ =>
+        Finset.sum_nonneg fun g _ =>
+          mul_nonneg (hprice_mid d g).le (houtMid k d g)
+    · have hppos :
+          0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) :=
+        lt_of_le_of_ne (hp.1 _) (Ne.symm hp0)
+      have hagg := hstrip0_exact_of_pos k hppos
+      have hex : ∃ i,
+          0 < x i (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) := by
+        by_contra hnone
+        push Not at hnone
+        have hsum_le : (∑ i, x i
+            (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))) ≤ 0 :=
+          Finset.sum_nonpos fun i _ => hnone i
+        rw [hagg] at hsum_le
+        linarith
+      obtain ⟨i, hi⟩ := hex
+      exact strip0_price_le_dividend_value J.E i p (x i)
+        (sectorOutMid z) (sectorOutLeaf z) houtMid
+        (hx_nonneg i)
+        (fun x' hx' hval => hunboxed i x' hx'
+          (by rw [hexhaust i] at hval; exact hval))
+        hprice_root k hi
+  have hstrip1_le : ∀ d k,
+      p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        ≤ ∑ e, ∑ g, (leafPrices p) d e g
+            * sectorOutLeaf z k d e g := by
+    intro d k
+    by_cases hp0 :
+        p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) = 0
+    · rw [hp0]
+      exact Finset.sum_nonneg fun e _ =>
+        Finset.sum_nonneg fun g _ =>
+          mul_nonneg (hprice_leaf d e g).le (houtLeaf k d e g)
+    · have hppos :
+          0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) :=
+        lt_of_le_of_ne (hp.1 _) (Ne.symm hp0)
+      have hagg := hstrip1_exact_of_pos d k hppos
+      have hex : ∃ i, 0 < x i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) := by
+        by_contra hnone
+        push Not at hnone
+        have hsum_le : (∑ i, x i
+            (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+            ≤ 0 :=
+          Finset.sum_nonpos fun i _ => hnone i
+        rw [hagg] at hsum_le
+        linarith
+      obtain ⟨i, hi⟩ := hex
+      exact strip1_price_le_dividend_value J.E i p (x i)
+        (sectorOutMid z) (sectorOutLeaf z) houtLeaf
+        (hx_nonneg i)
+        (fun x' hx' hval => hunboxed i x' hx'
+          (by rw [hexhaust i] at hval; exact hval))
+        hprice_root d k hi
+  have htheta_le_one : ∀ i k, J.E.theta i k ≤ 1 := by
+    intro i k
+    have h := Finset.single_le_sum
+      (f := fun j => J.E.theta j k)
+      (fun j _ => (J.E.theta_pos j k).le) (Finset.mem_univ i)
+    rw [J.E.theta_sum k] at h
+    exact h
+  have hrealloc_lt : ∀ i s, jointLeafReallocate J p x i s < J.M := by
+    intro i s
+    cases s with
+    | inl g => exact hx_lt i (Sum.inl g)
+    | inr s =>
+        cases s with
+        | inl dg =>
+            obtain ⟨d, g⟩ := dg
+            exact hx_lt i (Sum.inr (Sum.inl (d, g)))
+        | inr s =>
+            cases s with
+            | inl deg =>
+                obtain ⟨⟨d, e⟩, g⟩ := deg
+                exact hx_lt i
+                  (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+            | inr s =>
+                cases s with
+                | inl k =>
+                    show (if p (Sum.inr (Sum.inr
+                            (Sum.inr (Sum.inl k)))) = 0
+                        then J.E.theta i k
+                        else x i (Sum.inr (Sum.inr
+                            (Sum.inr (Sum.inl k))))) < J.M
+                    split_ifs
+                    · have h1 := htheta_le_one i k
+                      have h2 := hM.2.2.2
+                      linarith
+                    · exact hx_lt i
+                        (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                | inr dk =>
+                    obtain ⟨d, k⟩ := dk
+                    show (if p (Sum.inr (Sum.inr
+                            (Sum.inr (Sum.inr (d, k))))) = 0
+                        then J.E.theta i k
+                        else x i (Sum.inr (Sum.inr
+                            (Sum.inr (Sum.inr (d, k)))))) < J.M
+                    split_ifs
+                    · have h1 := htheta_le_one i k
+                      have h2 := hM.2.2.2
+                      linarith
+                    · exact hx_lt i
+                        (Sum.inr (Sum.inr
+                          (Sum.inr (Sum.inr (d, k)))))
+  have hrealloc_val : ∀ i,
+      MaximumTheorem.val p (jointLeafReallocate J p x i)
+        = jointLeafWealth J p z i := by
+    intro i
+    have hval_eq : MaximumTheorem.val p
+          (jointLeafReallocate J p x i)
+        = MaximumTheorem.val p (x i) := by
+      unfold MaximumTheorem.val
+      refine Finset.sum_congr rfl fun s _ => ?_
+      cases s with
+      | inl g => rfl
+      | inr s =>
+          cases s with
+          | inl dg =>
+              obtain ⟨d, g⟩ := dg
+              rfl
+          | inr s =>
+              cases s with
+              | inl deg =>
+                  obtain ⟨⟨d, e⟩, g⟩ := deg
+                  rfl
+              | inr s =>
+                  cases s with
+                  | inl k =>
+                      show p (Sum.inr (Sum.inr
+                            (Sum.inr (Sum.inl k))))
+                          * (if p (Sum.inr (Sum.inr
+                                (Sum.inr (Sum.inl k)))) = 0
+                              then J.E.theta i k
+                              else x i (Sum.inr (Sum.inr
+                                (Sum.inr (Sum.inl k)))))
+                        = p (Sum.inr (Sum.inr
+                            (Sum.inr (Sum.inl k))))
+                          * x i (Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inl k))))
+                      split_ifs with h
+                      · rw [h]
+                        ring
+                      · rfl
+                  | inr dk =>
+                      obtain ⟨d, k⟩ := dk
+                      show p (Sum.inr (Sum.inr
+                            (Sum.inr (Sum.inr (d, k)))))
+                          * (if p (Sum.inr (Sum.inr
+                                (Sum.inr (Sum.inr (d, k))))) = 0
+                              then J.E.theta i k
+                              else x i (Sum.inr (Sum.inr
+                                (Sum.inr (Sum.inr (d, k))))))
+                        = p (Sum.inr (Sum.inr
+                            (Sum.inr (Sum.inr (d, k)))))
+                          * x i (Sum.inr (Sum.inr
+                              (Sum.inr (Sum.inr (d, k)))))
+                      split_ifs with h
+                      · rw [h]
+                        ring
+                      · rfl
+    rw [hval_eq]
+    exact hexhaust i
+  have hrealloc_plan : ∀ i,
+      planLeafWithDividends (sectorOutMid z)
+          (sectorOutLeaf z) (jointLeafReallocate J p x i)
+        = planLeafWithDividends (sectorOutMid z)
+            (sectorOutLeaf z) (x i) := by
+    intro i
+    funext n g
+    cases n with
+    | inl _u => rfl
+    | inr n =>
+        cases n with
+        | inl d =>
+            show jointLeafReallocate J p x i
+                  (Sum.inr (Sum.inl (d, g)))
+                + ∑ k, jointLeafReallocate J p x i
+                    (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                    * sectorOutMid z k d g
+              = x i (Sum.inr (Sum.inl (d, g)))
+                + ∑ k, x i (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                    * sectorOutMid z k d g
+            congr 1
+            refine Finset.sum_congr rfl fun k _ => ?_
+            show (if p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) = 0
+                  then J.E.theta i k
+                  else x i (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+                * sectorOutMid z k d g
+              = x i (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                * sectorOutMid z k d g
+            split_ifs with h
+            · have hout : sectorOutMid z k d g = 0 := by
+                rcases hdich0 k with hpos | hzero
+                · rw [h] at hpos
+                  exact absurd hpos (lt_irrefl 0)
+                · exact hzero d g
+              rw [hout]
+              ring
+            · rfl
+        | inr de =>
+            obtain ⟨d, e⟩ := de
+            show jointLeafReallocate J p x i
+                  (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+                + ∑ k, jointLeafReallocate J p x i
+                    (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+                    * sectorOutLeaf z k d e g
+              = x i (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+                + ∑ k, x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+                    * sectorOutLeaf z k d e g
+            congr 1
+            refine Finset.sum_congr rfl fun k _ => ?_
+            show (if p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+                  = 0 then J.E.theta i k
+                  else x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+                * sectorOutLeaf z k d e g
+              = x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+                * sectorOutLeaf z k d e g
+            split_ifs with h
+            · have hout : sectorOutLeaf z k d e g = 0 := by
+                rcases hdich1 d k with hpos | hzero
+                · rw [h] at hpos
+                  exact absurd hpos (lt_irrefl 0)
+                · exact hzero e g
+              rw [hout]
+              ring
+            · rfl
+  have hrealloc_unboxed : ∀ i
+      (x' : CommodityLeaf G D L K -> ℝ),
+      (∀ s, 0 ≤ x' s) ->
+      MaximumTheorem.val p x' ≤ jointLeafWealth J p z i ->
+      J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z) x')
+        ≤ J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (jointLeafReallocate J p x i)) := by
+    intro i x' hx'_nonneg hx'_val
+    rw [hrealloc_plan i]
+    exact hunboxed i x' hx'_nonneg hx'_val
+  have hrealloc_strip0 : ∀ k,
+      (∑ i, jointLeafReallocate J p x i
+        (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))) = 1 := by
+    intro k
+    by_cases hp0 : p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) = 0
+    · have hterm : ∀ i, jointLeafReallocate J p x i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) = J.E.theta i k := by
+        intro i
+        show (if p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) = 0
+            then J.E.theta i k
+            else x i (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+          = J.E.theta i k
+        rw [ite_eq_left hp0]
+      rw [Finset.sum_congr rfl (fun i _ => hterm i)]
+      exact J.E.theta_sum k
+    · have hterm : ∀ i, jointLeafReallocate J p x i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+          = x i (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) := by
+        intro i
+        show (if p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) = 0
+            then J.E.theta i k
+            else x i (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+          = x i (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+        rw [ite_eq_right hp0]
+      rw [Finset.sum_congr rfl (fun i _ => hterm i)]
+      exact hstrip0_exact_of_pos k
+        (lt_of_le_of_ne (hp.1 _) (Ne.symm hp0))
+  have hrealloc_strip1 : ∀ d k,
+      (∑ i, jointLeafReallocate J p x i
+        (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))) = 1 := by
+    intro d k
+    by_cases hp0 : p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) = 0
+    · have hterm : ∀ i, jointLeafReallocate J p x i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+          = J.E.theta i k := by
+        intro i
+        show (if p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) = 0
+            then J.E.theta i k
+            else x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+          = J.E.theta i k
+        rw [ite_eq_left hp0]
+      rw [Finset.sum_congr rfl (fun i _ => hterm i)]
+      exact J.E.theta_sum k
+    · have hterm : ∀ i, jointLeafReallocate J p x i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+          = x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) := by
+        intro i
+        show (if p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) = 0
+            then J.E.theta i k
+            else x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+          = x i (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        rw [ite_eq_right hp0]
+      rw [Finset.sum_congr rfl (fun i _ => hterm i)]
+      exact hstrip1_exact_of_pos d k
+        (lt_of_le_of_ne (hp.1 _) (Ne.symm hp0))
+  have hrealloc_excess_zero : ∀ s,
+      jointLeafExcess J (jointLeafReallocate J p x) z s = 0 := by
+    intro s
+    cases s with
+    | inl g =>
+        rw [jointLeafExcess_root]
+        have hagg : (∑ i, jointLeafReallocate J p x i
+              (Sum.inl g)) = ∑ i, x i (Sum.inl g) :=
+          Finset.sum_congr rfl fun i _ => rfl
+        rw [hagg]
+        have h := hroot_exact g
+        linarith
+    | inr s =>
+        cases s with
+        | inl dg =>
+            obtain ⟨d, g⟩ := dg
+            rw [jointLeafExcess_mid]
+            have hagg : (∑ i, jointLeafReallocate J p x i
+                  (Sum.inr (Sum.inl (d, g))))
+                = ∑ i, x i (Sum.inr (Sum.inl (d, g))) :=
+              Finset.sum_congr rfl fun i _ => rfl
+            rw [hagg]
+            have h := hmid_exact d g
+            linarith
+        | inr s =>
+            cases s with
+            | inl deg =>
+                obtain ⟨⟨d, e⟩, g⟩ := deg
+                rw [jointLeafExcess_leaf]
+                have hagg : (∑ i, jointLeafReallocate J p x i
+                      (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+                    = ∑ i, x i
+                      (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))) :=
+                  Finset.sum_congr rfl fun i _ => rfl
+                rw [hagg]
+                have h := hleaf_exact d e g
+                linarith
+            | inr s =>
+                cases s with
+                | inl k =>
+                    rw [jointLeafExcess_strip0,
+                      hrealloc_strip0 k]
+                    ring
+                | inr dk =>
+                    obtain ⟨d, k⟩ := dk
+                    rw [jointLeafExcess_strip1,
+                      hrealloc_strip1 d k]
+                    ring
+  have hrealloc_agg_mid : ∀ d g,
+      (∑ i, planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (jointLeafReallocate J p x i)
+          (Sum.inr (Sum.inl d)) g)
+        = ((∑ i, J.E.omegaMid i d g)
+            - ∑ k, (z k).2.2.2.1 d g)
+          + ∑ k, sectorOutMid z k d g := by
+    intro d g
+    have hplan : (∑ i, planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (jointLeafReallocate J p x i)
+          (Sum.inr (Sum.inl d)) g)
+        = (∑ i, jointLeafReallocate J p x i
+              (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (∑ i, jointLeafReallocate J p x i
+              (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+            * sectorOutMid z k d g := by
+      have h0 : (∑ i, planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (jointLeafReallocate J p x i)
+            (Sum.inr (Sum.inl d)) g)
+          = ∑ i, (jointLeafReallocate J p x i
+                (Sum.inr (Sum.inl (d, g)))
+              + ∑ k, jointLeafReallocate J p x i
+                  (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                * sectorOutMid z k d g) :=
+        Finset.sum_congr rfl fun i _ => rfl
+      rw [h0, Finset.sum_add_distrib]
+      congr 1
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      exact (Finset.sum_mul _ _ _).symm
+    rw [hplan]
+    have hagg : (∑ i, jointLeafReallocate J p x i
+          (Sum.inr (Sum.inl (d, g))))
+        = ∑ i, x i (Sum.inr (Sum.inl (d, g))) :=
+      Finset.sum_congr rfl fun i _ => rfl
+    rw [hagg]
+    have hstrip : (∑ k, (∑ i, jointLeafReallocate J p x i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+        * sectorOutMid z k d g)
+        = ∑ k, sectorOutMid z k d g := by
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [hrealloc_strip0 k]
+      ring
+    rw [hstrip]
+    have h := hmid_exact d g
+    linarith
+  have hrealloc_agg_leaf : ∀ d e g,
+      (∑ i, planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (jointLeafReallocate J p x i)
+          (Sum.inr (Sum.inr (d, e))) g)
+        = (∑ i, J.E.endowLeaf i d e g)
+          + ∑ k, sectorOutLeaf z k d e g := by
+    intro d e g
+    have hplan : (∑ i, planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (jointLeafReallocate J p x i)
+          (Sum.inr (Sum.inr (d, e))) g)
+        = (∑ i, jointLeafReallocate J p x i
+              (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+          + ∑ k, (∑ i, jointLeafReallocate J p x i
+              (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+            * sectorOutLeaf z k d e g := by
+      have h0 : (∑ i, planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (jointLeafReallocate J p x i)
+            (Sum.inr (Sum.inr (d, e))) g)
+          = ∑ i, (jointLeafReallocate J p x i
+                (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+              + ∑ k, jointLeafReallocate J p x i
+                  (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+                * sectorOutLeaf z k d e g) :=
+        Finset.sum_congr rfl fun i _ => rfl
+      rw [h0, Finset.sum_add_distrib]
+      congr 1
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      exact (Finset.sum_mul _ _ _).symm
+    rw [hplan]
+    have hstrip : (∑ k, (∑ i, jointLeafReallocate J p x i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+        * sectorOutLeaf z k d e g)
+        = ∑ k, sectorOutLeaf z k d e g := by
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [hrealloc_strip1 d k]
+      ring
+    rw [hstrip]
+    have hleafsum : (∑ i, jointLeafReallocate J p x i
+          (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+        = ∑ i, J.E.endowLeaf i d e g := hleaf_exact d e g
+    rw [hleafsum]
+  have hinvestment_req : ∀ k,
+      (∀ g, (z k).2.2.1 g
+        = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+            (fun _ => (z k).1) k g)
+      ∧ ∀ d g, (z k).2.2.2.1 d g
+          = reqMid J.S.Δ (fun _ => (z k).1)
+              (fun _ => (z k).2.1) k d g := by
+    intro k
+    exact joint_sector_investment_eq_req J.S k
+      (rootPricesLeaf p) (midPricesLeaf p) (leafPrices p)
+      (hsector k).1 (hsector k).2.1
+      (fun g => hprice_root g) (fun d g => hprice_mid d g)
+  exact ⟨hx_lt, hprice_root, hprice_mid, hprice_leaf,
+    hdich0, hdich1, hstrip0_le, hstrip1_le,
+    hexhaust, hunboxed, hroot_exact, hmid_exact,
+    hleaf_exact, hleaf_value_pos,
+    hstrip0_exact_of_pos, hstrip1_exact_of_pos,
+    hrealloc_lt, hrealloc_val, hrealloc_plan,
+    hrealloc_unboxed, hrealloc_excess_zero,
+    hrealloc_agg_mid, hrealloc_agg_leaf, hinvestment_req⟩
+
+
+
+/-- R9 headline, PROVED as stated under `jointLeafBoxLarge`
+and PARTIAL as a full joint equilibrium. Composing
+`jointLeaf_excess_demand_equilibrium_exists` and
+`jointLeaf_upgrade_of_boxLarge` by name: enlarged simplex
+prices with endogenous leaf price coordinates, capped
+feasible sector tuples maximising sector profit at
+extracted root, intermediate and leaf prices with
+nonnegative profit and investment equal to required
+minima, boxed household bundles with strictly positive
+joint leaf wealth, strictly nonbinding box, budget
+exhaustion and unboxed optimality, exact Walras identity,
+free disposal excess demand, positive root, intermediate
+and leaf goods prices, strip dichotomy, strip prices at
+most dividend value, exact root, intermediate and leaf
+goods clearing, positive leaf endowment value, and the
+reallocated allocation strictly inside the box with same
+plan and value, budget exhaustion, unboxed optimality,
+exact clearing of every enlarged commodity and exact
+aggregate plan consumption. Sector output feeds dividends
+and clearing at the same fixed point, investment is
+charged once to initial owners, output is paid in kind
+once, and leaf endowment is charged once in wealth at
+derived leaf prices. Cap affordability and
+`jointLeafBoxLarge` are strong named hypotheses, the
+sector cap may bind, strip price equality is OPEN, and
+sector profit receiver is NOWHERE. -/
+theorem jointLeaf_boxLarge_equilibrium_exists [DecidableEq L]
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J) :
+    ∃ (p : CommodityLeaf G D L K -> ℝ)
+      (z : K -> TreeTuple D L G)
+      (x : I -> CommodityLeaf G D L K -> ℝ),
+      p ∈ GEOverlap.priceSimplex (CommodityLeaf G D L K) ∧
+      (∀ k, z k ∈ treeTupleSet J.S k ∧
+        (∀ z' : TreeTuple D L G,
+          z' ∈ treeTupleSet J.S k ->
+          sectorProfit (rootPricesLeaf p) (midPricesLeaf p)
+              (leafPrices p) z'
+            ≤ sectorProfit (rootPricesLeaf p)
+                (midPricesLeaf p) (leafPrices p) (z k)) ∧
+        0 ≤ sectorProfit (rootPricesLeaf p) (midPricesLeaf p)
+            (leafPrices p) (z k)) ∧
+      (∀ i, 0 < jointLeafWealth J p z i ∧
+        x i ∈ budgetLeafBox J.M p (jointLeafWealth J p z i) ∧
+        ∀ x' : CommodityLeaf G D L K -> ℝ,
+          x' ∈ budgetLeafBox J.M p
+              (jointLeafWealth J p z i) ->
+          J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z) x')
+            ≤ J.E.U i (planLeafWithDividends
+                (sectorOutMid z) (sectorOutLeaf z)
+                (x i))) ∧
+      (∀ s, jointLeafExcess J x z s ≤ 0) ∧
+      ((∑ s, p s * jointLeafExcess J x z s)
+          = ∑ i, (MaximumTheorem.val p (x i)
+              - jointLeafWealth J p z i)
+        ∧ (∑ s, p s * jointLeafExcess J x z s) ≤ 0) ∧
+      (∀ i s, x i s < J.M) ∧
+      (∀ g, 0 < p (Sum.inl g)) ∧
+      (∀ d g, 0 < p (Sum.inr (Sum.inl (d, g)))) ∧
+      (∀ d e g,
+        0 < p (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))) ∧
+      (∀ k, 0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+        ∨ ∀ d g, sectorOutMid z k d g = 0) ∧
+      (∀ d k,
+        0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        ∨ ∀ e g, sectorOutLeaf z k d e g = 0) ∧
+      (∀ k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+        ≤ ∑ d, ∑ g, midPricesLeaf p d g
+            * sectorOutMid z k d g) ∧
+      (∀ d k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        ≤ ∑ e, ∑ g, (leafPrices p) d e g
+            * sectorOutLeaf z k d e g) ∧
+      (∀ i, MaximumTheorem.val p (x i)
+        = jointLeafWealth J p z i) ∧
+      (∀ i (x' : CommodityLeaf G D L K -> ℝ),
+        (∀ s, 0 ≤ x' s) ->
+        MaximumTheorem.val p x' ≤ jointLeafWealth J p z i ->
+        J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) x')
+          ≤ J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z) (x i))) ∧
+      (∀ g, (∑ i, x i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+        = ∑ i, J.E.omegaRoot i g) ∧
+      (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g
+        = ∑ i, J.E.omegaMid i d g) ∧
+      (∀ d e g, (∑ i, x i
+            (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+        = ∑ i, J.E.endowLeaf i d e g) ∧
+      (∀ i, 0 < leafValue (leafPrices p) (J.E.endowLeaf i)) ∧
+      (∀ i s, jointLeafReallocate J p x i s < J.M) ∧
+      (∀ i, MaximumTheorem.val p (jointLeafReallocate J p x i)
+        = jointLeafWealth J p z i) ∧
+      (∀ i, planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (jointLeafReallocate J p x i)
+        = planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) (x i)) ∧
+      (∀ s, jointLeafExcess J (jointLeafReallocate J p x) z s
+        = 0) ∧
+      (∀ d g, (∑ i, planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (jointLeafReallocate J p x i)
+            (Sum.inr (Sum.inl d)) g)
+        = ((∑ i, J.E.omegaMid i d g)
+            - ∑ k, (z k).2.2.2.1 d g)
+          + ∑ k, sectorOutMid z k d g) ∧
+      (∀ d e g, (∑ i, planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (jointLeafReallocate J p x i)
+            (Sum.inr (Sum.inr (d, e))) g)
+        = (∑ i, J.E.endowLeaf i d e g)
+          + ∑ k, sectorOutLeaf z k d e g) ∧
+      (∀ k, (∀ g, (z k).2.2.1 g
+          = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+              (fun _ => (z k).1) k g)
+        ∧ ∀ d g, (z k).2.2.2.1 d g
+            = reqMid J.S.Δ (fun _ => (z k).1)
+                (fun _ => (z k).2.1) k d g) := by
+  obtain ⟨p, z, x, hp, hsector, hhouse, hexcess, hwal,
+    _hroot, _hmid, _hleaf, _hstrip0, _hstrip1,
+    _haggMid, _haggLeaf⟩ :=
+    jointLeaf_excess_demand_equilibrium_exists J
+  obtain ⟨hx_lt, hprice_root, hprice_mid, hprice_leaf,
+    hdich0, hdich1, hstrip0_le, hstrip1_le,
+    hexhaust, hunboxed, hroot_exact, hmid_exact,
+    hleaf_exact, hleaf_value_pos,
+    _hstrip0_pos, _hstrip1_pos, hrealloc_lt, hrealloc_val,
+    hrealloc_plan, _hrealloc_unboxed, hrealloc_excess,
+    hrealloc_agg_mid, hrealloc_agg_leaf,
+    hinvestment_req⟩ :=
+    jointLeaf_upgrade_of_boxLarge J hM hp hsector hhouse
+      hexcess
+  exact ⟨p, z, x, hp, hsector, hhouse, hexcess, hwal,
+    hx_lt, hprice_root, hprice_mid, hprice_leaf,
+    hdich0, hdich1, hstrip0_le, hstrip1_le,
+    hexhaust, hunboxed, hroot_exact, hmid_exact,
+    hleaf_exact, hleaf_value_pos, hrealloc_lt,
+    hrealloc_val, hrealloc_plan, hrealloc_excess,
+    hrealloc_agg_mid, hrealloc_agg_leaf, hinvestment_req⟩
+
+/-- Conditional uncapped sector choice at the joint leaf
+equilibrium, PROVED as stated under `jointLeafBoxLarge`
+and PARTIAL as a full joint equilibrium. Composing
+`jointLeaf_boxLarge_equilibrium_exists` by name: under
+`sectorCapLarge` at the derived root, intermediate and
+leaf prices, the equilibrium sector tuple itself is
+strictly below the cap and maximises profit over every
+uncapped feasible tuple, composing
+`sectorProfit_le_bound_sub_root`,
+`sectorProfit_le_bound_sub_mid` and
+`sector_uncapped_of_capSlack` by name, and an uncapped
+maximiser strictly below the cap exists composing
+`sector_capLarge_best_response` by name, which composes
+`sector_best_response`. Under strict cap slack at the
+equilibrium tuples alone, the same uncapped conclusion
+for the equilibrium tuple holds. Cap largeness and slack
+at equilibrium prices are not derived. -/
+theorem jointLeaf_boxLarge_capLarge_uncapped [DecidableEq L]
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J) :
+    ∃ (p : CommodityLeaf G D L K -> ℝ)
+      (z : K -> TreeTuple D L G)
+      (x : I -> CommodityLeaf G D L K -> ℝ),
+      p ∈ GEOverlap.priceSimplex (CommodityLeaf G D L K) ∧
+      (∀ k, z k ∈ treeTupleSet J.S k ∧
+        ∀ z' : TreeTuple D L G,
+          z' ∈ treeTupleSet J.S k ->
+          sectorProfit (rootPricesLeaf p) (midPricesLeaf p)
+              (leafPrices p) z'
+            ≤ sectorProfit (rootPricesLeaf p)
+                (midPricesLeaf p) (leafPrices p) (z k)) ∧
+      (∀ g, 0 < p (Sum.inl g)) ∧
+      (∀ d g, 0 < p (Sum.inr (Sum.inl (d, g)))) ∧
+      (∀ d e g,
+        0 < p (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))) ∧
+      (∀ g, (∑ i, x i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+        = ∑ i, J.E.omegaRoot i g) ∧
+      (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g
+        = ∑ i, J.E.omegaMid i d g) ∧
+      (∀ d e g, (∑ i, x i
+            (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+        = ∑ i, J.E.endowLeaf i d e g) ∧
+      ((∀ k, sectorCapLarge J.S k (rootPricesLeaf p)
+            (midPricesLeaf p) (leafPrices p)) ->
+        (∀ k, (∀ g, (z k).2.2.1 g < J.S.cap k g)
+            ∧ (∀ d g, (z k).2.2.2.1 d g < J.S.cap k g)
+            ∧ ∀ w : TreeTuple D L G, treeFeasible J.S k w ->
+              sectorProfit (rootPricesLeaf p)
+                  (midPricesLeaf p) (leafPrices p) w
+                ≤ sectorProfit (rootPricesLeaf p)
+                    (midPricesLeaf p) (leafPrices p) (z k))
+        ∧ ∀ k, ∃ w : TreeTuple D L G,
+            w ∈ treeTupleSet J.S k ∧
+            (∀ w' : TreeTuple D L G, treeFeasible J.S k w' ->
+              sectorProfit (rootPricesLeaf p)
+                  (midPricesLeaf p) (leafPrices p) w'
+                ≤ sectorProfit (rootPricesLeaf p)
+                    (midPricesLeaf p) (leafPrices p) w) ∧
+            0 ≤ sectorProfit (rootPricesLeaf p)
+                (midPricesLeaf p) (leafPrices p) w ∧
+            (∀ g, w.2.2.1 g < J.S.cap k g) ∧
+            (∀ d g, w.2.2.2.1 d g < J.S.cap k g)) ∧
+      (((∀ k g, (z k).2.2.1 g < J.S.cap k g)
+          ∧ (∀ k d g, (z k).2.2.2.1 d g < J.S.cap k g)) ->
+        ∀ k, ∀ w : TreeTuple D L G, treeFeasible J.S k w ->
+          sectorProfit (rootPricesLeaf p) (midPricesLeaf p)
+              (leafPrices p) w
+            ≤ sectorProfit (rootPricesLeaf p)
+                (midPricesLeaf p) (leafPrices p) (z k)) := by
+  obtain ⟨p, z, x, hp, hsector, _hhouse, _hexcess, _hwal,
+    _hx_lt, hprice_root, hprice_mid, hprice_leaf,
+    _hdich0, _hdich1, _hstrip0_le, _hstrip1_le,
+    _hexhaust, _hunboxed, hroot_exact, hmid_exact,
+    hleaf_exact, _hleaf_value_pos, _hrealloc_lt,
+    _hrealloc_val, _hrealloc_plan, _hrealloc_excess,
+    _hrealloc_agg_mid, _hrealloc_agg_leaf,
+    _hinvestment_req⟩ :=
+    jointLeaf_boxLarge_equilibrium_exists J hM
+  have hpRoot : ∀ g, 0 < rootPricesLeaf p g := hprice_root
+  have hpMid : ∀ d g, 0 < midPricesLeaf p d g := hprice_mid
+  have hpLeaf : ∀ d e g, 0 < (leafPrices p) d e g :=
+    hprice_leaf
+  refine ⟨p, z, x, hp,
+    fun k => ⟨(hsector k).1, (hsector k).2.1⟩,
+    hprice_root, hprice_mid, hprice_leaf,
+    hroot_exact, hmid_exact, hleaf_exact, ?_, ?_⟩
+  · intro hcap
+    constructor
+    · intro k
+      have hz_feas : treeFeasible J.S k (z k) :=
+        (mem_treeTupleSet.mp (hsector k).1).1
+      have hslackR : ∀ g, (z k).2.2.1 g < J.S.cap k g := by
+        intro g
+        have hle := sectorProfit_le_bound_sub_root J.S k
+          hz_feas (fun g' => (hpRoot g').le)
+          (fun d g' => (hpMid d g').le)
+          (fun d e g' => (hpLeaf d e g').le) g
+        have hlt : rootPricesLeaf p g * (z k).2.2.1 g
+            < rootPricesLeaf p g * J.S.cap k g := by
+          have hcap_g := (hcap k).1 g
+          have hprofit := (hsector k).2.2
+          linarith
+        exact lt_of_mul_lt_mul_left hlt (hpRoot g).le
+      have hslackM : ∀ d g, (z k).2.2.2.1 d g
+          < J.S.cap k g := by
+        intro d g
+        have hle := sectorProfit_le_bound_sub_mid J.S k
+          hz_feas (fun g' => (hpRoot g').le)
+          (fun d' g' => (hpMid d' g').le)
+          (fun d' e g' => (hpLeaf d' e g').le) d g
+        have hlt : midPricesLeaf p d g * (z k).2.2.2.1 d g
+            < midPricesLeaf p d g * J.S.cap k g := by
+          have hcap_dg := (hcap k).2 d g
+          have hprofit := (hsector k).2.2
+          linarith
+        exact lt_of_mul_lt_mul_left hlt (hpMid d g).le
+      exact ⟨hslackR, hslackM, fun w hw =>
+        sector_uncapped_of_capSlack J.S k
+          (rootPricesLeaf p) (midPricesLeaf p) (leafPrices p)
+          (hsector k).1 (hsector k).2.1 hslackR hslackM hw⟩
+    · intro k
+      obtain ⟨w, hw, huncapped, hprofit, hslackR, hslackM,
+        _hreqR, _hreqM⟩ :=
+        sector_capLarge_best_response J.S k
+          (rootPricesLeaf p) (midPricesLeaf p) (leafPrices p)
+          hpRoot hpMid (fun d e g => (hpLeaf d e g).le)
+          (hcap k)
+      exact ⟨w, hw, huncapped, hprofit, hslackR, hslackM⟩
+  · intro hslack k w hw
+    exact sector_uncapped_of_capSlack J.S k
+      (rootPricesLeaf p) (midPricesLeaf p) (leafPrices p)
+      (hsector k).1 (hsector k).2.1 (hslack.1 k)
+      (hslack.2 k) hw
+
+/-- Supplied leaf price comparison, labelled as such and
+not used for the R9 headline. From a joint leaf economy
+and supplied nonnegative leaf prices, the supplied price
+joint economy of R5 to R7 exists and
+`joint_boxLarge_equilibrium_exists` applies by name under
+the corresponding box hypothesis, which follows from
+`jointLeafBoxLarge`. This is the old supplied leaf price
+equilibrium beside the new endogenous leaf price
+equilibrium; no equality of the two price vectors is
+claimed. -/
+theorem jointLeaf_suppliedLeaf_comparison
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J)
+    (pLeaf : D -> L -> G -> ℝ)
+    (hpLeaf : ∀ d e g, 0 ≤ pLeaf d e g) :
+    ∃ (p : Commodity G D K -> ℝ)
+      (z : K -> TreeTuple D L G)
+      (x : I -> Commodity G D K -> ℝ),
+      p ∈ GEOverlap.priceSimplex (Commodity G D K) ∧
+      (∀ g, 0 < p (Sum.inl g)) ∧
+      (∀ d g, 0 < p (Sum.inr (Sum.inl (d, g)))) ∧
+      (∀ g, (∑ i, x i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+        = ∑ i, J.E.omegaRoot i g) ∧
+      (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g
+        = ∑ i, J.E.omegaMid i d g) ∧
+      (∀ k, z k ∈ treeTupleSet J.S k ∧
+        ∀ z' : TreeTuple D L G,
+          z' ∈ treeTupleSet J.S k ->
+          sectorProfit (rootPrices p) (midPrices p) pLeaf z'
+            ≤ sectorProfit (rootPrices p) (midPrices p)
+                pLeaf (z k)) := by
+  let J' : JointEconomy I K D L G :=
+    { E := J.E
+      S := J.S
+      pLeaf := pLeaf
+      pLeaf_nonneg := hpLeaf
+      M := J.M
+      M_pos := J.M_pos
+      affordCap := J.affordCap }
+  have hM' : jointBoxLarge J' :=
+    ⟨hM.1, hM.2.1, hM.2.2.2⟩
+  obtain ⟨p, z, x, hp, hsector, _hhouse, _hexcess,
+    _hx_lt, hprice_root, hprice_mid, _hdich0, _hdich1,
+    _hexhaust, _hunboxed, hroot_exact, hmid_exact,
+    _hrealloc_lt, _hrealloc_val, _hrealloc_plan,
+    _hrealloc_excess, _hrealloc_agg_mid,
+    _hrealloc_agg_leaf, _hinvestment_req⟩ :=
+    joint_boxLarge_equilibrium_exists J' hM'
+  exact ⟨p, z, x, hp, hprice_root, hprice_mid,
+    hroot_exact, hmid_exact,
+    fun k => ⟨(hsector k).1, (hsector k).2.1⟩⟩
+
+/-- Witness joint leaf economy: `leafWitnessEconomy` with
+unit leaf endowment, `jointWitnessTech` with cap one, box
+bound `10`, cap affordability since initial holdings are
+one half and goods endowments are one, and leaf endowment
+positivity. -/
+def jointLeafWitnessEconomy :
+    JointLeafEconomy (Fin 2) Unit Bool Bool Unit where
+  E := leafWitnessEconomy
+  S := jointWitnessTech
+  M := 10
+  M_pos := by norm_num
+  affordCap := by
+    constructor
+    · intro i g
+      norm_num [leafWitnessEconomy, witnessEconomy,
+        jointWitnessTech, sectorWitnessTech]
+    · intro i d g
+      norm_num [leafWitnessEconomy, witnessEconomy,
+        jointWitnessTech, sectorWitnessTech]
+  hendowLeaf_pos := leafWitness_endowLeaf_pos
+
+theorem jointLeafWitness_boxLarge :
+    jointLeafBoxLarge jointLeafWitnessEconomy := by
+  refine ⟨fun g => ?_, fun d g => ?_, fun d e g => ?_,
+    by norm_num [jointLeafWitnessEconomy]⟩
+  · norm_num [jointLeafWitnessEconomy, leafWitnessEconomy,
+      witnessEconomy, Fin.sum_univ_two]
+  · norm_num [jointLeafWitnessEconomy, leafWitnessEconomy,
+      witnessEconomy, Fin.sum_univ_two]
+  · norm_num [jointLeafWitnessEconomy, leafWitnessEconomy,
+      Fin.sum_univ_two]
+
+/-- R9 witness, applying
+`jointLeaf_boxLarge_equilibrium_exists` by name to
+`jointLeafWitnessEconomy` with
+`jointLeafWitness_boxLarge` and retaining the conclusions
+with witness numbers: enlarged simplex prices with
+positive root, intermediate and derived leaf goods prices,
+strip dichotomy and strip price at most dividend value,
+sector feasibility and profit maximality at derived
+prices with investment equal to required minima, strictly
+positive joint leaf wealth, strictly nonbinding box bound
+`10`, budget exhaustion, unboxed optimality, exact root
+and intermediate goods clearing against aggregate
+endowment `2` after sector investment, exact leaf goods
+clearing against aggregate leaf endowment `2`, positive
+leaf endowment value, exact clearing of every enlarged
+commodity after reallocation, and aggregate leaf plan
+consumption equal to leaf endowment `2` plus sector leaf
+output. Cap one, initial holdings one half, unit goods
+and leaf endowments. No unique price and no strip price
+equality is claimed. -/
+theorem jointLeaf_witness :
+    ∃ (p : CommodityLeaf Unit Bool Bool Unit -> ℝ)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (x : Fin 2 -> CommodityLeaf Unit Bool Bool Unit -> ℝ),
+      p ∈ GEOverlap.priceSimplex
+          (CommodityLeaf Unit Bool Bool Unit) ∧
+      (∀ g, 0 < p (Sum.inl g)) ∧
+      (∀ d g, 0 < p (Sum.inr (Sum.inl (d, g)))) ∧
+      (∀ d e g,
+        0 < p (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))) ∧
+      (∀ k, 0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+        ∨ ∀ d g, sectorOutMid z k d g = 0) ∧
+      (∀ d k,
+        0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        ∨ ∀ e g, sectorOutLeaf z k d e g = 0) ∧
+      (∀ k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+        ≤ ∑ d, ∑ g, midPricesLeaf p d g
+            * sectorOutMid z k d g) ∧
+      (∀ d k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        ≤ ∑ e, ∑ g, (leafPrices p) d e g
+            * sectorOutLeaf z k d e g) ∧
+      (∀ k, z k ∈ treeTupleSet jointWitnessTech k ∧
+        (∀ z' : TreeTuple Bool Bool Unit,
+          z' ∈ treeTupleSet jointWitnessTech k ->
+          sectorProfit (rootPricesLeaf p) (midPricesLeaf p)
+              (leafPrices p) z'
+            ≤ sectorProfit (rootPricesLeaf p)
+                (midPricesLeaf p) (leafPrices p) (z k)) ∧
+        (∀ g, (z k).2.2.1 g
+          = reqRoot jointWitnessTech.Δ
+              (fun _ => jointWitnessTech.stockRoot k)
+              (fun _ => (z k).1) k g)) ∧
+      (∀ i, 0 < jointLeafWealth jointLeafWitnessEconomy
+            p z i ∧
+        (∀ s, x i s < 10) ∧
+        MaximumTheorem.val p (x i)
+          = jointLeafWealth jointLeafWitnessEconomy p z i ∧
+        ∀ x' : CommodityLeaf Unit Bool Bool Unit -> ℝ,
+          (∀ s, 0 ≤ x' s) ->
+          MaximumTheorem.val p x'
+            ≤ jointLeafWealth jointLeafWitnessEconomy p z i ->
+          leafWitnessEconomy.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z) x')
+            ≤ leafWitnessEconomy.U i (planLeafWithDividends
+                (sectorOutMid z) (sectorOutLeaf z)
+                (x i))) ∧
+      (∀ g, (∑ i, x i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+        = 2) ∧
+      (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g = 2) ∧
+      (∀ d e g, (∑ i, x i
+            (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))) = 2) ∧
+      (∀ i, 0 < leafValue (leafPrices p)
+          (leafWitnessEconomy.endowLeaf i)) ∧
+      (∀ s, jointLeafExcess jointLeafWitnessEconomy
+          (jointLeafReallocate jointLeafWitnessEconomy p x)
+          z s = 0) ∧
+      (∀ d e g, (∑ i, planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (jointLeafReallocate jointLeafWitnessEconomy
+              p x i)
+            (Sum.inr (Sum.inr (d, e))) g)
+        = 2 + ∑ k, sectorOutLeaf z k d e g) ∧
+      jointLeafWitnessEconomy.M = 10 ∧
+      (∀ k g, jointWitnessTech.cap k g = 1) ∧
+      (∀ i k, leafWitnessEconomy.theta i k = 1 / 2) ∧
+      (∀ i d e g, leafWitnessEconomy.endowLeaf i d e g = 1) := by
+  obtain ⟨p, z, x, hp, hsector, hhouse, _hexcess, _hwal,
+    hx_lt, hprice_root, hprice_mid, hprice_leaf,
+    hdich0, hdich1, hstrip0_le, hstrip1_le,
+    hexhaust, hunboxed, hroot_exact, hmid_exact,
+    hleaf_exact, hleaf_value_pos, _hrealloc_lt,
+    _hrealloc_val, _hrealloc_plan, hrealloc_excess,
+    _hrealloc_agg_mid, hrealloc_agg_leaf,
+    hinvestment_req⟩ :=
+    jointLeaf_boxLarge_equilibrium_exists
+      jointLeafWitnessEconomy jointLeafWitness_boxLarge
+  refine ⟨p, z, x, hp, hprice_root, hprice_mid,
+    hprice_leaf, hdich0, hdich1, hstrip0_le, hstrip1_le,
+    fun k => ⟨(hsector k).1, (hsector k).2.1,
+      (hinvestment_req k).1⟩,
+    fun i => ⟨(hhouse i).1, fun s => hx_lt i s,
+      hexhaust i, hunboxed i⟩,
+    ?_, ?_, ?_, hleaf_value_pos, hrealloc_excess, ?_,
+    rfl, fun k g => rfl, fun i k => rfl,
+    fun i d e g => rfl⟩
+  · intro g
+    have h := hroot_exact g
+    simpa [jointLeafWitnessEconomy, leafWitnessEconomy,
+      witnessEconomy, Fin.sum_univ_two] using h
+  · intro d g
+    have h := hmid_exact d g
+    simpa [jointLeafWitnessEconomy, leafWitnessEconomy,
+      witnessEconomy, Fin.sum_univ_two] using h
+  · intro d e g
+    have h := hleaf_exact d e g
+    simpa [jointLeafWitnessEconomy, leafWitnessEconomy,
+      Fin.sum_univ_two] using h
+  · intro d e g
+    have h := hrealloc_agg_leaf d e g
+    simpa [jointLeafWitnessEconomy, leafWitnessEconomy,
+      Fin.sum_univ_two] using h
+
+/-- NEGATIVE, exactly one named hypothesis dropped:
+`jointLeafBoxLarge`, in its strip part `1 < J.M`. With box
+bound `1 / 4` and two households, every boxed allocation
+has aggregate root strip holding at most `1 / 2`, so exact
+strip clearing against supply one is impossible regardless
+of prices, optimality or sector choice. Scope: this shows
+the strip part of `jointLeafBoxLarge` is load-bearing for
+exact strip clearing inside the box, not that no
+equilibrium notion with a smaller box could be defined. -/
+theorem jointLeaf_boxLarge_NEGATIVE :
+    ¬ (1 : ℝ) < 1 / 4 ∧
+    ∀ x : Fin 2 -> CommodityLeaf Unit Bool Bool Unit -> ℝ,
+      (∀ i s, x i s ≤ 1 / 4) ->
+      (∑ i, x i (Sum.inr (Sum.inr (Sum.inr (Sum.inl ())))))
+          ≤ 1 / 2 ∧
+        ¬ (∑ i, x i
+            (Sum.inr (Sum.inr (Sum.inr (Sum.inl ()))))) = 1 := by
+  refine ⟨by norm_num, fun x hx => ⟨?_, ?_⟩⟩
+  · rw [Fin.sum_univ_two]
+    have h0 := hx 0 (Sum.inr (Sum.inr (Sum.inr (Sum.inl ()))))
+    have h1 := hx 1 (Sum.inr (Sum.inr (Sum.inr (Sum.inl ()))))
+    linarith
+  · intro h
+    rw [Fin.sum_univ_two] at h
+    have h0 := hx 0 (Sum.inr (Sum.inr (Sum.inr (Sum.inl ()))))
+    have h1 := hx 1 (Sum.inr (Sum.inr (Sum.inr (Sum.inl ()))))
+    linarith
+
+/-! R9 closing limits. Proved in this round: leaf goods as
+commodity coordinates inside the joint Kakutani fixed
+point with endogenous leaf prices, sector best response
+closed graph jointly in derived leaf prices, household
+demand closed graph over the enlarged bundle with sector
+output as dividend bundles, joint leaf endowment with
+investment charged once to initial owners and leaf
+endowment charged at derived leaf prices, exact Walras
+identity, boxed fixed point with free disposal clearing,
+box nonbinding under `jointLeafBoxLarge`, positive root,
+intermediate and leaf goods prices, strip dichotomy,
+strip prices at most dividend value by replication,
+budget exhaustion, unboxed optimality, exact root,
+intermediate and leaf goods clearing, exact clearing of
+every enlarged commodity after reallocation of zero price
+strips, exact aggregate plan consumption, sector
+investment equal to required minima, conditional uncapped
+sector choice under `sectorCapLarge` at derived prices or
+strict cap slack, the supplied leaf price comparison
+composing `joint_boxLarge_equilibrium_exists` by name,
+the witness applying the headline by name, and the box
+largeness NEGATIVE with exactly that hypothesis dropped.
+PARTIAL as a full joint equilibrium and OPEN: strip price
+equality with dividend value, since the reverse
+replication needs one household goods holdings dominating
+the dividend bundle; deriving cap affordability,
+`jointLeafBoxLarge`, cap largeness or cap slack at
+equilibrium prices from primitives, where cap
+affordability points against cap largeness; resale and
+rebalancing with intermediate node budgets and Euler
+equations; and receivers for sector profit, output buyers
+and investment suppliers. No quantity is paid twice:
+investment is PAID once through wealth, output is PAID in
+kind once through the strips on top of chosen goods, leaf
+goods purchases are PAID through the budget with net zero
+by exact leaf clearing, leaf endowment value is PAID in
+wealth at derived leaf prices, the strip price gap below
+dividend value is NOWHERE, and sector profit remains
+accounting only with profit receiver, output buyer and
+investment supplier NOWHERE. -/
+
+end GeneralOwnershipTreeTrade
+
+#print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
+#print axioms GeneralOwnershipTreeTrade.reqMid_nonneg
+#print axioms GeneralOwnershipTreeTrade.stockMid_le_reqRoot
+#print axioms GeneralOwnershipTreeTrade.stockLeaf_le_reqMid
+#print axioms GeneralOwnershipTreeTrade.reqRoot_le_of_feasible
+#print axioms GeneralOwnershipTreeTrade.reqMid_le_of_feasible
+#print axioms GeneralOwnershipTreeTrade.TreeEconomy.divMid_nonneg
+#print axioms GeneralOwnershipTreeTrade.TreeEconomy.divLeaf_nonneg
+#print axioms GeneralOwnershipTreeTrade.TreeEconomy.endowRoot_pos
+#print axioms GeneralOwnershipTreeTrade.TreeEconomy.endowMid_pos
+#print axioms GeneralOwnershipTreeTrade.TreeEconomy.plan_root
+#print axioms GeneralOwnershipTreeTrade.TreeEconomy.plan_mid
+#print axioms GeneralOwnershipTreeTrade.TreeEconomy.plan_leaf
+#print axioms GeneralOwnershipTreeTrade.TreeEconomy.plan_affine
+#print axioms GeneralOwnershipTreeTrade.TreeEconomy.utilityOf_continuous
+#print axioms GeneralOwnershipTreeTrade.TreeEconomy.utilityOf_concave
+#print axioms GeneralOwnershipTreeTrade.TreeEconomy.utilityOf_semistrict
+#print axioms GeneralOwnershipTreeTrade.TreeEconomy.utilityOf_nonsatiation
+#print axioms GeneralOwnershipTreeTrade.midValue_indicator
+#print axioms GeneralOwnershipTreeTrade.claimSum_indicator
+#print axioms GeneralOwnershipTreeTrade.val_extended
+#print axioms GeneralOwnershipTreeTrade.rootValue_sub_theta_req
+#print axioms GeneralOwnershipTreeTrade.midValue_sub_theta_req
+#print axioms GeneralOwnershipTreeTrade.valueOf_endowment
+#print axioms GeneralOwnershipTreeTrade.TreeEconomy.tree_trade_equilibrium_exists
+#print axioms GeneralOwnershipTreeTrade.witness_reqRoot
+#print axioms GeneralOwnershipTreeTrade.witness_reqMid
+#print axioms GeneralOwnershipTreeTrade.witness_divMid
+#print axioms GeneralOwnershipTreeTrade.witness_divLeaf
+#print axioms GeneralOwnershipTreeTrade.witness_tree_trade
+#print axioms GeneralOwnershipTreeTrade.theta_sum_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.mem_treeTupleSet
+#print axioms GeneralOwnershipTreeTrade.treeTupleSet_zero_mem
+#print axioms GeneralOwnershipTreeTrade.treeTupleSet_nonempty
+#print axioms GeneralOwnershipTreeTrade.treeTupleSet_convex
+#print axioms GeneralOwnershipTreeTrade.treeTupleSet_closed
+#print axioms GeneralOwnershipTreeTrade.treeTupleSet_compact
+#print axioms GeneralOwnershipTreeTrade.sectorProfit_continuous
+#print axioms GeneralOwnershipTreeTrade.sector_best_response
+#print axioms GeneralOwnershipTreeTrade.sectorWitness_profit_le
+#print axioms GeneralOwnershipTreeTrade.sectorWitness_best_response
+#print axioms GeneralOwnershipTreeTrade.sector_cap_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.sectorProfit_eq_dividend_value_add_gaps
+#print axioms GeneralOwnershipTreeTrade.joint_household_sector_same_prices
+#print axioms GeneralOwnershipTreeTrade.jointWitnessTech
+#print axioms GeneralOwnershipTreeTrade.joint_witness
+#print axioms GeneralOwnershipTreeTrade.joint_consistency_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.joint_witness_strong
+#print axioms GeneralOwnershipTreeTrade.joint_match_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.sectorBestResponseSet
+#print axioms GeneralOwnershipTreeTrade.mem_sectorBestResponseSet
+#print axioms GeneralOwnershipTreeTrade.sectorProfit_continuous_pair
+#print axioms GeneralOwnershipTreeTrade.sectorProfit_mix
+#print axioms GeneralOwnershipTreeTrade.sectorBestResponseSet_nonempty
+#print axioms GeneralOwnershipTreeTrade.sectorBestResponseSet_convex
+#print axioms GeneralOwnershipTreeTrade.sectorBestResponseSet_closedGraph
+#print axioms GeneralOwnershipTreeTrade.sectorBestResponseSet_compact
+#print axioms GeneralOwnershipTreeTrade.sectorBestResponseSet_witness
+#print axioms GeneralOwnershipTreeTrade.planWithDividends
+#print axioms GeneralOwnershipTreeTrade.planWithDividends_affine
+#print axioms GeneralOwnershipTreeTrade.utilityWithDividends_concave
+#print axioms GeneralOwnershipTreeTrade.budgetWithDividends
+#print axioms GeneralOwnershipTreeTrade.budgetWithDividends_convex
+#print axioms GeneralOwnershipTreeTrade.budgetWithDividends_compact
+#print axioms GeneralOwnershipTreeTrade.budgetWithDividends_nonempty
+#print axioms GeneralOwnershipTreeTrade.demandWithDividends
+#print axioms GeneralOwnershipTreeTrade.mem_demandWithDividends
+#print axioms GeneralOwnershipTreeTrade.demandObjective_continuous
+#print axioms GeneralOwnershipTreeTrade.budgetWithDividends_closedGraph
+#print axioms GeneralOwnershipTreeTrade.budgetWithDividends_lhc
+#print axioms GeneralOwnershipTreeTrade.demandWithDividends_closedGraph
+#print axioms GeneralOwnershipTreeTrade.demandWithDividends_nonempty
+#print axioms GeneralOwnershipTreeTrade.demandWithDividends_convex
+#print axioms GeneralOwnershipTreeTrade.demandWithDividends_compact
+#print axioms GeneralOwnershipTreeTrade.demandWithDividends_witness
+#print axioms GeneralOwnershipTreeTrade.budgetWithDividends_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.jointKakutaniDomain
+#print axioms GeneralOwnershipTreeTrade.jointKakutaniDomain_compact_convex_nonempty
+#print axioms GeneralOwnershipTreeTrade.JointEconomy
+#print axioms GeneralOwnershipTreeTrade.rootPrices
+#print axioms GeneralOwnershipTreeTrade.midPrices
+#print axioms GeneralOwnershipTreeTrade.sectorOutMid
+#print axioms GeneralOwnershipTreeTrade.sectorOutLeaf
+#print axioms GeneralOwnershipTreeTrade.jointEndowmentOf
+#print axioms GeneralOwnershipTreeTrade.jointEndowment
+#print axioms GeneralOwnershipTreeTrade.jointWealth
+#print axioms GeneralOwnershipTreeTrade.jointExcess
+#print axioms GeneralOwnershipTreeTrade.jointEndowment_pos
+#print axioms GeneralOwnershipTreeTrade.jointWealth_pos
+#print axioms GeneralOwnershipTreeTrade.jointExcess_root
+#print axioms GeneralOwnershipTreeTrade.jointExcess_mid
+#print axioms GeneralOwnershipTreeTrade.jointExcess_strip0
+#print axioms GeneralOwnershipTreeTrade.jointExcess_strip1
+#print axioms GeneralOwnershipTreeTrade.jointExcess_walras
+#print axioms GeneralOwnershipTreeTrade.jointDomain
+#print axioms GeneralOwnershipTreeTrade.jointDomain_compact_convex_nonempty
+#print axioms GeneralOwnershipTreeTrade.jointDemandParam
+#print axioms GeneralOwnershipTreeTrade.jointCorrespondence
+#print axioms GeneralOwnershipTreeTrade.jointCorrespondence_values
+#print axioms GeneralOwnershipTreeTrade.jointEndowment_continuous
+#print axioms GeneralOwnershipTreeTrade.jointWealth_continuous
+#print axioms GeneralOwnershipTreeTrade.jointExcess_continuous
+#print axioms GeneralOwnershipTreeTrade.jointCorrespondence_closedGraph
+#print axioms GeneralOwnershipTreeTrade.jointCorrespondence_fixed_point
+#print axioms GeneralOwnershipTreeTrade.joint_excess_demand_equilibrium_exists
+#print axioms GeneralOwnershipTreeTrade.jointWitnessEconomy
+#print axioms GeneralOwnershipTreeTrade.joint_witness_excess
+#print axioms GeneralOwnershipTreeTrade.jointCapNegativeTech
+#print axioms GeneralOwnershipTreeTrade.joint_affordCap_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.jointBoxLarge
+#print axioms GeneralOwnershipTreeTrade.planWithDividends_bump_utility_strict
+#print axioms GeneralOwnershipTreeTrade.val_bump
+#print axioms GeneralOwnershipTreeTrade.joint_sector_investment_eq_req
+#print axioms GeneralOwnershipTreeTrade.jointReallocate
+#print axioms GeneralOwnershipTreeTrade.joint_upgrade_of_boxLarge
+#print axioms GeneralOwnershipTreeTrade.joint_boxLarge_equilibrium_exists
+#print axioms GeneralOwnershipTreeTrade.jointWitness_boxLarge
+#print axioms GeneralOwnershipTreeTrade.joint_witness_boxLarge
+#print axioms GeneralOwnershipTreeTrade.joint_boxLarge_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.treeFeasible_mix
+#print axioms GeneralOwnershipTreeTrade.sectorOutputValueBound
+#print axioms GeneralOwnershipTreeTrade.sectorCapLarge
+#print axioms GeneralOwnershipTreeTrade.sectorProfit_add_investment_le
+#print axioms GeneralOwnershipTreeTrade.sectorProfit_le_bound_sub_root
+#print axioms GeneralOwnershipTreeTrade.sectorProfit_le_bound_sub_mid
+#print axioms GeneralOwnershipTreeTrade.sector_uncapped_of_capSlack
+#print axioms GeneralOwnershipTreeTrade.sector_capLarge_best_response
+#print axioms GeneralOwnershipTreeTrade.sectorCapLargeWitnessTech
+#print axioms GeneralOwnershipTreeTrade.sectorCapLargeWitness_capLarge
+#print axioms GeneralOwnershipTreeTrade.sector_capLarge_witness
+#print axioms GeneralOwnershipTreeTrade.sector_capLarge_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.joint_sector_uncapped_of_capSlack
+#print axioms GeneralOwnershipTreeTrade.joint_boxLarge_capSlack_uncapped
+#print axioms GeneralOwnershipTreeTrade.joint_witness_capSlack
+#print axioms GeneralOwnershipTreeTrade.CommodityLeaf
+#print axioms GeneralOwnershipTreeTrade.planLeafGoods
+#print axioms GeneralOwnershipTreeTrade.planLeafGoods_leaf
+#print axioms GeneralOwnershipTreeTrade.utilityLeafGoods
+#print axioms GeneralOwnershipTreeTrade.endowmentLeafGoods
+#print axioms GeneralOwnershipTreeTrade.leafValue
+#print axioms GeneralOwnershipTreeTrade.valueLeafGoods
+#print axioms GeneralOwnershipTreeTrade.wealthLeafGoods
+#print axioms GeneralOwnershipTreeTrade.planLeafGoods_affine
+#print axioms GeneralOwnershipTreeTrade.utilityLeafGoods_continuous
+#print axioms GeneralOwnershipTreeTrade.utilityLeafGoods_concave
+#print axioms GeneralOwnershipTreeTrade.utilityLeafGoods_semistrict
+#print axioms GeneralOwnershipTreeTrade.utilityLeafGoods_nonsatiation
+#print axioms GeneralOwnershipTreeTrade.toArrowLeafGoods
+#print axioms GeneralOwnershipTreeTrade.val_extendedLeafGoods
+#print axioms GeneralOwnershipTreeTrade.valueLeafGoods_endowment
+#print axioms GeneralOwnershipTreeTrade.leafValue_pos_of_pos
+#print axioms GeneralOwnershipTreeTrade.leafValue_add_div
+#print axioms GeneralOwnershipTreeTrade.val_bump_leafGoods
+#print axioms GeneralOwnershipTreeTrade.utilityLeafGoods_bump_strict
+#print axioms GeneralOwnershipTreeTrade.LeafMarketEquilibrium
+#print axioms GeneralOwnershipTreeTrade.leaf_market_equilibrium_exists
+#print axioms GeneralOwnershipTreeTrade.leaf_market_sector_same_prices
+#print axioms GeneralOwnershipTreeTrade.leafWitnessEconomy
+#print axioms GeneralOwnershipTreeTrade.leafWitness_endowLeaf_pos
+#print axioms GeneralOwnershipTreeTrade.leafWitness_endowLeaf
+#print axioms GeneralOwnershipTreeTrade.leafWitness_divLeaf
+#print axioms GeneralOwnershipTreeTrade.leaf_witness
+#print axioms GeneralOwnershipTreeTrade.leaf_sector_witness
+#print axioms GeneralOwnershipTreeTrade.leaf_endowment_pos_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.rootPricesLeaf
+#print axioms GeneralOwnershipTreeTrade.midPricesLeaf
+#print axioms GeneralOwnershipTreeTrade.leafPrices
+#print axioms GeneralOwnershipTreeTrade.sectorBestResponseSetLeaf
+#print axioms GeneralOwnershipTreeTrade.mem_sectorBestResponseSetLeaf
+#print axioms GeneralOwnershipTreeTrade.sectorProfit_continuous_triple
+#print axioms GeneralOwnershipTreeTrade.sectorBestResponseSetLeaf_nonempty
+#print axioms GeneralOwnershipTreeTrade.sectorBestResponseSetLeaf_convex
+#print axioms GeneralOwnershipTreeTrade.sectorBestResponseSetLeaf_closedGraph
+#print axioms GeneralOwnershipTreeTrade.sectorBestResponseSetLeaf_compact
+#print axioms GeneralOwnershipTreeTrade.planLeafWithDividends
+#print axioms GeneralOwnershipTreeTrade.planLeafWithDividends_eq_planLeafGoods
+#print axioms GeneralOwnershipTreeTrade.planLeafWithDividends_affine
+#print axioms GeneralOwnershipTreeTrade.utilityLeafWithDividends_concave
+#print axioms GeneralOwnershipTreeTrade.budgetLeafBox
+#print axioms GeneralOwnershipTreeTrade.budgetLeafBox_convex
+#print axioms GeneralOwnershipTreeTrade.budgetLeafBox_compact
+#print axioms GeneralOwnershipTreeTrade.budgetLeafBox_nonempty
+#print axioms GeneralOwnershipTreeTrade.demandLeafWithDividends
+#print axioms GeneralOwnershipTreeTrade.mem_demandLeafWithDividends
+#print axioms GeneralOwnershipTreeTrade.demandLeafObjective_continuous
+#print axioms GeneralOwnershipTreeTrade.budgetLeafBox_closedGraph
+#print axioms GeneralOwnershipTreeTrade.budgetLeafBox_lhc
+#print axioms GeneralOwnershipTreeTrade.demandLeafWithDividends_closedGraph
+#print axioms GeneralOwnershipTreeTrade.demandLeafWithDividends_nonempty
+#print axioms GeneralOwnershipTreeTrade.demandLeafWithDividends_convex
+#print axioms GeneralOwnershipTreeTrade.demandLeafWithDividends_compact
+#print axioms GeneralOwnershipTreeTrade.sum_strip_bump
+#print axioms GeneralOwnershipTreeTrade.jointLeafDecidableEq
+#print axioms GeneralOwnershipTreeTrade.val_bump_gen
+#print axioms GeneralOwnershipTreeTrade.planLeafWithDividends_bump_utility_strict
+#print axioms GeneralOwnershipTreeTrade.JointLeafEconomy
+#print axioms GeneralOwnershipTreeTrade.jointLeafEndowmentOf
+#print axioms GeneralOwnershipTreeTrade.jointLeafEndowment
+#print axioms GeneralOwnershipTreeTrade.jointLeafWealth
+#print axioms GeneralOwnershipTreeTrade.jointLeafExcess
+#print axioms GeneralOwnershipTreeTrade.jointLeafEndowment_pos
+#print axioms GeneralOwnershipTreeTrade.jointLeafWealth_pos
+#print axioms GeneralOwnershipTreeTrade.jointLeafExcess_root
+#print axioms GeneralOwnershipTreeTrade.jointLeafExcess_mid
+#print axioms GeneralOwnershipTreeTrade.jointLeafExcess_leaf
+#print axioms GeneralOwnershipTreeTrade.jointLeafExcess_strip0
+#print axioms GeneralOwnershipTreeTrade.jointLeafExcess_strip1
+#print axioms GeneralOwnershipTreeTrade.jointLeafExcess_walras
+#print axioms GeneralOwnershipTreeTrade.jointLeafDomain
+#print axioms GeneralOwnershipTreeTrade.jointLeafDomain_compact_convex_nonempty
+#print axioms GeneralOwnershipTreeTrade.jointLeafDemandParam
+#print axioms GeneralOwnershipTreeTrade.jointLeafCorrespondence
+#print axioms GeneralOwnershipTreeTrade.jointLeafCorrespondence_values
+#print axioms GeneralOwnershipTreeTrade.jointLeafEndowment_continuous
+#print axioms GeneralOwnershipTreeTrade.jointLeafWealth_continuous
+#print axioms GeneralOwnershipTreeTrade.jointLeafExcess_continuous
+#print axioms GeneralOwnershipTreeTrade.jointLeafCorrespondence_closedGraph
+#print axioms GeneralOwnershipTreeTrade.jointLeafCorrespondence_fixed_point
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_excess_demand_equilibrium_exists
+#print axioms GeneralOwnershipTreeTrade.jointLeafBoxLarge
+#print axioms GeneralOwnershipTreeTrade.jointLeafReallocate
+#print axioms GeneralOwnershipTreeTrade.strip0_price_le_dividend_value
+#print axioms GeneralOwnershipTreeTrade.strip1_price_le_dividend_value
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_upgrade_of_boxLarge
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_boxLarge_equilibrium_exists
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_boxLarge_capLarge_uncapped
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_suppliedLeaf_comparison
+#print axioms GeneralOwnershipTreeTrade.jointLeafWitnessEconomy
+#print axioms GeneralOwnershipTreeTrade.jointLeafWitness_boxLarge
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_witness
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_boxLarge_NEGATIVE

@@ -2,7 +2,7 @@
   "release": "2026-12-29",
   "latest_stage": 2040,
   "lean_version": "4.35.0",
-  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited. v2.11 (2026-12-04): 97 earlier modules edited only to remove linter warnings (every earlier audit log byte-identical); Stages 801-806 added; audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.12 (2026-12-04): Stages 807-817 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.13 (2026-12-04): Stages 818-828 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.14 (2026-12-04): Stages 829-831 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.15 (2026-12-04): Stage 832 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.16 (2026-12-04): Stages 833-840 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.17 (2026-12-05): Stages 841-845 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.18 (2026-12-06): Stages 846-851 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.19 (2026-12-08): Stages 852-857 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.20 (2026-12-08): Stages 858-870 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.21 (2026-12-10): Stages 872-877 added (no earlier module changed; Stage 871 unused); audit logs, source hashes and warning counts from a CI `lake build` of the six new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.22 (2026-12-11): Stages 878-881 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the four new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.23 (2026-12-11): Stage 882 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the new module and its imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.24 (2026-12-11): Stages 883-906 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.25 (2026-12-11): Stages 907-918 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 12 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.26 (2026-12-11): Stages 919-942 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.27 (2026-12-11): Stages 943-962 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 20 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.28 (2026-12-11): Stages 963-983 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 21 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.29 (2026-12-12): Stages 984-1039 added (no earlier module changed); audit logs, source hashes and warning counts from a local `lake build` of the 58 new modules and their imports with `lake env lean` axiom output (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` on the working branch. v2.30 (2026-12-13): Stages 1040-1119 added (1095, 1096 and 1098 are data and simulation work outside Lean); one earlier module, ArrowDebreuGeneral, edited to import MaximumTheorem instead of holding a copy, with a byte-identical axiom log; audit logs, source hashes and warning counts from `lake env lean` on each new module (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` of the whole library on the release branch with the build-log axiom check. v2.31 (2026-12-16): Stages 1120-1316 added (1315 is a data checklist outside Lean); audit logs, source hashes and warning counts from one CI `lake build` of the whole library at the release head (0 errors, 0 warnings in formal modules, no sorryAx, standard axioms only), with the build-log axiom check. v2.34 (2026-12-17): stages to 1781 integrated with fix-brief Priority 0-4 and sections 9-10 batches; audit logs, source hashes and counts harvested from CI lake build run 49985339261 (build completed successfully, 0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned; kind-2/3 closure not claimed. v2.35 (2026-12-17): stages 1782-1784 added; corrected successor saving leg adopted into Stages 1770/1771 as listed statement change; audit logs, source hashes and counts harvested from CI lake build run 50029640234 (0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned. Stages 1810-1812: joint market ownership balance, production saving restated-target decisions, government policy-conditioned layer, all PARTIAL, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; harvested from CI fresh lake build run 50111100876, build completed successfully, 0 errors, 0 formal warnings, standard axioms only, no sorryAx. Connect round (2026-12-18, feature branch, not a release): nine connect bridges added (Connect1811_1812, Join1806To1810Path, Join1812PolicyOwnership, SuppliedOutcomeObstructions, ContestabilityIdentification, EligibilityIdentification, ViabilityIdentification, RecognitionIdentification, EscIdentification), all PARTIAL, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; 28 witness/NEGATIVE gap patches in Stages 250-1099; Stage 1550 duplicate deleted as alias re-export of Stage 1477 and Stage 1806 claimPrice/sector/active aliased to Stage 1803, statements unchanged. Bridges and deprecation modules compiled whole-module locally against pinned toolchain oleans, 0 errors, 0 warnings, standard axioms only, no sorryAx; gap-patch audit logs combine retained pre-existing lines with import-based snippet compiles of the new declarations; fresh CI lake build remains the verdict for the whole cone. Phase A and deprecations round (2026-12-19, feature branch, not a release): Stages 1813-1820 added as PARTIAL on InstitutionalAccessControlCommon (Stage 1819 normative legitimacy OPEN, not defined), capstone witness/NEGATIVE modules Witness260, Witness703_711_754, Witness832, Witness1028 added as PARTIAL with honest limits retained, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded. Deprecations 3-5 executed after full mentioning-file re-scan: viabilitySlack to bufferSlack in PhysicalViabilityCharacterisation, claimOf to claimValueOf in ESCIntegratedSettlementEquilibrium, ForwardFormation.Admits to FormationAdmits, FiniteHorizonEndogenousExistence.ViableForever to KernelViableForever (hard renames, audit lines carried under new names with unchanged axiom sets); additive Step1062/Reach1062/Run1062 in RecognitionIdentification; EscPrimitives.Settlement is an abbrev alias of Obligation with settle the identity. Phase A and capstone axiom lines from their local compile logs and an import-based snippet compile of the audited declarations; fresh CI lake build on the feature branch remains the verdict for the whole cone. No merge to main and no publish in this round. Phases B-I round (2026-12-19, feature branch closure-phases-b-j, not a release): Stages 1821-1872 added as PARTIAL on the Phase A common path, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded, legitimacy OPEN where stated and not defined. Axiom lines harvested from the scoped local compile logs of each phase (0 errors, 0 warnings, standard axioms only, no sorryAx); fresh CI lake build on the feature branch remains the verdict for the whole cone. No merge to main and no publish in this round. Phase J round (2026-12-19, merged to main, not a release): Stages 1873-1880 added as PARTIAL (endogenous government and constitutional equilibrium on the Phase A-I common path), counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded, legitimacy OPEN where stated and not defined, no canonical adoption. Axiom lines harvested from the scoped local compile logs of Phase J (8/8 modules, 0 errors, 0 warnings, standard axioms only, no sorryAx); fresh CI lake build on the feature branch and on main remains the verdict for the whole cone. No tag, release, publish or Zenodo in this round. Combined 1881-2040 round (2026-12-19, local integration, not a release): Stages 1881-1960 privacy-preserving verification and verifiable AI and 1961-2040 power architecture added as PARTIAL after all fifteen cross-wave rewires (1881-1960 sections 7.1-7.6, 1961-2040 sections 7.1-7.9), counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded, material/normative validity, legitimacy and empirical adequacy OPEN. Axiom lines harvested from scoped local compile logs of the rewired cones (0 errors, 0 formal warnings, standard axioms only, no sorryAx); fresh CI lake build remains the verdict for the whole cone. No merge to main and no publish in this round. Post-v2.37 main verification (2026-12-29): release v2.37 (2,024 modules, 21,811 declarations) and subsequent main-branch core extensions through 2,109 modules and 23,406 audited declarations pass full CI lake build of ProductiveOwnership and GEOverlap on main (including run 52454583903) plus retained-evidence hash and standard-axiom verification via scripts/verify_release.py. Curvature completion (2026-12-30, branch closure-curvature-below-log-20261229, not a release): CoreBelowLogAble and CoreMixedLog added, PARTIAL in the named respects in their headers; axiom lines harvested from CI draft-check run 52613588646 at b0b0c2c2 (build completed successfully, 0 errors, no sorryAx, standard axioms only); two formal linter warnings fixed in source in the same pack (CompleteLoopGroupExit.return_left binder renamed, CoreLaterVotes.nodeLinks_withRules omits the unused Fintype instance), statements unchanged, source hashes updated.",
+  "nature": "Stages up to 249: source-identical accepted proofs and retained clean axiom logs. Stages 250+: each module compiled standalone and its clean axiom log retained. Not a fresh cold `lake build` of the whole library. Stages 388-395: header comments of six files edited after compilation (comment-only, checked by script). Stages 396-486: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained; stages 399-486 also imported together in one environment with 0 errors and 0 warnings. Stages 487-489: each module compiled with `lake env lean` against the pinned toolchain, its clean axiom log retained. Stages 490-762: each module compiled with `lean` against the pinned toolchain and its real repository imports: 0 errors, no sorry, every audited declaration on the standard axioms only, its axiom log retained. Linter warnings (deprecated lemma names, unused variables or simp arguments) are not errors and are counted per module under `lint_warnings`. Stages 763-794, and the 167 earlier modules edited only to remove linter warnings in v2.9: audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); the lint edits changed no audited declaration name. Stages 795-800 (v2.10): audit logs, source hashes and warning counts taken from one fresh CI `lake build` of the whole library (0 errors, no sorryAx, every audited declaration on the standard axioms only); no earlier module was edited. v2.11 (2026-12-04): 97 earlier modules edited only to remove linter warnings (every earlier audit log byte-identical); Stages 801-806 added; audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.12 (2026-12-04): Stages 807-817 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.13 (2026-12-04): Stages 818-828 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.14 (2026-12-04): Stages 829-831 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.15 (2026-12-04): Stage 832 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.16 (2026-12-04): Stages 833-840 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.17 (2026-12-05): Stages 841-845 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.18 (2026-12-06): Stages 846-851 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.19 (2026-12-08): Stages 852-857 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.20 (2026-12-08): Stages 858-870 added (no earlier module changed); audit logs, source hashes and warning counts from one fresh CI `lake build` of the whole library (0 errors, 0 warnings, no sorryAx, standard axioms only). v2.21 (2026-12-10): Stages 872-877 added (no earlier module changed; Stage 871 unused); audit logs, source hashes and warning counts from a CI `lake build` of the six new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.22 (2026-12-11): Stages 878-881 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the four new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.23 (2026-12-11): Stage 882 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the new module and its imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.24 (2026-12-11): Stages 883-906 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.25 (2026-12-11): Stages 907-918 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 12 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.26 (2026-12-11): Stages 919-942 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 24 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.27 (2026-12-11): Stages 943-962 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 20 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.28 (2026-12-11): Stages 963-983 added (no earlier module changed); audit logs, source hashes and warning counts from a CI `lake build` of the 21 new modules and their imports (0 errors, 0 warnings, no sorryAx, standard axioms only), followed by the repository's fresh CI `lake build` of the whole library. v2.29 (2026-12-12): Stages 984-1039 added (no earlier module changed); audit logs, source hashes and warning counts from a local `lake build` of the 58 new modules and their imports with `lake env lean` axiom output (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` on the working branch. v2.30 (2026-12-13): Stages 1040-1119 added (1095, 1096 and 1098 are data and simulation work outside Lean); one earlier module, ArrowDebreuGeneral, edited to import MaximumTheorem instead of holding a copy, with a byte-identical axiom log; audit logs, source hashes and warning counts from `lake env lean` on each new module (0 errors, 0 warnings, no sorryAx, standard axioms only), and the repository's CI `lake build` of the whole library on the release branch with the build-log axiom check. v2.31 (2026-12-16): Stages 1120-1316 added (1315 is a data checklist outside Lean); audit logs, source hashes and warning counts from one CI `lake build` of the whole library at the release head (0 errors, 0 warnings in formal modules, no sorryAx, standard axioms only), with the build-log axiom check. v2.34 (2026-12-17): stages to 1781 integrated with fix-brief Priority 0-4 and sections 9-10 batches; audit logs, source hashes and counts harvested from CI lake build run 49985339261 (build completed successfully, 0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned; kind-2/3 closure not claimed. v2.35 (2026-12-17): stages 1782-1784 added; corrected successor saving leg adopted into Stages 1770/1771 as listed statement change; audit logs, source hashes and counts harvested from CI lake build run 50029640234 (0 errors, 0 formal warnings, no sorryAx, standard axioms only). Capstones remain PARTIAL; closed-conditional not earned. Stages 1810-1812: joint market ownership balance, production saving restated-target decisions, government policy-conditioned layer, all PARTIAL, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; harvested from CI fresh lake build run 50111100876, build completed successfully, 0 errors, 0 formal warnings, standard axioms only, no sorryAx. Connect round (2026-12-18, feature branch, not a release): nine connect bridges added (Connect1811_1812, Join1806To1810Path, Join1812PolicyOwnership, SuppliedOutcomeObstructions, ContestabilityIdentification, EligibilityIdentification, ViabilityIdentification, RecognitionIdentification, EscIdentification), all PARTIAL, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL; 28 witness/NEGATIVE gap patches in Stages 250-1099; Stage 1550 duplicate deleted as alias re-export of Stage 1477 and Stage 1806 claimPrice/sector/active aliased to Stage 1803, statements unchanged. Bridges and deprecation modules compiled whole-module locally against pinned toolchain oleans, 0 errors, 0 warnings, standard axioms only, no sorryAx; gap-patch audit logs combine retained pre-existing lines with import-based snippet compiles of the new declarations; fresh CI lake build remains the verdict for the whole cone. Phase A and deprecations round (2026-12-19, feature branch, not a release): Stages 1813-1820 added as PARTIAL on InstitutionalAccessControlCommon (Stage 1819 normative legitimacy OPEN, not defined), capstone witness/NEGATIVE modules Witness260, Witness703_711_754, Witness832, Witness1028 added as PARTIAL with honest limits retained, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded. Deprecations 3-5 executed after full mentioning-file re-scan: viabilitySlack to bufferSlack in PhysicalViabilityCharacterisation, claimOf to claimValueOf in ESCIntegratedSettlementEquilibrium, ForwardFormation.Admits to FormationAdmits, FiniteHorizonEndogenousExistence.ViableForever to KernelViableForever (hard renames, audit lines carried under new names with unchanged axiom sets); additive Step1062/Reach1062/Run1062 in RecognitionIdentification; EscPrimitives.Settlement is an abbrev alias of Obligation with settle the identity. Phase A and capstone axiom lines from their local compile logs and an import-based snippet compile of the audited declarations; fresh CI lake build on the feature branch remains the verdict for the whole cone. No merge to main and no publish in this round. Phases B-I round (2026-12-19, feature branch closure-phases-b-j, not a release): Stages 1821-1872 added as PARTIAL on the Phase A common path, counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded, legitimacy OPEN where stated and not defined. Axiom lines harvested from the scoped local compile logs of each phase (0 errors, 0 warnings, standard axioms only, no sorryAx); fresh CI lake build on the feature branch remains the verdict for the whole cone. No merge to main and no publish in this round. Phase J round (2026-12-19, merged to main, not a release): Stages 1873-1880 added as PARTIAL (endogenous government and constitutional equilibrium on the Phase A-I common path), counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded, legitimacy OPEN where stated and not defined, no canonical adoption. Axiom lines harvested from the scoped local compile logs of Phase J (8/8 modules, 0 errors, 0 warnings, standard axioms only, no sorryAx); fresh CI lake build on the feature branch and on main remains the verdict for the whole cone. No tag, release, publish or Zenodo in this round. Combined 1881-2040 round (2026-12-19, local integration, not a release): Stages 1881-1960 privacy-preserving verification and verifiable AI and 1961-2040 power architecture added as PARTIAL after all fifteen cross-wave rewires (1881-1960 sections 7.1-7.6, 1961-2040 sections 7.1-7.9), counts unchanged 0 closed-conditional / 2 NEGATIVE-bounded / 10 PARTIAL, no label upgraded, material/normative validity, legitimacy and empirical adequacy OPEN. Axiom lines harvested from scoped local compile logs of the rewired cones (0 errors, 0 formal warnings, standard axioms only, no sorryAx); fresh CI lake build remains the verdict for the whole cone. No merge to main and no publish in this round. Post-v2.37 main verification (2026-12-29): release v2.37 (2,024 modules, 21,811 declarations) and subsequent main-branch core extensions through 2,109 modules and 23,406 audited declarations pass full CI lake build of ProductiveOwnership and GEOverlap on main (including run 52454583903) plus retained-evidence hash and standard-axiom verification via scripts/verify_release.py. General ownership extension round (2026-12-31, merged to main, not a release): GeneralOwnershipSequential, GeneralOwnershipClaimTrade and GeneralOwnershipTreeTrade added on the standard axioms only (TreeTrade including R7 cap-large nonbinding, R8 leaf goods market with derived leaf prices and R9 Kakutani leaf join), all PARTIAL as general Module 1 with limits stated in their headers and stage notes; audit lines harvested from CI draft-check run 52851450448 (build completed successfully, 0 errors, 0 formal warnings, standard axioms only, 2,120 modules, 23,763 audited declarations). Mixed and log curvature round (2026-12-29/31, merged to main, not a release): CoreBelowLogAble (33 audited declarations) and CoreMixedLog (28 audited declarations) added, PARTIAL in the named respects in their headers; audit lines retained from CI draft-check run 52693427346 on closure-curvature-below-log-20261229 at 45f798ee (build completed successfully, 0 errors, 0 formal warnings, standard axioms only); the formal linter warning in CompleteLoopGroupExit.return_left was cleared by renaming the unused binder (statements unchanged, source hash updated, audit log unchanged).",
   "dependency_revisions": {
     "OpenWorldRecursiveViabilityLib": "3551b64b93f1af7ba505acd063fc555ca793055b",
     "fixed-point-theorems": "93a3eed3364281a9dbf9652bb52356a8db65057c",
@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2111,
-  "audited_endpoints": 23467,
+  "module_count": 2122,
+  "audited_endpoints": 23824,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -2697,7 +2697,7 @@
         "CRRAOptimum.power_optimum",
         "CRRAOptimum.crra_optimum_witness",
         "CRRAOptimum.power_optimum_witness",
-        "CRRAOptimum.crra_optimum_NEGATIVE_without_h\u03c0"
+        "CRRAOptimum.crra_optimum_NEGATIVE_without_hπ"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2715,7 +2715,7 @@
         "HeteroLucas.hold_beats_bounded_e",
         "HeteroLucas.hetero_equilibrium",
         "HeteroLucas.hetero_equilibrium_witness",
-        "HeteroLucas.hetero_equilibrium_NEGATIVE_without_h\u03b81"
+        "HeteroLucas.hetero_equilibrium_NEGATIVE_without_hθ1"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -2941,7 +2941,7 @@
         "MoralHazard.qard_gain_default",
         "MoralHazard.qard_ic_iff",
         "MoralHazard.ps_financeable_iff_witness",
-        "MoralHazard.ps_financeable_iff_NEGATIVE_without_h\u0394"
+        "MoralHazard.ps_financeable_iff_NEGATIVE_without_hΔ"
       ],
       "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
@@ -2961,7 +2961,7 @@
         "PoolingLimit.pv_indep_tendsto",
         "PoolingLimit.reserve_floor",
         "PoolingLimit.reserve_floor_witness",
-        "PoolingLimit.reserve_floor_NEGATIVE_without_h\u03c1"
+        "PoolingLimit.reserve_floor_NEGATIVE_without_hρ"
       ],
       "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
@@ -3036,7 +3036,7 @@
         "BoundedPenalty.ps_cost_le_debt",
         "BoundedPenalty.ps_need_tendsto",
         "BoundedPenalty.ps_uniform_ic_witness",
-        "BoundedPenalty.ps_uniform_ic_NEGATIVE_without_h\u0394"
+        "BoundedPenalty.ps_uniform_ic_NEGATIVE_without_hΔ"
       ],
       "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
@@ -3057,7 +3057,7 @@
         "Screening.ps_pool_return",
         "Screening.ps_pool_mono",
         "Screening.ps_no_selection_witness",
-        "Screening.ps_no_selection_NEGATIVE_without_h\u03bc'"
+        "Screening.ps_no_selection_NEGATIVE_without_hμ'"
       ],
       "compiled": "local lean check of touched modules, 0 errors, 0 formal warnings; branch CI verdict pending"
     },
@@ -3133,7 +3133,7 @@
         "TailBound.pool_tail",
         "TailBound.buffer_size",
         "TailBound.stage317_witness_buffer_size",
-        "TailBound.stage317_negative_drop_h\u03c0"
+        "TailBound.stage317_negative_drop_hπ"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -3256,7 +3256,7 @@
         "CorrelatedPooling.avg_antitone",
         "CorrelatedPooling.n_needed",
         "CorrelatedPooling.stage322_witness_pool_tail",
-        "CorrelatedPooling.stage322_negative_drop_h\u03c0"
+        "CorrelatedPooling.stage322_negative_drop_hπ"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4188,7 +4188,7 @@
         "PkExplicit.rich_band",
         "PkExplicit.pk_unique_closed_cap",
         "PkExplicit.stage348_witness_pk_unique_closed_cap",
-        "PkExplicit.stage348_negative_drop_h\u03b5'\u03b5"
+        "PkExplicit.stage348_negative_drop_hε'ε"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4270,7 +4270,7 @@
         "OwnershipStability.cd_unique",
         "OwnershipStability.cd_stable",
         "OwnershipStability.stage351_witness_cd_stable",
-        "OwnershipStability.stage351_negative_drop_h\u03ba"
+        "OwnershipStability.stage351_negative_drop_hκ"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4295,7 +4295,7 @@
         "DerivedNeutrality.optimal_clearing_neutral",
         "DerivedNeutrality.optimal_consumption_share",
         "DerivedNeutrality.stage352_witness_optimal_demand_ownership_neutral",
-        "DerivedNeutrality.stage352_negative_drop_h\u03b8'"
+        "DerivedNeutrality.stage352_negative_drop_hθ'"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4439,7 +4439,7 @@
         "LongRunOwnership.save_ratio",
         "LongRunOwnership.forward_takes_all",
         "LongRunOwnership.stage357_witness_stationary_exists",
-        "LongRunOwnership.stage357_negative_drop_h\u03c3"
+        "LongRunOwnership.stage357_negative_drop_hσ"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -4620,8 +4620,8 @@
         "EndogenousRest.exists_rest_access",
         "EndogenousRest.stationary_rule",
         "EndogenousRest.exists_stationary_forward",
-        "EndogenousRest.\u03c6c_cont",
-        "EndogenousRest.\u03c6c_mono",
+        "EndogenousRest.φc_cont",
+        "EndogenousRest.φc_mono",
         "EndogenousRest.two_rest_continuous",
         "EndogenousRest.witness_exists_rest",
         "EndogenousRest.exists_rest_NEGATIVE"
@@ -7910,7 +7910,7 @@
         "ScaleLaw.both_grow",
         "ScaleLaw.both_shrink",
         "ScaleLaw.kpath_exists_unique_witness",
-        "ScaleLaw.kstep_good_h\u03b9_drop_NEGATIVE"
+        "ScaleLaw.kstep_good_hι_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -7994,7 +7994,7 @@
         "CostlyScale.costly_shrink",
         "CostlyScale.no_investment",
         "CostlyScale.cpath_exists_unique_witness",
-        "CostlyScale.cstep_good_h\u03c3_drop_NEGATIVE"
+        "CostlyScale.cstep_good_hσ_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -8191,7 +8191,7 @@
         "ChosenScale.best_exists",
         "ChosenScale.chosen_grow",
         "ChosenScale.best_exists_witness",
-        "ChosenScale.best_exists_h\u03c3m_drop_NEGATIVE"
+        "ChosenScale.best_exists_hσm_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -8245,7 +8245,7 @@
         "ScaleVote.shared_unanimous",
         "ScaleVote.scale_vote",
         "ScaleVote.scale_vote_witness",
-        "ScaleVote.scale_vote_h\u03c3m0_drop_NEGATIVE"
+        "ScaleVote.scale_vote_hσm0_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -8989,7 +8989,7 @@
         "StrictPoolCRRA.vc_strict_crra",
         "StrictPoolCRRA.vc_foreseen_crra",
         "StrictPoolCRRA.vc_foreseen_crra_witness",
-        "StrictPoolCRRA.vc_strict_crra_h\u03b4_drop_NEGATIVE"
+        "StrictPoolCRRA.vc_strict_crra_hδ_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -9367,7 +9367,7 @@
         "HeteroFailurePricing.worst_overweight",
         "HeteroFailurePricing.portfolio_discount",
         "HeteroFailurePricing.price_held_witness",
-        "HeteroFailurePricing.worst_overweight_h\u03b4_drop_NEGATIVE"
+        "HeteroFailurePricing.worst_overweight_hδ_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -10031,7 +10031,7 @@
         "StationaryDependent.unique",
         "StationaryDependent.law_shift",
         "StationaryDependent.unique_witness",
-        "StationaryDependent.unique_hY\u03c6_drop_NEGATIVE"
+        "StationaryDependent.unique_hYφ_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -10104,7 +10104,7 @@
         "BeliefLink.wealth_eq",
         "BeliefLink.price_eq",
         "BeliefLink.log_price_witness",
-        "BeliefLink.log_price_h\u03c01_drop_NEGATIVE"
+        "BeliefLink.log_price_hπ1_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -10280,7 +10280,7 @@
         "ForeseenSurplus.opt_unique",
         "ForeseenSurplus.cycle_fixed",
         "ForeseenSurplus.cycle_fixed_witness",
-        "ForeseenSurplus.cycle_fixed_h\u03c3Y_drop_NEGATIVE"
+        "ForeseenSurplus.cycle_fixed_hσY_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -10313,7 +10313,7 @@
         "SurplusUnique.saving_antitone",
         "SurplusUnique.step_unique",
         "SurplusUnique.step_unique_witness",
-        "SurplusUnique.step_unique_h\u03c3_drop_NEGATIVE"
+        "SurplusUnique.step_unique_hσ_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -10378,7 +10378,7 @@
         "ForeseenTransfers.opt_exists",
         "ForeseenTransfers.saving_unique",
         "ForeseenTransfers.step_exists_witness",
-        "ForeseenTransfers.step_exists_h\u03c3Y_drop_NEGATIVE"
+        "ForeseenTransfers.step_exists_hσY_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -10461,7 +10461,7 @@
         "StepUnique.sigma_anti",
         "StepUnique.fixed_unique",
         "StepUnique.fixed_unique_witness",
-        "StepUnique.fixed_unique_h\u03c3_drop_NEGATIVE"
+        "StepUnique.fixed_unique_hσ_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -10546,7 +10546,7 @@
         "LogHorizon.policy_value",
         "LogHorizon.rate_limit",
         "LogHorizon.policy_value_witness",
-        "LogHorizon.policy_value_h\u03b2_drop_NEGATIVE"
+        "LogHorizon.policy_value_hβ_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -10595,7 +10595,7 @@
         "EISBox.box_exists",
         "EISBox.eis_market",
         "EISBox.eis_market_witness",
-        "EISBox.eis_market_h\u03c11_drop_NEGATIVE"
+        "EISBox.eis_market_hρ1_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -11177,7 +11177,7 @@
       "audited_declarations": [
         "LargeHousehold.no_wealth_free_rate",
         "LargeHousehold.no_wealth_free_rate_witness",
-        "LargeHousehold.no_wealth_free_rate_h\u03ba_drop_NEGATIVE"
+        "LargeHousehold.no_wealth_free_rate_hκ_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -12428,7 +12428,7 @@
       "audit_log": "evidence/axioms/ConcaveApprox.txt",
       "audit_log_sha256": "2955e81c414b2be6841962f429a04e686f2536b7c3cb17256d866c1e75801fd5",
       "audited_declarations": [
-        "ConcaveApprox.P\u03b5_compact",
+        "ConcaveApprox.Pε_compact",
         "ConcaveApprox.infc_ge",
         "ConcaveApprox.infc_abs_lip",
         "ConcaveApprox.approx",
@@ -13729,7 +13729,7 @@
         "SequentialEconomy.SeqEconomy.date_wealth_pos",
         "SequentialEconomy.SeqEconomy.bud_lhc",
         "SequentialEconomy.SeqEconomy.dem_closed",
-        "SequentialEconomy.SeqEconomy.\u0393_closed",
+        "SequentialEconomy.SeqEconomy.Γ_closed",
         "SequentialEconomy.SeqEconomy.sequential_bounded",
         "SequentialEconomy.SeqEconomy.sequential_unbounded",
         "SequentialEconomy.SeqEconomy.sequential_equilibrium",
@@ -14040,7 +14040,7 @@
         "AdversarialEvidenceGE.bribery_breaks_under_low_stake",
         "AdversarialEvidenceGE.integrated_collusion_proof_equilibrium",
         "AdversarialEvidenceGE.derived_audit_curves_valid_witness",
-        "AdversarialEvidenceGE.derived_audit_curves_valid_negative_drop_h\u03b1"
+        "AdversarialEvidenceGE.derived_audit_curves_valid_negative_drop_hα"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -14082,7 +14082,7 @@
         "DrezeScaleInvariance.dreze_sequential_equilibrium_exists",
         "DrezeScaleInvariance.dreze_heterogeneous_mrs_witness",
         "DrezeScaleInvariance.dreze_fisher_unanimity_witness",
-        "DrezeScaleInvariance.dreze_fisher_unanimity_negative_drop_h\u03b8sum"
+        "DrezeScaleInvariance.dreze_fisher_unanimity_negative_drop_hθsum"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -17074,7 +17074,7 @@
         "HouseholdPlan.shift_sum",
         "HouseholdPlan.finite_optimal_euler",
         "HouseholdPlan.witness_wage_earner_optimal",
-        "HouseholdPlan.wage_earner_optimal_NEGATIVE_dropping_h\u03b2R"
+        "HouseholdPlan.wage_earner_optimal_NEGATIVE_dropping_hβR"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -17283,7 +17283,7 @@
         "IntegratedFinite.Lp_spec",
         "IntegratedFinite.invest_eq",
         "IntegratedFinite.invest_pos",
-        "IntegratedFinite.\u03b3p_pos",
+        "IntegratedFinite.γp_pos",
         "IntegratedFinite.wp_pos",
         "IntegratedFinite.path_eq",
         "IntegratedFinite.L_eq_Leq",
@@ -17507,7 +17507,7 @@
       "audit_log_sha256": "38910342de1fe0115fc222ce767c89b20a65245dcd7e2861c4b43cb97ddabe8f",
       "audited_declarations": [
         "InfiniteBoundary.path_infEq_of",
-        "InfiniteBoundary.\u03b3p_pos_of",
+        "InfiniteBoundary.γp_pos_of",
         "InfiniteBoundary.nonpos_lower",
         "InfiniteBoundary.nonpos_pos",
         "InfiniteBoundary.nonpos_diverges",
@@ -17767,7 +17767,7 @@
         "DecentralWelfare.planner_is_equilibrium",
         "DecentralWelfare.equilibrium_is_planner",
         "DecentralWelfare.no_overaccumulation_witness",
-        "DecentralWelfare.no_overaccumulation_NEGATIVE_hs\u03b2"
+        "DecentralWelfare.no_overaccumulation_NEGATIVE_hsβ"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -17974,7 +17974,7 @@
         "ForwardValuation.bubble_solves",
         "ForwardValuation.bubble_unbounded",
         "ForwardValuation.witness_1036",
-        "ForwardValuation.negative_1036_drop_h\u03b21"
+        "ForwardValuation.negative_1036_drop_hβ1"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -18062,7 +18062,7 @@
         "ReserveExit.cash_closed",
         "ReserveExit.drains",
         "ReserveExit.witness_1033",
-        "ReserveExit.negative_1033_drop_h\u03c1"
+        "ReserveExit.negative_1033_drop_hρ"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -18086,7 +18086,7 @@
         "NonStationaryEquilibrium.hypAt",
         "NonStationaryEquilibrium.capT_pos",
         "NonStationaryEquilibrium.wT_pos",
-        "NonStationaryEquilibrium.\u03b3T_pos",
+        "NonStationaryEquilibrium.γT_pos",
         "NonStationaryEquilibrium.techPath",
         "NonStationaryEquilibrium.L_eq",
         "NonStationaryEquilibrium.techUnique",
@@ -18122,7 +18122,7 @@
         "CRRAOverlapSaving.proportional_not_crra",
         "CRRAOverlapSaving.crra_not_log",
         "CRRAOverlapSaving.witness_1034",
-        "CRRAOverlapSaving.negative_1034_drop_h\u03c10"
+        "CRRAOverlapSaving.negative_1034_drop_hρ0"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -18188,7 +18188,7 @@
         "BoundaryAtlas.b51_fiat_zero",
         "BoundaryAtlas.b52_les_two_equilibria",
         "BoundaryAtlas.witness_b49_constant_not_priced",
-        "BoundaryAtlas.b49_NEGATIVE_dropping_h\u03b21"
+        "BoundaryAtlas.b49_NEGATIVE_dropping_hβ1"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -18224,7 +18224,7 @@
         "StoneGearyComplements.les_two_equilibria",
         "StoneGearyComplements.leontief_bridge",
         "StoneGearyComplements.witness_1035",
-        "StoneGearyComplements.negative_1035_drop_h\u03b3K"
+        "StoneGearyComplements.negative_1035_drop_hγK"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -19677,7 +19677,7 @@
       "audit_log_sha256": "cb38b160cece26d722222d813bc3eb7085334c1dfe74c27e1dc4b1caa2820473",
       "audited_declarations": [
         "CRRAPrecaution.precautionary_witness",
-        "CRRAPrecaution.precautionary_NEGATIVE_dropping_h\u03b3",
+        "CRRAPrecaution.precautionary_NEGATIVE_dropping_hγ",
         "CRRAPrecaution.precautionary_needs_gamma_NEGATIVE",
         "CRRAPrecaution.sstar_eq",
         "CRRAPrecaution.sstar_strictMono",
@@ -19723,7 +19723,7 @@
       "audit_log_sha256": "700d5c1242459b8edefe5c61d6d9d4a26e4e84941f3185b34cc05c0ef9ce603d",
       "audited_declarations": [
         "CRRADemandContinuity.payoff_continuous_witness",
-        "CRRADemandContinuity.payoff_continuous_NEGATIVE_dropping_h\u03c0",
+        "CRRADemandContinuity.payoff_continuous_NEGATIVE_dropping_hπ",
         "CRRADemandContinuity.payoff_without_probability_NEGATIVE",
         "CRRADemandContinuity.opt_exists",
         "CRRADemandContinuity.upper_bound",
@@ -19954,7 +19954,7 @@
         "OwnerWeights.interior_stationary_iff",
         "OwnerWeights.patient_grows",
         "OwnerWeights.kappa_pinned_witness",
-        "OwnerWeights.kappa_pinned_NEGATIVE_dropping_h\u03ba"
+        "OwnerWeights.kappa_pinned_NEGATIVE_dropping_hκ"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -20117,7 +20117,7 @@
         "JointHouseholdSaving.equilibrium",
         "JointHouseholdSaving.worker_owns_nothing",
         "JointHouseholdSaving.equilibrium_witness",
-        "JointHouseholdSaving.equilibrium_NEGATIVE_dropping_h\u03b21"
+        "JointHouseholdSaving.equilibrium_NEGATIVE_dropping_hβ1"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -20160,7 +20160,7 @@
         "StochasticOwnerWorkerGE.goods_clear",
         "StochasticOwnerWorkerGE.wage_risk",
         "StochasticOwnerWorkerGE.each_optimal_witness",
-        "StochasticOwnerWorkerGE.each_optimal_NEGATIVE_dropping_h\u03b21"
+        "StochasticOwnerWorkerGE.each_optimal_NEGATIVE_dropping_hβ1"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -20263,7 +20263,7 @@
         "ComputeIndustryGE.rho_from_households",
         "ComputeIndustryGE.split_free",
         "ComputeIndustryGE.outputs_clear_witness",
-        "ComputeIndustryGE.outputs_clear_NEGATIVE_dropping_h\u03c3"
+        "ComputeIndustryGE.outputs_clear_NEGATIVE_dropping_hσ"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -20694,7 +20694,7 @@
         "StationaryDividendEquilibrium.resources",
         "StationaryDividendEquilibrium.saving_share_unique",
         "StationaryDividendEquilibrium.equilibrium_exists_unique_witness",
-        "StationaryDividendEquilibrium.equilibrium_exists_unique_NEGATIVE_h\u03b21"
+        "StationaryDividendEquilibrium.equilibrium_exists_unique_NEGATIVE_hβ1"
       ],
       "lint_warnings": 0,
       "compiled": "branch CI lake build; 0 errors, 0 formal warnings"
@@ -20807,7 +20807,7 @@
         "EscFinancedProject.esc_budget_identity",
         "EscFinancedProject.esc_net",
         "EscFinancedProject.financeable_from_activity",
-        "EscFinancedProject.forall\u2082_le_refl",
+        "EscFinancedProject.forall₂_le_refl",
         "EscFinancedProject.bufferNeeded_antitone",
         "EscFinancedProject.recognition_lag_costs_buffer",
         "EscFinancedProject.recognition_lag_strict",
@@ -21058,7 +21058,7 @@
         "ComputeAugmentedProduction.no_compute_no_output",
         "ComputeAugmentedProduction.shares_must_resplit",
         "ComputeAugmentedProduction.witness1167_prices_pos",
-        "ComputeAugmentedProduction.negative1167_dropping_h\u03b3"
+        "ComputeAugmentedProduction.negative1167_dropping_hγ"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -21165,7 +21165,7 @@
         "FirmOptimalComputeDemand.demand_vanishes_high_price",
         "FirmOptimalComputeDemand.demand_unbounded_low_price",
         "FirmOptimalComputeDemand.witness1169_profit_max",
-        "FirmOptimalComputeDemand.negative1169_dropping_h\u03b31"
+        "FirmOptimalComputeDemand.negative1169_dropping_hγ1"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -21580,7 +21580,7 @@
         "ComputeDemandMarkovProcess.mean_demand_not_demand",
         "ComputeDemandMarkovProcess.flip_demand",
         "ComputeDemandMarkovProcess.witness_clearing_statewise",
-        "ComputeDemandMarkovProcess.clearing_statewise_NEGATIVE_dropping_h\u03b81"
+        "ComputeDemandMarkovProcess.clearing_statewise_NEGATIVE_dropping_hθ1"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -21628,7 +21628,7 @@
         "CorrelatedComputeShockLaw.degenerate_recovers",
         "CorrelatedComputeShockLaw.correlation_not_hedge_by_default",
         "CorrelatedComputeShockLaw.witness_marginalL_stochastic",
-        "CorrelatedComputeShockLaw.marginalL_stochastic_NEGATIVE_dropping_h\u03bd"
+        "CorrelatedComputeShockLaw.marginalL_stochastic_NEGATIVE_dropping_hν"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -21707,7 +21707,7 @@
         "StochasticComputeSolvency.persistent_shortfall_any_quantifier",
         "StochasticComputeSolvency.degenerate_recovers",
         "StochasticComputeSolvency.headline_witness",
-        "StochasticComputeSolvency.h\u03bc_drop_NEGATIVE"
+        "StochasticComputeSolvency.hμ_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -21732,7 +21732,7 @@
         "ComputeIncomeRiskSharing.wageBillOfStochGE",
         "ComputeIncomeRiskSharing.wage_bill_risk_sharing_on_stochGE",
         "ComputeIncomeRiskSharing.headline_witness",
-        "ComputeIncomeRiskSharing.h\u03bc_drop_NEGATIVE"
+        "ComputeIncomeRiskSharing.hμ_drop_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -21830,7 +21830,7 @@
         "ComputeReserveOptimization.paid_plus_shortfall",
         "ComputeReserveOptimization.degenerate_recovers",
         "ComputeReserveOptimization.optimal_reserve_exists_witness",
-        "ComputeReserveOptimization.optimal_reserve_exists_drop_h\u03ba1_NEGATIVE"
+        "ComputeReserveOptimization.optimal_reserve_exists_drop_hκ1_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -21853,7 +21853,7 @@
         "StateContingentComputeClaims.unspanned_wage_risk",
         "StateContingentComputeClaims.state_prices_not_unique_incomplete",
         "StateContingentComputeClaims.wage_insurance_priced_witness",
-        "StateContingentComputeClaims.wage_insurance_priced_drop_h\u03c8_NEGATIVE"
+        "StateContingentComputeClaims.wage_insurance_priced_drop_hψ_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -21902,7 +21902,7 @@
         "VoluntaryComputeRiskPool.voluntary_pool_excludes_worst_risks",
         "VoluntaryComputeRiskPool.pool_not_reserve",
         "VoluntaryComputeRiskPool.pooling_gain_correlation_witness",
-        "VoluntaryComputeRiskPool.pooling_gain_correlation_drop_h\u03c1_NEGATIVE"
+        "VoluntaryComputeRiskPool.pooling_gain_correlation_drop_hρ_NEGATIVE"
       ],
       "lint_warnings": 0,
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
@@ -24212,7 +24212,7 @@
       "audit_log": "evidence/axioms/InfiniteAmendmentCycles.txt",
       "audit_log_sha256": "f8fe321b81f89ac198f890c6f148740aaeea7b25c139c168fe91f1bb4abc41a5",
       "audited_declarations": [
-        "InfiniteAmendmentCycles.cycleValue\u03b2",
+        "InfiniteAmendmentCycles.cycleValueβ",
         "InfiniteAmendmentCycles.cyclePath",
         "InfiniteAmendmentCycles.cyclePropG_ne_self",
         "InfiniteAmendmentCycles.cyclePropG_cube",
@@ -24978,10 +24978,10 @@
         "ObservableMap.observable_ranges",
         "ObservableMap.concentration_observable_bounds",
         "ObservableMap.observable_scale_invariant",
-        "ObservableMap.fibrePoint\u2081",
-        "ObservableMap.fibrePoint\u2082",
-        "ObservableMap.topShare_fibre\u2081",
-        "ObservableMap.topShare_fibre\u2082",
+        "ObservableMap.fibrePoint₁",
+        "ObservableMap.fibrePoint₂",
+        "ObservableMap.topShare_fibre₁",
+        "ObservableMap.topShare_fibre₂",
         "ObservableMap.observable_not_parameter",
         "ObservableMap.share_rationalises",
         "ObservableMap.observable_witness",
@@ -35444,7 +35444,7 @@
         "EquilibriumComputationComplexity.finite_precision_not_exact_NEGATIVE",
         "EquilibriumComputationComplexity.witness_concrete",
         "EquilibriumComputationComplexity.headline_witness",
-        "EquilibriumComputationComplexity.h\u03b5_drop_NEGATIVE"
+        "EquilibriumComputationComplexity.hε_drop_NEGATIVE"
       ],
       "compiled": "CI lake build run 50029640234; build completed successfully, 0 errors, 0 formal warnings"
     },
@@ -41207,7 +41207,7 @@
         "CompleteLoopTree.ain_acl_cont",
         "CompleteLoopTree.cns_cont",
         "CompleteLoopTree.val_cont",
-        "CompleteLoopTree.ProbWeights.\u03c0_pos",
+        "CompleteLoopTree.ProbWeights.π_pos",
         "CompleteLoopTree.M_nonneg",
         "CompleteLoopTree.Kof_mem",
         "CompleteLoopTree.Vof_ge",
@@ -41246,7 +41246,7 @@
         "CompleteLoopTree.uW_le_one",
         "CompleteLoopTree.uW_sconc",
         "CompleteLoopTree.wE_weights",
-        "CompleteLoopTree.wE_sum\u03c0",
+        "CompleteLoopTree.wE_sumπ",
         "CompleteLoopTree.wE_hyp",
         "CompleteLoopTree.w_cns",
         "CompleteLoopTree.uW_low",
@@ -41286,8 +41286,8 @@
         "CompleteLoopTreeInf.capOf_nonneg_gen",
         "CompleteLoopTreeInf.Pw_spec",
         "CompleteLoopTreeInf.Qw_spec",
-        "CompleteLoopTreeInf.\u03b5f_pos",
-        "CompleteLoopTreeInf.\u03b5f_spec",
+        "CompleteLoopTreeInf.εf_pos",
+        "CompleteLoopTreeInf.εf_spec",
         "CompleteLoopTreeInf.trunc_capOf_nonneg",
         "CompleteLoopTreeInf.zero_feasible",
         "CompleteLoopTreeInf.zero_cns_ge",
@@ -41951,7 +41951,7 @@
         "CompleteLoopVoteEconomy.outC_binding",
         "CompleteLoopVoteEconomy.lam_lt_one",
         "CompleteLoopVoteEconomy.VHyp.wage_ok",
-        "CompleteLoopVoteEconomy.VHyp.\u03b1\u03b3",
+        "CompleteLoopVoteEconomy.VHyp.αγ",
         "CompleteLoopVoteEconomy.ahyp",
         "CompleteLoopVoteEconomy.cap_net_pos",
         "CompleteLoopVoteEconomy.wage_net_pos",
@@ -42347,7 +42347,7 @@
       "audit_log_sha256": "da495c949d2c581d12d9d8e2563ac8d7eaac10fa87468e332c3a9479759119db",
       "audited_declarations": [
         "CompleteLoopHoursMarket.mkt_reg",
-        "CompleteLoopHoursMarket.\u03b1\u03b3_lt",
+        "CompleteLoopHoursMarket.αγ_lt",
         "CompleteLoopHoursMarket.NM_pos",
         "CompleteLoopHoursMarket.YM_eq_outC",
         "CompleteLoopHoursMarket.rentM_eq_rent",
@@ -42462,7 +42462,7 @@
         "CompleteLoopHoursTree.feas_iff",
         "CompleteLoopHoursTree.solved_of_tree",
         "CompleteLoopHoursTree.hours_tree",
-        "CompleteLoopHoursTree.year\u03c7_pos",
+        "CompleteLoopHoursTree.yearχ_pos",
         "CompleteLoopHoursTree.yearH_reg",
         "CompleteLoopHoursTree.yearH_nu",
         "CompleteLoopHoursTree.yearH_Th",
@@ -42585,7 +42585,7 @@
       "audit_log": "evidence/axioms/CompleteLoopVoteCRRA.txt",
       "audit_log_sha256": "d8c0aa574ff7742613edd87ff5ebf12e0a81995e68588769d2c6ac59cc657975",
       "audited_declarations": [
-        "CompleteLoopVoteCRRA.\u03b1\u03b3",
+        "CompleteLoopVoteCRRA.αγ",
         "CompleteLoopVoteCRRA.ulo_pos",
         "CompleteLoopVoteCRRA.K_pos",
         "CompleteLoopVoteCRRA.C_pos",
@@ -42758,7 +42758,7 @@
       "audit_log": "evidence/axioms/CompleteLoopVoteMarket.txt",
       "audit_log_sha256": "ef2c24f8dcc07f440e14860d1ad9568a3963a978f2c329f6468499c80482a6d3",
       "audited_declarations": [
-        "CompleteLoopVoteMarket.\u03b1\u03b3_lt_one",
+        "CompleteLoopVoteMarket.αγ_lt_one",
         "CompleteLoopVoteMarket.rn_le",
         "CompleteLoopVoteMarket.rn_cont",
         "CompleteLoopVoteMarket.uc_le_marginal",
@@ -42822,10 +42822,10 @@
         "CompleteLoopVoteHoursWitness.hG_s1",
         "CompleteLoopVoteHoursWitness.hG_s2",
         "CompleteLoopVoteHoursWitness.hMkt",
-        "CompleteLoopVoteHoursWitness.m\u03c9",
+        "CompleteLoopVoteHoursWitness.mω",
         "CompleteLoopVoteHoursWitness.mg",
-        "CompleteLoopVoteHoursWitness.m\u03b1",
-        "CompleteLoopVoteHoursWitness.m\u03b3",
+        "CompleteLoopVoteHoursWitness.mα",
+        "CompleteLoopVoteHoursWitness.mγ",
         "CompleteLoopVoteHoursWitness.muc",
         "CompleteLoopVoteHoursWitness.mtop",
         "CompleteLoopVoteHoursWitness.mbs",
@@ -47570,7 +47570,485 @@
         "CoreLaterVotes.two_votes_keep_claims_rule",
         "CoreLaterVotes.promise_overturned_at_T_NEGATIVE"
       ],
-      "compiled": "CI lake build run 52549163941; build completed successfully, 0 errors, 0 formal warnings"
+      "compiled": "CI draft-check run 52690431395; module built, 0 errors, 0 formal warnings, standard axioms only"
+    },
+    "CoreMixedRegime": {
+      "stage": "CORE",
+      "title": "Partner cutoffs, stockpile cover and reserve-backed default",
+      "source": "formal/CoreMixedRegime.lean",
+      "source_sha256": "d17ab874fb269bb77c1e1e33620246104e8996c1309060f1ee16ad4ca78b1ff5",
+      "audit_log": "evidence/axioms/CoreMixedRegime.txt",
+      "audit_log_sha256": "7f4f39a8199f7547de11add37fd89a1ba7c7a0ecbd2c39f8470476047f366e3a",
+      "audited_declarations": [
+        "CoreMixedRegime.cover_iff",
+        "CoreMixedRegime.max_survived",
+        "CoreMixedRegime.max_survived_attained",
+        "CoreMixedRegime.indefinite_iff",
+        "CoreMixedRegime.input_account",
+        "CoreMixedRegime.fx_account",
+        "CoreMixedRegime.default_iff_reserve_below",
+        "CoreMixedRegime.cover_and_no_default_iff",
+        "CoreMixedRegime.extra_reserve_premium",
+        "CoreMixedRegime.cover_does_not_prevent_default_NEGATIVE",
+        "CoreMixedRegime.stockpile_29_fails_NEGATIVE",
+        "CoreMixedRegime.witness26_exact",
+        "CoreMixedRegime.witness_not_indefinite_NEGATIVE",
+        "CoreMixedRegime.supplyEq_iff_price",
+        "CoreMixedRegime.extViable_iff",
+        "CoreMixedRegime.deterrence_window_indefinite",
+        "CoreMixedRegime.deterrence_finite_iff",
+        "CoreMixedRegime.witness26_deters_two_not_three",
+        "CoreMixedRegime.witness25_deterrence_defaults_NEGATIVE",
+        "CoreMixedRegime.cutoff_eq_exits_without_default_NEGATIVE",
+        "CoreMixedRegime.witnessX_extViable",
+        "CoreMixedRegime.witness26_no_indefinite_deterrence_NEGATIVE"
+      ],
+      "compiled": "CI draft-check run 52690431395; module built, 0 errors, 0 formal warnings, standard axioms only"
+    },
+    "CoreSovereignTrade": {
+      "stage": "CORE",
+      "title": "Open-world trade, cutoff survival and sovereignty",
+      "source": "formal/CoreSovereignTrade.lean",
+      "source_sha256": "69f8c5839b970f6fc1aaddb5aaf54b935ba253e709a344d96b7cdf7feb7713ff",
+      "audit_log": "evidence/axioms/CoreSovereignTrade.txt",
+      "audit_log_sha256": "68dfb301ab048d86677938c6e3a62446844c99bf19f2c7f77fb0a832ce0f1a63",
+      "audited_declarations": [
+        "CoreSovereignTrade.sovereign_indefinite_cutoff_iff",
+        "CoreSovereignTrade.sovereign_partner_deterrence_iff",
+        "CoreSovereignTrade.positive_external_drain_exits_NEGATIVE",
+        "CoreSovereignTrade.openEconomy",
+        "CoreSovereignTrade.openEconomy_ok",
+        "CoreSovereignTrade.sovereign_goods_account",
+        "CoreSovereignTrade.sovereign_trade_loop",
+        "CoreSovereignTrade.sovereign_charter_autonomy",
+        "CoreSovereignTrade.foreign_currency_debt_overhang_NEGATIVE",
+        "CoreSovereignTrade.equity_conversion_restores_sovereignty",
+        "CoreSovereignTrade.partnerCutoff",
+        "CoreSovereignTrade.yearlyWorld",
+        "CoreSovereignTrade.yearlyWorld_ok",
+        "CoreSovereignTrade.sovereign_trade_witness"
+      ],
+      "compiled": "CI draft-check run 52690431395; module built, 0 errors, 0 formal warnings, standard axioms only"
+    },
+    "GeneralOwnershipEconomy": {
+      "stage": "CORE",
+      "title": "General multi-good multi-sector productive-ownership economy",
+      "source": "formal/GeneralOwnershipEconomy.lean",
+      "source_sha256": "eb133ad971c64367d4f8716603afb631026f8e5e179cca5311e0e19ed4662689",
+      "audit_log": "evidence/axioms/GeneralOwnershipEconomy.txt",
+      "audit_log_sha256": "0bdb1f8a31e1c6338893959f1ce40767c521e62d7107fa2e907c80c86ec9c8a0",
+      "audited_declarations": [
+        "GeneralOwnership.Economy.general_ownership_equilibrium_exists",
+        "GeneralOwnership.witness_general_ownership",
+        "GeneralOwnership.nonconvex_technology_NEGATIVE",
+        "GeneralOwnership.zero_survival_endowment_NEGATIVE",
+        "GeneralOwnership.flat_boundary_desirability_NEGATIVE",
+        "GeneralOwnership.ProdEconomy.production_ownership_equilibrium_exists",
+        "GeneralOwnership.ProdEconomy.pathTupleSet_convex",
+        "GeneralOwnership.ProdEconomy.pathTupleSet_compact",
+        "GeneralOwnership.ProdEconomy.pathSet_convex",
+        "GeneralOwnership.ProdEconomy.pathSet_compact",
+        "GeneralOwnership.witnessProd_stock_binds",
+        "GeneralOwnership.witnessProd_comparator",
+        "GeneralOwnership.witnessProd_zero_stock_no_output",
+        "GeneralOwnership.witness_production_ownership",
+        "GeneralOwnership.unbounded_investment_NEGATIVE",
+        "GeneralOwnership.nonconvex_production_NEGATIVE"
+      ],
+      "compiled": "CI draft-check run 52690431395; module built, 0 errors, 0 formal warnings, standard axioms only"
+    },
+    "GeneralWelfareAndDebtDichotomy": {
+      "stage": "CORE",
+      "title": "General welfare, spanning and the debt versus ownership dichotomy",
+      "source": "formal/GeneralWelfareAndDebtDichotomy.lean",
+      "source_sha256": "da94e717163f7d1e98753c1e8240e0a36bb673917dc718867a575aeada161b09",
+      "audit_log": "evidence/axioms/GeneralWelfareAndDebtDichotomy.txt",
+      "audit_log_sha256": "9bce1a81fb393e696595e7e642400f8401d3596e7a1d41234d77a8f14e0ce3be",
+      "audited_declarations": [
+        "GeneralWelfareAndDebtDichotomy.concave_ownership_efficient_equilibrium",
+        "GeneralWelfareAndDebtDichotomy.aggSupply",
+        "GeneralWelfareAndDebtDichotomy.proportional_spanning_iff",
+        "GeneralWelfareAndDebtDichotomy.proportional_ray_unique",
+        "GeneralWelfareAndDebtDichotomy.fixed_claim_redundant_at_spanning",
+        "GeneralWelfareAndDebtDichotomy.fixed_claim_trades_under_mrs_gap",
+        "GeneralWelfareAndDebtDichotomy.ad_debt_overhang_NEGATIVE",
+        "GeneralWelfareAndDebtDichotomy.seq_date_debt_overhang_NEGATIVE",
+        "GeneralWelfareAndDebtDichotomy.ownership_conversion_restores_both",
+        "GeneralWelfareAndDebtDichotomy.investDir",
+        "GeneralWelfareAndDebtDichotomy.witnessSeq",
+        "GeneralWelfareAndDebtDichotomy.general_dichotomy_witness"
+      ],
+      "compiled": "CI draft-check run 52690431395; module built, 0 errors, 0 formal warnings, standard axioms only"
+    },
+    "GeneralGovernanceAndPersistence": {
+      "stage": "CORE",
+      "title": "General governance menus and constitutional persistence",
+      "source": "formal/GeneralGovernanceAndPersistence.lean",
+      "source_sha256": "25cae77e4afdf6360a893cf127d738570147ad4834e27214a36d10dd3852f953",
+      "audit_log": "evidence/axioms/GeneralGovernanceAndPersistence.txt",
+      "audit_log_sha256": "76bd8c53dc254f22cd804872e6fcb1821b4868762a2e355f6def224bdbf1be43",
+      "audited_declarations": [
+        "GeneralGovernanceAndPersistence.SinglePeakedOn",
+        "GeneralGovernanceAndPersistence.MenuBeats",
+        "GeneralGovernanceAndPersistence.single_peaked_unbeaten_exists",
+        "GeneralGovernanceAndPersistence.multidimensional_ballot_cycling_NEGATIVE",
+        "GeneralGovernanceAndPersistence.headsCharter",
+        "GeneralGovernanceAndPersistence.nonparametric_above_stays",
+        "GeneralGovernanceAndPersistence.nonparametric_charter_irreversibility",
+        "GeneralGovernanceAndPersistence.general_capital_levy_lowers_wages",
+        "GeneralGovernanceAndPersistence.witness_general_governance"
+      ],
+      "compiled": "CI draft-check run 52690431395; module built, 0 errors, 0 formal warnings, standard axioms only"
+    },
+    "GeneralMarkovReproduction": {
+      "stage": "CORE",
+      "title": "General state-only Markov equilibrium reproduction",
+      "source": "formal/GeneralMarkovReproduction.lean",
+      "source_sha256": "04e530ca6441f07e7e4a544289cd550e08a8f262762dfd1a3863390e631a0937",
+      "audit_log": "evidence/axioms/GeneralMarkovReproduction.txt",
+      "audit_log_sha256": "c8cff28d2c93cac716d46d8b18db4d4e59b7982c34fab5721c3a2f562290b31d",
+      "audited_declarations": [
+        "GeneralMarkovReproduction.eqSys",
+        "GeneralMarkovReproduction.markovPath",
+        "GeneralMarkovReproduction.markovFormula",
+        "GeneralMarkovReproduction.markovFormula_path",
+        "GeneralMarkovReproduction.kern_eqSys_step",
+        "GeneralMarkovReproduction.general_markov_equilibrium_policy",
+        "GeneralMarkovReproduction.markovPath_congr_prefix",
+        "GeneralMarkovReproduction.markov_equilibrium_viable_iff",
+        "GeneralMarkovReproduction.core_state_only_voteEq",
+        "GeneralMarkovReproduction.multiple_equilibria_at_one_state_NEGATIVE"
+      ],
+      "compiled": "CI draft-check run 52690431395; module built, 0 errors, 0 formal warnings, standard axioms only"
+    },
+    "GeneralOpenWorldSovereignty": {
+      "stage": "CORE",
+      "title": "General open-world equilibrium and cutoff sovereignty",
+      "source": "formal/GeneralOpenWorldSovereignty.lean",
+      "source_sha256": "31690e543b7c48b4a643019b9078ceebcfd394190da704bcce4f6ed648c238f1",
+      "audit_log": "evidence/axioms/GeneralOpenWorldSovereignty.txt",
+      "audit_log_sha256": "18deb13c0fcf51990a4aba5599680a7d6fb9b35bf298254294174d5e5c908e07",
+      "audited_declarations": [
+        "GeneralOpenWorldSovereignty.coupleExternalTrade",
+        "GeneralOpenWorldSovereignty.general_open_world_equilibrium_exists",
+        "GeneralOpenWorldSovereignty.open_world_cutoff_survival_iff",
+        "GeneralOpenWorldSovereignty.external_fixed_delivery_squeeze_NEGATIVE",
+        "GeneralOpenWorldSovereignty.chokepoint_essential_good_starvation_NEGATIVE",
+        "GeneralOpenWorldSovereignty.worldTradeStep",
+        "GeneralOpenWorldSovereignty.worldTradeSet",
+        "GeneralOpenWorldSovereignty.witness_general_open_world"
+      ],
+      "compiled": "CI draft-check run 52690431395; module built, 0 errors, 0 formal warnings, standard axioms only"
+    },
+    "CanonicalCoreEmbedding": {
+      "stage": "CORE",
+      "title": "Embedding of the calibrated core into the general theory",
+      "source": "formal/CanonicalCoreEmbedding.lean",
+      "source_sha256": "2887ff1ae6c1c8121970d7fab9287deb90469c9d61356f10efe18811bcc6d542",
+      "audit_log": "evidence/axioms/CanonicalCoreEmbedding.txt",
+      "audit_log_sha256": "adb8795b5c7bc47163a627278fc6affbac60c249720ad101626c2ca40bd2aee2",
+      "audited_declarations": [
+        "CanonicalCoreEmbedding.tangentExt",
+        "CanonicalCoreEmbedding.tangentExt_eq",
+        "CanonicalCoreEmbedding.tangentExt_lt",
+        "CanonicalCoreEmbedding.tangentExt_continuous",
+        "CanonicalCoreEmbedding.tangentExt_le_support",
+        "CanonicalCoreEmbedding.tangentExt_concave",
+        "CanonicalCoreEmbedding.tangentExt_strictMono",
+        "CanonicalCoreEmbedding.flat_horizontal_not_concave_NEGATIVE",
+        "CanonicalCoreEmbedding.corePathU",
+        "CanonicalCoreEmbedding.coreProdBox",
+        "CanonicalCoreEmbedding.coreToGeneral",
+        "CanonicalCoreEmbedding.complete_loop_embeds_in_general_theory",
+        "CanonicalCoreEmbedding.yearly_core_embedding_witness"
+      ],
+      "compiled": "CI draft-check run 52690431395; module built, 0 errors, 0 formal warnings, standard axioms only"
+    },
+    "GeneralOwnershipSequential": {
+      "stage": "CORE",
+      "title": "Sequential ownership: finite production bridge and infinite blocks",
+      "source": "formal/GeneralOwnershipSequential.lean",
+      "source_sha256": "1b565841fd6a1110e7259ec78947b23935bfa899df97c14ce8c72fb9eb29cdc6",
+      "audit_log": "evidence/axioms/GeneralOwnershipSequential.txt",
+      "audit_log_sha256": "38f0bb918a2f46a4a6e09084f9f794b8f28e8b19fe16c46939c8e3f2a07cee91",
+      "audited_declarations": [
+        "GeneralOwnershipSequential.aggregate_dividend_nodeValueSum",
+        "GeneralOwnershipSequential.aggregate_weighted_dividend",
+        "GeneralOwnershipSequential.value_eq_sum_vd",
+        "GeneralOwnershipSequential.claimValue_summable",
+        "GeneralOwnershipSequential.claimValue_recursion",
+        "GeneralOwnershipSequential.prod_sequential_equilibrium",
+        "GeneralOwnershipSequential.infinite_sequential_shock_valuation",
+        "GeneralOwnershipSequential.infinite_sequential_shock_valuation_witness",
+        "GeneralOwnershipSequential.claimValue_NEGATIVE_beta_one",
+        "GeneralOwnershipSequential.aggregate_nodeDividend_NEGATIVE_share_sum",
+        "GeneralOwnershipSequential.share_sum_leak_example"
+      ],
+      "compiled": "CI draft-check run 52851450448; module built, 0 errors, 0 formal warnings, standard axioms only"
+    },
+    "GeneralOwnershipClaimTrade": {
+      "stage": "CORE",
+      "title": "Endogenous claim trade on a depth-one shock tree",
+      "source": "formal/GeneralOwnershipClaimTrade.lean",
+      "source_sha256": "3b5672678bc17e6d718e370e443bf2247ae0cc0fb7240c8a0b97651364358633",
+      "audit_log": "evidence/axioms/GeneralOwnershipClaimTrade.txt",
+      "audit_log_sha256": "2e2d88d22215544093dcbe4d62aae6c55e217dd0f62b20eaa03564c90a1506d7",
+      "audited_declarations": [
+        "GeneralOwnershipClaimTrade.ClaimEconomy.plan_affine",
+        "GeneralOwnershipClaimTrade.ClaimEconomy.utilityOf_continuous",
+        "GeneralOwnershipClaimTrade.ClaimEconomy.utilityOf_concave",
+        "GeneralOwnershipClaimTrade.ClaimEconomy.utilityOf_semistrict",
+        "GeneralOwnershipClaimTrade.ClaimEconomy.utilityOf_nonsatiation",
+        "GeneralOwnershipClaimTrade.val_extended",
+        "GeneralOwnershipClaimTrade.rootValue_indicator",
+        "GeneralOwnershipClaimTrade.claimPortfolioValue_indicator",
+        "GeneralOwnershipClaimTrade.ClaimEconomy.claim_trade_equilibrium_exists",
+        "GeneralOwnershipClaimTrade.witness_claim_trade",
+        "GeneralOwnershipClaimTrade.theta_sum_NEGATIVE"
+      ],
+      "compiled": "CI draft-check run 52851450448; module built, 0 errors, 0 formal warnings, standard axioms only"
+    },
+    "GeneralOwnershipTreeTrade": {
+      "stage": "CORE",
+      "title": "Depth-two dated-commodity strip trade, sector best response, joint excess-demand assembly, box-nonbinding upgrade, cap-large round, leaf goods market and Kakutani leaf join",
+      "source": "formal/GeneralOwnershipTreeTrade.lean",
+      "source_sha256": "fa335d2bd92f06b73ec762c3a6804763a8d359396cff2695de0cbc6dd9b20d32",
+      "audit_log": "evidence/axioms/GeneralOwnershipTreeTrade.txt",
+      "audit_log_sha256": "772cfc13d2a7c2d662a6f02efc2a38b5316d9bfdad47f37c87955c18d3934045",
+      "audited_declarations": [
+        "GeneralOwnershipTreeTrade.reqRoot_nonneg",
+        "GeneralOwnershipTreeTrade.reqMid_nonneg",
+        "GeneralOwnershipTreeTrade.stockMid_le_reqRoot",
+        "GeneralOwnershipTreeTrade.stockLeaf_le_reqMid",
+        "GeneralOwnershipTreeTrade.reqRoot_le_of_feasible",
+        "GeneralOwnershipTreeTrade.reqMid_le_of_feasible",
+        "GeneralOwnershipTreeTrade.TreeEconomy.divMid_nonneg",
+        "GeneralOwnershipTreeTrade.TreeEconomy.divLeaf_nonneg",
+        "GeneralOwnershipTreeTrade.TreeEconomy.endowRoot_pos",
+        "GeneralOwnershipTreeTrade.TreeEconomy.endowMid_pos",
+        "GeneralOwnershipTreeTrade.TreeEconomy.plan_root",
+        "GeneralOwnershipTreeTrade.TreeEconomy.plan_mid",
+        "GeneralOwnershipTreeTrade.TreeEconomy.plan_leaf",
+        "GeneralOwnershipTreeTrade.TreeEconomy.plan_affine",
+        "GeneralOwnershipTreeTrade.TreeEconomy.utilityOf_continuous",
+        "GeneralOwnershipTreeTrade.TreeEconomy.utilityOf_concave",
+        "GeneralOwnershipTreeTrade.TreeEconomy.utilityOf_semistrict",
+        "GeneralOwnershipTreeTrade.TreeEconomy.utilityOf_nonsatiation",
+        "GeneralOwnershipTreeTrade.midValue_indicator",
+        "GeneralOwnershipTreeTrade.claimSum_indicator",
+        "GeneralOwnershipTreeTrade.val_extended",
+        "GeneralOwnershipTreeTrade.rootValue_sub_theta_req",
+        "GeneralOwnershipTreeTrade.midValue_sub_theta_req",
+        "GeneralOwnershipTreeTrade.valueOf_endowment",
+        "GeneralOwnershipTreeTrade.TreeEconomy.tree_trade_equilibrium_exists",
+        "GeneralOwnershipTreeTrade.witness_reqRoot",
+        "GeneralOwnershipTreeTrade.witness_reqMid",
+        "GeneralOwnershipTreeTrade.witness_divMid",
+        "GeneralOwnershipTreeTrade.witness_divLeaf",
+        "GeneralOwnershipTreeTrade.witness_tree_trade",
+        "GeneralOwnershipTreeTrade.theta_sum_NEGATIVE",
+        "GeneralOwnershipTreeTrade.mem_treeTupleSet",
+        "GeneralOwnershipTreeTrade.treeTupleSet_zero_mem",
+        "GeneralOwnershipTreeTrade.treeTupleSet_nonempty",
+        "GeneralOwnershipTreeTrade.treeTupleSet_convex",
+        "GeneralOwnershipTreeTrade.treeTupleSet_closed",
+        "GeneralOwnershipTreeTrade.treeTupleSet_compact",
+        "GeneralOwnershipTreeTrade.sectorProfit_continuous",
+        "GeneralOwnershipTreeTrade.sector_best_response",
+        "GeneralOwnershipTreeTrade.sectorWitness_profit_le",
+        "GeneralOwnershipTreeTrade.sectorWitness_best_response",
+        "GeneralOwnershipTreeTrade.sector_cap_NEGATIVE",
+        "GeneralOwnershipTreeTrade.sectorProfit_eq_dividend_value_add_gaps",
+        "GeneralOwnershipTreeTrade.joint_household_sector_same_prices",
+        "GeneralOwnershipTreeTrade.jointWitnessTech",
+        "GeneralOwnershipTreeTrade.joint_witness",
+        "GeneralOwnershipTreeTrade.joint_consistency_NEGATIVE",
+        "GeneralOwnershipTreeTrade.joint_witness_strong",
+        "GeneralOwnershipTreeTrade.joint_match_NEGATIVE",
+        "GeneralOwnershipTreeTrade.sectorBestResponseSet",
+        "GeneralOwnershipTreeTrade.mem_sectorBestResponseSet",
+        "GeneralOwnershipTreeTrade.sectorProfit_continuous_pair",
+        "GeneralOwnershipTreeTrade.sectorProfit_mix",
+        "GeneralOwnershipTreeTrade.sectorBestResponseSet_nonempty",
+        "GeneralOwnershipTreeTrade.sectorBestResponseSet_convex",
+        "GeneralOwnershipTreeTrade.sectorBestResponseSet_closedGraph",
+        "GeneralOwnershipTreeTrade.sectorBestResponseSet_compact",
+        "GeneralOwnershipTreeTrade.sectorBestResponseSet_witness",
+        "GeneralOwnershipTreeTrade.planWithDividends",
+        "GeneralOwnershipTreeTrade.planWithDividends_affine",
+        "GeneralOwnershipTreeTrade.utilityWithDividends_concave",
+        "GeneralOwnershipTreeTrade.budgetWithDividends",
+        "GeneralOwnershipTreeTrade.budgetWithDividends_convex",
+        "GeneralOwnershipTreeTrade.budgetWithDividends_compact",
+        "GeneralOwnershipTreeTrade.budgetWithDividends_nonempty",
+        "GeneralOwnershipTreeTrade.demandWithDividends",
+        "GeneralOwnershipTreeTrade.mem_demandWithDividends",
+        "GeneralOwnershipTreeTrade.demandObjective_continuous",
+        "GeneralOwnershipTreeTrade.budgetWithDividends_closedGraph",
+        "GeneralOwnershipTreeTrade.budgetWithDividends_lhc",
+        "GeneralOwnershipTreeTrade.demandWithDividends_closedGraph",
+        "GeneralOwnershipTreeTrade.demandWithDividends_nonempty",
+        "GeneralOwnershipTreeTrade.demandWithDividends_convex",
+        "GeneralOwnershipTreeTrade.demandWithDividends_compact",
+        "GeneralOwnershipTreeTrade.demandWithDividends_witness",
+        "GeneralOwnershipTreeTrade.budgetWithDividends_NEGATIVE",
+        "GeneralOwnershipTreeTrade.jointKakutaniDomain",
+        "GeneralOwnershipTreeTrade.jointKakutaniDomain_compact_convex_nonempty",
+        "GeneralOwnershipTreeTrade.JointEconomy",
+        "GeneralOwnershipTreeTrade.rootPrices",
+        "GeneralOwnershipTreeTrade.midPrices",
+        "GeneralOwnershipTreeTrade.sectorOutMid",
+        "GeneralOwnershipTreeTrade.sectorOutLeaf",
+        "GeneralOwnershipTreeTrade.jointEndowmentOf",
+        "GeneralOwnershipTreeTrade.jointEndowment",
+        "GeneralOwnershipTreeTrade.jointWealth",
+        "GeneralOwnershipTreeTrade.jointExcess",
+        "GeneralOwnershipTreeTrade.jointEndowment_pos",
+        "GeneralOwnershipTreeTrade.jointWealth_pos",
+        "GeneralOwnershipTreeTrade.jointExcess_root",
+        "GeneralOwnershipTreeTrade.jointExcess_mid",
+        "GeneralOwnershipTreeTrade.jointExcess_strip0",
+        "GeneralOwnershipTreeTrade.jointExcess_strip1",
+        "GeneralOwnershipTreeTrade.jointExcess_walras",
+        "GeneralOwnershipTreeTrade.jointDomain",
+        "GeneralOwnershipTreeTrade.jointDomain_compact_convex_nonempty",
+        "GeneralOwnershipTreeTrade.jointDemandParam",
+        "GeneralOwnershipTreeTrade.jointCorrespondence",
+        "GeneralOwnershipTreeTrade.jointCorrespondence_values",
+        "GeneralOwnershipTreeTrade.jointEndowment_continuous",
+        "GeneralOwnershipTreeTrade.jointWealth_continuous",
+        "GeneralOwnershipTreeTrade.jointExcess_continuous",
+        "GeneralOwnershipTreeTrade.jointCorrespondence_closedGraph",
+        "GeneralOwnershipTreeTrade.jointCorrespondence_fixed_point",
+        "GeneralOwnershipTreeTrade.joint_excess_demand_equilibrium_exists",
+        "GeneralOwnershipTreeTrade.jointWitnessEconomy",
+        "GeneralOwnershipTreeTrade.joint_witness_excess",
+        "GeneralOwnershipTreeTrade.jointCapNegativeTech",
+        "GeneralOwnershipTreeTrade.joint_affordCap_NEGATIVE",
+        "GeneralOwnershipTreeTrade.jointBoxLarge",
+        "GeneralOwnershipTreeTrade.planWithDividends_bump_utility_strict",
+        "GeneralOwnershipTreeTrade.val_bump",
+        "GeneralOwnershipTreeTrade.joint_sector_investment_eq_req",
+        "GeneralOwnershipTreeTrade.jointReallocate",
+        "GeneralOwnershipTreeTrade.joint_upgrade_of_boxLarge",
+        "GeneralOwnershipTreeTrade.joint_boxLarge_equilibrium_exists",
+        "GeneralOwnershipTreeTrade.jointWitness_boxLarge",
+        "GeneralOwnershipTreeTrade.joint_witness_boxLarge",
+        "GeneralOwnershipTreeTrade.joint_boxLarge_NEGATIVE",
+        "GeneralOwnershipTreeTrade.treeFeasible_mix",
+        "GeneralOwnershipTreeTrade.sectorOutputValueBound",
+        "GeneralOwnershipTreeTrade.sectorCapLarge",
+        "GeneralOwnershipTreeTrade.sectorProfit_add_investment_le",
+        "GeneralOwnershipTreeTrade.sectorProfit_le_bound_sub_root",
+        "GeneralOwnershipTreeTrade.sectorProfit_le_bound_sub_mid",
+        "GeneralOwnershipTreeTrade.sector_uncapped_of_capSlack",
+        "GeneralOwnershipTreeTrade.sector_capLarge_best_response",
+        "GeneralOwnershipTreeTrade.sectorCapLargeWitnessTech",
+        "GeneralOwnershipTreeTrade.sectorCapLargeWitness_capLarge",
+        "GeneralOwnershipTreeTrade.sector_capLarge_witness",
+        "GeneralOwnershipTreeTrade.sector_capLarge_NEGATIVE",
+        "GeneralOwnershipTreeTrade.joint_sector_uncapped_of_capSlack",
+        "GeneralOwnershipTreeTrade.joint_boxLarge_capSlack_uncapped",
+        "GeneralOwnershipTreeTrade.joint_witness_capSlack",
+        "GeneralOwnershipTreeTrade.CommodityLeaf",
+        "GeneralOwnershipTreeTrade.planLeafGoods",
+        "GeneralOwnershipTreeTrade.planLeafGoods_leaf",
+        "GeneralOwnershipTreeTrade.utilityLeafGoods",
+        "GeneralOwnershipTreeTrade.endowmentLeafGoods",
+        "GeneralOwnershipTreeTrade.leafValue",
+        "GeneralOwnershipTreeTrade.valueLeafGoods",
+        "GeneralOwnershipTreeTrade.wealthLeafGoods",
+        "GeneralOwnershipTreeTrade.planLeafGoods_affine",
+        "GeneralOwnershipTreeTrade.utilityLeafGoods_continuous",
+        "GeneralOwnershipTreeTrade.utilityLeafGoods_concave",
+        "GeneralOwnershipTreeTrade.utilityLeafGoods_semistrict",
+        "GeneralOwnershipTreeTrade.utilityLeafGoods_nonsatiation",
+        "GeneralOwnershipTreeTrade.toArrowLeafGoods",
+        "GeneralOwnershipTreeTrade.val_extendedLeafGoods",
+        "GeneralOwnershipTreeTrade.valueLeafGoods_endowment",
+        "GeneralOwnershipTreeTrade.leafValue_pos_of_pos",
+        "GeneralOwnershipTreeTrade.leafValue_add_div",
+        "GeneralOwnershipTreeTrade.val_bump_leafGoods",
+        "GeneralOwnershipTreeTrade.utilityLeafGoods_bump_strict",
+        "GeneralOwnershipTreeTrade.LeafMarketEquilibrium",
+        "GeneralOwnershipTreeTrade.leaf_market_equilibrium_exists",
+        "GeneralOwnershipTreeTrade.leaf_market_sector_same_prices",
+        "GeneralOwnershipTreeTrade.leafWitnessEconomy",
+        "GeneralOwnershipTreeTrade.leafWitness_endowLeaf_pos",
+        "GeneralOwnershipTreeTrade.leafWitness_endowLeaf",
+        "GeneralOwnershipTreeTrade.leafWitness_divLeaf",
+        "GeneralOwnershipTreeTrade.leaf_witness",
+        "GeneralOwnershipTreeTrade.leaf_sector_witness",
+        "GeneralOwnershipTreeTrade.leaf_endowment_pos_NEGATIVE",
+        "GeneralOwnershipTreeTrade.rootPricesLeaf",
+        "GeneralOwnershipTreeTrade.midPricesLeaf",
+        "GeneralOwnershipTreeTrade.leafPrices",
+        "GeneralOwnershipTreeTrade.sectorBestResponseSetLeaf",
+        "GeneralOwnershipTreeTrade.mem_sectorBestResponseSetLeaf",
+        "GeneralOwnershipTreeTrade.sectorProfit_continuous_triple",
+        "GeneralOwnershipTreeTrade.sectorBestResponseSetLeaf_nonempty",
+        "GeneralOwnershipTreeTrade.sectorBestResponseSetLeaf_convex",
+        "GeneralOwnershipTreeTrade.sectorBestResponseSetLeaf_closedGraph",
+        "GeneralOwnershipTreeTrade.sectorBestResponseSetLeaf_compact",
+        "GeneralOwnershipTreeTrade.planLeafWithDividends",
+        "GeneralOwnershipTreeTrade.planLeafWithDividends_eq_planLeafGoods",
+        "GeneralOwnershipTreeTrade.planLeafWithDividends_affine",
+        "GeneralOwnershipTreeTrade.utilityLeafWithDividends_concave",
+        "GeneralOwnershipTreeTrade.budgetLeafBox",
+        "GeneralOwnershipTreeTrade.budgetLeafBox_convex",
+        "GeneralOwnershipTreeTrade.budgetLeafBox_compact",
+        "GeneralOwnershipTreeTrade.budgetLeafBox_nonempty",
+        "GeneralOwnershipTreeTrade.demandLeafWithDividends",
+        "GeneralOwnershipTreeTrade.mem_demandLeafWithDividends",
+        "GeneralOwnershipTreeTrade.demandLeafObjective_continuous",
+        "GeneralOwnershipTreeTrade.budgetLeafBox_closedGraph",
+        "GeneralOwnershipTreeTrade.budgetLeafBox_lhc",
+        "GeneralOwnershipTreeTrade.demandLeafWithDividends_closedGraph",
+        "GeneralOwnershipTreeTrade.demandLeafWithDividends_nonempty",
+        "GeneralOwnershipTreeTrade.demandLeafWithDividends_convex",
+        "GeneralOwnershipTreeTrade.demandLeafWithDividends_compact",
+        "GeneralOwnershipTreeTrade.sum_strip_bump",
+        "GeneralOwnershipTreeTrade.jointLeafDecidableEq",
+        "GeneralOwnershipTreeTrade.val_bump_gen",
+        "GeneralOwnershipTreeTrade.planLeafWithDividends_bump_utility_strict",
+        "GeneralOwnershipTreeTrade.JointLeafEconomy",
+        "GeneralOwnershipTreeTrade.jointLeafEndowmentOf",
+        "GeneralOwnershipTreeTrade.jointLeafEndowment",
+        "GeneralOwnershipTreeTrade.jointLeafWealth",
+        "GeneralOwnershipTreeTrade.jointLeafExcess",
+        "GeneralOwnershipTreeTrade.jointLeafEndowment_pos",
+        "GeneralOwnershipTreeTrade.jointLeafWealth_pos",
+        "GeneralOwnershipTreeTrade.jointLeafExcess_root",
+        "GeneralOwnershipTreeTrade.jointLeafExcess_mid",
+        "GeneralOwnershipTreeTrade.jointLeafExcess_leaf",
+        "GeneralOwnershipTreeTrade.jointLeafExcess_strip0",
+        "GeneralOwnershipTreeTrade.jointLeafExcess_strip1",
+        "GeneralOwnershipTreeTrade.jointLeafExcess_walras",
+        "GeneralOwnershipTreeTrade.jointLeafDomain",
+        "GeneralOwnershipTreeTrade.jointLeafDomain_compact_convex_nonempty",
+        "GeneralOwnershipTreeTrade.jointLeafDemandParam",
+        "GeneralOwnershipTreeTrade.jointLeafCorrespondence",
+        "GeneralOwnershipTreeTrade.jointLeafCorrespondence_values",
+        "GeneralOwnershipTreeTrade.jointLeafEndowment_continuous",
+        "GeneralOwnershipTreeTrade.jointLeafWealth_continuous",
+        "GeneralOwnershipTreeTrade.jointLeafExcess_continuous",
+        "GeneralOwnershipTreeTrade.jointLeafCorrespondence_closedGraph",
+        "GeneralOwnershipTreeTrade.jointLeafCorrespondence_fixed_point",
+        "GeneralOwnershipTreeTrade.jointLeaf_excess_demand_equilibrium_exists",
+        "GeneralOwnershipTreeTrade.jointLeafBoxLarge",
+        "GeneralOwnershipTreeTrade.jointLeafReallocate",
+        "GeneralOwnershipTreeTrade.strip0_price_le_dividend_value",
+        "GeneralOwnershipTreeTrade.strip1_price_le_dividend_value",
+        "GeneralOwnershipTreeTrade.jointLeaf_upgrade_of_boxLarge",
+        "GeneralOwnershipTreeTrade.jointLeaf_boxLarge_equilibrium_exists",
+        "GeneralOwnershipTreeTrade.jointLeaf_boxLarge_capLarge_uncapped",
+        "GeneralOwnershipTreeTrade.jointLeaf_suppliedLeaf_comparison",
+        "GeneralOwnershipTreeTrade.jointLeafWitnessEconomy",
+        "GeneralOwnershipTreeTrade.jointLeafWitness_boxLarge",
+        "GeneralOwnershipTreeTrade.jointLeaf_witness",
+        "GeneralOwnershipTreeTrade.jointLeaf_boxLarge_NEGATIVE"
+      ],
+      "compiled": "CI draft-check run 52851450448; module built, 0 errors, 0 formal warnings, standard axioms only"
     }
   },
   "controls": {

@@ -1,0 +1,8 @@
+'GeneralOpenWorldSovereignty.coupleExternalTrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOpenWorldSovereignty.general_open_world_equilibrium_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOpenWorldSovereignty.open_world_cutoff_survival_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOpenWorldSovereignty.external_fixed_delivery_squeeze_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOpenWorldSovereignty.chokepoint_essential_good_starvation_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOpenWorldSovereignty.worldTradeStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOpenWorldSovereignty.worldTradeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOpenWorldSovereignty.witness_general_open_world' depends on axioms: [propext, Classical.choice, Quot.sound]
