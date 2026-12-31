@@ -16402,7 +16402,8 @@ theorem strip0_partial_replication_le_price
                   else 0) := by
         rw [← Finset.sum_product', Finset.univ_product_univ]
       rw [hsplit, hprod, hpartial_def, Finset.mul_sum,
-        Finset.sum_neg_distrib]
+        Finset.sum_neg_distrib, ← Finset.sum_neg_distrib]
+      exact Finset.sum_congr rfl fun dg _ => by ring
     have hclaim0 : claimPortfolioValue
           (fun k => p (Sum.inr (Sum.inr
             (Sum.inr (Sum.inl k)))))
@@ -16698,10 +16699,9 @@ theorem strip1_partial_replication_le_price [DecidableEq L]
         Finset.sum_congr rfl (fun e _ =>
           Finset.sum_congr rfl (fun g _ => hterm d e g)))]
       rw [Finset.sum_eq_single d0]
-      · simp only [ite_eq_left rfl]
+      · simp only [if_true]
       · intro d _ hd
         simp [hd]
-      · simp
       have hprod : (∑ e, ∑ g, if (e, g) ∈ A
             then -(ε * ((leafPrices p) d0 e g
               * dl k0 d0 e g)) else 0)
@@ -16716,7 +16716,8 @@ theorem strip1_partial_replication_le_price [DecidableEq L]
         rw [← h1, ← Finset.sum_product',
           Finset.univ_product_univ]
       rw [hprod, hpartial_def, Finset.mul_sum,
-        Finset.sum_neg_distrib]
+        Finset.sum_neg_distrib, ← Finset.sum_neg_distrib]
+      exact Finset.sum_congr rfl fun eg _ => by ring
     have hclaim1 : (∑ d, claimPortfolioValue
           (fun k => p (Sum.inr (Sum.inr
             (Sum.inr (Sum.inr (d, k))))))
@@ -17013,8 +17014,7 @@ theorem leaf_plan_value_below_node
       = ∑ k, ∑ e, ∑ g, x (Sum.inr (Sum.inr
           (Sum.inr (Sum.inr (d, k)))))
         * ((leafPrices p) d e g * dl k d e g) := by
-    rw [← Finset.sum_product', Finset.sum_comm,
-      Finset.sum_product']
+    rw [Finset.sum_comm_cycle]
   rw [hswap]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [Finset.mul_sum]
@@ -17165,8 +17165,7 @@ theorem jointLeafWealth_eq_goods_add_theta_net_strip
           Finset.mul_sum Finset.univ
             (fun k => J.E.theta i k * (z k).2.2.2.1 d g)
             (p (Sum.inr (Sum.inl (d, g)))))),
-      ← Finset.sum_product', Finset.sum_comm,
-      Finset.sum_product']
+      Finset.sum_comm_cycle]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun d _ => ?_
@@ -18503,7 +18502,7 @@ theorem jointLeaf_sharp_dichotomy_node_budget_profit
                 (Ne.symm hne)
             exact hcorner dg.1 dg.2 hpos hx0
           rw [hout0, mul_zero]
-        rw [h1, ← Finset.univ_product_univ, Finset.sum_product']
+        rw [h1, ← Finset.univ_product_univ, Finset.sum_product]
       have hle := hpartial0 k i
       rw [hpartial_eq] at hle
       exact heq (le_antisymm (hstrip0_le k) hle)
@@ -18581,7 +18580,7 @@ theorem jointLeaf_sharp_dichotomy_node_budget_profit
                 (Ne.symm hne)
             exact hcorner eg.1 eg.2 hpos hx0
           rw [hout0, mul_zero]
-        rw [h1, ← Finset.univ_product_univ, Finset.sum_product']
+        rw [h1, ← Finset.univ_product_univ, Finset.sum_product]
       have hle := hpartial1 d k i
       rw [hpartial_eq] at hle
       exact heq (le_antisymm (hstrip1_le d k) hle)
