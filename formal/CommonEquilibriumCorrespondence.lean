@@ -256,4 +256,29 @@ theorem common_witness_forces_unit_claim_price
 
 end LegacyEquilibriumBoundary
 
+
+/-- The two legacy clearing identities alone force equality of their
+cleared coordinates when they are imposed on the same allocation plan.
+The physical system clears capital against allocations; the claims system
+clears claim value against those same allocations. No optimality, pricing,
+or institutional assumptions are needed for this accounting implication. -/
+theorem common_witness_clearing_coordinates_equal
+    {S : Type*} [Fintype S] [DecidableEq S]
+    {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+    {E : CoreGrowth.Grow I κ J}
+    {e : S → InstitutionalAccessControl.Disturbance}
+    {x0 : InstitutionalAccessControl.InstitutionalState}
+    {f : InstitutionalAccessControl.LevyRule S}
+    {P : List S → S → ℝ} {u c : ℝ}
+    {W : CoreClaimsForever.VInf S I κ J}
+    {z : CompleteLoopVoteTree.Plan (CompleteLoopVoteTree.IHist S)}
+    {v : CompleteLoopVoteTree.IHist S → ℝ}
+    {a : I → CompleteLoopVoteTree.IHist S → ℝ}
+    (hPhysical : CompleteLoopVoteTreeJoin.Complete e x0 f P E.det u c z a)
+    (hClaims : CoreClaimsForever.AllocF W c z v a) :
+    ∀ n, v n = z n 0 := by
+  intro n
+  rw [hClaims.clear n, ← hPhysical.votes.clear n]
+
+
 end CommonEquilibriumCorrespondence
