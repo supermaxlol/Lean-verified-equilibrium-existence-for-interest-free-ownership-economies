@@ -16701,7 +16701,7 @@ theorem strip1_partial_replication_le_price [DecidableEq L]
       rw [Finset.sum_eq_single d0
         (fun d _ hd => by simp [hd])
         (fun h => absurd (Finset.mem_univ d0) h)]
-      simp only [eq_self_iff_true, ite_true]
+      simp only [ite_true]
       have hprod : (∑ e, ∑ g, if (e, g) ∈ A
             then -(ε * ((leafPrices p) d0 e g
               * dl k0 d0 e g)) else 0)
