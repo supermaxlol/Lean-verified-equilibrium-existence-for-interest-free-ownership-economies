@@ -21413,7 +21413,7 @@ theorem seqEquilibrium_node_reoptimisation
       unfold seqMidBudget seqMidSpend seqMidResources
         at h ⊢
       unfold seqPlanAtNode
-      simp only [Function.update, hd, if_false]
+      simp only [Function.update, hd]
       exact h
 
 /-- Bridge from Arrow prices to sequential prices, used
