@@ -30498,9 +30498,7 @@ def sectorScheduleLeafPrices (P : SeqPrices D L G K)
 /-- Node schedule at sequential prices: output weight
 `1`, prices `P.piMid d`, child weights `1`, leaf children
 over `L`. Depth `1`. -/
-def sectorScheduleMidPrices {D L G K : Type} [Fintype K] [Fintype D] [Fintype L]
-    [Fintype G] [Nonempty D] [Nonempty L] [Nonempty G]
-    [DecidableEq D] [DecidableEq G] [DecidableEq K]
+def sectorScheduleMidPrices
     (P : SeqPrices D L G K)
     (d : D) : SectorSchedule G 1 :=
   .node (C := L) (P.piMid d) (fun g => (P.piMid_pos d g).le)
@@ -30510,9 +30508,7 @@ def sectorScheduleMidPrices {D L G K : Type} [Fintype K] [Fintype D] [Fintype L]
 /-- Root schedule at sequential prices: output weight
 `0`, prices `P.piRoot`, child weights `P.rho`, node
 children over `D`. Depth `2`. No root output term. -/
-def sectorScheduleRootPrices {D L G K : Type} [Fintype K] [Fintype D] [Fintype L]
-    [Fintype G] [Nonempty D] [Nonempty L] [Nonempty G]
-    [DecidableEq D] [DecidableEq G] [DecidableEq K]
+def sectorScheduleRootPrices
     (P : SeqPrices D L G K) :
     SectorSchedule G 2 :=
   .node (C := D) P.piRoot (fun g => (P.piRoot_pos g).le)
@@ -30528,9 +30524,7 @@ theorem sectorScheduleValue_leafPrices
 
 /-- Node specialisation on the orthant, by
 `sectorValueMid_eq_bellman`. -/
-theorem sectorScheduleValue_midPrices {D L G K : Type} [Fintype K] [Fintype D] [Fintype L]
-    [Fintype G] [Nonempty D] [Nonempty L] [Nonempty G]
-    [DecidableEq D] [DecidableEq G] [DecidableEq K]
+theorem sectorScheduleValue_midPrices
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
     (k : K) (d : D) {s : G -> ℝ}
     (hs : s ∈ sectorStockOrthant G) :
@@ -30551,9 +30545,7 @@ theorem sectorScheduleValue_midPrices {D L G K : Type} [Fintype K] [Fintype D] [
 
 /-- Root specialisation on the orthant, by
 `sectorValueRootAt_eq_leg`. -/
-theorem sectorScheduleValue_rootPrices {D L G K : Type} [Fintype K] [Fintype D] [Fintype L]
-    [Fintype G] [Nonempty D] [Nonempty L] [Nonempty G]
-    [DecidableEq D] [DecidableEq G] [DecidableEq K]
+theorem sectorScheduleValue_rootPrices
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
     (k : K) {s0 : G -> ℝ}
     (hs0 : s0 ∈ sectorStockOrthant G) :
@@ -30591,9 +30583,7 @@ theorem sectorScheduleValue_rootPrices {D L G K : Type} [Fintype K] [Fintype D] 
   rw [hsum]
   simp
 
-theorem sectorScheduleValue_rootPrices_stockRoot {D L G K : Type} [Fintype K] [Fintype D] [Fintype L]
-    [Fintype G] [Nonempty D] [Nonempty L] [Nonempty G]
-    [DecidableEq D] [DecidableEq G] [DecidableEq K]
+theorem sectorScheduleValue_rootPrices_stockRoot
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
     (k : K) :
     sectorScheduleValue S k 2
@@ -30606,9 +30596,7 @@ theorem sectorScheduleValue_rootPrices_stockRoot {D L G K : Type} [Fintype K] [F
 /-- Depth two bundle and specialisation together. This
 is a regularity and identification statement at given
 prices, not an equilibrium statement. -/
-theorem sectorSchedule_depth2_bundle_specialises {D L G K : Type} [Fintype K] [Fintype D] [Fintype L]
-    [Fintype G] [Nonempty D] [Nonempty L] [Nonempty G]
-    [DecidableEq D] [DecidableEq G] [DecidableEq K]
+theorem sectorSchedule_depth2_bundle_specialises
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
     (k : K) :
     sectorValueBundle
@@ -30966,6 +30954,328 @@ in kind or sold once, each shared investment is paid once
 in its node leg, and child values enter at supplied
 present value weights that are not cash carry. -/
 
+
+/-! ### Specialisation universes, scope and equilibrium join (R20)
+
+Status: PROVED as stated, PARTIAL as dynamic programming
+and as a firm equilibrium. Statement first. The R19 depth
+two specialisation declarations
+`sectorScheduleMidPrices`, `sectorScheduleRootPrices`,
+`sectorScheduleValue_midPrices`,
+`sectorScheduleValue_rootPrices`,
+`sectorScheduleValue_rootPrices_stockRoot` and
+`sectorSchedule_depth2_bundle_specialises` no longer
+shadow the section variables with index, goods and sector
+types in `Type 0`: they are stated at the section types
+`K D L G` in arbitrary universes, with the same finite,
+nonempty and decidable equality instances as the rest of
+the module. Scope is widened from the disconnected R19
+identification to an equilibrium join: at the prices,
+sector tuples and plans returned by the R18 headline,
+composed by name with every conjunction retained, the
+depth two schedule value at the primitive root stock
+equals equilibrium sector profit, and the depth one
+schedule value at every equilibrium intermediate stock
+equals equilibrium node continuation value. The join is
+identification at equilibrium prices, not new price
+formation: strip prices still do not enter the schedule,
+the firm implication inherited from R16 may still be
+vacuous, and deeper than depth two recursion remains
+disconnected from equilibrium. No quantity is paid
+twice: schedule values credit no one, output and
+investment are each charged once in the retained
+equilibrium conjunctions, and the profit and node value
+equalities identify valuations already counted there.
+Terminal stock value, issuance, default and leaf spot
+cash remain NOWHERE. -/
+
+/-- Depth two schedule join at given sequential prices:
+orthant bundle and local Lipschitz continuity of the root
+schedule value, exact root, node and leaf specialisation
+on the orthant, and root schedule value at the primitive
+stock. Universe general in the section types. -/
+def sectorScheduleDepth2Join (S : SectorTech K D L G)
+    (P : SeqPrices D L G K) (k : K) : Prop :=
+  sectorValueBundle
+      (sectorScheduleValue S k 2 (sectorScheduleRootPrices P))
+    ∧ LocallyLipschitzOn (interior (sectorStockOrthant G))
+        (sectorScheduleValue S k 2
+          (sectorScheduleRootPrices P))
+    ∧ (∀ s ∈ sectorStockOrthant G,
+        sectorScheduleValue S k 2
+            (sectorScheduleRootPrices P) s
+          = sectorValueRootAt S P k s)
+    ∧ (∀ d, ∀ s ∈ sectorStockOrthant G,
+        sectorScheduleValue S k 1
+            (sectorScheduleMidPrices P d) s
+          = sectorValueMid S P k d s)
+    ∧ (∀ d e s,
+        sectorScheduleValue S k 0
+            (sectorScheduleLeafPrices P d e) s
+          = sectorValueLeaf S P k d e s)
+    ∧ sectorScheduleValue S k 2
+          (sectorScheduleRootPrices P) (S.stockRoot k)
+        = sectorValueRoot S P k
+
+/-- The depth two join holds at every technology, prices
+and sector, in arbitrary universes, composing the R19
+specialisation and bundle by name. -/
+theorem sectorScheduleDepth2Join_all
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) : sectorScheduleDepth2Join S P k := by
+  obtain ⟨hbundle, hroot, hmid, hstock, hleaf⟩ :=
+    sectorSchedule_depth2_bundle_specialises S P k
+  exact ⟨hbundle,
+    sectorScheduleValue_locallyLipschitzOn_interior S k _,
+    hroot, hmid, hleaf, hstock⟩
+
+/-- Universe scope check at `Type 1`: the depth two
+specialisation is not confined to `Type 0` index, goods
+or sector types. -/
+theorem sectorSchedule_depth2_universe_scope
+    {D L G K : Type 1} [Fintype K] [Fintype D] [Fintype L]
+    [Fintype G] [Nonempty D] [Nonempty L] [Nonempty G]
+    [DecidableEq D] [DecidableEq G] [DecidableEq K]
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) : sectorScheduleDepth2Join S P k :=
+  sectorScheduleDepth2Join_all S P k
+
+/-- Equilibrium identification of schedule values: if a
+sector tuple is feasible, its profit equals the root
+value function and its node continuation value equals
+the node value function at every node, then profit is
+the depth two schedule value at the primitive stock and
+node continuation value is the depth one schedule value
+at the tuple intermediate stock. Maximality is the
+load bearing hypothesis, as the NEGATIVE below shows. -/
+theorem sectorSchedule_equilibrium_identification
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (tuple : TreeTuple D L G)
+    (hmem : tuple ∈ treeTupleSet S k)
+    (hprofit : seqSectorProfit P tuple
+      = sectorValueRoot S P k)
+    (hnode : ∀ d, sectorNodeValue P d
+        (sectorContOf tuple d)
+      = sectorValueMid S P k d (tuple.1 d)) :
+    seqSectorProfit P tuple
+        = sectorScheduleValue S k 2
+            (sectorScheduleRootPrices P) (S.stockRoot k)
+      ∧ ∀ d, sectorNodeValue P d (sectorContOf tuple d)
+          = sectorScheduleValue S k 1
+              (sectorScheduleMidPrices P d) (tuple.1 d) := by
+  have hstock : ∀ d g, 0 ≤ tuple.1 d g :=
+    (sectorRootFeasible_of_mem S k hmem).1
+  refine ⟨by rw [hprofit,
+      sectorScheduleValue_rootPrices_stockRoot S P k],
+    fun d => ?_⟩
+  rw [hnode d,
+    sectorScheduleValue_midPrices S P k d (hstock d)]
+
+/-- R20 headline, PROVED as stated under
+`jointLeafBoxLarge`, PARTIAL as dynamic programming and
+as a firm equilibrium. The R18 headline conjunctions are
+retained verbatim, composing
+`jointLeaf_value_regularity_conditional_exists` by name,
+and at every sector the depth two schedule join holds at
+the returned equilibrium prices, equilibrium profit is
+the depth two schedule value at the primitive stock, and
+equilibrium node continuation value is the depth one
+schedule value at the equilibrium intermediate stock. -/
+theorem jointLeaf_schedule_equilibrium_join_exists
+    [DecidableEq L]
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J) :
+    ∃ (P : SeqPrices D L G K)
+      (z : K -> TreeTuple D L G)
+      (plans : I -> SeqPlan D L G K),
+      seqEquilibrium J P z plans
+      ∧ sectorCashBudgets J P z plans
+      ∧ (∀ k d, sectorNodeOptimal J.S P k d ((z k).1 d)
+            (sectorContOf (z k) d))
+      ∧ (∀ k, (∀ g, (z k).2.2.1 g
+              = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+                  (fun _ => (z k).1) k g)
+            ∧ ∀ d g, (z k).2.2.2.1 d g
+                = reqMid J.S.Δ (fun _ => (z k).1)
+                    (fun _ => (z k).2.1) k d g)
+      ∧ ((∀ k, P.q0 k
+              = seqDivValueRoot P (sectorOutMid z) k)
+            ∧ (∀ d k, P.r1 d k
+                = seqDivValueMid P (sectorOutLeaf z) d k)
+            ∧ (∑ d, P.rho d) ≤ 1
+            -> ∃ firmPlans : I -> SeqPlan D L G K,
+                firmEquilibrium J P z
+                    (firmFullPayoutPolicy P z) firmPlans
+                  ∧ ∀ i, firmConsumption (firmPlans i)
+                      = planLeafWithDividends
+                          (sectorOutMid z) (sectorOutLeaf z)
+                          (seqBundle (plans i)))
+      ∧ (∀ k, seqSectorProfit P (z k)
+            = sectorRootValue J.S P k (z k).1 (z k).2.2.1
+          ∧ (∀ d, sectorNodeValue P d
+                (sectorContOf (z k) d)
+              = sectorValueMid J.S P k d ((z k).1 d))
+          ∧ (∀ (s : D -> G -> ℝ) (invRoot : G -> ℝ),
+              sectorRootFeasible J.S k s invRoot ->
+              sectorRootValue J.S P k s invRoot
+                ≤ sectorRootValue J.S P k (z k).1
+                    (z k).2.2.1)
+          ∧ seqSectorProfit P (z k)
+              = sectorValueRoot J.S P k
+          ∧ firmEquityValueAt P k
+              (firmFullPayoutPolicy P z)
+              = sectorValueRoot J.S P k)
+      ∧ (∀ k, sectorValueRegularity J.S P k)
+      ∧ ∀ k, sectorScheduleDepth2Join J.S P k
+          ∧ seqSectorProfit P (z k)
+              = sectorScheduleValue J.S k 2
+                  (sectorScheduleRootPrices P)
+                  (J.S.stockRoot k)
+          ∧ ∀ d, sectorNodeValue P d
+                (sectorContOf (z k) d)
+              = sectorScheduleValue J.S k 1
+                  (sectorScheduleMidPrices P d) ((z k).1 d) := by
+  obtain ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
+    hrec, hreg⟩ :=
+    jointLeaf_value_regularity_conditional_exists J hM
+  refine ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
+    hrec, hreg, fun k => ?_⟩
+  obtain ⟨hmem, _hmax, _hprofit⟩ := heq.1 k
+  obtain ⟨hid_profit, hid_node⟩ :=
+    sectorSchedule_equilibrium_identification J.S P k
+      (z k) hmem (hrec k).2.2.2.1 (hrec k).2.1
+  exact ⟨sectorScheduleDepth2Join_all J.S P k,
+    hid_profit, hid_node⟩
+
+
+/-- R20 witness, applying the headline by name to
+`jointLeafWitnessEconomy` and retaining every
+conjunction, including the schedule join at the returned
+prices, with box bound `10` and initial holdings one
+half. -/
+theorem jointLeaf_schedule_equilibrium_join_witness :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium jointLeafWitnessEconomy P z plans
+      ∧ sectorCashBudgets jointLeafWitnessEconomy P z plans
+      ∧ (∀ k d, sectorNodeOptimal jointLeafWitnessEconomy.S P k d ((z k).1 d)
+            (sectorContOf (z k) d))
+      ∧ (∀ k, (∀ g, (z k).2.2.1 g
+              = reqRoot jointLeafWitnessEconomy.S.Δ (fun _ => jointLeafWitnessEconomy.S.stockRoot k)
+                  (fun _ => (z k).1) k g)
+            ∧ ∀ d g, (z k).2.2.2.1 d g
+                = reqMid jointLeafWitnessEconomy.S.Δ (fun _ => (z k).1)
+                    (fun _ => (z k).2.1) k d g)
+      ∧ ((∀ k, P.q0 k
+              = seqDivValueRoot P (sectorOutMid z) k)
+            ∧ (∀ d k, P.r1 d k
+                = seqDivValueMid P (sectorOutLeaf z) d k)
+            ∧ (∑ d, P.rho d) ≤ 1
+            -> ∃ firmPlans : Fin 2 -> SeqPlan Bool Bool Unit Unit,
+                firmEquilibrium jointLeafWitnessEconomy P z
+                    (firmFullPayoutPolicy P z) firmPlans
+                  ∧ ∀ i, firmConsumption (firmPlans i)
+                      = planLeafWithDividends
+                          (sectorOutMid z) (sectorOutLeaf z)
+                          (seqBundle (plans i)))
+      ∧ (∀ k, seqSectorProfit P (z k)
+            = sectorRootValue jointLeafWitnessEconomy.S P k (z k).1 (z k).2.2.1
+          ∧ (∀ d, sectorNodeValue P d
+                (sectorContOf (z k) d)
+              = sectorValueMid jointLeafWitnessEconomy.S P k d ((z k).1 d))
+          ∧ (∀ (s : Bool -> Unit -> ℝ) (invRoot : Unit -> ℝ),
+              sectorRootFeasible jointLeafWitnessEconomy.S k s invRoot ->
+              sectorRootValue jointLeafWitnessEconomy.S P k s invRoot
+                ≤ sectorRootValue jointLeafWitnessEconomy.S P k (z k).1
+                    (z k).2.2.1)
+          ∧ seqSectorProfit P (z k)
+              = sectorValueRoot jointLeafWitnessEconomy.S P k
+          ∧ firmEquityValueAt P k
+              (firmFullPayoutPolicy P z)
+              = sectorValueRoot jointLeafWitnessEconomy.S P k)
+      ∧ (∀ k, sectorValueRegularity jointLeafWitnessEconomy.S P k)
+      ∧ ∀ k, sectorScheduleDepth2Join jointLeafWitnessEconomy.S P k
+          ∧ seqSectorProfit P (z k)
+              = sectorScheduleValue jointLeafWitnessEconomy.S k 2
+                  (sectorScheduleRootPrices P)
+                  (jointLeafWitnessEconomy.S.stockRoot k)
+          ∧ ∀ d, sectorNodeValue P d
+                (sectorContOf (z k) d)
+              = sectorScheduleValue jointLeafWitnessEconomy.S k 1
+                  (sectorScheduleMidPrices P d) ((z k).1 d)
+      ∧ jointLeafWitnessEconomy.M = 10
+      ∧ ∀ i k, leafWitnessEconomy.theta i k = 1 / 2 := by
+  obtain ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
+    hrec, hreg, hjoin⟩ :=
+    jointLeaf_schedule_equilibrium_join_exists
+      jointLeafWitnessEconomy jointLeafWitness_boxLarge
+  exact ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
+    hrec, hreg, hjoin, rfl, fun i k => rfl⟩
+
+/-- NEGATIVE, dropping maximality: the myopic feasible
+tuple of `sector_value_myopic_NEGATIVE` has node
+continuation value `3` at witness prices, while the
+depth one schedule value at its intermediate stock is
+`4`, so equilibrium identification fails without node
+optimality. Feasibility and the schedule join alone do
+not identify profit or node value. -/
+theorem sector_schedule_join_maximality_NEGATIVE :
+    ∃ w : TreeTuple Bool Bool Unit,
+      w ∈ treeTupleSet sectorWitnessTech ()
+      ∧ (∀ d, sectorNodeValue sectorValueWitnessPrices d
+            (sectorContOf w d) = 3)
+      ∧ (∀ d, sectorScheduleValue sectorWitnessTech () 1
+            (sectorScheduleMidPrices
+              sectorValueWitnessPrices d) (w.1 d) = 4)
+      ∧ ¬ ∀ d, sectorNodeValue sectorValueWitnessPrices d
+            (sectorContOf w d)
+          = sectorScheduleValue sectorWitnessTech () 1
+              (sectorScheduleMidPrices
+                sectorValueWitnessPrices d) (w.1 d) := by
+  obtain ⟨w, hmem, _hstock, _hmyopic, _hprofit, hnodeval,
+    hmidval, _hrootval, _hgap, _hne, _hnotopt⟩ :=
+    sector_value_myopic_NEGATIVE
+  refine ⟨w, hmem, hnodeval, fun d => ?_, fun h => ?_⟩
+  · rw [sectorScheduleValue_midPrices sectorWitnessTech
+        sectorValueWitnessPrices () d
+        (fun g => by
+          have h := (sectorRootFeasible_of_mem
+            sectorWitnessTech () hmem).1 d g
+          exact h)]
+    exact hmidval d
+  · have h3 := hnodeval false
+    have h4 : sectorScheduleValue sectorWitnessTech () 1
+          (sectorScheduleMidPrices
+            sectorValueWitnessPrices false) (w.1 false)
+        = 4 := by
+      rw [sectorScheduleValue_midPrices sectorWitnessTech
+          sectorValueWitnessPrices () false
+          (fun g => (sectorRootFeasible_of_mem
+            sectorWitnessTech () hmem).1 false g)]
+      exact hmidval false
+    rw [h false, h4] at h3
+    norm_num at h3
+
+/-! R20 closing limits. Proved in this round: the depth
+two specialisation at arbitrary universe section types,
+with a `Type 1` scope check; the depth two join bundle
+with local Lipschitz continuity at given prices;
+equilibrium identification of profit and node value
+with schedule values under feasibility, profit maximality
+and node value equality; and the equilibrium headline
+composing the R18 headline by name with every conjunction
+retained plus the join at returned prices. PARTIAL and
+OPEN: the join is identification at equilibrium prices,
+not price formation, strip prices do not enter the
+schedule, recursion deeper than depth two is still
+disconnected from equilibrium, the inherited firm
+implication may be vacuous, household recursion, depth
+varying technology, infinite horizon limits, Euler
+equality, differentiability, deriving cap or box
+largeness at equilibrium prices, issuance, default, leaf
+spot markets and terminal value remain open. Schedule
+values credit no one and no quantity is paid twice. -/
 
 end GeneralOwnershipTreeTrade
 
@@ -31589,3 +31899,10 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.sector_schedule_strict_mono_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.sector_schedule_no_conservation_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.sector_schedule_global_concavity_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.sectorScheduleDepth2Join
+#print axioms GeneralOwnershipTreeTrade.sectorScheduleDepth2Join_all
+#print axioms GeneralOwnershipTreeTrade.sectorSchedule_depth2_universe_scope
+#print axioms GeneralOwnershipTreeTrade.sectorSchedule_equilibrium_identification
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_schedule_equilibrium_join_exists
+#print axioms GeneralOwnershipTreeTrade.sector_schedule_join_maximality_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_schedule_equilibrium_join_witness
