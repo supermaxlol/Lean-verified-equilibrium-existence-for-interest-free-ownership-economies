@@ -21831,6 +21831,927 @@ in spot resources and used once in goods clearing, and
 net strip proceeds are paid once to initial owners
 through wealth. -/
 
+/-! ### Incomplete asset span sequential market (R14)
+
+Status: PROVED as stated, PARTIAL as an incomplete asset
+span sequential market. Full existence is OPEN and is not
+claimed. This round states the incomplete span market
+first and proves the strongest named remainder that the
+existing base supports, with an exact counterexample
+showing why the remainder cannot be strengthened by
+dropping its named hypothesis.
+
+Statement first. The traded assets are the root strip
+`a0`, bought at the root at `q0`, and the contingent
+strip purchases `a1 d`, bought at the root at
+`rho d * r1 d` and resold or marked to market at node
+`d` at `r1 d` against the final holding `c1 d`. There is
+no node bond: a household plan `IncPlan` has no bond
+holding field, so no household can issue or lend a claim
+paying one unit of node spot purchasing power at a chosen
+node. The only leg transferring root resources into node
+`d` spot resources is contingent strip resale proceeds
+`incNodeTransfer P plan d = ∑ k, P.r1 d k * plan.a1 d k`,
+and `inc_node_transfer_nonneg` proves this leg is
+nonnegative whenever purchases are nonnegative, because
+`a1` itself is constrained nonnegative. A negative node
+transfer, borrowing against node resources beyond selling
+the initial contingent holding, is therefore outside the
+span of the traded assets as constrained here. Prices are
+the `SeqPrices` of R13, reused by name: `rho d` remains
+the root price of contingent strip resale value and the
+sector present value weight, but with no bond field it is
+not the price of a traded bond, and no bond clearing
+conjunct appears in `incEquilibrium`.
+
+Quantifier order in the headline. Prices, sector tuples
+and household plans are existential, in that order, and
+no price, holding, transfer or allocation is supplied.
+The hypotheses are the primitives of `JointLeafEconomy`,
+`jointLeafBoxLarge`, and the named economy property
+`incZeroBondEconomy J`: every complete span sequential
+equilibrium of R13 at `J` has zero bond holdings for
+every household at every node. That property is a
+hypothesis on the economy, stated before any equilibrium
+is chosen; it is not derived from the primitives in
+general, and deriving it, or proving existence without
+it, is OPEN. The NEGATIVE below shows the hypothesis
+cannot simply be dropped at the corner allocation: there
+the constructed bond holdings are `1` and `-1` at the
+false node and the incomplete span node budget of
+household zero fails for every admissible contingent
+purchase profile.
+
+Audit caveats, worst first. First, unconditional
+incomplete span existence is OPEN: the headline is
+conditional on `incZeroBondEconomy`, and no proof is
+given that this property holds for a general economy
+with two or more households, nor that an incomplete span
+equilibrium exists when it fails. Second, the witness is
+a single household economy, where bond clearing forces
+the one bond holding to zero; it applies the headline by
+name and retains the full equilibrium predicate, but it
+is hollow as evidence for multi household incomplete
+span existence and is labelled as such. Third, the
+sector remains root timed and maximises present value
+profit at the `rho` weights; with no traded bond those
+weights are a valuation supplied in the price structure,
+not a market price discovered by bond trade, and there
+is still no sector cash budget at any node. Fourth,
+households choose contingent plans under one optimality
+quantifier with derived node reoptimisation, not a
+dynamic programming recursion, and there is no sequential
+price formation. Fifth, strip prices are at most dividend
+value, with equality only under the named interiority
+conditions of R10 and R12. Sixth, `jointLeafBoxLarge`,
+cap affordability inside `JointLeafEconomy` and sector
+cap slack at equilibrium prices are not derived.
+
+Overlap audit, exact names reused. The headline composes
+`jointLeaf_sequential_market_exists` by name and then
+`incEquilibrium_of_seqEquilibrium`, which is proved here
+from the R13 predicate `seqEquilibrium` by name.
+`incFeasible_solvent` composes `seqFeasible_solvent` by
+name through the zero bond embedding `incPlanToSeq`, and
+`inc_budgets_value_le` composes `seq_budgets_value_le` by
+name the same way. The converse gap theorem
+`seqEquilibrium_of_incEquilibrium_of_bond_optimal` shows
+bond deviation optimality is exactly the conjunct an
+incomplete span equilibrium lacks relative to R13. The
+NEGATIVE composes `sequential_bond_market_NEGATIVE` by
+name. The witness economy reuses `jointWitnessTech` by
+name. The incomplete span primitives `IncPlan`,
+`incRootBudget`, `incMidBudget`, `incFeasible` and
+`incEquilibrium` are new definitions with no bond field,
+not renames of the R13 definitions.
+
+Leak table, R14.
+* Root goods, root strip and contingent strip purchases
+  at the root: PAID by buyers to selling households
+  through the root spot budget at `piRoot`, `q0` and
+  `rho d * r1 d`; aggregate net purchases CANCELS under
+  exact clearing with initial holdings summing to one.
+* Node bond principal and repayment: NOWHERE, by
+  construction; there is no bond field, no issuer and no
+  lender, and the negative node transfer leg that a bond
+  would finance is exactly the missing span direction in
+  the NEGATIVE.
+* Contingent strip resale at node `d`: PAID by the final
+  holder to the root purchaser in the node spot budget
+  at `r1 d`; aggregate root purchases and final holdings
+  each clear to one, so the resale leg CANCELS in
+  aggregate, and the leg into any one household node
+  budget is nonnegative by `inc_node_transfer_nonneg`.
+* Intermediate and leaf output: PAID in kind once to
+  strip holders through the consumption plan; output
+  buyer as a cash counterparty of the sector is NOWHERE.
+* Investment: PAID once as the theta deduction from
+  initial owner endowments in spot resources and used
+  once in goods clearing; investment supplier as a cash
+  counterparty is NOWHERE.
+* Sector profit: net strip proceeds PAID to initial
+  owners in proportion to `theta` through wealth in the
+  R12 accounting composed through R13; sector retained
+  cash, sector node budgets and profit receiver as a
+  cash payment are NOWHERE.
+* Issuance proceeds of new strips, a traded bond price,
+  leaf spot price formation and sequential price
+  formation dynamics: NOWHERE, and none is claimed.
+
+Witness and NEGATIVE. `jointLeaf_incomplete_span_witness`
+applies the headline by name to the single household
+economy `incJointWitnessEconomy`, where
+`incZeroBondEconomy_of_subsingleton` derives the named
+hypothesis from bond clearing, and retains the full
+incomplete span equilibrium predicate with box bound
+`10`, initial holding one and aggregate root,
+intermediate and leaf endowments `2`, `2` and `1`. The
+NEGATIVE is the same model corner example of R11, R12
+and R13 read in the incomplete span primitives: dropping
+exactly the bond market, the false node budget of
+household zero fails for every nonnegative contingent
+purchase profile with aggregate purchase one. -/
+
+/-- An incomplete span household plan: root goods,
+intermediate goods at every node, leaf goods below every
+node, root strip holding, contingent strip purchases at
+the root and final contingent holdings after resale at
+each node. There is no bond holding field. -/
+structure IncPlan (D L G K : Type*) where
+  xRoot : G -> ℝ
+  xMid : D -> G -> ℝ
+  xLeaf : D -> L -> G -> ℝ
+  a0 : K -> ℝ
+  a1 : D -> K -> ℝ
+  c1 : D -> K -> ℝ
+
+/-- Embedding of an incomplete span plan into a complete
+span sequential plan with zero bond holdings, used only
+to compose R13 results by name. -/
+def incPlanToSeq (plan : IncPlan D L G K) :
+    SeqPlan D L G K where
+  xRoot := plan.xRoot
+  xMid := plan.xMid
+  xLeaf := plan.xLeaf
+  a0 := plan.a0
+  a1 := plan.a1
+  c1 := plan.c1
+  b := fun _ => 0
+
+/-- Dropping the bond holding of a complete span
+sequential plan. -/
+def incPlanOfSeq (plan : SeqPlan D L G K) :
+    IncPlan D L G K where
+  xRoot := plan.xRoot
+  xMid := plan.xMid
+  xLeaf := plan.xLeaf
+  a0 := plan.a0
+  a1 := plan.a1
+  c1 := plan.c1
+
+/-- Root spot spending of an incomplete span plan: root
+goods, root strip and contingent strip purchases. No
+bond purchase leg appears. -/
+def incRootSpend (P : SeqPrices D L G K)
+    (plan : IncPlan D L G K) : ℝ :=
+  (∑ g, P.piRoot g * plan.xRoot g)
+    + (∑ k, P.q0 k * plan.a0 k)
+    + ∑ d, P.rho d * ∑ k, P.r1 d k * plan.a1 d k
+
+/-- Node `d` spot spending of an incomplete span plan:
+intermediate goods, leaf goods below `d` traded forward
+at `d`, and the final contingent holding after resale. -/
+def incMidSpend (P : SeqPrices D L G K)
+    (plan : IncPlan D L G K) (d : D) : ℝ :=
+  (∑ g, P.piMid d g * plan.xMid d g)
+    + (∑ e, ∑ g, P.piLeaf d e g * plan.xLeaf d e g)
+    + ∑ k, P.r1 d k * plan.c1 d k
+
+/-- The only leg transferring root resources into node
+`d` spot resources in the incomplete span market:
+contingent strip resale proceeds at node `d`. -/
+def incNodeTransfer (P : SeqPrices D L G K)
+    (plan : IncPlan D L G K) (d : D) : ℝ :=
+  ∑ k, P.r1 d k * plan.a1 d k
+
+/-- Node `d` spot resources of an incomplete span plan:
+node endowment value plus contingent strip resale
+proceeds. No bond repayment leg appears. -/
+def incMidResources (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : IncPlan D L G K) (d : D) : ℝ :=
+  seqNodeEndowmentValue J P z i d
+    + incNodeTransfer P plan d
+
+/-- Root spot budget of an incomplete span plan, against
+the same root spot resources as R13. -/
+def incRootBudget (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : IncPlan D L G K) : Prop :=
+  incRootSpend P plan ≤ seqRootResources J P z i
+
+/-- Intermediate node spot budget of an incomplete span
+plan. -/
+def incMidBudget (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : IncPlan D L G K) (d : D) : Prop :=
+  incMidSpend P plan d ≤ incMidResources J P z i plan d
+
+/-- Incomplete span feasibility: nonnegative goods and
+strip holdings at every node, the root spot budget and
+every node spot budget. -/
+def incFeasible (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : IncPlan D L G K) : Prop :=
+  (∀ g, 0 ≤ plan.xRoot g)
+    ∧ (∀ d g, 0 ≤ plan.xMid d g)
+    ∧ (∀ d e g, 0 ≤ plan.xLeaf d e g)
+    ∧ (∀ k, 0 ≤ plan.a0 k)
+    ∧ (∀ d k, 0 ≤ plan.a1 d k)
+    ∧ (∀ d k, 0 ≤ plan.c1 d k)
+    ∧ incRootBudget J P z i plan
+    ∧ ∀ d, incMidBudget J P z i plan d
+
+/-- Derived solvency in the incomplete span market: node
+endowment value plus resale proceeds is nonnegative at
+every node, since node spending is nonnegative. -/
+def incSolvent (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : IncPlan D L G K) : Prop :=
+  ∀ d, 0 ≤ seqNodeEndowmentValue J P z i d
+    + incNodeTransfer P plan d
+
+/-- The enlarged commodity bundle of an incomplete span
+plan, through the zero bond embedding. -/
+def incBundle (plan : IncPlan D L G K) :
+    CommodityLeaf G D L K -> ℝ :=
+  seqBundle (incPlanToSeq plan)
+
+/-- Incomplete span sequential market equilibrium, stated
+in the incomplete span primitives. Sector tuples are
+feasible, maximise present value profit at the sequential
+prices and earn nonnegative profit. Every household plan
+is feasible with root and node budget equality and
+derived solvency, and is optimal over every feasible
+incomplete span plan at the same prices. Root goods,
+intermediate goods and leaf goods clear exactly; root
+strip holdings, contingent strip purchases and final
+contingent holdings each clear to one. There is no bond
+holding and no bond clearing conjunct. Strip prices are
+at most dividend value at sequential prices. -/
+def incEquilibrium (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> IncPlan D L G K) : Prop :=
+  (∀ k, z k ∈ treeTupleSet J.S k ∧
+      (∀ tuple : TreeTuple D L G,
+        tuple ∈ treeTupleSet J.S k ->
+        seqSectorProfit P tuple ≤ seqSectorProfit P (z k)) ∧
+      0 ≤ seqSectorProfit P (z k))
+    ∧ (∀ i, incFeasible J P z i (plans i)
+        ∧ incRootSpend P (plans i)
+            = seqRootResources J P z i
+        ∧ (∀ d, incMidSpend P (plans i) d
+            = incMidResources J P z i (plans i) d)
+        ∧ incSolvent J P z i (plans i))
+    ∧ (∀ i (plan' : IncPlan D L G K),
+        incFeasible J P z i plan' ->
+        J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (incBundle plan'))
+          ≤ J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z)
+              (incBundle (plans i))))
+    ∧ (∀ g, (∑ i, (plans i).xRoot g) + ∑ k, (z k).2.2.1 g
+        = ∑ i, J.E.omegaRoot i g)
+    ∧ (∀ d g, (∑ i, (plans i).xMid d g)
+          + ∑ k, (z k).2.2.2.1 d g
+        = ∑ i, J.E.omegaMid i d g)
+    ∧ (∀ d e g, (∑ i, (plans i).xLeaf d e g)
+        = ∑ i, J.E.endowLeaf i d e g)
+    ∧ (∀ k, (∑ i, (plans i).a0 k) = 1)
+    ∧ (∀ d k, (∑ i, (plans i).a1 d k) = 1)
+    ∧ (∀ d k, (∑ i, (plans i).c1 d k) = 1)
+    ∧ (∀ k, P.q0 k
+        ≤ seqDivValueRoot P (sectorOutMid z) k)
+    ∧ ∀ d k, P.r1 d k
+        ≤ seqDivValueMid P (sectorOutLeaf z) d k
+
+/-- The named economy property in the headline: every
+complete span sequential equilibrium of R13 at `J` has
+zero bond holdings for every household at every node.
+This is a hypothesis on the economy, not derived from
+the primitives in general. -/
+def incZeroBondEconomy (J : JointLeafEconomy I K D L G) :
+    Prop :=
+  ∀ (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K),
+    seqEquilibrium J P z plans ->
+    ∀ i d, (plans i).b d = 0
+
+theorem incRootSpend_eq (P : SeqPrices D L G K)
+    (plan : IncPlan D L G K) :
+    incRootSpend P plan
+      = seqRootSpend P (incPlanToSeq plan) := by
+  simp [incRootSpend, seqRootSpend, incPlanToSeq]
+
+theorem incMidSpend_eq (P : SeqPrices D L G K)
+    (plan : IncPlan D L G K) (d : D) :
+    incMidSpend P plan d
+      = seqMidSpend P (incPlanToSeq plan) d := rfl
+
+theorem incMidResources_eq (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : IncPlan D L G K) (d : D) :
+    incMidResources J P z i plan d
+      = seqMidResources J P z i (incPlanToSeq plan) d := by
+  simp [incMidResources, incNodeTransfer, seqMidResources,
+    incPlanToSeq]
+
+/-- Incomplete span feasibility is exactly complete span
+feasibility of the zero bond embedding. -/
+theorem incFeasible_iff_seqFeasible
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : IncPlan D L G K) :
+    incFeasible J P z i plan
+      ↔ seqFeasible J P z i (incPlanToSeq plan) := by
+  unfold incFeasible seqFeasible incRootBudget
+    incMidBudget seqRootBudget seqMidBudget
+  rw [incRootSpend_eq]
+  simp only [incMidSpend_eq, incMidResources_eq,
+    incPlanToSeq]
+
+/-- Solvency is derived, not supplied, composing
+`seqFeasible_solvent` by name through the zero bond
+embedding. -/
+theorem incFeasible_solvent
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : IncPlan D L G K)
+    (hfeas : incFeasible J P z i plan) :
+    incSolvent J P z i plan := by
+  intro d
+  have h := seqFeasible_solvent J P z i (incPlanToSeq plan)
+    ((incFeasible_iff_seqFeasible J P z i plan).mp hfeas) d
+  simp only [incPlanToSeq] at h
+  unfold incNodeTransfer
+  linarith
+
+/-- Incomplete span budgets imply the present value
+budget at sequential prices, composing
+`seq_budgets_value_le` by name through the zero bond
+embedding. -/
+theorem inc_budgets_value_le
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : IncPlan D L G K)
+    (hroot : incRootBudget J P z i plan)
+    (hmid : ∀ d, incMidBudget J P z i plan d) :
+    seqBundleValue P (incPlanToSeq plan)
+      ≤ seqWealth J P z i := by
+  refine seq_budgets_value_le J P z i (incPlanToSeq plan)
+    ?_ ?_
+  · unfold seqRootBudget
+    rw [← incRootSpend_eq]
+    exact hroot
+  · intro d
+    unfold seqMidBudget
+    rw [← incMidSpend_eq, ← incMidResources_eq]
+    exact hmid d
+
+/-- The span sign limit: the only leg transferring root
+resources into node `d` spot resources is contingent
+strip resale proceeds, it is exactly the excess of node
+resources over node endowment value, and it is
+nonnegative whenever contingent purchases are
+nonnegative. A negative node transfer is outside the
+span of the traded assets as constrained here. -/
+theorem inc_node_transfer_nonneg
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : IncPlan D L G K) (d : D)
+    (ha1 : ∀ k, 0 ≤ plan.a1 d k) :
+    incMidResources J P z i plan d
+        - seqNodeEndowmentValue J P z i d
+      = incNodeTransfer P plan d
+    ∧ 0 ≤ incNodeTransfer P plan d := by
+  refine ⟨by simp [incMidResources], ?_⟩
+  unfold incNodeTransfer
+  exact Finset.sum_nonneg fun k _ =>
+    mul_nonneg (P.r1_nonneg d k) (ha1 k)
+
+/-- An incomplete span plan with the node `d` components
+replaced, root position and all other nodes unchanged. -/
+def incPlanAtNode (plan : IncPlan D L G K) (d : D)
+    (xMid : G -> ℝ) (xLeaf : L -> G -> ℝ)
+    (c1 : K -> ℝ) : IncPlan D L G K where
+  xRoot := plan.xRoot
+  xMid := Function.update plan.xMid d xMid
+  xLeaf := Function.update plan.xLeaf d xLeaf
+  a0 := plan.a0
+  a1 := plan.a1
+  c1 := Function.update plan.c1 d c1
+
+/-- Node reoptimisation is derived from incomplete span
+equilibrium optimality: holding the root position fixed,
+no alternative intermediate goods, leaf goods and final
+contingent holding feasible in the node `d` budget
+improves utility. -/
+theorem incEquilibrium_node_reoptimisation
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> IncPlan D L G K)
+    (heq : incEquilibrium J P z plans)
+    (i : I) (d : D) (xMid : G -> ℝ)
+    (xLeaf : L -> G -> ℝ) (c1 : K -> ℝ)
+    (hxMid : ∀ g, 0 ≤ xMid g)
+    (hxLeaf : ∀ e g, 0 ≤ xLeaf e g)
+    (hc1 : ∀ k, 0 ≤ c1 k)
+    (hbudget : incMidBudget J P z i
+      (incPlanAtNode (plans i) d xMid xLeaf c1) d) :
+    J.E.U i (planLeafWithDividends
+        (sectorOutMid z) (sectorOutLeaf z)
+        (incBundle (incPlanAtNode (plans i) d
+          xMid xLeaf c1)))
+      ≤ J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (incBundle (plans i))) := by
+  have hfeas := (heq.2.1 i).1
+  refine heq.2.2.1 i _ ⟨hfeas.1, ?_, ?_, hfeas.2.2.2.1,
+    hfeas.2.2.2.2.1, ?_, ?_, ?_⟩
+  · intro d' g
+    by_cases hd : d' = d
+    · subst hd
+      simpa [incPlanAtNode] using hxMid g
+    · simpa [incPlanAtNode, Function.update, hd]
+        using hfeas.2.1 d' g
+  · intro d' e g
+    by_cases hd : d' = d
+    · subst hd
+      simpa [incPlanAtNode] using hxLeaf e g
+    · simpa [incPlanAtNode, Function.update, hd]
+        using hfeas.2.2.1 d' e g
+  · intro d' k
+    by_cases hd : d' = d
+    · subst hd
+      simpa [incPlanAtNode] using hc1 k
+    · simpa [incPlanAtNode, Function.update, hd]
+        using hfeas.2.2.2.2.2.1 d' k
+  · exact hfeas.2.2.2.2.2.2.1
+  · intro d'
+    by_cases hd : d' = d
+    · subst hd
+      exact hbudget
+    · have h := hfeas.2.2.2.2.2.2.2 d'
+      unfold incMidBudget incMidSpend incMidResources
+        incNodeTransfer at h ⊢
+      unfold incPlanAtNode
+      simp only [Function.update, hd]
+      exact h
+
+/-- A complete span sequential equilibrium with zero bond
+holdings is an incomplete span equilibrium at the same
+prices and sector tuples, dropping the bond field. -/
+theorem incEquilibrium_of_seqEquilibrium
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans)
+    (hb : ∀ i d, (plans i).b d = 0) :
+    incEquilibrium J P z (fun i => incPlanOfSeq (plans i)) := by
+  obtain ⟨hsector, hhouse, hopt, hroot_clear, hmid_clear,
+    hleaf_clear, hstrip0_clear, ha1_clear, hc1_clear,
+    _hbond_clear, hstrip0_le, hstrip1_le⟩ := heq
+  have hroot_spend : ∀ i,
+      incRootSpend P (incPlanOfSeq (plans i))
+        = seqRootSpend P (plans i) := by
+    intro i
+    simp [incRootSpend, seqRootSpend, incPlanOfSeq, hb i]
+  have hmid_spend : ∀ i d,
+      incMidSpend P (incPlanOfSeq (plans i)) d
+        = seqMidSpend P (plans i) d := fun i d => rfl
+  have hmid_res : ∀ i d,
+      incMidResources J P z i (incPlanOfSeq (plans i)) d
+        = seqMidResources J P z i (plans i) d := by
+    intro i d
+    simp [incMidResources, incNodeTransfer, seqMidResources,
+      incPlanOfSeq, hb i d]
+  refine ⟨hsector, ?_, ?_, hroot_clear, hmid_clear,
+    hleaf_clear, hstrip0_clear, ha1_clear, hc1_clear,
+    hstrip0_le, hstrip1_le⟩
+  · intro i
+    have hfeas := (hhouse i).1
+    refine ⟨⟨hfeas.1, hfeas.2.1, hfeas.2.2.1,
+      hfeas.2.2.2.1, hfeas.2.2.2.2.1, hfeas.2.2.2.2.2.1,
+      ?_, ?_⟩, ?_, ?_, ?_⟩
+    · unfold incRootBudget
+      rw [hroot_spend i]
+      exact hfeas.2.2.2.2.2.2.1
+    · intro d
+      unfold incMidBudget
+      rw [hmid_spend i d, hmid_res i d]
+      exact hfeas.2.2.2.2.2.2.2 d
+    · rw [hroot_spend i]
+      exact (hhouse i).2.1
+    · intro d
+      rw [hmid_spend i d, hmid_res i d]
+      exact (hhouse i).2.2.1 d
+    · intro d
+      have h := (hhouse i).2.2.2 d
+      simp only [hb i d] at h
+      unfold incNodeTransfer
+      simp only [incPlanOfSeq]
+      linarith
+  · intro i plan' hplan'
+    have h := hopt i (incPlanToSeq plan')
+      ((incFeasible_iff_seqFeasible J P z i plan').mp hplan')
+    exact h
+
+/-- The exact gap to R13: an incomplete span equilibrium
+whose plans are also optimal over every complete span
+feasible plan, bond deviations included, is a complete
+span sequential equilibrium at the same prices and sector
+tuples with zero bond holdings. Bond deviation optimality
+is the only conjunct the incomplete span predicate
+lacks. -/
+theorem seqEquilibrium_of_incEquilibrium_of_bond_optimal
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> IncPlan D L G K)
+    (heq : incEquilibrium J P z plans)
+    (hopt : ∀ i (plan' : SeqPlan D L G K),
+      seqFeasible J P z i plan' ->
+      J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (seqBundle plan'))
+        ≤ J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (seqBundle (incPlanToSeq (plans i))))) :
+    seqEquilibrium J P z
+      (fun i => incPlanToSeq (plans i)) := by
+  obtain ⟨hsector, hhouse, _hopt_inc, hroot_clear,
+    hmid_clear, hleaf_clear, hstrip0_clear, ha1_clear,
+    hc1_clear, hstrip0_le, hstrip1_le⟩ := heq
+  refine ⟨hsector, ?_, hopt, hroot_clear, hmid_clear,
+    hleaf_clear, hstrip0_clear, ha1_clear, hc1_clear, ?_,
+    hstrip0_le, hstrip1_le⟩
+  · intro i
+    have hfeas : seqFeasible J P z i
+        (incPlanToSeq (plans i)) :=
+      (incFeasible_iff_seqFeasible J P z i (plans i)).mp
+        (hhouse i).1
+    refine ⟨hfeas, ?_, ?_,
+      seqFeasible_solvent J P z i (incPlanToSeq (plans i))
+        hfeas⟩
+    · rw [← incRootSpend_eq]
+      exact (hhouse i).2.1
+    · intro d
+      rw [← incMidSpend_eq, ← incMidResources_eq]
+      exact (hhouse i).2.2.1 d
+  · intro d
+    simp [incPlanToSeq]
+
+/-- With a single household, bond clearing forces the one
+bond holding to zero at every node, so the named economy
+property holds. This is the only derivation of the
+property proved here; the multi household case is OPEN. -/
+theorem incZeroBondEconomy_of_subsingleton [Subsingleton I]
+    (J : JointLeafEconomy I K D L G) :
+    incZeroBondEconomy J := by
+  intro P z plans heq i d
+  have hclear := heq.2.2.2.2.2.2.2.2.2.1 d
+  have hsum : (∑ j, (plans j).b d) = (plans i).b d :=
+    Fintype.sum_subsingleton i _
+  rw [hsum] at hclear
+  exact hclear
+
+/-- R14 headline, PROVED as stated under
+`jointLeafBoxLarge` and `incZeroBondEconomy` and PARTIAL
+as an incomplete asset span sequential market. There
+exist sequential spot prices, sector tuples and household
+incomplete span plans forming an incomplete span
+equilibrium in the primitives of `incEquilibrium`: sector
+present value profit maximality, household feasibility
+with root and node budget equality, derived solvency and
+optimality over every feasible incomplete span plan, exact
+clearing of root, intermediate and leaf goods and of both
+strips at purchase and final holding, and strip prices at
+most dividend value, with no bond holding, no bond
+clearing and no negative node transfer available. The
+proof composes `jointLeaf_sequential_market_exists` by
+name and drops the bond field, which the named hypothesis
+forces to zero. Unconditional incomplete span existence,
+deriving `incZeroBondEconomy` for a general multi
+household economy, sequential price formation, dynamic
+programming recursion, sector node cash budgets, leaf spot
+markets, strip equality without interiority, and deriving
+box largeness or cap slack remain OPEN as stated in the
+section header. -/
+theorem jointLeaf_incomplete_span_conditional_exists
+    [DecidableEq L]
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J)
+    (hzero : incZeroBondEconomy J) :
+    ∃ (P : SeqPrices D L G K)
+      (z : K -> TreeTuple D L G)
+      (plans : I -> IncPlan D L G K),
+      incEquilibrium J P z plans := by
+  obtain ⟨P, z, plans, heq⟩ :=
+    jointLeaf_sequential_market_exists J hM
+  exact ⟨P, z, fun i => incPlanOfSeq (plans i),
+    incEquilibrium_of_seqEquilibrium J P z plans heq
+      (hzero P z plans heq)⟩
+
+/-- Single household witness economy for the incomplete
+span round: unit weights on every consumption coordinate,
+root and intermediate endowments two, leaf endowment one,
+initial holding one, constant unit stocks and dividends.
+Bond clearing forces the one bond holding to zero here,
+so this witness is hollow for multi household incomplete
+span existence and is labelled as such. -/
+def incWitnessEconomy : TreeEconomy (Fin 1) Unit Bool Bool Unit where
+  U := fun _ c =>
+    c (Sum.inl ()) ()
+      + c (Sum.inr (Sum.inl false)) ()
+      + c (Sum.inr (Sum.inl true)) ()
+      + c (Sum.inr (Sum.inr (false, false))) ()
+      + c (Sum.inr (Sum.inr (false, true))) ()
+      + c (Sum.inr (Sum.inr (true, false))) ()
+      + c (Sum.inr (Sum.inr (true, true))) ()
+  U_cont := by
+    intro i
+    continuity
+  U_concave := by
+    intro i
+    refine ⟨convex_univ, ?_⟩
+    intro c _ c' _ a b _ _ _
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    apply le_of_eq
+    ring
+  U_mono := by
+    intro i c c' hle hlt
+    obtain ⟨n, g, hn⟩ := hlt
+    have hroot := hle (Sum.inl ()) ()
+    have hmidF := hle (Sum.inr (Sum.inl false)) ()
+    have hmidT := hle (Sum.inr (Sum.inl true)) ()
+    have hleafFF := hle (Sum.inr (Sum.inr (false, false))) ()
+    have hleafFT := hle (Sum.inr (Sum.inr (false, true))) ()
+    have hleafTF := hle (Sum.inr (Sum.inr (true, false))) ()
+    have hleafTT := hle (Sum.inr (Sum.inr (true, true))) ()
+    have hstrict : c (Sum.inl ()) () < c' (Sum.inl ()) ()
+        ∨ c (Sum.inr (Sum.inl false)) ()
+            < c' (Sum.inr (Sum.inl false)) ()
+        ∨ c (Sum.inr (Sum.inl true)) ()
+            < c' (Sum.inr (Sum.inl true)) ()
+        ∨ c (Sum.inr (Sum.inr (false, false))) ()
+            < c' (Sum.inr (Sum.inr (false, false))) ()
+        ∨ c (Sum.inr (Sum.inr (false, true))) ()
+            < c' (Sum.inr (Sum.inr (false, true))) ()
+        ∨ c (Sum.inr (Sum.inr (true, false))) ()
+            < c' (Sum.inr (Sum.inr (true, false))) ()
+        ∨ c (Sum.inr (Sum.inr (true, true))) ()
+            < c' (Sum.inr (Sum.inr (true, true))) () := by
+      cases g
+      cases n with
+      | inl u =>
+          cases u
+          exact Or.inl hn
+      | inr n =>
+          cases n with
+          | inl d =>
+              cases d with
+              | false => exact Or.inr (Or.inl hn)
+              | true => exact Or.inr (Or.inr (Or.inl hn))
+          | inr de =>
+              obtain ⟨d, e⟩ := de
+              cases d with
+              | false =>
+                  cases e with
+                  | false =>
+                      exact Or.inr (Or.inr (Or.inr (Or.inl hn)))
+                  | true =>
+                      exact Or.inr (Or.inr (Or.inr
+                        (Or.inr (Or.inl hn))))
+              | true =>
+                  cases e with
+                  | false =>
+                      exact Or.inr (Or.inr (Or.inr
+                        (Or.inr (Or.inr (Or.inl hn)))))
+                  | true =>
+                      exact Or.inr (Or.inr (Or.inr
+                        (Or.inr (Or.inr (Or.inr hn)))))
+    rcases hstrict with hs | hs | hs | hs | hs | hs | hs <;>
+      linarith
+  omegaRoot := fun _ _ => 2
+  omegaRoot_pos := fun _ _ => by norm_num
+  omegaMid := fun _ _ _ => 2
+  omegaMid_pos := fun _ _ _ => by norm_num
+  endowLeaf := fun _ _ _ _ => 1
+  endowLeaf_nonneg := fun _ _ _ _ => zero_le_one
+  theta := fun _ _ => 1
+  theta_pos := fun _ _ => one_pos
+  theta_sum := by
+    intro k
+    simp
+  Δ := fun _ s => s
+  stockRoot := fun _ _ => 1
+  stockRoot_nonneg := fun _ _ => zero_le_one
+  stockMid := fun _ _ _ => 1
+  stockMid_nonneg := fun _ _ _ => zero_le_one
+  stockLeaf := fun _ _ _ _ => 1
+  stockLeaf_nonneg := fun _ _ _ _ => zero_le_one
+  F := fun _ _ _ => 1
+  F_nonneg := fun _ _ _ _ => zero_le_one
+  divMid_pos_somewhere := fun _ => ⟨false, (), one_pos⟩
+  divLeaf_pos_somewhere := fun _ _ => ⟨false, (), one_pos⟩
+  affordRoot := by
+    intro i g
+    have hreq : reqRoot
+        ((fun _ s => s) : Unit -> (Unit -> ℝ) -> Unit -> ℝ)
+        ((fun _ _ => 1) : Unit -> Unit -> ℝ)
+        ((fun _ _ _ => 1) : Unit -> Bool -> Unit -> ℝ) () g = 0 := by
+      simp [reqRoot]
+    simp [hreq]
+  affordMid := by
+    intro i d g
+    have hreq : reqMid
+        ((fun _ s => s) : Unit -> (Unit -> ℝ) -> Unit -> ℝ)
+        ((fun _ _ _ => 1) : Unit -> Bool -> Unit -> ℝ)
+        ((fun _ _ _ _ => 1) :
+          Unit -> Bool -> Bool -> Unit -> ℝ) () d g = 0 := by
+      simp [reqMid]
+    simp [hreq]
+
+/-- Single household joint leaf witness economy for the
+incomplete span round: `incWitnessEconomy` with
+`jointWitnessTech`, box bound `10`, cap affordability
+since the initial holding is one, the cap is one and
+goods endowments are two, and leaf endowment positivity. -/
+def incJointWitnessEconomy :
+    JointLeafEconomy (Fin 1) Unit Bool Bool Unit where
+  E := incWitnessEconomy
+  S := jointWitnessTech
+  M := 10
+  M_pos := by norm_num
+  affordCap := by
+    constructor
+    · intro i g
+      norm_num [incWitnessEconomy, jointWitnessTech,
+        sectorWitnessTech]
+    · intro i d g
+      norm_num [incWitnessEconomy, jointWitnessTech,
+        sectorWitnessTech]
+  hendowLeaf_pos := fun _ _ _ _ => one_pos
+
+theorem incJointWitness_boxLarge :
+    jointLeafBoxLarge incJointWitnessEconomy := by
+  refine ⟨fun g => ?_, fun d g => ?_, fun d e g => ?_,
+    by norm_num [incJointWitnessEconomy]⟩ <;>
+    norm_num [incJointWitnessEconomy, incWitnessEconomy]
+
+/-- R14 witness, applying
+`jointLeaf_incomplete_span_conditional_exists` by name to
+`incJointWitnessEconomy` with `incJointWitness_boxLarge`
+and `incZeroBondEconomy_of_subsingleton`, retaining the
+full incomplete span equilibrium predicate at the witness
+economy, with box bound `10`, initial holding one and
+aggregate root, intermediate and leaf endowments `2`, `2`
+and `1`, so retained exact clearing is clearing against
+those aggregates after sector investment. The witness is
+a single household economy and is hollow for multi
+household incomplete span existence. No unique price and
+no strip price equality is asserted. -/
+theorem jointLeaf_incomplete_span_witness :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 1 -> IncPlan Bool Bool Unit Unit),
+      incEquilibrium incJointWitnessEconomy P z plans
+        ∧ incJointWitnessEconomy.M = 10
+        ∧ (∀ i k, incWitnessEconomy.theta i k = 1)
+        ∧ (∀ g, (∑ i,
+            incJointWitnessEconomy.E.omegaRoot i g) = 2)
+        ∧ (∀ d g, (∑ i,
+            incJointWitnessEconomy.E.omegaMid i d g) = 2)
+        ∧ ∀ d e g, (∑ i,
+            incJointWitnessEconomy.E.endowLeaf i d e g)
+            = 1 := by
+  obtain ⟨P, z, plans, heq⟩ :=
+    jointLeaf_incomplete_span_conditional_exists
+      incJointWitnessEconomy incJointWitness_boxLarge
+      (incZeroBondEconomy_of_subsingleton
+        incJointWitnessEconomy)
+  refine ⟨P, z, plans, heq, rfl, fun i k => rfl,
+    fun g => ?_, fun d g => ?_, fun d e g => ?_⟩ <;>
+    norm_num [incJointWitnessEconomy, incWitnessEconomy]
+
+/-- NEGATIVE, the bond market is load bearing for the
+incomplete span statement. In the same model corner
+example of R11, R12 and R13, read in the incomplete span
+primitives by composing `sequential_bond_market_NEGATIVE`
+by name: constructed bond holdings at the false node are
+`1` for household zero and `-1` for household one and
+clear to zero, and with the bond market dropped, which
+is exactly the incomplete span market, the false node
+budget of household zero fails for every nonnegative
+contingent strip purchase profile with aggregate purchase
+one at the false node. The named hypothesis
+`incZeroBondEconomy` therefore cannot be dropped at this
+allocation, and unconditional incomplete span existence
+cannot be obtained by suppressing bond holdings in the
+R13 equilibrium. -/
+theorem incomplete_span_bond_NEGATIVE :
+    (∀ i, MaximumTheorem.val cornerPrices (cornerAlloc i)
+      = jointLeafWealth cornerJointEconomy cornerPrices
+          cornerSector i)
+    ∧ (∀ k, (∑ i, cornerAlloc i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))) = 1)
+    ∧ (∀ d k, (∑ i, cornerAlloc i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+        = 1)
+    ∧ nodeSpotTransfer cornerJointEconomy cornerPrices
+        cornerSector (cornerAlloc 0) 0 false = 1
+    ∧ nodeSpotTransfer cornerJointEconomy cornerPrices
+        cornerSector (cornerAlloc 1) 1 false = -1
+    ∧ (nodeSpotTransfer cornerJointEconomy cornerPrices
+          cornerSector (cornerAlloc 0) 0 false
+        + nodeSpotTransfer cornerJointEconomy cornerPrices
+            cornerSector (cornerAlloc 1) 1 false = 0)
+    ∧ ∀ a1 : Fin 2 -> Bool -> Unit -> ℝ,
+        (∀ i d k, 0 ≤ a1 i d k) ->
+        (∑ i, a1 i false ()) = 1 ->
+        ¬ incMidBudget cornerJointEconomy
+            (seqPricesOfArrow cornerPrices
+              (by norm_num [cornerPrices])
+              (by norm_num [cornerPrices])
+              (by norm_num [cornerPrices])
+              (by norm_num [cornerPrices])
+              (by norm_num [cornerPrices]))
+            cornerSector 0
+            (incPlanOfSeq (seqPlanOfBundle (cornerAlloc 0)
+              (a1 0) (fun _ => 0))) false := by
+  obtain ⟨hexhaust, hstrip0_clear, hstrip1_clear, ht0, ht1,
+    htsum, hfail⟩ := sequential_bond_market_NEGATIVE
+  refine ⟨hexhaust, hstrip0_clear, hstrip1_clear, ht0, ht1,
+    htsum, ?_⟩
+  intro a1 ha1 hagg hbudget
+  apply hfail a1 ha1 hagg
+  unfold incMidBudget at hbudget
+  unfold seqMidBudget
+  rw [incMidSpend_eq, incMidResources_eq] at hbudget
+  exact hbudget
+
+/-! R14 closing limits. Proved in this round: incomplete
+span plan, budget, feasibility and equilibrium primitives
+with no bond field, the span sign limit that the only
+node transfer leg is nonnegative contingent strip resale
+proceeds, derived solvency and the present value budget
+composing R13 lemmas by name through the zero bond
+embedding, derived node reoptimisation, a complete span
+equilibrium with zero bond holdings read as an incomplete
+span equilibrium, the exact gap theorem that bond
+deviation optimality is the only conjunct separating the
+two predicates, the named economy property
+`incZeroBondEconomy` derived for a single household from
+bond clearing, conditional incomplete span existence
+under `jointLeafBoxLarge` and that named property
+composing `jointLeaf_sequential_market_exists` by name,
+the single household witness applying the headline by
+name, and the corner NEGATIVE showing the bond market
+cannot be dropped at that allocation. PARTIAL and OPEN:
+unconditional incomplete span existence, deriving
+`incZeroBondEconomy` for a general multi household
+economy, sequential price formation dynamics, dynamic
+programming recursion and information structure beyond the
+finite tree, sector cash budgets at any node and
+sequential sector choice, leaf node spot markets, a per
+node root strip resale price, strip price equality
+without interiority, a differentiable Euler equation, and
+deriving box largeness, cap affordability or cap slack at
+equilibrium prices. No quantity is paid twice: goods and
+strips are paid once through spot budgets and cancel in
+aggregate under exact clearing, contingent resale is paid
+once at the node and cancels in aggregate, bond principal
+and repayment are nowhere because there is no bond,
+output is paid in kind once, investment is deducted once
+in spot resources and used once in goods clearing, and
+net strip proceeds are paid once to initial owners
+through wealth. -/
+
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -22188,3 +23109,35 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_sequential_market_exists
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_sequential_market_witness
 #print axioms GeneralOwnershipTreeTrade.sequential_bond_market_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.IncPlan
+#print axioms GeneralOwnershipTreeTrade.incPlanToSeq
+#print axioms GeneralOwnershipTreeTrade.incPlanOfSeq
+#print axioms GeneralOwnershipTreeTrade.incRootSpend
+#print axioms GeneralOwnershipTreeTrade.incMidSpend
+#print axioms GeneralOwnershipTreeTrade.incNodeTransfer
+#print axioms GeneralOwnershipTreeTrade.incMidResources
+#print axioms GeneralOwnershipTreeTrade.incRootBudget
+#print axioms GeneralOwnershipTreeTrade.incMidBudget
+#print axioms GeneralOwnershipTreeTrade.incFeasible
+#print axioms GeneralOwnershipTreeTrade.incSolvent
+#print axioms GeneralOwnershipTreeTrade.incBundle
+#print axioms GeneralOwnershipTreeTrade.incEquilibrium
+#print axioms GeneralOwnershipTreeTrade.incZeroBondEconomy
+#print axioms GeneralOwnershipTreeTrade.incRootSpend_eq
+#print axioms GeneralOwnershipTreeTrade.incMidSpend_eq
+#print axioms GeneralOwnershipTreeTrade.incMidResources_eq
+#print axioms GeneralOwnershipTreeTrade.incFeasible_iff_seqFeasible
+#print axioms GeneralOwnershipTreeTrade.incFeasible_solvent
+#print axioms GeneralOwnershipTreeTrade.inc_budgets_value_le
+#print axioms GeneralOwnershipTreeTrade.inc_node_transfer_nonneg
+#print axioms GeneralOwnershipTreeTrade.incPlanAtNode
+#print axioms GeneralOwnershipTreeTrade.incEquilibrium_node_reoptimisation
+#print axioms GeneralOwnershipTreeTrade.incEquilibrium_of_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_of_incEquilibrium_of_bond_optimal
+#print axioms GeneralOwnershipTreeTrade.incZeroBondEconomy_of_subsingleton
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_incomplete_span_conditional_exists
+#print axioms GeneralOwnershipTreeTrade.incWitnessEconomy
+#print axioms GeneralOwnershipTreeTrade.incJointWitnessEconomy
+#print axioms GeneralOwnershipTreeTrade.incJointWitness_boxLarge
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_incomplete_span_witness
+#print axioms GeneralOwnershipTreeTrade.incomplete_span_bond_NEGATIVE
