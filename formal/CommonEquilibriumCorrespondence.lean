@@ -229,10 +229,9 @@ theorem equal_weights_congr
 
 namespace LegacyEquilibriumBoundary
 
-open CoreCommonWitnessAccounting CoreUnifiedFlagship CoreGrowth CoreOneEconomy
+open CoreCommonWitnessAccounting CoreUnifiedFlagship CoreGrowth CoreOneEconomy CoreClaimsPrice
 open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure
-open CompleteLoopProduction CompleteLoopVoteTreeJoin CompleteLoopTreeVoteMarket
-open CompleteLoopTree
+open CompleteLoopProduction CompleteLoopVoteTreeJoin CompleteLoopTree
 
 universe u
 
