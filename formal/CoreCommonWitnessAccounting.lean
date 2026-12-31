@@ -5,6 +5,8 @@ Author: Shehzad Ahmed
 -/
 import CoreUnifiedFlagship
 import CoreSelfGoverningLoop
+import CompleteLoopVoteTreeJoin
+import CoreGrowth
 
 /-!
 # Common-witness accounting obstruction
@@ -20,6 +22,11 @@ CoreUnifiedFlagship.flagship_price_one_impossible_NEGATIVE.
 -/
 
 open CompleteLoopVoteTreeJoin CoreClaimsPrice CoreClaimsBand CoreUnifiedFlagship
+open CoreGrowth
+open CoreSectors (Net NetReg lam sα sω)
+open CompleteLoopVoteTree (VData VoteBase Plan)
+open CompleteLoopTreeInf (IHist)
+open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure CompleteLoopProduction
 
 namespace CoreCommonWitnessAccounting
 
@@ -33,7 +40,7 @@ the secondary-claims clearing equation, the secondary-market claim price is
 one at every node. -/
 theorem complete_stands_force_unit_price
     {E : Grow I κ J} (hok : GrowOK E)
-    {e : S → Disturbance} {x0 : InstitutionalState} {f : LevyRule S}
+    {e : S → Disturbance} {x0 : InstitutionalAccessControl.InstitutionalState} {f : LevyRule S}
     {P : List S → S → ℝ} {u c lbar : ℝ} {k : ℕ}
     {m0 M v0 vt ch : ℝ}
     {z : Plan (IHist S)} {v : IHist S → ℝ} {a : I → IHist S → ℝ}
