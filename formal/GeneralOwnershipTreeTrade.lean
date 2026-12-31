@@ -30273,7 +30273,7 @@ theorem sectorBellmanValue_bundle
     (hrho : ∀ c, 0 ≤ rho c)
     (hW : ∀ c, sectorValueBundle (W c)) :
     sectorValueBundle (sectorBellmanValue S k q w rho W) :=
-  ⟨fun s hs =>
+  ⟨fun _s hs =>
       sectorBellmanValue_nonneg S k hq hw hrho hW hs,
     sectorBellmanValue_mono S k hq hw hrho hW,
     sectorBellmanValue_concave S k hq hw hrho hW,
@@ -30411,7 +30411,7 @@ value, node Bellman value over child schedule values. -/
 def sectorScheduleValue (S : SectorTech K D L G) (k : K) :
     (n : ℕ) -> SectorSchedule G n -> (G -> ℝ) -> ℝ
   | 0, .leaf q _ => sectorOutputValue S k q
-  | n + 1, .node q _ w _ rho _ child =>
+  | n + 1, @SectorSchedule.node _ _ _C _ q _ w _ rho _ child =>
       sectorBellmanValue S k q w rho
         (fun c => sectorScheduleValue S k n (child c))
 
@@ -30449,7 +30449,7 @@ theorem sectorScheduleValue_bundle
         ⟨∑ g, q g * S.bound k g,
           fun s hs =>
             sectorOutputValue_le_bound S k hq hs⟩⟩
-  | n + 1, .node q hq w hw rho hrho child =>
+  | n + 1, @SectorSchedule.node _ _ _C _ q hq w hw rho hrho child =>
       sectorBellmanValue_bundle S k hq hw hrho
         (fun c => sectorScheduleValue_bundle S k (child c))
 
@@ -30508,7 +30508,7 @@ def sectorScheduleLeafPrices (P : SeqPrices D L G K)
 over `L`. Depth `1`. -/
 def sectorScheduleMidPrices (P : SeqPrices D L G K)
     (d : D) : SectorSchedule G 1 :=
-  .node (P.piMid d) (fun g => (P.piMid_pos d g).le)
+  .node (C := L) (P.piMid d) (fun g => (P.piMid_pos d g).le)
     1 zero_le_one (fun _ => 1) (fun _ => zero_le_one)
     (fun e => sectorScheduleLeafPrices P d e)
 
@@ -30517,7 +30517,7 @@ def sectorScheduleMidPrices (P : SeqPrices D L G K)
 children over `D`. Depth `2`. No root output term. -/
 def sectorScheduleRootPrices (P : SeqPrices D L G K) :
     SectorSchedule G 2 :=
-  .node P.piRoot (fun g => (P.piRoot_pos g).le)
+  .node (C := D) P.piRoot (fun g => (P.piRoot_pos g).le)
     0 le_rfl P.rho (fun d => (P.rho_pos d).le)
     (fun d => sectorScheduleMidPrices P d)
 
@@ -30624,8 +30624,8 @@ theorem sectorSchedule_depth2_bundle_specialises
               (sectorScheduleLeafPrices P d e) s
             = sectorValueLeaf S P k d e s :=
   ⟨sectorScheduleValue_bundle S k _,
-    fun s hs => sectorScheduleValue_rootPrices S P k hs,
-    fun d s hs => sectorScheduleValue_midPrices S P k d hs,
+    fun _s hs => sectorScheduleValue_rootPrices S P k hs,
+    fun d _s hs => sectorScheduleValue_midPrices S P k d hs,
     sectorScheduleValue_rootPrices_stockRoot S P k,
     fun d e s => sectorScheduleValue_leafPrices S P k d e s⟩
 
@@ -30635,7 +30635,7 @@ depth. -/
 def sectorScheduleWitness : (n : ℕ) -> SectorSchedule Unit n
   | 0 => .leaf (fun _ => 1) (fun _ => zero_le_one)
   | n + 1 =>
-      .node (fun _ => 1) (fun _ => zero_le_one)
+      .node (C := Bool) (fun _ => 1) (fun _ => zero_le_one)
         1 zero_le_one (fun _ => 1) (fun _ => zero_le_one)
         (fun _ => sectorScheduleWitness n)
 
@@ -30643,7 +30643,7 @@ theorem sectorScheduleWitness_value_succ (n : ℕ)
     (s : Unit -> ℝ) :
     sectorScheduleValue sectorWitnessTech () (n + 1)
         (sectorScheduleWitness (n + 1)) s
-      = sectorBellmanValue sectorWitnessTech ()
+      = sectorBellmanValue (C := Bool) sectorWitnessTech ()
           (fun _ => 1) 1 (fun _ => 1)
           (fun _ => sectorScheduleValue sectorWitnessTech ()
             n (sectorScheduleWitness n)) s := rfl
@@ -30652,8 +30652,8 @@ theorem sectorScheduleWitness_value_succ (n : ℕ)
 `x` and shared investment `t`. -/
 theorem sectorScheduleWitness_leg (n : ℕ)
     {x t : ℝ} (hx : 0 ≤ x) :
-    sectorBellmanLeg sectorWitnessTech () (fun _ => 1) 1
-        (fun _ => 1)
+    sectorBellmanLeg (C := Bool) sectorWitnessTech ()
+        (fun _ => 1) 1 (fun _ => 1)
         (fun _ => sectorScheduleValue sectorWitnessTech ()
           n (sectorScheduleWitness n))
         (fun _ => x) (fun _ => t)
@@ -30712,14 +30712,14 @@ theorem sectorScheduleWitness_succ_eq {n : ℕ} {x y : ℝ}
   refine le_antisymm ?_ ?_
   · obtain ⟨i, hi, hleg⟩ :
         ∃ i ∈ sectorInvBox sectorWitnessTech (),
-          sectorBellmanLeg sectorWitnessTech ()
+          sectorBellmanLeg (C := Bool) sectorWitnessTech ()
               (fun _ => 1) 1 (fun _ => 1)
               (fun _ => sectorScheduleValue
                 sectorWitnessTech () n
                 (sectorScheduleWitness n))
               (fun _ => x) i
-            = sectorBellmanValue sectorWitnessTech ()
-                (fun _ => 1) 1 (fun _ => 1)
+            = sectorBellmanValue (C := Bool)
+                sectorWitnessTech () (fun _ => 1) 1 (fun _ => 1)
                 (fun _ => sectorScheduleValue
                   sectorWitnessTech () n
                   (sectorScheduleWitness n))
@@ -30742,12 +30742,12 @@ theorem sectorScheduleWitness_succ_eq {n : ℕ} {x y : ℝ}
         ∈ sectorInvBox sectorWitnessTech () :=
       ⟨fun _ => zero_le_one, fun _ => by
         norm_num [sectorWitnessTech]⟩
-    have hle : sectorBellmanLeg sectorWitnessTech ()
-          (fun _ => 1) 1 (fun _ => 1)
+    have hle : sectorBellmanLeg (C := Bool)
+          sectorWitnessTech () (fun _ => 1) 1 (fun _ => 1)
           (fun _ => sectorScheduleValue
             sectorWitnessTech () n (sectorScheduleWitness n))
           (fun _ => x) (fun _ => 1)
-        ≤ sectorBellmanValue sectorWitnessTech ()
+        ≤ sectorBellmanValue (C := Bool) sectorWitnessTech ()
             (fun _ => 1) 1 (fun _ => 1)
             (fun _ => sectorScheduleValue
               sectorWitnessTech () n
@@ -30824,10 +30824,12 @@ theorem sectorScheduleWitness_values :
       (sectorScheduleWitness (2 + 1)) (fun _ => 0) = 15
   refine sectorScheduleWitness_succ_eq le_rfl
     (fun t ht0 ht1 => ?_) ?_
-  · rw [hV2 t ht0 ht1]
+  · simp only [zero_div, zero_add]
+    rw [hV2 t ht0 ht1]
     norm_num
     linarith
-  · rw [hV2 1 zero_le_one le_rfl]
+  · simp only [zero_div, zero_add]
+    rw [hV2 1 zero_le_one le_rfl]
     norm_num
 
 /-- NEGATIVE, strict monotonicity fails by saturation in
@@ -30871,8 +30873,7 @@ theorem sector_schedule_no_conservation_NEGATIVE :
     ⟨fun _ => zero_le_one, fun _ => by
       norm_num [sectorWitnessTech]⟩
   have hle := h (fun _ => 1) hbox
-  simp [sectorWitnessTech, Fintype.sum_bool] at hle
-  norm_num at hle
+  simp [sectorWitnessTech] at hle
 
 /-- NEGATIVE, concavity on the whole space fails already
 for the leaf schedule when the orthant restriction is
