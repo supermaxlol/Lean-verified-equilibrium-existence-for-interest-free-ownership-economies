@@ -35368,13 +35368,14 @@ theorem hhStateValue_continuousOn_solventSet
           (hhPlanOfStateLeg s0.1 (hhScaleLeg t leg0)))) := by
       have hpair : Filter.Tendsto
           (fun n => ((u n).1, hhScaleLeg t leg0))
-          Filter.atTop (nhds (s0.1, hhScaleLeg t leg0)) :=
-        hstate.prodMk
+          Filter.atTop (nhds (s0.1, hhScaleLeg t leg0)) := by
+        rw [nhds_prod_eq]
+        exact hstate.prodMk
           (tendsto_const_nhds (x := hhScaleLeg t leg0))
       have hcomp := ((hhUtility_stateLeg_continuous
         J dm dl i).tendsto
         (s0.1, hhScaleLeg t leg0)).comp hpair
-      simpa only [Function.comp_apply] using hcomp
+      exact hcomp
     have hlower : ∀ᶠ n in Filter.atTop,
         hhStateValue J P z dm dl i s0.1 - ε
           < hhStateValue J P z dm dl i (u n).1 := by
@@ -35391,7 +35392,7 @@ theorem hhStateValue_continuousOn_solventSet
       by_contra hnot
       rw [Filter.not_eventually] at hnot
       obtain ⟨φ, hφmono, hφ⟩ :=
-        extraction_of_frequently_atTop
+        Filter.extraction_of_frequently_atTop
           (hnot.mono fun n hn => le_of_not_gt hn)
       set B : D -> ℝ := fun d =>
         hhStateResources J P z i s0.1 d + 1 with hB
@@ -35450,7 +35451,7 @@ theorem hhStateValue_continuousOn_solventSet
             ((div_le_div_right (P.piLeaf_pos d e g)).mpr
               (hn d))
       obtain ⟨ψ, hψmono, hψ⟩ :=
-        extraction_of_eventually_atTop hbox_ev
+        Filter.extraction_of_eventually_atTop hbox_ev
       obtain ⟨legstar, _hlegstar_box, θ, hθmono, hθlim⟩ :=
         hbox_compact.tendsto_subseq
           (x := fun n => legn (φ (ψ n))) hψ
@@ -35470,11 +35471,12 @@ theorem hhStateValue_continuousOn_solventSet
             (hhPlanOfStateLeg s0.1 legstar))) := by
         have hpair : Filter.Tendsto
             (fun n => ((u (m n)).1, legn (m n)))
-            Filter.atTop (nhds (s0.1, legstar)) :=
-          hstate_m.prodMk hleg_m
+            Filter.atTop (nhds (s0.1, legstar)) := by
+          rw [nhds_prod_eq]
+          exact hstate_m.prodMk hleg_m
         have hcomp := ((hhUtility_stateLeg_continuous
           J dm dl i).tendsto (s0.1, legstar)).comp hpair
-        simpa only [Function.comp_apply] using hcomp
+        exact hcomp
       have hge : hhStateValue J P z dm dl i s0.1 + ε
           ≤ hhUtility J dm dl i
               (hhPlanOfStateLeg s0.1 legstar) := by
@@ -35546,10 +35548,17 @@ theorem hhStateValue_continuousOn_solventSet
         hhUtility_leg_le_stateValue J P z dm dl i s0.1
           legstar hlegstar
       linarith
-    filter_upwards [hlower, hupper] with n hn1 hn2
+    obtain ⟨N, hN⟩ :=
+      Filter.eventually_atTop.mp (hlower.and hupper)
+    refine ⟨N, fun n hn => ?_⟩
+    have h := hN n hn
     rw [Real.dist_eq, abs_lt]
-    constructor <;> linarith
-  simpa only [Function.comp_apply, Set.domRestrict_apply] using hgoal
+    constructor <;> linarith [h.1, h.2]
+  show Filter.Tendsto
+      (fun n => hhStateValue J P z dm dl i (u n).1)
+      Filter.atTop
+      (nhds (hhStateValue J P z dm dl i s0.1))
+  exact hgoal
 
 /-- Boundary regularity bundle: the R22 regularity bundle
 verbatim, plus closedness and frontier of the solvent set,
