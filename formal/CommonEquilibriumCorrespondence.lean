@@ -1,4 +1,6 @@
 import CommonEconomicOntology
+import CommonVotingOntologyBridge
+import CoreCommonWitnessAccounting
 import Mathlib
 
 /-!
@@ -221,5 +223,38 @@ theorem equal_weights_congr
     {I : Type*} (ownership₁ ownership₂ : I → ℝ) :
     (fun _ : I => (1 : ℝ)) = (fun _ : I => (1 : ℝ)) := rfl
 
+
+
+/-! ## Exact common-witness boundary from the existing equilibrium systems -/
+
+namespace LegacyEquilibriumBoundary
+
+open CoreCommonWitnessAccounting CoreUnifiedFlagship CoreGrowth CoreOneEconomy
+open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure
+open CompleteLoopProduction CompleteLoopVoteTreeJoin CompleteLoopTreeVoteMarket
+open CompleteLoopTree
+
+universe u
+
+variable {S : Type u} [Fintype S] [DecidableEq S]
+variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+
+/-- When the physical-capital Complete equilibrium and the claims-market
+Stands equilibrium use the same plans, their two clearing equations imply
+unit secondary-claims price at every node. This is the exact same-witness
+boundary for the correspondence; it does not identify distinct witnesses. -/
+theorem common_witness_forces_unit_claim_price
+    {E : Grow I κ J} (hok : GrowOK E) {W : VInf S I κ J}
+    {e : S → Disturbance} {x0 : InstitutionalAccessControl.InstitutionalState}
+    {f : LevyRule S} {P : List S → S → ℝ} {u c lbar : ℝ} {k : ℕ}
+    {m0 M v0 vt ch : ℝ}
+    {z : Plan (IHist S)} {v : IHist S → ℝ} {a : I → IHist S → ℝ}
+    (hComplete : CompleteLoopVoteTreeJoin.Complete e x0 f P E.det u c z a)
+    (hStands : CoreClaimsPrice.Stands W lbar k m0 M v0 vt c ch z v a) :
+    ∀ n, CoreUnifiedFlagship.claimPriceL E z v n = 1 :=
+  CoreCommonWitnessAccounting.complete_stands_force_unit_price
+    (E := E) hok hComplete hStands
+
+end LegacyEquilibriumBoundary
 
 end CommonEquilibriumCorrespondence
