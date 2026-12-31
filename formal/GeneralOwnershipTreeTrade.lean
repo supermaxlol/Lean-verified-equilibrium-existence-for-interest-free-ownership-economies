@@ -21334,8 +21334,15 @@ theorem seq_budgets_value_le
       mul_le_mul_of_nonneg_left (hmid d) (P.rho_pos d).le
   unfold seqRootBudget seqRootSpend at hroot
   unfold seqBundleValue seqWealth
-  simp only [seqMidSpend, seqMidResources, Finset.mul_sum,
-    Finset.sum_add_distrib] at hsum
+  simp only [seqMidSpend, seqMidResources] at hsum
+  have hdist : ∀ d, P.rho d
+        * (seqNodeEndowmentValue J P z i d
+          + (∑ k, P.r1 d k * plan.a1 d k) + plan.b d)
+      = P.rho d * seqNodeEndowmentValue J P z i d
+        + P.rho d
+          * ((∑ k, P.r1 d k * plan.a1 d k) + plan.b d) :=
+    fun d => by ring
+  simp only [hdist, Finset.sum_add_distrib] at hsum
   linarith
 
 /-- A sequential plan with the node `d` components
@@ -21404,7 +21411,8 @@ theorem seqEquilibrium_node_reoptimisation
       exact hbudget
     · have h := hfeas.2.2.2.2.2.2.2 d'
       unfold seqMidBudget seqMidSpend seqMidResources
-        seqPlanAtNode at h ⊢
+        at h ⊢
+      unfold seqPlanAtNode
       simp only [Function.update, hd, if_false]
       exact h
 
@@ -21678,20 +21686,20 @@ theorem jointLeaf_sequential_market_exists
         (seqBundle plan') plan'.a1 plan'.b := by
       have h := hplan'.2.2.2.2.2.2.1
       unfold seqRootBudget seqRootSpend seqRootResources
-        rootSpotBudget rootSpotSpend rootSpotResources
-        at h ⊢
+        at h
+      unfold rootSpotBudget rootSpotSpend rootSpotResources
       exact h
     have hmid' : ∀ d, midSpotBudget J p z i d
         (seqBundle plan') plan'.a1 plan'.b := by
       intro d
       have h := hplan'.2.2.2.2.2.2.2 d
       unfold seqMidBudget seqMidSpend seqMidResources
-        seqNodeEndowmentValue midSpotBudget midSpotSpend
-        midSpotResources at h ⊢
+        seqNodeEndowmentValue at h
+      unfold midSpotBudget midSpotSpend midSpotResources
       exact h
     have h := hoptimal i (seqBundle plan') plan'.a1
       plan'.b hbundle_nonneg hroot' hmid'
-    rwa [seqBundle_seqPlanOfBundle] at h
+    exact h
   · intro k
     have h := _hpartial0 k (Classical.arbitrary I)
     exact h.2
