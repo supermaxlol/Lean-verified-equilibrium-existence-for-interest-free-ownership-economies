@@ -26935,7 +26935,8 @@ change, OPEN. A generalised finite tree sector only
 dynamic program is likewise deferred and would be
 disconnected from equilibrium. Seventh, cap, box
 largeness and cap slack are supplied, not derived at
-equilibrium prices, and the cap binds in the witness.
+equilibrium prices, and the cap binds in the numeric
+witness technology, not in the equilibrium witness.
 Eighth, the firm implication inherited from R16 and R17
 may be vacuous at the returned equilibrium, and no firm
 value recursion is claimed: a firm recursion over cash and
@@ -26978,7 +26979,7 @@ def sectorStockOrthant (G : Type*) : Set (G -> ℝ) :=
 theorem sectorStockOrthant_convex :
     Convex ℝ (sectorStockOrthant G) := by
   intro x hx y hy a b ha hb _hab g
-  simp only [sectorStockOrthant, Set.mem_setOf_eq,
+  simp only [sectorStockOrthant, Set.mem_ofPred_eq,
     Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hx hy ⊢
   exact add_nonneg (mul_nonneg ha (hx g))
     (mul_nonneg hb (hy g))
@@ -27015,12 +27016,13 @@ theorem sectorPhi_mix_mem (S : SectorTech K D L G) (k : K)
         + b • (s', (0 : G -> ℝ), out')).2.1
       = (0 : G -> ℝ) := by
     funext g
-    simp [Pi.add_apply, Pi.smul_apply]
+    simp
   have h3 : (a • (s, (0 : G -> ℝ), out)
         + b • (s', (0 : G -> ℝ), out')).2.2
       = a • out + b • out' := rfl
-  rw [h1, h2, h3] at h
-  exact h.2.2
+  have hout := h.2.2
+  rw [h1, h2, h3] at hout
+  exact hout
 
 /-- Scaling outputs: for `a < 1`, the scaled output
 `a • out` is feasible at any nonnegative stock `y` with
@@ -27032,7 +27034,7 @@ and the zero output; there is no monotonicity primitive
 for `Φ`. -/
 theorem sectorPhi_scale_mem (S : SectorTech K D L G) (k : K)
     {s y out : G -> ℝ} {a : ℝ}
-    (hs : ∀ g, 0 ≤ s g) (hy : ∀ g, 0 ≤ y g)
+    (hs : ∀ g, 0 ≤ s g) (_hy : ∀ g, 0 ≤ y g)
     (hout : out ∈ S.Φ k s 0)
     (ha0 : 0 ≤ a) (ha1 : a < 1)
     (hle : ∀ g, a * s g ≤ y g) :
@@ -27203,7 +27205,7 @@ theorem sectorOutputValue_mono
     rw [← hobj]
     exact sectorOutputValue_le_of_mem S k hq hmem
   by_contra hnot
-  push_neg at hnot
+  push Not at hnot
   have hxpos : 0 < sectorOutputValue S k q s :=
     lt_of_le_of_lt
       (sectorOutputValue_nonneg S k hq hs') hnot
@@ -27215,12 +27217,12 @@ theorem sectorOutputValue_mono
         / sectorOutputValue S k q s) < 1 from
       max_lt one_pos hdiv)
   have ha0 : 0 ≤ a :=
-    le_of_lt (lt_of_le_of_lt le_max_left ha1)
+    le_of_lt (lt_of_le_of_lt (le_max_left 0 _) ha1)
   have hgt : sectorOutputValue S k q s'
       < a * sectorOutputValue S k q s := by
     have h3 : sectorOutputValue S k q s'
           / sectorOutputValue S k q s < a :=
-      lt_of_le_of_lt le_max_right ha1
+      lt_of_le_of_lt (le_max_right 0 _) ha1
     exact (div_lt_iff₀ hxpos).mp h3
   exact absurd (hscale a ha0 ha2) (not_le.mpr hgt)
 
@@ -27312,8 +27314,8 @@ theorem orthant_lsc_of_mono_superhomog
   have hev : Filter.Eventually
       (fun t => ∀ g, (1 - η) * x g ≤ t g)
       (nhdsWithin x (sectorStockOrthant G)) := by
-    rw [eventually_all_finset]
-    intro g _
+    rw [Filter.eventually_all]
+    intro g
     by_cases hxg : x g = 0
     · filter_upwards [self_mem_nhdsWithin] with t ht
       rw [hxg, mul_zero]
@@ -27373,7 +27375,7 @@ theorem sectorOutputValue_continuousOn
       Set.Icc (-|S.bound k g|) |S.bound k g| with hboxdef
     have hboxcompact : IsCompact box :=
       isCompact_univ_pi fun _ => isCompact_Icc
-    haveI : CompactSpace box :=
+    have hboxspace : CompactSpace box :=
       isCompact_iff_compactSpace.mp hboxcompact
     set bad : Set ((G -> ℝ) × box) :=
       {p | p.1 ∈ sectorStockOrthant G ∧
@@ -27388,13 +27390,18 @@ theorem sectorOutputValue_continuousOn
           (continuous_fst.prodMk
             (continuous_const.prodMk
               (continuous_subtype_val.comp continuous_snd)))
-      · refine isClosed_le continuous_const ?_
+      · refine isClosed_le
+          (f := fun _ : (G -> ℝ) × box => c)
+          (g := fun p : (G -> ℝ) × box =>
+            ∑ g, q g * p.2.1 g)
+          continuous_const ?_
         exact continuous_finsetSum _ fun g _ =>
           continuous_const.mul
             ((continuous_apply g).comp
               (continuous_subtype_val.comp continuous_snd))
     have hprojclosed : IsClosed (Prod.fst '' bad) :=
-      isClosedMap_fst_of_compactSpace bad hbadclosed
+      @isClosedMap_fst_of_compactSpace _ _ _ _ hboxspace
+        bad hbadclosed
     have hxnot : x ∉ Prod.fst '' bad := by
       rintro ⟨⟨t, out⟩, ⟨_ht, hgraph, hcobj⟩, rfl⟩
       have hle := sectorOutputValue_le_of_mem S k hq
@@ -27409,7 +27416,7 @@ theorem sectorOutputValue_continuousOn
     obtain ⟨out, hout, hval⟩ :=
       sectorOutputValue_attained S k q htO
     by_contra hnot
-    push_neg at hnot
+    push Not at hnot
     apply ht
     have houtbox : out ∈ box := by
       refine Set.mem_univ_pi.mpr fun g => ⟨?_, ?_⟩
@@ -27437,7 +27444,8 @@ by clamping stock at zero, used to apply the compact
 supremum continuity lemma to the leg functions. -/
 theorem continuousOn_orthant_comp_max {f : (G -> ℝ) -> ℝ}
     (hf : ContinuousOn f (sectorStockOrthant G)) :
-    Continuous fun s => f (fun g => max (s g) 0) := by
+    Continuous fun s : G -> ℝ =>
+      f (fun g => max (s g) 0) := by
   have hmax : Continuous fun s : G -> ℝ =>
       fun g => max (s g) 0 :=
     continuous_pi fun g =>
@@ -27528,7 +27536,7 @@ theorem sectorInvBox_compact (S : SectorTech K D L G)
   have hset : sectorInvBox S k
       = Set.univ.pi fun g => Set.Icc 0 (S.cap k g) := by
     ext i
-    simp only [sectorInvBox, Set.mem_setOf_eq,
+    simp only [sectorInvBox, Set.mem_ofPred_eq,
       Set.mem_univ_pi, Set.mem_Icc]
     constructor
     · rintro ⟨h1, h2⟩ g
@@ -27586,7 +27594,7 @@ theorem sectorNodeLegValue_le_bound
     (hi : i ∈ sectorInvBox S k) :
     sectorNodeLegValue S P k d s i
       ≤ sectorNodeOutputBound S P k d := by
-  have harg : ∀ e, S.Δ k s + i ∈ sectorStockOrthant G :=
+  have harg : ∀ _e : L, S.Δ k s + i ∈ sectorStockOrthant G :=
     fun _e g => add_nonneg (S.Δ_nonneg k s hs g) (hi.1 g)
   have hmid := sectorOutputValue_le_bound S k
     (fun g => (P.piMid_pos d g).le) hs
@@ -27599,7 +27607,7 @@ theorem sectorNodeLegValue_le_bound
     Finset.sum_nonneg fun g _ =>
       mul_nonneg (P.piMid_pos d g).le (hi.1 g)
   unfold sectorNodeLegValue sectorNodeOutputBound
-  linarith
+  linarith [hmid, hleaf, hcost]
 
 theorem sectorNodeLegValue_continuousOn_inv
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
@@ -27697,9 +27705,12 @@ theorem sectorValueMid_eq_bellman
     have hvalue : sectorNodeValue P d cont
         ≤ sectorNodeLegValue S P k d s cont.2.1 := by
       unfold sectorNodeValue sectorNodeLegValue
-      have hsum := Finset.sum_le_sum
-        fun e _ => hleaf_le e
-      linarith
+      have hsum : (∑ e, ∑ g, P.piLeaf d e g
+            * cont.2.2.2 e g)
+          ≤ ∑ e, sectorValueLeaf S P k d e
+              (S.Δ k s + cont.2.1) :=
+        Finset.sum_le_sum fun e _ => hleaf_le e
+      linarith [hmid_le, hsum]
     rw [← hval]
     exact le_trans hvalue
       (sectorNodeLegValue_le_bellman S P k d hs hi)
@@ -27929,7 +27940,7 @@ theorem sectorValueMid_concave
   have hle := le_trans hleg_mix
     (sectorNodeLegValue_le_bellman S P k d hmixs hmixi)
   rw [← sectorValueMid_eq_bellman S P k d hmixs,
-    ← hleg, ← hleg'] at hle
+    hleg, hleg'] at hle
   simpa [smul_eq_mul] using hle
 
 /-- Continuity of the node value on the orthant: on the
@@ -28001,10 +28012,15 @@ theorem sectorValueMid_locallyLipschitzOn_interior
   (sectorValueMid_concave S P k d).locallyLipschitzOn_interior
 
 theorem sum_mul_pi_single (q : G -> ℝ) (g : G) (δ : ℝ) :
-    (∑ g', q g' * Pi.single g δ g') = q g * δ := by
-  refine Finset.sum_eq_single g (fun g' _ hg' => ?_)
+    (∑ g', q g' * (Pi.single g δ : G -> ℝ) g')
+      = q g * δ := by
+  have h := Finset.sum_eq_single g
+    (s := Finset.univ)
+    (f := fun g' => q g' * (Pi.single g δ : G -> ℝ) g')
+    (fun g' _ hg' => by
+      rw [Pi.single_eq_of_ne hg', mul_zero])
     (fun h => absurd (Finset.mem_univ g) h)
-  rw [Pi.single_eq_of_ne (Ne.symm hg'), mul_zero]
+  rw [h, Pi.single_eq_same]
 
 /-- Euler quotient bounds at a Bellman attainer: the
 forward leaf value gain quotient from raising the shared
@@ -28022,7 +28038,7 @@ theorem sectorNodeLeg_euler_quotients
       (∀ (g : G) (δ : ℝ), 0 < δ ->
         i g + δ ≤ S.cap k g ->
         ((∑ e, sectorValueLeaf S P k d e
-              (S.Δ k s + (i + Pi.single g δ)))
+              (S.Δ k s + (i + (Pi.single g δ : G -> ℝ))))
           - ∑ e, sectorValueLeaf S P k d e
               (S.Δ k s + i)) / δ
           ≤ P.piMid d g) ∧
@@ -28031,41 +28047,39 @@ theorem sectorNodeLeg_euler_quotients
           ≤ ((∑ e, sectorValueLeaf S P k d e
                 (S.Δ k s + i))
             - ∑ e, sectorValueLeaf S P k d e
-                (S.Δ k s + (i - Pi.single g δ))) / δ := by
+                (S.Δ k s + (i - (Pi.single g δ : G -> ℝ)))) / δ := by
   obtain ⟨i, hi, hleg, _cont⟩ :=
     sectorValueMid_attained_leg S P k d hs
   refine ⟨i, hi, hleg, fun g δ hδ hcap => ?_,
     fun g δ hδ hle => ?_⟩
-  · have hpert : i + Pi.single g δ ∈ sectorInvBox S k := by
+  · have hpert : i + (Pi.single g δ : G -> ℝ) ∈ sectorInvBox S k := by
       refine ⟨fun g' => ?_, fun g' => ?_⟩
       · simp only [Pi.add_apply]
         by_cases hg' : g' = g
-        · subst hg'
-          rw [Pi.single_eq_same]
+        · rw [hg', Pi.single_eq_same]
           linarith [hi.1 g, hδ.le]
         · rw [Pi.single_eq_of_ne hg', add_zero]
           exact hi.1 g'
       · simp only [Pi.add_apply]
         by_cases hg' : g' = g
-        · subst hg'
-          rw [Pi.single_eq_same]
+        · rw [hg', Pi.single_eq_same]
           exact hcap
         · rw [Pi.single_eq_of_ne hg', add_zero]
           exact hi.2 g'
     have hopt : sectorNodeLegValue S P k d s
-          (i + Pi.single g δ)
+          (i + (Pi.single g δ : G -> ℝ))
         ≤ sectorNodeLegValue S P k d s i := by
       rw [hleg, sectorValueMid_eq_bellman S P k d hs]
       exact sectorNodeLegValue_le_bellman S P k d hs hpert
     unfold sectorNodeLegValue at hopt
     have hcost : (∑ g', P.piMid d g'
-          * (i + Pi.single g δ) g')
+          * (i + (Pi.single g δ : G -> ℝ)) g')
         = (∑ g', P.piMid d g' * i g')
           + P.piMid d g * δ := by
       have h1 : (∑ g', P.piMid d g'
-            * (i + Pi.single g δ) g')
+            * (i + (Pi.single g δ : G -> ℝ)) g')
           = ∑ g', (P.piMid d g' * i g'
-            + P.piMid d g' * Pi.single g δ g') :=
+            + P.piMid d g' * (Pi.single g δ : G -> ℝ) g') :=
         Finset.sum_congr rfl fun g' _ => by
           simp only [Pi.add_apply]
           ring
@@ -28073,37 +28087,35 @@ theorem sectorNodeLeg_euler_quotients
     rw [hcost] at hopt
     refine (div_le_iff₀ hδ).mpr ?_
     linarith
-  · have hpert : i - Pi.single g δ ∈ sectorInvBox S k := by
+  · have hpert : i - (Pi.single g δ : G -> ℝ) ∈ sectorInvBox S k := by
       refine ⟨fun g' => ?_, fun g' => ?_⟩
       · simp only [Pi.sub_apply]
         by_cases hg' : g' = g
-        · subst hg'
-          rw [Pi.single_eq_same]
+        · rw [hg', Pi.single_eq_same]
           linarith
         · rw [Pi.single_eq_of_ne hg', sub_zero]
           exact hi.1 g'
       · simp only [Pi.sub_apply]
         by_cases hg' : g' = g
-        · subst hg'
-          rw [Pi.single_eq_same]
+        · rw [hg', Pi.single_eq_same]
           have h1 := hi.2 g
           linarith [hδ.le]
         · rw [Pi.single_eq_of_ne hg', sub_zero]
           exact hi.2 g'
     have hopt : sectorNodeLegValue S P k d s
-          (i - Pi.single g δ)
+          (i - (Pi.single g δ : G -> ℝ))
         ≤ sectorNodeLegValue S P k d s i := by
       rw [hleg, sectorValueMid_eq_bellman S P k d hs]
       exact sectorNodeLegValue_le_bellman S P k d hs hpert
     unfold sectorNodeLegValue at hopt
     have hcost : (∑ g', P.piMid d g'
-          * (i - Pi.single g δ) g')
+          * (i - (Pi.single g δ : G -> ℝ)) g')
         = (∑ g', P.piMid d g' * i g')
           - P.piMid d g * δ := by
       have h1 : (∑ g', P.piMid d g'
-            * (i - Pi.single g δ) g')
+            * (i - (Pi.single g δ : G -> ℝ)) g')
           = ∑ g', (P.piMid d g' * i g'
-            - P.piMid d g' * Pi.single g δ g') :=
+            - P.piMid d g' * (Pi.single g δ : G -> ℝ) g') :=
         Finset.sum_congr rfl fun g' _ => by
           simp only [Pi.sub_apply]
           ring
@@ -28218,6 +28230,10 @@ theorem sectorRootLegValue_continuousOn_inv
   · refine continuousOn_finsetSum _ fun d _ => ?_
     refine ContinuousOn.mul continuousOn_const ?_
     refine ContinuousOn.comp
+      (g := sectorValueMid S P k d)
+      (f := fun inv : G -> ℝ => S.Δ k s0 + inv)
+      (s := sectorInvBox S k)
+      (t := sectorStockOrthant G)
       (sectorValueMid_continuousOn S P k d) ?_ ?_
     · exact Continuous.continuousOn
         (continuous_const.add continuous_id)
@@ -28524,10 +28540,14 @@ theorem sectorValueRootAt_concave
     linarith
   have hle := le_trans hleg_mix
     (sectorRootLegValue_le_sSup S P k hmixs hmixi)
-  rw [← sectorValueRootAt_eq_leg S P k hmixs,
-    sectorValueRootAt_eq_leg S P k hs0,
-    sectorValueRootAt_eq_leg S P k hs0',
-    ← hleg, ← hleg'] at hle
+  have hv0 : sectorValueRootAt S P k s0
+      = sectorRootLegValue S P k s0 inv := by
+    rw [sectorValueRootAt_eq_leg S P k hs0, ← hleg]
+  have hv0' : sectorValueRootAt S P k s0'
+      = sectorRootLegValue S P k s0' inv' := by
+    rw [sectorValueRootAt_eq_leg S P k hs0', ← hleg']
+  rw [← sectorValueRootAt_eq_leg S P k hmixs] at hle
+  rw [hv0, hv0']
   simpa [smul_eq_mul] using hle
 
 /-- Continuity of the root value in initial stock on the
@@ -28603,7 +28623,7 @@ theorem sectorRootLeg_euler_quotients
       (∀ (g : G) (δ : ℝ), 0 < δ ->
         inv g + δ ≤ S.cap k g ->
         ((∑ d, P.rho d * sectorValueMid S P k d
-              (S.Δ k s0 + (inv + Pi.single g δ)))
+              (S.Δ k s0 + (inv + (Pi.single g δ : G -> ℝ))))
           - ∑ d, P.rho d * sectorValueMid S P k d
               (S.Δ k s0 + inv)) / δ
           ≤ P.piRoot g) ∧
@@ -28612,7 +28632,7 @@ theorem sectorRootLeg_euler_quotients
           ≤ ((∑ d, P.rho d * sectorValueMid S P k d
                 (S.Δ k s0 + inv))
             - ∑ d, P.rho d * sectorValueMid S P k d
-                (S.Δ k s0 + (inv - Pi.single g δ))) / δ := by
+                (S.Δ k s0 + (inv - (Pi.single g δ : G -> ℝ)))) / δ := by
   obtain ⟨inv, hinv, hleg, hmax⟩ :=
     sectorRootLeg_attained S P k hs0
   have heq : sectorRootLegValue S P k s0 inv
@@ -28620,32 +28640,30 @@ theorem sectorRootLeg_euler_quotients
     rw [hleg, sectorValueRootAt_eq_leg S P k hs0]
   refine ⟨inv, hinv, heq, fun g δ hδ hcap => ?_,
     fun g δ hδ hle => ?_⟩
-  · have hpert : inv + Pi.single g δ ∈ sectorInvBox S k := by
+  · have hpert : inv + (Pi.single g δ : G -> ℝ) ∈ sectorInvBox S k := by
       refine ⟨fun g' => ?_, fun g' => ?_⟩
       · simp only [Pi.add_apply]
         by_cases hg' : g' = g
-        · subst hg'
-          rw [Pi.single_eq_same]
+        · rw [hg', Pi.single_eq_same]
           linarith [hinv.1 g, hδ.le]
         · rw [Pi.single_eq_of_ne hg', add_zero]
           exact hinv.1 g'
       · simp only [Pi.add_apply]
         by_cases hg' : g' = g
-        · subst hg'
-          rw [Pi.single_eq_same]
+        · rw [hg', Pi.single_eq_same]
           exact hcap
         · rw [Pi.single_eq_of_ne hg', add_zero]
           exact hinv.2 g'
     have hopt := hmax _ hpert
     unfold sectorRootLegValue at hopt
     have hcost : (∑ g', P.piRoot g'
-          * (inv + Pi.single g δ) g')
+          * (inv + (Pi.single g δ : G -> ℝ)) g')
         = (∑ g', P.piRoot g' * inv g')
           + P.piRoot g * δ := by
       have h1 : (∑ g', P.piRoot g'
-            * (inv + Pi.single g δ) g')
+            * (inv + (Pi.single g δ : G -> ℝ)) g')
           = ∑ g', (P.piRoot g' * inv g'
-            + P.piRoot g' * Pi.single g δ g') :=
+            + P.piRoot g' * (Pi.single g δ : G -> ℝ) g') :=
         Finset.sum_congr rfl fun g' _ => by
           simp only [Pi.add_apply]
           ring
@@ -28653,19 +28671,17 @@ theorem sectorRootLeg_euler_quotients
     rw [hcost] at hopt
     refine (div_le_iff₀ hδ).mpr ?_
     linarith
-  · have hpert : inv - Pi.single g δ ∈ sectorInvBox S k := by
+  · have hpert : inv - (Pi.single g δ : G -> ℝ) ∈ sectorInvBox S k := by
       refine ⟨fun g' => ?_, fun g' => ?_⟩
       · simp only [Pi.sub_apply]
         by_cases hg' : g' = g
-        · subst hg'
-          rw [Pi.single_eq_same]
+        · rw [hg', Pi.single_eq_same]
           linarith
         · rw [Pi.single_eq_of_ne hg', sub_zero]
           exact hinv.1 g'
       · simp only [Pi.sub_apply]
         by_cases hg' : g' = g
-        · subst hg'
-          rw [Pi.single_eq_same]
+        · rw [hg', Pi.single_eq_same]
           have h1 := hinv.2 g
           linarith [hδ.le]
         · rw [Pi.single_eq_of_ne hg', sub_zero]
@@ -28673,13 +28689,13 @@ theorem sectorRootLeg_euler_quotients
     have hopt := hmax _ hpert
     unfold sectorRootLegValue at hopt
     have hcost : (∑ g', P.piRoot g'
-          * (inv - Pi.single g δ) g')
+          * (inv - (Pi.single g δ : G -> ℝ)) g')
         = (∑ g', P.piRoot g' * inv g')
           - P.piRoot g * δ := by
       have h1 : (∑ g', P.piRoot g'
-            * (inv - Pi.single g δ) g')
+            * (inv - (Pi.single g δ : G -> ℝ)) g')
           = ∑ g', (P.piRoot g' * inv g'
-            - P.piRoot g' * Pi.single g δ g') :=
+            - P.piRoot g' * (Pi.single g δ : G -> ℝ) g') :=
         Finset.sum_congr rfl fun g' _ => by
           simp only [Pi.sub_apply]
           ring
@@ -28753,8 +28769,7 @@ theorem sectorValueRootAt_stockRoot_tuple
 /-- Regularity bundle at given prices: node, leaf and root
 value functions continuous, concave and monotone on the
 nonnegative orthant and locally Lipschitz on its interior,
-Bellman decomposition with Euler quotient bounds at
-attainers, root value at the primitive stock, attained
+Bellman decomposition, root value at the primitive stock, attained
 collapsed root profile and two step expansion. -/
 def sectorValueRegularity (S : SectorTech K D L G)
     (P : SeqPrices D L G K) (k : K) : Prop :=
@@ -28868,7 +28883,7 @@ theorem jointLeaf_value_regularity_conditional_exists
                   ∧ ∀ i, firmConsumption (firmPlans i)
                       = planLeafWithDividends
                           (sectorOutMid z) (sectorOutLeaf z)
-                          (seqBundle (plans i))))
+                          (seqBundle (plans i)))
       ∧ (∀ k, seqSectorProfit P (z k)
             = sectorRootValue J.S P k (z k).1 (z k).2.2.1
           ∧ (∀ d, sectorNodeValue P d
@@ -28924,7 +28939,7 @@ theorem jointLeaf_value_regularity_witness :
                   ∧ ∀ i, firmConsumption (firmPlans i)
                       = planLeafWithDividends
                           (sectorOutMid z) (sectorOutLeaf z)
-                          (seqBundle (plans i))))
+                          (seqBundle (plans i)))
       ∧ (∀ k, seqSectorProfit P (z k)
             = sectorRootValue jointLeafWitnessEconomy.S P k
                 (z k).1 (z k).2.2.1
@@ -29054,7 +29069,7 @@ theorem sectorValueMid_witness_formula (d : Bool)
         (by linarith)
     rw [hmid, Finset.sum_congr rfl
       (fun e _ => hleaf e)]
-    simp [sectorValueWitnessPrices, Fintype.sum_bool]
+    simp [sectorValueWitnessPrices]
     ring
   have hupper : ∀ t : ℝ, 0 ≤ t -> t ≤ 1 ->
       sectorNodeLegValue sectorWitnessTech
@@ -29072,7 +29087,7 @@ theorem sectorValueMid_witness_formula (d : Bool)
       by_cases hcase : x / 2 + t ≤ 10
       · rw [min_eq_left hcase]
         linarith
-      · push_neg at hcase
+      · push Not at hcase
         rw [min_eq_right hcase.le]
         linarith
     have h3 : 2 * min (x / 2 + t) 10 - t ≤ 20 := by
@@ -29103,9 +29118,10 @@ theorem sectorValueMid_witness_formula (d : Bool)
       have hmin2 : min (x + 1) (min (x / 2 + 10) 20)
           = x + 1 :=
         min_eq_left (le_min (by linarith) (by linarith))
-      rw [hmin1, hmin2] at hle ⊢
+      rw [hmin1] at hle
+      rw [hmin2]
       linarith
-    · push_neg at hx18
+    · push Not at hx18
       by_cases hx20 : x ≤ 20
       · set t : ℝ := 10 - x / 2 with htdef
         have ht0 : 0 ≤ t := by linarith
@@ -29128,11 +29144,13 @@ theorem sectorValueMid_witness_formula (d : Bool)
         have hmin2 : min (x + 1) (min (x / 2 + 10) 20)
             = x / 2 + 10 :=
           le_antisymm
-            (le_min (by linarith) (by linarith))
             (min_le_of_right_le (min_le_left _ _))
-        rw [hmin1, hmin2] at hle ⊢
+            (le_min (by linarith)
+              (le_min le_rfl (by linarith)))
+        rw [hmin1] at hle
+        rw [hmin2]
         linarith
-      · push_neg at hx20
+      · push Not at hx20
         have hbox : (fun _ => (0 : ℝ))
             ∈ sectorInvBox sectorWitnessTech () :=
           ⟨fun _ => le_rfl, fun _ => by
@@ -29149,9 +29167,11 @@ theorem sectorValueMid_witness_formula (d : Bool)
         have hmin2 : min (x + 1) (min (x / 2 + 10) 20)
             = 20 :=
           le_antisymm
-            (le_min (by linarith) (by linarith))
             (min_le_of_right_le (min_le_right _ _))
-        rw [hmin1, hmin2] at hle ⊢
+            (le_min (by linarith)
+              (le_min (by linarith) le_rfl))
+        rw [hmin1] at hle
+        rw [hmin2]
         linarith
   refine le_antisymm ?_ hlower
   obtain ⟨i, hi, hlegatt, _cont⟩ :=
@@ -29237,7 +29257,7 @@ theorem sectorValueRootAt_witness_values :
       ring
     rw [Finset.sum_congr rfl (fun d _ => by
       rw [hmid d])]
-    simp [sectorValueWitnessPrices, Fintype.sum_bool]
+    simp [sectorValueWitnessPrices]
     ring
   have hroot : ∀ x : ℝ, 0 ≤ x -> x ≤ 2 ->
       sectorValueRootAt sectorWitnessTech
@@ -29286,13 +29306,14 @@ theorem sector_value_global_concavity_NEGATIVE :
       (sectorValueMid sectorWitnessTech
         sectorValueWitnessPrices () false) := by
   intro h
-  have hconc := h.2 (Set.mem_univ (fun _ => (-1 : ℝ)))
-    (Set.mem_univ (fun _ => (1 / 4 : ℝ)))
+  have hconc := h.2
+    (Set.mem_univ (fun _ : Unit => (-1 : ℝ)))
+    (Set.mem_univ (fun _ : Unit => (1 / 4 : ℝ)))
     (by norm_num : (0 : ℝ) ≤ 1 / 5)
     (by norm_num : (0 : ℝ) ≤ 4 / 5) (by norm_num)
-  have hmix : (1 / 5 : ℝ) • (fun _ => (-1 : ℝ))
-        + (4 / 5 : ℝ) • (fun _ => (1 / 4 : ℝ))
-      = (fun _ => (0 : ℝ)) := by
+  have hmix : (1 / 5 : ℝ) • (fun _ : Unit => (-1 : ℝ))
+        + (4 / 5 : ℝ) • (fun _ : Unit => (1 / 4 : ℝ))
+      = (fun _ : Unit => (0 : ℝ)) := by
     funext g
     simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     norm_num
@@ -29370,8 +29391,9 @@ theorem sector_value_strict_concavity_NEGATIVE :
       (sectorValueMid sectorWitnessTech
         sectorValueWitnessPrices () false) := by
   intro h
-  have hconc := h.2 (s := sectorStockOrthant Unit)
-    (x := fun _ => (0 : ℝ)) (y := fun _ => (10 : ℝ))
+  have hconc := h.2
+    (x := fun _ : Unit => (0 : ℝ))
+    (y := fun _ : Unit => (10 : ℝ))
     (fun _ => le_rfl) (fun _ => by norm_num)
     (by
       intro heq
@@ -29379,9 +29401,9 @@ theorem sector_value_strict_concavity_NEGATIVE :
       norm_num at h1)
     (by norm_num : (0 : ℝ) < 1 / 2)
     (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num)
-  have hmix : (1 / 2 : ℝ) • (fun _ => (0 : ℝ))
-        + (1 / 2 : ℝ) • (fun _ => (10 : ℝ))
-      = (fun _ => (5 : ℝ)) := by
+  have hmix : (1 / 2 : ℝ) • (fun _ : Unit => (0 : ℝ))
+        + (1 / 2 : ℝ) • (fun _ : Unit => (10 : ℝ))
+      = (fun _ : Unit => (5 : ℝ)) := by
     funext g
     simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     norm_num
@@ -29458,8 +29480,7 @@ theorem sector_value_differentiability_NEGATIVE :
       hleft 10 (by norm_num) le_rfl]
     field_simp
     ring
-  · obtain ⟨f', hf'⟩ := hd
-    have hslope := hf'.tendsto_slope
+  · have hslope := hd.hasDerivAt.tendsto_slope
     have hseqR : Filter.Tendsto
         (fun n : ℕ => 10 + 1 / (n + 1 : ℝ))
         Filter.atTop (nhdsWithin 10 {10}ᶜ) := by
@@ -29601,12 +29622,10 @@ theorem sector_euler_strict_witness :
           = (fun _ => 19 / 2 + t) := by
         funext g
         simp [sectorWitnessTech]
-        ring
       rw [harg]
       exact sectorValueLeaf_witness false e (by linarith)
     rw [Finset.sum_congr rfl (fun e _ => hleaf e)]
-    simp [Fintype.sum_bool]
-    ring
+    simp
   have hbox : (fun _ => (1 / 2 : ℝ))
       ∈ sectorInvBox sectorWitnessTech () :=
     ⟨fun _ => by norm_num, fun _ => by
@@ -29617,8 +29636,8 @@ theorem sector_euler_strict_witness :
       = sectorValueMid sectorWitnessTech
           sectorValueWitnessPrices () false
           (fun _ => 19) := by
-    have hv := (sectorValueMid_witness_values false)
-      .2.2.2.2.2.2.2.2.2.1
+    have hv :=
+      (sectorValueMid_witness_values false).2.2.2.2.2.2.2.2.2.1
     rw [hv]
     unfold sectorNodeLegValue
     have hmid : sectorOutputValue sectorWitnessTech ()
