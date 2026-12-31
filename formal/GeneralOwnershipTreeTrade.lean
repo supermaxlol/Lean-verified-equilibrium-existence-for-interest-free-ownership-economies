@@ -36074,9 +36074,9 @@ theorem hhTrimFactor_mem (J : JointLeafEconomy I K D L G)
   unfold hhTrimFactor
   by_cases h : seqMidSpend P (hhPlanOfStateLeg s leg) d
       ≤ hhStateResources J P z i t d
-  · rw [if_pos h]
+  · simp only [h, ↓reduceIte]
     exact ⟨zero_le_one, le_refl 1⟩
-  · rw [if_neg h]
+  · simp only [h, ↓reduceIte]
     have hspend : 0 < seqMidSpend P
         (hhPlanOfStateLeg s leg) d :=
       lt_of_le_of_lt (ht d) (lt_of_not_ge h)
@@ -36106,9 +36106,9 @@ theorem seqMidSpend_trimLeg (J : JointLeafEconomy I K D L G)
     exact Finset.sum_congr rfl fun g _ => by ring
   · refine Finset.sum_congr rfl fun k _ => ?_
     by_cases hr : P.r1 d k = 0
-    · rw [if_pos hr, hr]
+    · simp only [hr, ↓reduceIte]
       ring
-    · rw [if_neg hr]
+    · simp only [hr, ↓reduceIte]
       ring
 
 /-- A trimmed feasible leg is feasible at the solvent
@@ -36128,18 +36128,18 @@ theorem hhLegFeasible_trim (J : JointLeafEconomy I K D L G)
   · show 0 ≤ (hhTrimLeg J P z i s t leg).2.2 d k
     unfold hhTrimLeg
     by_cases hr : P.r1 d k = 0
-    · rw [if_pos hr]
+    · simp only [hr, ↓reduceIte]
       exact hleg.2.2.1 d k
-    · rw [if_neg hr]
+    · simp only [hr, ↓reduceIte]
       exact mul_nonneg
         (hhTrimFactor_mem J P z i s t leg ht d).1
         (hleg.2.2.1 d k)
   · show (hhTrimLeg J P z i s t leg).2.2 d k ≤ 1
     unfold hhTrimLeg
     by_cases hr : P.r1 d k = 0
-    · rw [if_pos hr]
+    · simp only [hr, ↓reduceIte]
       exact hleg.2.2.2.1 d k
-    · rw [if_neg hr]
+    · simp only [hr, ↓reduceIte]
       calc hhTrimFactor J P z i s t leg d * leg.2.2 d k
           ≤ 1 * 1 := mul_le_mul
             (hhTrimFactor_mem J P z i s t leg ht d).2
@@ -36149,9 +36149,9 @@ theorem hhLegFeasible_trim (J : JointLeafEconomy I K D L G)
     unfold hhTrimFactor
     by_cases h : seqMidSpend P (hhPlanOfStateLeg s leg) d
         ≤ hhStateResources J P z i t d
-    · rw [if_pos h, one_mul]
+    · simp only [h, ↓reduceIte, one_mul]
       exact h
-    · rw [if_neg h]
+    · simp only [h, ↓reduceIte]
       have hspend : 0 < seqMidSpend P
           (hhPlanOfStateLeg s leg) d :=
         lt_of_le_of_lt (ht d) (lt_of_not_ge h)
@@ -36172,9 +36172,9 @@ theorem hhTrimFactor_excess_le (J : JointLeafEconomy I K D L G)
   unfold hhTrimFactor
   by_cases h : seqMidSpend P (hhPlanOfStateLeg s leg) d
       ≤ hhStateResources J P z i t d
-  · rw [if_pos h]
+  · simp only [h, ↓reduceIte]
     simp [abs_nonneg]
-  · rw [if_neg h]
+  · simp only [h, ↓reduceIte]
     have hspend : 0 < seqMidSpend P
         (hhPlanOfStateLeg s leg) d :=
       lt_of_le_of_lt (ht d) (lt_of_not_ge h)
@@ -36184,7 +36184,6 @@ theorem hhTrimFactor_excess_le (J : JointLeafEconomy I K D L G)
         = seqMidSpend P (hhPlanOfStateLeg s leg) d
           - hhStateResources J P z i t d := by
       field_simp
-      ring
     rw [heq]
     have hle : seqMidSpend P (hhPlanOfStateLeg s leg) d
         - hhStateResources J P z i t d
@@ -36387,9 +36386,9 @@ theorem hhConsumption_apply (dm : K -> D -> G -> ℝ)
     (dl : K -> D -> L -> G -> ℝ) (s : hhState D G K)
     (leg : hhLeg D L G K) (g : G) :
     hhConsumption dm dl s leg (Sum.inl ()) g = s.1 g
-      ∧ ∀ d, hhConsumption dm dl s leg
+      ∧ (∀ d, hhConsumption dm dl s leg
             (Sum.inr (Sum.inl d)) g
-          = leg.1 d g + ∑ k, s.2.1 k * dm k d g
+          = leg.1 d g + ∑ k, s.2.1 k * dm k d g)
       ∧ ∀ d e, hhConsumption dm dl s leg
             (Sum.inr (Sum.inr (d, e))) g
           = leg.2.1 d e g
@@ -36431,17 +36430,17 @@ theorem hhLipC0_nonneg (P : SeqPrices D L G K)
       Finset.sum_nonneg fun g _ => abs_nonneg _
   have hmid : 0 ≤ ∑ d, ∑ g, 1 / P.piMid d g :=
     Finset.sum_nonneg fun d _ => Finset.sum_nonneg fun g _ =>
-      by positivity
+      div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le)
   have hleaf : 0 ≤ ∑ d, ∑ e, ∑ g, 1 / P.piLeaf d e g :=
     Finset.sum_nonneg fun d _ => Finset.sum_nonneg fun e _ =>
-      Finset.sum_nonneg fun g _ => by positivity
+      Finset.sum_nonneg fun g _ => div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le)
   have hdl : 0 ≤ ∑ d, ∑ e, ∑ g, ∑ k,
         if P.r1 d k = 0 then 0 else |dl k d e g| / P.r1 d k :=
     Finset.sum_nonneg fun d _ => Finset.sum_nonneg fun e _ =>
       Finset.sum_nonneg fun g _ => Finset.sum_nonneg fun k _ => by
         by_cases hr : P.r1 d k = 0
-        · rw [if_pos hr]
-        · rw [if_neg hr]
+        · simp only [hr, ↓reduceIte]
+        · simp only [hr, ↓reduceIte]
           exact div_nonneg (abs_nonneg _)
             (P.r1_nonneg d k)
   have hA := hhLipA_nonneg P
@@ -36476,6 +36475,7 @@ theorem hhConsumption_trim_dist_le
     have hsingle : (1 + ∑ k, P.r1 d k)
         ≤ ∑ d', (1 + ∑ k, P.r1 d' k) :=
       Finset.single_le_sum
+        (f := fun d' => 1 + ∑ k, P.r1 d' k)
         (fun d' _ => by
           have hr : 0 ≤ ∑ k, P.r1 d' k :=
             Finset.sum_nonneg fun k _ => P.r1_nonneg d' k
@@ -36500,11 +36500,11 @@ theorem hhConsumption_trim_dist_le
               Finset.sum_nonneg fun g _ => abs_nonneg _
         have hmid : 0 ≤ ∑ d, ∑ g, 1 / P.piMid d g :=
           Finset.sum_nonneg fun d _ =>
-            Finset.sum_nonneg fun g _ => by positivity
+            Finset.sum_nonneg fun g _ => div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le)
         have hleaf : 0 ≤ ∑ d, ∑ e, ∑ g, 1 / P.piLeaf d e g :=
           Finset.sum_nonneg fun d _ =>
             Finset.sum_nonneg fun e _ =>
-              Finset.sum_nonneg fun g _ => by positivity
+              Finset.sum_nonneg fun g _ => div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le)
         have hdl : 0 ≤ ∑ d, ∑ e, ∑ g, ∑ k,
               if P.r1 d k = 0 then 0
               else |dl k d e g| / P.r1 d k :=
@@ -36513,8 +36513,8 @@ theorem hhConsumption_trim_dist_le
               Finset.sum_nonneg fun g _ =>
                 Finset.sum_nonneg fun k _ => by
                   by_cases hr : P.r1 d k = 0
-                  · rw [if_pos hr]
-                  · rw [if_neg hr]
+                  · simp only [hr, ↓reduceIte]
+                  · simp only [hr, ↓reduceIte]
                     exact div_nonneg (abs_nonneg _)
                       (P.r1_nonneg d k)
         nlinarith [hmid, hleaf, hdl, hA, hdm]
@@ -36600,16 +36600,16 @@ theorem hhConsumption_trim_dist_le
           have hsingle : 1 / P.piMid d g
               ≤ ∑ d', ∑ g', 1 / P.piMid d' g' :=
             le_trans (Finset.single_le_sum
-              (fun g' _ => by positivity : ∀ g' ∈ Finset.univ,
+              (fun g' _ => div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le) : ∀ g' ∈ Finset.univ,
                 0 ≤ 1 / P.piMid d g') (Finset.mem_univ g))
               (Finset.single_le_sum
                 (fun d' _ => Finset.sum_nonneg fun g' _ =>
-                  by positivity) (Finset.mem_univ d))
+                  div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le)) (Finset.mem_univ d))
           have hleaf : 0 ≤ ∑ d', ∑ e, ∑ g',
               1 / P.piLeaf d' e g' :=
             Finset.sum_nonneg fun d' _ =>
               Finset.sum_nonneg fun e _ =>
-                Finset.sum_nonneg fun g' _ => by positivity
+                Finset.sum_nonneg fun g' _ => div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le)
           have hdl : 0 ≤ ∑ d', ∑ e, ∑ g', ∑ k,
                 if P.r1 d' k = 0 then 0
                 else |dl k d' e g'| / P.r1 d' k :=
@@ -36618,13 +36618,13 @@ theorem hhConsumption_trim_dist_le
                 Finset.sum_nonneg fun g' _ =>
                   Finset.sum_nonneg fun k _ => by
                     by_cases hr : P.r1 d' k = 0
-                    · rw [if_pos hr]
-                    · rw [if_neg hr]
+                    · simp only [hr, ↓reduceIte]
+                    · simp only [hr, ↓reduceIte]
                       exact div_nonneg (abs_nonneg _)
                         (P.r1_nonneg d' k)
           have hmidnn : 0 ≤ ∑ d', ∑ g', 1 / P.piMid d' g' :=
             Finset.sum_nonneg fun d' _ =>
-              Finset.sum_nonneg fun g' _ => by positivity
+              Finset.sum_nonneg fun g' _ => div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le)
           have hdmnn : 0 ≤ ∑ k, ∑ d', ∑ g', |dm k d' g'| :=
             Finset.sum_nonneg fun k _ =>
               Finset.sum_nonneg fun d' _ =>
@@ -36713,15 +36713,17 @@ theorem hhConsumption_trim_dist_le
               · have htrim : (hhTrimLeg J P z i s t leg).2.2 d k
                     = leg.2.2 d k := by
                   unfold hhTrimLeg
-                  rw [if_pos hr]
-                rw [htrim, if_pos hr]
+                  simp only [hr, ↓reduceIte]
+                rw [htrim]
+                simp only [hr, ↓reduceIte]
                 simp
               · have htrim : (hhTrimLeg J P z i s t leg).2.2 d k
                     = hhTrimFactor J P z i s t leg d
                       * leg.2.2 d k := by
                   unfold hhTrimLeg
-                  rw [if_neg hr]
-                rw [htrim, if_neg hr]
+                  simp only [hr, ↓reduceIte]
+                rw [htrim]
+                simp only [hr, ↓reduceIte]
                 have hrpos : 0 < P.r1 d k :=
                   lt_of_le_of_ne (P.r1_nonneg d k)
                     (Ne.symm hr)
@@ -36771,8 +36773,8 @@ theorem hhConsumption_trim_dist_le
               le_trans (Finset.single_le_sum
                 (fun g' _ => Finset.sum_nonneg fun k _ => by
                   by_cases hr : P.r1 d k = 0
-                  · rw [if_pos hr]
-                  · rw [if_neg hr]
+                  · simp only [hr, ↓reduceIte]
+                  · simp only [hr, ↓reduceIte]
                     exact div_nonneg (abs_nonneg _)
                       (P.r1_nonneg d k))
                 (Finset.mem_univ g))
@@ -36780,8 +36782,8 @@ theorem hhConsumption_trim_dist_le
                   (fun e' _ => Finset.sum_nonneg fun g' _ =>
                     Finset.sum_nonneg fun k _ => by
                       by_cases hr : P.r1 d k = 0
-                      · rw [if_pos hr]
-                      · rw [if_neg hr]
+                      · simp only [hr, ↓reduceIte]
+                      · simp only [hr, ↓reduceIte]
                         exact div_nonneg (abs_nonneg _)
                           (P.r1_nonneg d k))
                   (Finset.mem_univ e))
@@ -36790,8 +36792,8 @@ theorem hhConsumption_trim_dist_le
                       Finset.sum_nonneg fun g' _ =>
                         Finset.sum_nonneg fun k _ => by
                           by_cases hr : P.r1 d' k = 0
-                          · rw [if_pos hr]
-                          · rw [if_neg hr]
+                          · simp only [hr, ↓reduceIte]
+                          · simp only [hr, ↓reduceIte]
                             exact div_nonneg (abs_nonneg _)
                               (P.r1_nonneg d' k))
                     (Finset.mem_univ d)))
@@ -36814,23 +36816,23 @@ theorem hhConsumption_trim_dist_le
           have hsingle : 1 / P.piLeaf d e g
               ≤ ∑ d', ∑ e', ∑ g', 1 / P.piLeaf d' e' g' :=
             le_trans (Finset.single_le_sum
-              (fun g' _ => by positivity : ∀ g' ∈ Finset.univ,
+              (fun g' _ => div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le) : ∀ g' ∈ Finset.univ,
                 0 ≤ 1 / P.piLeaf d e g') (Finset.mem_univ g))
               (le_trans (Finset.single_le_sum
                 (fun e' _ => Finset.sum_nonneg fun g' _ =>
-                  by positivity) (Finset.mem_univ e))
+                  div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le)) (Finset.mem_univ e))
                 (Finset.single_le_sum
                   (fun d' _ => Finset.sum_nonneg fun e' _ =>
-                    Finset.sum_nonneg fun g' _ => by positivity)
+                    Finset.sum_nonneg fun g' _ => div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le))
                   (Finset.mem_univ d)))
           have hmid : 0 ≤ ∑ d', ∑ g', 1 / P.piMid d' g' :=
             Finset.sum_nonneg fun d' _ =>
-              Finset.sum_nonneg fun g' _ => by positivity
+              Finset.sum_nonneg fun g' _ => div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le)
           have hleafnn : 0 ≤ ∑ d', ∑ e', ∑ g',
               1 / P.piLeaf d' e' g' :=
             Finset.sum_nonneg fun d' _ =>
               Finset.sum_nonneg fun e' _ =>
-                Finset.sum_nonneg fun g' _ => by positivity
+                Finset.sum_nonneg fun g' _ => div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le)
           have hdlnn : 0 ≤ ∑ d', ∑ e', ∑ g', ∑ k,
                 if P.r1 d' k = 0 then 0
                 else |dl k d' e' g'| / P.r1 d' k :=
@@ -36839,8 +36841,8 @@ theorem hhConsumption_trim_dist_le
                 Finset.sum_nonneg fun g' _ =>
                   Finset.sum_nonneg fun k _ => by
                     by_cases hr : P.r1 d' k = 0
-                    · rw [if_pos hr]
-                    · rw [if_neg hr]
+                    · simp only [hr, ↓reduceIte]
+                    · simp only [hr, ↓reduceIte]
                       exact div_nonneg (abs_nonneg _)
                         (P.r1_nonneg d' k)
           have hdmnn : 0 ≤ ∑ k, ∑ d', ∑ g', |dm k d' g'| :=
@@ -36922,10 +36924,10 @@ theorem hhLipRc_nonneg (J : JointLeafEconomy I K D L G)
         abs_nonneg _
   have hmid : 0 ≤ ∑ d, ∑ g, 1 / P.piMid d g :=
     Finset.sum_nonneg fun d _ => Finset.sum_nonneg fun g _ =>
-      by positivity
+      div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le)
   have hleaf : 0 ≤ ∑ d, ∑ e, ∑ g, 1 / P.piLeaf d e g :=
     Finset.sum_nonneg fun d _ => Finset.sum_nonneg fun e _ =>
-      Finset.sum_nonneg fun g _ => by positivity
+      Finset.sum_nonneg fun g _ => div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le)
   have hres := hhLipResB_nonneg J P z i hR
   nlinarith [mul_nonneg hR hdm, mul_nonneg hres
     (add_nonneg hmid hleaf)]
@@ -36942,7 +36944,9 @@ theorem hhConsumption_mem_closedBall
     (hleg : hhLegFeasible J P z i s leg) :
     hhConsumption dm dl s leg
       ∈ Metric.closedBall 0 (hhLipRc J P z dm dl i R) := by
-  have hsdist : dist s 0 ≤ R := hsball
+  have hsdist : ‖s‖ ≤ R := by
+    have h : dist s 0 ≤ R := hsball
+    simpa [dist_eq_norm] using h
   have hcoord := hhState_coord_dist_le s 0
   have hcoordR : (∀ g, |s.1 g| ≤ R)
       ∧ (∀ k, |s.2.1 k| ≤ R)
@@ -36988,7 +36992,9 @@ theorem hhConsumption_mem_closedBall
       linarith
     refine le_trans hterm ?_
     unfold hhLipResB
-    refine Finset.single_le_sum (fun d' _ => ?_)
+    refine Finset.single_le_sum
+      (f := fun d' => |seqNodeEndowmentValue J P z i d'|
+        + (∑ k, P.r1 d' k) * R + R) (fun d' _ => ?_)
       (Finset.mem_univ d)
     have hr : 0 ≤ ∑ k, P.r1 d' k :=
       Finset.sum_nonneg fun k _ => P.r1_nonneg d' k
@@ -37004,10 +37010,10 @@ theorem hhConsumption_mem_closedBall
         abs_nonneg _
   have hmidnn : 0 ≤ ∑ d, ∑ g, 1 / P.piMid d g :=
     Finset.sum_nonneg fun d _ => Finset.sum_nonneg fun g _ =>
-      by positivity
+      div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le)
   have hleafnn : 0 ≤ ∑ d, ∑ e, ∑ g, 1 / P.piLeaf d e g :=
     Finset.sum_nonneg fun d _ => Finset.sum_nonneg fun e _ =>
-      Finset.sum_nonneg fun g _ => by positivity
+      Finset.sum_nonneg fun g _ => div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le)
   rw [Metric.mem_closedBall]
   rw [dist_pi_le_iff (hhLipRc_nonneg J P z dm dl i hR)]
   intro n
@@ -37056,12 +37062,12 @@ theorem hhConsumption_mem_closedBall
               have h1 : 1 / P.piMid d g
                   ≤ ∑ d', ∑ g', 1 / P.piMid d' g' :=
                 le_trans (Finset.single_le_sum
-                  (fun g' _ => by positivity :
+                  (fun g' _ => div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le) :
                     ∀ g' ∈ Finset.univ, 0 ≤ 1 / P.piMid d g')
                   (Finset.mem_univ g))
                   (Finset.single_le_sum
                     (fun d' _ => Finset.sum_nonneg fun g' _ =>
-                      by positivity) (Finset.mem_univ d))
+                      div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le)) (Finset.mem_univ d))
               linarith [hleafnn]
             calc hhStateResources J P z i s d / P.piMid d g
                 ≤ hhLipResB J P z i R / P.piMid d g :=
@@ -37122,17 +37128,17 @@ theorem hhConsumption_mem_closedBall
               have h1 : 1 / P.piLeaf d e g
                   ≤ ∑ d', ∑ e', ∑ g', 1 / P.piLeaf d' e' g' :=
                 le_trans (Finset.single_le_sum
-                  (fun g' _ => by positivity :
+                  (fun g' _ => div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le) :
                     ∀ g' ∈ Finset.univ,
                       0 ≤ 1 / P.piLeaf d e g')
                   (Finset.mem_univ g))
                   (le_trans (Finset.single_le_sum
                     (fun e' _ => Finset.sum_nonneg fun g' _ =>
-                      by positivity) (Finset.mem_univ e))
+                      div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le)) (Finset.mem_univ e))
                     (Finset.single_le_sum
                       (fun d' _ => Finset.sum_nonneg fun e' _ =>
                         Finset.sum_nonneg fun g' _ =>
-                          by positivity) (Finset.mem_univ d)))
+                          div_nonneg zero_le_one (by first | exact (P.piMid_pos _ _).le | exact (P.piLeaf_pos _ _ _).le)) (Finset.mem_univ d)))
               linarith [hmidnn]
             calc hhStateResources J P z i s d / P.piLeaf d e g
                 ≤ hhLipResB J P z i R / P.piLeaf d e g :=
@@ -37187,15 +37193,17 @@ theorem hhStateValue_lipschitzOnWith_bounded
     (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
     (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
     (i : I) {R : ℝ} (hR : 0 ≤ R) :
-    ∃ K : ℝ≥0, LipschitzOnWith K
+    ∃ C : NNReal, LipschitzOnWith C
       (hhStateValue J P z dm dl i)
       (hhSolventSet J P z i ∩ Metric.closedBall 0 R) := by
   obtain ⟨KU, hKU⟩ :=
     LocallyLipschitzOn.exists_lipschitzOnWith_of_compact
-      Metric.isCompact_closedBall
+      (s := Metric.closedBall 0 (hhLipRc J P z dm dl i R))
+      (isCompact_closedBall 0 (hhLipRc J P z dm dl i R))
       (by
         have h := (J.E.U_concave i).locallyLipschitzOn_interior
-        rwa [interior_univ] at h)
+        rw [interior_univ] at h
+        exact h.mono (Set.subset_univ _))
   refine ⟨KU * Real.toNNReal (hhLipC0 P dm dl), ?_⟩
   have hC0 : 0 ≤ hhLipC0 P dm dl := hhLipC0_nonneg P dm dl
   have hsub : ∀ s ∈ hhSolventSet J P z i
@@ -37246,7 +37254,7 @@ theorem hhStateValue_lipschitzOnWith_bounded
   have h2 := hsub t ht s hs
   rw [dist_comm t s] at h2
   rw [Real.dist_eq]
-  have hK : ((KU * Real.toNNReal (hhLipC0 P dm dl) : ℝ≥0) : ℝ)
+  have hK : ((KU * Real.toNNReal (hhLipC0 P dm dl) : NNReal) : ℝ)
       = (KU : ℝ) * hhLipC0 P dm dl := by
     rw [NNReal.coe_mul, Real.coe_toNNReal _ hC0]
   rw [hK]
@@ -37268,7 +37276,8 @@ theorem hhStateValue_locallyLipschitzOn_solventSet
     (by have h := dist_nonneg (x := s) (y := 0); linarith)
   refine ⟨K, Metric.ball s 1 ∩ hhSolventSet J P z i, ?_,
     hK.mono ?_⟩
-  · exact inter_mem_nhdsWithin _
+  · rw [Set.inter_comm]
+    exact inter_mem_nhdsWithin _
       (Metric.ball_mem_nhds s one_pos)
   · intro t ht
     refine ⟨ht.2, ?_⟩
@@ -37287,7 +37296,7 @@ def hhStateLipschitzRegularity (J : JointLeafEconomy I K D L G)
     (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
     (i : I) : Prop :=
   hhStateBoundaryRegularity J P z dm dl i
-    ∧ (∀ R : ℝ, 0 ≤ R -> ∃ K : ℝ≥0, LipschitzOnWith K
+    ∧ (∀ R : ℝ, 0 ≤ R -> ∃ C : NNReal, LipschitzOnWith C
         (hhStateValue J P z dm dl i)
         (hhSolventSet J P z i ∩ Metric.closedBall 0 R))
     ∧ LocallyLipschitzOn (hhSolventSet J P z i)
@@ -37413,14 +37422,14 @@ theorem jointLeaf_lipschitz_solvent_exists
                 (plans i).a1, (plans i).b)
             = hhContValue J P z (sectorOutMid z)
                 (sectorOutLeaf z) i (plans i))
-      ∧ ∀ i, hhStateBoundaryRegularity J P z
+      ∧ (∀ i, hhStateBoundaryRegularity J P z
             (sectorOutMid z) (sectorOutLeaf z) i
           ∧ ContinuousWithinAt
               (hhStateValue J P z (sectorOutMid z)
                 (sectorOutLeaf z) i)
               (hhSolventSet J P z i)
               ((plans i).xRoot, (plans i).a0,
-                (plans i).a1, (plans i).b)
+                (plans i).a1, (plans i).b))
       ∧ ∀ i, hhStateLipschitzRegularity J P z
             (sectorOutMid z) (sectorOutLeaf z) i := by
   obtain ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
@@ -37456,13 +37465,10 @@ theorem hhWitnessState_dist_neg_two_neg_three :
           simp [hhWitnessState]
         · rw [dist_pi_le_iff zero_le_one]
           intro d
-          simp [hhWitnessState, Real.dist_eq]
-          norm_num
+          simp [hhWitnessState]
   · have h := (hhState_coord_dist_le (hhWitnessState (-2))
       (hhWitnessState (-3))).2.2.2 false
-    simp [hhWitnessState] at h
-    norm_num at h
-    exact h
+    simpa [hhWitnessState] using h
 
 /-- The numeric witness boundary and near boundary states
 lie in the closed ball of radius four. -/
@@ -37473,14 +37479,12 @@ theorem hhWitnessState_mem_closedBall_four :
     refine max_le ?_ ?_
   · rw [dist_pi_le_iff (by norm_num : (0:ℝ) ≤ 4)]
     intro g
-    simp [hhWitnessState, Real.dist_eq]
-    norm_num
+    simp [hhWitnessState]
   · rw [Prod.dist_eq]
     refine max_le ?_ ?_
     · rw [dist_pi_le_iff (by norm_num : (0:ℝ) ≤ 4)]
       intro k
       simp [hhWitnessState]
-      norm_num
     · rw [Prod.dist_eq]
       refine max_le ?_ ?_
       · rw [dist_pi_le_iff (by norm_num : (0:ℝ) ≤ 4)]
@@ -37488,21 +37492,18 @@ theorem hhWitnessState_mem_closedBall_four :
         rw [dist_pi_le_iff (by norm_num : (0:ℝ) ≤ 4)]
         intro k
         simp [hhWitnessState]
-        norm_num
       · rw [dist_pi_le_iff (by norm_num : (0:ℝ) ≤ 4)]
         intro d
         simp [hhWitnessState, Real.dist_eq]
         norm_num
   · rw [dist_pi_le_iff (by norm_num : (0:ℝ) ≤ 4)]
     intro g
-    simp [hhWitnessState, Real.dist_eq]
-    norm_num
+    simp [hhWitnessState]
   · rw [Prod.dist_eq]
     refine max_le ?_ ?_
     · rw [dist_pi_le_iff (by norm_num : (0:ℝ) ≤ 4)]
       intro k
       simp [hhWitnessState]
-      norm_num
     · rw [Prod.dist_eq]
       refine max_le ?_ ?_
       · rw [dist_pi_le_iff (by norm_num : (0:ℝ) ≤ 4)]
@@ -37510,7 +37511,6 @@ theorem hhWitnessState_mem_closedBall_four :
         rw [dist_pi_le_iff (by norm_num : (0:ℝ) ≤ 4)]
         intro k
         simp [hhWitnessState]
-        norm_num
       · rw [dist_pi_le_iff (by norm_num : (0:ℝ) ≤ 4)]
         intro d
         simp [hhWitnessState, Real.dist_eq]
@@ -37531,7 +37531,7 @@ theorem household_value_lipschitz_NEGATIVE :
         (hhStateValue jointLeafWitnessEconomy
           sectorValueWitnessPrices hhWitnessZ
           (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0)
-      ∧ ¬ ∃ K : ℝ≥0, LipschitzOnWith K
+      ∧ ¬ ∃ C : NNReal, LipschitzOnWith C
           (hhStateValue jointLeafWitnessEconomy
             sectorValueWitnessPrices hhWitnessZ
             (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0)
@@ -37583,14 +37583,14 @@ theorem jointLeaf_lipschitz_solvent_witness :
             (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
             (hhWitnessState (-2)) = 9
       ∧ dist (hhWitnessState (-2)) (hhWitnessState (-3)) = 1
-      ∧ ∀ K : ℝ≥0, LipschitzOnWith K
+      ∧ ∀ C : NNReal, LipschitzOnWith C
             (hhStateValue jointLeafWitnessEconomy
               sectorValueWitnessPrices hhWitnessZ
               (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0)
             (hhSolventSet jointLeafWitnessEconomy
                 sectorValueWitnessPrices hhWitnessZ 0
               ∩ Metric.closedBall 0 4)
-          -> 4 ≤ (K : ℝ) := by
+          -> 4 ≤ (C : ℝ) := by
   obtain ⟨P, z, plans, heq, _hcash, _hnode, _hreq, _hcond,
     _hrec, _hreg, _hjoin, hhh, _hreg2, _hb, hlip⟩ :=
     jointLeaf_lipschitz_solvent_exists
@@ -37610,7 +37610,7 @@ theorem jointLeaf_lipschitz_solvent_witness :
   refine ⟨P, z, plans, heq,
     fun i => ⟨(hhh i).1, (hhh i).2.2.1, hlip i⟩, rfl,
     fun i k => rfl, hval3, hval2,
-    hhWitnessState_dist_neg_two_neg_three, fun K hK => ?_⟩
+    hhWitnessState_dist_neg_two_neg_three, fun C hK => ?_⟩
   have hsolv2 : hhWitnessState (-2)
       ∈ hhSolventSet jointLeafWitnessEconomy
           sectorValueWitnessPrices hhWitnessZ 0 := by
