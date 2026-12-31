@@ -110,8 +110,9 @@ flagship, under the same shock process, institutional rule, and growth data.
 -/
 
 theorem self_governing_and_flagship_two_witnesses
-    [Nonempty G] [Fintype S] [DecidableEq S] [Nonempty S] [Nonempty I] [DecidableEq J]
-    {N : Net G} (r : NetReg N) (hNet : ∀ g, 0 < lam N g)
+    {G : Finset I} {gsec : Type*} [Fintype gsec] [DecidableEq gsec] [Nonempty gsec]
+    [Fintype S] [DecidableEq S] [Nonempty S] [Nonempty I] [DecidableEq J]
+    {N : Net gsec} (r : NetReg N) (hNet : ∀ g, 0 < lam N g)
     {D : VData I κ J} {lbar : ℝ} (b : VoteBase D lbar)
     (hc : D.thi * lbar < sα N) (hw : (1 - D.tlo) * lbar < sω N)
     {Γ H : ℝ} {w : I → ℝ} (hok : GrowOK (CoreOneEconomy.grown N D Γ H w))
