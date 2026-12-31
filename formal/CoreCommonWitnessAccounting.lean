@@ -22,7 +22,7 @@ CoreUnifiedFlagship.flagship_price_one_impossible_NEGATIVE.
 -/
 
 open CompleteLoopVoteTreeJoin CoreClaimsPrice CoreClaimsBand CoreUnifiedFlagship
-open CoreGrowth
+open CoreGrowth CoreOneEconomy
 open CoreSectors (Net NetReg lam sα sω)
 open CompleteLoopVoteTree (VData Plan)
 open CompleteLoopVoteTreeRange (VoteBase)
@@ -37,7 +37,7 @@ namespace CoreCommonWitnessAccounting
 universe u
 
 variable {S : Type u} [Fintype S] [DecidableEq S]
-variable {I κ J G : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] [Fintype G] [DecidableEq G]
+variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
 
 /-- If the same plans satisfy the original complete-loop clearing equation and
 the secondary-claims clearing equation, the secondary-market claim price is
@@ -65,7 +65,7 @@ theorem complete_stands_force_unit_price
 /-- In the parameter region covered by the flagship unit-price negative theorem,
 a complete-loop equilibrium and a secondary-claims standing equilibrium cannot
 share the same physical-capital and household-claim plans. -/
-theorem complete_stands_incompatible_NEGATIVE [Nonempty G] [Fintype S] [Nonempty S]
+theorem complete_stands_incompatible_NEGATIVE {G : Type*} [Fintype G] [DecidableEq G] [Nonempty G] [Nonempty S]
     [DecidableEq J]
     {N : Net G} (r : NetReg N) (hl : ∀ g, 0 < lam N g)
     {D : VData I κ J} {lbar : ℝ} (b : VoteBase D lbar)
