@@ -32968,7 +32968,6 @@ theorem hhLegSet_compact
       ext leg
       simp only [hhLegFeasible, Set.mem_ofPred_eq,
         Set.mem_inter_iff, Set.mem_iInter]
-      tauto
     rw [hset]
     refine IsClosed.inter ?_ (IsClosed.inter ?_
       (IsClosed.inter ?_ (IsClosed.inter ?_ ?_)))
@@ -33512,7 +33511,10 @@ theorem hhStateValue_strict_xRoot
   have hutil : hhUtility J dm dl i plan
       < hhUtility J dm dl i plan' := by
     unfold hhUtility
-    refine J.E.U_mono i _ _ ?_ ?_
+    refine J.E.U_mono i
+      (planLeafWithDividends dm dl (seqBundle plan))
+      (planLeafWithDividends dm dl (seqBundle plan'))
+      ?_ ?_
     · intro n g'
       cases n with
       | inl u =>
@@ -33663,13 +33665,13 @@ theorem hhStateResources_bumpA1
         + (if d' = d then P.r1 d k * δ else 0) := by
   unfold hhStateResources hhBumpA1
   show seqNodeEndowmentValue J P z i d'
-        + (∑ k, P.r1 d' k
+        + (∑ k', P.r1 d' k'
             * Function.update s.2.2.1 d
                 (Function.update (s.2.2.1 d) k
-                  (s.2.2.1 d k + δ)) d' k)
+                  (s.2.2.1 d k + δ)) d' k')
         + s.2.2.2 d'
       = (seqNodeEndowmentValue J P z i d'
-          + (∑ k, P.r1 d' k * s.2.2.1 d' k)
+          + (∑ k', P.r1 d' k' * s.2.2.1 d' k')
           + s.2.2.2 d')
         + (if d' = d then P.r1 d k * δ else 0)
   by_cases hd : d' = d
@@ -33962,8 +33964,8 @@ theorem hhStateValue_a1_const_of_r1_eq_zero
         · rw [hk]
           simp only [hhBumpA1, Function.update_self]
           ring
-        · simp [Function.update_of_ne hk]
-      · simp [Function.update_of_ne hd]
+        · simp [hhBumpA1, Function.update_of_ne hk]
+      · simp [hhBumpA1, Function.update_of_ne hd]
     have h := htransfer (hhBumpA1 s d k δ) (-δ) hsolv'
     rw [hback] at h
     exact h
@@ -34153,11 +34155,11 @@ theorem hhStateValue_b_quotients_decreasing
         Pi.add_apply, Pi.smul_apply, smul_eq_mul]
       ring
     · funext k
-      show s.2.1 k = (1 - t) * s.2.1 k + t * s.2.1 k
+      show a0 k = (1 - t) * a0 k + t * a0 k
       ring
     · funext d' k
-      show s.2.2.1 d' k
-        = (1 - t) * s.2.2.1 d' k + t * s.2.2.1 d' k
+      show a1 d' k
+        = (1 - t) * a1 d' k + t * a1 d' k
       ring
     · funext d'
       by_cases hd : d' = d
