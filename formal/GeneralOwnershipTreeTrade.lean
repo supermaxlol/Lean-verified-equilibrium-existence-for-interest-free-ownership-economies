@@ -321,6 +321,25 @@ buyer and investment supplier are NOWHERE. Full statement,
 leak table, witness and box largeness NEGATIVE are in the
 R9 section at the end of the file.
 
+Strip equality, resale and rebalancing round (R10), PARTIAL.
+`jointLeaf_interior_strip_equality` composes
+`jointLeaf_boxLarge_equilibrium_exists` by name and closes
+strip price equality under named scaled interiority of
+chosen goods at any one household: reverse replication
+gives dividend value at most strip price, and the headline
+replication bound gives the reverse. Explicit rebalancing
+and resale bundle trades keep the plan unchanged, change
+value by exactly trade size times strip price less dividend
+value, are value neutral at equality in both directions,
+and zero-sum resale across households preserves every
+aggregate coordinate and each plan. Interiority is not
+derived, and sequential spot resale, intermediate node
+budgets and Euler equations remain OPEN. Sector profit
+receiver, output buyer and investment supplier are
+NOWHERE. Full statement, leak table, witness, standalone
+equality witness and interiority NEGATIVE are in the R10
+section at the end of the file.
+
 -/
 
 noncomputable section
@@ -14391,6 +14410,1624 @@ dividend value is NOWHERE, and sector profit remains
 accounting only with profit receiver, output buyer and
 investment supplier NOWHERE. -/
 
+
+/-! ### Strip equality, resale and rebalancing round (R10)
+
+Status: PROVED as stated, PARTIAL as resale and rebalancing.
+This round closes the strip price equality left OPEN in R8
+and R9 under a named interiority hypothesis, and formalises
+resale and rebalancing trades as explicit bundle changes.
+It does not prove a sequential resale market: there is still
+no spot price at an intermediate node, no intermediate node
+budget, no borrowing constraint after a shock is known, and
+no Euler equation. Those remain OPEN.
+
+Interiority, named exactly. For the root strip of sector
+`k0`, interiority at a household bundle `x` is a positive
+scale `ε` with `ε * dm k0 d g ≤ x` at every intermediate
+goods coordinate: chosen intermediate goods dominate a
+positive multiple of the dividend bundle. For the contingent
+strip below `d0`, chosen leaf goods below `d0` dominate a
+positive multiple of the leaf dividend bundle. This is the
+hypothesis the R9 header named for the reverse replication.
+Under it, buying a small strip quantity financed by selling
+the replicated dividend goods keeps the consumption plan
+unchanged, and optimality at positive root prices forces
+dividend value at most strip price
+(`strip0_dividend_value_le_price_of_interior` and
+`strip1_dividend_value_le_price_of_interior`). With a
+positive strip holding, the R9 replication bounds
+`strip0_price_le_dividend_value` and
+`strip1_price_le_dividend_value` by name give the reverse
+inequality, hence equality. In the joint leaf equilibrium
+from `jointLeaf_boxLarge_equilibrium_exists` by name, the
+replication bound is already a headline conclusion, so
+interiority at any one household alone gives equality for
+that strip (`jointLeaf_interior_strip_equality`).
+Interiority is not derived from primitives and is not
+claimed at the equilibrium allocation unconditionally.
+
+Resale and rebalancing, formalised as bundle trades.
+`rebalanceStrip0 dm k0 ε` buys `ε` of the root strip
+financed by selling `ε` times the intermediate dividend
+bundle as intermediate goods; negative `ε` is resale of the
+strip financed into intermediate goods. `rebalanceStrip1`
+is the contingent form below `d0`, financed in leaf goods.
+Both trades keep `planLeafWithDividends` exactly unchanged
+and change bundle value by exactly
+`ε * (strip price - dividend value)`. Feasibility is named:
+the purchase direction needs interior goods, the resale
+direction needs a strip holding at least the quantity sold,
+and the two feasibility lemmas state both bounds in one
+form. At strip price equality every such trade, purchase or
+resale, has zero value change and unchanged plan, so resale
+proceeds exactly buy the dividend bundle and no gain or
+loss is left unpaid. A zero-sum family of rebalancing
+trades across households preserves every aggregate
+coordinate, hence preserves exact clearing, and preserves
+each household plan (`resaleStrip0_zero_sum` and
+`resaleStrip1_zero_sum`): the buyer pays the seller, strip
+and goods aggregates cancel exactly, CANCELS. This is
+resale at the root Arrow prices of the headline, not a
+sequential spot resale market after `d` is known.
+
+Leak table, R10.
+* Rebalancing purchase: strip PAID by the buying household
+  through the root budget, dividend goods sold by the same
+  household through the root budget; at equality the two
+  legs cancel exactly, CANCELS, and the plan is unchanged.
+* Resale: strip sold by the holding household, proceeds
+  PAID by the buying household in a zero-sum family, goods
+  leg PAID through the same budget; aggregates cancel
+  exactly, CANCELS. In a single household deviation the
+  counterparty is NOWHERE, as in the replication lemmas;
+  the zero-sum family is the form with a receiver.
+* The gap between strip price and dividend value, where
+  interiority fails: NOWHERE, paid to no one, as in R9.
+  Under interiority the gap is zero, proved, not assumed.
+* Sequential resale proceeds at a spot price, intermediate
+  node budget transfers, capital gains between root and
+  intermediate nodes, and issuance proceeds: NOWHERE, and
+  none is claimed. Sector profit receiver, output buyer and
+  investment supplier remain NOWHERE, as in R9.
+
+Witness. `jointLeaf_interior_witness` applies
+`jointLeaf_interior_strip_equality` by name to
+`jointLeafWitnessEconomy`, retaining positive goods prices,
+exact clearing against aggregate endowment `2`, the
+conditional interiority to equality implications, and
+resale neutrality at equality. Interiority at the witness
+allocation is not asserted. The standalone equality witness
+`strip0_interiority_witness_and_NEGATIVE` is nonvacuous for
+the equality lemma itself: unit dividends, root price `4`,
+intermediate and leaf prices `1`, strip price `2` equal to
+dividend value `2`, chosen intermediate goods `1` at both
+nodes, strip holding `1`, unboxed optimal.
+
+NEGATIVE. Dropping exactly interiority, in the same
+standalone form: root, intermediate and leaf prices `1`,
+strip price `1` below dividend value `2`, chosen
+intermediate goods `0`, strip holding `1`, unboxed optimal,
+positive holding, and equality fails. Interiority is
+load-bearing for strip price equality; without chosen
+goods dominating a positive multiple of the dividend
+bundle, the reverse replication trade is infeasible and a
+strict gap is consistent with optimality. -/
+
+/-- Rebalancing trade in the root strip: buy `ε` of the
+root strip of sector `k0` financed by selling `ε` times
+the intermediate dividend bundle as intermediate goods.
+Negative `ε` is resale of the strip into intermediate
+goods. All other coordinates are unchanged. -/
+def rebalanceStrip0 (dm : K -> D -> G -> ℝ) (k0 : K)
+    (ε : ℝ) : CommodityLeaf G D L K -> ℝ :=
+  fun s => match s with
+    | Sum.inl _ => 0
+    | Sum.inr (Sum.inl (d, g)) => -(ε * dm k0 d g)
+    | Sum.inr (Sum.inr (Sum.inl _)) => 0
+    | Sum.inr (Sum.inr (Sum.inr (Sum.inl k))) =>
+        if k = k0 then ε else 0
+    | Sum.inr (Sum.inr (Sum.inr (Sum.inr _))) => 0
+
+/-- Rebalancing trade in the contingent strip below `d0`:
+buy `ε` of the contingent strip of sector `k0` below `d0`
+financed by selling `ε` times the leaf dividend bundle as
+leaf goods below `d0`. Negative `ε` is resale. -/
+def rebalanceStrip1 (dl : K -> D -> L -> G -> ℝ)
+    (d0 : D) (k0 : K) (ε : ℝ) :
+    CommodityLeaf G D L K -> ℝ :=
+  fun s => match s with
+    | Sum.inl _ => 0
+    | Sum.inr (Sum.inl _) => 0
+    | Sum.inr (Sum.inr (Sum.inl ((d, e), g))) =>
+        if d = d0 then -(ε * dl k0 d e g) else 0
+    | Sum.inr (Sum.inr (Sum.inr (Sum.inl _))) => 0
+    | Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))) =>
+        if d = d0 ∧ k = k0 then ε else 0
+
+theorem rebalanceStrip0_root (dm : K -> D -> G -> ℝ)
+    (k0 : K) (ε : ℝ) (g : G) :
+    rebalanceStrip0 dm k0 ε (Sum.inl g) = 0 := rfl
+
+theorem rebalanceStrip0_mid (dm : K -> D -> G -> ℝ)
+    (k0 : K) (ε : ℝ) (d : D) (g : G) :
+    rebalanceStrip0 dm k0 ε (Sum.inr (Sum.inl (d, g)))
+      = -(ε * dm k0 d g) := rfl
+
+theorem rebalanceStrip0_leaf (dm : K -> D -> G -> ℝ)
+    (k0 : K) (ε : ℝ) (d : D) (e : L) (g : G) :
+    rebalanceStrip0 dm k0 ε
+        (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))) = 0 := rfl
+
+theorem rebalanceStrip0_strip0 (dm : K -> D -> G -> ℝ)
+    (k0 : K) (ε : ℝ) (k : K) :
+    rebalanceStrip0 dm k0 ε
+        (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+      = if k = k0 then ε else 0 := rfl
+
+theorem rebalanceStrip0_strip1 (dm : K -> D -> G -> ℝ)
+    (k0 : K) (ε : ℝ) (d : D) (k : K) :
+    rebalanceStrip0 dm k0 ε
+        (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) = 0 :=
+  rfl
+
+theorem rebalanceStrip1_root
+    (dl : K -> D -> L -> G -> ℝ) (d0 : D) (k0 : K)
+    (ε : ℝ) (g : G) :
+    rebalanceStrip1 dl d0 k0 ε (Sum.inl g) = 0 := rfl
+
+theorem rebalanceStrip1_mid
+    (dl : K -> D -> L -> G -> ℝ) (d0 : D) (k0 : K)
+    (ε : ℝ) (d : D) (g : G) :
+    rebalanceStrip1 dl d0 k0 ε (Sum.inr (Sum.inl (d, g)))
+      = 0 := rfl
+
+theorem rebalanceStrip1_leaf
+    (dl : K -> D -> L -> G -> ℝ) (d0 : D) (k0 : K)
+    (ε : ℝ) (d : D) (e : L) (g : G) :
+    rebalanceStrip1 dl d0 k0 ε
+        (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+      = if d = d0 then -(ε * dl k0 d e g) else 0 := rfl
+
+theorem rebalanceStrip1_strip0
+    (dl : K -> D -> L -> G -> ℝ) (d0 : D) (k0 : K)
+    (ε : ℝ) (k : K) :
+    rebalanceStrip1 dl d0 k0 ε
+        (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) = 0 := rfl
+
+theorem rebalanceStrip1_strip1
+    (dl : K -> D -> L -> G -> ℝ) (d0 : D) (k0 : K)
+    (ε : ℝ) (d : D) (k : K) :
+    rebalanceStrip1 dl d0 k0 ε
+        (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+      = if d = d0 ∧ k = k0 then ε else 0 := rfl
+
+/-- Value of a sum of bundles is the sum of values. -/
+theorem val_add_bundle (p x y : CommodityLeaf G D L K -> ℝ) :
+    MaximumTheorem.val p (x + y)
+      = MaximumTheorem.val p x + MaximumTheorem.val p y := by
+  unfold MaximumTheorem.val
+  rw [← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun s _ => by
+    simp only [Pi.add_apply]
+    ring
+
+/-- A root strip rebalancing trade keeps the consumption
+plan exactly unchanged, for every trade size, purchase or
+resale: intermediate goods sold are replaced in kind by
+the dividend on the strip bought. -/
+theorem plan_add_rebalanceStrip0
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (x : CommodityLeaf G D L K -> ℝ) (k0 : K) (ε : ℝ) :
+    planLeafWithDividends dm dl (x + rebalanceStrip0 dm k0 ε)
+      = planLeafWithDividends dm dl x := by
+  funext n g
+  cases n with
+  | inl _u =>
+      show (x + rebalanceStrip0 dm k0 ε) (Sum.inl g)
+          = x (Sum.inl g)
+      simp [rebalanceStrip0_root]
+  | inr n =>
+      cases n with
+      | inl d =>
+          show (x + rebalanceStrip0 dm k0 ε)
+                (Sum.inr (Sum.inl (d, g)))
+              + ∑ k, (x + rebalanceStrip0 dm k0 ε)
+                  (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                  * dm k d g
+            = x (Sum.inr (Sum.inl (d, g)))
+              + ∑ k, x (Sum.inr (Sum.inr
+                  (Sum.inr (Sum.inl k)))) * dm k d g
+          have hsum : (∑ k, (x + rebalanceStrip0 dm k0 ε)
+                (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                * dm k d g)
+              = (∑ k, x (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inl k)))) * dm k d g)
+                + ε * dm k0 d g := by
+            have hterm : ∀ k, (x + rebalanceStrip0 dm k0 ε)
+                  (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                = x (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                  + (if k = k0 then ε else 0) := by
+              intro k
+              simp [rebalanceStrip0_strip0]
+            rw [Finset.sum_congr rfl
+              (fun k _ => by rw [hterm k])]
+            exact sum_strip_bump _ _ k0 ε
+          simp only [Pi.add_apply, rebalanceStrip0_mid]
+          rw [hsum]
+          ring
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          show (x + rebalanceStrip0 dm k0 ε)
+                (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+              + ∑ k, (x + rebalanceStrip0 dm k0 ε)
+                  (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inr (d, k))))) * dl k d e g
+            = x (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+              + ∑ k, x (Sum.inr (Sum.inr
+                  (Sum.inr (Sum.inr (d, k))))) * dl k d e g
+          simp [rebalanceStrip0_leaf, rebalanceStrip0_strip1]
+
+/-- A contingent strip rebalancing trade below `d0` keeps
+the consumption plan exactly unchanged, for every trade
+size, purchase or resale. -/
+theorem plan_add_rebalanceStrip1
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (x : CommodityLeaf G D L K -> ℝ) (d0 : D) (k0 : K)
+    (ε : ℝ) :
+    planLeafWithDividends dm dl
+        (x + rebalanceStrip1 dl d0 k0 ε)
+      = planLeafWithDividends dm dl x := by
+  funext n g
+  cases n with
+  | inl _u =>
+      show (x + rebalanceStrip1 dl d0 k0 ε) (Sum.inl g)
+          = x (Sum.inl g)
+      simp [rebalanceStrip1_root]
+  | inr n =>
+      cases n with
+      | inl d =>
+          show (x + rebalanceStrip1 dl d0 k0 ε)
+                (Sum.inr (Sum.inl (d, g)))
+              + ∑ k, (x + rebalanceStrip1 dl d0 k0 ε)
+                  (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                  * dm k d g
+            = x (Sum.inr (Sum.inl (d, g)))
+              + ∑ k, x (Sum.inr (Sum.inr
+                  (Sum.inr (Sum.inl k)))) * dm k d g
+          simp [rebalanceStrip1_mid, rebalanceStrip1_strip0]
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          show (x + rebalanceStrip1 dl d0 k0 ε)
+                (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+              + ∑ k, (x + rebalanceStrip1 dl d0 k0 ε)
+                  (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inr (d, k))))) * dl k d e g
+            = x (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+              + ∑ k, x (Sum.inr (Sum.inr
+                  (Sum.inr (Sum.inr (d, k))))) * dl k d e g
+          by_cases hd : d = d0
+          · obtain rfl : d = d0 := hd
+            have hsum : (∑ k, (x + rebalanceStrip1 dl d k0 ε)
+                  (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inr (d, k))))) * dl k d e g)
+                = (∑ k, x (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d, k))))) * dl k d e g)
+                  + ε * dl k0 d e g := by
+              have hterm : ∀ k,
+                  (x + rebalanceStrip1 dl d k0 ε)
+                      (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d, k)))))
+                    = x (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d, k)))))
+                      + (if k = k0 then ε else 0) := by
+                intro k
+                simp only [Pi.add_apply,
+                  rebalanceStrip1_strip1]
+                by_cases hk : k = k0
+                · subst hk
+                  simp
+                · simp [hk]
+              rw [Finset.sum_congr rfl
+                (fun k _ => by rw [hterm k])]
+              exact sum_strip_bump _ _ k0 ε
+            simp only [Pi.add_apply, rebalanceStrip1_leaf]
+            rw [hsum]
+            simp only [↓reduceIte]
+            ring
+          · simp [rebalanceStrip1_leaf, rebalanceStrip1_strip1,
+              hd]
+
+/-- Value of a root strip rebalancing trade is exactly the
+trade size times the gap between strip price and dividend
+value. At equality the trade is value neutral; below
+dividend value the purchase direction frees value; above
+dividend value resale frees value. -/
+theorem val_rebalanceStrip0
+    (p : CommodityLeaf G D L K -> ℝ)
+    (dm : K -> D -> G -> ℝ) (k0 : K) (ε : ℝ) :
+    MaximumTheorem.val p (rebalanceStrip0 dm k0 ε)
+      = ε * (p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0))))
+          - ∑ d, ∑ g, midPricesLeaf p d g * dm k0 d g) := by
+  rw [val_extendedLeafGoods]
+  show valueLeafGoods (rootPricesLeaf p) (midPricesLeaf p)
+        (leafPrices p)
+        (fun k => p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+        (fun d k => p (Sum.inr (Sum.inr
+          (Sum.inr (Sum.inr (d, k))))))
+        (fun _g => 0)
+        (fun d g => -(ε * dm k0 d g))
+        (fun _d _e _g => 0)
+        (fun k => if k = k0 then ε else 0)
+        (fun _d _k => 0)
+      = ε * (p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0))))
+          - ∑ d, ∑ g, midPricesLeaf p d g * dm k0 d g)
+  unfold valueLeafGoods valueOf midValue leafValue
+  have hmid : (∑ d, ∑ g, midPricesLeaf p d g
+        * -(ε * dm k0 d g))
+      = -ε * ∑ d, ∑ g, midPricesLeaf p d g * dm k0 d g := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun d _ => ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun g _ => by ring
+  have hclaim0 : claimPortfolioValue
+        (fun k => p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+        (fun k => if k = k0 then ε else 0)
+      = ε * p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0)))) := by
+    unfold claimPortfolioValue
+    rw [Finset.sum_eq_single k0]
+    · simp
+      ring
+    · intro k _ hk
+      simp [hk]
+    · simp
+  rw [hmid, hclaim0]
+  simp [rootValue, claimPortfolioValue]
+  ring
+
+/-- Value of a contingent strip rebalancing trade is
+exactly the trade size times the gap between strip price
+and leaf dividend value below `d0`. -/
+theorem val_rebalanceStrip1
+    (p : CommodityLeaf G D L K -> ℝ)
+    (dl : K -> D -> L -> G -> ℝ) (d0 : D) (k0 : K)
+    (ε : ℝ) :
+    MaximumTheorem.val p (rebalanceStrip1 dl d0 k0 ε)
+      = ε * (p (Sum.inr (Sum.inr
+            (Sum.inr (Sum.inr (d0, k0)))))
+          - ∑ e, ∑ g, leafPrices p d0 e g * dl k0 d0 e g) := by
+  rw [val_extendedLeafGoods]
+  show valueLeafGoods (rootPricesLeaf p) (midPricesLeaf p)
+        (leafPrices p)
+        (fun k => p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+        (fun d k => p (Sum.inr (Sum.inr
+          (Sum.inr (Sum.inr (d, k))))))
+        (fun _g => 0)
+        (fun _d _g => 0)
+        (fun d e g =>
+          if d = d0 then -(ε * dl k0 d e g) else 0)
+        (fun _k => 0)
+        (fun d k => if d = d0 ∧ k = k0 then ε else 0)
+      = ε * (p (Sum.inr (Sum.inr
+            (Sum.inr (Sum.inr (d0, k0)))))
+          - ∑ e, ∑ g, leafPrices p d0 e g * dl k0 d0 e g)
+  unfold valueLeafGoods valueOf midValue
+  have hleaf : leafValue (leafPrices p)
+        (fun d e g =>
+          if d = d0 then -(ε * dl k0 d e g) else 0)
+      = -ε * ∑ e, ∑ g, leafPrices p d0 e g
+          * dl k0 d0 e g := by
+    have h := leafValue_add_div (leafPrices p)
+      (fun _d _e _g => 0) (fun d e g => dl k0 d e g) d0 (-ε)
+    simp only [zero_add] at h
+    rw [show (fun d e g =>
+          if d = d0 then -(ε * dl k0 d e g) else 0)
+        = (fun d e g =>
+          if d = d0 then (-ε) * dl k0 d e g else 0) from
+      funext fun d => funext fun e => funext fun g => by
+        by_cases hd : d = d0 <;> simp [hd] <;> ring]
+    rw [h]
+    simp [leafValue]
+  have hclaim1 : (∑ d, claimPortfolioValue
+        (fun k => p (Sum.inr (Sum.inr
+          (Sum.inr (Sum.inr (d, k))))))
+        (fun k => if d = d0 ∧ k = k0 then ε else 0))
+      = ε * p (Sum.inr (Sum.inr
+          (Sum.inr (Sum.inr (d0, k0))))) := by
+    rw [Finset.sum_eq_single d0]
+    · unfold claimPortfolioValue
+      rw [Finset.sum_eq_single k0]
+      · simp
+        ring
+      · intro k _ hk
+        simp [hk]
+      · simp
+    · intro d _ hd
+      unfold claimPortfolioValue
+      apply Finset.sum_eq_zero
+      intro k _
+      simp [hd]
+    · simp
+  rw [hleaf, hclaim1]
+  simp [rootValue, claimPortfolioValue, midValue]
+  ring
+
+/-- Feasibility of a root strip rebalancing trade. The
+purchase direction needs interior intermediate goods, the
+resale direction needs a strip holding at least the
+quantity sold; both bounds are stated, and for resale with
+nonnegative dividends the goods bound is automatic. -/
+theorem rebalanceStrip0_nonneg
+    (dm : K -> D -> G -> ℝ)
+    (x : CommodityLeaf G D L K -> ℝ) (k0 : K) (ε : ℝ)
+    (hx_nonneg : ∀ s, 0 ≤ x s)
+    (hgoods : ∀ d g, ε * dm k0 d g
+      ≤ x (Sum.inr (Sum.inl (d, g))))
+    (hhold : 0 ≤ x (Sum.inr (Sum.inr
+        (Sum.inr (Sum.inl k0)))) + ε) :
+    ∀ s, 0 ≤ (x + rebalanceStrip0 dm k0 ε) s := by
+  intro s
+  cases s with
+  | inl g =>
+      simp [rebalanceStrip0_root, hx_nonneg]
+  | inr s =>
+      cases s with
+      | inl dg =>
+          obtain ⟨d, g⟩ := dg
+          simp only [Pi.add_apply, rebalanceStrip0_mid]
+          have h := hgoods d g
+          linarith
+      | inr s =>
+          cases s with
+          | inl deg =>
+              obtain ⟨⟨d, e⟩, g⟩ := deg
+              simp [rebalanceStrip0_leaf, hx_nonneg]
+          | inr s =>
+              cases s with
+              | inl k =>
+                  simp only [Pi.add_apply,
+                    rebalanceStrip0_strip0]
+                  by_cases hk : k = k0
+                  · subst hk
+                    simp only [↓reduceIte]
+                    exact hhold
+                  · simp only [ite_eq_right hk, add_zero]
+                    exact hx_nonneg _
+              | inr dk =>
+                  obtain ⟨d, k⟩ := dk
+                  simp [rebalanceStrip0_strip1, hx_nonneg]
+
+/-- Feasibility of a contingent strip rebalancing trade:
+interior leaf goods below `d0` for the purchase direction,
+strip holding at least the quantity sold for resale. -/
+theorem rebalanceStrip1_nonneg
+    (dl : K -> D -> L -> G -> ℝ)
+    (x : CommodityLeaf G D L K -> ℝ) (d0 : D) (k0 : K)
+    (ε : ℝ)
+    (hx_nonneg : ∀ s, 0 ≤ x s)
+    (hgoods : ∀ e g, ε * dl k0 d0 e g
+      ≤ x (Sum.inr (Sum.inr (Sum.inl ((d0, e), g)))))
+    (hhold : 0 ≤ x (Sum.inr (Sum.inr
+        (Sum.inr (Sum.inr (d0, k0))))) + ε) :
+    ∀ s, 0 ≤ (x + rebalanceStrip1 dl d0 k0 ε) s := by
+  intro s
+  cases s with
+  | inl g =>
+      simp [rebalanceStrip1_root, hx_nonneg]
+  | inr s =>
+      cases s with
+      | inl dg =>
+          obtain ⟨d, g⟩ := dg
+          simp [rebalanceStrip1_mid, hx_nonneg]
+      | inr s =>
+          cases s with
+          | inl deg =>
+              obtain ⟨⟨d, e⟩, g⟩ := deg
+              simp only [Pi.add_apply, rebalanceStrip1_leaf]
+              by_cases hd : d = d0
+              · obtain rfl : d = d0 := hd
+                simp only [↓reduceIte]
+                have h := hgoods e g
+                linarith
+              · simp only [ite_eq_right hd, add_zero]
+                exact hx_nonneg _
+          | inr s =>
+              cases s with
+              | inl k =>
+                  simp [rebalanceStrip1_strip0, hx_nonneg]
+              | inr dk =>
+                  obtain ⟨d, k⟩ := dk
+                  simp only [Pi.add_apply,
+                    rebalanceStrip1_strip1]
+                  by_cases h : d = d0 ∧ k = k0
+                  · obtain ⟨rfl, rfl⟩ := h
+                    simp only [true_and, ite_true]
+                    exact hhold
+                  · simp only [ite_eq_right h, add_zero]
+                    exact hx_nonneg _
+
+/-- Reverse replication for the root strip under
+interiority: a household unboxed optimal at positive root
+prices, whose chosen intermediate goods dominate a
+positive multiple of the dividend bundle, faces dividend
+value at most strip price. Buying the strip financed by
+selling replicated dividend goods keeps the plan unchanged
+and, below dividend value, frees value spent on root
+goods, contradicting optimality. -/
+theorem strip0_dividend_value_le_price_of_interior
+    (E : TreeEconomy I K D L G) (i : I)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (x : CommodityLeaf G D L K -> ℝ)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (hx_nonneg : ∀ s, 0 ≤ x s)
+    (hopt : ∀ x' : CommodityLeaf G D L K -> ℝ,
+      (∀ s, 0 ≤ x' s) ->
+      MaximumTheorem.val p x' ≤ MaximumTheorem.val p x ->
+      E.U i (planLeafWithDividends dm dl x')
+        ≤ E.U i (planLeafWithDividends dm dl x))
+    (hpRoot : ∀ g, 0 < p (Sum.inl g))
+    (k0 : K)
+    (hinterior : ∃ ε : ℝ, 0 < ε ∧ ∀ d g,
+      ε * dm k0 d g ≤ x (Sum.inr (Sum.inl (d, g)))) :
+    (∑ d, ∑ g, midPricesLeaf p d g * dm k0 d g)
+      ≤ p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0)))) := by
+  obtain ⟨ε, hε, hgoods⟩ := hinterior
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨g0⟩ := ‹Nonempty G›
+  set divval : ℝ :=
+    ∑ d, ∑ g, midPricesLeaf p d g * dm k0 d g with hdivval_def
+  set t : ℝ := ε * (divval
+        - p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0)))))
+      / (2 * p (Sum.inl g0)) with ht_def
+  have ht : 0 < t := by
+    apply div_pos _ (by linarith [hpRoot g0])
+    exact mul_pos hε (sub_pos.mpr hcon)
+  set alt : CommodityLeaf G D L K -> ℝ :=
+    (x + rebalanceStrip0 dm k0 ε)
+      + (fun s => if s = Sum.inl g0 then t else 0) with halt_def
+  have halt_nonneg : ∀ s, 0 ≤ alt s := by
+    intro s
+    have hbase := rebalanceStrip0_nonneg dm x k0 ε hx_nonneg
+      hgoods (by
+        have h := hx_nonneg
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0))))
+        linarith [hε.le])
+    simp only [halt_def, Pi.add_apply]
+    split_ifs <;> linarith [hbase s, ht.le]
+  have hval_alt : MaximumTheorem.val p alt
+      ≤ MaximumTheorem.val p x := by
+    have hsplit : MaximumTheorem.val p alt
+        = MaximumTheorem.val p x
+          + ε * (p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0))))
+              - divval)
+          + p (Sum.inl g0) * t := by
+      rw [halt_def, val_add_bundle, val_add_bundle,
+        val_rebalanceStrip0]
+      have hbump : MaximumTheorem.val p
+            (fun s => if s = Sum.inl g0 then t else 0)
+          = p (Sum.inl g0) * t := by
+        unfold MaximumTheorem.val
+        rw [Finset.sum_eq_single (Sum.inl g0)]
+        · simp
+        · intro s _ hs
+          simp [hs]
+        · simp
+      rw [hbump, hdivval_def]
+      ring
+    have hpt : p (Sum.inl g0) * t
+        = ε * (divval
+            - p (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inl k0))))) / 2 := by
+      rw [ht_def]
+      field_simp [(hpRoot g0).ne']
+    have hgap : 0 < ε * (divval
+        - p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0))))) :=
+      mul_pos hε (sub_pos.mpr hcon)
+    rw [hsplit, hpt]
+    linarith
+  have hle := hopt alt halt_nonneg hval_alt
+  have hgt : E.U i (planLeafWithDividends dm dl x)
+      < E.U i (planLeafWithDividends dm dl alt) := by
+    apply E.U_mono i
+    · intro n g
+      cases n with
+      | inl _u =>
+          show x (Sum.inl g) ≤ alt (Sum.inl g)
+          simp only [halt_def, Pi.add_apply,
+            rebalanceStrip0_root, add_zero]
+          split_ifs <;> linarith [ht.le]
+      | inr n =>
+          cases n with
+          | inl d =>
+              have hplan := plan_add_rebalanceStrip0 dm dl x
+                k0 ε
+              have hcoord : planLeafWithDividends dm dl alt
+                    (Sum.inr (Sum.inl d)) g
+                  = planLeafWithDividends dm dl x
+                    (Sum.inr (Sum.inl d)) g := by
+                show alt (Sum.inr (Sum.inl (d, g)))
+                    + ∑ k, alt (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inl k)))) * dm k d g
+                  = x (Sum.inr (Sum.inl (d, g)))
+                    + ∑ k, x (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inl k)))) * dm k d g
+                have h1 : alt (Sum.inr (Sum.inl (d, g)))
+                    = (x + rebalanceStrip0 dm k0 ε)
+                      (Sum.inr (Sum.inl (d, g))) := by
+                  simp [halt_def]
+                have h2 : ∀ k, alt (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inl k))))
+                    = (x + rebalanceStrip0 dm k0 ε)
+                      (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inl k)))) := by
+                  intro k
+                  simp [halt_def]
+                rw [h1, Finset.sum_congr rfl
+                  (fun k _ => by rw [h2 k])]
+                have h := congrFun (congrFun hplan
+                  (Sum.inr (Sum.inl d))) g
+                exact h
+              rw [hcoord]
+          | inr de =>
+              obtain ⟨d, e⟩ := de
+              have hplan := plan_add_rebalanceStrip0 dm dl x
+                k0 ε
+              have hcoord : planLeafWithDividends dm dl alt
+                    (Sum.inr (Sum.inr (d, e))) g
+                  = planLeafWithDividends dm dl x
+                    (Sum.inr (Sum.inr (d, e))) g := by
+                show alt (Sum.inr (Sum.inr
+                      (Sum.inl ((d, e), g))))
+                    + ∑ k, alt (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d, k)))))
+                        * dl k d e g
+                  = x (Sum.inr (Sum.inr
+                      (Sum.inl ((d, e), g))))
+                    + ∑ k, x (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d, k)))))
+                        * dl k d e g
+                have h1 : alt (Sum.inr (Sum.inr
+                      (Sum.inl ((d, e), g))))
+                    = (x + rebalanceStrip0 dm k0 ε)
+                      (Sum.inr (Sum.inr
+                        (Sum.inl ((d, e), g)))) := by
+                  simp [halt_def]
+                have h2 : ∀ k, alt (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d, k)))))
+                    = (x + rebalanceStrip0 dm k0 ε)
+                      (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d, k))))) := by
+                  intro k
+                  simp [halt_def]
+                rw [h1, Finset.sum_congr rfl
+                  (fun k _ => by rw [h2 k])]
+                have h := congrFun (congrFun hplan
+                  (Sum.inr (Sum.inr (d, e)))) g
+                exact h
+              rw [hcoord]
+    · refine ⟨Sum.inl (), g0, ?_⟩
+      show x (Sum.inl g0) < alt (Sum.inl g0)
+      simp only [halt_def, Pi.add_apply,
+        rebalanceStrip0_root, add_zero]
+      simp [ht]
+  linarith
+
+/-- Reverse replication for the contingent strip under
+interiority below `d0`: leaf dividend value at most strip
+price for an unboxed optimal household whose chosen leaf
+goods below `d0` dominate a positive multiple of the leaf
+dividend bundle. -/
+theorem strip1_dividend_value_le_price_of_interior
+    (E : TreeEconomy I K D L G) (i : I)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (x : CommodityLeaf G D L K -> ℝ)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (hx_nonneg : ∀ s, 0 ≤ x s)
+    (hopt : ∀ x' : CommodityLeaf G D L K -> ℝ,
+      (∀ s, 0 ≤ x' s) ->
+      MaximumTheorem.val p x' ≤ MaximumTheorem.val p x ->
+      E.U i (planLeafWithDividends dm dl x')
+        ≤ E.U i (planLeafWithDividends dm dl x))
+    (hpRoot : ∀ g, 0 < p (Sum.inl g))
+    (d0 : D) (k0 : K)
+    (hinterior : ∃ ε : ℝ, 0 < ε ∧ ∀ e g,
+      ε * dl k0 d0 e g
+        ≤ x (Sum.inr (Sum.inr (Sum.inl ((d0, e), g))))) :
+    (∑ e, ∑ g, leafPrices p d0 e g * dl k0 d0 e g)
+      ≤ p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d0, k0))))) := by
+  obtain ⟨ε, hε, hgoods⟩ := hinterior
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨g0⟩ := ‹Nonempty G›
+  set divval : ℝ :=
+    ∑ e, ∑ g, leafPrices p d0 e g * dl k0 d0 e g
+    with hdivval_def
+  set t : ℝ := ε * (divval
+        - p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d0, k0))))))
+      / (2 * p (Sum.inl g0)) with ht_def
+  have ht : 0 < t := by
+    apply div_pos _ (by linarith [hpRoot g0])
+    exact mul_pos hε (sub_pos.mpr hcon)
+  set alt : CommodityLeaf G D L K -> ℝ :=
+    (x + rebalanceStrip1 dl d0 k0 ε)
+      + (fun s => if s = Sum.inl g0 then t else 0) with halt_def
+  have halt_nonneg : ∀ s, 0 ≤ alt s := by
+    intro s
+    have hbase := rebalanceStrip1_nonneg dl x d0 k0 ε
+      hx_nonneg hgoods (by
+        have h := hx_nonneg (Sum.inr (Sum.inr
+          (Sum.inr (Sum.inr (d0, k0)))))
+        linarith [hε.le])
+    simp only [halt_def, Pi.add_apply]
+    split_ifs <;> linarith [hbase s, ht.le]
+  have hval_alt : MaximumTheorem.val p alt
+      ≤ MaximumTheorem.val p x := by
+    have hsplit : MaximumTheorem.val p alt
+        = MaximumTheorem.val p x
+          + ε * (p (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inr (d0, k0))))) - divval)
+          + p (Sum.inl g0) * t := by
+      rw [halt_def, val_add_bundle, val_add_bundle,
+        val_rebalanceStrip1]
+      have hbump : MaximumTheorem.val p
+            (fun s => if s = Sum.inl g0 then t else 0)
+          = p (Sum.inl g0) * t := by
+        unfold MaximumTheorem.val
+        rw [Finset.sum_eq_single (Sum.inl g0)]
+        · simp
+        · intro s _ hs
+          simp [hs]
+        · simp
+      rw [hbump, hdivval_def]
+      ring
+    have hpt : p (Sum.inl g0) * t
+        = ε * (divval
+            - p (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inr (d0, k0)))))) / 2 := by
+      rw [ht_def]
+      field_simp [(hpRoot g0).ne']
+    have hgap : 0 < ε * (divval
+        - p (Sum.inr (Sum.inr
+            (Sum.inr (Sum.inr (d0, k0)))))) :=
+      mul_pos hε (sub_pos.mpr hcon)
+    rw [hsplit, hpt]
+    linarith
+  have hle := hopt alt halt_nonneg hval_alt
+  have hgt : E.U i (planLeafWithDividends dm dl x)
+      < E.U i (planLeafWithDividends dm dl alt) := by
+    apply E.U_mono i
+    · intro n g
+      cases n with
+      | inl _u =>
+          show x (Sum.inl g) ≤ alt (Sum.inl g)
+          simp only [halt_def, Pi.add_apply,
+            rebalanceStrip1_root, add_zero]
+          split_ifs <;> linarith [ht.le]
+      | inr n =>
+          cases n with
+          | inl d =>
+              have hplan := plan_add_rebalanceStrip1 dm dl x
+                d0 k0 ε
+              have hcoord : planLeafWithDividends dm dl alt
+                    (Sum.inr (Sum.inl d)) g
+                  = planLeafWithDividends dm dl x
+                    (Sum.inr (Sum.inl d)) g := by
+                show alt (Sum.inr (Sum.inl (d, g)))
+                    + ∑ k, alt (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inl k)))) * dm k d g
+                  = x (Sum.inr (Sum.inl (d, g)))
+                    + ∑ k, x (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inl k)))) * dm k d g
+                have h1 : alt (Sum.inr (Sum.inl (d, g)))
+                    = (x + rebalanceStrip1 dl d0 k0 ε)
+                      (Sum.inr (Sum.inl (d, g))) := by
+                  simp [halt_def]
+                have h2 : ∀ k, alt (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inl k))))
+                    = (x + rebalanceStrip1 dl d0 k0 ε)
+                      (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inl k)))) := by
+                  intro k
+                  simp [halt_def]
+                rw [h1, Finset.sum_congr rfl
+                  (fun k _ => by rw [h2 k])]
+                have h := congrFun (congrFun hplan
+                  (Sum.inr (Sum.inl d))) g
+                exact h
+              rw [hcoord]
+          | inr de =>
+              obtain ⟨d, e⟩ := de
+              have hplan := plan_add_rebalanceStrip1 dm dl x
+                d0 k0 ε
+              have hcoord : planLeafWithDividends dm dl alt
+                    (Sum.inr (Sum.inr (d, e))) g
+                  = planLeafWithDividends dm dl x
+                    (Sum.inr (Sum.inr (d, e))) g := by
+                show alt (Sum.inr (Sum.inr
+                      (Sum.inl ((d, e), g))))
+                    + ∑ k, alt (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d, k)))))
+                        * dl k d e g
+                  = x (Sum.inr (Sum.inr
+                      (Sum.inl ((d, e), g))))
+                    + ∑ k, x (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d, k)))))
+                        * dl k d e g
+                have h1 : alt (Sum.inr (Sum.inr
+                      (Sum.inl ((d, e), g))))
+                    = (x + rebalanceStrip1 dl d0 k0 ε)
+                      (Sum.inr (Sum.inr
+                        (Sum.inl ((d, e), g)))) := by
+                  simp [halt_def]
+                have h2 : ∀ k, alt (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d, k)))))
+                    = (x + rebalanceStrip1 dl d0 k0 ε)
+                      (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d, k))))) := by
+                  intro k
+                  simp [halt_def]
+                rw [h1, Finset.sum_congr rfl
+                  (fun k _ => by rw [h2 k])]
+                have h := congrFun (congrFun hplan
+                  (Sum.inr (Sum.inr (d, e)))) g
+                exact h
+              rw [hcoord]
+    · refine ⟨Sum.inl (), g0, ?_⟩
+      show x (Sum.inl g0) < alt (Sum.inl g0)
+      simp only [halt_def, Pi.add_apply,
+        rebalanceStrip1_root, add_zero]
+      simp [ht]
+  linarith
+
+/-- Root strip price equality under interiority and a
+positive holding, composing the R9 replication bound
+`strip0_price_le_dividend_value` by name with the reverse
+replication above. -/
+theorem strip0_price_eq_dividend_value_of_interior
+    (E : TreeEconomy I K D L G) (i : I)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (x : CommodityLeaf G D L K -> ℝ)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (hdm : ∀ k d g, 0 ≤ dm k d g)
+    (hx_nonneg : ∀ s, 0 ≤ x s)
+    (hopt : ∀ x' : CommodityLeaf G D L K -> ℝ,
+      (∀ s, 0 ≤ x' s) ->
+      MaximumTheorem.val p x' ≤ MaximumTheorem.val p x ->
+      E.U i (planLeafWithDividends dm dl x')
+        ≤ E.U i (planLeafWithDividends dm dl x))
+    (hpRoot : ∀ g, 0 < p (Sum.inl g))
+    (k0 : K)
+    (hhold : 0 < x (Sum.inr (Sum.inr
+      (Sum.inr (Sum.inl k0)))))
+    (hinterior : ∃ ε : ℝ, 0 < ε ∧ ∀ d g,
+      ε * dm k0 d g ≤ x (Sum.inr (Sum.inl (d, g)))) :
+    p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0))))
+      = ∑ d, ∑ g, midPricesLeaf p d g * dm k0 d g :=
+  le_antisymm
+    (strip0_price_le_dividend_value E i p x dm dl hdm
+      hx_nonneg hopt hpRoot k0 hhold)
+    (strip0_dividend_value_le_price_of_interior E i p x dm dl
+      hx_nonneg hopt hpRoot k0 hinterior)
+
+/-- Contingent strip price equality under interiority
+below `d0` and a positive holding, composing
+`strip1_price_le_dividend_value` by name with the reverse
+replication above. -/
+theorem strip1_price_eq_dividend_value_of_interior
+    (E : TreeEconomy I K D L G) (i : I)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (x : CommodityLeaf G D L K -> ℝ)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (hdl : ∀ k d e g, 0 ≤ dl k d e g)
+    (hx_nonneg : ∀ s, 0 ≤ x s)
+    (hopt : ∀ x' : CommodityLeaf G D L K -> ℝ,
+      (∀ s, 0 ≤ x' s) ->
+      MaximumTheorem.val p x' ≤ MaximumTheorem.val p x ->
+      E.U i (planLeafWithDividends dm dl x')
+        ≤ E.U i (planLeafWithDividends dm dl x))
+    (hpRoot : ∀ g, 0 < p (Sum.inl g))
+    (d0 : D) (k0 : K)
+    (hhold : 0 < x (Sum.inr (Sum.inr
+      (Sum.inr (Sum.inr (d0, k0))))))
+    (hinterior : ∃ ε : ℝ, 0 < ε ∧ ∀ e g,
+      ε * dl k0 d0 e g
+        ≤ x (Sum.inr (Sum.inr (Sum.inl ((d0, e), g))))) :
+    p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d0, k0)))))
+      = ∑ e, ∑ g, leafPrices p d0 e g * dl k0 d0 e g :=
+  le_antisymm
+    (strip1_price_le_dividend_value E i p x dm dl hdl
+      hx_nonneg hopt hpRoot d0 k0 hhold)
+    (strip1_dividend_value_le_price_of_interior E i p x dm dl
+      hx_nonneg hopt hpRoot d0 k0 hinterior)
+
+/-- At root strip price equality, every rebalancing trade,
+purchase or resale, is value neutral with unchanged plan:
+resale proceeds exactly buy the dividend bundle. -/
+theorem resaleStrip0_neutral_of_price_eq
+    (p : CommodityLeaf G D L K -> ℝ)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (x : CommodityLeaf G D L K -> ℝ) (k0 : K) (ε : ℝ)
+    (heq : p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0))))
+      = ∑ d, ∑ g, midPricesLeaf p d g * dm k0 d g) :
+    MaximumTheorem.val p (x + rebalanceStrip0 dm k0 ε)
+        = MaximumTheorem.val p x
+      ∧ planLeafWithDividends dm dl
+            (x + rebalanceStrip0 dm k0 ε)
+          = planLeafWithDividends dm dl x := by
+  refine ⟨?_, plan_add_rebalanceStrip0 dm dl x k0 ε⟩
+  rw [val_add_bundle, val_rebalanceStrip0, heq]
+  simp
+
+/-- At contingent strip price equality, every rebalancing
+trade below `d0`, purchase or resale, is value neutral
+with unchanged plan. -/
+theorem resaleStrip1_neutral_of_price_eq
+    (p : CommodityLeaf G D L K -> ℝ)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (x : CommodityLeaf G D L K -> ℝ) (d0 : D) (k0 : K)
+    (ε : ℝ)
+    (heq : p (Sum.inr (Sum.inr
+          (Sum.inr (Sum.inr (d0, k0)))))
+        = ∑ e, ∑ g, leafPrices p d0 e g * dl k0 d0 e g) :
+    MaximumTheorem.val p (x + rebalanceStrip1 dl d0 k0 ε)
+        = MaximumTheorem.val p x
+      ∧ planLeafWithDividends dm dl
+            (x + rebalanceStrip1 dl d0 k0 ε)
+          = planLeafWithDividends dm dl x := by
+  refine ⟨?_, plan_add_rebalanceStrip1 dm dl x d0 k0 ε⟩
+  rw [val_add_bundle, val_rebalanceStrip1, heq]
+  simp
+
+/-- Zero-sum root strip resale across households preserves
+every aggregate coordinate, hence exact clearing, and
+preserves each household plan. Buyers pay sellers; strip
+and intermediate goods aggregates cancel exactly. -/
+theorem resaleStrip0_zero_sum
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (x : I -> CommodityLeaf G D L K -> ℝ) (k0 : K)
+    (ε : I -> ℝ) (hsum : ∑ i, ε i = 0) :
+    (∀ s, (∑ i, (x i + rebalanceStrip0 dm k0 (ε i)) s)
+        = ∑ i, x i s)
+      ∧ ∀ i, planLeafWithDividends dm dl
+            (x i + rebalanceStrip0 dm k0 (ε i))
+          = planLeafWithDividends dm dl (x i) := by
+  refine ⟨fun s => ?_,
+    fun i => plan_add_rebalanceStrip0 dm dl (x i) k0 (ε i)⟩
+  have hreb : (∑ i, rebalanceStrip0 dm k0 (ε i) s) = 0 := by
+    cases s with
+    | inl g =>
+        simp [rebalanceStrip0_root]
+    | inr s =>
+        cases s with
+        | inl dg =>
+            obtain ⟨d, g⟩ := dg
+            simp only [rebalanceStrip0_mid]
+            have h : (∑ i, -(ε i * dm k0 d g))
+                = -(∑ i, ε i) * dm k0 d g := by
+              rw [Finset.sum_neg_distrib, ← Finset.sum_mul]
+            rw [h, hsum]
+            simp
+        | inr s =>
+            cases s with
+            | inl deg =>
+                obtain ⟨⟨d, e⟩, g⟩ := deg
+                simp [rebalanceStrip0_leaf]
+            | inr s =>
+                cases s with
+                | inl k =>
+                    simp only [rebalanceStrip0_strip0]
+                    by_cases hk : k = k0
+                    · subst hk
+                      simp only [↓reduceIte]
+                      exact hsum
+                    · simp [hk]
+                | inr dk =>
+                    obtain ⟨d, k⟩ := dk
+                    simp [rebalanceStrip0_strip1]
+  have hsplit : (∑ i, (x i + rebalanceStrip0 dm k0 (ε i)) s)
+      = (∑ i, x i s)
+        + ∑ i, rebalanceStrip0 dm k0 (ε i) s := by
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun i _ => by
+      simp [Pi.add_apply]
+  rw [hsplit, hreb, add_zero]
+
+/-- Zero-sum contingent strip resale below `d0` across
+households preserves every aggregate coordinate, hence
+exact clearing, and preserves each household plan. -/
+theorem resaleStrip1_zero_sum
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (x : I -> CommodityLeaf G D L K -> ℝ) (d0 : D) (k0 : K)
+    (ε : I -> ℝ) (hsum : ∑ i, ε i = 0) :
+    (∀ s, (∑ i, (x i + rebalanceStrip1 dl d0 k0 (ε i)) s)
+        = ∑ i, x i s)
+      ∧ ∀ i, planLeafWithDividends dm dl
+            (x i + rebalanceStrip1 dl d0 k0 (ε i))
+          = planLeafWithDividends dm dl (x i) := by
+  refine ⟨fun s => ?_,
+    fun i => plan_add_rebalanceStrip1 dm dl (x i) d0 k0
+      (ε i)⟩
+  have hreb : (∑ i, rebalanceStrip1 dl d0 k0 (ε i) s)
+      = 0 := by
+    cases s with
+    | inl g =>
+        simp [rebalanceStrip1_root]
+    | inr s =>
+        cases s with
+        | inl dg =>
+            obtain ⟨d, g⟩ := dg
+            simp [rebalanceStrip1_mid]
+        | inr s =>
+            cases s with
+            | inl deg =>
+                obtain ⟨⟨d, e⟩, g⟩ := deg
+                simp only [rebalanceStrip1_leaf]
+                by_cases hd : d = d0
+                · obtain rfl : d = d0 := hd
+                  simp only [↓reduceIte]
+                  have h : (∑ i, -(ε i * dl k0 d e g))
+                      = -(∑ i, ε i) * dl k0 d e g := by
+                    rw [Finset.sum_neg_distrib,
+                      ← Finset.sum_mul]
+                  rw [h, hsum]
+                  simp
+                · simp [hd]
+            | inr s =>
+                cases s with
+                | inl k =>
+                    simp [rebalanceStrip1_strip0]
+                | inr dk =>
+                    obtain ⟨d, k⟩ := dk
+                    simp only [rebalanceStrip1_strip1]
+                    by_cases h : d = d0 ∧ k = k0
+                    · obtain ⟨rfl, rfl⟩ := h
+                      simp only [true_and, ite_true]
+                      exact hsum
+                    · simp [h]
+  have hsplit : (∑ i,
+        (x i + rebalanceStrip1 dl d0 k0 (ε i)) s)
+      = (∑ i, x i s)
+        + ∑ i, rebalanceStrip1 dl d0 k0 (ε i) s := by
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun i _ => by
+      simp [Pi.add_apply]
+  rw [hsplit, hreb, add_zero]
+
+/-- R10 headline, PROVED as stated under `jointLeafBoxLarge`
+and PARTIAL as resale and rebalancing. Composing
+`jointLeaf_boxLarge_equilibrium_exists` by name: the joint
+leaf equilibrium tuple with positive root, intermediate and
+leaf goods prices, strip prices at most dividend value,
+budget exhaustion, unboxed optimality, exact root,
+intermediate and leaf goods clearing, exact clearing of
+every enlarged commodity after reallocation, and sector
+investment equal to required minima; and, conditional on
+interiority at any one household for a strip, strip price
+equality with dividend value for that strip, with resale
+and rebalancing neutrality at equality and zero-sum resale
+preserving aggregates and plans. Interiority is a named
+conditional hypothesis inside the conclusion, not derived
+and not asserted at the equilibrium allocation. Sequential
+spot resale, intermediate node budgets and Euler equations
+remain OPEN, and sector profit receiver, output buyer and
+investment supplier are NOWHERE. -/
+theorem jointLeaf_interior_strip_equality [DecidableEq L]
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J) :
+    ∃ (p : CommodityLeaf G D L K -> ℝ)
+      (z : K -> TreeTuple D L G)
+      (x : I -> CommodityLeaf G D L K -> ℝ),
+      p ∈ GEOverlap.priceSimplex (CommodityLeaf G D L K) ∧
+      (∀ g, 0 < p (Sum.inl g)) ∧
+      (∀ d g, 0 < p (Sum.inr (Sum.inl (d, g)))) ∧
+      (∀ d e g,
+        0 < p (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))) ∧
+      (∀ k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+        ≤ ∑ d, ∑ g, midPricesLeaf p d g
+            * sectorOutMid z k d g) ∧
+      (∀ d k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        ≤ ∑ e, ∑ g, (leafPrices p) d e g
+            * sectorOutLeaf z k d e g) ∧
+      (∀ i, MaximumTheorem.val p (x i)
+        = jointLeafWealth J p z i) ∧
+      (∀ i (x' : CommodityLeaf G D L K -> ℝ),
+        (∀ s, 0 ≤ x' s) ->
+        MaximumTheorem.val p x' ≤ jointLeafWealth J p z i ->
+        J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) x')
+          ≤ J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z) (x i))) ∧
+      (∀ g, (∑ i, x i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+        = ∑ i, J.E.omegaRoot i g) ∧
+      (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g
+        = ∑ i, J.E.omegaMid i d g) ∧
+      (∀ d e g, (∑ i, x i
+            (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+        = ∑ i, J.E.endowLeaf i d e g) ∧
+      (∀ s, jointLeafExcess J (jointLeafReallocate J p x) z s
+        = 0) ∧
+      (∀ k, (∀ g, (z k).2.2.1 g
+          = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+              (fun _ => (z k).1) k g)
+        ∧ ∀ d g, (z k).2.2.2.1 d g
+            = reqMid J.S.Δ (fun _ => (z k).1)
+                (fun _ => (z k).2.1) k d g) ∧
+      (∀ k, (∃ i ε, 0 < ε ∧ ∀ d g,
+          ε * sectorOutMid z k d g
+            ≤ x i (Sum.inr (Sum.inl (d, g)))) ->
+        p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+          = ∑ d, ∑ g, midPricesLeaf p d g
+              * sectorOutMid z k d g) ∧
+      (∀ d k, (∃ i ε, 0 < ε ∧ ∀ e g,
+          ε * sectorOutLeaf z k d e g
+            ≤ x i (Sum.inr (Sum.inr
+                (Sum.inl ((d, e), g))))) ->
+        p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+          = ∑ e, ∑ g, (leafPrices p) d e g
+              * sectorOutLeaf z k d e g) ∧
+      (∀ k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+            = ∑ d, ∑ g, midPricesLeaf p d g
+                * sectorOutMid z k d g ->
+          ∀ i ε, MaximumTheorem.val p
+                (x i + rebalanceStrip0 (sectorOutMid z) k ε)
+              = MaximumTheorem.val p (x i)
+            ∧ planLeafWithDividends (sectorOutMid z)
+                  (sectorOutLeaf z)
+                  (x i + rebalanceStrip0 (sectorOutMid z) k ε)
+                = planLeafWithDividends (sectorOutMid z)
+                    (sectorOutLeaf z) (x i)) ∧
+      (∀ d k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+            = ∑ e, ∑ g, (leafPrices p) d e g
+                * sectorOutLeaf z k d e g ->
+          ∀ i ε, MaximumTheorem.val p
+                (x i + rebalanceStrip1 (sectorOutLeaf z)
+                  d k ε)
+              = MaximumTheorem.val p (x i)
+            ∧ planLeafWithDividends (sectorOutMid z)
+                  (sectorOutLeaf z)
+                  (x i + rebalanceStrip1 (sectorOutLeaf z)
+                    d k ε)
+                = planLeafWithDividends (sectorOutMid z)
+                    (sectorOutLeaf z) (x i)) ∧
+      (∀ k (ε : I -> ℝ), (∑ i, ε i) = 0 ->
+        (∀ s, (∑ i, (x i
+              + rebalanceStrip0 (sectorOutMid z) k (ε i)) s)
+            = ∑ i, x i s)
+          ∧ ∀ i, planLeafWithDividends (sectorOutMid z)
+                (sectorOutLeaf z)
+                (x i + rebalanceStrip0 (sectorOutMid z) k
+                  (ε i))
+              = planLeafWithDividends (sectorOutMid z)
+                  (sectorOutLeaf z) (x i)) ∧
+      (∀ d k (ε : I -> ℝ), (∑ i, ε i) = 0 ->
+        (∀ s, (∑ i, (x i
+              + rebalanceStrip1 (sectorOutLeaf z) d k
+                (ε i)) s)
+            = ∑ i, x i s)
+          ∧ ∀ i, planLeafWithDividends (sectorOutMid z)
+                (sectorOutLeaf z)
+                (x i + rebalanceStrip1 (sectorOutLeaf z) d k
+                  (ε i))
+              = planLeafWithDividends (sectorOutMid z)
+                  (sectorOutLeaf z) (x i)) := by
+  obtain ⟨p, z, x, hp, _hsector, hhouse, _hexcess, _hwal,
+    _hx_lt, hprice_root, hprice_mid, hprice_leaf,
+    _hdich0, _hdich1, hstrip0_le, hstrip1_le,
+    hexhaust, hunboxed, hroot_exact, hmid_exact,
+    hleaf_exact, _hleaf_value_pos, _hrealloc_lt,
+    _hrealloc_val, _hrealloc_plan, hrealloc_excess,
+    _hrealloc_agg_mid, _hrealloc_agg_leaf,
+    hinvestment_req⟩ :=
+    jointLeaf_boxLarge_equilibrium_exists J hM
+  refine ⟨p, z, x, hp, hprice_root, hprice_mid,
+    hprice_leaf, hstrip0_le, hstrip1_le, hexhaust, hunboxed,
+    hroot_exact, hmid_exact, hleaf_exact, hrealloc_excess,
+    hinvestment_req, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro k hinterior
+    obtain ⟨i, ε, hε, hgoods⟩ := hinterior
+    refine le_antisymm (hstrip0_le k) ?_
+    exact strip0_dividend_value_le_price_of_interior J.E i p
+      (x i) (sectorOutMid z) (sectorOutLeaf z)
+      (fun s => ((hhouse i).2.1.1 s).1)
+      (fun x' hx' hval => hunboxed i x' hx'
+        (by rw [← hexhaust i]; exact hval))
+      hprice_root k ⟨ε, hε, hgoods⟩
+  · intro d k hinterior
+    obtain ⟨i, ε, hε, hgoods⟩ := hinterior
+    refine le_antisymm (hstrip1_le d k) ?_
+    exact strip1_dividend_value_le_price_of_interior J.E i p
+      (x i) (sectorOutMid z) (sectorOutLeaf z)
+      (fun s => ((hhouse i).2.1.1 s).1)
+      (fun x' hx' hval => hunboxed i x' hx'
+        (by rw [← hexhaust i]; exact hval))
+      hprice_root d k ⟨ε, hε, hgoods⟩
+  · intro k heq i ε
+    exact resaleStrip0_neutral_of_price_eq p
+      (sectorOutMid z) (sectorOutLeaf z) (x i) k ε heq
+  · intro d k heq i ε
+    exact resaleStrip1_neutral_of_price_eq p
+      (sectorOutMid z) (sectorOutLeaf z) (x i) d k ε heq
+  · intro k ε hsum
+    exact resaleStrip0_zero_sum (sectorOutMid z)
+      (sectorOutLeaf z) x k ε hsum
+  · intro d k ε hsum
+    exact resaleStrip1_zero_sum (sectorOutMid z)
+      (sectorOutLeaf z) x d k ε hsum
+
+/-- R10 witness, applying
+`jointLeaf_interior_strip_equality` by name to
+`jointLeafWitnessEconomy` with
+`jointLeafWitness_boxLarge` and retaining positive goods
+prices, exact clearing against aggregate endowment `2`,
+strip prices at most dividend value, budget exhaustion,
+unboxed optimality, the conditional interiority to strip
+equality implications, resale neutrality at equality, and
+zero-sum resale preserving aggregates and plans.
+Interiority at the witness allocation is not asserted, and
+no unique price is claimed. -/
+theorem jointLeaf_interior_witness :
+    ∃ (p : CommodityLeaf Unit Bool Bool Unit -> ℝ)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (x : Fin 2 -> CommodityLeaf Unit Bool Bool Unit -> ℝ),
+      p ∈ GEOverlap.priceSimplex
+          (CommodityLeaf Unit Bool Bool Unit) ∧
+      (∀ g, 0 < p (Sum.inl g)) ∧
+      (∀ d g, 0 < p (Sum.inr (Sum.inl (d, g)))) ∧
+      (∀ d e g,
+        0 < p (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))) ∧
+      (∀ k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+        ≤ ∑ d, ∑ g, midPricesLeaf p d g
+            * sectorOutMid z k d g) ∧
+      (∀ d k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        ≤ ∑ e, ∑ g, (leafPrices p) d e g
+            * sectorOutLeaf z k d e g) ∧
+      (∀ g, (∑ i, x i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+        = 2) ∧
+      (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g = 2) ∧
+      (∀ d e g, (∑ i, x i
+            (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))) = 2) ∧
+      (∀ k, (∃ i ε, 0 < ε ∧ ∀ d g,
+          ε * sectorOutMid z k d g
+            ≤ x i (Sum.inr (Sum.inl (d, g)))) ->
+        p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+          = ∑ d, ∑ g, midPricesLeaf p d g
+              * sectorOutMid z k d g) ∧
+      (∀ d k, (∃ i ε, 0 < ε ∧ ∀ e g,
+          ε * sectorOutLeaf z k d e g
+            ≤ x i (Sum.inr (Sum.inr
+                (Sum.inl ((d, e), g))))) ->
+        p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+          = ∑ e, ∑ g, (leafPrices p) d e g
+              * sectorOutLeaf z k d e g) ∧
+      (∀ k (ε : Fin 2 -> ℝ), (∑ i, ε i) = 0 ->
+        (∀ s, (∑ i, (x i
+              + rebalanceStrip0 (sectorOutMid z) k (ε i)) s)
+            = ∑ i, x i s)
+          ∧ ∀ i, planLeafWithDividends (sectorOutMid z)
+                (sectorOutLeaf z)
+                (x i + rebalanceStrip0 (sectorOutMid z) k
+                  (ε i))
+              = planLeafWithDividends (sectorOutMid z)
+                  (sectorOutLeaf z) (x i)) ∧
+      jointLeafWitnessEconomy.M = 10 ∧
+      (∀ i k, leafWitnessEconomy.theta i k = 1 / 2) := by
+  obtain ⟨p, z, x, hp, hprice_root, hprice_mid,
+    hprice_leaf, hstrip0_le, hstrip1_le, _hexhaust,
+    _hunboxed, hroot_exact, hmid_exact, hleaf_exact,
+    _hrealloc_excess, _hinvestment_req, heq0, heq1,
+    _hneutral0, _hneutral1, hzero0, _hzero1⟩ :=
+    jointLeaf_interior_strip_equality
+      jointLeafWitnessEconomy jointLeafWitness_boxLarge
+  refine ⟨p, z, x, hp, hprice_root, hprice_mid,
+    hprice_leaf, hstrip0_le, hstrip1_le, ?_, ?_, ?_,
+    heq0, heq1, hzero0, rfl, fun i k => rfl⟩
+  · intro g
+    have h := hroot_exact g
+    simpa [jointLeafWitnessEconomy, leafWitnessEconomy,
+      witnessEconomy, Fin.sum_univ_two] using h
+  · intro d g
+    have h := hmid_exact d g
+    simpa [jointLeafWitnessEconomy, leafWitnessEconomy,
+      witnessEconomy, Fin.sum_univ_two] using h
+  · intro d e g
+    have h := hleaf_exact d e g
+    simpa [jointLeafWitnessEconomy, leafWitnessEconomy,
+      Fin.sum_univ_two] using h
+
+/-- Standalone equality witness and NEGATIVE, exactly one
+named hypothesis dropped between them: interiority.
+Witness form: unit dividends, root price `4`, intermediate
+and leaf prices `1`, root strip price `2` equal to dividend
+value `2`, chosen intermediate goods `1` at both nodes,
+strip holding `1`, unboxed optimal, interiority at scale
+`1 / 2`. NEGATIVE form: root, intermediate and leaf prices
+`1`, root strip price `1` strictly below dividend value
+`2`, chosen intermediate goods `0`, strip holding `1`,
+unboxed optimal with positive holding, interiority fails
+at every positive scale, and equality fails. Scope: this
+shows interiority is load-bearing for the reverse
+replication, not that equality can never hold without it. -/
+theorem strip0_interiority_witness_and_NEGATIVE :
+    (∃ (p x : CommodityLeaf Unit Bool Bool Unit -> ℝ),
+      (∀ s, 0 ≤ x s) ∧
+      (∀ x' : CommodityLeaf Unit Bool Bool Unit -> ℝ,
+        (∀ s, 0 ≤ x' s) ->
+        MaximumTheorem.val p x' ≤ MaximumTheorem.val p x ->
+        witnessEconomy.U 0 (planLeafWithDividends
+            (fun _ _ _ => 1) (fun _ _ _ _ => 1) x')
+          ≤ witnessEconomy.U 0 (planLeafWithDividends
+              (fun _ _ _ => 1) (fun _ _ _ _ => 1) x)) ∧
+      (∀ g, 0 < p (Sum.inl g)) ∧
+      0 < x (Sum.inr (Sum.inr (Sum.inr (Sum.inl ())))) ∧
+      (∃ ε : ℝ, 0 < ε ∧ ∀ d g,
+        ε * (1 : ℝ) ≤ x (Sum.inr (Sum.inl (d, g)))) ∧
+      p (Sum.inr (Sum.inr (Sum.inr (Sum.inl ())))) = 2 ∧
+      p (Sum.inr (Sum.inr (Sum.inr (Sum.inl ()))))
+        = ∑ d, ∑ g, midPricesLeaf p d g * 1) ∧
+    (∃ (p x : CommodityLeaf Unit Bool Bool Unit -> ℝ),
+      (∀ s, 0 ≤ x s) ∧
+      (∀ x' : CommodityLeaf Unit Bool Bool Unit -> ℝ,
+        (∀ s, 0 ≤ x' s) ->
+        MaximumTheorem.val p x' ≤ MaximumTheorem.val p x ->
+        witnessEconomy.U 0 (planLeafWithDividends
+            (fun _ _ _ => 1) (fun _ _ _ _ => 1) x')
+          ≤ witnessEconomy.U 0 (planLeafWithDividends
+              (fun _ _ _ => 1) (fun _ _ _ _ => 1) x)) ∧
+      (∀ g, 0 < p (Sum.inl g)) ∧
+      0 < x (Sum.inr (Sum.inr (Sum.inr (Sum.inl ())))) ∧
+      ¬ (∃ ε : ℝ, 0 < ε ∧ ∀ d g,
+        ε * (1 : ℝ) ≤ x (Sum.inr (Sum.inl (d, g)))) ∧
+      p (Sum.inr (Sum.inr (Sum.inr (Sum.inl ())))) = 1 ∧
+      (∑ d, ∑ g, midPricesLeaf p d g * 1) = 2 ∧
+      p (Sum.inr (Sum.inr (Sum.inr (Sum.inl ()))))
+        ≠ ∑ d, ∑ g, midPricesLeaf p d g * 1) := by
+  constructor
+  · refine ⟨fun s => match s with
+        | Sum.inl _ => 4
+        | Sum.inr (Sum.inl _) => 1
+        | Sum.inr (Sum.inr (Sum.inl _)) => 1
+        | Sum.inr (Sum.inr (Sum.inr (Sum.inl _))) => 2
+        | Sum.inr (Sum.inr (Sum.inr (Sum.inr _))) => 1,
+      fun s => match s with
+        | Sum.inl _ => 0
+        | Sum.inr (Sum.inl _) => 1
+        | Sum.inr (Sum.inr (Sum.inl _)) => 0
+        | Sum.inr (Sum.inr (Sum.inr (Sum.inl _))) => 1
+        | Sum.inr (Sum.inr (Sum.inr (Sum.inr _))) => 0,
+      ?_, ?_, fun g => by norm_num, by norm_num,
+      ⟨1 / 2, by norm_num, fun d g => by norm_num⟩,
+      rfl, ?_⟩
+    · intro s
+      cases s with
+      | inl g => norm_num
+      | inr s =>
+          cases s with
+          | inl dg => norm_num
+          | inr s =>
+              cases s with
+              | inl deg => norm_num
+              | inr s =>
+                  cases s with
+                  | inl k => norm_num
+                  | inr dk => norm_num
+    · intro x' hx' hval
+      have hval' : 4 * x' (Sum.inl ())
+          + x' (Sum.inr (Sum.inl (false, ())))
+          + x' (Sum.inr (Sum.inl (true, ())))
+          + x' (Sum.inr (Sum.inr (Sum.inl ((false, false), ()))))
+          + x' (Sum.inr (Sum.inr (Sum.inl ((false, true), ()))))
+          + x' (Sum.inr (Sum.inr (Sum.inl ((true, false), ()))))
+          + x' (Sum.inr (Sum.inr (Sum.inl ((true, true), ()))))
+          + 2 * x' (Sum.inr (Sum.inr (Sum.inr (Sum.inl ()))))
+          + x' (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (false, ())))))
+          + x' (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (true, ())))))
+          ≤ 4 := by
+        have h := hval
+        rw [val_extendedLeafGoods, val_extendedLeafGoods] at h
+        simp [valueLeafGoods, valueOf, midValue, leafValue,
+          rootValue, claimPortfolioValue, midPricesLeaf,
+          leafPrices, rootPricesLeaf, Fintype.sum_bool] at h
+        linarith
+      have hU : witnessEconomy.U 0 (planLeafWithDividends
+            (fun _ _ _ => (1 : ℝ)) (fun _ _ _ _ => 1) x')
+          = 4 * x' (Sum.inl ())
+            + 2 * (x' (Sum.inr (Sum.inl (false, ())))
+                + x' (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inl ())))))
+            + 2 * (x' (Sum.inr (Sum.inl (true, ())))
+                + x' (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inl ())))))
+            + (1 / 4)
+              * (x' (Sum.inr (Sum.inr
+                    (Sum.inl ((false, false), ()))))
+                  + x' (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (false, ())))))
+                + (x' (Sum.inr (Sum.inr
+                      (Sum.inl ((false, true), ()))))
+                    + x' (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (false, ()))))))
+                + (x' (Sum.inr (Sum.inr
+                      (Sum.inl ((true, false), ()))))
+                    + x' (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (true, ()))))))
+                + (x' (Sum.inr (Sum.inr
+                      (Sum.inl ((true, true), ()))))
+                    + x' (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (true, ()))))))) := by
+        simp [witnessEconomy, planLeafWithDividends]
+        ring
+      have hUx : witnessEconomy.U 0 (planLeafWithDividends
+            (fun _ _ _ => (1 : ℝ)) (fun _ _ _ _ => 1)
+            (fun s => match s with
+              | Sum.inl _ => (0 : ℝ)
+              | Sum.inr (Sum.inl _) => 1
+              | Sum.inr (Sum.inr (Sum.inl _)) => 0
+              | Sum.inr (Sum.inr (Sum.inr (Sum.inl _))) => 1
+              | Sum.inr (Sum.inr (Sum.inr (Sum.inr _))) => 0))
+          = 8 := by
+        simp [witnessEconomy, planLeafWithDividends]
+        norm_num
+      rw [hU, hUx]
+      have h0 := hx' (Sum.inl ())
+      have h1 := hx' (Sum.inr (Sum.inl (false, ())))
+      have h2 := hx' (Sum.inr (Sum.inl (true, ())))
+      have h3 := hx' (Sum.inr (Sum.inr
+        (Sum.inl ((false, false), ()))))
+      have h4 := hx' (Sum.inr (Sum.inr
+        (Sum.inl ((false, true), ()))))
+      have h5 := hx' (Sum.inr (Sum.inr
+        (Sum.inl ((true, false), ()))))
+      have h6 := hx' (Sum.inr (Sum.inr
+        (Sum.inl ((true, true), ()))))
+      have h7 := hx' (Sum.inr (Sum.inr (Sum.inr (Sum.inl ()))))
+      have h8 := hx' (Sum.inr (Sum.inr
+        (Sum.inr (Sum.inr (false, ())))))
+      have h9 := hx' (Sum.inr (Sum.inr
+        (Sum.inr (Sum.inr (true, ())))))
+      linarith
+    · simp [midPricesLeaf, Fintype.sum_bool]
+  · refine ⟨fun s => match s with
+        | Sum.inl _ => 1
+        | Sum.inr (Sum.inl _) => 1
+        | Sum.inr (Sum.inr (Sum.inl _)) => 1
+        | Sum.inr (Sum.inr (Sum.inr (Sum.inl _))) => 1
+        | Sum.inr (Sum.inr (Sum.inr (Sum.inr _))) => 1,
+      fun s => match s with
+        | Sum.inl _ => 0
+        | Sum.inr (Sum.inl _) => 0
+        | Sum.inr (Sum.inr (Sum.inl _)) => 0
+        | Sum.inr (Sum.inr (Sum.inr (Sum.inl _))) => 1
+        | Sum.inr (Sum.inr (Sum.inr (Sum.inr _))) => 0,
+      ?_, ?_, fun g => by norm_num, by norm_num, ?_,
+      rfl, by simp [midPricesLeaf, Fintype.sum_bool],
+      by simp [midPricesLeaf, Fintype.sum_bool]⟩
+    · intro s
+      cases s with
+      | inl g => norm_num
+      | inr s =>
+          cases s with
+          | inl dg => norm_num
+          | inr s =>
+              cases s with
+              | inl deg => norm_num
+              | inr s =>
+                  cases s with
+                  | inl k => norm_num
+                  | inr dk => norm_num
+    · intro x' hx' hval
+      have hval' : x' (Sum.inl ())
+          + x' (Sum.inr (Sum.inl (false, ())))
+          + x' (Sum.inr (Sum.inl (true, ())))
+          + x' (Sum.inr (Sum.inr (Sum.inl ((false, false), ()))))
+          + x' (Sum.inr (Sum.inr (Sum.inl ((false, true), ()))))
+          + x' (Sum.inr (Sum.inr (Sum.inl ((true, false), ()))))
+          + x' (Sum.inr (Sum.inr (Sum.inl ((true, true), ()))))
+          + x' (Sum.inr (Sum.inr (Sum.inr (Sum.inl ()))))
+          + x' (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (false, ())))))
+          + x' (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (true, ())))))
+          ≤ 1 := by
+        have h := hval
+        rw [val_extendedLeafGoods, val_extendedLeafGoods] at h
+        simp [valueLeafGoods, valueOf, midValue, leafValue,
+          rootValue, claimPortfolioValue, midPricesLeaf,
+          leafPrices, rootPricesLeaf, Fintype.sum_bool] at h
+        linarith
+      have hU : witnessEconomy.U 0 (planLeafWithDividends
+            (fun _ _ _ => (1 : ℝ)) (fun _ _ _ _ => 1) x')
+          = 4 * x' (Sum.inl ())
+            + 2 * (x' (Sum.inr (Sum.inl (false, ())))
+                + x' (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inl ())))))
+            + 2 * (x' (Sum.inr (Sum.inl (true, ())))
+                + x' (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inl ())))))
+            + (1 / 4)
+              * (x' (Sum.inr (Sum.inr
+                    (Sum.inl ((false, false), ()))))
+                  + x' (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (false, ())))))
+                + (x' (Sum.inr (Sum.inr
+                      (Sum.inl ((false, true), ()))))
+                    + x' (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (false, ()))))))
+                + (x' (Sum.inr (Sum.inr
+                      (Sum.inl ((true, false), ()))))
+                    + x' (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (true, ()))))))
+                + (x' (Sum.inr (Sum.inr
+                      (Sum.inl ((true, true), ()))))
+                    + x' (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (true, ()))))))) := by
+        simp [witnessEconomy, planLeafWithDividends]
+        ring
+      have hUx : witnessEconomy.U 0 (planLeafWithDividends
+            (fun _ _ _ => (1 : ℝ)) (fun _ _ _ _ => 1)
+            (fun s => match s with
+              | Sum.inl _ => (0 : ℝ)
+              | Sum.inr (Sum.inl _) => 0
+              | Sum.inr (Sum.inr (Sum.inl _)) => 0
+              | Sum.inr (Sum.inr (Sum.inr (Sum.inl _))) => 1
+              | Sum.inr (Sum.inr (Sum.inr (Sum.inr _))) => 0))
+          = 4 := by
+        simp [witnessEconomy, planLeafWithDividends]
+        norm_num
+      rw [hU, hUx]
+      have h0 := hx' (Sum.inl ())
+      have h1 := hx' (Sum.inr (Sum.inl (false, ())))
+      have h2 := hx' (Sum.inr (Sum.inl (true, ())))
+      have h3 := hx' (Sum.inr (Sum.inr
+        (Sum.inl ((false, false), ()))))
+      have h4 := hx' (Sum.inr (Sum.inr
+        (Sum.inl ((false, true), ()))))
+      have h5 := hx' (Sum.inr (Sum.inr
+        (Sum.inl ((true, false), ()))))
+      have h6 := hx' (Sum.inr (Sum.inr
+        (Sum.inl ((true, true), ()))))
+      have h7 := hx' (Sum.inr (Sum.inr (Sum.inr (Sum.inl ()))))
+      have h8 := hx' (Sum.inr (Sum.inr
+        (Sum.inr (Sum.inr (false, ())))))
+      have h9 := hx' (Sum.inr (Sum.inr
+        (Sum.inr (Sum.inr (true, ())))))
+      linarith
+    · rintro ⟨ε, hε, hgoods⟩
+      have h := hgoods false ()
+      norm_num at h
+      linarith
+
+/-! R10 closing limits. Proved in this round: reverse
+replication for both strips under named scaled interiority
+of chosen goods, strip price equality under interiority
+with a positive holding standalone and under interiority
+alone at the joint leaf equilibrium composing
+`jointLeaf_boxLarge_equilibrium_exists` by name, explicit
+rebalancing and resale bundle trades with plan unchanged
+and value exactly trade size times price less dividend
+value, feasibility bounds for purchase and resale
+directions, value neutrality and unchanged plan at
+equality, zero-sum resale across households preserving
+every aggregate coordinate and each plan, the witness
+applying the headline by name, the standalone equality
+witness, and the interiority NEGATIVE with exactly that
+hypothesis dropped. PARTIAL as resale and rebalancing and
+OPEN: deriving interiority at the equilibrium allocation
+from primitives, sequential spot resale after a shock is
+known with intermediate node budgets, borrowing constraints
+and Euler equations, resale price formation at intermediate
+nodes, and receivers for sector profit, output buyers and
+investment suppliers. No quantity is paid twice: at
+equality resale proceeds exactly buy the dividend bundle
+and cancel, zero-sum resale aggregates cancel exactly, the
+strip price gap where interiority fails remains NOWHERE,
+and sector profit remains accounting only with profit
+receiver, output buyer and investment supplier NOWHERE. -/
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -14624,3 +16261,33 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.jointLeafWitness_boxLarge
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_witness
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_boxLarge_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.rebalanceStrip0
+#print axioms GeneralOwnershipTreeTrade.rebalanceStrip1
+#print axioms GeneralOwnershipTreeTrade.rebalanceStrip0_root
+#print axioms GeneralOwnershipTreeTrade.rebalanceStrip0_mid
+#print axioms GeneralOwnershipTreeTrade.rebalanceStrip0_leaf
+#print axioms GeneralOwnershipTreeTrade.rebalanceStrip0_strip0
+#print axioms GeneralOwnershipTreeTrade.rebalanceStrip0_strip1
+#print axioms GeneralOwnershipTreeTrade.rebalanceStrip1_root
+#print axioms GeneralOwnershipTreeTrade.rebalanceStrip1_mid
+#print axioms GeneralOwnershipTreeTrade.rebalanceStrip1_leaf
+#print axioms GeneralOwnershipTreeTrade.rebalanceStrip1_strip0
+#print axioms GeneralOwnershipTreeTrade.rebalanceStrip1_strip1
+#print axioms GeneralOwnershipTreeTrade.val_add_bundle
+#print axioms GeneralOwnershipTreeTrade.plan_add_rebalanceStrip0
+#print axioms GeneralOwnershipTreeTrade.plan_add_rebalanceStrip1
+#print axioms GeneralOwnershipTreeTrade.val_rebalanceStrip0
+#print axioms GeneralOwnershipTreeTrade.val_rebalanceStrip1
+#print axioms GeneralOwnershipTreeTrade.rebalanceStrip0_nonneg
+#print axioms GeneralOwnershipTreeTrade.rebalanceStrip1_nonneg
+#print axioms GeneralOwnershipTreeTrade.strip0_dividend_value_le_price_of_interior
+#print axioms GeneralOwnershipTreeTrade.strip1_dividend_value_le_price_of_interior
+#print axioms GeneralOwnershipTreeTrade.strip0_price_eq_dividend_value_of_interior
+#print axioms GeneralOwnershipTreeTrade.strip1_price_eq_dividend_value_of_interior
+#print axioms GeneralOwnershipTreeTrade.resaleStrip0_neutral_of_price_eq
+#print axioms GeneralOwnershipTreeTrade.resaleStrip1_neutral_of_price_eq
+#print axioms GeneralOwnershipTreeTrade.resaleStrip0_zero_sum
+#print axioms GeneralOwnershipTreeTrade.resaleStrip1_zero_sum
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_interior_strip_equality
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_interior_witness
+#print axioms GeneralOwnershipTreeTrade.strip0_interiority_witness_and_NEGATIVE
