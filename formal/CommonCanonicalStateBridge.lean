@@ -101,4 +101,52 @@ theorem view_preserves_coordinates
     (view s).protectionPool = s.pool := by
   exact ⟨rfl, rfl, rfl⟩
 
+/-- The common view commutes with the canonical one-step ownership update:
+the next ownership register is exactly the equilibrium allocation selected
+by the existing canonical market interface. -/
+theorem view_step_ownership
+    (hN : ∀ j, 0 < N j)
+    (x : CanonicalState.Inputs H J S)
+    (s : CanonicalState.State H J N) :
+    (view (CanonicalState.step hN x s)).ownership.position
+      = fun i j _ _ => (CanonicalState.market hN x s).2.2 i j := by
+  funext i j r t
+  cases r
+  cases t
+  exact CanonicalState.step_ownership hN x s ▸ rfl
+
+/-- Household-resource coordinates of the ontology view follow the
+canonical resource transition exactly. -/
+theorem view_step_resources
+    (hN : ∀ j, 0 < N j)
+    (x : CanonicalState.Inputs H J S)
+    (s : CanonicalState.State H J N) :
+    (view (CanonicalState.step hN x s)).householdResources
+      = CanonicalState.next x.income (CanonicalState.netOf x s)
+          (CanonicalState.market hN x s).2.2 := by
+  exact CanonicalState.step_resources hN x s
+
+/-- Enterprise reserves are carried forward as their own state coordinate. -/
+theorem view_step_reserves
+    (hN : ∀ j, 0 < N j)
+    (x : CanonicalState.Inputs H J S)
+    (s : CanonicalState.State H J N) :
+    (view (CanonicalState.step hN x s)).enterpriseReserves = x.nextReserve := rfl
+
+/-- The protection pool is carried forward independently of productive
+assets and household resources. -/
+theorem view_step_pool
+    (hN : ∀ j, 0 < N j)
+    (x : CanonicalState.Inputs H J S)
+    (s : CanonicalState.State H J N) :
+    (view (CanonicalState.step hN x s)).protectionPool = x.nextPool := rfl
+
+/-- The productive-capacity coordinate remains the supplied physical stock
+through this transition. The model does not endogenise that capacity here. -/
+theorem view_step_assets
+    (hN : ∀ j, 0 < N j)
+    (x : CanonicalState.Inputs H J S)
+    (s : CanonicalState.State H J N) :
+    (view (CanonicalState.step hN x s)).assets.quantity = fun j _ => N j := rfl
+
 end CommonCanonicalStateBridge
