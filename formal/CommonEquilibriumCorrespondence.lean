@@ -141,6 +141,13 @@ theorem decisive_common_scale_iff
   simp only [Finset.mul_sum]
   exact mul_lt_mul_iff_of_pos_left hc
 
+section ProportionalDecisiveness
+
+open DatedJointExistence CompleteLoopTree CompleteLoopVoteTree CoreClaimsTree
+
+variable {Nd I κ J : Type*}
+  [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+
 /-- Under a positive physical-to-claims valuation wedge, the legacy
 physical and claims systems have exactly the same decisive coalitions
 when both use the proportional rule and the same quota. This corrects
