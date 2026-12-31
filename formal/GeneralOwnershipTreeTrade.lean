@@ -31057,6 +31057,43 @@ theorem sectorSchedule_depth2_universe_scope
     (k : K) : sectorScheduleDepth2Join S P k :=
   sectorScheduleDepth2Join_all S P k
 
+
+/-- Attainment and Euler quotient bounds at the root and
+node schedules of the depth two join, composing
+`sectorScheduleValue_node_attained_euler` by name. The
+attainer is a formal maximiser in the supplied cap box,
+not identified with any equilibrium investment. Bounds
+only: no Euler equality or differentiability. -/
+theorem sectorScheduleDepth2Join_attained_euler
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) :
+    (∀ s0 ∈ sectorStockOrthant G, ∃ i ∈ sectorInvBox S k,
+        sectorBellmanLeg S k P.piRoot 0 P.rho
+            (fun d => sectorScheduleValue S k 1
+              (sectorScheduleMidPrices P d)) s0 i
+          = sectorScheduleValue S k 2
+              (sectorScheduleRootPrices P) s0)
+      ∧ ∀ d, ∀ s ∈ sectorStockOrthant G,
+          ∃ i ∈ sectorInvBox S k,
+            sectorBellmanLeg S k (P.piMid d) 1 (fun _ => 1)
+                (fun e => sectorScheduleValue S k 0
+                  (sectorScheduleLeafPrices P d e)) s i
+              = sectorScheduleValue S k 1
+                  (sectorScheduleMidPrices P d) s := by
+  refine ⟨fun s0 hs0 => ?_, fun d s hs => ?_⟩
+  · obtain ⟨i, hi, hleg, _hupper, _hlower⟩ :=
+      sectorScheduleValue_node_attained_euler S k P.piRoot
+        (fun g => (P.piRoot_pos g).le) 0 le_rfl P.rho
+        (fun d => (P.rho_pos d).le)
+        (fun d => sectorScheduleMidPrices P d) hs0
+    exact ⟨i, hi, hleg⟩
+  · obtain ⟨i, hi, hleg, _hupper, _hlower⟩ :=
+      sectorScheduleValue_node_attained_euler S k
+        (P.piMid d) (fun g => (P.piMid_pos d g).le) 1
+        zero_le_one (fun _ => 1) (fun _ => zero_le_one)
+        (fun e => sectorScheduleLeafPrices P d e) hs
+    exact ⟨i, hi, hleg⟩
+
 /-- Equilibrium identification of schedule values: if a
 sector tuple is feasible, its profit equals the root
 value function and its node continuation value equals
@@ -31923,3 +31960,4 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_schedule_equilibrium_join_exists
 #print axioms GeneralOwnershipTreeTrade.sector_schedule_join_maximality_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_schedule_equilibrium_join_witness
+#print axioms GeneralOwnershipTreeTrade.sectorScheduleDepth2Join_attained_euler
