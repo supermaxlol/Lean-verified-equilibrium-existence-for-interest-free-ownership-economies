@@ -31611,8 +31611,7 @@ theorem hhContValue_bddAbove
   apply hUbound
   refine ⟨planLeafWithDividends dm dl (seqBundle plan),
     ?_, rfl⟩
-  intro n _
-  intro g _
+  intro n _ g _
   have hmidbound : ∀ d g,
       plan.xMid d g ≤ |R d| / P.piMid d g := by
     intro d g
