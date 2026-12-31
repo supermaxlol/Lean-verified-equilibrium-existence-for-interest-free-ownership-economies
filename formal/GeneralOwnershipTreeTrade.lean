@@ -19366,7 +19366,7 @@ theorem sequential_budgets_imply_arrow_budget
       = ∑ d, ((∑ k, p (Sum.inr (Sum.inr
             (Sum.inr (Sum.inr (d, k))))) * a1 d k)
         + lambdaMid p d * t d) :=
-    Finset.sum_congr rfl fun d _ => hcancel d
+    Finset.sum_congr (s₁ := Finset.univ) (s₂ := Finset.univ) rfl fun d _ => hcancel d
   rw [hsum_cancel] at hrootW
   have hsumMid := Finset.sum_le_sum
     (fun d _ => hmidW d)
@@ -19374,6 +19374,7 @@ theorem sequential_budgets_imply_arrow_budget
     Finset.sum_sub_distrib] at hsumMid
   rw [val_eq_root_add_midNodeSpend p y,
     jointLeafWealth_eq_root_add_midNodeResources J p z i]
+  simp only [Finset.sum_add_distrib] at hrootW
   linarith
 
 /-- Optimality over the sequential feasible projection:
@@ -19545,7 +19546,7 @@ theorem arrow_budget_disaggregates
                 (Sum.inr (Sum.inr (d, k))))))
           + lambdaMid p d
               * nodeSpotTransfer J p z y i d) :=
-      Finset.sum_congr rfl fun d _ => hcancel d
+      Finset.sum_congr (s₁ := Finset.univ) (s₂ := Finset.univ) rfl fun d _ => hcancel d
     rw [hsum_cancel]
     have hsumNode : (∑ d, midNodeSpend p y d)
         = ∑ d, (midNodeResources J p z i d
@@ -19558,13 +19559,14 @@ theorem arrow_budget_disaggregates
                   (Sum.inr (Sum.inr (d, k))))))
           + lambdaMid p d
               * nodeSpotTransfer J p z y i d) :=
-      Finset.sum_congr rfl fun d _ => hnodeW d
+      Finset.sum_congr (s₁ := Finset.univ) (s₂ := Finset.univ) rfl fun d _ => hnodeW d
     rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
       Finset.sum_sub_distrib] at hsumNode
     have htotal := hexhaust
     rw [val_eq_root_add_midNodeSpend p y,
       jointLeafWealth_eq_root_add_midNodeResources
         J p z i] at htotal
+    simp only [Finset.sum_add_distrib]
     linarith
   exact mul_left_cancel₀ hlamR.ne' hrootW
 
@@ -19671,11 +19673,11 @@ theorem spotDivValueRoot_eq
   unfold spotDivValueRoot piMid
   rw [Finset.sum_div (s := Finset.univ)
     (f := fun d => ∑ g, midPricesLeaf p d g * dm k d g)
-    (b := lambdaRoot p)]
+    (a := lambdaRoot p)]
   refine Finset.sum_congr rfl fun d _ => ?_
   rw [Finset.sum_div (s := Finset.univ)
     (f := fun g => midPricesLeaf p d g * dm k d g)
-    (b := lambdaRoot p)]
+    (a := lambdaRoot p)]
   refine Finset.sum_congr rfl fun g _ => ?_
   field_simp [hlamR, hlamM d]
 
@@ -19689,11 +19691,11 @@ theorem spotDivValueMid_eq
   unfold spotDivValueMid piLeaf
   rw [Finset.sum_div (s := Finset.univ)
     (f := fun e => ∑ g, leafPrices p d e g * dl k d e g)
-    (b := lambdaMid p d)]
+    (a := lambdaMid p d)]
   refine Finset.sum_congr rfl fun e _ => ?_
   rw [Finset.sum_div (s := Finset.univ)
     (f := fun g => leafPrices p d e g * dl k d e g)
-    (b := lambdaMid p d)]
+    (a := lambdaMid p d)]
   refine Finset.sum_congr rfl fun g _ => ?_
   field_simp [hlam]
 
@@ -19934,7 +19936,7 @@ theorem jointLeaf_sequential_spot_equivalence
                   - ((∑ g, rootPricesLeaf p g
                         * (z k).2.2.1 g)
                     + ∑ d, ∑ g, midPricesLeaf p d g
-                        * (z k).2.2.2.1 d g)))) ∧
+                        * (z k).2.2.2.1 d g))) ∧
       ((∀ k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
           = ∑ d, ∑ g, midPricesLeaf p d g
               * sectorOutMid z k d g) ->
@@ -20563,7 +20565,7 @@ theorem jointLeaf_sequential_spot_witness :
                   - ((∑ g, rootPricesLeaf p g
                         * (z k).2.2.1 g)
                     + ∑ d, ∑ g, midPricesLeaf p d g
-                        * (z k).2.2.2.1 d g)))) ∧
+                        * (z k).2.2.2.1 d g))) ∧
       ((∀ k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
           = ∑ d, ∑ g, midPricesLeaf p d g
               * sectorOutMid z k d g) ->
