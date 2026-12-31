@@ -33524,7 +33524,21 @@ theorem hhStateValue_strict_xRoot
           by_cases hg : g' = g
           · rw [hg, Function.update_self]; linarith
           · rw [Function.update_of_ne hg]
-      | inr n => exact le_refl _
+      | inr n =>
+          cases n with
+          | inl d =>
+              show plan.xMid d g'
+                  + ∑ k, plan.a0 k * dm k d g'
+                ≤ plan'.xMid d g'
+                  + ∑ k, plan'.a0 k * dm k d g'
+              simp only [hplan'def]
+          | inr de =>
+              obtain ⟨d, e⟩ := de
+              show plan.xLeaf d e g'
+                  + ∑ k, plan.c1 d k * dl k d e g'
+                ≤ plan'.xLeaf d e g'
+                  + ∑ k, plan'.c1 d k * dl k d e g'
+              simp only [hplan'def]
     · refine ⟨(Sum.inl () : Node D L), g,
         show planLeafWithDividends dm dl (seqBundle plan)
               (Sum.inl ()) g
