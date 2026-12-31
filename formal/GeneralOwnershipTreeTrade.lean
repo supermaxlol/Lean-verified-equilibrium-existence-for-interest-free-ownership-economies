@@ -19122,23 +19122,22 @@ theorem spot_normalised_consistent_of_pos
   refine ⟨hlamR, hlamM, ⟨?_, fun d => ?_⟩,
     ⟨fun g => by
       unfold piRoot
-      field_simp,
+      exact mul_div_cancel₀ _ hlamR.ne',
      fun d g => by
       unfold piMid
-      field_simp,
+      exact mul_div_cancel₀ _ (hlamM d).ne',
      fun d e g => by
       unfold piLeaf
-      field_simp,
+      exact mul_div_cancel₀ _ (hlamM d).ne',
      fun k => by
       unfold spotQ0
-      field_simp,
+      exact mul_div_cancel₀ _ hlamR.ne',
      fun d k => by
       unfold spotR1
-      field_simp,
+      exact mul_div_cancel₀ _ (hlamM d).ne',
      fun d k => by
       unfold spotR1
-      field_simp
-      ring⟩,
+      field_simp [hlamR.ne', (hlamM d).ne']⟩,
     fun g => div_pos (hpRoot g) hlamR,
     fun d g => div_pos (hpMid d g) (hlamM d),
     fun d e g => div_pos (hpLeaf d e g) (hlamM d)⟩
@@ -19226,7 +19225,7 @@ theorem mul_sum_div_mul {α : Type*} [Fintype α]
     (c : ℝ) (hc : c ≠ 0) (f y : α -> ℝ) :
     c * (∑ a, (f a / c) * y a) = ∑ a, f a * y a := by
   rw [Finset.mul_sum]
-  exact Finset.sum_congr rfl fun a _ => by field_simp; ring
+  exact Finset.sum_congr rfl fun a _ => by field_simp [hc]
 
 theorem mul_sum_sum_div_mul {α β : Type*} [Fintype α]
     [Fintype β] (c : ℝ) (hc : c ≠ 0)
@@ -19251,8 +19250,7 @@ theorem lambdaRoot_mul_rootSpotSpend
     mul_sum_div_mul _ hlam,
     mul_sum_div_mul _ hlam, Finset.mul_sum]
   refine congrArg _ (Finset.sum_congr rfl fun d _ => ?_)
-  field_simp
-  ring
+  field_simp [hlam]
 
 theorem lambdaRoot_mul_rootSpotResources
     (J : JointLeafEconomy I K D L G)
@@ -19280,7 +19278,7 @@ theorem lambdaRoot_mul_rootSpotResources
           * ∑ k, (p (Sum.inr (Sum.inr
                 (Sum.inr (Sum.inr (d, k)))))
               / lambdaMid p d) * J.E.theta i k from by
-    field_simp; ring]
+    field_simp [hlamR]]
   exact mul_sum_div_mul _ (hlamM d) _ _
 
 theorem lambdaMid_mul_midSpotSpend
@@ -19360,7 +19358,7 @@ theorem sequential_budgets_imply_arrow_budget
         + lambdaMid p d * t d := by
     intro d
     rw [mul_add]
-    refine congrArg (· + lambdaMid p d * t d) ?_
+    refine congrArg (fun u : ℝ => u + lambdaMid p d * t d) ?_
     unfold spotR1
     exact mul_sum_div_mul _ (hlamM d).ne' _ _
   rw [Finset.sum_congr rfl (fun d _ => hcancel d)] at hrootW
@@ -19526,7 +19524,7 @@ theorem arrow_budget_disaggregates
               * nodeSpotTransfer J p z y i d := by
       intro d
       rw [mul_add]
-      refine congrArg (· + lambdaMid p d
+      refine congrArg (fun u : ℝ => u + lambdaMid p d
         * nodeSpotTransfer J p z y i d) ?_
       unfold spotR1
       exact mul_sum_div_mul _ (hlamM d).ne' _ _
@@ -19575,7 +19573,7 @@ theorem aggregate_nodeSpotTransfer_eq_zero
         + ∑ e, ∑ g, piLeaf p d e g
             * ∑ i, J.E.endowLeaf i d e g := by
     rw [Finset.sum_add_distrib]
-    refine congrArg₂ (· + ·) ?_ ?_
+    refine congrArg₂ (fun u v : ℝ => u + v) ?_ ?_
     · rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun g _ => ?_
       rw [← Finset.mul_sum]
@@ -19600,7 +19598,7 @@ theorem aggregate_nodeSpotTransfer_eq_zero
         + ∑ e, ∑ g, piLeaf p d e g
             * ∑ i, J.E.endowLeaf i d e g := by
     rw [Finset.sum_add_distrib]
-    refine congrArg₂ (· + ·) ?_ ?_
+    refine congrArg₂ (fun u v : ℝ => u + v) ?_ ?_
     · rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun g _ => ?_
       rw [← Finset.mul_sum]
@@ -19647,8 +19645,7 @@ theorem spotDivValueRoot_eq
   refine Finset.sum_congr rfl fun d _ => ?_
   rw [Finset.sum_div]
   refine Finset.sum_congr rfl fun g _ => ?_
-  field_simp
-  ring
+  field_simp [hlamR, hlamM d]
 
 theorem spotDivValueMid_eq
     (p : CommodityLeaf G D L K -> ℝ)
@@ -19662,8 +19659,7 @@ theorem spotDivValueMid_eq
   refine Finset.sum_congr rfl fun e _ => ?_
   rw [Finset.sum_div]
   refine Finset.sum_congr rfl fun g _ => ?_
-  field_simp
-  ring
+  field_simp [hlam]
 
 
 /-- R12 headline, PROVED as stated under
@@ -19875,14 +19871,14 @@ theorem jointLeaf_sequential_spot_equivalence
               + ∑ d, ((∑ e, ∑ g, (leafPrices p) d e g
                     * sectorOutLeaf z k d e g)
                   - p (Sum.inr (Sum.inr
-                      (Sum.inr (Sum.inr (d, k))))))))
+                      (Sum.inr (Sum.inr (d, k)))))))
         ∧ (∑ i, J.E.theta i k
             * (p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
               + (∑ d, p (Sum.inr (Sum.inr
                     (Sum.inr (Sum.inr (d, k))))))
               - ((∑ g, rootPricesLeaf p g * (z k).2.2.1 g)
                 + ∑ d, ∑ g, midPricesLeaf p d g
-                    * (z k).2.2.2.1 d g))))
+                    * (z k).2.2.2.1 d g)))
           = p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
             + (∑ d, p (Sum.inr (Sum.inr
                   (Sum.inr (Sum.inr (d, k))))))
@@ -20234,8 +20230,7 @@ theorem jointLeaf_sequential_spot_equivalence
       rw [Finset.sum_div]
       refine Finset.sum_congr rfl fun dg _ => ?_
       unfold piMid
-      field_simp
-      ring
+      field_simp [hlamR.ne', (hlamM dg.1).ne']
     refine ⟨?_, ?_⟩
     · rw [hpart_spot]
       unfold spotQ0
@@ -20260,8 +20255,7 @@ theorem jointLeaf_sequential_spot_equivalence
       rw [Finset.sum_div]
       refine Finset.sum_congr rfl fun eg _ => ?_
       unfold piLeaf
-      field_simp
-      ring
+      field_simp [(hlamM d).ne']
     refine ⟨?_, ?_⟩
     · rw [hpart_spot]
       unfold spotR1
@@ -20506,14 +20500,14 @@ theorem jointLeaf_sequential_spot_witness :
               + ∑ d, ((∑ e, ∑ g, (leafPrices p) d e g
                     * sectorOutLeaf z k d e g)
                   - p (Sum.inr (Sum.inr
-                      (Sum.inr (Sum.inr (d, k))))))))
+                      (Sum.inr (Sum.inr (d, k)))))))
         ∧ (∑ i, jointLeafWitnessEconomy.E.theta i k
             * (p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
               + (∑ d, p (Sum.inr (Sum.inr
                     (Sum.inr (Sum.inr (d, k))))))
               - ((∑ g, rootPricesLeaf p g * (z k).2.2.1 g)
                 + ∑ d, ∑ g, midPricesLeaf p d g
-                    * (z k).2.2.2.1 d g))))
+                    * (z k).2.2.2.1 d g)))
           = p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
             + (∑ d, p (Sum.inr (Sum.inr
                   (Sum.inr (Sum.inr (d, k))))))
@@ -20725,7 +20719,7 @@ theorem sequential_spot_transfer_NEGATIVE :
         (∀ i d k, 0 ≤ a1 i d k) ->
         (∑ i, a1 i false ()) = 1 ->
         ¬ midSpotBudget cornerJointEconomy cornerPrices
-            cornerSector 0 false cornerAlloc (a1 0)
+            cornerSector 0 false (cornerAlloc 0) (a1 0)
             (fun _ => 0) := by
   obtain ⟨_hsimplex, _hrootpos, _hmidpos, _hleafpos,
     _hsector_mem, _hsector_max, _hprofit, _halloc_nonneg,
