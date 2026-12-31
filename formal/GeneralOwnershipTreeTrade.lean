@@ -29488,7 +29488,10 @@ theorem sector_value_differentiability_NEGATIVE :
         (fun n : ℕ => 10 + 1 / (n + 1 : ℝ)) ?_ ?_
       · have h1 := tendsto_one_div_add_atTop_nhds_zero_nat
           (𝕜 := ℝ)
-        have h2 := tendsto_const_nhds.add h1
+        have h2 : Filter.Tendsto
+            (fun n : ℕ => (10 : ℝ) + 1 / (n + 1 : ℝ))
+            Filter.atTop (nhds (10 + 0)) :=
+          tendsto_const_nhds.add h1
         simpa using h2
       · refine Filter.Eventually.of_forall fun n => ?_
         simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
@@ -29503,7 +29506,10 @@ theorem sector_value_differentiability_NEGATIVE :
         (fun n : ℕ => 10 - 1 / (n + 1 : ℝ)) ?_ ?_
       · have h1 := tendsto_one_div_add_atTop_nhds_zero_nat
           (𝕜 := ℝ)
-        have h2 := tendsto_const_nhds.sub h1
+        have h2 : Filter.Tendsto
+            (fun n : ℕ => (10 : ℝ) - 1 / (n + 1 : ℝ))
+            Filter.atTop (nhds (10 - 0)) :=
+          tendsto_const_nhds.sub h1
         simpa using h2
       · refine Filter.Eventually.of_forall fun n => ?_
         simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
