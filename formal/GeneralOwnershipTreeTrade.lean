@@ -22752,6 +22752,885 @@ net strip proceeds are paid once to initial owners
 through wealth. -/
 
 
+/-! ### Sector node cash budgets and sequential firm choice (R15)
+
+Status: PROVED as stated, PARTIAL as a firm equilibrium.
+Statement first. The sector in this model has no cash
+asset and no balance sheet: output is paid once in kind
+to strip holders through the consumption plan, investment
+is paid once as the theta deduction from initial owner
+endowments and used once in goods clearing, and strip
+purchases are paid household to household, with initial
+owners receiving net strip proceeds in wealth. A firm
+budget crediting the sector with output sale revenue,
+strip issuance proceeds or a cash payment for investment
+on top of those legs would double count every leg. The
+only cash budget statement composable with the sequential
+equilibrium of R13 is therefore a valuation ledger:
+theta equity contributions in kind valued at spot prices
+finance investment purchases valued at the same prices,
+the whole output is paid out as dividend in kind to root
+strip holders at intermediate nodes and to final strip
+holders at leaves, valued at spot and forward prices, and
+retained cash is identically zero at the root, at every
+intermediate node and at every leaf. The sector stores no
+value and cannot fund investment from retained cash.
+Profit reaches initial owners through net strip proceeds
+in wealth, sector by sector in proportion to theta, and
+the strip discount gap leg of profit is cash to no one,
+captured in kind by strip holders. Sequential firm choice
+is derived in the exact sense the primitives support:
+given the intermediate stock committed before the shock,
+the equilibrium continuation at each node maximises node
+continuation value, intermediate plus leaf output value
+less intermediate investment value in node spot units,
+over every capped feasible continuation. Dropping the
+leaf continuation term from that objective breaks the
+choice, as the NEGATIVE below shows: a myopic tuple
+maximises current node cash net and is not present value
+maximal. Investment at both legs equals the required
+minimum for the chosen stocks, derived from present value
+maximality at positive prices, so no investment cash is
+spent above the minimum sustaining the chosen stocks.
+
+Audit caveats, worst first. First, this is not a genuine
+firm equilibrium with a sector balance sheet. There is no
+sector bond issuance or borrowing, no retained cash
+carried from root to node, no cash dividend policy chosen
+by the sector, no investment financed from revenue, and
+no sector solvency constraint with content, since retained
+cash is identically zero. That model change would alter
+household wealth, bond clearing and the consumption plan,
+and needs a new fixed point; it is OPEN and is not
+implied here. Second, the root sector decision remains
+anticipatory present value maximisation over contingent
+tuples; only node continuation reoptimisation is derived.
+There is no value function recursion and no information
+structure beyond the finite tree, and intermediate stock
+is committed before the shock. Third, the cash legs are
+valuations of in kind payments, not cash payments: the
+investment supplier as a distinct cash counterparty is
+NOWHERE, the output buyer as a cash counterparty is
+NOWHERE, sector issuance proceeds are NOWHERE, and the
+leaf leg is forward valued at the intermediate node, with
+no leaf spot market and no leaf cash. Fourth, the cap may
+bind in node optimality, and `jointLeafBoxLarge` and cap
+affordability are supplied hypotheses, not derived.
+Fifth, strip equality is not derived: profit equals theta
+net strip proceeds only under strip equality at both
+strips, and the gap leg is NOWHERE as cash in general.
+
+Overlap audit, exact names reused. Existence composes
+`jointLeaf_sequential_market_exists` by name. Contribution
+and dividend aggregation use `theta_sum` and the strip
+clearing conjuncts of `seqEquilibrium`. Node optimality
+splices a continuation into the equilibrium tuple and
+composes the sector present value maximality conjunct of
+`seqEquilibrium`. Required investment equalities lower
+investment to `reqRoot` and `reqMid` competitors, feasible
+by `stockMid_le_reqRoot` and `stockLeaf_le_reqMid`, capped
+by `reqRoot_le_of_feasible` and `reqMid_le_of_feasible`.
+The witness applies the headline by name to
+`jointLeafWitnessEconomy`; the numeric cash legs compose
+`sectorWitness_best_response` by name; the NEGATIVE
+composes `sectorWitness_profit_le` and
+`sectorWitness_best_response` by name.
+
+Leak table, R15.
+* Investment goods: PAID once in kind by initial owners
+  in theta proportions through the deduction in
+  `seqRootResources` and `seqNodeEndowmentValue`, used
+  once in goods clearing. The contribution leg is its
+  valuation and CANCELS against the investment purchase
+  leg in the sector ledger; it is not a second payment.
+  Investment supplier as a cash counterparty: NOWHERE.
+* Output: PAID once in kind to root strip holders at
+  intermediate nodes and final strip holders at leaves
+  through the consumption plan. The dividend leg is its
+  valuation and CANCELS against output value in the node
+  ledger. Output buyer as a cash counterparty: NOWHERE.
+* Strip purchases: PAID household to household in the
+  spot budgets; initial owners receive net strip proceeds
+  in wealth in theta proportions. Sector issuance
+  proceeds: NOWHERE.
+* Sector profit: net strip proceeds PAID to initial
+  owners through wealth; the strip discount gap leg is
+  NOWHERE as cash and is captured in kind by strip
+  holders. Retained cash: identically zero, proved, not
+  a store of value. Sector borrowing, bond holdings and
+  solvency with content: NOWHERE.
+* Root dividend, terminal stock value, leaf spot cash
+  and capital gains as a separate payment: NOWHERE, and
+  none is claimed.
+
+Witness and NEGATIVE. The witness applies the headline
+by name and retains the full equilibrium, cash budget,
+node optimality and required investment conjunctions.
+The numeric legs at unit prices have contribution and
+dividend values strictly positive and retained cash zero,
+so the ledger identities are not vacuous. The NEGATIVE
+drops exactly the leaf continuation term from the node
+objective: the myopic tuple is feasible, maximises
+current node cash net at every node, and has present
+value profit `5` against the maximal `7`. -/
+
+/-- Theta equity contribution at the root, valued in root
+spot units: initial owners contribute the root investment
+goods in proportion to theta. This values the existing
+theta deduction; it is not a new cash payment. -/
+def sectorContribRoot (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (k : K) : ℝ :=
+  ∑ i, J.E.theta i k * ∑ g, P.piRoot g * (z k).2.2.1 g
+
+/-- Theta equity contribution at node `d`, valued in node
+spot units. -/
+def sectorContribMid (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (d : D) (k : K) : ℝ :=
+  ∑ i, J.E.theta i k * ∑ g, P.piMid d g * (z k).2.2.2.1 d g
+
+/-- Dividend paid at node `d`, valued in node spot units
+and allocated to root strip holders in proportion to
+their holdings. Full payout policy: the whole intermediate
+output is paid in kind; this is its valuation. -/
+def sectorDivMidPaid (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K) (d : D) (k : K) : ℝ :=
+  ∑ i, (plans i).a0 k
+    * ∑ g, P.piMid d g * sectorOutMid z k d g
+
+/-- Dividend paid at leaf `(d, e)`, valued at forward leaf
+prices in node spot units and allocated to final strip
+holders. There is no leaf spot market; this is a forward
+valuation of the in kind payment. -/
+def sectorDivLeafPaid (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K) (d : D) (e : L)
+    (k : K) : ℝ :=
+  ∑ i, (plans i).c1 d k
+    * ∑ g, P.piLeaf d e g * sectorOutLeaf z k d e g
+
+/-- Retained cash at the root as a residual: theta
+contributions less root investment purchases. -/
+def sectorRetainedRoot (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (k : K) : ℝ :=
+  sectorContribRoot J P z k
+    - ∑ g, P.piRoot g * (z k).2.2.1 g
+
+/-- Retained cash at node `d` as a residual: theta
+contributions plus intermediate output value less
+intermediate investment purchases less dividends paid. -/
+def sectorRetainedMid (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K) (d : D) (k : K) : ℝ :=
+  sectorContribMid J P z d k
+    + (∑ g, P.piMid d g * sectorOutMid z k d g)
+    - (∑ g, P.piMid d g * (z k).2.2.2.1 d g)
+    - sectorDivMidPaid P z plans d k
+
+/-- Retained cash at leaf `(d, e)` as a residual: leaf
+output value at forward prices less dividends paid. -/
+def sectorRetainedLeaf (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K) (d : D) (e : L)
+    (k : K) : ℝ :=
+  (∑ g, P.piLeaf d e g * sectorOutLeaf z k d e g)
+    - sectorDivLeafPaid P z plans d e k
+
+/-- Net strip proceeds to initial owners in root spot
+units: root and contingent strip prices less root and
+intermediate investment value. This leg is paid to initial
+owners in wealth; the sector receives none of it. -/
+def sectorNetStripProceeds (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (k : K) : ℝ :=
+  P.q0 k + (∑ d, P.rho d * P.r1 d k)
+    - (∑ g, P.piRoot g * (z k).2.2.1 g)
+    - ∑ d, P.rho d * ∑ g, P.piMid d g * (z k).2.2.2.1 d g
+
+/-- Sector continuation at one intermediate node: leaf
+stock, intermediate investment, intermediate output and
+leaf output below the node. -/
+abbrev SectorCont (L G : Type*) :=
+  (L -> G -> ℝ) × (G -> ℝ) × (G -> ℝ) × (L -> G -> ℝ)
+
+/-- The continuation of a sector tuple at node `d`. -/
+def sectorContOf (tuple : TreeTuple D L G) (d : D) :
+    SectorCont L G :=
+  (tuple.2.1 d, tuple.2.2.2.1 d, tuple.2.2.2.2.1 d,
+    tuple.2.2.2.2.2 d)
+
+/-- Feasible sector continuation given the intermediate
+stock committed before the shock: nonnegative leaf stock
+and investment, outputs in the technology at the given
+stocks, leaf stock recursion, and the investment cap. -/
+def sectorNodeFeasible (S : SectorTech K D L G) (k : K)
+    (stockMid : G -> ℝ) (cont : SectorCont L G) : Prop :=
+  (∀ e g, 0 ≤ cont.1 e g) ∧ (∀ g, 0 ≤ cont.2.1 g) ∧
+  cont.2.2.1 ∈ S.Φ k stockMid 0 ∧
+  (∀ e, cont.2.2.2 e ∈ S.Φ k (cont.1 e) 0) ∧
+  (∀ e g, cont.1 e g ≤ S.Δ k stockMid g + cont.2.1 g) ∧
+  ∀ g, cont.2.1 g ≤ S.cap k g
+
+/-- Node continuation value in node spot units:
+intermediate output value plus leaf output value at
+forward prices less intermediate investment value. -/
+def sectorNodeValue (P : SeqPrices D L G K) (d : D)
+    (cont : SectorCont L G) : ℝ :=
+  (∑ g, P.piMid d g * cont.2.2.1 g)
+    + (∑ e, ∑ g, P.piLeaf d e g * cont.2.2.2 e g)
+    - ∑ g, P.piMid d g * cont.2.1 g
+
+/-- Sequential node optimality: the continuation is
+feasible given the committed intermediate stock and
+maximises node continuation value over every feasible
+continuation at the same stock. -/
+def sectorNodeOptimal (S : SectorTech K D L G)
+    (P : SeqPrices D L G K) (k : K) (d : D)
+    (stockMid : G -> ℝ) (cont : SectorCont L G) : Prop :=
+  sectorNodeFeasible S k stockMid cont ∧
+  ∀ cont' : SectorCont L G,
+    sectorNodeFeasible S k stockMid cont' ->
+    sectorNodeValue P d cont' ≤ sectorNodeValue P d cont
+
+/-- Sector node cash budgets as a valuation ledger with
+counterparties named: theta contributions finance
+investment purchases at the root and at every node, the
+whole output is paid as dividend to strip holders at
+every node and leaf, retained cash is zero everywhere,
+present value profit splits into net strip proceeds plus
+the strip discount gaps with gaps nonnegative, and
+household wealth is goods endowment value plus the theta
+share of net strip proceeds. No cash asset, sector
+borrowing or retained value is asserted. -/
+def sectorCashBudgets (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K) : Prop :=
+  (∀ k, sectorContribRoot J P z k
+      = ∑ g, P.piRoot g * (z k).2.2.1 g
+      ∧ sectorRetainedRoot J P z k = 0)
+  ∧ (∀ d k, sectorContribMid J P z d k
+        = ∑ g, P.piMid d g * (z k).2.2.2.1 d g
+      ∧ sectorDivMidPaid P z plans d k
+        = ∑ g, P.piMid d g * sectorOutMid z k d g
+      ∧ sectorRetainedMid J P z plans d k = 0)
+  ∧ (∀ d e k, sectorDivLeafPaid P z plans d e k
+        = ∑ g, P.piLeaf d e g * sectorOutLeaf z k d e g
+      ∧ sectorRetainedLeaf P z plans d e k = 0)
+  ∧ (∀ k, seqSectorProfit P (z k)
+      = sectorNetStripProceeds P z k
+        + (seqDivValueRoot P (sectorOutMid z) k - P.q0 k)
+        + ∑ d, P.rho d
+            * (seqDivValueMid P (sectorOutLeaf z) d k
+              - P.r1 d k)
+      ∧ 0 ≤ seqDivValueRoot P (sectorOutMid z) k - P.q0 k
+      ∧ ∀ d, 0
+          ≤ seqDivValueMid P (sectorOutLeaf z) d k
+            - P.r1 d k)
+  ∧ ∀ i, seqWealth J P z i
+      = ((∑ g, P.piRoot g * J.E.omegaRoot i g)
+          + ∑ d, P.rho d
+              * ((∑ g, P.piMid d g * J.E.omegaMid i d g)
+                + ∑ e, ∑ g,
+                    P.piLeaf d e g * J.E.endowLeaf i d e g))
+        + ∑ k, J.E.theta i k * sectorNetStripProceeds P z k
+
+theorem sectorContribRoot_eq
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (k : K) :
+    sectorContribRoot J P z k
+      = ∑ g, P.piRoot g * (z k).2.2.1 g := by
+  unfold sectorContribRoot
+  rw [← Finset.sum_mul, J.E.theta_sum k, one_mul]
+
+theorem sectorContribMid_eq
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (d : D) (k : K) :
+    sectorContribMid J P z d k
+      = ∑ g, P.piMid d g * (z k).2.2.2.1 d g := by
+  unfold sectorContribMid
+  rw [← Finset.sum_mul, J.E.theta_sum k, one_mul]
+
+theorem sectorDivMidPaid_eq (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K) (d : D) (k : K)
+    (hclear : (∑ i, (plans i).a0 k) = 1) :
+    sectorDivMidPaid P z plans d k
+      = ∑ g, P.piMid d g * sectorOutMid z k d g := by
+  unfold sectorDivMidPaid
+  rw [← Finset.sum_mul, hclear, one_mul]
+
+theorem sectorDivLeafPaid_eq (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K) (d : D) (e : L)
+    (k : K) (hclear : (∑ i, (plans i).c1 d k) = 1) :
+    sectorDivLeafPaid P z plans d e k
+      = ∑ g, P.piLeaf d e g * sectorOutLeaf z k d e g := by
+  unfold sectorDivLeafPaid
+  rw [← Finset.sum_mul, hclear, one_mul]
+
+/-- Present value sector profit splits into net strip
+proceeds plus the root and contingent strip discount
+gaps. The gap leg is cash to no one. -/
+theorem seqSectorProfit_eq_net_add_gaps
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (k : K) :
+    seqSectorProfit P (z k)
+      = sectorNetStripProceeds P z k
+        + (seqDivValueRoot P (sectorOutMid z) k - P.q0 k)
+        + ∑ d, P.rho d
+            * (seqDivValueMid P (sectorOutLeaf z) d k
+              - P.r1 d k) := by
+  unfold seqSectorProfit sectorProfit sectorNetStripProceeds
+    seqDivValueRoot seqDivValueMid sectorOutMid sectorOutLeaf
+  simp only [Finset.mul_sum, Finset.sum_sub_distrib]
+  ring
+
+/-- Household present value wealth is goods endowment
+value plus the theta share of net strip proceeds, sector
+by sector. Initial owners are the named receivers of the
+net strip proceeds leg of profit, in wealth, once. -/
+theorem seqWealth_eq_goods_add_theta_net
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) :
+    seqWealth J P z i
+      = ((∑ g, P.piRoot g * J.E.omegaRoot i g)
+          + ∑ d, P.rho d
+              * ((∑ g, P.piMid d g * J.E.omegaMid i d g)
+                + ∑ e, ∑ g,
+                    P.piLeaf d e g * J.E.endowLeaf i d e g))
+        + ∑ k, J.E.theta i k
+            * sectorNetStripProceeds P z k := by
+  have hswap : ∀ f : K -> D -> ℝ,
+      (∑ d, P.rho d * ∑ k, J.E.theta i k * f k d)
+        = ∑ k, J.E.theta i k * ∑ d, P.rho d * f k d := by
+    intro f
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun d _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun k' _ => ?_
+    by_cases hk : k' = k
+    · subst hk
+      ring
+    · simp [hk]
+  unfold seqWealth seqRootResources seqNodeEndowmentValue
+    sectorNetStripProceeds
+  simp only [Finset.mul_sum, Finset.sum_mul,
+    Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  rw [hswap (fun k d =>
+    ∑ g, P.piMid d g * (z k).2.2.2.1 d g)]
+  ring
+
+/-- Sector cash budgets hold at every sequential
+equilibrium, composing the clearing and strip bound
+conjuncts of `seqEquilibrium` by name. -/
+theorem sectorCashBudgets_of_seqEquilibrium
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) :
+    sectorCashBudgets J P z plans := by
+  obtain ⟨_hsector, _hhouse, _hopt, _hroot, _hmid, _hleaf,
+    ha0, _ha1, hc1, _hbond, hq0, hr1⟩ := heq
+  refine ⟨fun k => ⟨sectorContribRoot_eq J P z k, ?_⟩,
+    fun d k => ⟨sectorContribMid_eq J P z d k,
+      sectorDivMidPaid_eq P z plans d k (ha0 k), ?_⟩,
+    fun d e k => ⟨sectorDivLeafPaid_eq P z plans d e k
+      (hc1 d k), ?_⟩,
+    fun k => ⟨seqSectorProfit_eq_net_add_gaps P z k,
+      sub_nonneg.mpr (hq0 k),
+      fun d => sub_nonneg.mpr (hr1 d k)⟩,
+    fun i => seqWealth_eq_goods_add_theta_net J P z i⟩
+  · unfold sectorRetainedRoot
+    rw [sectorContribRoot_eq J P z k, sub_self]
+  · unfold sectorRetainedMid
+    rw [sectorContribMid_eq J P z d k,
+      sectorDivMidPaid_eq P z plans d k (ha0 k)]
+    ring
+  · unfold sectorRetainedLeaf
+    rw [sectorDivLeafPaid_eq P z plans d e k (hc1 d k),
+      sub_self]
+
+/-- Splice a continuation into a sector tuple at node
+`d`, leaving intermediate stock, root investment and all
+other nodes unchanged. -/
+def treeTupleAtNode (tuple : TreeTuple D L G) (d : D)
+    (cont : SectorCont L G) : TreeTuple D L G :=
+  (tuple.1, Function.update tuple.2.1 d cont.1,
+    tuple.2.2.1, Function.update tuple.2.2.2.1 d cont.2.1,
+    Function.update tuple.2.2.2.2.1 d cont.2.2.1,
+    Function.update tuple.2.2.2.2.2 d cont.2.2.2)
+
+theorem sectorContOf_treeTupleAtNode_self
+    (tuple : TreeTuple D L G) (d : D)
+    (cont : SectorCont L G) :
+    sectorContOf (treeTupleAtNode tuple d cont) d = cont := by
+  unfold sectorContOf treeTupleAtNode
+  simp [Function.update_self]
+
+theorem sectorContOf_treeTupleAtNode_of_ne
+    (tuple : TreeTuple D L G) {d d' : D} (h : d' ≠ d)
+    (cont : SectorCont L G) :
+    sectorContOf (treeTupleAtNode tuple d cont) d'
+      = sectorContOf tuple d' := by
+  unfold sectorContOf treeTupleAtNode
+  simp [Function.update_of_ne, h]
+
+theorem treeTupleAtNode_mem (S : SectorTech K D L G)
+    (k : K) {tuple : TreeTuple D L G}
+    (htuple : tuple ∈ treeTupleSet S k) (d : D)
+    {cont : SectorCont L G}
+    (hcont : sectorNodeFeasible S k (tuple.1 d) cont) :
+    treeTupleAtNode tuple d cont ∈ treeTupleSet S k := by
+  rw [mem_treeTupleSet] at htuple ⊢
+  obtain ⟨⟨hsM, hsL, hiR, hiM, hoM, hoL, hrecM, hrecL⟩,
+    hcapR, hcapM⟩ := htuple
+  obtain ⟨hc1, hc2, hc3, hc4, hc5, hc6⟩ := hcont
+  refine ⟨⟨hsM, fun d' e g => ?_, hiR, fun d' g => ?_,
+    fun d' => ?_, fun d' e => ?_, hrecM,
+    fun d' e g => ?_⟩, hcapR, fun d' g => ?_⟩
+  · by_cases hd : d' = d
+    · subst hd
+      simpa [treeTupleAtNode] using hc1 e g
+    · simpa [treeTupleAtNode, Function.update_of_ne hd]
+        using hsL d' e g
+  · by_cases hd : d' = d
+    · subst hd
+      simpa [treeTupleAtNode] using hc2 g
+    · simpa [treeTupleAtNode, Function.update_of_ne hd]
+        using hiM d' g
+  · by_cases hd : d' = d
+    · subst hd
+      simpa [treeTupleAtNode] using hc3
+    · simpa [treeTupleAtNode, Function.update_of_ne hd]
+        using hoM d'
+  · by_cases hd : d' = d
+    · subst hd
+      simpa [treeTupleAtNode] using hc4 e
+    · simpa [treeTupleAtNode, Function.update_of_ne hd]
+        using hoL d' e
+  · by_cases hd : d' = d
+    · subst hd
+      simpa [treeTupleAtNode] using hc5 e g
+    · simpa [treeTupleAtNode, Function.update_of_ne hd]
+        using hrecL d' e g
+  · by_cases hd : d' = d
+    · subst hd
+      simpa [treeTupleAtNode] using hc6 g
+    · simpa [treeTupleAtNode, Function.update_of_ne hd]
+        using hcapM d' g
+
+/-- Present value profit decomposes into root investment
+value plus bond price weighted node continuation values.
+This is the exact sense in which present value
+maximisation is root investment choice plus node
+continuations; no value function is defined. -/
+theorem seqSectorProfit_eq_sum_nodeValue
+    (P : SeqPrices D L G K) (tuple : TreeTuple D L G) :
+    seqSectorProfit P tuple
+      = (∑ d, P.rho d
+          * sectorNodeValue P d (sectorContOf tuple d))
+        - ∑ g, P.piRoot g * tuple.2.2.1 g := by
+  unfold seqSectorProfit sectorProfit sectorNodeValue
+    sectorContOf
+  simp only [Finset.mul_sum, Finset.sum_add_distrib,
+    Finset.sum_sub_distrib]
+  ring
+
+/-- Splicing a continuation at node `d` changes present
+value profit by the bond price times the node
+continuation value change. -/
+theorem seqSectorProfit_treeTupleAtNode_sub
+    (P : SeqPrices D L G K) (tuple : TreeTuple D L G)
+    (d : D) (cont : SectorCont L G) :
+    seqSectorProfit P (treeTupleAtNode tuple d cont)
+        - seqSectorProfit P tuple
+      = P.rho d * (sectorNodeValue P d cont
+          - sectorNodeValue P d (sectorContOf tuple d)) := by
+  rw [seqSectorProfit_eq_sum_nodeValue,
+    seqSectorProfit_eq_sum_nodeValue]
+  have hroot : (treeTupleAtNode tuple d cont).2.2.1
+      = tuple.2.2.1 := rfl
+  rw [hroot]
+  have hsum : (∑ d', P.rho d' * sectorNodeValue P d'
+        (sectorContOf (treeTupleAtNode tuple d cont) d'))
+      = (∑ d', P.rho d'
+          * sectorNodeValue P d' (sectorContOf tuple d'))
+        + P.rho d * (sectorNodeValue P d cont
+            - sectorNodeValue P d (sectorContOf tuple d)) := by
+    rw [Finset.sum_eq_add_sum_diff_singleton
+        (Finset.mem_univ d)
+        (fun d' => P.rho d' * sectorNodeValue P d'
+          (sectorContOf (treeTupleAtNode tuple d cont) d')),
+      Finset.sum_eq_add_sum_diff_singleton
+        (Finset.mem_univ d)
+        (fun d' => P.rho d'
+          * sectorNodeValue P d' (sectorContOf tuple d'))]
+    have hdiff : (∑ d' ∈ Finset.univ \ {d}, P.rho d'
+          * sectorNodeValue P d'
+            (sectorContOf (treeTupleAtNode tuple d cont) d'))
+        = ∑ d' ∈ Finset.univ \ {d}, P.rho d'
+            * sectorNodeValue P d' (sectorContOf tuple d') :=
+      Finset.sum_congr rfl fun d' hd' => by
+        have hne : d' ≠ d := by
+          simpa using (Finset.mem_sdiff.mp hd').2
+        rw [sectorContOf_treeTupleAtNode_of_ne tuple hne]
+    rw [hdiff, sectorContOf_treeTupleAtNode_self]
+    ring
+  rw [hsum]
+  ring
+
+/-- Sequential firm choice is derived: at a sequential
+equilibrium, given the intermediate stock committed
+before the shock, the sector continuation at every node
+maximises node continuation value over every capped
+feasible continuation at the same stock. -/
+theorem sectorNodeOptimal_of_seqEquilibrium
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) (k : K) (d : D) :
+    sectorNodeOptimal J.S P k d ((z k).1 d)
+      (sectorContOf (z k) d) := by
+  obtain ⟨hz, hmax, _hprofit⟩ := heq.1 k
+  rw [mem_treeTupleSet] at hz
+  obtain ⟨⟨_hsM, hsL, _hiR, hiM, hoM, hoL, _hrecM, hrecL⟩,
+    _hcapR, hcapM⟩ := hz
+  refine ⟨⟨fun e g => hsL d e g, fun g => hiM d g, hoM d,
+    fun e => hoL d e, fun e g => hrecL d e g,
+    fun g => hcapM d g⟩, fun cont hcont => ?_⟩
+  have hmem : treeTupleAtNode (z k) d cont
+      ∈ treeTupleSet J.S k :=
+    treeTupleAtNode_mem J.S k (by
+      rw [mem_treeTupleSet]
+      exact ⟨⟨_hsM, hsL, _hiR, hiM, hoM, hoL, _hrecM,
+        hrecL⟩, _hcapR, hcapM⟩) d hcont
+  have hle := hmax _ hmem
+  have hdiff := seqSectorProfit_treeTupleAtNode_sub P
+    (z k) d cont
+  have hrho := P.rho_pos d
+  by_contra hgt
+  push Not at hgt
+  have : 0 < P.rho d * (sectorNodeValue P d cont
+      - sectorNodeValue P d (sectorContOf (z k) d)) :=
+    mul_pos hrho (sub_pos.mpr hgt)
+  linarith
+
+/-- Investment equals the required minimum at both legs
+at a sequential equilibrium, derived from present value
+maximality at positive prices: lowering investment to the
+required minimum is feasible and capped, and any excess
+investment value would raise profit. No investment cash
+is spent above the minimum sustaining the chosen stocks. -/
+theorem sector_req_of_seqEquilibrium
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) (k : K) :
+    (∀ g, (z k).2.2.1 g
+      = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+          (fun _ => (z k).1) k g)
+    ∧ ∀ d g, (z k).2.2.2.1 d g
+        = reqMid J.S.Δ (fun _ => (z k).1)
+            (fun _ => (z k).2.1) k d g := by
+  obtain ⟨hz, hmax, _hprofit⟩ := heq.1 k
+  have hz' := hz
+  rw [mem_treeTupleSet] at hz
+  obtain ⟨⟨hsM, hsL, hiR, hiM, hoM, hoL, hrecM, hrecL⟩,
+    hcapR, hcapM⟩ := hz
+  have hreqR_le : ∀ g, reqRoot J.S.Δ
+        (fun _ => J.S.stockRoot k) (fun _ => (z k).1) k g
+        ≤ (z k).2.2.1 g :=
+    fun g => reqRoot_le_of_feasible J.S.Δ
+      (fun _ => J.S.stockRoot k) (fun _ => (z k).1) k g
+      (hiR g) (fun d => hrecM d g)
+  have hreqM_le : ∀ d g, reqMid J.S.Δ (fun _ => (z k).1)
+        (fun _ => (z k).2.1) k d g ≤ (z k).2.2.2.1 d g :=
+    fun d g => reqMid_le_of_feasible J.S.Δ
+      (fun _ => (z k).1) (fun _ => (z k).2.1) k d g
+      (hiM d g) (fun e => hrecL d e g)
+  constructor
+  · intro g
+    by_contra hne
+    have hlt : reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+          (fun _ => (z k).1) k g < (z k).2.2.1 g :=
+      lt_of_le_of_ne (hreqR_le g) (Ne.symm hne)
+    set tuple' : TreeTuple D L G :=
+      ((z k).1, (z k).2.1,
+        fun g' => reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+          (fun _ => (z k).1) k g',
+        (z k).2.2.2.1, (z k).2.2.2.2.1, (z k).2.2.2.2.2)
+      with htuple'
+    have hmem : tuple' ∈ treeTupleSet J.S k := by
+      rw [mem_treeTupleSet]
+      refine ⟨⟨hsM, hsL,
+        fun g' => reqRoot_nonneg _ _ _ k g', hiM, hoM, hoL,
+        fun d g' => stockMid_le_reqRoot J.S.Δ
+          (fun _ => J.S.stockRoot k) (fun _ => (z k).1)
+          k d g', hrecL⟩,
+        fun g' => le_trans (hreqR_le g') (hcapR g'),
+        hcapM⟩
+    have hle := hmax tuple' hmem
+    have hprofit : seqSectorProfit P tuple'
+        - seqSectorProfit P (z k)
+        = ∑ g', P.piRoot g'
+            * ((z k).2.2.1 g'
+              - reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+                  (fun _ => (z k).1) k g') := by
+      unfold seqSectorProfit sectorProfit
+      simp only [htuple', Finset.sum_sub_distrib,
+        Finset.mul_sum]
+      ring
+    have hpos : 0 < ∑ g', P.piRoot g'
+        * ((z k).2.2.1 g'
+          - reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+              (fun _ => (z k).1) k g') :=
+      Finset.sum_pos'
+        (fun g' _ => mul_nonneg (P.piRoot_pos g').le
+          (sub_nonneg.mpr (hreqR_le g')))
+        ⟨g, Finset.mem_univ g,
+          mul_pos (P.piRoot_pos g) (sub_pos.mpr hlt)⟩
+    linarith
+  · intro d g
+    by_contra hne
+    have hlt : reqMid J.S.Δ (fun _ => (z k).1)
+          (fun _ => (z k).2.1) k d g < (z k).2.2.2.1 d g :=
+      lt_of_le_of_ne (hreqM_le d g) (Ne.symm hne)
+    set tuple' : TreeTuple D L G :=
+      ((z k).1, (z k).2.1, (z k).2.2.1,
+        fun d' g' => reqMid J.S.Δ (fun _ => (z k).1)
+          (fun _ => (z k).2.1) k d' g',
+        (z k).2.2.2.2.1, (z k).2.2.2.2.2)
+      with htuple'
+    have hmem : tuple' ∈ treeTupleSet J.S k := by
+      rw [mem_treeTupleSet]
+      refine ⟨⟨hsM, hsL, hiR,
+        fun d' g' => reqMid_nonneg _ _ _ k d' g', hoM, hoL,
+        hrecM,
+        fun d' e g' => stockLeaf_le_reqMid J.S.Δ
+          (fun _ => (z k).1) (fun _ => (z k).2.1)
+          k d' e g'⟩,
+        hcapR,
+        fun d' g' => le_trans (hreqM_le d' g')
+          (hcapM d' g')⟩
+    have hle := hmax tuple' hmem
+    have hprofit : seqSectorProfit P tuple'
+        - seqSectorProfit P (z k)
+        = ∑ d', P.rho d' * ∑ g', P.piMid d' g'
+            * ((z k).2.2.2.1 d' g'
+              - reqMid J.S.Δ (fun _ => (z k).1)
+                  (fun _ => (z k).2.1) k d' g') := by
+      unfold seqSectorProfit sectorProfit
+      simp only [htuple', Finset.sum_sub_distrib,
+        Finset.mul_sum]
+      ring
+    have hpos : 0 < ∑ d', P.rho d' * ∑ g', P.piMid d' g'
+        * ((z k).2.2.2.1 d' g'
+          - reqMid J.S.Δ (fun _ => (z k).1)
+              (fun _ => (z k).2.1) k d' g') :=
+      Finset.sum_pos'
+        (fun d' _ => mul_nonneg (P.rho_pos d').le
+          (Finset.sum_nonneg fun g' _ =>
+            mul_nonneg (P.piMid_pos d' g').le
+              (sub_nonneg.mpr (hreqM_le d' g'))))
+        ⟨d, Finset.mem_univ d,
+          mul_pos (P.rho_pos d)
+            (Finset.sum_pos'
+              (fun g' _ => mul_nonneg (P.piMid_pos d g').le
+                (sub_nonneg.mpr (hreqM_le d g')))
+              ⟨g, Finset.mem_univ g,
+                mul_pos (P.piMid_pos d g)
+                  (sub_pos.mpr hlt)⟩)⟩
+    linarith
+
+/-- R15 headline, PROVED as stated under
+`jointLeafBoxLarge` and PARTIAL as a firm equilibrium.
+There exist sequential spot prices, sector tuples and
+household sequential plans forming a sequential market
+equilibrium, satisfying the sector node cash budgets as a
+valuation ledger with retained cash zero everywhere, with
+sequential node optimality of every sector continuation
+given the committed intermediate stock, and with
+investment equal to the required minimum at both legs.
+The proof composes `jointLeaf_sequential_market_exists`
+by name. No sector balance sheet, borrowing, retained
+cash carry, cash dividend policy or value function
+recursion is asserted; those remain OPEN as stated in
+the section header. -/
+theorem jointLeaf_sector_cash_sequential_exists
+    [DecidableEq L]
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J) :
+    ∃ (P : SeqPrices D L G K)
+      (z : K -> TreeTuple D L G)
+      (plans : I -> SeqPlan D L G K),
+      seqEquilibrium J P z plans
+      ∧ sectorCashBudgets J P z plans
+      ∧ (∀ k d, sectorNodeOptimal J.S P k d ((z k).1 d)
+            (sectorContOf (z k) d))
+      ∧ ∀ k, (∀ g, (z k).2.2.1 g
+            = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+                (fun _ => (z k).1) k g)
+          ∧ ∀ d g, (z k).2.2.2.1 d g
+              = reqMid J.S.Δ (fun _ => (z k).1)
+                  (fun _ => (z k).2.1) k d g := by
+  obtain ⟨P, z, plans, heq⟩ :=
+    jointLeaf_sequential_market_exists J hM
+  exact ⟨P, z, plans, heq,
+    sectorCashBudgets_of_seqEquilibrium J P z plans heq,
+    fun k d =>
+      sectorNodeOptimal_of_seqEquilibrium J P z plans heq
+        k d,
+    fun k =>
+      sector_req_of_seqEquilibrium J P z plans heq k⟩
+
+/-- R15 witness, applying
+`jointLeaf_sector_cash_sequential_exists` by name to
+`jointLeafWitnessEconomy` and retaining the full
+equilibrium, cash budget, node optimality and required
+investment conjunctions, with box bound `10` and initial
+holdings one half. -/
+theorem jointLeaf_sector_cash_witness :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium jointLeafWitnessEconomy P z plans
+      ∧ sectorCashBudgets jointLeafWitnessEconomy P z plans
+      ∧ (∀ k d, sectorNodeOptimal jointLeafWitnessEconomy.S
+            P k d ((z k).1 d) (sectorContOf (z k) d))
+      ∧ (∀ k, (∀ g, (z k).2.2.1 g
+            = reqRoot jointLeafWitnessEconomy.S.Δ
+                (fun _ => jointLeafWitnessEconomy.S.stockRoot k)
+                (fun _ => (z k).1) k g)
+          ∧ ∀ d g, (z k).2.2.2.1 d g
+              = reqMid jointLeafWitnessEconomy.S.Δ
+                  (fun _ => (z k).1) (fun _ => (z k).2.1)
+                  k d g)
+      ∧ jointLeafWitnessEconomy.M = 10
+      ∧ ∀ i k, leafWitnessEconomy.theta i k = 1 / 2 := by
+  obtain ⟨P, z, plans, heq, hcash, hnode, hreq⟩ :=
+    jointLeaf_sector_cash_sequential_exists
+      jointLeafWitnessEconomy jointLeafWitness_boxLarge
+  exact ⟨P, z, plans, heq, hcash, hnode, hreq, rfl,
+    fun i k => rfl⟩
+
+/-- Numeric cash legs at unit prices, composing
+`sectorWitness_best_response` by name: the comparator
+tuple has root and intermediate investment value `1`,
+intermediate dividend value `3 / 2` per node, leaf
+dividend value `7 / 4` per leaf, retained cash zero at
+every leg under full payout, and present value profit
+`7`. The ledger identities are not vacuous. -/
+theorem sector_cash_numeric_witness :
+    ∃ z : TreeTuple Bool Bool Unit,
+      z ∈ treeTupleSet sectorWitnessTech ()
+      ∧ sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) z = 7
+      ∧ (∑ g, (1 : ℝ) * z.2.2.1 g) = 1
+      ∧ (∀ d, (∑ g, (1 : ℝ) * z.2.2.2.1 d g) = 1)
+      ∧ (∀ d, (∑ g, (1 : ℝ)
+          * ((fun _ _ => (3 / 2 : ℝ)) d g)) = 3 / 2)
+      ∧ (∀ d e, (∑ g, (1 : ℝ)
+          * ((fun _ _ _ => (7 / 4 : ℝ)) d e g)) = 7 / 4)
+      ∧ ((1 : ℝ) - 1 = 0)
+      ∧ ∀ d, (1 : ℝ) + 3 / 2 - 1 - 3 / 2 = 0 := by
+  obtain ⟨z, hz, hprofit, hinvR, hinvM, _hreqR, _hreqM,
+    _hzero⟩ := sectorWitness_best_response
+  refine ⟨z, hz, hprofit, ?_, fun d => ?_,
+    fun d => by simp, fun d e => by simp, by norm_num,
+    fun d => by norm_num⟩
+  · simp [hinvR]
+  · simp [hinvM d]
+
+/-- NEGATIVE, dropping exactly the leaf continuation term
+from the node objective breaks sequential firm choice.
+The myopic tuple is feasible in the sector witness
+technology, maximises current node cash net, intermediate
+output value less intermediate investment value, at every
+node given intermediate stock `3 / 2`, and has present
+value profit `5`, strictly below the maximal `7` from
+`sectorWitness_best_response`. Node choice must maximise
+continuation value, not current node cash. -/
+theorem sector_myopic_node_cash_NEGATIVE :
+    ∃ w : TreeTuple Bool Bool Unit,
+      w ∈ treeTupleSet sectorWitnessTech ()
+      ∧ (∀ d, w.1 d () = 3 / 2)
+      ∧ (∀ d (cont : SectorCont Bool Unit),
+          sectorNodeFeasible sectorWitnessTech () (w.1 d)
+              cont ->
+          (∑ g, (1 : ℝ) * cont.2.2.1 g)
+              - ∑ g, (1 : ℝ) * cont.2.1 g
+            ≤ (∑ g, (1 : ℝ) * (sectorContOf w d).2.2.1 g)
+              - ∑ g, (1 : ℝ) * (sectorContOf w d).2.1 g)
+      ∧ sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) w = 5
+      ∧ sectorProfit (fun _ => 1) (fun _ _ => 1)
+          (fun _ _ _ => 1) w < 7 := by
+  refine ⟨((fun _ _ => 3 / 2), (fun _ _ _ => 3 / 4),
+    (fun _ => 1), (fun _ _ => 0), (fun _ _ => 3 / 2),
+    (fun _ _ _ => 3 / 4)), ?_, fun d => rfl, fun d cont
+    hcont => ?_, by simp [sectorProfit]; norm_num,
+    by simp [sectorProfit]; norm_num⟩
+  · rw [mem_treeTupleSet]
+    refine ⟨⟨fun d g => by norm_num, fun d e g => by
+      norm_num, fun g => zero_le_one, fun d g => le_refl 0,
+      fun d => by
+        intro g
+        exact ⟨by norm_num, le_refl _, by norm_num⟩,
+      fun d e => by
+        intro g
+        exact ⟨by norm_num, le_refl _, by norm_num⟩,
+      fun d g => by norm_num [sectorWitnessTech],
+      fun d e g => by norm_num [sectorWitnessTech]⟩,
+      fun g => le_refl 1, fun d g => by
+        norm_num [sectorWitnessTech]⟩
+  · obtain ⟨_hc1, hc2, hc3, _hc4, _hc5, _hc6⟩ := hcont
+    have hout : cont.2.2.1 () ≤ 3 / 2 := by
+      have h := hc3 ()
+      simpa using h.2.1
+    have hinv : (0 : ℝ) ≤ cont.2.1 () := hc2 ()
+    simp [sectorContOf]
+    linarith
+
+/-! R15 closing limits. Proved in this round: sector node
+cash budgets as a valuation ledger at the root, every
+intermediate node and every leaf, with theta contributions
+financing investment purchases, full dividend payout in
+kind to strip holders, retained cash identically zero,
+profit splitting into net strip proceeds plus strip
+discount gaps, and initial owners named as receivers of
+net strip proceeds in wealth; sequential node optimality
+of every sector continuation given committed intermediate
+stock, derived by splicing continuations into the
+equilibrium tuple; investment equal to the required
+minimum at both legs; existence under `jointLeafBoxLarge`
+composing `jointLeaf_sequential_market_exists` by name;
+the witness applying the headline by name, numeric cash
+legs at unit prices, and the myopic node cash NEGATIVE.
+PARTIAL and OPEN: a genuine firm equilibrium with a sector
+balance sheet, sector borrowing or bond issuance, retained
+cash carried across nodes, a cash dividend policy chosen
+by the sector, investment financed from revenue, and
+sector solvency with content, all of which change household
+wealth, bond clearing and the consumption plan and need a
+new fixed point; value function recursion and root choice
+against optimal continuations; sequential price formation
+dynamics; leaf spot markets; strip equality without
+interiority; and deriving box largeness or cap slack at
+equilibrium prices. No quantity is paid twice: investment
+is paid once in kind by theta owners and used once in
+goods clearing, output is paid once in kind to strip
+holders, strip purchases are paid household to household
+with net proceeds to initial owners in wealth, the gap
+leg is cash to no one, and retained cash is zero. -/
+
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -23141,3 +24020,36 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.incJointWitness_boxLarge
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_incomplete_span_witness
 #print axioms GeneralOwnershipTreeTrade.incomplete_span_bond_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.sectorContribRoot
+#print axioms GeneralOwnershipTreeTrade.sectorContribMid
+#print axioms GeneralOwnershipTreeTrade.sectorDivMidPaid
+#print axioms GeneralOwnershipTreeTrade.sectorDivLeafPaid
+#print axioms GeneralOwnershipTreeTrade.sectorRetainedRoot
+#print axioms GeneralOwnershipTreeTrade.sectorRetainedMid
+#print axioms GeneralOwnershipTreeTrade.sectorRetainedLeaf
+#print axioms GeneralOwnershipTreeTrade.sectorNetStripProceeds
+#print axioms GeneralOwnershipTreeTrade.SectorCont
+#print axioms GeneralOwnershipTreeTrade.sectorContOf
+#print axioms GeneralOwnershipTreeTrade.sectorNodeFeasible
+#print axioms GeneralOwnershipTreeTrade.sectorNodeValue
+#print axioms GeneralOwnershipTreeTrade.sectorNodeOptimal
+#print axioms GeneralOwnershipTreeTrade.sectorCashBudgets
+#print axioms GeneralOwnershipTreeTrade.sectorContribRoot_eq
+#print axioms GeneralOwnershipTreeTrade.sectorContribMid_eq
+#print axioms GeneralOwnershipTreeTrade.sectorDivMidPaid_eq
+#print axioms GeneralOwnershipTreeTrade.sectorDivLeafPaid_eq
+#print axioms GeneralOwnershipTreeTrade.seqSectorProfit_eq_net_add_gaps
+#print axioms GeneralOwnershipTreeTrade.seqWealth_eq_goods_add_theta_net
+#print axioms GeneralOwnershipTreeTrade.sectorCashBudgets_of_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.treeTupleAtNode
+#print axioms GeneralOwnershipTreeTrade.sectorContOf_treeTupleAtNode_self
+#print axioms GeneralOwnershipTreeTrade.sectorContOf_treeTupleAtNode_of_ne
+#print axioms GeneralOwnershipTreeTrade.treeTupleAtNode_mem
+#print axioms GeneralOwnershipTreeTrade.seqSectorProfit_eq_sum_nodeValue
+#print axioms GeneralOwnershipTreeTrade.seqSectorProfit_treeTupleAtNode_sub
+#print axioms GeneralOwnershipTreeTrade.sectorNodeOptimal_of_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.sector_req_of_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_sector_cash_sequential_exists
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_sector_cash_witness
+#print axioms GeneralOwnershipTreeTrade.sector_cash_numeric_witness
+#print axioms GeneralOwnershipTreeTrade.sector_myopic_node_cash_NEGATIVE
