@@ -29850,8 +29850,10 @@ concavity fails, strict monotonicity fails by saturation
 from the output bound and the cap, and no differentiability
 is claimed. Fifth, the cap is supplied and binds in the
 witness; deriving cap, box largeness or cap slack at
-equilibrium prices remains open, and child index types
-are restricted to `Type 0`. Sixth, the value functions
+equilibrium prices remains open, child index types
+are restricted to `Type 0`, and the depth two
+specialisation is stated for index, goods and sector
+types in `Type 0`. Sixth, the value functions
 are valuations and credit no one.
 
 Leak check. Output value at a node with `w = 1` is PAID
@@ -30442,14 +30444,14 @@ theorem sectorScheduleValue_bundle
     ∀ {n : ℕ} (sch : SectorSchedule G n),
       sectorValueBundle (sectorScheduleValue S k n sch)
   | 0, .leaf q hq =>
-      ⟨fun s hs => sectorOutputValue_nonneg S k hq hs,
+      ⟨fun _s hs => sectorOutputValue_nonneg S k hq hs,
         sectorOutputValue_mono S k hq,
         sectorOutputValue_concave S k hq,
         sectorOutputValue_continuousOn S k hq,
         ⟨∑ g, q g * S.bound k g,
-          fun s hs =>
+          fun _s hs =>
             sectorOutputValue_le_bound S k hq hs⟩⟩
-  | n + 1, @SectorSchedule.node _ _ _C _ q hq w hw rho hrho child =>
+  | _n + 1, @SectorSchedule.node _ _ _C _ _q hq _w hw _rho hrho child =>
       sectorBellmanValue_bundle S k hq hw hrho
         (fun c => sectorScheduleValue_bundle S k (child c))
 
@@ -30506,7 +30508,10 @@ def sectorScheduleLeafPrices (P : SeqPrices D L G K)
 /-- Node schedule at sequential prices: output weight
 `1`, prices `P.piMid d`, child weights `1`, leaf children
 over `L`. Depth `1`. -/
-def sectorScheduleMidPrices (P : SeqPrices D L G K)
+def sectorScheduleMidPrices {D L G K : Type} [Fintype K] [Fintype D] [Fintype L]
+    [Fintype G] [Nonempty D] [Nonempty L] [Nonempty G]
+    [DecidableEq D] [DecidableEq G] [DecidableEq K]
+    (P : SeqPrices D L G K)
     (d : D) : SectorSchedule G 1 :=
   .node (C := L) (P.piMid d) (fun g => (P.piMid_pos d g).le)
     1 zero_le_one (fun _ => 1) (fun _ => zero_le_one)
@@ -30515,7 +30520,10 @@ def sectorScheduleMidPrices (P : SeqPrices D L G K)
 /-- Root schedule at sequential prices: output weight
 `0`, prices `P.piRoot`, child weights `P.rho`, node
 children over `D`. Depth `2`. No root output term. -/
-def sectorScheduleRootPrices (P : SeqPrices D L G K) :
+def sectorScheduleRootPrices {D L G K : Type} [Fintype K] [Fintype D] [Fintype L]
+    [Fintype G] [Nonempty D] [Nonempty L] [Nonempty G]
+    [DecidableEq D] [DecidableEq G] [DecidableEq K]
+    (P : SeqPrices D L G K) :
     SectorSchedule G 2 :=
   .node (C := D) P.piRoot (fun g => (P.piRoot_pos g).le)
     0 le_rfl P.rho (fun d => (P.rho_pos d).le)
@@ -30530,7 +30538,9 @@ theorem sectorScheduleValue_leafPrices
 
 /-- Node specialisation on the orthant, by
 `sectorValueMid_eq_bellman`. -/
-theorem sectorScheduleValue_midPrices
+theorem sectorScheduleValue_midPrices {D L G K : Type} [Fintype K] [Fintype D] [Fintype L]
+    [Fintype G] [Nonempty D] [Nonempty L] [Nonempty G]
+    [DecidableEq D] [DecidableEq G] [DecidableEq K]
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
     (k : K) (d : D) {s : G -> ℝ}
     (hs : s ∈ sectorStockOrthant G) :
@@ -30551,7 +30561,9 @@ theorem sectorScheduleValue_midPrices
 
 /-- Root specialisation on the orthant, by
 `sectorValueRootAt_eq_leg`. -/
-theorem sectorScheduleValue_rootPrices
+theorem sectorScheduleValue_rootPrices {D L G K : Type} [Fintype K] [Fintype D] [Fintype L]
+    [Fintype G] [Nonempty D] [Nonempty L] [Nonempty G]
+    [DecidableEq D] [DecidableEq G] [DecidableEq K]
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
     (k : K) {s0 : G -> ℝ}
     (hs0 : s0 ∈ sectorStockOrthant G) :
@@ -30589,7 +30601,9 @@ theorem sectorScheduleValue_rootPrices
   rw [hsum]
   simp
 
-theorem sectorScheduleValue_rootPrices_stockRoot
+theorem sectorScheduleValue_rootPrices_stockRoot {D L G K : Type} [Fintype K] [Fintype D] [Fintype L]
+    [Fintype G] [Nonempty D] [Nonempty L] [Nonempty G]
+    [DecidableEq D] [DecidableEq G] [DecidableEq K]
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
     (k : K) :
     sectorScheduleValue S k 2
@@ -30602,7 +30616,9 @@ theorem sectorScheduleValue_rootPrices_stockRoot
 /-- Depth two bundle and specialisation together. This
 is a regularity and identification statement at given
 prices, not an equilibrium statement. -/
-theorem sectorSchedule_depth2_bundle_specialises
+theorem sectorSchedule_depth2_bundle_specialises {D L G K : Type} [Fintype K] [Fintype D] [Fintype L]
+    [Fintype G] [Nonempty D] [Nonempty L] [Nonempty G]
+    [DecidableEq D] [DecidableEq G] [DecidableEq K]
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
     (k : K) :
     sectorValueBundle
