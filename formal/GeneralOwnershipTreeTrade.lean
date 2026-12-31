@@ -32438,6 +32438,2353 @@ remain open. Values credit no one and no quantity is
 paid twice. -/
 
 
+
+/-! R22 continuation value regularity. Status: PROVED
+as stated on the solvent set, PARTIAL as regularity.
+Audit caveats, worst first. First, `hhContValue` is a
+supremum over the continuation feasible set, and off the
+solvent set that set is empty, so the value there is the
+empty supremum convention `0`, not an economic value.
+Every regularity claim below is therefore relative to
+the solvent set `S`; global concavity, global continuity
+and global Lipschitz claims are false, and the solvency
+NEGATIVE below gives the boundary jump in numbers.
+Second, the state is the product parametrisation
+`s = (xRoot, a0, a1, b)`; `SeqPlan` itself carries no
+topology or module structure used here, and the value
+ignores the root leg fields `xMid`, `xLeaf` and `c1`,
+which are chosen in the continuation. Third, points of
+the interior of `S` need not satisfy the root budget, so
+they are states for the continuation problem, not
+feasible root deviations, and no root optimality is
+claimed at them. Fourth, concavity is in the state at
+fixed prices and fixed dividend bundles only; it is
+false in the leaf dividend bundle, jointly in root strip
+holdings and intermediate dividends, jointly in
+contingent holdings and their resale price, and in the
+sector tuple, and strict concavity and homogeneity are
+false, as the linear utility witness shows. Fifth,
+continuity and local Lipschitz regularity are proved on
+the interior of `S` from concavity in finite dimensions;
+continuity at the boundary of `S`, relative to `S`, is
+OPEN in this round and is not claimed. Sixth, attainment
+gives a maximising node leg with no clearing and no
+counterparty; monotonicity bumps are unpaid, the extra
+bond, contingent strip, root strip and root goods have
+counterparty NOWHERE inside the value function, and the
+bond bump is not issued by anyone. Seventh,
+differentiability and an Euler equality are false in
+general and are not claimed: the value has kinks and
+rescaling utility rescales any marginal value, so no
+marginal value equals price claim is made. The
+difference quotient bounds in the bond position are
+quotient bounds only, not an Euler equation. Eighth,
+prices are given in the standalone lemmas and existential
+in the headline, composed from R21 by name; no price
+formation is proved, interiority at the equilibrium
+plans is not asserted, and the inherited firm implication
+may be vacuous. Values are in utility units and credit
+no one; dividends are paid in kind once through the
+plan, investment is charged once in node endowment value
+and is not charged again, and sector profit receiver,
+output buyer and investment supplier as cash
+counterparties remain NOWHERE as in R13 to R21. -/
+
+/-- Household continuation state: root goods, root strip
+holding, contingent strip purchases and bond holdings.
+The node legs are chosen in the continuation and are not
+part of the state. -/
+abbrev hhState (D G K : Type*) :=
+  (G -> ℝ) × (K -> ℝ) × (D -> K -> ℝ) × (D -> ℝ)
+
+/-- Node leg of a continuation plan: intermediate goods,
+leaf goods and final contingent holdings. -/
+abbrev hhLeg (D L G K : Type*) :=
+  (D -> G -> ℝ) × (D -> L -> G -> ℝ) × (D -> K -> ℝ)
+
+/-- The root leg plan carrying a state, with zero node
+legs. The value depends only on the state fields. -/
+def hhStatePlan {D L G K : Type*} (s : hhState D G K) :
+    SeqPlan D L G K where
+  xRoot := s.1
+  xMid := fun _ _ => 0
+  xLeaf := fun _ _ _ => 0
+  a0 := s.2.1
+  a1 := s.2.2.1
+  c1 := fun _ _ => 0
+  b := s.2.2.2
+
+/-- The plan with a given state and node leg. -/
+def hhPlanOfStateLeg {D L G K : Type*}
+    (s : hhState D G K) (leg : hhLeg D L G K) :
+    SeqPlan D L G K where
+  xRoot := s.1
+  xMid := leg.1
+  xLeaf := leg.2.1
+  a0 := s.2.1
+  a1 := s.2.2.1
+  c1 := leg.2.2
+  b := s.2.2.2
+
+/-- Node resources at a state: node endowment value plus
+contingent strip resale proceeds plus bond repayment. -/
+def hhStateResources (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (s : hhState D G K) (d : D) : ℝ :=
+  seqNodeEndowmentValue J P z i d
+    + (∑ k, P.r1 d k * s.2.2.1 d k) + s.2.2.2 d
+
+/-- The solvent set: node resources nonnegative at every
+node. Off this set the continuation set is empty. -/
+def hhSolventSet (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) : Set (hhState D G K) :=
+  {s | ∀ d, 0 ≤ hhStateResources J P z i s d}
+
+/-- Continuation value as a function of the state. -/
+def hhStateValue (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) (s : hhState D G K) : ℝ :=
+  hhContValue J P z dm dl i (hhStatePlan s)
+
+/-- Node leg feasibility at a state: nonnegative legs,
+final holdings supply capped, and node spending at most
+node resources at every node. -/
+def hhLegFeasible (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (s : hhState D G K) (leg : hhLeg D L G K) :
+    Prop :=
+  (∀ d g, 0 ≤ leg.1 d g)
+    ∧ (∀ d e g, 0 ≤ leg.2.1 d e g)
+    ∧ (∀ d k, 0 ≤ leg.2.2 d k)
+    ∧ (∀ d k, leg.2.2 d k ≤ 1)
+    ∧ ∀ d, seqMidSpend P (hhPlanOfStateLeg s leg) d
+        ≤ hhStateResources J P z i s d
+
+/-- The continuation value at a root leg depends only on
+its state fields, not on its node leg fields. -/
+theorem hhContValue_eq_stateValue
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) (rootLeg : SeqPlan D L G K) :
+    hhContValue J P z dm dl i rootLeg
+      = hhStateValue J P z dm dl i
+          (rootLeg.xRoot, rootLeg.a0, rootLeg.a1,
+            rootLeg.b) := by
+  unfold hhStateValue hhContValue
+  congr 2
+  ext plan
+  unfold hhContFeasible hhStatePlan
+  simp only [Set.mem_setOf_eq]
+  constructor
+  · rintro ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
+    exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
+  · rintro ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
+    exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
+
+/-- Node spending is nonnegative at nonnegative legs. -/
+theorem seqMidSpend_nonneg_of_nonneg
+    (P : SeqPrices D L G K) (plan : SeqPlan D L G K)
+    (hxMid : ∀ d g, 0 ≤ plan.xMid d g)
+    (hxLeaf : ∀ d e g, 0 ≤ plan.xLeaf d e g)
+    (hc1 : ∀ d k, 0 ≤ plan.c1 d k) (d : D) :
+    0 ≤ seqMidSpend P plan d := by
+  unfold seqMidSpend
+  refine add_nonneg (add_nonneg ?_ ?_) ?_
+  · exact Finset.sum_nonneg fun g _ =>
+      mul_nonneg (P.piMid_pos d g).le (hxMid d g)
+  · exact Finset.sum_nonneg fun e _ =>
+      Finset.sum_nonneg fun g _ =>
+        mul_nonneg (P.piLeaf_pos d e g).le (hxLeaf d e g)
+  · exact Finset.sum_nonneg fun k _ =>
+      mul_nonneg (P.r1_nonneg d k) (hc1 d k)
+
+/-- A feasible node leg gives a continuation feasible
+plan at the state. -/
+theorem hhContFeasible_of_leg
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (s : hhState D G K) (leg : hhLeg D L G K)
+    (hleg : hhLegFeasible J P z i s leg) :
+    hhContFeasible J P z i (hhStatePlan s)
+      (hhPlanOfStateLeg s leg) := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := hleg
+  refine ⟨h1, h2, h3, h4, fun d => ?_, rfl, rfl, rfl, rfl⟩
+  unfold seqMidBudget seqMidResources hhStateResources at h5 ⊢
+  exact h5 d
+
+/-- The node legs of a continuation feasible plan are
+leg feasible at its state. -/
+theorem hhLegFeasible_of_cont
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (s : hhState D G K) (plan : SeqPlan D L G K)
+    (hcont : hhContFeasible J P z i (hhStatePlan s) plan) :
+    hhLegFeasible J P z i s
+      (plan.xMid, plan.xLeaf, plan.c1)
+      ∧ plan.xRoot = s.1 ∧ plan.a0 = s.2.1
+      ∧ plan.a1 = s.2.2.1 ∧ plan.b = s.2.2.2 := by
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := hcont
+  refine ⟨⟨h1, h2, h3, h4, fun d => ?_⟩, h6, h7, h8, h9⟩
+  have h := h5 d
+  unfold seqMidBudget seqMidResources hhStateResources at h ⊢
+  unfold seqMidSpend hhPlanOfStateLeg at h ⊢
+  rw [h8, h9] at h
+  exact h
+
+/-- Utility of a continuation feasible plan is at most
+the state value. -/
+theorem hhUtility_le_stateValue
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) (s : hhState D G K) (plan : SeqPlan D L G K)
+    (hcont : hhContFeasible J P z i (hhStatePlan s) plan) :
+    hhUtility J dm dl i plan
+      ≤ hhStateValue J P z dm dl i s :=
+  le_csSup (hhContValue_bddAbove J P z dm dl i
+      (hhStatePlan s)) ⟨plan, hcont, rfl⟩
+
+/-- Solvency is exactly nonemptiness of the continuation
+set at the state. -/
+theorem hhSolvent_iff_nonempty
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (s : hhState D G K) :
+    s ∈ hhSolventSet J P z i
+      ↔ ∃ plan, hhContFeasible J P z i (hhStatePlan s)
+          plan := by
+  constructor
+  · intro hs
+    refine ⟨hhStatePlan s, fun d g => le_refl 0,
+      fun d e g => le_refl 0, fun d k => le_refl 0,
+      fun d k => zero_le_one, fun d => ?_, rfl, rfl, rfl,
+      rfl⟩
+    unfold seqMidBudget seqMidSpend seqMidResources
+      hhStatePlan
+    simp only [mul_zero, Finset.sum_const_zero, add_zero]
+    exact hs d
+  · rintro ⟨plan, hcont⟩ d
+    have hleg := (hhLegFeasible_of_cont J P z i s plan
+      hcont).1
+    have hspend : 0 ≤ seqMidSpend P
+        (hhPlanOfStateLeg s
+          (plan.xMid, plan.xLeaf, plan.c1)) d :=
+      seqMidSpend_nonneg_of_nonneg P _ hleg.1 hleg.2.1
+        hleg.2.2.1 d
+    exact le_trans hspend (hleg.2.2.2.2 d)
+
+/-- Off the solvent set the continuation set is empty and
+the state value is the empty supremum convention `0`. -/
+theorem hhStateValue_eq_zero_of_not_solvent
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) {s : hhState D G K}
+    (hs : s ∉ hhSolventSet J P z i) :
+    hhStateValue J P z dm dl i s = 0 := by
+  unfold hhStateValue hhContValue
+  have hempty : {plan | hhContFeasible J P z i
+        (hhStatePlan s) plan} = ∅ := by
+    ext plan
+    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false,
+      iff_false]
+    intro hcont
+    exact hs ((hhSolvent_iff_nonempty J P z i s).mpr
+      ⟨plan, hcont⟩)
+  rw [hempty, Set.image_empty, Real.sSup_empty]
+
+/-- Node resources are affine in the state. -/
+theorem hhStateResources_mix
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (s t : hhState D G K) {a b : ℝ}
+    (hab : a + b = 1) (d : D) :
+    hhStateResources J P z i (a • s + b • t) d
+      = a * hhStateResources J P z i s d
+        + b * hhStateResources J P z i t d := by
+  have hsum : (∑ k, P.r1 d k
+        * (a • s + b • t).2.2.1 d k)
+      = a * (∑ k, P.r1 d k * s.2.2.1 d k)
+        + b * (∑ k, P.r1 d k * t.2.2.1 d k) := by
+    rw [Finset.mul_sum, Finset.mul_sum,
+      ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+      Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
+      smul_eq_mul]
+    ring
+  have hb : (a • s + b • t).2.2.2 d
+      = a * s.2.2.2 d + b * t.2.2.2 d := by
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+      Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
+      smul_eq_mul]
+  have hE : seqNodeEndowmentValue J P z i d
+      = a * seqNodeEndowmentValue J P z i d
+        + b * seqNodeEndowmentValue J P z i d := by
+    rw [← hab]; ring
+  unfold hhStateResources
+  rw [hsum, hb]
+  linarith
+
+/-- The solvent set is convex. -/
+theorem hhSolventSet_convex
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) :
+    Convex ℝ (hhSolventSet J P z i) := by
+  intro s hs t ht a b ha hb hab d
+  rw [hhStateResources_mix J P z i s t hab d]
+  exact add_nonneg (mul_nonneg ha (hs d))
+    (mul_nonneg hb (ht d))
+
+/-- The solvent set is nonempty: a large bond position
+at every node is solvent. The bond counterparty is
+NOWHERE in this statement. -/
+theorem hhSolventSet_nonempty
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) :
+    (hhSolventSet J P z i).Nonempty := by
+  refine ⟨(0, 0, 0, fun d =>
+    |seqNodeEndowmentValue J P z i d| + 1), fun d => ?_⟩
+  unfold hhStateResources
+  simp only [Pi.zero_apply, mul_zero, Finset.sum_const_zero,
+    add_zero]
+  have h := neg_abs_le (seqNodeEndowmentValue J P z i d)
+  linarith
+
+/-- Node resources are continuous in the state. -/
+theorem hhStateResources_continuous
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (d : D) :
+    Continuous fun s : hhState D G K =>
+      hhStateResources J P z i s d := by
+  unfold hhStateResources
+  refine Continuous.add (Continuous.add continuous_const ?_)
+    ?_
+  · refine continuous_finsetSum _ fun k _ => ?_
+    refine Continuous.mul continuous_const ?_
+    exact (continuous_apply k).comp
+      ((continuous_apply d).comp
+        (continuous_fst.comp
+          (continuous_snd.comp continuous_snd)))
+  · exact (continuous_apply d).comp
+      (continuous_snd.comp
+        (continuous_snd.comp continuous_snd))
+
+/-- The interior of the solvent set is exactly strict
+solvency at every node. -/
+theorem hhSolventSet_interior
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) :
+    interior (hhSolventSet J P z i)
+      = {s | ∀ d, 0 < hhStateResources J P z i s d} := by
+  ext s
+  constructor
+  · intro hs d
+    by_contra hle
+    push_neg at hle
+    have hsolv : s ∈ hhSolventSet J P z i :=
+      interior_subset hs
+    have hzero : hhStateResources J P z i s d = 0 :=
+      le_antisymm hle (hsolv d)
+    have hopen : IsOpen (interior (hhSolventSet J P z i)) :=
+      isOpen_interior
+    have hcurve : Continuous fun t : ℝ =>
+        (s.1, s.2.1, s.2.2.1,
+          Function.update s.2.2.2 d (s.2.2.2 d - t)) := by
+      refine Continuous.prodMk continuous_const
+        (Continuous.prodMk continuous_const
+          (Continuous.prodMk continuous_const ?_))
+      refine continuous_pi fun d' => ?_
+      by_cases hd : d' = d
+      · rw [hd]
+        simp only [Function.update_self]
+        exact continuous_const.sub continuous_id
+      · simp only [Function.update_of_ne hd]
+        exact continuous_const
+    have hpre : IsOpen ((fun t : ℝ =>
+        (s.1, s.2.1, s.2.2.1,
+          Function.update s.2.2.2 d (s.2.2.2 d - t)))
+        ⁻¹' interior (hhSolventSet J P z i)) :=
+      hopen.preimage hcurve
+    have hmem : (0 : ℝ) ∈ (fun t : ℝ =>
+        (s.1, s.2.1, s.2.2.1,
+          Function.update s.2.2.2 d (s.2.2.2 d - t)))
+        ⁻¹' interior (hhSolventSet J P z i) := by
+      show (s.1, s.2.1, s.2.2.1,
+          Function.update s.2.2.2 d (s.2.2.2 d - 0))
+        ∈ interior (hhSolventSet J P z i)
+      simp only [sub_zero, Function.update_eq_self]
+      obtain ⟨xR, a0, a1, b⟩ := s
+      exact hs
+    obtain ⟨ε, hε, hball⟩ :=
+      Metric.isOpen_iff.mp hpre 0 hmem
+    have ht : ε / 2 ∈ Metric.ball (0 : ℝ) ε := by
+      rw [Metric.mem_ball, Real.dist_eq, sub_zero,
+        abs_of_pos (by linarith)]
+      linarith
+    have hpt := interior_subset (hball ht) d
+    have hres : hhStateResources J P z i
+        (s.1, s.2.1, s.2.2.1,
+          Function.update s.2.2.2 d (s.2.2.2 d - ε / 2)) d
+        = -ε / 2 := by
+      unfold hhStateResources at hzero ⊢
+      simp only [Function.update_self]
+      linarith
+    rw [hres] at hpt
+    linarith
+  · intro hs
+    rw [mem_interior_iff_mem_nhds]
+    have hset : hhSolventSet J P z i
+        ⊇ ⋂ d, {t : hhState D G K |
+            0 < hhStateResources J P z i t d} := by
+      intro t ht d
+      exact (Set.mem_iInter.mp ht d).le
+    refine Filter.mem_of_superset ?_ hset
+    refine Filter.iInter_mem.mpr fun d => ?_
+    have hopen : IsOpen {t : hhState D G K |
+        0 < hhStateResources J P z i t d} :=
+      isOpen_lt continuous_const
+        (hhStateResources_continuous J P z i d)
+    exact hopen.mem_nhds (hs d)
+
+/-- Utility is continuous in the node leg at a fixed
+state. -/
+theorem hhUtility_leg_continuous
+    (J : JointLeafEconomy I K D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) (s : hhState D G K) :
+    Continuous fun leg : hhLeg D L G K =>
+      hhUtility J dm dl i (hhPlanOfStateLeg s leg) := by
+  refine (J.E.U_cont i).comp ?_
+  refine continuous_pi fun n => continuous_pi fun g => ?_
+  cases n with
+  | inl u => exact continuous_const
+  | inr n =>
+      cases n with
+      | inl d =>
+          show Continuous fun leg : hhLeg D L G K =>
+            leg.1 d g + ∑ k, s.2.1 k * dm k d g
+          exact ((continuous_apply g).comp
+            ((continuous_apply d).comp
+              continuous_fst)).add continuous_const
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          show Continuous fun leg : hhLeg D L G K =>
+            leg.2.1 d e g
+              + ∑ k, leg.2.2 d k * dl k d e g
+          refine ((continuous_apply g).comp
+            ((continuous_apply e).comp
+              ((continuous_apply d).comp
+                (continuous_fst.comp
+                  continuous_snd)))).add ?_
+          refine continuous_finsetSum _ fun k _ => ?_
+          exact ((continuous_apply k).comp
+            ((continuous_apply d).comp
+              (continuous_snd.comp
+                continuous_snd))).mul continuous_const
+
+/-- The feasible node leg set at a solvent state is
+compact: closed, with intermediate and leaf goods bounded
+by node resources at strictly positive spot prices and
+final holdings supply capped. -/
+theorem hhLegSet_compact
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (s : hhState D G K)
+    (_hs : s ∈ hhSolventSet J P z i) :
+    IsCompact {leg : hhLeg D L G K |
+      hhLegFeasible J P z i s leg} := by
+  have hc1 : ∀ d g, Continuous
+      fun leg : hhLeg D L G K => leg.1 d g :=
+    fun d g => (continuous_apply g).comp
+      ((continuous_apply d).comp continuous_fst)
+  have hc2 : ∀ d e g, Continuous
+      fun leg : hhLeg D L G K => leg.2.1 d e g :=
+    fun d e g => (continuous_apply g).comp
+      ((continuous_apply e).comp
+        ((continuous_apply d).comp
+          (continuous_fst.comp continuous_snd)))
+  have hc3 : ∀ d k, Continuous
+      fun leg : hhLeg D L G K => leg.2.2 d k :=
+    fun d k => (continuous_apply k).comp
+      ((continuous_apply d).comp
+        (continuous_snd.comp continuous_snd))
+  have hspendcont : ∀ d, Continuous
+      fun leg : hhLeg D L G K =>
+        seqMidSpend P (hhPlanOfStateLeg s leg) d := by
+    intro d
+    unfold seqMidSpend hhPlanOfStateLeg
+    refine Continuous.add (Continuous.add ?_ ?_) ?_
+    · exact continuous_finsetSum _ fun g _ =>
+        continuous_const.mul (hc1 d g)
+    · refine continuous_finsetSum _ fun e _ => ?_
+      exact continuous_finsetSum _ fun g _ =>
+        continuous_const.mul (hc2 d e g)
+    · exact continuous_finsetSum _ fun k _ =>
+        continuous_const.mul (hc3 d k)
+  have hclosed : IsClosed {leg : hhLeg D L G K |
+      hhLegFeasible J P z i s leg} := by
+    have hset : {leg : hhLeg D L G K |
+          hhLegFeasible J P z i s leg}
+        = (⋂ d, ⋂ g, {leg : hhLeg D L G K |
+              0 ≤ leg.1 d g})
+          ∩ ((⋂ d, ⋂ e, ⋂ g, {leg : hhLeg D L G K |
+              0 ≤ leg.2.1 d e g})
+          ∩ ((⋂ d, ⋂ k, {leg : hhLeg D L G K |
+              0 ≤ leg.2.2 d k})
+          ∩ ((⋂ d, ⋂ k, {leg : hhLeg D L G K |
+              leg.2.2 d k ≤ 1})
+          ∩ ⋂ d, {leg : hhLeg D L G K |
+              seqMidSpend P (hhPlanOfStateLeg s leg) d
+                ≤ hhStateResources J P z i s d}))) := by
+      ext leg
+      simp only [hhLegFeasible, Set.mem_setOf_eq,
+        Set.mem_inter_iff, Set.mem_iInter]
+      tauto
+    rw [hset]
+    refine IsClosed.inter ?_ (IsClosed.inter ?_
+      (IsClosed.inter ?_ (IsClosed.inter ?_ ?_)))
+    · exact isClosed_iInter fun d => isClosed_iInter
+        fun g => isClosed_le continuous_const (hc1 d g)
+    · exact isClosed_iInter fun d => isClosed_iInter
+        fun e => isClosed_iInter fun g =>
+          isClosed_le continuous_const (hc2 d e g)
+    · exact isClosed_iInter fun d => isClosed_iInter
+        fun k => isClosed_le continuous_const (hc3 d k)
+    · exact isClosed_iInter fun d => isClosed_iInter
+        fun k => isClosed_le (hc3 d k) continuous_const
+    · exact isClosed_iInter fun d =>
+        isClosed_le (hspendcont d) continuous_const
+  have hbox : IsCompact
+      ((Set.univ.pi fun d => Set.univ.pi fun g =>
+          Set.Icc 0 (hhStateResources J P z i s d
+            / P.piMid d g))
+        ×ˢ (Set.univ.pi fun d => Set.univ.pi fun e =>
+          Set.univ.pi fun g =>
+            Set.Icc 0 (hhStateResources J P z i s d
+              / P.piLeaf d e g))
+        ×ˢ (Set.univ.pi fun _ : D => Set.univ.pi
+          fun _ : K => Set.Icc (0 : ℝ) 1)) :=
+    (isCompact_univ_pi fun _ => isCompact_univ_pi fun _ =>
+        isCompact_Icc).prod
+      ((isCompact_univ_pi fun _ => isCompact_univ_pi
+          fun _ => isCompact_univ_pi fun _ =>
+            isCompact_Icc).prod
+        (isCompact_univ_pi fun _ => isCompact_univ_pi
+          fun _ => isCompact_Icc))
+  refine hbox.of_isClosed_subset hclosed ?_
+  intro leg hleg
+  obtain ⟨h1, h2, h3, h4, h5⟩ := hleg
+  have hmidbound : ∀ d g, leg.1 d g
+      ≤ hhStateResources J P z i s d / P.piMid d g := by
+    intro d g
+    have hterm : P.piMid d g * leg.1 d g
+        ≤ seqMidSpend P (hhPlanOfStateLeg s leg) d := by
+      unfold seqMidSpend hhPlanOfStateLeg
+      have ha : P.piMid d g * leg.1 d g
+          ≤ ∑ g', P.piMid d g' * leg.1 d g' :=
+        Finset.single_le_sum
+          (fun g' _ => mul_nonneg (P.piMid_pos d g').le
+            (h1 d g')) (Finset.mem_univ g)
+      have hb : 0 ≤ ∑ e, ∑ g',
+          P.piLeaf d e g' * leg.2.1 d e g' :=
+        Finset.sum_nonneg fun e _ =>
+          Finset.sum_nonneg fun g' _ =>
+            mul_nonneg (P.piLeaf_pos d e g').le
+              (h2 d e g')
+      have hc : 0 ≤ ∑ k, P.r1 d k * leg.2.2 d k :=
+        Finset.sum_nonneg fun k _ =>
+          mul_nonneg (P.r1_nonneg d k) (h3 d k)
+      linarith
+    rw [le_div_iff₀ (P.piMid_pos d g)]
+    calc leg.1 d g * P.piMid d g
+        = P.piMid d g * leg.1 d g := by ring
+      _ ≤ hhStateResources J P z i s d :=
+          le_trans hterm (h5 d)
+  have hleafbound : ∀ d e g, leg.2.1 d e g
+      ≤ hhStateResources J P z i s d / P.piLeaf d e g := by
+    intro d e g
+    have hterm : P.piLeaf d e g * leg.2.1 d e g
+        ≤ seqMidSpend P (hhPlanOfStateLeg s leg) d := by
+      unfold seqMidSpend hhPlanOfStateLeg
+      have hinner : P.piLeaf d e g * leg.2.1 d e g
+          ≤ ∑ g', P.piLeaf d e g' * leg.2.1 d e g' :=
+        Finset.single_le_sum
+          (fun g' _ => mul_nonneg (P.piLeaf_pos d e g').le
+            (h2 d e g')) (Finset.mem_univ g)
+      have houter : (∑ g', P.piLeaf d e g'
+            * leg.2.1 d e g')
+          ≤ ∑ e', ∑ g',
+              P.piLeaf d e' g' * leg.2.1 d e' g' :=
+        Finset.single_le_sum
+          (fun e' _ => Finset.sum_nonneg fun g' _ =>
+            mul_nonneg (P.piLeaf_pos d e' g').le
+              (h2 d e' g')) (Finset.mem_univ e)
+      have ha : 0 ≤ ∑ g', P.piMid d g' * leg.1 d g' :=
+        Finset.sum_nonneg fun g' _ =>
+          mul_nonneg (P.piMid_pos d g').le (h1 d g')
+      have hc : 0 ≤ ∑ k, P.r1 d k * leg.2.2 d k :=
+        Finset.sum_nonneg fun k _ =>
+          mul_nonneg (P.r1_nonneg d k) (h3 d k)
+      linarith
+    rw [le_div_iff₀ (P.piLeaf_pos d e g)]
+    calc leg.2.1 d e g * P.piLeaf d e g
+        = P.piLeaf d e g * leg.2.1 d e g := by ring
+      _ ≤ hhStateResources J P z i s d :=
+          le_trans hterm (h5 d)
+  refine ⟨Set.mem_univ_pi.mpr fun d =>
+      Set.mem_univ_pi.mpr fun g => ⟨h1 d g, hmidbound d g⟩,
+    Set.mem_univ_pi.mpr fun d => Set.mem_univ_pi.mpr
+      fun e => Set.mem_univ_pi.mpr fun g =>
+        ⟨h2 d e g, hleafbound d e g⟩,
+    Set.mem_univ_pi.mpr fun d => Set.mem_univ_pi.mpr
+      fun k => ⟨h3 d k, h4 d k⟩⟩
+
+/-- Attainment on the solvent set: some continuation
+feasible plan attains the state value, which is therefore
+finite and is a maximum, not only a supremum. The
+attainer has no clearing and no counterparty. -/
+theorem hhStateValue_attained
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) {s : hhState D G K}
+    (hs : s ∈ hhSolventSet J P z i) :
+    ∃ plan, hhContFeasible J P z i (hhStatePlan s) plan
+      ∧ hhUtility J dm dl i plan
+          = hhStateValue J P z dm dl i s := by
+  have hne : {leg : hhLeg D L G K |
+      hhLegFeasible J P z i s leg}.Nonempty := by
+    refine ⟨(0, 0, 0), fun d g => le_refl 0,
+      fun d e g => le_refl 0, fun d k => le_refl 0,
+      fun d k => zero_le_one, fun d => ?_⟩
+    unfold seqMidSpend hhPlanOfStateLeg
+    simp only [Pi.zero_apply, mul_zero,
+      Finset.sum_const_zero, add_zero]
+    exact hs d
+  obtain ⟨leg, hleg, hmax⟩ :=
+    (hhLegSet_compact J P z i s hs).exists_isMaxOn hne
+      (hhUtility_leg_continuous J dm dl i s).continuousOn
+  refine ⟨hhPlanOfStateLeg s leg,
+    hhContFeasible_of_leg J P z i s leg hleg, ?_⟩
+  apply le_antisymm
+  · exact hhUtility_le_stateValue J P z dm dl i s _
+      (hhContFeasible_of_leg J P z i s leg hleg)
+  · obtain ⟨plan0, hplan0⟩ :=
+      (hhSolvent_iff_nonempty J P z i s).mp hs
+    refine csSup_le ⟨hhUtility J dm dl i plan0, plan0,
+      hplan0, rfl⟩ ?_
+    rintro _ ⟨plan, hcont, rfl⟩
+    have hlegplan := (hhLegFeasible_of_cont J P z i s plan
+      hcont)
+    have hutil : hhUtility J dm dl i plan
+        = hhUtility J dm dl i
+            (hhPlanOfStateLeg s
+              (plan.xMid, plan.xLeaf, plan.c1)) := by
+      unfold hhUtility hhPlanOfStateLeg
+      congr 2
+      funext n g
+      cases n with
+      | inl u =>
+          show plan.xRoot g = s.1 g
+          rw [hlegplan.2.1]
+      | inr n =>
+          cases n with
+          | inl d =>
+              show plan.xMid d g
+                  + ∑ k, plan.a0 k * dm k d g
+                = plan.xMid d g
+                  + ∑ k, s.2.1 k * dm k d g
+              rw [hlegplan.2.2.1]
+          | inr de => exact rfl
+    rw [hutil]
+    exact hmax hlegplan.1
+
+/-- Mixing two plans componentwise. -/
+def hhMixPlan {D L G K : Type*} (a b : ℝ)
+    (plan plan' : SeqPlan D L G K) : SeqPlan D L G K where
+  xRoot := a • plan.xRoot + b • plan'.xRoot
+  xMid := a • plan.xMid + b • plan'.xMid
+  xLeaf := a • plan.xLeaf + b • plan'.xLeaf
+  a0 := a • plan.a0 + b • plan'.a0
+  a1 := a • plan.a1 + b • plan'.a1
+  c1 := a • plan.c1 + b • plan'.c1
+  b := a • plan.b + b • plan'.b
+
+theorem seqBundle_mixPlan {D L G K : Type*} (a b : ℝ)
+    (plan plan' : SeqPlan D L G K) :
+    seqBundle (hhMixPlan a b plan plan')
+      = a • seqBundle plan + b • seqBundle plan' := by
+  funext s
+  cases s with
+  | inl g =>
+      simp [hhMixPlan, seqBundle, Pi.add_apply,
+        Pi.smul_apply, smul_eq_mul]
+  | inr s =>
+      cases s with
+      | inl dg =>
+          obtain ⟨d, g⟩ := dg
+          simp [hhMixPlan, seqBundle, Pi.add_apply,
+            Pi.smul_apply, smul_eq_mul]
+      | inr s =>
+          cases s with
+          | inl deg =>
+              obtain ⟨⟨d, e⟩, g⟩ := deg
+              simp [hhMixPlan, seqBundle, Pi.add_apply,
+                Pi.smul_apply, smul_eq_mul]
+          | inr s =>
+              cases s with
+              | inl k =>
+                  simp [hhMixPlan, seqBundle, Pi.add_apply,
+                    Pi.smul_apply, smul_eq_mul]
+              | inr dk =>
+                  obtain ⟨d, k⟩ := dk
+                  simp [hhMixPlan, seqBundle, Pi.add_apply,
+                    Pi.smul_apply, smul_eq_mul]
+
+/-- Utility of a mixed plan is at least the mix of
+utilities, by affinity of consumption in the bundle and
+concavity of utility. -/
+theorem hhUtility_mixPlan_ge
+    (J : JointLeafEconomy I K D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hab : a + b = 1) (plan plan' : SeqPlan D L G K) :
+    a * hhUtility J dm dl i plan
+        + b * hhUtility J dm dl i plan'
+      ≤ hhUtility J dm dl i (hhMixPlan a b plan plan') := by
+  unfold hhUtility
+  rw [seqBundle_mixPlan,
+    planLeafWithDividends_affine dm dl _ _ a b hab]
+  have h := (J.E.U_concave i).2
+    (x := planLeafWithDividends dm dl (seqBundle plan))
+    (y := planLeafWithDividends dm dl (seqBundle plan'))
+    (Set.mem_univ _) (Set.mem_univ _) ha hb hab
+  simpa [smul_eq_mul] using h
+
+/-- Node spending of a mixed plan is the mix of node
+spending. -/
+theorem seqMidSpend_mixPlan (P : SeqPrices D L G K)
+    (a b : ℝ) (plan plan' : SeqPlan D L G K) (d : D) :
+    seqMidSpend P (hhMixPlan a b plan plan') d
+      = a * seqMidSpend P plan d
+        + b * seqMidSpend P plan' d := by
+  have hsum : ∀ {α : Type*} [Fintype α]
+      (c u v : α -> ℝ),
+      (∑ x, c x * (a * u x + b * v x))
+        = a * (∑ x, c x * u x) + b * (∑ x, c x * v x) := by
+    intro α _ c u v
+    rw [Finset.mul_sum, Finset.mul_sum,
+      ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun x _ => by ring
+  have hxMid : ∀ d g, (hhMixPlan a b plan plan').xMid d g
+      = a * plan.xMid d g + b * plan'.xMid d g :=
+    fun d g => by
+      simp [hhMixPlan, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+  have hxLeaf : ∀ d e g,
+      (hhMixPlan a b plan plan').xLeaf d e g
+        = a * plan.xLeaf d e g + b * plan'.xLeaf d e g :=
+    fun d e g => by
+      simp [hhMixPlan, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+  have hc1 : ∀ d k, (hhMixPlan a b plan plan').c1 d k
+      = a * plan.c1 d k + b * plan'.c1 d k :=
+    fun d k => by
+      simp [hhMixPlan, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+  have hleaf : (∑ e, ∑ g, P.piLeaf d e g
+        * (a * plan.xLeaf d e g + b * plan'.xLeaf d e g))
+      = a * (∑ e, ∑ g, P.piLeaf d e g * plan.xLeaf d e g)
+        + b * (∑ e, ∑ g,
+            P.piLeaf d e g * plan'.xLeaf d e g) := by
+    rw [Finset.mul_sum, Finset.mul_sum,
+      ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun e _ => hsum _ _ _
+  unfold seqMidSpend
+  simp only [hxMid, hxLeaf, hc1]
+  rw [hsum, hleaf, hsum]
+  ring
+
+/-- Joint concavity of the state value on the solvent
+set, mixing attainers at the two states. -/
+theorem hhStateValue_concaveOn
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) :
+    ConcaveOn ℝ (hhSolventSet J P z i)
+      (hhStateValue J P z dm dl i) := by
+  refine ⟨hhSolventSet_convex J P z i,
+    fun s hs t ht a b ha hb hab => ?_⟩
+  obtain ⟨plan, hplan, hval⟩ :=
+    hhStateValue_attained J P z dm dl i hs
+  obtain ⟨plan', hplan', hval'⟩ :=
+    hhStateValue_attained J P z dm dl i ht
+  have hleg := hhLegFeasible_of_cont J P z i s plan hplan
+  have hleg' := hhLegFeasible_of_cont J P z i t plan'
+    hplan'
+  have hmixsolv : a • s + b • t
+      ∈ hhSolventSet J P z i :=
+    hhSolventSet_convex J P z i hs ht ha hb hab
+  have hmixfeas : hhContFeasible J P z i
+      (hhStatePlan (a • s + b • t))
+      (hhMixPlan a b plan plan') := by
+    refine ⟨fun d g => ?_, fun d e g => ?_,
+      fun d k => ?_, fun d k => ?_, fun d => ?_,
+      ?_, ?_, ?_, ?_⟩
+    · show 0 ≤ a * plan.xMid d g + b * plan'.xMid d g
+      exact add_nonneg
+        (mul_nonneg ha (hleg.1.1 d g))
+        (mul_nonneg hb (hleg'.1.1 d g))
+    · show 0 ≤ a * plan.xLeaf d e g
+        + b * plan'.xLeaf d e g
+      exact add_nonneg
+        (mul_nonneg ha (hleg.1.2.1 d e g))
+        (mul_nonneg hb (hleg'.1.2.1 d e g))
+    · show 0 ≤ a * plan.c1 d k + b * plan'.c1 d k
+      exact add_nonneg
+        (mul_nonneg ha (hleg.1.2.2.1 d k))
+        (mul_nonneg hb (hleg'.1.2.2.1 d k))
+    · show a * plan.c1 d k + b * plan'.c1 d k ≤ 1
+      have h1 := mul_le_mul_of_nonneg_left
+        (hleg.1.2.2.2.1 d k) ha
+      have h2 := mul_le_mul_of_nonneg_left
+        (hleg'.1.2.2.2.1 d k) hb
+      have h3 : a * (1 : ℝ) + b * 1 = 1 := by
+        rw [mul_one, mul_one]; exact hab
+      linarith
+    · unfold seqMidBudget seqMidResources
+      rw [seqMidSpend_mixPlan]
+      have hspend : seqMidSpend P plan d
+          ≤ hhStateResources J P z i s d :=
+        hleg.1.2.2.2.2 d
+      have hspend' : seqMidSpend P plan' d
+          ≤ hhStateResources J P z i t d :=
+        hleg'.1.2.2.2.2 d
+      have hres : seqNodeEndowmentValue J P z i d
+            + (∑ k, P.r1 d k
+                * (hhMixPlan a b plan plan').a1 d k)
+            + (hhMixPlan a b plan plan').b d
+          = hhStateResources J P z i (a • s + b • t) d := by
+        rw [hhStateResources_mix J P z i s t hab d]
+        unfold hhStateResources
+        have ha1 : ∀ k, (hhMixPlan a b plan plan').a1 d k
+            = a * s.2.2.1 d k + b * t.2.2.1 d k := by
+          intro k
+          show a * plan.a1 d k + b * plan'.a1 d k = _
+          rw [hleg.2.2.2.1, hleg'.2.2.2.1]
+        have hb' : (hhMixPlan a b plan plan').b d
+            = a * s.2.2.2 d + b * t.2.2.2 d := by
+          show a * plan.b d + b * plan'.b d = _
+          rw [hleg.2.2.2.2, hleg'.2.2.2.2]
+        have hsum : (∑ k, P.r1 d k
+              * (hhMixPlan a b plan plan').a1 d k)
+            = a * (∑ k, P.r1 d k * s.2.2.1 d k)
+              + b * (∑ k, P.r1 d k * t.2.2.1 d k) := by
+          rw [Finset.mul_sum, Finset.mul_sum,
+            ← Finset.sum_add_distrib]
+          refine Finset.sum_congr rfl fun k _ => ?_
+          rw [ha1 k]; ring
+        rw [hsum, hb']
+        have hE : seqNodeEndowmentValue J P z i d
+            = a * seqNodeEndowmentValue J P z i d
+              + b * seqNodeEndowmentValue J P z i d := by
+          rw [← hab]; ring
+        linarith
+      rw [hres, hhStateResources_mix J P z i s t hab d]
+      exact add_le_add
+        (mul_le_mul_of_nonneg_left hspend ha)
+        (mul_le_mul_of_nonneg_left hspend' hb)
+    · funext g
+      show a * plan.xRoot g + b * plan'.xRoot g
+        = (a • s + b • t).1 g
+      rw [hleg.2.1, hleg'.2.1]
+      simp [Prod.fst_add, Prod.smul_fst, Pi.add_apply,
+        Pi.smul_apply, smul_eq_mul]
+    · funext k
+      show a * plan.a0 k + b * plan'.a0 k
+        = (a • s + b • t).2.1 k
+      rw [hleg.2.2.1, hleg'.2.2.1]
+      simp [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+        Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+    · funext d k
+      show a * plan.a1 d k + b * plan'.a1 d k
+        = (a • s + b • t).2.2.1 d k
+      rw [hleg.2.2.2.1, hleg'.2.2.2.1]
+      simp [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+        Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+    · funext d
+      show a * plan.b d + b * plan'.b d
+        = (a • s + b • t).2.2.2 d
+      rw [hleg.2.2.2.2, hleg'.2.2.2.2]
+      simp [Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+        Prod.smul_snd, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+  have hle : a * hhUtility J dm dl i plan
+        + b * hhUtility J dm dl i plan'
+      ≤ hhStateValue J P z dm dl i (a • s + b • t) :=
+    le_trans (hhUtility_mixPlan_ge J dm dl i ha hb hab
+        plan plan')
+      (hhUtility_le_stateValue J P z dm dl i _ _
+        hmixfeas)
+  rw [hval, hval'] at hle
+  simpa [smul_eq_mul] using hle
+
+/-- Continuity on the interior of the solvent set, from
+concavity in finite dimensions. Boundary continuity
+relative to the solvent set is OPEN and not claimed. -/
+theorem hhStateValue_continuousOn_interior
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) :
+    ContinuousOn (hhStateValue J P z dm dl i)
+      (interior (hhSolventSet J P z i)) :=
+  (hhStateValue_concaveOn J P z dm dl i).continuousOn_interior
+
+/-- Local Lipschitz regularity on the interior of the
+solvent set, from concavity in finite dimensions. No
+global or boundary Lipschitz claim is made. -/
+theorem hhStateValue_locallyLipschitzOn_interior
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) :
+    LocallyLipschitzOn (interior (hhSolventSet J P z i))
+      (hhStateValue J P z dm dl i) :=
+  (hhStateValue_concaveOn J P z dm dl i).locallyLipschitzOn_interior
+
+/-- Updating one summand of a weighted sum. -/
+theorem hhSum_update_add {α : Type*} [Fintype α]
+    [DecidableEq α] (c u : α -> ℝ) (k : α) (δ : ℝ) :
+    (∑ x, c x * Function.update u k (u k + δ) x)
+      = (∑ x, c x * u x) + c k * δ := by
+  have h1 := Finset.add_sum_erase Finset.univ
+    (fun x => c x * Function.update u k (u k + δ) x)
+    (Finset.mem_univ k)
+  have h2 := Finset.add_sum_erase Finset.univ
+    (fun x => c x * u x) (Finset.mem_univ k)
+  have hdiff : (∑ x ∈ Finset.univ.erase k,
+        c x * Function.update u k (u k + δ) x)
+      = ∑ x ∈ Finset.univ.erase k, c x * u x := by
+    refine Finset.sum_congr rfl fun x hx => ?_
+    have hxk : x ≠ k := (Finset.mem_erase.mp hx).1
+    rw [Function.update_of_ne hxk]
+  have hterm : c k * Function.update u k (u k + δ) k
+      = c k * u k + c k * δ := by
+    rw [Function.update_self]; ring
+  linarith
+
+/-- Utility is monotone in the consumption plan, in the
+weak form derived from strict monotonicity. -/
+theorem hhUtility_mono_of_cons_le
+    (J : JointLeafEconomy I K D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) (plan plan' : SeqPlan D L G K)
+    (hle : ∀ n g,
+      planLeafWithDividends dm dl (seqBundle plan) n g
+        ≤ planLeafWithDividends dm dl
+            (seqBundle plan') n g) :
+    hhUtility J dm dl i plan
+      ≤ hhUtility J dm dl i plan' := by
+  unfold hhUtility
+  by_cases hex : ∃ n g,
+      planLeafWithDividends dm dl (seqBundle plan) n g
+        < planLeafWithDividends dm dl
+            (seqBundle plan') n g
+  · exact (J.E.U_mono i _ _ hle hex).le
+  · push_neg at hex
+    have heq : planLeafWithDividends dm dl (seqBundle plan)
+        = planLeafWithDividends dm dl
+            (seqBundle plan') := by
+      funext n g
+      exact le_antisymm (hle n g) (hex n g)
+    rw [heq]
+
+/-- State with the bond position at one node bumped. The
+extra bond holding is unpaid and its issuer is NOWHERE
+inside the value function. -/
+def hhBumpB {D G K : Type*} [DecidableEq D]
+    (s : hhState D G K) (d : D) (δ : ℝ) :
+    hhState D G K :=
+  (s.1, s.2.1, s.2.2.1,
+    Function.update s.2.2.2 d (s.2.2.2 d + δ))
+
+theorem hhStateResources_bumpB
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (s : hhState D G K) (d d' : D) (δ : ℝ) :
+    hhStateResources J P z i (hhBumpB s d δ) d'
+      = hhStateResources J P z i s d'
+        + (if d' = d then δ else 0) := by
+  unfold hhStateResources hhBumpB
+  by_cases hd : d' = d
+  · rw [hd, Function.update_self, if_pos rfl]; ring
+  · rw [Function.update_of_ne hd, if_neg hd, add_zero]
+
+theorem hhSolvent_bumpB
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) {s : hhState D G K}
+    (hs : s ∈ hhSolventSet J P z i) (d : D) {δ : ℝ}
+    (hδ : 0 ≤ δ) :
+    hhBumpB s d δ ∈ hhSolventSet J P z i := by
+  intro d'
+  rw [hhStateResources_bumpB]
+  by_cases hd : d' = d
+  · rw [if_pos hd]; linarith [hs d']
+  · rw [if_neg hd, add_zero]; exact hs d'
+
+/-- Strict increase in root goods at a solvent state:
+extra root goods raise consumption at the root with the
+same node legs. The extra goods are unpaid. -/
+theorem hhStateValue_strict_xRoot
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) {s : hhState D G K}
+    (hs : s ∈ hhSolventSet J P z i) (g : G) {δ : ℝ}
+    (hδ : 0 < δ) :
+    hhStateValue J P z dm dl i s
+      < hhStateValue J P z dm dl i
+          (Function.update s.1 g (s.1 g + δ), s.2.1,
+            s.2.2.1, s.2.2.2) := by
+  obtain ⟨plan, hplan, hval⟩ :=
+    hhStateValue_attained J P z dm dl i hs
+  have hleg := hhLegFeasible_of_cont J P z i s plan hplan
+  set plan' : SeqPlan D L G K :=
+    { plan with
+      xRoot := Function.update plan.xRoot g
+        (plan.xRoot g + δ) } with hplan'def
+  have hfeas : hhContFeasible J P z i
+      (hhStatePlan (Function.update s.1 g (s.1 g + δ),
+        s.2.1, s.2.2.1, s.2.2.2)) plan' := by
+    obtain ⟨h1, h2, h3, h4, h5, _h6, h7, h8, h9⟩ := hplan
+    refine ⟨h1, h2, h3, h4, h5, ?_, h7, h8, h9⟩
+    show Function.update plan.xRoot g (plan.xRoot g + δ)
+      = Function.update s.1 g (s.1 g + δ)
+    rw [hleg.2.1]
+  have hutil : hhUtility J dm dl i plan
+      < hhUtility J dm dl i plan' := by
+    unfold hhUtility
+    refine J.E.U_mono i _ _ ?_ ?_
+    · intro n g'
+      cases n with
+      | inl u =>
+          show plan.xRoot g'
+            ≤ Function.update plan.xRoot g
+                (plan.xRoot g + δ) g'
+          by_cases hg : g' = g
+          · rw [hg, Function.update_self]; linarith
+          · rw [Function.update_of_ne hg]
+      | inr n => exact le_refl _
+    · refine ⟨Sum.inl (Classical.arbitrary Unit), g, ?_⟩
+      show plan.xRoot g
+        < Function.update plan.xRoot g
+            (plan.xRoot g + δ) g
+      rw [Function.update_self]; linarith
+  rw [← hval]
+  exact lt_of_lt_of_le hutil
+    (hhUtility_le_stateValue J P z dm dl i _ _ hfeas)
+
+/-- Strict increase in the bond position at a solvent
+state: extra node resources buy extra intermediate
+goods. The extra bond holding is unpaid, its issuer is
+NOWHERE, and the root budget is not imposed at the
+bumped state. -/
+theorem hhStateValue_strict_b
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) {s : hhState D G K}
+    (hs : s ∈ hhSolventSet J P z i) (d : D) {δ : ℝ}
+    (hδ : 0 < δ) :
+    hhStateValue J P z dm dl i s
+      < hhStateValue J P z dm dl i (hhBumpB s d δ) := by
+  obtain ⟨g0⟩ := ‹Nonempty G›
+  obtain ⟨plan, hplan, hval⟩ :=
+    hhStateValue_attained J P z dm dl i hs
+  have hleg := hhLegFeasible_of_cont J P z i s plan hplan
+  set plan' : SeqPlan D L G K :=
+    { plan with
+      xMid := Function.update plan.xMid d
+        (Function.update (plan.xMid d) g0
+          (plan.xMid d g0 + δ / P.piMid d g0))
+      b := Function.update plan.b d (plan.b d + δ) }
+    with hplan'def
+  have hfeas : hhContFeasible J P z i
+      (hhStatePlan (hhBumpB s d δ)) plan' := by
+    obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, _h9⟩ := hplan
+    refine ⟨?_, h2, h3, h4, ?_, h6, h7, h8, ?_⟩
+    · intro d' g
+      by_cases hd : d' = d
+      · rw [hd]
+        show 0 ≤ Function.update (plan.xMid d) g0
+          (plan.xMid d g0 + δ / P.piMid d g0) g
+        by_cases hg : g = g0
+        · rw [hg, Function.update_self]
+          have hpos : 0 < δ / P.piMid d g0 :=
+            div_pos hδ (P.piMid_pos d g0)
+          linarith [h1 d g0]
+        · rw [Function.update_of_ne hg]
+          exact h1 d g
+      · show 0 ≤ Function.update plan.xMid d
+            (Function.update (plan.xMid d) g0
+              (plan.xMid d g0 + δ / P.piMid d g0)) d' g
+        rw [Function.update_of_ne hd]
+        exact h1 d' g
+    · intro d'
+      have hold := h5 d'
+      unfold seqMidBudget seqMidSpend seqMidResources
+        at hold ⊢
+      by_cases hd : d' = d
+      · rw [hd] at hold ⊢
+        have hsum : (∑ g, P.piMid d g * plan'.xMid d g)
+            = (∑ g, P.piMid d g * plan.xMid d g) + δ := by
+          have h := hhSum_update_add (P.piMid d)
+            (plan.xMid d) g0 (δ / P.piMid d g0)
+          rw [mul_div_cancel₀ δ
+            (ne_of_gt (P.piMid_pos d g0))] at h
+          exact h
+        simp only [hplan'def, Function.update_self] at hsum ⊢
+        linarith
+      · simp only [hplan'def, Function.update_of_ne hd]
+        exact hold
+    · show Function.update plan.b d (plan.b d + δ)
+        = Function.update s.2.2.2 d (s.2.2.2 d + δ)
+      rw [hleg.2.2.2.2]
+  have hutil : hhUtility J dm dl i plan
+      < hhUtility J dm dl i plan' := by
+    unfold hhUtility
+    refine J.E.U_mono i _ _ ?_ ?_
+    · intro n g
+      cases n with
+      | inl u => exact le_refl _
+      | inr n =>
+          cases n with
+          | inl d' =>
+              by_cases hd : d' = d
+              · rw [hd]
+                show plan.xMid d g
+                    + ∑ k, plan.a0 k * dm k d g
+                  ≤ plan'.xMid d g
+                    + ∑ k, plan'.a0 k * dm k d g
+                by_cases hg : g = g0
+                · rw [hg]
+                  simp only [hplan'def,
+                    Function.update_self]
+                  have hpos : 0 < δ / P.piMid d g0 :=
+                    div_pos hδ (P.piMid_pos d g0)
+                  linarith
+                · simp only [hplan'def,
+                    Function.update_self,
+                    Function.update_of_ne hg]
+              · show plan.xMid d' g
+                    + ∑ k, plan.a0 k * dm k d' g
+                  ≤ plan'.xMid d' g
+                    + ∑ k, plan'.a0 k * dm k d' g
+                simp only [hplan'def,
+                  Function.update_of_ne hd]
+          | inr de => exact le_refl _
+    · refine ⟨Sum.inr (Sum.inl d), g0, ?_⟩
+      show plan.xMid d g0
+          + ∑ k, plan.a0 k * dm k d g0
+        < plan'.xMid d g0
+          + ∑ k, plan'.a0 k * dm k d g0
+      simp only [hplan'def, Function.update_self]
+      have hpos : 0 < δ / P.piMid d g0 :=
+        div_pos hδ (P.piMid_pos d g0)
+      linarith
+  rw [← hval]
+  exact lt_of_lt_of_le hutil
+    (hhUtility_le_stateValue J P z dm dl i _ _ hfeas)
+
+/-- State with one contingent strip purchase bumped. -/
+def hhBumpA1 {D G K : Type*} [DecidableEq D]
+    [DecidableEq K] (s : hhState D G K) (d : D) (k : K)
+    (δ : ℝ) : hhState D G K :=
+  (s.1, s.2.1,
+    Function.update s.2.2.1 d
+      (Function.update (s.2.2.1 d) k (s.2.2.1 d k + δ)),
+    s.2.2.2)
+
+theorem hhStateResources_bumpA1
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (s : hhState D G K) (d d' : D) (k : K)
+    (δ : ℝ) :
+    hhStateResources J P z i (hhBumpA1 s d k δ) d'
+      = hhStateResources J P z i s d'
+        + (if d' = d then P.r1 d k * δ else 0) := by
+  unfold hhStateResources hhBumpA1
+  by_cases hd : d' = d
+  · rw [hd, Function.update_self, if_pos rfl,
+      hhSum_update_add]; ring
+  · rw [Function.update_of_ne hd, if_neg hd, add_zero]
+
+theorem hhSolvent_bumpA1
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) {s : hhState D G K}
+    (hs : s ∈ hhSolventSet J P z i) (d : D) (k : K)
+    {δ : ℝ} (hδ : 0 ≤ δ) :
+    hhBumpA1 s d k δ ∈ hhSolventSet J P z i := by
+  intro d'
+  rw [hhStateResources_bumpA1]
+  by_cases hd : d' = d
+  · rw [if_pos hd]
+    have hnn : 0 ≤ P.r1 d k * δ :=
+      mul_nonneg (P.r1_nonneg d k) hδ
+    linarith [hs d']
+  · rw [if_neg hd, add_zero]; exact hs d'
+
+/-- Nondecrease in a contingent strip purchase at a
+solvent state: resale proceeds at the node rise by the
+resale price times the bump, and the same node leg stays
+feasible with the same utility. -/
+theorem hhStateValue_mono_a1
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) {s : hhState D G K}
+    (hs : s ∈ hhSolventSet J P z i) (d : D) (k : K)
+    {δ : ℝ} (hδ : 0 ≤ δ) :
+    hhStateValue J P z dm dl i s
+      ≤ hhStateValue J P z dm dl i (hhBumpA1 s d k δ) := by
+  obtain ⟨plan, hplan, hval⟩ :=
+    hhStateValue_attained J P z dm dl i hs
+  have hleg := hhLegFeasible_of_cont J P z i s plan hplan
+  set plan' : SeqPlan D L G K :=
+    { plan with
+      a1 := Function.update plan.a1 d
+        (Function.update (plan.a1 d) k
+          (plan.a1 d k + δ)) } with hplan'def
+  have hfeas : hhContFeasible J P z i
+      (hhStatePlan (hhBumpA1 s d k δ)) plan' := by
+    obtain ⟨h1, h2, h3, h4, h5, h6, h7, _h8, h9⟩ := hplan
+    refine ⟨h1, h2, h3, h4, ?_, h6, h7, ?_, h9⟩
+    · intro d'
+      have hold := h5 d'
+      unfold seqMidBudget seqMidResources at hold ⊢
+      by_cases hd : d' = d
+      · rw [hd] at hold ⊢
+        have hsum : (∑ k', P.r1 d k' * plan'.a1 d k')
+            = (∑ k', P.r1 d k' * plan.a1 d k')
+              + P.r1 d k * δ := by
+          have h := hhSum_update_add (P.r1 d)
+            (plan.a1 d) k δ
+          exact h
+        simp only [hplan'def, Function.update_self]
+          at hsum ⊢
+        have hnn : 0 ≤ P.r1 d k * δ :=
+          mul_nonneg (P.r1_nonneg d k) hδ
+        linarith
+      · simp only [hplan'def, Function.update_of_ne hd]
+        exact hold
+    · show Function.update plan.a1 d
+          (Function.update (plan.a1 d) k
+            (plan.a1 d k + δ))
+        = Function.update s.2.2.1 d
+            (Function.update (s.2.2.1 d) k
+              (s.2.2.1 d k + δ))
+      rw [hleg.2.2.2.1]
+  have hutil : hhUtility J dm dl i plan'
+      = hhUtility J dm dl i plan := rfl
+  rw [← hval, ← hutil]
+  exact hhUtility_le_stateValue J P z dm dl i _ _ hfeas
+
+/-- Strict increase in a contingent strip purchase when
+its resale price is positive: the extra resale proceeds
+buy extra intermediate goods. -/
+theorem hhStateValue_strict_a1_of_r1_pos
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) {s : hhState D G K}
+    (hs : s ∈ hhSolventSet J P z i) (d : D) (k : K)
+    (hr1 : 0 < P.r1 d k) {δ : ℝ} (hδ : 0 < δ) :
+    hhStateValue J P z dm dl i s
+      < hhStateValue J P z dm dl i (hhBumpA1 s d k δ) := by
+  obtain ⟨g0⟩ := ‹Nonempty G›
+  obtain ⟨plan, hplan, hval⟩ :=
+    hhStateValue_attained J P z dm dl i hs
+  have hleg := hhLegFeasible_of_cont J P z i s plan hplan
+  set ε : ℝ := P.r1 d k * δ with hεdef
+  have hε : 0 < ε := mul_pos hr1 hδ
+  set plan' : SeqPlan D L G K :=
+    { plan with
+      xMid := Function.update plan.xMid d
+        (Function.update (plan.xMid d) g0
+          (plan.xMid d g0 + ε / P.piMid d g0))
+      a1 := Function.update plan.a1 d
+        (Function.update (plan.a1 d) k
+          (plan.a1 d k + δ)) } with hplan'def
+  have hfeas : hhContFeasible J P z i
+      (hhStatePlan (hhBumpA1 s d k δ)) plan' := by
+    obtain ⟨h1, h2, h3, h4, h5, h6, h7, _h8, h9⟩ := hplan
+    refine ⟨?_, h2, h3, h4, ?_, h6, h7, ?_, h9⟩
+    · intro d' g
+      by_cases hd : d' = d
+      · rw [hd]
+        show 0 ≤ Function.update (plan.xMid d) g0
+          (plan.xMid d g0 + ε / P.piMid d g0) g
+        by_cases hg : g = g0
+        · rw [hg, Function.update_self]
+          have hpos : 0 < ε / P.piMid d g0 :=
+            div_pos hε (P.piMid_pos d g0)
+          linarith [h1 d g0]
+        · rw [Function.update_of_ne hg]
+          exact h1 d g
+      · show 0 ≤ Function.update plan.xMid d
+            (Function.update (plan.xMid d) g0
+              (plan.xMid d g0 + ε / P.piMid d g0)) d' g
+        rw [Function.update_of_ne hd]
+        exact h1 d' g
+    · intro d'
+      have hold := h5 d'
+      unfold seqMidBudget seqMidSpend seqMidResources
+        at hold ⊢
+      by_cases hd : d' = d
+      · rw [hd] at hold ⊢
+        have hsum : (∑ g, P.piMid d g * plan'.xMid d g)
+            = (∑ g, P.piMid d g * plan.xMid d g) + ε := by
+          have h := hhSum_update_add (P.piMid d)
+            (plan.xMid d) g0 (ε / P.piMid d g0)
+          rw [mul_div_cancel₀ ε
+            (ne_of_gt (P.piMid_pos d g0))] at h
+          exact h
+        have hsuma1 : (∑ k', P.r1 d k' * plan'.a1 d k')
+            = (∑ k', P.r1 d k' * plan.a1 d k') + ε := by
+          have h := hhSum_update_add (P.r1 d)
+            (plan.a1 d) k δ
+          rw [hεdef] at h ⊢
+          exact h
+        simp only [hplan'def, Function.update_self]
+          at hsum hsuma1 ⊢
+        linarith
+      · simp only [hplan'def, Function.update_of_ne hd]
+        exact hold
+    · show Function.update plan.a1 d
+          (Function.update (plan.a1 d) k
+            (plan.a1 d k + δ))
+        = Function.update s.2.2.1 d
+            (Function.update (s.2.2.1 d) k
+              (s.2.2.1 d k + δ))
+      rw [hleg.2.2.2.1]
+  have hutil : hhUtility J dm dl i plan
+      < hhUtility J dm dl i plan' := by
+    unfold hhUtility
+    refine J.E.U_mono i _ _ ?_ ?_
+    · intro n g
+      cases n with
+      | inl u => exact le_refl _
+      | inr n =>
+          cases n with
+          | inl d' =>
+              by_cases hd : d' = d
+              · rw [hd]
+                show plan.xMid d g
+                    + ∑ k', plan.a0 k' * dm k' d g
+                  ≤ plan'.xMid d g
+                    + ∑ k', plan'.a0 k' * dm k' d g
+                by_cases hg : g = g0
+                · rw [hg]
+                  simp only [hplan'def,
+                    Function.update_self]
+                  have hpos : 0 < ε / P.piMid d g0 :=
+                    div_pos hε (P.piMid_pos d g0)
+                  linarith
+                · simp only [hplan'def,
+                    Function.update_self,
+                    Function.update_of_ne hg]
+              · show plan.xMid d' g
+                    + ∑ k', plan.a0 k' * dm k' d' g
+                  ≤ plan'.xMid d' g
+                    + ∑ k', plan'.a0 k' * dm k' d' g
+                simp only [hplan'def,
+                  Function.update_of_ne hd]
+          | inr de => exact le_refl _
+    · refine ⟨Sum.inr (Sum.inl d), g0, ?_⟩
+      show plan.xMid d g0
+          + ∑ k', plan.a0 k' * dm k' d g0
+        < plan'.xMid d g0
+          + ∑ k', plan'.a0 k' * dm k' d g0
+      simp only [hplan'def, Function.update_self]
+      have hpos : 0 < ε / P.piMid d g0 :=
+        div_pos hε (P.piMid_pos d g0)
+      linarith
+  rw [← hval]
+  exact lt_of_lt_of_le hutil
+    (hhUtility_le_stateValue J P z dm dl i _ _ hfeas)
+
+/-- Constancy in a contingent strip purchase when its
+resale price is zero: node resources and consumption are
+unchanged, so the value is unchanged for every bump, of
+either sign, at a solvent state. -/
+theorem hhStateValue_a1_const_of_r1_eq_zero
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) {s : hhState D G K}
+    (hs : s ∈ hhSolventSet J P z i) (d : D) (k : K)
+    (hr1 : P.r1 d k = 0) (δ : ℝ) :
+    hhStateValue J P z dm dl i (hhBumpA1 s d k δ)
+      = hhStateValue J P z dm dl i s := by
+  have hsolv' : hhBumpA1 s d k δ
+      ∈ hhSolventSet J P z i := by
+    intro d'
+    rw [hhStateResources_bumpA1, hr1]
+    by_cases hd : d' = d
+    · rw [if_pos hd]; simp [hs d']
+    · rw [if_neg hd, add_zero]; exact hs d'
+  have htransfer : ∀ (t : hhState D G K) (δ' : ℝ),
+      t ∈ hhSolventSet J P z i ->
+      hhStateValue J P z dm dl i t
+        ≤ hhStateValue J P z dm dl i (hhBumpA1 t d k δ') := by
+    intro t δ' ht
+    obtain ⟨plan, hplan, hval⟩ :=
+      hhStateValue_attained J P z dm dl i ht
+    have hleg := hhLegFeasible_of_cont J P z i t plan
+      hplan
+    set plan' : SeqPlan D L G K :=
+      { plan with
+        a1 := Function.update plan.a1 d
+          (Function.update (plan.a1 d) k
+            (plan.a1 d k + δ')) } with hplan'def
+    have hfeas : hhContFeasible J P z i
+        (hhStatePlan (hhBumpA1 t d k δ')) plan' := by
+      obtain ⟨h1, h2, h3, h4, h5, h6, h7, _h8, h9⟩ :=
+        hplan
+      refine ⟨h1, h2, h3, h4, ?_, h6, h7, ?_, h9⟩
+      · intro d'
+        have hold := h5 d'
+        unfold seqMidBudget seqMidResources at hold ⊢
+        by_cases hd : d' = d
+        · rw [hd] at hold ⊢
+          have hsum : (∑ k', P.r1 d k' * plan'.a1 d k')
+              = ∑ k', P.r1 d k' * plan.a1 d k' := by
+            have h := hhSum_update_add (P.r1 d)
+              (plan.a1 d) k δ'
+            rw [hr1, zero_mul, add_zero] at h
+            exact h
+          simp only [hplan'def, Function.update_self]
+            at hsum ⊢
+          linarith
+        · simp only [hplan'def, Function.update_of_ne hd]
+          exact hold
+      · show Function.update plan.a1 d
+            (Function.update (plan.a1 d) k
+              (plan.a1 d k + δ'))
+          = Function.update t.2.2.1 d
+              (Function.update (t.2.2.1 d) k
+                (t.2.2.1 d k + δ'))
+        rw [hleg.2.2.2.1]
+    have hutil : hhUtility J dm dl i plan'
+        = hhUtility J dm dl i plan := rfl
+    rw [← hval, ← hutil]
+    exact hhUtility_le_stateValue J P z dm dl i _ _ hfeas
+  apply le_antisymm
+  · have hback : hhBumpA1 (hhBumpA1 s d k δ) d k (-δ)
+        = s := by
+      obtain ⟨xR, a0, a1, b⟩ := s
+      simp only [hhBumpA1, Prod.mk.injEq, true_and]
+      funext d' k'
+      by_cases hd : d' = d
+      · rw [hd]
+        by_cases hk : k' = k
+        · rw [hk]
+          simp [Function.update_self]
+        · simp [Function.update_of_ne hk]
+      · simp [Function.update_of_ne hd]
+    have h := htransfer (hhBumpA1 s d k δ) (-δ) hsolv'
+    rw [hback] at h
+    exact h
+  · exact htransfer s δ hs
+
+/-- State with one root strip holding bumped. -/
+def hhBumpA0 {D G K : Type*} [DecidableEq K]
+    (s : hhState D G K) (k : K) (δ : ℝ) :
+    hhState D G K :=
+  (s.1, Function.update s.2.1 k (s.2.1 k + δ),
+    s.2.2.1, s.2.2.2)
+
+/-- Nondecrease in a root strip holding under
+componentwise nonnegative intermediate dividends: the
+same node leg stays feasible and intermediate consumption
+rises by the bump times the dividend. Without dividend
+nonnegativity this is false in general. -/
+theorem hhStateValue_mono_a0
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) {s : hhState D G K}
+    (hs : s ∈ hhSolventSet J P z i)
+    (hdm : ∀ k d g, 0 ≤ dm k d g) (k : K) {δ : ℝ}
+    (hδ : 0 ≤ δ) :
+    hhStateValue J P z dm dl i s
+      ≤ hhStateValue J P z dm dl i (hhBumpA0 s k δ) := by
+  obtain ⟨plan, hplan, hval⟩ :=
+    hhStateValue_attained J P z dm dl i hs
+  have hleg := hhLegFeasible_of_cont J P z i s plan hplan
+  set plan' : SeqPlan D L G K :=
+    { plan with
+      a0 := Function.update plan.a0 k (plan.a0 k + δ) }
+    with hplan'def
+  have hfeas : hhContFeasible J P z i
+      (hhStatePlan (hhBumpA0 s k δ)) plan' := by
+    obtain ⟨h1, h2, h3, h4, h5, h6, _h7, h8, h9⟩ := hplan
+    refine ⟨h1, h2, h3, h4, h5, h6, ?_, h8, h9⟩
+    show Function.update plan.a0 k (plan.a0 k + δ)
+      = Function.update s.2.1 k (s.2.1 k + δ)
+    rw [hleg.2.2.1]
+  have hsum : ∀ d g, (∑ k', plan'.a0 k' * dm k' d g)
+      = (∑ k', plan.a0 k' * dm k' d g)
+        + δ * dm k d g := by
+    intro d g
+    have h := hhSum_update_add (fun k' => dm k' d g)
+      plan.a0 k δ
+    have e1 : (∑ k', plan'.a0 k' * dm k' d g)
+        = ∑ k', dm k' d g
+            * Function.update plan.a0 k
+                (plan.a0 k + δ) k' :=
+      Finset.sum_congr rfl fun k' _ => by
+        simp only [hplan'def]; ring
+    rw [e1, h]
+    have e2 : (∑ k', dm k' d g * plan.a0 k')
+        = ∑ k', plan.a0 k' * dm k' d g :=
+      Finset.sum_congr rfl fun k' _ => by ring
+    rw [e2]; ring
+  have hutil : hhUtility J dm dl i plan
+      ≤ hhUtility J dm dl i plan' := by
+    refine hhUtility_mono_of_cons_le J dm dl i plan plan'
+      fun n g => ?_
+    cases n with
+    | inl u => exact le_refl _
+    | inr n =>
+        cases n with
+        | inl d =>
+            show plan.xMid d g
+                + ∑ k', plan.a0 k' * dm k' d g
+              ≤ plan'.xMid d g
+                + ∑ k', plan'.a0 k' * dm k' d g
+            rw [hsum d g]
+            have hnn : 0 ≤ δ * dm k d g :=
+              mul_nonneg hδ (hdm k d g)
+            simp only [hplan'def]
+            linarith
+        | inr de => exact le_refl _
+  rw [← hval]
+  exact le_trans hutil
+    (hhUtility_le_stateValue J P z dm dl i _ _ hfeas)
+
+/-- Strict increase in a root strip holding under
+componentwise nonnegative intermediate dividends with a
+positive dividend somewhere for that strip. -/
+theorem hhStateValue_strict_a0
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) {s : hhState D G K}
+    (hs : s ∈ hhSolventSet J P z i)
+    (hdm : ∀ k d g, 0 ≤ dm k d g) (k : K)
+    (hpos : ∃ d g, 0 < dm k d g) {δ : ℝ} (hδ : 0 < δ) :
+    hhStateValue J P z dm dl i s
+      < hhStateValue J P z dm dl i (hhBumpA0 s k δ) := by
+  obtain ⟨d0, g0, hd0⟩ := hpos
+  obtain ⟨plan, hplan, hval⟩ :=
+    hhStateValue_attained J P z dm dl i hs
+  have hleg := hhLegFeasible_of_cont J P z i s plan hplan
+  set plan' : SeqPlan D L G K :=
+    { plan with
+      a0 := Function.update plan.a0 k (plan.a0 k + δ) }
+    with hplan'def
+  have hfeas : hhContFeasible J P z i
+      (hhStatePlan (hhBumpA0 s k δ)) plan' := by
+    obtain ⟨h1, h2, h3, h4, h5, h6, _h7, h8, h9⟩ := hplan
+    refine ⟨h1, h2, h3, h4, h5, h6, ?_, h8, h9⟩
+    show Function.update plan.a0 k (plan.a0 k + δ)
+      = Function.update s.2.1 k (s.2.1 k + δ)
+    rw [hleg.2.2.1]
+  have hsum : ∀ d g, (∑ k', plan'.a0 k' * dm k' d g)
+      = (∑ k', plan.a0 k' * dm k' d g)
+        + δ * dm k d g := by
+    intro d g
+    have h := hhSum_update_add (fun k' => dm k' d g)
+      plan.a0 k δ
+    have e1 : (∑ k', plan'.a0 k' * dm k' d g)
+        = ∑ k', dm k' d g
+            * Function.update plan.a0 k
+                (plan.a0 k + δ) k' :=
+      Finset.sum_congr rfl fun k' _ => by
+        simp only [hplan'def]; ring
+    rw [e1, h]
+    have e2 : (∑ k', dm k' d g * plan.a0 k')
+        = ∑ k', plan.a0 k' * dm k' d g :=
+      Finset.sum_congr rfl fun k' _ => by ring
+    rw [e2]; ring
+  have hutil : hhUtility J dm dl i plan
+      < hhUtility J dm dl i plan' := by
+    unfold hhUtility
+    refine J.E.U_mono i _ _ ?_ ?_
+    · intro n g
+      cases n with
+      | inl u => exact le_refl _
+      | inr n =>
+          cases n with
+          | inl d =>
+              show plan.xMid d g
+                  + ∑ k', plan.a0 k' * dm k' d g
+                ≤ plan'.xMid d g
+                  + ∑ k', plan'.a0 k' * dm k' d g
+              rw [hsum d g]
+              have hnn : 0 ≤ δ * dm k d g :=
+                mul_nonneg hδ.le (hdm k d g)
+              simp only [hplan'def]
+              linarith
+          | inr de => exact le_refl _
+    · refine ⟨Sum.inr (Sum.inl d0), g0, ?_⟩
+      show plan.xMid d0 g0
+          + ∑ k', plan.a0 k' * dm k' d0 g0
+        < plan'.xMid d0 g0
+          + ∑ k', plan'.a0 k' * dm k' d0 g0
+      rw [hsum d0 g0]
+      have hpos' : 0 < δ * dm k d0 g0 :=
+        mul_pos hδ hd0
+      simp only [hplan'def]
+      linarith
+  rw [← hval]
+  exact lt_of_lt_of_le hutil
+    (hhUtility_le_stateValue J P z dm dl i _ _ hfeas)
+
+/-- Decreasing difference quotients in the bond position
+at a solvent state, from concavity on the solvent set.
+These are quotient bounds only, not an Euler equation,
+and no marginal value equals price claim is made. -/
+theorem hhStateValue_b_quotients_decreasing
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) {s : hhState D G K}
+    (hs : s ∈ hhSolventSet J P z i) (d : D)
+    {h H : ℝ} (hh : 0 < h) (hH : h ≤ H) :
+    (hhStateValue J P z dm dl i (hhBumpB s d H)
+        - hhStateValue J P z dm dl i s) / H
+      ≤ (hhStateValue J P z dm dl i (hhBumpB s d h)
+          - hhStateValue J P z dm dl i s) / h := by
+  have hHpos : 0 < H := lt_of_lt_of_le hh hH
+  set t : ℝ := h / H with htdef
+  have ht0 : 0 ≤ t := div_nonneg hh.le hHpos.le
+  have ht1 : t ≤ 1 := by
+    rw [htdef, div_le_one hHpos]; exact hH
+  have hmix : hhBumpB s d h
+      = (1 - t) • s + t • hhBumpB s d H := by
+    obtain ⟨xR, a0, a1, b⟩ := s
+    refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))
+    · funext g
+      simp only [hhBumpB, Prod.fst_add, Prod.smul_fst,
+        Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      ring
+    · funext k
+      simp only [hhBumpB, Prod.fst_add, Prod.snd_add,
+        Prod.smul_fst, Prod.smul_snd, Pi.add_apply,
+        Pi.smul_apply, smul_eq_mul]
+      ring
+    · funext d' k
+      simp only [hhBumpB, Prod.fst_add, Prod.snd_add,
+        Prod.smul_fst, Prod.smul_snd, Pi.add_apply,
+        Pi.smul_apply, smul_eq_mul]
+      ring
+    · funext d'
+      by_cases hd : d' = d
+      · rw [hd]
+        simp only [hhBumpB, Prod.fst_add, Prod.snd_add,
+          Prod.smul_fst, Prod.smul_snd, Pi.add_apply,
+          Pi.smul_apply, smul_eq_mul, Function.update_self]
+        have htH : t * H = h := by
+          rw [htdef]
+          exact div_mul_cancel₀ h (ne_of_gt hHpos)
+        linarith
+      · simp only [hhBumpB, Prod.fst_add, Prod.snd_add,
+          Prod.smul_fst, Prod.smul_snd, Pi.add_apply,
+          Pi.smul_apply, smul_eq_mul,
+          Function.update_of_ne hd]
+        ring
+  have hconc := (hhStateValue_concaveOn J P z dm dl i).2
+    hs (hhSolvent_bumpB J P z i hs d hHpos.le)
+    (by linarith : (0:ℝ) ≤ 1 - t) ht0 (by ring)
+  rw [← hmix] at hconc
+  simp only [smul_eq_mul] at hconc
+  rw [div_le_div_iff hHpos hh]
+  have hmul := mul_le_mul_of_nonneg_left
+    (show t * (hhStateValue J P z dm dl i (hhBumpB s d H)
+          - hhStateValue J P z dm dl i s)
+        ≤ hhStateValue J P z dm dl i (hhBumpB s d h)
+          - hhStateValue J P z dm dl i s by linarith)
+    hHpos.le
+  have htH : H * t = h := by
+    rw [htdef]
+    exact mul_div_cancel₀ h (ne_of_gt hHpos)
+  have heq : H * (t * (hhStateValue J P z dm dl i
+        (hhBumpB s d H) - hhStateValue J P z dm dl i s))
+      = (hhStateValue J P z dm dl i (hhBumpB s d H)
+          - hhStateValue J P z dm dl i s) * h := by
+    calc H * (t * (hhStateValue J P z dm dl i
+            (hhBumpB s d H)
+            - hhStateValue J P z dm dl i s))
+        = (H * t) * (hhStateValue J P z dm dl i
+            (hhBumpB s d H)
+            - hhStateValue J P z dm dl i s) := by ring
+      _ = (hhStateValue J P z dm dl i (hhBumpB s d H)
+            - hhStateValue J P z dm dl i s) * h := by
+          rw [htH]; ring
+  rw [heq] at hmul
+  linarith
+
+/-- The continuation value regularity bundle at fixed
+prices and dividend bundles: solvent set geometry,
+empty set convention off it, attainment, joint concavity
+in the state, interior continuity and local Lipschitz
+regularity, monotonicity in each state component with
+the stated conditions, and decreasing bond difference
+quotients. Boundary continuity relative to the solvent
+set, differentiability and an Euler equality are not in
+the bundle and remain OPEN or false as stated in the
+round header. -/
+def hhStateRegularity (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) : Prop :=
+  Convex ℝ (hhSolventSet J P z i)
+    ∧ (hhSolventSet J P z i).Nonempty
+    ∧ interior (hhSolventSet J P z i)
+        = {s | ∀ d, 0 < hhStateResources J P z i s d}
+    ∧ (∀ rootLeg : SeqPlan D L G K,
+        hhContValue J P z dm dl i rootLeg
+          = hhStateValue J P z dm dl i
+              (rootLeg.xRoot, rootLeg.a0, rootLeg.a1,
+                rootLeg.b))
+    ∧ (∀ s : hhState D G K,
+        (s ∈ hhSolventSet J P z i
+          ↔ ∃ plan, hhContFeasible J P z i
+              (hhStatePlan s) plan)
+        ∧ (s ∉ hhSolventSet J P z i ->
+            hhStateValue J P z dm dl i s = 0))
+    ∧ (∀ s ∈ hhSolventSet J P z i,
+        ∃ plan, hhContFeasible J P z i (hhStatePlan s) plan
+          ∧ hhUtility J dm dl i plan
+              = hhStateValue J P z dm dl i s)
+    ∧ ConcaveOn ℝ (hhSolventSet J P z i)
+        (hhStateValue J P z dm dl i)
+    ∧ ContinuousOn (hhStateValue J P z dm dl i)
+        (interior (hhSolventSet J P z i))
+    ∧ LocallyLipschitzOn (interior (hhSolventSet J P z i))
+        (hhStateValue J P z dm dl i)
+    ∧ (∀ s ∈ hhSolventSet J P z i, ∀ (g : G) (δ : ℝ),
+        0 < δ -> hhStateValue J P z dm dl i s
+          < hhStateValue J P z dm dl i
+              (Function.update s.1 g (s.1 g + δ), s.2.1,
+                s.2.2.1, s.2.2.2))
+    ∧ (∀ s ∈ hhSolventSet J P z i, ∀ (d : D) (δ : ℝ),
+        0 < δ -> hhStateValue J P z dm dl i s
+          < hhStateValue J P z dm dl i (hhBumpB s d δ))
+    ∧ (∀ s ∈ hhSolventSet J P z i, ∀ (d : D) (k : K)
+        (δ : ℝ), 0 ≤ δ ->
+        hhStateValue J P z dm dl i s
+          ≤ hhStateValue J P z dm dl i
+              (hhBumpA1 s d k δ))
+    ∧ (∀ s ∈ hhSolventSet J P z i, ∀ (d : D) (k : K),
+        0 < P.r1 d k -> ∀ δ : ℝ, 0 < δ ->
+        hhStateValue J P z dm dl i s
+          < hhStateValue J P z dm dl i
+              (hhBumpA1 s d k δ))
+    ∧ (∀ s ∈ hhSolventSet J P z i, ∀ (d : D) (k : K),
+        P.r1 d k = 0 -> ∀ δ : ℝ,
+        hhStateValue J P z dm dl i (hhBumpA1 s d k δ)
+          = hhStateValue J P z dm dl i s)
+    ∧ ((∀ k d g, 0 ≤ dm k d g) ->
+        ∀ s ∈ hhSolventSet J P z i, ∀ (k : K) (δ : ℝ),
+          0 ≤ δ -> hhStateValue J P z dm dl i s
+            ≤ hhStateValue J P z dm dl i
+                (hhBumpA0 s k δ))
+    ∧ ((∀ k d g, 0 ≤ dm k d g) ->
+        ∀ s ∈ hhSolventSet J P z i, ∀ k : K,
+          (∃ d g, 0 < dm k d g) -> ∀ δ : ℝ, 0 < δ ->
+          hhStateValue J P z dm dl i s
+            < hhStateValue J P z dm dl i
+                (hhBumpA0 s k δ))
+    ∧ ∀ s ∈ hhSolventSet J P z i, ∀ (d : D) (h H : ℝ),
+        0 < h -> h ≤ H ->
+        (hhStateValue J P z dm dl i (hhBumpB s d H)
+            - hhStateValue J P z dm dl i s) / H
+          ≤ (hhStateValue J P z dm dl i (hhBumpB s d h)
+              - hhStateValue J P z dm dl i s) / h
+
+/-- The regularity bundle holds at every given prices
+and dividend bundles, for every household. Prices are
+given here, not formed. -/
+theorem hhStateRegularity_all
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (dm : K -> D -> G -> ℝ) (dl : K -> D -> L -> G -> ℝ)
+    (i : I) :
+    hhStateRegularity J P z dm dl i := by
+  refine ⟨hhSolventSet_convex J P z i,
+    hhSolventSet_nonempty J P z i,
+    hhSolventSet_interior J P z i,
+    fun rootLeg => hhContValue_eq_stateValue J P z dm dl i
+      rootLeg,
+    fun s => ⟨hhSolvent_iff_nonempty J P z i s,
+      fun hs => hhStateValue_eq_zero_of_not_solvent J P z
+        dm dl i hs⟩,
+    fun s hs => hhStateValue_attained J P z dm dl i hs,
+    hhStateValue_concaveOn J P z dm dl i,
+    hhStateValue_continuousOn_interior J P z dm dl i,
+    hhStateValue_locallyLipschitzOn_interior J P z dm dl i,
+    fun s hs g δ hδ =>
+      hhStateValue_strict_xRoot J P z dm dl i hs g hδ,
+    fun s hs d δ hδ =>
+      hhStateValue_strict_b J P z dm dl i hs d hδ,
+    fun s hs d k δ hδ =>
+      hhStateValue_mono_a1 J P z dm dl i hs d k hδ,
+    fun s hs d k hr1 δ hδ =>
+      hhStateValue_strict_a1_of_r1_pos J P z dm dl i hs d k
+        hr1 hδ,
+    fun s hs d k hr1 δ =>
+      hhStateValue_a1_const_of_r1_eq_zero J P z dm dl i hs
+        d k hr1 δ,
+    fun hdm s hs k δ hδ =>
+      hhStateValue_mono_a0 J P z dm dl i hs hdm k hδ,
+    fun hdm s hs k hpos δ hδ =>
+      hhStateValue_strict_a0 J P z dm dl i hs hdm k hpos
+        hδ,
+    fun s hs d h H hh hH =>
+      hhStateValue_b_quotients_decreasing J P z dm dl i hs
+        d hh hH⟩
+
+/-- R22 headline, composing the R21 household value
+recursion by name under `jointLeafBoxLarge` and retaining
+every conjunction verbatim, plus the continuation value
+regularity bundle at sector output dividends for every
+household, solvency of the equilibrium state, and
+identification of the state value there with the R21
+continuation value. Interiority, differentiability, an
+Euler equality and marginal value equals price at the
+equilibrium plans are not asserted. -/
+theorem jointLeaf_continuation_value_regularity_exists
+    {I : Type uI} {D L : Type uDL} {G : Type uG}
+    {K : Type uK}
+    [Fintype I] [Fintype K] [Fintype D] [Fintype L]
+    [Fintype G] [Nonempty I] [Nonempty D] [Nonempty L]
+    [Nonempty G] [DecidableEq D] [DecidableEq G]
+    [DecidableEq K] [DecidableEq L]
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J) :
+    ∃ (P : SeqPrices D L G K)
+      (z : K -> TreeTuple D L G)
+      (plans : I -> SeqPlan D L G K),
+      seqEquilibrium J P z plans
+      ∧ sectorCashBudgets J P z plans
+      ∧ (∀ k d, sectorNodeOptimal J.S P k d ((z k).1 d)
+            (sectorContOf (z k) d))
+      ∧ (∀ k, (∀ g, (z k).2.2.1 g
+              = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+                  (fun _ => (z k).1) k g)
+            ∧ ∀ d g, (z k).2.2.2.1 d g
+                = reqMid J.S.Δ (fun _ => (z k).1)
+                    (fun _ => (z k).2.1) k d g)
+      ∧ ((∀ k, P.q0 k
+              = seqDivValueRoot P (sectorOutMid z) k)
+            ∧ (∀ d k, P.r1 d k
+                = seqDivValueMid P (sectorOutLeaf z) d k)
+            ∧ (∑ d, P.rho d) ≤ 1
+            -> ∃ firmPlans : I -> SeqPlan D L G K,
+                firmEquilibrium J P z
+                    (firmFullPayoutPolicy P z) firmPlans
+                  ∧ ∀ i, firmConsumption (firmPlans i)
+                      = planLeafWithDividends
+                          (sectorOutMid z) (sectorOutLeaf z)
+                          (seqBundle (plans i)))
+      ∧ (∀ k, seqSectorProfit P (z k)
+            = sectorRootValue J.S P k (z k).1 (z k).2.2.1
+          ∧ (∀ d, sectorNodeValue P d
+                (sectorContOf (z k) d)
+              = sectorValueMid J.S P k d ((z k).1 d))
+          ∧ (∀ (s : D -> G -> ℝ) (invRoot : G -> ℝ),
+              sectorRootFeasible J.S k s invRoot ->
+              sectorRootValue J.S P k s invRoot
+                ≤ sectorRootValue J.S P k (z k).1
+                    (z k).2.2.1)
+          ∧ seqSectorProfit P (z k)
+              = sectorValueRoot J.S P k
+          ∧ firmEquityValueAt P k
+              (firmFullPayoutPolicy P z)
+              = sectorValueRoot J.S P k)
+      ∧ (∀ k, sectorValueRegularity J.S P k)
+      ∧ (∀ k, sectorScheduleDepth2Join J.S P k
+          ∧ seqSectorProfit P (z k)
+              = sectorScheduleValue J.S k 2
+                  (sectorScheduleRootPrices P)
+                  (J.S.stockRoot k)
+          ∧ ∀ d, sectorNodeValue P d
+                (sectorContOf (z k) d)
+              = sectorScheduleValue J.S k 1
+                  (sectorScheduleMidPrices P d) ((z k).1 d))
+      ∧ ∀ i, hhCappedFeasible J P z i (plans i)
+          ∧ hhUtility J (sectorOutMid z) (sectorOutLeaf z)
+              i (plans i)
+            = hhRootValue J P z (sectorOutMid z)
+                (sectorOutLeaf z) i
+          ∧ hhUtility J (sectorOutMid z) (sectorOutLeaf z)
+              i (plans i)
+            = hhContValue J P z (sectorOutMid z)
+                (sectorOutLeaf z) i (plans i)
+          ∧ (∀ d, hhUtility J (sectorOutMid z)
+                (sectorOutLeaf z) i (plans i)
+              = hhNodeValue J P z (sectorOutMid z)
+                  (sectorOutLeaf z) i (plans i) d)
+          ∧ (∀ rootLeg : SeqPlan D L G K,
+              hhRootLegFeasible J P z i rootLeg ->
+              hhContValue J P z (sectorOutMid z)
+                  (sectorOutLeaf z) i rootLeg
+                ≤ hhContValue J P z (sectorOutMid z)
+                    (sectorOutLeaf z) i (plans i))
+          ∧ ∀ (d : D) (δ : ℝ), 0 < δ ->
+              hhContValue J P z (sectorOutMid z)
+                  (sectorOutLeaf z) i (plans i)
+                < hhContValue J P z (sectorOutMid z)
+                    (sectorOutLeaf z) i
+                    { plans i with
+                      b := Function.update (plans i).b d
+                        ((plans i).b d + δ) }
+      ∧ ∀ i, hhStateRegularity J P z (sectorOutMid z)
+            (sectorOutLeaf z) i
+          ∧ ((plans i).xRoot, (plans i).a0, (plans i).a1,
+              (plans i).b)
+            ∈ hhSolventSet J P z i
+          ∧ hhStateValue J P z (sectorOutMid z)
+              (sectorOutLeaf z) i
+              ((plans i).xRoot, (plans i).a0,
+                (plans i).a1, (plans i).b)
+            = hhContValue J P z (sectorOutMid z)
+                (sectorOutLeaf z) i (plans i) := by
+  obtain ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
+    hrec, hreg, hjoin, hhh⟩ :=
+    jointLeaf_household_value_recursion_exists J hM
+  refine ⟨P, z, plans, heq, hcash, hnode, hreq, hcond,
+    hrec, hreg, hjoin, hhh, fun i => ?_⟩
+  refine ⟨hhStateRegularity_all J P z (sectorOutMid z)
+      (sectorOutLeaf z) i, fun d => ?_,
+    (hhContValue_eq_stateValue J P z (sectorOutMid z)
+      (sectorOutLeaf z) i (plans i)).symm⟩
+  have hsolv := seqFeasible_solvent J P z i (plans i)
+    ((heq.2.1 i).1) d
+  unfold hhStateResources
+  linarith
+
+/-- Numeric witness sector tuple: zero stocks and zero
+investment, unit intermediate and leaf outputs. -/
+def hhWitnessZ : Unit -> TreeTuple Bool Bool Unit :=
+  fun _ => ((fun _ _ => 0), (fun _ _ _ => 0),
+    (fun _ => 0), (fun _ _ => 0), (fun _ _ => 1),
+    (fun _ _ _ => 1))
+
+/-- Numeric witness state: unit root goods, zero root
+strip and contingent purchases, bond position `b` at
+both nodes. -/
+def hhWitnessState (b : ℝ) : hhState Bool Unit Unit :=
+  ((fun _ => 1), (fun _ => 0), (fun _ _ => 0),
+    (fun _ => b))
+
+/-- Node endowment value in the numeric witness is `3`
+at each node: intermediate endowment `1` at unit price
+plus leaf endowment `1` below each of the two leaf
+nodes at unit forward prices, with zero intermediate
+investment. -/
+theorem hhWitness_nodeEndowmentValue (d : Bool) :
+    seqNodeEndowmentValue jointLeafWitnessEconomy
+        sectorValueWitnessPrices hhWitnessZ 0 d = 3 := by
+  simp [seqNodeEndowmentValue, jointLeafWitnessEconomy,
+    leafWitnessEconomy, witnessEconomy,
+    sectorValueWitnessPrices, hhWitnessZ, Fin.sum_univ_two]
+
+theorem hhWitness_resources (b : ℝ) (d : Bool) :
+    hhStateResources jointLeafWitnessEconomy
+        sectorValueWitnessPrices hhWitnessZ 0
+        (hhWitnessState b) d = 3 + b := by
+  unfold hhStateResources hhWitnessState
+  rw [hhWitness_nodeEndowmentValue]
+  simp [sectorValueWitnessPrices]
+
+/-- Exact numeric state value in the witness at solvent
+bond positions: household `0` utility is `4` from unit
+root goods, `2` per unit of intermediate goods at each
+node against `1 / 4` per unit of leaf goods, so the
+whole node budget `3 + b` goes to intermediate goods at
+each node, and the free final holding at the cap `1`
+with zero resale price and unit leaf dividends adds
+`1`. The value is `17 + 4 * b`, in particular `17` at
+`b = 0` and `5` at the solvency boundary `b = -3`. -/
+theorem hhStateValue_witness (b : ℝ) (hb : -3 ≤ b) :
+    hhStateValue jointLeafWitnessEconomy
+        sectorValueWitnessPrices hhWitnessZ
+        (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+        (hhWitnessState b) = 17 + 4 * b := by
+  have hsolv : hhWitnessState b
+      ∈ hhSolventSet jointLeafWitnessEconomy
+          sectorValueWitnessPrices hhWitnessZ 0 := by
+    intro d
+    rw [hhWitness_resources]
+    linarith
+  obtain ⟨plan0, hplan0⟩ :=
+    (hhSolvent_iff_nonempty jointLeafWitnessEconomy
+      sectorValueWitnessPrices hhWitnessZ 0
+      (hhWitnessState b)).mp hsolv
+  apply le_antisymm
+  · refine csSup_le ⟨hhUtility jointLeafWitnessEconomy
+        (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0 plan0,
+      plan0, hplan0, rfl⟩ ?_
+    rintro _ ⟨plan, hcont, rfl⟩
+    have hleg := hhLegFeasible_of_cont
+      jointLeafWitnessEconomy sectorValueWitnessPrices
+      hhWitnessZ 0 (hhWitnessState b) plan hcont
+    have hbudget : ∀ d : Bool, plan.xMid d ()
+        + (plan.xLeaf d false () + plan.xLeaf d true ())
+        ≤ 3 + b := by
+      intro d
+      have h := hleg.1.2.2.2.2 d
+      rw [hhWitness_resources] at h
+      unfold seqMidSpend hhPlanOfStateLeg at h
+      simp only [sectorValueWitnessPrices,
+        Fin.sum_univ_two, Finset.univ_unique,
+        Finset.sum_singleton] at h
+      linarith [hleg.1.2.2.1 d ()]
+    have hutil : hhUtility jointLeafWitnessEconomy
+          (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0 plan
+        = 4 + 2 * (plan.xMid false () + plan.xMid true ())
+          + (1 / 4) * ((plan.xLeaf false false ()
+                + plan.c1 false ())
+              + (plan.xLeaf false true () + plan.c1 false ())
+              + (plan.xLeaf true false () + plan.c1 true ())
+              + (plan.xLeaf true true ()
+                + plan.c1 true ())) := by
+      have hxRoot : plan.xRoot = fun _ => 1 := hleg.2.1
+      have ha0 : plan.a0 = fun _ => 0 := hleg.2.2.1
+      simp [hhUtility, jointLeafWitnessEconomy,
+        leafWitnessEconomy, witnessEconomy,
+        planLeafWithDividends, seqBundle, hxRoot, ha0]
+      ring
+    rw [hutil]
+    have hbF := hbudget false
+    have hbT := hbudget true
+    have hleafnn : 0 ≤ plan.xLeaf false false ()
+        + plan.xLeaf false true ()
+        + (plan.xLeaf true false ()
+          + plan.xLeaf true true ()) := by
+      have h1 := hleg.1.2.1 false false ()
+      have h2 := hleg.1.2.1 false true ()
+      have h3 := hleg.1.2.1 true false ()
+      have h4 := hleg.1.2.1 true true ()
+      linarith
+    have hc1F := hleg.1.2.2.2.1 false ()
+    have hc1T := hleg.1.2.2.2.1 true ()
+    linarith
+  · have hplan : hhContFeasible jointLeafWitnessEconomy
+        sectorValueWitnessPrices hhWitnessZ 0
+        (hhStatePlan (hhWitnessState b))
+        { xRoot := fun _ => 1
+          xMid := fun _ _ => 3 + b
+          xLeaf := fun _ _ _ => 0
+          a0 := fun _ => 0
+          a1 := fun _ _ => 0
+          c1 := fun _ _ => 1
+          b := fun _ => b } := by
+      refine ⟨fun d g => by linarith,
+        fun d e g => le_refl 0, fun d k => zero_le_one,
+        fun d k => le_refl 1, fun d => ?_, rfl, rfl, rfl,
+        rfl⟩
+      unfold seqMidBudget seqMidSpend seqMidResources
+      simp [sectorValueWitnessPrices, hhWitnessZ,
+        seqNodeEndowmentValue, jointLeafWitnessEconomy,
+        leafWitnessEconomy, witnessEconomy,
+        Fin.sum_univ_two]
+      linarith
+    have hutil : hhUtility jointLeafWitnessEconomy
+          (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+          { xRoot := fun _ => 1
+            xMid := fun _ _ => 3 + b
+            xLeaf := fun _ _ _ => 0
+            a0 := fun _ => 0
+            a1 := fun _ _ => 0
+            c1 := fun _ _ => 1
+            b := fun _ => b }
+        = 17 + 4 * b := by
+      simp [hhUtility, jointLeafWitnessEconomy,
+        leafWitnessEconomy, witnessEconomy,
+        planLeafWithDividends, seqBundle]
+      ring
+    rw [← hutil]
+    exact hhUtility_le_stateValue jointLeafWitnessEconomy
+      sectorValueWitnessPrices hhWitnessZ
+      (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+      (hhWitnessState b) _ hplan
+
+/-- Insolvent numeric witness states have value `0` by
+the empty supremum convention. -/
+theorem hhStateValue_witness_insolvent (b : ℝ)
+    (hb : b < -3) :
+    hhStateValue jointLeafWitnessEconomy
+        sectorValueWitnessPrices hhWitnessZ
+        (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+        (hhWitnessState b) = 0 := by
+  refine hhStateValue_eq_zero_of_not_solvent
+    jointLeafWitnessEconomy sectorValueWitnessPrices
+    hhWitnessZ (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0 ?_
+  intro hs
+  have h := hs false
+  rw [hhWitness_resources] at h
+  linarith
+
+/-- R22 witness, applying the headline by name to
+`jointLeafWitnessEconomy` and retaining its conjunctions,
+with box bound `10`, initial holdings one half, the
+regularity bundle at sector output dividends, solvency
+of each equilibrium state, and the exact numeric state
+values `17` at bond position `0`, `5` at the solvency
+boundary `-3`, and `0` by convention below it, at unit
+spot prices, zero resale price and unit dividends. -/
+theorem jointLeaf_continuation_value_regularity_witness :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium jointLeafWitnessEconomy P z plans
+      ∧ (∀ i, hhCappedFeasible jointLeafWitnessEconomy P z
+            i (plans i)
+          ∧ hhUtility jointLeafWitnessEconomy
+              (sectorOutMid z) (sectorOutLeaf z) i (plans i)
+            = hhContValue jointLeafWitnessEconomy P z
+                (sectorOutMid z) (sectorOutLeaf z) i (plans i)
+          ∧ hhStateRegularity jointLeafWitnessEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i
+          ∧ ((plans i).xRoot, (plans i).a0, (plans i).a1,
+              (plans i).b)
+            ∈ hhSolventSet jointLeafWitnessEconomy P z i)
+      ∧ jointLeafWitnessEconomy.M = 10
+      ∧ (∀ i k, leafWitnessEconomy.theta i k = 1 / 2)
+      ∧ hhStateValue jointLeafWitnessEconomy
+            sectorValueWitnessPrices hhWitnessZ
+            (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+            (hhWitnessState 0) = 17
+      ∧ hhStateValue jointLeafWitnessEconomy
+            sectorValueWitnessPrices hhWitnessZ
+            (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+            (hhWitnessState (-3)) = 5
+      ∧ ∀ b : ℝ, b < -3 ->
+          hhStateValue jointLeafWitnessEconomy
+            sectorValueWitnessPrices hhWitnessZ
+            (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+            (hhWitnessState b) = 0 := by
+  obtain ⟨P, z, plans, heq, _hcash, _hnode, _hreq, _hcond,
+    _hrec, _hreg, _hjoin, hhh, hreg2⟩ :=
+    jointLeaf_continuation_value_regularity_exists
+      jointLeafWitnessEconomy jointLeafWitness_boxLarge
+  refine ⟨P, z, plans, heq,
+    fun i => ⟨(hhh i).1, (hhh i).2.2.1, (hreg2 i).1,
+      (hreg2 i).2.1⟩, rfl, fun i k => rfl, ?_, ?_,
+    fun b hb => hhStateValue_witness_insolvent b hb⟩
+  · have h := hhStateValue_witness 0 (by norm_num)
+    norm_num at h
+    exact h
+  · have h := hhStateValue_witness (-3) (by norm_num)
+    norm_num at h
+    exact h
+
+/-- NEGATIVE, dropping exactly solvency in the same
+numeric model: the state value at bond position `-6` is
+`0` by the empty supremum convention, at the solvency
+boundary `-3` it is `5`, and at the midpoint `-9 / 2`,
+which is insolvent, it is `0`, so the global concavity
+inequality across the boundary fails and the value jumps
+at the boundary from below. Solvency is load bearing for
+every regularity claim in this round. -/
+theorem household_value_solvency_NEGATIVE :
+    hhStateValue jointLeafWitnessEconomy
+        sectorValueWitnessPrices hhWitnessZ
+        (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+        (hhWitnessState (-6)) = 0
+      ∧ hhStateValue jointLeafWitnessEconomy
+          sectorValueWitnessPrices hhWitnessZ
+          (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+          (hhWitnessState (-3)) = 5
+      ∧ hhStateValue jointLeafWitnessEconomy
+          sectorValueWitnessPrices hhWitnessZ
+          (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+          (hhWitnessState (-9 / 2)) = 0
+      ∧ hhWitnessState (-9 / 2)
+          = (1 / 2 : ℝ) • hhWitnessState (-6)
+            + (1 / 2 : ℝ) • hhWitnessState (-3)
+      ∧ ¬ (1 / 2 : ℝ)
+            * hhStateValue jointLeafWitnessEconomy
+                sectorValueWitnessPrices hhWitnessZ
+                (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+                (hhWitnessState (-6))
+          + (1 / 2 : ℝ)
+            * hhStateValue jointLeafWitnessEconomy
+                sectorValueWitnessPrices hhWitnessZ
+                (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+                (hhWitnessState (-3))
+          ≤ hhStateValue jointLeafWitnessEconomy
+              sectorValueWitnessPrices hhWitnessZ
+              (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+              (hhWitnessState (-9 / 2)) := by
+  have h1 : hhStateValue jointLeafWitnessEconomy
+        sectorValueWitnessPrices hhWitnessZ
+        (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+        (hhWitnessState (-6)) = 0 :=
+    hhStateValue_witness_insolvent (-6) (by norm_num)
+  have h2 : hhStateValue jointLeafWitnessEconomy
+        sectorValueWitnessPrices hhWitnessZ
+        (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+        (hhWitnessState (-3)) = 5 := by
+    have h := hhStateValue_witness (-3) (by norm_num)
+    norm_num at h
+    exact h
+  have h3 : hhStateValue jointLeafWitnessEconomy
+        sectorValueWitnessPrices hhWitnessZ
+        (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+        (hhWitnessState (-9 / 2)) = 0 :=
+    hhStateValue_witness_insolvent (-9 / 2) (by norm_num)
+  refine ⟨h1, h2, h3, ?_, ?_⟩
+  · refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))
+    · funext g
+      simp [hhWitnessState, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+      norm_num
+    · funext k
+      simp [hhWitnessState, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+    · funext d k
+      simp [hhWitnessState, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+    · funext d
+      simp [hhWitnessState, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+      norm_num
+  · rw [h1, h2, h3]
+    norm_num
+
+/-- NEGATIVE, dropping exactly the supply cap on the
+final contingent holding at zero resale price with unit
+leaf dividends: node spending stays at zero while
+utility is unbounded above in the final holding, so no
+attainer exists without the cap. The cap is load bearing
+for attainment. -/
+theorem household_value_c1_cap_NEGATIVE :
+    ∀ B : ℝ, ∃ plan : SeqPlan Bool Bool Unit Unit,
+      (∀ d g, 0 ≤ plan.xMid d g)
+      ∧ (∀ d e g, 0 ≤ plan.xLeaf d e g)
+      ∧ (∀ d k, 0 ≤ plan.c1 d k)
+      ∧ (∀ d, seqMidSpend sectorValueWitnessPrices plan d
+          = 0)
+      ∧ B < hhUtility jointLeafWitnessEconomy
+          (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0 plan := by
+  intro B
+  refine ⟨{ xRoot := fun _ => 0
+            xMid := fun _ _ => 0
+            xLeaf := fun _ _ _ => 0
+            a0 := fun _ => 0
+            a1 := fun _ _ => 0
+            c1 := fun _ _ => max B 0 + 1
+            b := fun _ => 0 },
+    fun _ _ => le_refl 0, fun _ _ _ => le_refl 0,
+    fun _ _ => by positivity, fun d => ?_, ?_⟩
+  · simp [seqMidSpend, sectorValueWitnessPrices]
+  · have hutil : hhUtility jointLeafWitnessEconomy
+        (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+        { xRoot := fun _ => 0
+          xMid := fun _ _ => 0
+          xLeaf := fun _ _ _ => 0
+          a0 := fun _ => 0
+          a1 := fun _ _ => 0
+          c1 := fun _ _ => max B 0 + 1
+          b := fun _ => 0 }
+        = max B 0 + 1 := by
+      simp [hhUtility, jointLeafWitnessEconomy,
+        leafWitnessEconomy, witnessEconomy,
+        planLeafWithDividends, seqBundle]
+      ring
+    rw [hutil]
+    have h1 : B ≤ max B 0 := le_max_left B 0
+    linarith
+
+/-- NEGATIVE for strict concavity in the same numeric
+model with linear utility: the state value is affine in
+the bond position on the solvent set, with equality at
+the midpoint, so strict concavity is false. -/
+theorem household_value_strict_concavity_NEGATIVE :
+    hhStateValue jointLeafWitnessEconomy
+        sectorValueWitnessPrices hhWitnessZ
+        (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+        (hhWitnessState (1 / 2))
+      = (1 / 2 : ℝ)
+          * hhStateValue jointLeafWitnessEconomy
+              sectorValueWitnessPrices hhWitnessZ
+              (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+              (hhWitnessState 0)
+        + (1 / 2 : ℝ)
+          * hhStateValue jointLeafWitnessEconomy
+              sectorValueWitnessPrices hhWitnessZ
+              (fun _ _ _ => 1) (fun _ _ _ _ => 1) 0
+              (hhWitnessState 1) := by
+  rw [hhStateValue_witness (1 / 2) (by norm_num),
+    hhStateValue_witness 0 (by norm_num),
+    hhStateValue_witness 1 (by norm_num)]
+  norm_num
+
+/-! R22 closing limits. Proved in this round: the state
+parametrisation and dependence only on state fields; the
+solvent set convex and nonempty with interior exactly
+strict solvency; continuation feasibility nonempty
+exactly on the solvent set and value `0` by convention
+off it; attainment and finiteness on the solvent set;
+joint concavity in the state at fixed prices and
+dividends; continuity and local Lipschitz regularity on
+the interior; strict increase in root goods and in each
+bond position; nondecrease in contingent purchases,
+strict exactly under positive resale price and constant
+at zero resale price; root strip monotonicity only under
+nonnegative intermediate dividends, strict with a
+positive dividend somewhere; decreasing bond difference
+quotients as quotient bounds only; the headline composing
+R21 by name and retaining every conjunction plus the
+regularity bundle at sector output dividends and
+equilibrium state solvency; the witness with exact
+numeric values; and the solvency, final holding cap and
+strict concavity NEGATIVEs. PARTIAL and OPEN: boundary
+continuity relative to the solvent set is OPEN, not
+proved here; global regularity is false by the solvency
+NEGATIVE; interior states need not satisfy the root
+budget; concavity in dividends, prices or the sector
+tuple, strict concavity, homogeneity, differentiability
+and an Euler equality are false or not claimed; prices
+are given or existential, not formed; interiority at
+equilibrium plans is not asserted; attainment has no
+clearing or counterparty and every monotonicity bump is
+unpaid with counterparty NOWHERE inside the value
+function. Values credit no one, dividends are paid in
+kind once, investment is charged once, and sector profit
+receiver, output buyer and investment supplier as cash
+counterparties remain NOWHERE. -/
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -33089,3 +35436,63 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_household_value_recursion_exists
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_household_value_recursion_witness
 #print axioms GeneralOwnershipTreeTrade.household_value_cap_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.hhState
+#print axioms GeneralOwnershipTreeTrade.hhLeg
+#print axioms GeneralOwnershipTreeTrade.hhStatePlan
+#print axioms GeneralOwnershipTreeTrade.hhPlanOfStateLeg
+#print axioms GeneralOwnershipTreeTrade.hhStateResources
+#print axioms GeneralOwnershipTreeTrade.hhSolventSet
+#print axioms GeneralOwnershipTreeTrade.hhStateValue
+#print axioms GeneralOwnershipTreeTrade.hhLegFeasible
+#print axioms GeneralOwnershipTreeTrade.hhContValue_eq_stateValue
+#print axioms GeneralOwnershipTreeTrade.seqMidSpend_nonneg_of_nonneg
+#print axioms GeneralOwnershipTreeTrade.hhContFeasible_of_leg
+#print axioms GeneralOwnershipTreeTrade.hhLegFeasible_of_cont
+#print axioms GeneralOwnershipTreeTrade.hhUtility_le_stateValue
+#print axioms GeneralOwnershipTreeTrade.hhSolvent_iff_nonempty
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_eq_zero_of_not_solvent
+#print axioms GeneralOwnershipTreeTrade.hhStateResources_mix
+#print axioms GeneralOwnershipTreeTrade.hhSolventSet_convex
+#print axioms GeneralOwnershipTreeTrade.hhSolventSet_nonempty
+#print axioms GeneralOwnershipTreeTrade.hhStateResources_continuous
+#print axioms GeneralOwnershipTreeTrade.hhSolventSet_interior
+#print axioms GeneralOwnershipTreeTrade.hhUtility_leg_continuous
+#print axioms GeneralOwnershipTreeTrade.hhLegSet_compact
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_attained
+#print axioms GeneralOwnershipTreeTrade.hhMixPlan
+#print axioms GeneralOwnershipTreeTrade.seqBundle_mixPlan
+#print axioms GeneralOwnershipTreeTrade.hhUtility_mixPlan_ge
+#print axioms GeneralOwnershipTreeTrade.seqMidSpend_mixPlan
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_concaveOn
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_continuousOn_interior
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_locallyLipschitzOn_interior
+#print axioms GeneralOwnershipTreeTrade.hhSum_update_add
+#print axioms GeneralOwnershipTreeTrade.hhUtility_mono_of_cons_le
+#print axioms GeneralOwnershipTreeTrade.hhBumpB
+#print axioms GeneralOwnershipTreeTrade.hhStateResources_bumpB
+#print axioms GeneralOwnershipTreeTrade.hhSolvent_bumpB
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_strict_xRoot
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_strict_b
+#print axioms GeneralOwnershipTreeTrade.hhBumpA1
+#print axioms GeneralOwnershipTreeTrade.hhStateResources_bumpA1
+#print axioms GeneralOwnershipTreeTrade.hhSolvent_bumpA1
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_mono_a1
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_strict_a1_of_r1_pos
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_a1_const_of_r1_eq_zero
+#print axioms GeneralOwnershipTreeTrade.hhBumpA0
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_mono_a0
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_strict_a0
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_b_quotients_decreasing
+#print axioms GeneralOwnershipTreeTrade.hhStateRegularity
+#print axioms GeneralOwnershipTreeTrade.hhStateRegularity_all
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_continuation_value_regularity_exists
+#print axioms GeneralOwnershipTreeTrade.hhWitnessZ
+#print axioms GeneralOwnershipTreeTrade.hhWitnessState
+#print axioms GeneralOwnershipTreeTrade.hhWitness_nodeEndowmentValue
+#print axioms GeneralOwnershipTreeTrade.hhWitness_resources
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_witness
+#print axioms GeneralOwnershipTreeTrade.hhStateValue_witness_insolvent
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_continuation_value_regularity_witness
+#print axioms GeneralOwnershipTreeTrade.household_value_solvency_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.household_value_c1_cap_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.household_value_strict_concavity_NEGATIVE
