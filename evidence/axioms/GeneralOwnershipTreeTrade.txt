@@ -857,4 +857,53 @@ Quot.sound]
 'GeneralOwnershipTreeTrade.jointLeaf_boundary_continuity_witness' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'GeneralOwnershipTreeTrade.hhLip_one_div_piMid_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLip_one_div_piLeaf_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhTrimFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhTrimLeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhTrimFactor_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqMidSpend_trimLeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLegFeasible_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhTrimFactor_excess_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLeg_xMid_le_spend_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLeg_xLeaf_le_spend_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLeg_r1_mul_c1_le_spend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhState_coord_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateResources_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhConsumption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhUtility_eq_consumption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhConsumption_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLipA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLipC0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLipA_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLipC0_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhConsumption_trim_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLipResB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLipRc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLipResB_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLipRc_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhConsumption_mem_closedBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue_lipschitzOnWith_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue_locallyLipschitzOn_solventSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateLipschitzRegularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateLipschitzRegularity_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_lipschitz_solvent_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.hhWitnessState_dist_neg_two_neg_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.hhWitnessState_mem_closedBall_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.household_value_lipschitz_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_lipschitz_solvent_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 Build completed successfully (9063 jobs).

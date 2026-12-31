@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 2120,
-  "audited_endpoints": 24261,
+  "audited_endpoints": 24296,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -47729,9 +47729,9 @@
       "stage": "CORE",
       "title": "Depth-two dated-commodity strip trade, sector best response, joint excess-demand assembly, box-nonbinding upgrade, cap-large round, leaf goods market and Kakutani leaf join, strip equality under interiority and resale rebalancing, sharp dichotomy, intermediate node accounting and profit incidence, sequential node spot budget disaggregation, genuine sequential market primitives and existence, incomplete asset span conditional existence, sector node cash budgets and sequential firm choice, genuine firm balance sheet and conditional firm equilibrium, value function recursion, value regularity and Bellman decomposition, depth indexed finite tree recursion",
       "source": "formal/GeneralOwnershipTreeTrade.lean",
-      "source_sha256": "6c2e15c91f4f907f686cf178b0a9faae380d506a4565c0853adb0475fad1a8f1",
+      "source_sha256": "ee72bdee8ebcc8a8ccf6ee1d6f6e5e53b1da79b0e69052fca7fd2747ceaeb0e5",
       "audit_log": "evidence/axioms/GeneralOwnershipTreeTrade.txt",
-      "audit_log_sha256": "b39619210bca5b1b1afa028110792792edf8a6e597548ecb1ece509e92f2dd4b",
+      "audit_log_sha256": "6facdb16fa454e257e17cf3440b791edba72bf127031e4ba944e58e27ed16ad7",
       "audited_declarations": [
         "GeneralOwnershipTreeTrade.reqRoot_nonneg",
         "GeneralOwnershipTreeTrade.reqMid_nonneg",
@@ -48461,9 +48461,44 @@
         "GeneralOwnershipTreeTrade.hhWitnessState_boundary",
         "GeneralOwnershipTreeTrade.hhStateValue_witness_tendsto_boundary",
         "GeneralOwnershipTreeTrade.household_value_boundary_NEGATIVE",
-        "GeneralOwnershipTreeTrade.jointLeaf_boundary_continuity_witness"
+        "GeneralOwnershipTreeTrade.jointLeaf_boundary_continuity_witness",
+        "GeneralOwnershipTreeTrade.hhLip_one_div_piMid_nonneg",
+        "GeneralOwnershipTreeTrade.hhLip_one_div_piLeaf_nonneg",
+        "GeneralOwnershipTreeTrade.hhTrimFactor",
+        "GeneralOwnershipTreeTrade.hhTrimLeg",
+        "GeneralOwnershipTreeTrade.hhTrimFactor_mem",
+        "GeneralOwnershipTreeTrade.seqMidSpend_trimLeg",
+        "GeneralOwnershipTreeTrade.hhLegFeasible_trim",
+        "GeneralOwnershipTreeTrade.hhTrimFactor_excess_le",
+        "GeneralOwnershipTreeTrade.hhLeg_xMid_le_spend_div",
+        "GeneralOwnershipTreeTrade.hhLeg_xLeaf_le_spend_div",
+        "GeneralOwnershipTreeTrade.hhLeg_r1_mul_c1_le_spend",
+        "GeneralOwnershipTreeTrade.hhState_coord_dist_le",
+        "GeneralOwnershipTreeTrade.hhStateResources_dist_le",
+        "GeneralOwnershipTreeTrade.hhConsumption",
+        "GeneralOwnershipTreeTrade.hhUtility_eq_consumption",
+        "GeneralOwnershipTreeTrade.hhConsumption_apply",
+        "GeneralOwnershipTreeTrade.hhLipA",
+        "GeneralOwnershipTreeTrade.hhLipC0",
+        "GeneralOwnershipTreeTrade.hhLipA_nonneg",
+        "GeneralOwnershipTreeTrade.hhLipC0_nonneg",
+        "GeneralOwnershipTreeTrade.hhConsumption_trim_dist_le",
+        "GeneralOwnershipTreeTrade.hhLipResB",
+        "GeneralOwnershipTreeTrade.hhLipRc",
+        "GeneralOwnershipTreeTrade.hhLipResB_nonneg",
+        "GeneralOwnershipTreeTrade.hhLipRc_nonneg",
+        "GeneralOwnershipTreeTrade.hhConsumption_mem_closedBall",
+        "GeneralOwnershipTreeTrade.hhStateValue_lipschitzOnWith_bounded",
+        "GeneralOwnershipTreeTrade.hhStateValue_locallyLipschitzOn_solventSet",
+        "GeneralOwnershipTreeTrade.hhStateLipschitzRegularity",
+        "GeneralOwnershipTreeTrade.hhStateLipschitzRegularity_all",
+        "GeneralOwnershipTreeTrade.jointLeaf_lipschitz_solvent_exists",
+        "GeneralOwnershipTreeTrade.hhWitnessState_dist_neg_two_neg_three",
+        "GeneralOwnershipTreeTrade.hhWitnessState_mem_closedBall_four",
+        "GeneralOwnershipTreeTrade.household_value_lipschitz_NEGATIVE",
+        "GeneralOwnershipTreeTrade.jointLeaf_lipschitz_solvent_witness"
       ],
-      "compiled": "CI draft-check run 53048557587; module built, 0 errors, 0 formal warnings, standard axioms only"
+      "compiled": "CI draft-check run 53057627329; module built, 0 errors, 0 formal warnings, standard axioms only"
     }
   },
   "controls": {
