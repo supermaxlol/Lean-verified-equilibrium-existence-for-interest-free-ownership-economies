@@ -153,13 +153,9 @@ theorem ownershipShare_sum_eq_one
     (o : Object) (k : Right) (t : Date)
     (hTotal : 0 < registeredTotal r o k t) :
     (∑ h, ownershipShare r o k t h) = 1 := by
-  calc
-    (∑ h, ownershipShare r o k t h)
-        = (∑ h, r.position h o k t) / registeredTotal r o k t := by
-            simp [ownershipShare]
-    _ = 1 := by
-      rw [registeredTotal]
-      exact div_self (ne_of_gt hTotal)
+  change (∑ h, r.position h o k t / registeredTotal r o k t) = 1
+  rw [Finset.sum_div, registeredTotal]
+  exact div_self (ne_of_gt hTotal)
 
 /-- Physical-capital projection preserves non-negativity when both the
 registered positions and the physical-capital denominator are non-negative
