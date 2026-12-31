@@ -267,7 +267,9 @@ theorem foreseen_self_governing_charters {lam : ℝ} (h0 : 0 < lam) (h1 : lam �
         have hain : ain (frame (W.full q) fun j => CrraGeneralSigma.crraUtility ((W.full q).σ j))
             j (a j) n = W.x0 j * K := by
           rcases hpar : (W.full q).tr.par n with _ | m
-          · simp [ain, frame, hpar, VInf.full, hK0]
+          · have hpar' : (itree Unit).par n = none := by
+              simpa [VInf.full] using hpar
+            simp [ain, frame, hpar', VInf.full, hK0]
           · simp [ain, frame, hpar, a]
         have hkN_eq : kN (W.full q) plain z n = K := by
           unfold kN

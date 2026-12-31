@@ -174,7 +174,7 @@ theorem unified_flagship_economy [Nonempty G] [Fintype S] [DecidableEq S] [Nonem
     {Γ H : ℝ} {w : I → ℝ} (hok : GrowOK (grown N D Γ H w))
     (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) * (w j * H ^ (D.σ j - 1)) < 1)
     {e : S → Disturbance} {x0 : InstitutionalState} {f : LevyRule S} {P : List S → S → ℝ} {k : ℕ}
-    (hu : 0 ≤ u) (hx0 : InstitutionalViability x0) (hP : ∀ h s, 0 < P h s)
+    (hu : 0 ≤ u) (_hx0 : InstitutionalViability x0) (hP : ∀ h s, 0 < P h s)
     (hP1 : ∀ h, ∑ s, P h s = 1)
     (hlev : ∀ n : IHist S, (levyAt e x0 f (ihl n) : ℝ) * u ≤ lbar)
     (hrow : ∀ n, row (itree S) (fun n => switchAt e x0 f (ihl n)) n ≤ k) :
