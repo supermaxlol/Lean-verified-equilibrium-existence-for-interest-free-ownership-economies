@@ -27009,7 +27009,7 @@ theorem sectorPhi_mix_mem (S : SectorTech K D L G) (k : K)
       ∈ GeneralOwnership.productionGraph (S.Φ k) :=
     ⟨hs', fun g => by simp, hout'⟩
   have h := S.Φ_graph_convex k hw hw' ha hb hab
-  exact h.2.2
+  simpa [smul_eq_mul] using h.2.2
 
 /-- Scaling outputs: for `a < 1`, the scaled output
 `a • out` is feasible at any nonnegative stock `y` with
@@ -27444,7 +27444,7 @@ theorem continuousOn_orthant_comp_max {f : (G -> ℝ) -> ℝ}
     continuous_pi fun g =>
       (continuous_apply g).max continuous_const
   exact hf.comp_continuous hmax
-    fun s g => le_max_left 0 (s g)
+    fun s g => le_max_right (s g) 0
 
 theorem max_stock_eq_of_mem {s : G -> ℝ}
     (hs : s ∈ sectorStockOrthant G) :
