@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 2120,
-  "audited_endpoints": 24114,
+  "audited_endpoints": 24152,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -47727,11 +47727,11 @@
     },
     "GeneralOwnershipTreeTrade": {
       "stage": "CORE",
-      "title": "Depth-two dated-commodity strip trade, sector best response, joint excess-demand assembly, box-nonbinding upgrade, cap-large round, leaf goods market and Kakutani leaf join, strip equality under interiority and resale rebalancing, sharp dichotomy, intermediate node accounting and profit incidence, sequential node spot budget disaggregation, genuine sequential market primitives and existence, incomplete asset span conditional existence, sector node cash budgets and sequential firm choice, genuine firm balance sheet and conditional firm equilibrium, value function recursion, value regularity and Bellman decomposition",
+      "title": "Depth-two dated-commodity strip trade, sector best response, joint excess-demand assembly, box-nonbinding upgrade, cap-large round, leaf goods market and Kakutani leaf join, strip equality under interiority and resale rebalancing, sharp dichotomy, intermediate node accounting and profit incidence, sequential node spot budget disaggregation, genuine sequential market primitives and existence, incomplete asset span conditional existence, sector node cash budgets and sequential firm choice, genuine firm balance sheet and conditional firm equilibrium, value function recursion, value regularity and Bellman decomposition, depth indexed finite tree recursion",
       "source": "formal/GeneralOwnershipTreeTrade.lean",
-      "source_sha256": "d09f496b0833a98f54de6f7177a87a9cff2c2829c49af934ef3aed74249efa92",
+      "source_sha256": "0612897562c48147aea8ab4ef181f64dc894eb8521d16f94162495835c6b43a3",
       "audit_log": "evidence/axioms/GeneralOwnershipTreeTrade.txt",
-      "audit_log_sha256": "ea5a5b6f54ca0d75b746a49318e6945bbad7eafe8a1ba9770b0af7e6ab5fe6f6",
+      "audit_log_sha256": "057a9d2dcc0a439b2c67897ec71b6e1dfda0b5c8430667b287c1ff4db9b110dc",
       "audited_declarations": [
         "GeneralOwnershipTreeTrade.reqRoot_nonneg",
         "GeneralOwnershipTreeTrade.reqMid_nonneg",
@@ -48314,9 +48314,47 @@
         "GeneralOwnershipTreeTrade.sector_value_strict_concavity_NEGATIVE",
         "GeneralOwnershipTreeTrade.sector_value_homogeneity_NEGATIVE",
         "GeneralOwnershipTreeTrade.sector_value_differentiability_NEGATIVE",
-        "GeneralOwnershipTreeTrade.sector_euler_strict_witness"
+        "GeneralOwnershipTreeTrade.sector_euler_strict_witness",
+        "GeneralOwnershipTreeTrade.sectorValueBundle",
+        "GeneralOwnershipTreeTrade.sectorBellmanLeg",
+        "GeneralOwnershipTreeTrade.sectorBellmanValue",
+        "GeneralOwnershipTreeTrade.sectorBellmanLeg_le_bound_exists",
+        "GeneralOwnershipTreeTrade.sectorBellmanLeg_continuousOn_inv",
+        "GeneralOwnershipTreeTrade.sectorBellmanValue_attained",
+        "GeneralOwnershipTreeTrade.sectorBellmanLeg_le_value",
+        "GeneralOwnershipTreeTrade.sectorBellmanValue_nonneg",
+        "GeneralOwnershipTreeTrade.sectorBellmanLeg_mono_stock",
+        "GeneralOwnershipTreeTrade.sectorBellmanValue_mono",
+        "GeneralOwnershipTreeTrade.sectorBellmanValue_concave",
+        "GeneralOwnershipTreeTrade.sectorBellmanValue_continuousOn",
+        "GeneralOwnershipTreeTrade.sectorBellmanValue_le_bound_exists",
+        "GeneralOwnershipTreeTrade.sectorBellmanValue_bundle",
+        "GeneralOwnershipTreeTrade.sectorBellman_euler_quotients",
+        "GeneralOwnershipTreeTrade.SectorSchedule",
+        "GeneralOwnershipTreeTrade.sectorScheduleValue",
+        "GeneralOwnershipTreeTrade.sectorScheduleValue_leaf",
+        "GeneralOwnershipTreeTrade.sectorScheduleValue_node",
+        "GeneralOwnershipTreeTrade.sectorScheduleValue_bundle",
+        "GeneralOwnershipTreeTrade.sectorScheduleValue_locallyLipschitzOn_interior",
+        "GeneralOwnershipTreeTrade.sectorScheduleValue_node_attained_euler",
+        "GeneralOwnershipTreeTrade.sectorScheduleLeafPrices",
+        "GeneralOwnershipTreeTrade.sectorScheduleMidPrices",
+        "GeneralOwnershipTreeTrade.sectorScheduleRootPrices",
+        "GeneralOwnershipTreeTrade.sectorScheduleValue_leafPrices",
+        "GeneralOwnershipTreeTrade.sectorScheduleValue_midPrices",
+        "GeneralOwnershipTreeTrade.sectorScheduleValue_rootPrices",
+        "GeneralOwnershipTreeTrade.sectorScheduleValue_rootPrices_stockRoot",
+        "GeneralOwnershipTreeTrade.sectorSchedule_depth2_bundle_specialises",
+        "GeneralOwnershipTreeTrade.sectorScheduleWitness",
+        "GeneralOwnershipTreeTrade.sectorScheduleWitness_value_succ",
+        "GeneralOwnershipTreeTrade.sectorScheduleWitness_leg",
+        "GeneralOwnershipTreeTrade.sectorScheduleWitness_succ_eq",
+        "GeneralOwnershipTreeTrade.sectorScheduleWitness_values",
+        "GeneralOwnershipTreeTrade.sector_schedule_strict_mono_NEGATIVE",
+        "GeneralOwnershipTreeTrade.sector_schedule_no_conservation_NEGATIVE",
+        "GeneralOwnershipTreeTrade.sector_schedule_global_concavity_NEGATIVE"
       ],
-      "compiled": "CI draft-check run 52996307164; module built, 0 errors, 0 formal warnings, standard axioms only"
+      "compiled": "CI draft-check run 53016882758; module built, 0 errors, 0 formal warnings, standard axioms only"
     }
   },
   "controls": {
