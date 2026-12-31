@@ -23131,11 +23131,16 @@ theorem seqWealth_eq_goods_add_theta_net
     exact Finset.sum_congr rfl fun k _ =>
       Finset.sum_congr rfl fun d _ =>
         Finset.sum_congr rfl fun g _ => by ring
+  have hswap2 : (∑ d, ∑ g, ∑ k, P.rho d * P.piMid d g
+        * J.E.theta i k * (z k).2.2.2.1 d g)
+      = ∑ d, ∑ k, ∑ g, P.rho d * P.piMid d g
+          * J.E.theta i k * (z k).2.2.2.1 d g :=
+    Finset.sum_congr rfl fun d _ => Finset.sum_comm
   unfold seqWealth seqRootResources seqNodeEndowmentValue
     sectorNetStripProceeds
   simp only [mul_add, mul_sub, Finset.mul_sum,
     Finset.sum_add_distrib, Finset.sum_sub_distrib]
-  linear_combination -hroot + hq0 + hstrip - hmid
+  linear_combination -hroot + hq0 + hstrip - hmid - hswap2
 
 /-- Sector cash budgets hold at every sequential
 equilibrium, composing the clearing and strip bound
