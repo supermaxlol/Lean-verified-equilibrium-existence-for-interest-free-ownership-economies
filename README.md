@@ -9,7 +9,7 @@ The latest release is v2.37. It holds the complete core and stages up to 2040, w
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,124 modules and 23,839 audited declarations. The two additional core modules are `CoreSelfGoverningLoop` (unified levy, investment and charter choice) and `CoreUnifiedFlagship` (growing multi-sector production and endogenous claim prices); their assumptions and limits are set out in [`CORE_CoreSelfGoverningLoop.md`](docs/stages/CORE_CoreSelfGoverningLoop.md) and [`CORE_CoreUnifiedFlagship.md`](docs/stages/CORE_CoreUnifiedFlagship.md). They are part of the current branch, not a new tagged release.
+2,125 modules and 23,841 audited declarations. The additional core modules are `CoreSelfGoverningLoop` (unified levy, investment and charter choice), `CoreUnifiedFlagship` (growing multi-sector production and endogenous claim prices), and `CoreCommonWitnessAccounting` (the same-tuple accounting obstruction between physical capital and market-valued claims). Their assumptions and limits are recorded in their stage notes. These additions are on the working branch and do not create a new tagged release.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for exchange and dynamic productive-ownership economies, together with
