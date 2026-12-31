@@ -267,3 +267,43 @@
 'GeneralOwnershipTreeTrade.jointLeafWitness_boxLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GeneralOwnershipTreeTrade.jointLeaf_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GeneralOwnershipTreeTrade.jointLeaf_boxLarge_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.rebalanceStrip0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.rebalanceStrip1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.rebalanceStrip0_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.rebalanceStrip0_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.rebalanceStrip0_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.rebalanceStrip0_strip0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.rebalanceStrip0_strip1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.rebalanceStrip1_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.rebalanceStrip1_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.rebalanceStrip1_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.rebalanceStrip1_strip0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.rebalanceStrip1_strip1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.val_add_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.plan_add_rebalanceStrip0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.plan_add_rebalanceStrip1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.val_rebalanceStrip0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.val_rebalanceStrip1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.rebalanceStrip0_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.rebalanceStrip1_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.strip0_dividend_value_le_price_of_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.strip1_dividend_value_le_price_of_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.strip0_price_eq_dividend_value_of_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.strip1_price_eq_dividend_value_of_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.resaleStrip0_neutral_of_price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.resaleStrip1_neutral_of_price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.resaleStrip0_zero_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.resaleStrip1_zero_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_interior_strip_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_interior_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.strip0_interiority_witness_and_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
