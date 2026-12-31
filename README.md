@@ -3,13 +3,13 @@
 **Can an economy run on ownership instead of interest?
 We have machine-checked a large part of the answer, and we say plainly which parts are still open.**
 
-## Where we stand (v2.37, December 2026)
+## Where we stand (main branch, 31 December 2026; latest release v2.37)
 
 The latest release is v2.37. It holds the complete core and stages up to 2040, with 2,024 Lean
 modules and 21,811 audited declarations, all on the standard axioms only. The release notes are in
 [`docs/RELEASE_NOTES_2026-12-25_v2.37.md`](docs/RELEASE_NOTES_2026-12-25_v2.37.md). They also correct sentences in the
 notes of v2.36 that said too much. What is new in v2.37 is marked below. Main has gone on since and holds
-2,122 modules and 23,824 audited declarations.
+2,124 modules and 23,839 audited declarations. The two additional core modules are `CoreSelfGoverningLoop` (unified levy, investment and charter choice) and `CoreUnifiedFlagship` (growing multi-sector production and endogenous claim prices); their assumptions and limits are set out in [`CORE_CoreSelfGoverningLoop.md`](docs/stages/CORE_CoreSelfGoverningLoop.md) and [`CORE_CoreUnifiedFlagship.md`](docs/stages/CORE_CoreUnifiedFlagship.md). They are part of the current branch, not a new tagged release.
 
 **In one sentence:** within a stated class of models, a computer has checked an interest-free
 competitive equilibrium for exchange and dynamic productive-ownership economies, together with
@@ -389,7 +389,7 @@ What has been proved, from the ground up:
 
 **Why this is not nothing.**
 
-- **Scale.** Main has 2,122 Lean modules and 23,824 audited results (release v2.37 has 2,024 and
+- **Scale.** Main has 2,124 Lean modules and 23,839 audited results (release v2.37 has 2,024 and
   21,811), each resting only on
   the three standard axioms of mathematics. To our knowledge this is one of the largest
   machine-checked bodies of economic theory. Anyone can rebuild it from source.
@@ -445,7 +445,7 @@ Shariah ruling.
   No money is lost or created.
 - **The equilibrium path is unique** at every horizon and every issuance level, for any number of
   households with any patience profile (Stages 389, 392–394, 586).
-- **Every step is machine-checked.** Main has 2,122 Lean modules and 23,824 audited
+- **Every step is machine-checked.** Main has 2,124 Lean modules and 23,839 audited
   results.
   Each one uses only the three standard axioms of mathematics (`propext`, `Classical.choice`,
   `Quot.sound`).
