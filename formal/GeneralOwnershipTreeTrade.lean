@@ -36107,9 +36107,7 @@ theorem seqMidSpend_trimLeg (J : JointLeafEconomy I K D L G)
   · refine Finset.sum_congr rfl fun k _ => ?_
     by_cases hr : P.r1 d k = 0
     · simp [hr]
-      ring
     · simp [hr]
-      ring
 
 /-- A trimmed feasible leg is feasible at the solvent
 target state. -/
@@ -36577,7 +36575,6 @@ theorem hhConsumption_trim_dist_le
                     / P.piMid d g) :=
               mul_le_mul_of_nonneg_left hx (hlam d)
             refine le_trans h1 ?_
-            rw [mul_div_assoc]
             have hdiv := div_le_div_of_nonneg_right
               (hexcess d) (P.piMid_pos d g).le
             rwa [mul_div_assoc] at hdiv
@@ -36650,7 +36647,6 @@ theorem hhConsumption_trim_dist_le
             have h1 : hhLipA P * dist s t / P.piMid d g
                 = hhLipA P * (1 / P.piMid d g) * dist s t := by
               field_simp
-              ring
             rw [h1]
             apply mul_le_mul_of_nonneg_right _ hdist
             apply mul_le_mul_of_nonneg_left _ hA
@@ -36701,7 +36697,6 @@ theorem hhConsumption_trim_dist_le
                     / P.piLeaf d e g) :=
               mul_le_mul_of_nonneg_left hx (hlam d)
             refine le_trans h1 ?_
-            rw [mul_div_assoc]
             have hdiv := div_le_div_of_nonneg_right
               (hexcess d) (P.piLeaf_pos d e g).le
             rwa [mul_div_assoc] at hdiv
@@ -36727,7 +36722,7 @@ theorem hhConsumption_trim_dist_le
                   unfold hhTrimLeg
                   simp only [hr, ↓reduceIte]
                 rw [htrim]
-                simp
+                simp [hr]
               · have htrim : (hhTrimLeg J P z i s t leg).2.2 d k
                     = hhTrimFactor J P z i s t leg d
                       * leg.2.2 d k := by
@@ -36771,7 +36766,9 @@ theorem hhConsumption_trim_dist_le
                       mul_le_mul_of_nonneg_right h2
                         (div_nonneg (abs_nonneg _) hrpos.le)
                   _ = hhLipA P * dist s t
-                      * (|dl k d e g| / P.r1 d k) := by ring
+                      * (if P.r1 d k = 0 then 0
+                        else |dl k d e g| / P.r1 d k) := by
+                      simp [hr]
             refine le_trans (Finset.sum_le_sum hterm) ?_
             rw [← Finset.mul_sum]
             have hsingle : (∑ k, if P.r1 d k = 0 then 0
@@ -36864,35 +36861,20 @@ theorem hhConsumption_trim_dist_le
             Finset.sum_nonneg fun k _ =>
               Finset.sum_nonneg fun d' _ =>
                 Finset.sum_nonneg fun g' _ => abs_nonneg _
-          have hdiv : hhLipA P * dist s t / P.piLeaf d e g
-              ≤ hhLipA P * ((∑ d', ∑ g', 1 / P.piMid d' g')
-                  + (∑ d', ∑ e', ∑ g', 1 / P.piLeaf d' e' g')
-                  + ∑ d', ∑ e', ∑ g', ∑ k,
-                      if P.r1 d' k = 0 then 0
-                      else |dl k d' e' g'| / P.r1 d' k)
-                * dist s t := by
+          have hleafle : hhLipA P * dist s t / P.piLeaf d e g
+              ≤ hhLipA P * (∑ d', ∑ e', ∑ g',
+                  1 / P.piLeaf d' e' g') * dist s t := by
             have h1 : hhLipA P * dist s t / P.piLeaf d e g
                 = hhLipA P * (1 / P.piLeaf d e g)
                   * dist s t := by
               field_simp
-              ring
             rw [h1]
             apply mul_le_mul_of_nonneg_right _ hdist
-            apply mul_le_mul_of_nonneg_left _ hA
-            linarith [hsingle, hmid, hdlnn]
-          have hdlle : hhLipA P * (∑ d', ∑ e', ∑ g', ∑ k,
-                  if P.r1 d' k = 0 then 0
-                  else |dl k d' e' g'| / P.r1 d' k) * dist s t
-              ≤ hhLipA P * ((∑ d', ∑ g', 1 / P.piMid d' g')
-                  + (∑ d', ∑ e', ∑ g', 1 / P.piLeaf d' e' g')
-                  + ∑ d', ∑ e', ∑ g', ∑ k,
-                      if P.r1 d' k = 0 then 0
-                      else |dl k d' e' g'| / P.r1 d' k)
-                * dist s t := by
-            apply mul_le_mul_of_nonneg_right _ hdist
-            apply mul_le_mul_of_nonneg_left _ hA
-            linarith [hmid, hleafnn]
-          nlinarith [hdiv, hdlle, hdmnn, hdist]
+            exact mul_le_mul_of_nonneg_left hsingle hA
+          have hAmid : 0 ≤ hhLipA P
+              * (∑ d', ∑ g', 1 / P.piMid d' g') * dist s t :=
+            mul_nonneg (mul_nonneg hA hmid) hdist
+          nlinarith [hleafle, hAmid, hdmnn, hdist]
 
 /-- Resource bound on a bounded ball of states. -/
 def hhLipResB (J : JointLeafEconomy I K D L G)
@@ -37100,8 +37082,8 @@ theorem hhConsumption_mem_closedBall
               ≤ R * (∑ k, ∑ d', ∑ g', |dm k d' g'|) := by
             refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
             rw [Finset.mul_sum]
-            refine le_trans (Finset.sum_le_sum fun k _ => ?_)
-              ?_
+            refine le_trans (Finset.sum_le_sum
+              (g := fun k => R * |dm k d g|) fun k _ => ?_) ?_
             · rw [abs_mul]
               calc |s.2.1 k| * |dm k d g|
                   ≤ R * |dm k d g| :=
