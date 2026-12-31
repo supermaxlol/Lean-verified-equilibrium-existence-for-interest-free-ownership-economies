@@ -22435,7 +22435,7 @@ theorem incZeroBondEconomy_of_subsingleton [Subsingleton I]
   intro P z plans heq i d
   have hclear := heq.2.2.2.2.2.2.2.2.2.1 d
   have hsum : (∑ j, (plans j).b d) = (plans i).b d :=
-    Fintype.sum_subsingleton i _
+    Fintype.sum_subsingleton _ i
   rw [hsum] at hclear
   exact hclear
 
