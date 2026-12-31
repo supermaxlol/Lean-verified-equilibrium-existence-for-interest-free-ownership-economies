@@ -33532,6 +33532,7 @@ theorem hhStateValue_strict_xRoot
                 ≤ plan'.xMid d g'
                   + ∑ k, plan'.a0 k * dm k d g'
               simp only [hplan'def]
+              exact le_refl _
           | inr de =>
               obtain ⟨d, e⟩ := de
               show plan.xLeaf d e g'
@@ -33539,6 +33540,7 @@ theorem hhStateValue_strict_xRoot
                 ≤ plan'.xLeaf d e g'
                   + ∑ k, plan'.c1 d k * dl k d e g'
               simp only [hplan'def]
+              exact le_refl _
     · refine ⟨(Sum.inl () : Node D L), g,
         show planLeafWithDividends dm dl (seqBundle plan)
               (Sum.inl ()) g
