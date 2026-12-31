@@ -29722,7 +29722,8 @@ specialisation has output weight `0`, exactly as in R18.
 
 A schedule of depth `0` is a leaf price vector `q` with
 `0 <= q`. A schedule of depth `n + 1` is a child index
-type `C` in `Type 0` with a `Fintype C` instance, a price
+type `C` in an arbitrary universe, one child universe
+for the whole tree, with a `Fintype C` instance, a price
 vector `q` with `0 <= q`, an output weight `w` with
 `0 <= w`, child weights `rho c` with `0 <= rho c`, and a
 child schedule of depth `n` for every `c : C`. The same
@@ -30967,9 +30968,20 @@ two specialisation declarations
 `sectorSchedule_depth2_bundle_specialises` no longer
 shadow the section variables with index, goods and sector
 types in `Type 0`: they are stated at the section types
-`K D L G` in arbitrary universes, with the same finite,
+`K D L G` outside `Type 0`, with the same finite,
 nonempty and decidable equality instances as the rest of
-the module. Scope is widened from the disconnected R19
+the module. One restriction remains and is stated
+plainly: `SectorSchedule` carries one child universe for
+the whole tree, the root children are over `D` and the
+node children are over `L`, so in the root, depth two
+and join declarations `D` and `L` share a common
+arbitrary universe, while `G`, `K` and `I` are
+independent. The join headline is therefore less
+universe general than the R18 headline in that one
+respect. This is formal hygiene with zero economic
+content: every index, goods and sector type carries a
+`Fintype` instance, so no larger economy, tree or price
+system is admitted by leaving `Type 0`. Scope is widened from the disconnected R19
 identification to an equilibrium join: at the prices,
 sector tuples and plans returned by the R18 headline,
 composed by name with every conjunction retained, the
@@ -30993,7 +31005,8 @@ cash remain NOWHERE. -/
 orthant bundle and local Lipschitz continuity of the root
 schedule value, exact root, node and leaf specialisation
 on the orthant, and root schedule value at the primitive
-stock. Universe general in the section types. -/
+stock. `D` and `L` share a common arbitrary universe in
+this declaration, as the header states. -/
 def sectorScheduleDepth2Join (S : SectorTech K D L G)
     (P : SeqPrices D L G K) (k : K) : Prop :=
   sectorValueBundle
@@ -31018,7 +31031,8 @@ def sectorScheduleDepth2Join (S : SectorTech K D L G)
         = sectorValueRoot S P k
 
 /-- The depth two join holds at every technology, prices
-and sector, in arbitrary universes, composing the R19
+and sector, with `D` and `L` in a common arbitrary
+universe, composing the R19
 specialisation and bundle by name. -/
 theorem sectorScheduleDepth2Join_all
     (S : SectorTech K D L G) (P : SeqPrices D L G K)
@@ -31031,7 +31045,10 @@ theorem sectorScheduleDepth2Join_all
 
 /-- Universe scope check at `Type 1`: the depth two
 specialisation is not confined to `Type 0` index, goods
-or sector types. -/
+or sector types. This checks leaving `Type 0` only: all
+four types sit in one universe here, so it does not test
+independence of the `D` and `L` universes, which the
+schedule type does not allow. -/
 theorem sectorSchedule_depth2_universe_scope
     {D L G K : Type 1} [Fintype K] [Fintype D] [Fintype L]
     [Fintype G] [Nonempty D] [Nonempty L] [Nonempty G]
