@@ -42,56 +42,55 @@ theorem register_total
         i (a i) n := by
   simp [CommonEconomicOntology.registeredTotal, register]
 
-/-- Physical-capital voting shares are the physical-denominator projection
-of the common incoming-ownership register. -/
-theorem physical_share_projection
+/-- The physical voting coordinate is obtained from the common
+normalised ownership share by applying the register-to-capital scale.
+No equality between registered ownership and physical capital is assumed. -/
+theorem physical_share_factorization
     (V : VTree Nd I κ J) (ρ : Nd → ℝ → ℝ)
     (z : Plan Nd) (a : I → Nd → ℝ) (n : Nd) (i : I)
-    (hTotal :
-      CommonEconomicOntology.registeredTotal (register V a) () () n =
-        kN V ρ z n) :
-    CommonEconomicOntology.ownershipShare (register V a) () () n i =
+    (hCapital : kN V ρ z n ≠ 0)
+    (hRegister :
+      CommonEconomicOntology.registeredTotal (register V a) () () n ≠ 0) :
+    (CommonEconomicOntology.ownershipShare (register V a) () () n i) *
+      (CommonEconomicOntology.registeredTotal (register V a) () () n /
+        kN V ρ z n) =
       CompleteLoopVoteTree.xN V ρ z a n i := by
   unfold CommonEconomicOntology.ownershipShare CompleteLoopVoteTree.xN
-  rw [register_total, hTotal]
+  rw [register_total]
+  field_simp [hCapital, hRegister]
+  <;> ring
 
-/-- Claims-market voting shares are the claims-denominator projection of
-the same register. The incoming-allocation identity bridges the two legacy
-numerator readers. -/
-theorem claims_share_projection
-    (V : VTree Nd I κ J) (ρ q : Nd → ℝ → ℝ)
+/-- The claims voting coordinate is obtained from the same normalised
+ownership share using its own claims-value scale. -/
+theorem claims_share_factorization
+    (V : VTree Nd I κ J) (q : Nd → ℝ → ℝ)
     (z : Plan Nd) (v : Nd → ℝ) (a : I → Nd → ℝ) (n : Nd) (i : I)
-    (hTotal :
-      CommonEconomicOntology.registeredTotal (register V a) () () n =
-        vIn V q v n) :
-    CommonEconomicOntology.ownershipShare (register V a) () () n i =
+    (hClaims : vIn V q v n ≠ 0)
+    (hRegister :
+      CommonEconomicOntology.registeredTotal (register V a) () () n ≠ 0) :
+    (CommonEconomicOntology.ownershipShare (register V a) () () n i) *
+      (CommonEconomicOntology.registeredTotal (register V a) () () n /
+        vIn V q v n) =
       CoreClaimsTree.xM V q v z a n i := by
   unfold CommonEconomicOntology.ownershipShare CoreClaimsTree.xM
   rw [register_total, CommonOwnershipProjection.incoming_allocation_frameM_eq_frame]
-  rw [hTotal]
+  field_simp [hClaims, hRegister]
+  <;> ring
 
-/-- The two legacy voting shares are related by the valuation/base wedge.
-The common register supplies the numerator, while the denominators remain
-separate economic quantities. -/
+/-- The two legacy voting shares are related by the capital-to-claims
+valuation wedge. Their common numerator is preserved, while the two
+denominators remain distinct. -/
 theorem legacy_shares_from_common_register
     (V : VTree Nd I κ J) (ρ q : Nd → ℝ → ℝ)
     (z : Plan Nd) (v : Nd → ℝ) (a : I → Nd → ℝ) (n : Nd) (i : I)
-    (hCapital :
-      CommonEconomicOntology.registeredTotal (register V a) () () n =
-        kN V ρ z n)
-    (hClaims :
-      CommonEconomicOntology.registeredTotal (register V a) () () n =
-        vIn V q v n) :
+    (hCapital : kN V ρ z n ≠ 0)
+    (hClaims : vIn V q v n ≠ 0) :
     CoreClaimsTree.xM V q v z a n i =
       (kN V ρ z n / vIn V q v n) *
         CompleteLoopVoteTree.xN V ρ z a n i := by
-  rw [← claims_share_projection V ρ q z v a n i hClaims,
-      ← physical_share_projection V ρ z a n i hCapital]
-  unfold CommonEconomicOntology.ownershipShare
-  by_cases hzero :
-      CommonEconomicOntology.registeredTotal (register V a) () () n = 0
-  · simp [hzero]
-  · field_simp [hzero, hCapital, hClaims]
-    <;> ring
+  unfold CoreClaimsTree.xM CompleteLoopVoteTree.xN
+  rw [CommonOwnershipProjection.incoming_allocation_frameM_eq_frame]
+  field_simp [hCapital, hClaims]
+  <;> ring
 
 end CommonVotingOntologyBridge
