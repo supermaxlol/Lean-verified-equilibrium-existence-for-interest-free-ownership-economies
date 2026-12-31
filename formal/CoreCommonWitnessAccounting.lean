@@ -88,3 +88,6 @@ theorem complete_stands_incompatible_NEGATIVE [Nonempty G] [Fintype S] [Nonempty
     hprod hδ hβ hσ hx hK hStands hunit
 
 end CoreCommonWitnessAccounting
+
+#print axioms CoreCommonWitnessAccounting.complete_stands_force_unit_price
+#print axioms CoreCommonWitnessAccounting.complete_stands_incompatible_NEGATIVE
