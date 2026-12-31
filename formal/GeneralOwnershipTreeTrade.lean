@@ -16271,16 +16271,16 @@ theorem strip0_partial_replication_le_price
             ≤ x (Sum.inr (Sum.inl dg))
               / (dm k0 dg.1 dg.2 + 1) := by
           linarith [hratio, div_pos (hA dg hdg) hdm1]
-        have hmul := (div_le_iff₀ hdm1).mp hle
+        have hmul := (le_div_iff₀ hdm1).mp hle
         have hεpos : (0:ℝ) < (x (Sum.inr (Sum.inl a0))
             / (dm k0 a0.1 a0.2 + 1)) / 2 :=
           div_pos (div_pos (hA a0 ha0)
             (by linarith [hdm k0 a0.1 a0.2])) two_pos
         nlinarith [hmul, hεpos, hdm k0 dg.1 dg.2]
   obtain ⟨ε, hε, hεA⟩ := hexists
-  set partial : ℝ := ∑ dg ∈ A,
+  set partialVal : ℝ := ∑ dg ∈ A,
     midPricesLeaf p dg.1 dg.2 * dm k0 dg.1 dg.2 with hpartial_def
-  set t : ℝ := ε * (partial
+  set t : ℝ := ε * (partialVal
       - p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0)))))
       / (2 * p (Sum.inl g0)) with ht_def
   have ht : 0 < t := by
@@ -16353,7 +16353,7 @@ theorem strip0_partial_replication_le_price
                     rw [halt_strip1 d k]
                     exact hx_nonneg _
   have hval_bump : MaximumTheorem.val p bump
-      = p (Sum.inl g0) * t - ε * partial
+      = p (Sum.inl g0) * t - ε * partialVal
         + ε * p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0)))) := by
     rw [val_extendedLeafGoods]
     show valueLeafGoods (rootPricesLeaf p) (midPricesLeaf p)
@@ -16367,7 +16367,7 @@ theorem strip0_partial_replication_le_price
           (fun _d _e _g => 0)
           (fun k => if k = k0 then ε else 0)
           (fun _d _k => 0)
-        = p (Sum.inl g0) * t - ε * partial
+        = p (Sum.inl g0) * t - ε * partialVal
           + ε * p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0))))
     unfold valueLeafGoods valueOf midValue leafValue
     have hroot : rootValue (rootPricesLeaf p)
@@ -16381,7 +16381,7 @@ theorem strip0_partial_replication_le_price
       · simp
     have hmid : (∑ d, ∑ g, midPricesLeaf p d g
           * (if (d, g) ∈ A then -(ε * dm k0 d g) else 0))
-        = -ε * partial := by
+        = -ε * partialVal := by
       have hprod : (∑ dg : D × G, midPricesLeaf p dg.1 dg.2
             * (if dg ∈ A then -(ε * dm k0 dg.1 dg.2) else 0))
           = ∑ dg ∈ A, -(ε * (midPricesLeaf p dg.1 dg.2
@@ -16423,12 +16423,12 @@ theorem strip0_partial_replication_le_price
         show p s * (x s + bump s) = p s * x s + p s * bump s
         ring
     have hpt : p (Sum.inl g0) * t
-        = ε * (partial
+        = ε * (partialVal
             - p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0)))))
           / 2 := by
       rw [ht_def]
       field_simp [(hpRoot g0).ne']
-    have hgap : 0 < ε * (partial
+    have hgap : 0 < ε * (partialVal
         - p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k0))))) :=
       mul_pos hε (sub_pos.mpr hcon)
     rw [hsplit, hval_bump, hpt]
@@ -16551,7 +16551,7 @@ theorem strip1_partial_replication_le_price [DecidableEq L]
                 (Sum.inl ((d0, eg.1), eg.2))))
               / (dl k0 d0 eg.1 eg.2 + 1) := by
           linarith [hratio, div_pos (hA eg heg) hdl1]
-        have hmul := (div_le_iff₀ hdl1).mp hle
+        have hmul := (le_div_iff₀ hdl1).mp hle
         have hεpos : (0:ℝ) < (x (Sum.inr (Sum.inr
               (Sum.inl ((d0, a0.1), a0.2))))
             / (dl k0 d0 a0.1 a0.2 + 1)) / 2 :=
@@ -16559,10 +16559,10 @@ theorem strip1_partial_replication_le_price [DecidableEq L]
             (by linarith [hdl k0 d0 a0.1 a0.2])) two_pos
         nlinarith [hmul, hεpos, hdl k0 d0 eg.1 eg.2]
   obtain ⟨ε, hε, hεA⟩ := hexists
-  set partial : ℝ := ∑ eg ∈ A,
+  set partialVal : ℝ := ∑ eg ∈ A,
     (leafPrices p) d0 eg.1 eg.2 * dl k0 d0 eg.1 eg.2
     with hpartial_def
-  set t : ℝ := ε * (partial
+  set t : ℝ := ε * (partialVal
       - p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d0, k0))))))
       / (2 * p (Sum.inl g0)) with ht_def
   have ht : 0 < t := by
@@ -16640,7 +16640,7 @@ theorem strip1_partial_replication_le_price [DecidableEq L]
                     · rw [add_zero]
                       exact hx_nonneg _
   have hval_bump : MaximumTheorem.val p bump
-      = p (Sum.inl g0) * t - ε * partial
+      = p (Sum.inl g0) * t - ε * partialVal
         + ε * p (Sum.inr (Sum.inr
             (Sum.inr (Sum.inr (d0, k0))))) := by
     rw [val_extendedLeafGoods]
@@ -16655,7 +16655,7 @@ theorem strip1_partial_replication_le_price [DecidableEq L]
             then -(ε * dl k0 d e g) else 0)
           (fun _k => 0)
           (fun d k => if d = d0 ∧ k = k0 then ε else 0)
-        = p (Sum.inl g0) * t - ε * partial
+        = p (Sum.inl g0) * t - ε * partialVal
           + ε * p (Sum.inr (Sum.inr
               (Sum.inr (Sum.inr (d0, k0)))))
     unfold valueLeafGoods valueOf midValue leafValue
@@ -16671,7 +16671,7 @@ theorem strip1_partial_replication_le_price [DecidableEq L]
     have hleaf : (∑ d, ∑ e, ∑ g, (leafPrices p) d e g
           * (if d = d0 ∧ (e, g) ∈ A
               then -(ε * dl k0 d e g) else 0))
-        = -ε * partial := by
+        = -ε * partialVal := by
       have hterm : ∀ d e g, (leafPrices p) d e g
             * (if d = d0 ∧ (e, g) ∈ A
                 then -(ε * dl k0 d e g) else 0)
@@ -16745,12 +16745,12 @@ theorem strip1_partial_replication_le_price [DecidableEq L]
         show p s * (x s + bump s) = p s * x s + p s * bump s
         ring
     have hpt : p (Sum.inl g0) * t
-        = ε * (partial
+        = ε * (partialVal
             - p (Sum.inr (Sum.inr
                 (Sum.inr (Sum.inr (d0, k0)))))) / 2 := by
       rw [ht_def]
       field_simp [(hpRoot g0).ne']
-    have hgap : 0 < ε * (partial
+    have hgap : 0 < ε * (partialVal
         - p (Sum.inr (Sum.inr
             (Sum.inr (Sum.inr (d0, k0)))))) :=
       mul_pos hε (sub_pos.mpr hcon)
@@ -17000,8 +17000,16 @@ theorem leaf_plan_value_below_node
       Finset.sum_congr rfl (fun g _ => hterm e g))]
   rw [Finset.sum_congr rfl (fun e _ => Finset.sum_add_distrib),
     Finset.sum_add_distrib]
-  refine congrArg _ ?_
-  rw [Finset.sum_comm]
+  congr 1
+  have hswap : (∑ e, ∑ g, ∑ k, x (Sum.inr (Sum.inr
+          (Sum.inr (Sum.inr (d, k)))))
+        * ((leafPrices p) d e g * dl k d e g))
+      = ∑ k, ∑ e, ∑ g, x (Sum.inr (Sum.inr
+          (Sum.inr (Sum.inr (d, k)))))
+        * ((leafPrices p) d e g * dl k d e g) := by
+    rw [← Fintype.sum_prod_type, Finset.sum_comm,
+      Fintype.sum_prod_type]
+  rw [hswap]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun e _ => ?_
@@ -17032,9 +17040,8 @@ theorem leaf_plan_value_eq_spend_add_strip1_add_gap
                   * dl k d e g)
               - p (Sum.inr (Sum.inr
                   (Sum.inr (Sum.inr (d, k)))))) := by
-  rw [leaf_plan_value_below_node p x dm dl d]
-  rw [← add_assoc]
-  refine congrArg _ ?_
+  rw [leaf_plan_value_below_node p x dm dl d, add_assoc]
+  congr 1
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun k _ => ?_
   ring
@@ -17060,10 +17067,16 @@ theorem mid_plan_value_eq_spend_add_strip0_add_gap
                   (Sum.inr (Sum.inl k))))) := by
   rw [Finset.sum_congr rfl (fun d _ =>
     mid_plan_value_at_node p x dm dl d),
-    Finset.sum_add_distrib]
-  refine congrArg _ ?_
-  rw [Finset.sum_comm]
-  rw [← Finset.sum_add_distrib]
+    Finset.sum_add_distrib, add_assoc]
+  congr 1
+  have hcomm : (∑ d, ∑ k, x (Sum.inr (Sum.inr
+          (Sum.inr (Sum.inl k))))
+        * ∑ g, midPricesLeaf p d g * dm k d g)
+      = ∑ k, ∑ d, x (Sum.inr (Sum.inr
+          (Sum.inr (Sum.inl k))))
+        * ∑ g, midPricesLeaf p d g * dm k d g :=
+    Finset.sum_comm
+  rw [hcomm, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [Finset.mul_sum]
   ring
@@ -17127,7 +17140,8 @@ theorem jointLeafWealth_eq_goods_add_theta_net_strip
         * (∑ k, J.E.theta i k * (z k).2.2.1 g))
       = ∑ k, J.E.theta i k
           * ∑ g, p (Sum.inl g) * (z k).2.2.1 g := by
-    rw [Finset.sum_comm]
+    rw [Finset.sum_congr rfl (fun g _ => Finset.mul_sum),
+      Finset.sum_comm]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun g _ => ?_
@@ -17137,7 +17151,10 @@ theorem jointLeafWealth_eq_goods_add_theta_net_strip
       = ∑ k, J.E.theta i k
           * ∑ d, ∑ g, p (Sum.inr (Sum.inl (d, g)))
               * (z k).2.2.2.1 d g := by
-    rw [Finset.sum_comm]
+    rw [Finset.sum_congr rfl (fun d _ =>
+        Finset.sum_congr rfl (fun g _ => Finset.mul_sum)),
+      ← Fintype.sum_prod_type, Finset.sum_comm,
+      Fintype.sum_prod_type]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun d _ => ?_
@@ -17163,9 +17180,8 @@ theorem jointLeafWealth_eq_goods_add_theta_net_strip
         = J.E.theta i k
           * p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
       from by ring)]
-  rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib,
-    ← Finset.sum_sub_distrib]
-  refine congrArg _ (Finset.sum_congr rfl fun k _ => ?_)
+  simp only [mul_add, mul_sub, Finset.sum_add_distrib,
+    Finset.sum_sub_distrib]
   ring
 
 /-- Under strip equality at both strips, joint leaf
@@ -17366,6 +17382,7 @@ def cornerTech : SectorTech Unit Bool Bool Unit where
     intro _k s s' a b _ha _hb _hab g
     show a * s g + b * s' g ≤ (a • s + b • s') g
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    exact le_refl _
   stockRoot := fun _ _ => 1
   stockRoot_nonneg := fun _ _ => zero_le_one
   Φ := fun _ s _inv => {out | ∀ g, 0 ≤ out g ∧ out g ≤ s g ∧
@@ -17480,9 +17497,9 @@ def cornerJointEconomy :
   affordCap := by
     constructor
     · intro i g
-      norm_num [cornerEconomy, cornerTech]
+      norm_num [cornerEconomy, cornerTech, Finset.univ_unique]
     · intro i d g
-      norm_num [cornerEconomy, cornerTech]
+      norm_num [cornerEconomy, cornerTech, Finset.univ_unique]
   hendowLeaf_pos := fun _ _ _ _ => one_pos
 
 theorem corner_boxLarge :
@@ -17490,7 +17507,7 @@ theorem corner_boxLarge :
   refine ⟨fun g => ?_, fun d g => ?_, fun d e g => ?_,
     by norm_num [cornerJointEconomy]⟩ <;>
     norm_num [cornerJointEconomy, cornerEconomy,
-      Fin.sum_univ_two]
+      Fin.sum_univ_two, Finset.univ_unique]
 
 /-- Normalised prices for the strict strip discount
 example: root and intermediate goods `3 / 25`, leaf goods
@@ -17660,8 +17677,7 @@ theorem strict_strip_gap_equilibrium_NEGATIVE :
     intro y
     rw [val_extendedLeafGoods]
     unfold valueLeafGoods valueOf midValue leafValue rootValue
-      claimPortfolioValue cornerPrices rootPricesLeaf
-      midPricesLeaf leafPrices
+      claimPortfolioValue cornerPrices
     simp [Fintype.sum_bool]
     ring
   have hwealth : ∀ i, jointLeafWealth cornerJointEconomy
@@ -17729,7 +17745,7 @@ theorem strict_strip_gap_equilibrium_NEGATIVE :
       = 12 / 25 := by
     unfold sectorProfit rootPricesLeaf midPricesLeaf leafPrices
       cornerPrices cornerSector
-    simp [Fintype.sum_bool]
+    simp
     norm_num
   have hprofit_max : ∀ z' : TreeTuple Bool Bool Unit,
       z' ∈ treeTupleSet cornerTech () ->
@@ -17745,7 +17761,7 @@ theorem strict_strip_gap_equilibrium_NEGATIVE :
     have hmid_out : ∀ d, z'.2.2.2.2.1 d () ≤ 1 :=
       fun d => (hfeas.2.2.2.2.1 d ()).2.2
     have hleaf_out : ∀ d e, z'.2.2.2.2.2 d e () ≤ 1 :=
-      fun d e => (hfeas.2.2.2.2.2 d e ()).2.2
+      fun d e => (hfeas.2.2.2.2.2.1 d e ()).2.2
     have hinvR : 0 ≤ z'.2.2.1 () := hfeas.2.2.1 ()
     have hinvM : ∀ d, 0 ≤ z'.2.2.2.1 d () :=
       fun d => hfeas.2.2.2.1 d ()
@@ -17781,9 +17797,8 @@ theorem strict_strip_gap_equilibrium_NEGATIVE :
                 cases s with
                 | inl k => norm_num [cornerPrices]
                 | inr dk => norm_num [cornerPrices]
-  · unfold MaximumTheorem.val cornerPrices
-    simp [Fintype.sum_sum_type, Fintype.sum_prod_type,
-      Fintype.sum_bool]
+  · simp [cornerPrices, Fintype.sum_sum_type,
+      Fintype.sum_prod_type, Fintype.sum_bool]
     norm_num
   · intro i s
     cases s with
@@ -17821,7 +17836,7 @@ theorem strict_strip_gap_equilibrium_NEGATIVE :
   · intro d k
     norm_num [cornerAlloc, Fin.sum_univ_two]
   · simp [midPricesLeaf, cornerPrices, sectorOutMid,
-      cornerSector, Fintype.sum_bool]
+      cornerSector]
     norm_num
   · norm_num [cornerPrices, midPricesLeaf, sectorOutMid,
       cornerSector, Fintype.sum_bool]
@@ -17841,14 +17856,15 @@ theorem strict_strip_gap_equilibrium_NEGATIVE :
       norm_num [sectorOutMid, cornerSector, cornerAlloc] at h1
       linarith
   · intro i
-    fin_cases i <;>
-      simp [cornerAlloc, midPricesLeaf, cornerPrices,
-        sectorOutMid, cornerSector, Fintype.sum_bool] <;>
+    fin_cases i <;> rw [Finset.sum_filter] <;>
+      simp [Fintype.sum_prod_type, Fintype.sum_bool,
+        cornerAlloc, midPricesLeaf, cornerPrices,
+        sectorOutMid, cornerSector] <;>
       norm_num
   · intro d
     cases d <;>
       simp [cornerPrices, leafPrices, sectorOutLeaf,
-        cornerSector, Fintype.sum_bool] <;>
+        cornerSector] <;>
       norm_num
   · norm_num [midNodeSpend, midNodeResources, cornerPrices,
       cornerAlloc, cornerJointEconomy, cornerEconomy,
@@ -17859,8 +17875,7 @@ theorem strict_strip_gap_equilibrium_NEGATIVE :
       cornerSector, midPricesLeaf, leafPrices,
       Fintype.sum_bool]
   · simp [midPricesLeaf, leafPrices, cornerPrices,
-      sectorOutMid, sectorOutLeaf, cornerSector,
-      Fintype.sum_bool]
+      sectorOutMid, sectorOutLeaf, cornerSector]
     norm_num
 
 /-- Equality with a corner is consistent with unboxed
@@ -18387,7 +18402,7 @@ theorem jointLeaf_sharp_dichotomy_node_budget_profit
     intro k d e g
     have hfeas := (mem_treeTupleSet.mp (hsector k).1).1
     exact J.S.Φ_nonneg k ((z k).2.1 d e) 0 _
-      (hfeas.2.2.2.2.2 d e) g
+      (hfeas.2.2.2.2.2.1 d e) g
   have hpartial0 : ∀ k i, (∑ dg ∈ Finset.univ.filter
         (fun dg : D × G => 0 < x i (Sum.inr (Sum.inl dg))),
       midPricesLeaf p dg.1 dg.2 * sectorOutMid z k dg.1 dg.2)
@@ -18479,7 +18494,7 @@ theorem jointLeaf_sharp_dichotomy_node_budget_profit
                 (Ne.symm hne)
             exact hcorner dg.1 dg.2 hpos hx0
           rw [hout0, mul_zero]
-        rw [h1, Finset.sum_product']
+        rw [h1, Fintype.sum_prod_type]
       have hle := hpartial0 k i
       rw [hpartial_eq] at hle
       exact heq (le_antisymm (hstrip0_le k) hle)
@@ -18557,7 +18572,7 @@ theorem jointLeaf_sharp_dichotomy_node_budget_profit
                 (Ne.symm hne)
             exact hcorner eg.1 eg.2 hpos hx0
           rw [hout0, mul_zero]
-        rw [h1, Finset.sum_product']
+        rw [h1, Fintype.sum_prod_type]
       have hle := hpartial1 d k i
       rw [hpartial_eq] at hle
       exact heq (le_antisymm (hstrip1_le d k) hle)
@@ -18664,7 +18679,7 @@ theorem jointLeaf_sharp_dichotomy_witness :
       (∀ d g, (∑ i, x i (Sum.inr (Sum.inl (d, g))))
           + ∑ k, (z k).2.2.2.1 d g = 2) ∧
       (∀ d e g, (∑ i, x i
-            (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))) = 2) ∧
+            (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))) = 2) ∧
       (∀ k i, (∑ dg ∈ Finset.univ.filter
             (fun dg : Bool × Unit =>
               0 < x i (Sum.inr (Sum.inl dg))),
