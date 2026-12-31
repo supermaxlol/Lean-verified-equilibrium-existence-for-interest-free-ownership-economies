@@ -27305,7 +27305,7 @@ theorem orthant_lsc_of_mono_superhomog
   have hev : Filter.Eventually
       (fun t => ∀ g, (1 - η) * x g ≤ t g)
       (nhdsWithin x (sectorStockOrthant G)) := by
-    rw [Filter.eventually_all]
+    apply Filter.eventually_all.mpr
     intro g
     by_cases hxg : x g = 0
     · filter_upwards [self_mem_nhdsWithin] with t ht
@@ -27378,9 +27378,11 @@ theorem sectorOutputValue_continuousOn
       · exact sectorStockOrthant_closed.preimage
           continuous_fst
       · exact (S.Φ_graph_closed k).preimage
-          (continuous_fst.prodMk
-            (continuous_const.prodMk
-              (continuous_subtype_val.comp continuous_snd)))
+          (show Continuous fun p : (G -> ℝ) × box =>
+            (p.1, (0 : G -> ℝ), p.2.1) from
+            continuous_fst.prodMk
+              (continuous_const.prodMk
+                (continuous_subtype_val.comp continuous_snd)))
       · refine isClosed_le
           (f := fun _ : (G -> ℝ) × box => c)
           (g := fun p : (G -> ℝ) × box =>
@@ -27442,7 +27444,7 @@ theorem continuousOn_orthant_comp_max {f : (G -> ℝ) -> ℝ}
     continuous_pi fun g =>
       (continuous_apply g).max continuous_const
   exact hf.comp_continuous hmax
-    fun s g => le_max_right _ _
+    fun s g => le_max_left 0 (s g)
 
 theorem max_stock_eq_of_mem {s : G -> ℝ}
     (hs : s ∈ sectorStockOrthant G) :
@@ -27585,14 +27587,14 @@ theorem sectorNodeLegValue_le_bound
     (hi : i ∈ sectorInvBox S k) :
     sectorNodeLegValue S P k d s i
       ≤ sectorNodeOutputBound S P k d := by
-  have harg : ∀ _e : L, S.Δ k s + i ∈ sectorStockOrthant G :=
+  have harg : ∀ e : L, S.Δ k s + i ∈ sectorStockOrthant G :=
     fun _e g => add_nonneg (S.Δ_nonneg k s hs g) (hi.1 g)
   have hmid := sectorOutputValue_le_bound S k
     (fun g => (P.piMid_pos d g).le) hs
   have hleaf : (∑ e, sectorValueLeaf S P k d e
         (S.Δ k s + i))
       ≤ ∑ e, ∑ g, P.piLeaf d e g * S.bound k g :=
-    Finset.sum_le_sum fun e _ =>
+    Finset.sum_le_sum (s := Finset.univ) fun e _ =>
       sectorValueLeaf_le_bound S P k d e (harg e)
   have hcost : 0 ≤ ∑ g, P.piMid d g * i g :=
     Finset.sum_nonneg fun g _ =>
@@ -27700,7 +27702,7 @@ theorem sectorValueMid_eq_bellman
             * cont.2.2.2 e g)
           ≤ ∑ e, sectorValueLeaf S P k d e
               (S.Δ k s + cont.2.1) :=
-        Finset.sum_le_sum fun e _ => hleaf_le e
+        Finset.sum_le_sum (s := Finset.univ) fun e _ => hleaf_le e
       linarith [hmid_le, hsum]
     rw [← hval]
     exact le_trans hvalue
