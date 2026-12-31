@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 2120,
-  "audited_endpoints": 24241,
+  "audited_endpoints": 24261,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -47729,9 +47729,9 @@
       "stage": "CORE",
       "title": "Depth-two dated-commodity strip trade, sector best response, joint excess-demand assembly, box-nonbinding upgrade, cap-large round, leaf goods market and Kakutani leaf join, strip equality under interiority and resale rebalancing, sharp dichotomy, intermediate node accounting and profit incidence, sequential node spot budget disaggregation, genuine sequential market primitives and existence, incomplete asset span conditional existence, sector node cash budgets and sequential firm choice, genuine firm balance sheet and conditional firm equilibrium, value function recursion, value regularity and Bellman decomposition, depth indexed finite tree recursion",
       "source": "formal/GeneralOwnershipTreeTrade.lean",
-      "source_sha256": "c4a321723bf817726e1dc6d50f0a2078d58a9048be139c8c4dcc1dabc1ed142f",
+      "source_sha256": "6c2e15c91f4f907f686cf178b0a9faae380d506a4565c0853adb0475fad1a8f1",
       "audit_log": "evidence/axioms/GeneralOwnershipTreeTrade.txt",
-      "audit_log_sha256": "e506838f94cc9c17356a99d2fe28a12db7739cf517c253f796500db486659503",
+      "audit_log_sha256": "b39619210bca5b1b1afa028110792792edf8a6e597548ecb1ece509e92f2dd4b",
       "audited_declarations": [
         "GeneralOwnershipTreeTrade.reqRoot_nonneg",
         "GeneralOwnershipTreeTrade.reqMid_nonneg",
@@ -48441,9 +48441,29 @@
         "GeneralOwnershipTreeTrade.jointLeaf_continuation_value_regularity_witness",
         "GeneralOwnershipTreeTrade.household_value_solvency_NEGATIVE",
         "GeneralOwnershipTreeTrade.household_value_c1_cap_NEGATIVE",
-        "GeneralOwnershipTreeTrade.household_value_strict_concavity_NEGATIVE"
+        "GeneralOwnershipTreeTrade.household_value_strict_concavity_NEGATIVE",
+        "GeneralOwnershipTreeTrade.hhSolventSet_isClosed",
+        "GeneralOwnershipTreeTrade.hhSolventSet_frontier",
+        "GeneralOwnershipTreeTrade.hhScaleLeg",
+        "GeneralOwnershipTreeTrade.seqMidSpend_scaleLeg",
+        "GeneralOwnershipTreeTrade.hhLegFeasible_scale",
+        "GeneralOwnershipTreeTrade.hhUtility_stateLeg_continuous",
+        "GeneralOwnershipTreeTrade.hhUtility_leg_le_stateValue",
+        "GeneralOwnershipTreeTrade.hhStateValue_attained_leg",
+        "GeneralOwnershipTreeTrade.hhLegFeasible_xMid_le",
+        "GeneralOwnershipTreeTrade.hhLegFeasible_xLeaf_le",
+        "GeneralOwnershipTreeTrade.seqMidSpend_leg_continuous",
+        "GeneralOwnershipTreeTrade.hhStateValue_continuousOn_solventSet",
+        "GeneralOwnershipTreeTrade.hhStateBoundaryRegularity",
+        "GeneralOwnershipTreeTrade.hhStateBoundaryRegularity_all",
+        "GeneralOwnershipTreeTrade.jointLeaf_boundary_continuity_exists",
+        "GeneralOwnershipTreeTrade.hhWitnessState_continuous",
+        "GeneralOwnershipTreeTrade.hhWitnessState_boundary",
+        "GeneralOwnershipTreeTrade.hhStateValue_witness_tendsto_boundary",
+        "GeneralOwnershipTreeTrade.household_value_boundary_NEGATIVE",
+        "GeneralOwnershipTreeTrade.jointLeaf_boundary_continuity_witness"
       ],
-      "compiled": "CI draft-check run 53023288453; module built, 0 errors, 0 formal warnings, standard axioms only"
+      "compiled": "CI draft-check run 53048557587; module built, 0 errors, 0 formal warnings, standard axioms only"
     }
   },
   "controls": {
