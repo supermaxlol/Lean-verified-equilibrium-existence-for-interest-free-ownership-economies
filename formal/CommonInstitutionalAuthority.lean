@@ -111,4 +111,45 @@ theorem threshold_authority_stable_under_same_classification
   funext i
   simp [authorityWeights, thresholdRule, hClass i]
 
+/-- Collective constitutional comparison induced by a voting rule applied
+to the canonical ownership register. This keeps the ownership state as the
+source of shares and the institutional rule as a separate transformation. -/
+def authorityBeats
+    (rule : VotingRule Holder)
+    (r : OwnershipRegister Holder Object Right Date)
+    (o : Object) (k : Right) (t : Date)
+    (pay : ComputeConstitutionalAmendments.Constitution → Holder → ℝ)
+    (c' c : ComputeConstitutionalAmendments.Constitution) : Prop :=
+  ∃ S : Finset Holder,
+    VotingPower.Decisive (authorityWeights rule r o k t) rule.quota S ∧
+      ∀ i ∈ S, pay c i < pay c' i
+
+/-- The ontology-level collective decision is exactly the existing
+VotingRulesOnMenu decision evaluated at the canonical ownership shares.
+This is the first recovery theorem connecting the common ownership register
+to an existing institutional governance relation. -/
+theorem authority_beats_iff_legacy_beats
+    (rule : VotingRule Holder)
+    (r : OwnershipRegister Holder Object Right Date)
+    (o : Object) (k : Right) (t : Date)
+    (pay : ComputeConstitutionalAmendments.Constitution → Holder → ℝ)
+    (c' c : ComputeConstitutionalAmendments.Constitution) :
+    authorityBeats rule r o k t pay c' c ↔
+      VotingRulesOnMenu.Beats rule pay
+        (ownershipShare r o k t) c' c := by
+  rfl
+
+/-- If a constitution is unbeaten under the legacy rule at the canonical
+ownership shares, it is unbeaten under the ontology-level authority map. -/
+theorem authority_unbeaten_iff_legacy
+    (rule : VotingRule Holder)
+    (r : OwnershipRegister Holder Object Right Date)
+    (o : Object) (k : Right) (t : Date)
+    (pay : ComputeConstitutionalAmendments.Constitution → Holder → ℝ)
+    (menu : Finset ComputeConstitutionalAmendments.Constitution)
+    (c : ComputeConstitutionalAmendments.Constitution) :
+    (c ∈ menu ∧ ∀ c' ∈ menu, ¬ authorityBeats rule r o k t pay c' c) ↔
+      VotingRulesOnMenu.Unbeaten rule pay (ownershipShare r o k t) menu c := by
+  rfl
+
 end CommonInstitutionalAuthority
