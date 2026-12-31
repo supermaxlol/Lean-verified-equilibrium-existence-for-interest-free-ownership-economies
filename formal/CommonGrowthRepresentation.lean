@@ -52,7 +52,7 @@ theorem level_eq_iff_detrended_eq
     simp [detrend, h]
   · intro h
     have h' := congrArg (fun x => g.factor t * x) h
-    simpa [detrend] using h'
+    field_simp [(g.factor_pos t).ne'] at h'
 
 /-- Multiplication by a positive growth scale preserves non-negativity. -/
 theorem restore_nonneg
