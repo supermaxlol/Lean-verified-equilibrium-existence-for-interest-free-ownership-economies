@@ -753,3 +753,80 @@ Quot.sound]
 Classical.choice,
 Quot.sound]
 'GeneralOwnershipTreeTrade.household_value_cap_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStatePlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhPlanOfStateLeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateResources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhSolventSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLegFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhContValue_eq_stateValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqMidSpend_nonneg_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhContFeasible_of_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLegFeasible_of_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhUtility_le_stateValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhSolvent_iff_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue_eq_zero_of_not_solvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateResources_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhSolventSet_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhSolventSet_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateResources_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhSolventSet_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhUtility_leg_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLegSet_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhMixPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqBundle_mixPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhUtility_mixPlan_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqMidSpend_mixPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue_concaveOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue_continuousOn_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue_locallyLipschitzOn_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.hhSum_update_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhUtility_mono_of_cons_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhBumpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateResources_bumpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhSolvent_bumpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue_strict_xRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue_strict_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhBumpA1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateResources_bumpA1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhSolvent_bumpA1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue_mono_a1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue_strict_a1_of_r1_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue_a1_const_of_r1_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.hhBumpA0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue_mono_a0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue_strict_a0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue_b_quotients_decreasing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateRegularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateRegularity_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_continuation_value_regularity_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.hhWitnessZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhWitnessState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhWitness_nodeEndowmentValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhWitness_resources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhStateValue_witness_insolvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_continuation_value_regularity_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.household_value_solvency_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.household_value_c1_cap_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.household_value_strict_concavity_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (9063 jobs).
