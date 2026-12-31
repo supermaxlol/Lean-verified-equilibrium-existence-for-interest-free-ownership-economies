@@ -23656,6 +23656,1664 @@ with net proceeds to initial owners in wealth, the gap
 leg is cash to no one, and retained cash is zero. -/
 
 
+/-! ### Genuine firm balance sheet (R16)
+
+Status: PROVED as stated for the definitions, the equity
+value identity, the conditional embedding, the derived
+strip price equality and the derived bond price sum bound;
+PARTIAL as a firm equilibrium; unconditional existence of a
+firm equilibrium is OPEN and needs a new fixed point.
+
+The model change from R13 and R15 is exact. Output is sold
+for cash: intermediate and leaf output are supply in goods
+clearing and consumption is purchased goods only, with no
+dividend in kind. Investment is bought by the sector for
+cash: households keep full endowments and the theta
+investment deduction of R13 is removed, not charged twice.
+Dividends are chosen cash: `divMid` per unit of root strip
+at each intermediate node, and `divLeaf + divTerm` per unit
+of contingent strip, settled in node spot units, with leaf
+output sold forward at the node and no leaf spot market.
+Strips are equity claims on those cash dividends, traded
+between households; new issuance and dilution are NOWHERE.
+Financing is a theta pro rata cash equity call at the root
+and at every node, a mandatory institutional primitive, plus
+sector node bonds, retained cash and revenue. A positive
+`bond d k` is a sector liability issued at the root and
+repaid at node `d`; a negative value is a sector asset.
+Bond clearing is household holdings equal sector issuance
+at every node. Retained `cashRoot` is carried from the root
+to every node, `cashMid` from a node to terminal
+liquidation `divTerm = cashMid`. Initial sector cash and
+debt are zero primitives, there is no root dividend, and
+terminal stock value is NOWHERE. Cash storage is sector
+only; households have no cash carry field. That asymmetry
+is why the derived bound is `sum rho <= 1`, not equality:
+retained nominal cash has present value term
+`((sum rho) - 1) * cashRoot`, named in
+`firmEquityValueAt_eq_seqSectorProfit_add_cash`, and the
+scalar is not duplicated as physical cash at each node.
+
+Audit caveats, worst first. First, existence is
+conditional, not proved: `jointLeaf_firm_balance_sheet_conditional_exists`
+composes the R15 headline by name and retains the
+implication that strip equality at the returned sequential
+equilibrium together with `sum rho <= 1` yields a firm
+equilibrium at the full payout policy with zero sector
+bonds and zero retained cash. The implication may be
+vacuous at the returned equilibrium, since strip equality
+is not derived there and a strict discount equilibrium does
+not embed: strip equality is necessary, proved in
+`firmEquilibrium_strip_price_eq`, not inserted in the
+predicate. The conditional embedding is therefore a
+degenerate full payout equivalence case, not a renamed R15
+and not unconditional existence. Second, if `sum rho > 1`,
+bond financed retention is unbounded and no sector optimal
+policy exists, proved in
+`firm_no_sector_optimal_of_sum_rho_gt_one` and the NEGATIVE;
+if `sum rho <= 1`, full payout with zero retained cash is
+optimal among financing policies at a profit maximising
+tuple, through the equity value identity. Third, the sector
+objective quantifies over joint tuple and policy deviations
+with financing charged in the equity value, but the root
+tuple choice remains anticipatory present value choice, the
+equity call is mandatory theta pro rata rather than a
+market issuance, and there is no default, no sector
+solvency constraint beyond the balance equations and
+nonnegativity, no value function recursion and no
+sequential price formation. Fourth, `jointLeafBoxLarge`,
+cap affordability and cap slack at equilibrium prices are
+not derived, leaf prices are forward prices at the
+intermediate node, and deriving interiority is not claimed.
+
+Overlap audit, exact names reused. The embedding composes
+`seqEquilibrium` conjuncts, `sectorCashBudgets` and
+`jointLeaf_sector_cash_sequential_exists` by name, with
+`seqSectorProfit`, `seqDivValueRoot`, `seqDivValueMid`,
+`planLeafWithDividends`, `sectorOutMid`, `sectorOutLeaf`,
+`treeTupleSet` and `sectorWitnessTech` reused. The firm
+primitives are new definitions, not renames: `FirmPolicy`,
+`firmPolicyFeasibleAt`, `firmEquityValueAt`, `firmFeasible`
+and `firmEquilibrium` have output sold, investment bought,
+cash dividends, sector bonds and retained cash as fields
+and budget legs.
+
+Leak table, R16.
+* Output: PAID once by goods buyers to the sector as
+  revenue `firmRevMid` and `firmRevLeaf` in the node
+  balance; supply in clearing CANCELS against purchased
+  consumption. No in kind dividend leg remains.
+* Investment: PAID once by the sector to goods sellers as
+  `firmInvRootValue` and `firmInvMidValue` in the balance
+  equations, financed by equity calls, bonds, retained cash
+  and revenue; the theta endowment deduction is removed.
+  Investment goods in clearing CANCELS against endowment
+  supply.
+* Equity calls: PAID by initial owners in theta
+  proportions in household budgets to the sector in the
+  balance equations; aggregate theta shares CANCELS to the
+  full call by `theta_sum`.
+* Sector bonds: PAID by household lenders to the sector at
+  the root at `rho d` per unit and repaid by the sector at
+  the node; holder debit and sector credit CANCELS under
+  bond clearing at every node.
+* Dividends: PAID by the sector in the node balance to
+  strip holders in household node resources, constrained in
+  the same node budget; `divTerm` is terminal liquidation
+  of `cashMid`, counted once in the strip claim.
+* Retained cash: carried once as a balance sheet stock;
+  its present value term is `((sum rho) - 1) * cashRoot`,
+  not physical cash duplicated per node. Initial cash and
+  debt are zero primitives.
+* Strip trades: PAID household to household; initial
+  holdings in theta proportions in root resources. New
+  issuance, dilution and sector strip proceeds: NOWHERE.
+* Strip price gap: zero under the derived equality in
+  `firmEquilibrium_strip_price_eq`; no gap leg is paid to
+  anyone in the predicate.
+* Root dividend, terminal stock value, leaf spot market,
+  household cash carry and capital gains as a separate
+  payment: NOWHERE, and none is claimed.
+
+Witness and NEGATIVE. The numeric witness has every policy
+field strictly positive, both balance equations, strip
+prices equal to the cash dividend claims, and equity value
+equal to sequential profit `3`; it is a feasible policy
+witness, not an equilibrium policy. The headline witness
+applies the conditional headline by name to
+`jointLeafWitnessEconomy` and retains its conjunctions;
+interiority and the bond price sum bound are not asserted
+there. The NEGATIVE drops exactly `sum rho <= 1`: at
+`rho = 1` on two nodes the sum is `2`, an explicit feasible
+tuple and policy admit feasible deviations of arbitrarily
+large equity value, no sector optimal policy exists, and no
+firm equilibrium exists at those prices. -/
+
+/-- A firm financing and dividend policy for every sector:
+theta pro rata cash equity calls at the root and at every
+node, sector node bonds, retained cash from the root to
+every node, chosen cash dividends, retained cash to
+terminal liquidation, and the terminal dividend. -/
+structure FirmPolicy (D K : Type*) where
+  equityRoot : K -> ℝ
+  equityMid : D -> K -> ℝ
+  bond : D -> K -> ℝ
+  cashRoot : K -> ℝ
+  divMid : D -> K -> ℝ
+  divLeaf : D -> K -> ℝ
+  cashMid : D -> K -> ℝ
+  divTerm : D -> K -> ℝ
+
+/-- Intermediate output sale revenue in node spot units. -/
+def firmRevMid (P : SeqPrices D L G K)
+    (tuple : TreeTuple D L G) (d : D) : ℝ :=
+  ∑ g, P.piMid d g * tuple.2.2.2.2.1 d g
+
+/-- Leaf output sale revenue at forward leaf prices in node
+spot units. There is no leaf spot market. -/
+def firmRevLeaf (P : SeqPrices D L G K)
+    (tuple : TreeTuple D L G) (d : D) : ℝ :=
+  ∑ e, ∑ g, P.piLeaf d e g * tuple.2.2.2.2.2 d e g
+
+/-- Root investment purchase value in root spot units. -/
+def firmInvRootValue (P : SeqPrices D L G K)
+    (tuple : TreeTuple D L G) : ℝ :=
+  ∑ g, P.piRoot g * tuple.2.2.1 g
+
+/-- Intermediate investment purchase value in node spot
+units. -/
+def firmInvMidValue (P : SeqPrices D L G K)
+    (tuple : TreeTuple D L G) (d : D) : ℝ :=
+  ∑ g, P.piMid d g * tuple.2.2.2.1 d g
+
+/-- Balance sheet feasibility of a tuple and policy slice
+for sector `k`: the tuple is capped feasible, equity calls,
+retained cash and dividends are nonnegative, the root
+balance finances root investment and retained cash from the
+equity call and bond issuance, every node balance finances
+intermediate investment, dividends, bond repayment and
+retained cash from carried cash, output revenue and the
+node equity call, and terminal liquidation pays `cashMid`
+once as `divTerm`. Initial sector cash and debt are zero:
+no such field exists. -/
+def firmPolicyFeasibleAt (S : SectorTech K D L G)
+    (P : SeqPrices D L G K) (k : K)
+    (tuple : TreeTuple D L G) (pol : FirmPolicy D K) : Prop :=
+  tuple ∈ treeTupleSet S k
+    ∧ 0 ≤ pol.equityRoot k
+    ∧ (∀ d, 0 ≤ pol.equityMid d k)
+    ∧ 0 ≤ pol.cashRoot k
+    ∧ (∀ d, 0 ≤ pol.divMid d k)
+    ∧ (∀ d, 0 ≤ pol.divLeaf d k)
+    ∧ (∀ d, 0 ≤ pol.cashMid d k)
+    ∧ (∀ d, 0 ≤ pol.divTerm d k)
+    ∧ pol.equityRoot k + ∑ d, P.rho d * pol.bond d k
+        = firmInvRootValue P tuple + pol.cashRoot k
+    ∧ (∀ d, pol.cashRoot k + firmRevMid P tuple d
+          + firmRevLeaf P tuple d + pol.equityMid d k
+        = firmInvMidValue P tuple d + pol.divMid d k
+          + pol.divLeaf d k + pol.bond d k
+          + pol.cashMid d k)
+    ∧ ∀ d, pol.divTerm d k = pol.cashMid d k
+
+/-- Equity value of a policy slice in root spot units:
+present value of cash dividends to strip holders, less the
+root equity call and the present value of node equity
+calls. Financing is charged, not free. -/
+def firmEquityValueAt (P : SeqPrices D L G K) (k : K)
+    (pol : FirmPolicy D K) : ℝ :=
+  (∑ d, P.rho d
+      * (pol.divMid d k + pol.divLeaf d k
+        + pol.divTerm d k))
+    - pol.equityRoot k
+    - ∑ d, P.rho d * pol.equityMid d k
+
+/-- Household consumption is purchased goods only. Cash
+dividends enter budgets, not consumption in kind. -/
+def firmConsumption (plan : SeqPlan D L G K) :
+    Node D L -> G -> ℝ :=
+  fun n g => match n with
+    | Sum.inl _ => plan.xRoot g
+    | Sum.inr (Sum.inl d) => plan.xMid d g
+    | Sum.inr (Sum.inr (d, _e)) => plan.xLeaf d _e g
+
+/-- Root household spending: root goods, root strip,
+contingent strip purchases and bond holdings as in
+`seqRootSpend`, plus the theta share of every sector root
+equity call. -/
+def firmRootSpend (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (pol : FirmPolicy D K)
+    (i : I) (plan : SeqPlan D L G K) : ℝ :=
+  seqRootSpend P plan
+    + ∑ k, J.E.theta i k * pol.equityRoot k
+
+/-- Root household resources: full root endowment value,
+with no theta investment deduction, plus theta strip
+values at root purchase prices. -/
+def firmRootResources (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (i : I) : ℝ :=
+  (∑ g, P.piRoot g * J.E.omegaRoot i g)
+    + (∑ k, P.q0 k * J.E.theta i k)
+    + ∑ d, P.rho d * ∑ k, P.r1 d k * J.E.theta i k
+
+/-- Node household spending: intermediate goods, leaf goods
+forward and the final contingent holding, as in
+`seqMidSpend`. -/
+def firmMidSpend (P : SeqPrices D L G K)
+    (plan : SeqPlan D L G K) (d : D) : ℝ :=
+  seqMidSpend P plan d
+
+/-- Node household resources: full intermediate and leaf
+endowment values, contingent strip resale, bond repayment,
+cash dividends on root and contingent strip holdings, less
+the theta share of node equity calls. -/
+def firmMidResources (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (pol : FirmPolicy D K)
+    (i : I) (plan : SeqPlan D L G K) (d : D) : ℝ :=
+  (∑ g, P.piMid d g * J.E.omegaMid i d g)
+    + (∑ e, ∑ g, P.piLeaf d e g * J.E.endowLeaf i d e g)
+    + (∑ k, P.r1 d k * plan.a1 d k)
+    + plan.b d
+    + (∑ k, plan.a0 k * pol.divMid d k)
+    + (∑ k, plan.c1 d k
+        * (pol.divLeaf d k + pol.divTerm d k))
+    - ∑ k, J.E.theta i k * pol.equityMid d k
+
+/-- Household firm feasibility: nonnegative goods and strip
+holdings and the root and node cash budgets. -/
+def firmFeasible (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (pol : FirmPolicy D K)
+    (i : I) (plan : SeqPlan D L G K) : Prop :=
+  (∀ g, 0 ≤ plan.xRoot g)
+    ∧ (∀ d g, 0 ≤ plan.xMid d g)
+    ∧ (∀ d e g, 0 ≤ plan.xLeaf d e g)
+    ∧ (∀ k, 0 ≤ plan.a0 k)
+    ∧ (∀ d k, 0 ≤ plan.a1 d k)
+    ∧ (∀ d k, 0 ≤ plan.c1 d k)
+    ∧ firmRootSpend J P pol i plan
+        ≤ firmRootResources J P i
+    ∧ ∀ d, firmMidSpend P plan d
+        ≤ firmMidResources J P pol i plan d
+
+/-- Firm equilibrium, PARTIAL as a firm equilibrium in the
+section header: every sector tuple and policy slice is
+balance sheet feasible, equity value is maximal over every
+joint tuple and policy deviation and nonnegative, every
+household plan is feasible with budget equality and optimal
+over every firm feasible deviation, goods clear with output
+as supply and investment as demand, strips clear to one,
+and household bond holdings clear against sector bond
+issuance at every node. Strip price equality and
+`sum rho <= 1` are not in the predicate; they are derived
+below. -/
+def firmEquilibrium (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (pol : FirmPolicy D K)
+    (plans : I -> SeqPlan D L G K) : Prop :=
+  (∀ k, firmPolicyFeasibleAt J.S P k (z k) pol
+      ∧ (∀ (tuple' : TreeTuple D L G)
+            (pol' : FirmPolicy D K),
+          firmPolicyFeasibleAt J.S P k tuple' pol' ->
+          firmEquityValueAt P k pol'
+            ≤ firmEquityValueAt P k pol)
+      ∧ 0 ≤ firmEquityValueAt P k pol)
+    ∧ (∀ i, firmFeasible J P pol i (plans i)
+        ∧ firmRootSpend J P pol i (plans i)
+            = firmRootResources J P i
+        ∧ ∀ d, firmMidSpend P (plans i) d
+            = firmMidResources J P pol i (plans i) d)
+    ∧ (∀ i (plan' : SeqPlan D L G K),
+        firmFeasible J P pol i plan' ->
+        J.E.U i (firmConsumption plan')
+          ≤ J.E.U i (firmConsumption (plans i)))
+    ∧ (∀ g, (∑ i, (plans i).xRoot g) + ∑ k, (z k).2.2.1 g
+        = ∑ i, J.E.omegaRoot i g)
+    ∧ (∀ d g, (∑ i, (plans i).xMid d g)
+          + ∑ k, (z k).2.2.2.1 d g
+        = (∑ i, J.E.omegaMid i d g)
+          + ∑ k, (z k).2.2.2.2.1 d g)
+    ∧ (∀ d e g, (∑ i, (plans i).xLeaf d e g)
+        = (∑ i, J.E.endowLeaf i d e g)
+          + ∑ k, (z k).2.2.2.2.2 d e g)
+    ∧ (∀ k, (∑ i, (plans i).a0 k) = 1)
+    ∧ (∀ d k, (∑ i, (plans i).a1 d k) = 1)
+    ∧ (∀ d k, (∑ i, (plans i).c1 d k) = 1)
+    ∧ ∀ d, (∑ i, (plans i).b d) = ∑ k, pol.bond d k
+
+/-- Full payout policy at sector tuples `z`: equity calls
+finance investment exactly, no sector bonds, no retained
+cash, and the whole output revenue is paid as cash
+dividends. -/
+def firmFullPayoutPolicy (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) : FirmPolicy D K where
+  equityRoot := fun k => firmInvRootValue P (z k)
+  equityMid := fun d k => firmInvMidValue P (z k) d
+  bond := fun _ _ => 0
+  cashRoot := fun _ => 0
+  divMid := fun d k => firmRevMid P (z k) d
+  divLeaf := fun d k => firmRevLeaf P (z k) d
+  cashMid := fun _ _ => 0
+  divTerm := fun _ _ => 0
+
+/-- The firm plan corresponding to a sequential plan:
+intermediate and leaf consumption formerly received in
+kind is purchased, so chosen goods rise by strip holdings
+times sector output. Other fields are unchanged. -/
+def firmPlanOfSeqPlan (z : K -> TreeTuple D L G)
+    (plan : SeqPlan D L G K) : SeqPlan D L G K where
+  xRoot := plan.xRoot
+  xMid := fun d g => plan.xMid d g
+    + ∑ k, plan.a0 k * sectorOutMid z k d g
+  xLeaf := fun d e g => plan.xLeaf d e g
+    + ∑ k, plan.c1 d k * sectorOutLeaf z k d e g
+  a0 := plan.a0
+  a1 := plan.a1
+  c1 := plan.c1
+  b := plan.b
+
+/-- Sequential profit in revenue and investment value form,
+used in the equity value identity. -/
+theorem seqSectorProfit_eq_firm_values
+    (P : SeqPrices D L G K) (tuple : TreeTuple D L G) :
+    seqSectorProfit P tuple
+      = (∑ d, P.rho d
+          * (firmRevMid P tuple d + firmRevLeaf P tuple d))
+        - firmInvRootValue P tuple
+        - ∑ d, P.rho d * firmInvMidValue P tuple d := by
+  unfold seqSectorProfit sectorProfit firmRevMid firmRevLeaf
+    firmInvRootValue firmInvMidValue
+  simp only [mul_add, Finset.mul_sum, Finset.sum_add_distrib]
+  ring
+
+/-- Equity value identity, PROVED as stated: at every
+balance sheet feasible tuple and policy, equity value is
+sequential present value profit plus the retained nominal
+cash present value term `((sum rho) - 1) * cashRoot`. Bond
+financing and equity calls cancel exactly; retained cash
+is priced once, not duplicated as physical cash. -/
+theorem firmEquityValueAt_eq_seqSectorProfit_add_cash
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (tuple : TreeTuple D L G)
+    (pol : FirmPolicy D K)
+    (hfeas : firmPolicyFeasibleAt S P k tuple pol) :
+    firmEquityValueAt P k pol
+      = seqSectorProfit P tuple
+        + ((∑ d, P.rho d) - 1) * pol.cashRoot k := by
+  obtain ⟨_hmem, _heqR, _heqM, _hcash, _hdivM, _hdivL,
+    _hcashM, _hdivT, hroot, hnode, hterm⟩ := hfeas
+  have hdiv : ∀ d, pol.divMid d k + pol.divLeaf d k
+        + pol.divTerm d k
+      = pol.cashRoot k + firmRevMid P tuple d
+        + firmRevLeaf P tuple d + pol.equityMid d k
+        - firmInvMidValue P tuple d - pol.bond d k := by
+    intro d
+    have h1 := hnode d
+    have h2 := hterm d
+    linarith
+  have hsum : (∑ d, P.rho d
+        * (pol.divMid d k + pol.divLeaf d k
+          + pol.divTerm d k))
+      = (∑ d, P.rho d) * pol.cashRoot k
+        + (∑ d, P.rho d
+            * (firmRevMid P tuple d
+              + firmRevLeaf P tuple d))
+        + (∑ d, P.rho d * pol.equityMid d k)
+        - (∑ d, P.rho d * firmInvMidValue P tuple d)
+        - ∑ d, P.rho d * pol.bond d k := by
+    rw [Finset.sum_congr rfl (fun d _ => by rw [hdiv d])]
+    simp only [mul_add, mul_sub, Finset.sum_add_distrib,
+      Finset.sum_sub_distrib, ← Finset.sum_mul]
+    ring
+  unfold firmEquityValueAt
+  rw [hsum, seqSectorProfit_eq_firm_values]
+  linarith [hroot]
+
+/-- Full payout is balance sheet feasible at every capped
+feasible tuple: investment and revenue values are
+nonnegative at positive spot prices, and both balance
+equations hold with zero bonds and zero retained cash. -/
+theorem firmFullPayoutPolicy_feasibleAt
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (k : K)
+    (hmem : z k ∈ treeTupleSet S k) :
+    firmPolicyFeasibleAt S P k (z k)
+      (firmFullPayoutPolicy P z) := by
+  rw [mem_treeTupleSet] at hmem
+  obtain ⟨⟨_hsM, _hsL, hiR, hiM, hoM, hoL, _hrecM, _hrecL⟩,
+    _hcapR, _hcapM⟩ := hmem
+  have hinvR : 0 ≤ firmInvRootValue P (z k) :=
+    Finset.sum_nonneg fun g _ =>
+      mul_nonneg (P.piRoot_pos g).le (hiR g)
+  have hinvM : ∀ d, 0 ≤ firmInvMidValue P (z k) d :=
+    fun d => Finset.sum_nonneg fun g _ =>
+      mul_nonneg (P.piMid_pos d g).le (hiM d g)
+  have hrevM : ∀ d, 0 ≤ firmRevMid P (z k) d :=
+    fun d => Finset.sum_nonneg fun g _ =>
+      mul_nonneg (P.piMid_pos d g).le
+        (S.Φ_nonneg k _ _ _ (hoM d) g)
+  have hrevL : ∀ d, 0 ≤ firmRevLeaf P (z k) d :=
+    fun d => Finset.sum_nonneg fun e _ =>
+      Finset.sum_nonneg fun g _ =>
+        mul_nonneg (P.piLeaf_pos d e g).le
+          (S.Φ_nonneg k _ _ _ (hoL d e) g)
+  refine ⟨by rw [mem_treeTupleSet]
+      exact ⟨⟨_hsM, _hsL, hiR, hiM, hoM, hoL, _hrecM,
+        _hrecL⟩, _hcapR, _hcapM⟩,
+    hinvR, hinvM, le_refl 0, hrevM, hrevL,
+    fun _ => le_refl 0, fun _ => le_refl 0, ?_, ?_,
+    fun _ => rfl⟩
+  · simp [firmFullPayoutPolicy]
+  · intro d
+    simp [firmFullPayoutPolicy]
+    ring
+
+/-- Full payout equity value is sequential profit exactly:
+zero retained cash makes the cash carry term zero. -/
+theorem firmEquityValueAt_fullPayout
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (k : K)
+    (hmem : z k ∈ treeTupleSet S k) :
+    firmEquityValueAt P k (firmFullPayoutPolicy P z)
+      = seqSectorProfit P (z k) := by
+  rw [firmEquityValueAt_eq_seqSectorProfit_add_cash S P k
+    (z k) (firmFullPayoutPolicy P z)
+    (firmFullPayoutPolicy_feasibleAt S P z k hmem)]
+  simp [firmFullPayoutPolicy]
+
+/-- Numeric nondegenerate feasible policy witness, not an
+equilibrium policy: unit spot prices, bond price `1 / 2` at
+each of two nodes so `sum rho = 1`, the comparator tuple
+with stocks `3 / 2` and `7 / 4`, investment `1` at both
+legs and output equal to stock, and a policy with every
+field strictly positive satisfying both balance equations.
+Strip prices equal the cash dividend claims and equity
+value equals sequential profit `3`. -/
+theorem firm_balance_sheet_numeric_witness :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (tuple : TreeTuple Bool Bool Unit)
+      (pol : FirmPolicy Bool Unit),
+      tuple ∈ treeTupleSet sectorWitnessTech ()
+      ∧ firmPolicyFeasibleAt sectorWitnessTech P ()
+          tuple pol
+      ∧ (∀ k, 0 < pol.equityRoot k)
+      ∧ (∀ d k, 0 < pol.equityMid d k)
+      ∧ (∀ d k, 0 < pol.bond d k)
+      ∧ (∀ k, 0 < pol.cashRoot k)
+      ∧ (∀ d k, 0 < pol.divMid d k)
+      ∧ (∀ d k, 0 < pol.divLeaf d k)
+      ∧ (∀ d k, 0 < pol.cashMid d k)
+      ∧ (∀ d k, 0 < pol.divTerm d k)
+      ∧ (∑ d, P.rho d) = 1
+      ∧ (∀ k, P.q0 k = ∑ d, P.rho d * pol.divMid d k)
+      ∧ (∀ d k, P.r1 d k
+          = pol.divLeaf d k + pol.divTerm d k)
+      ∧ firmEquityValueAt P () pol = 3
+      ∧ seqSectorProfit P tuple = 3 := by
+  refine ⟨{ piRoot := fun _ => 1
+            piMid := fun _ _ => 1
+            piLeaf := fun _ _ _ => 1
+            q0 := fun _ => 1
+            r1 := fun _ _ => 13 / 4
+            rho := fun _ => 1 / 2
+            piRoot_pos := fun _ => one_pos
+            piMid_pos := fun _ _ => one_pos
+            piLeaf_pos := fun _ _ _ => one_pos
+            q0_nonneg := fun _ => zero_le_one
+            r1_nonneg := fun _ _ => by norm_num
+            rho_pos := fun _ => by norm_num
+            piRoot_sum := by simp
+            piMid_sum := fun _ => by simp },
+    ((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4),
+      (fun _ => 1), (fun _ _ => 1), (fun _ _ => 3 / 2),
+      (fun _ _ _ => 7 / 4)),
+    { equityRoot := fun _ => 1
+      equityMid := fun _ _ => 1 / 4
+      bond := fun _ _ => 1 / 2
+      cashRoot := fun _ => 1 / 2
+      divMid := fun _ _ => 1
+      divLeaf := fun _ _ => 11 / 4
+      cashMid := fun _ _ => 1 / 2
+      divTerm := fun _ _ => 1 / 2 },
+    ?_, ?_, fun _ => one_pos,
+    fun _ _ => by norm_num, fun _ _ => by norm_num,
+    fun _ => by norm_num, fun _ _ => one_pos,
+    fun _ _ => by norm_num, fun _ _ => by norm_num,
+    fun _ _ => by norm_num, ?_, fun _ => ?_,
+    fun _ _ => by norm_num, ?_, ?_⟩
+  · rw [mem_treeTupleSet]
+    refine ⟨⟨fun d g => by norm_num, fun d e g => by
+        norm_num, fun g => zero_le_one,
+        fun d g => zero_le_one,
+        fun d => by
+          intro g
+          exact ⟨by norm_num, le_refl _, by norm_num⟩,
+        fun d e => by
+          intro g
+          exact ⟨by norm_num, le_refl _, by norm_num⟩,
+        fun d g => ?_, fun d e g => ?_⟩,
+      fun g => le_refl 1, fun d g => le_refl 1⟩
+    · norm_num [sectorWitnessTech]
+    · norm_num [sectorWitnessTech]
+  · refine ⟨?_, zero_le_one, fun _ => by norm_num,
+      by norm_num, fun _ => zero_le_one,
+      fun _ => by norm_num, fun _ => by norm_num,
+      fun _ => by norm_num, ?_, fun d => ?_,
+      fun _ => rfl⟩
+    · rw [mem_treeTupleSet]
+      refine ⟨⟨fun d g => by norm_num, fun d e g => by
+          norm_num, fun g => zero_le_one,
+          fun d g => zero_le_one,
+          fun d => by
+            intro g
+            exact ⟨by norm_num, le_refl _, by norm_num⟩,
+          fun d e => by
+            intro g
+            exact ⟨by norm_num, le_refl _, by norm_num⟩,
+          fun d g => ?_, fun d e g => ?_⟩,
+        fun g => le_refl 1, fun d g => le_refl 1⟩
+      · norm_num [sectorWitnessTech]
+      · norm_num [sectorWitnessTech]
+    · norm_num [firmInvRootValue, Fintype.sum_bool]
+    · norm_num [firmRevMid, firmRevLeaf, firmInvMidValue,
+        Fintype.sum_bool]
+  · norm_num [Fintype.sum_bool]
+  · norm_num [Fintype.sum_bool]
+  · norm_num [firmEquityValueAt, Fintype.sum_bool]
+  · norm_num [seqSectorProfit, sectorProfit,
+      Fintype.sum_bool]
+
+/-- Purchased consumption at the firm plan of a sequential
+plan equals sequential consumption with dividends in kind:
+the same goods are bought instead of received. -/
+theorem firmConsumption_firmPlanOfSeqPlan
+    (z : K -> TreeTuple D L G) (plan : SeqPlan D L G K) :
+    firmConsumption (firmPlanOfSeqPlan z plan)
+      = planLeafWithDividends (sectorOutMid z)
+          (sectorOutLeaf z) (seqBundle plan) := by
+  funext n g
+  cases n with
+  | inl _ => rfl
+  | inr n =>
+      cases n with
+      | inl d =>
+          simp [firmConsumption, firmPlanOfSeqPlan,
+            planLeafWithDividends, seqBundle, sectorOutMid]
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          simp [firmConsumption, firmPlanOfSeqPlan,
+            planLeafWithDividends, seqBundle, sectorOutLeaf]
+
+/-- Theta shares of root investment value aggregate to the
+theta deduction term in sequential root resources. -/
+theorem firm_theta_invRoot_sum
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) :
+    (∑ g, P.piRoot g
+        * ∑ k, J.E.theta i k * (z k).2.2.1 g)
+      = ∑ k, J.E.theta i k * firmInvRootValue P (z k) := by
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  unfold firmInvRootValue
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun g _ => by ring
+
+/-- Theta shares of node investment value aggregate to the
+theta deduction term in sequential node resources. -/
+theorem firm_theta_invMid_sum
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (d : D) :
+    (∑ g, P.piMid d g
+        * ∑ k, J.E.theta i k * (z k).2.2.2.1 d g)
+      = ∑ k, J.E.theta i k * firmInvMidValue P (z k) d := by
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  unfold firmInvMidValue
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun g _ => by ring
+
+/-- Firm root resources are sequential root resources plus
+the theta investment value now charged as an equity call
+instead of deducted from endowment. Wealth is rederived,
+not charged twice. -/
+theorem firmRootResources_eq_seq_add_theta_inv
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) :
+    firmRootResources J P i
+      = seqRootResources J P z i
+        + ∑ k, J.E.theta i k * firmInvRootValue P (z k) := by
+  unfold firmRootResources seqRootResources
+  simp only [mul_sub, Finset.sum_sub_distrib]
+  rw [firm_theta_invRoot_sum]
+  ring
+
+/-- Node spending at the firm plan of a sequential plan is
+sequential node spending plus the cash value of dividends
+formerly received in kind, now purchased. -/
+theorem firmMidSpend_firmPlanOfSeqPlan
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (plan : SeqPlan D L G K) (d : D) :
+    firmMidSpend P (firmPlanOfSeqPlan z plan) d
+      = seqMidSpend P plan d
+        + (∑ k, plan.a0 k * firmRevMid P (z k) d)
+        + ∑ k, plan.c1 d k * firmRevLeaf P (z k) d := by
+  have hmid : (∑ g, P.piMid d g
+        * (plan.xMid d g
+          + ∑ k, plan.a0 k * sectorOutMid z k d g))
+      = (∑ g, P.piMid d g * plan.xMid d g)
+        + ∑ k, plan.a0 k * firmRevMid P (z k) d := by
+    rw [Finset.sum_congr rfl (fun g _ => by
+      rw [mul_add])]
+    rw [Finset.sum_add_distrib, Finset.sum_comm]
+    refine congrArg _ (Finset.sum_congr rfl fun k _ => ?_)
+    unfold firmRevMid sectorOutMid
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun g _ => by ring
+  have hleaf : (∑ e, ∑ g, P.piLeaf d e g
+        * (plan.xLeaf d e g
+          + ∑ k, plan.c1 d k * sectorOutLeaf z k d e g))
+      = (∑ e, ∑ g, P.piLeaf d e g * plan.xLeaf d e g)
+        + ∑ k, plan.c1 d k * firmRevLeaf P (z k) d := by
+    rw [Finset.sum_congr rfl (fun e _ =>
+      Finset.sum_congr rfl (fun g _ => by rw [mul_add]))]
+    simp only [Finset.sum_add_distrib]
+    rw [Finset.sum_comm]
+    refine congrArg _ (Finset.sum_congr rfl fun k _ => ?_)
+    unfold firmRevLeaf sectorOutLeaf
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun e _ => ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun g _ => by ring
+  unfold firmMidSpend seqMidSpend firmPlanOfSeqPlan
+  rw [hmid, hleaf]
+  ring
+
+/-- Node resources at full payout are sequential node
+resources plus cash dividends on strip holdings. The theta
+node equity call replaces the theta investment deduction. -/
+theorem firmMidResources_fullPayout
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (plan : SeqPlan D L G K) (d : D) :
+    firmMidResources J P (firmFullPayoutPolicy P z) i plan d
+      = seqMidResources J P z i plan d
+        + (∑ k, plan.a0 k * firmRevMid P (z k) d)
+        + ∑ k, plan.c1 d k * firmRevLeaf P (z k) d := by
+  unfold firmMidResources seqMidResources
+    seqNodeEndowmentValue firmFullPayoutPolicy
+  simp only [add_zero]
+  rw [show (∑ g, P.piMid d g * (J.E.omegaMid i d g
+        - ∑ k, J.E.theta i k * (z k).2.2.2.1 d g))
+      = (∑ g, P.piMid d g * J.E.omegaMid i d g)
+        - ∑ k, J.E.theta i k
+            * firmInvMidValue P (z k) d from by
+    simp only [mul_sub, Finset.sum_sub_distrib]
+    rw [firm_theta_invMid_sum]]
+  ring
+
+/-- Conditional embedding, PROVED as stated and PARTIAL as
+firm equilibrium existence: a sequential equilibrium at
+which both strip prices equal cash dividend value and
+`sum rho <= 1` is a firm equilibrium at the full payout
+policy, with purchased consumption equal to sequential
+consumption with dividends in kind. Strip equality is
+necessary for this embedding; a strict discount sequential
+equilibrium does not embed. Household optimality is proved
+by the sequential deviation with zero root and contingent
+strip holdings and bond holdings raised by the intermediate
+dividend claim, at the same goods. -/
+theorem firmEquilibrium_of_seqEquilibrium_of_strip_eq
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans)
+    (hq0 : ∀ k, P.q0 k
+      = seqDivValueRoot P (sectorOutMid z) k)
+    (hr1 : ∀ d k, P.r1 d k
+      = seqDivValueMid P (sectorOutLeaf z) d k)
+    (hrho : (∑ d, P.rho d) ≤ 1) :
+    firmEquilibrium J P z (firmFullPayoutPolicy P z)
+        (fun i => firmPlanOfSeqPlan z (plans i))
+      ∧ ∀ i, firmConsumption (firmPlanOfSeqPlan z (plans i))
+          = planLeafWithDividends (sectorOutMid z)
+              (sectorOutLeaf z) (seqBundle (plans i)) := by
+  obtain ⟨hsector, hhouse, hopt, hclearR, hclearM, hclearL,
+    ha0clear, ha1clear, hc1clear, hbondclear, _hq0le,
+    _hr1le⟩ := heq
+  have hq0' : ∀ k, P.q0 k
+      = ∑ d, P.rho d * firmRevMid P (z k) d := by
+    intro k
+    rw [hq0 k]
+    unfold seqDivValueRoot firmRevMid sectorOutMid
+  have hr1' : ∀ d k, P.r1 d k = firmRevLeaf P (z k) d := by
+    intro d k
+    rw [hr1 d k]
+    unfold seqDivValueMid firmRevLeaf sectorOutLeaf
+  have houtM : ∀ k d g, 0 ≤ sectorOutMid z k d g := by
+    intro k d g
+    have hmem := (hsector k).1
+    rw [mem_treeTupleSet] at hmem
+    exact J.S.Φ_nonneg k _ _ _ (hmem.1.2.2.2.2.1 d) g
+  have houtL : ∀ k d e g, 0 ≤ sectorOutLeaf z k d e g := by
+    intro k d e g
+    have hmem := (hsector k).1
+    rw [mem_treeTupleSet] at hmem
+    exact J.S.Φ_nonneg k _ _ _ (hmem.1.2.2.2.2.2.1 d e) g
+  refine ⟨⟨fun k => ⟨firmFullPayoutPolicy_feasibleAt J.S P z k
+        (hsector k).1, fun tuple' pol' hfeas' => ?_,
+      by rw [firmEquityValueAt_fullPayout J.S P z k
+          (hsector k).1]
+        exact (hsector k).2.2⟩,
+    fun i => ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_⟩,
+    fun i dev hdev => ?_, hclearR, fun d g => ?_,
+    fun d e g => ?_, ha0clear, ha1clear, hc1clear,
+    fun d => by rw [hbondclear d]; simp [firmFullPayoutPolicy]⟩,
+    fun i => firmConsumption_firmPlanOfSeqPlan z (plans i)⟩
+  · rw [firmEquityValueAt_eq_seqSectorProfit_add_cash J.S P k
+        tuple' pol' hfeas',
+      firmEquityValueAt_fullPayout J.S P z k (hsector k).1]
+    have hmax := (hsector k).2.1 tuple' hfeas'.1
+    have hcash : 0 ≤ pol'.cashRoot k := hfeas'.2.2.2.1
+    have hterm : ((∑ d, P.rho d) - 1) * pol'.cashRoot k ≤ 0 :=
+      mul_nonpos_of_nonpos_of_nonneg (by linarith) hcash
+    linarith
+  · exact (hhouse i).1.1
+  · intro d g
+    refine add_nonneg ((hhouse i).1.2.1 d g) ?_
+    exact Finset.sum_nonneg fun k _ =>
+      mul_nonneg ((hhouse i).1.2.2.2.1 k) (houtM k d g)
+  · intro d e g
+    refine add_nonneg ((hhouse i).1.2.2.1 d e g) ?_
+    exact Finset.sum_nonneg fun k _ =>
+      mul_nonneg ((hhouse i).1.2.2.2.2.2.1 d k)
+        (houtL k d e g)
+  · exact (hhouse i).1.2.2.2.1
+  · exact (hhouse i).1.2.2.2.2.1
+  · exact (hhouse i).1.2.2.2.2.2.1
+  · have hspend : firmRootSpend J P
+          (firmFullPayoutPolicy P z) i
+          (firmPlanOfSeqPlan z (plans i))
+        = seqRootSpend P (plans i)
+          + ∑ k, J.E.theta i k
+              * firmInvRootValue P (z k) := rfl
+    rw [hspend, firmRootResources_eq_seq_add_theta_inv,
+      (hhouse i).2.1]
+  · intro d
+    rw [firmMidSpend_firmPlanOfSeqPlan,
+      firmMidResources_fullPayout, (hhouse i).2.2.1 d]
+  · have hspend : firmRootSpend J P
+          (firmFullPayoutPolicy P z) i
+          (firmPlanOfSeqPlan z (plans i))
+        = seqRootSpend P (plans i)
+          + ∑ k, J.E.theta i k
+              * firmInvRootValue P (z k) := rfl
+    rw [hspend, firmRootResources_eq_seq_add_theta_inv,
+      (hhouse i).2.1]
+  · intro d
+    rw [firmMidSpend_firmPlanOfSeqPlan,
+      firmMidResources_fullPayout, (hhouse i).2.2.1 d]
+  · -- Household optimality through the sequential deviation.
+    set devSeq : SeqPlan D L G K :=
+      { xRoot := dev.xRoot
+        xMid := dev.xMid
+        xLeaf := dev.xLeaf
+        a0 := fun _ => 0
+        a1 := dev.a1
+        c1 := fun _ _ => 0
+        b := fun d => dev.b d
+          + ∑ k, dev.a0 k * firmRevMid P (z k) d } with hdevSeq
+    have hqsum : (∑ k, P.q0 k * dev.a0 k)
+        = ∑ d, P.rho d
+            * ∑ k, dev.a0 k * firmRevMid P (z k) d := by
+      rw [Finset.sum_congr rfl (fun k _ => by rw [hq0' k]),
+        Finset.sum_comm]
+      refine Finset.sum_congr rfl fun d _ => ?_
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun k _ => by ring
+    have hrootSeq : seqRootSpend P devSeq
+        = firmRootSpend J P (firmFullPayoutPolicy P z) i dev
+          - ∑ k, J.E.theta i k
+              * firmInvRootValue P (z k) := by
+      unfold firmRootSpend seqRootSpend firmFullPayoutPolicy
+      simp only [hdevSeq, mul_zero, Finset.sum_const_zero,
+        add_zero]
+      rw [show (∑ d, P.rho d
+            * ((∑ k, P.r1 d k * dev.a1 d k)
+              + (dev.b d
+                + ∑ k, dev.a0 k * firmRevMid P (z k) d)))
+          = (∑ d, P.rho d
+              * ((∑ k, P.r1 d k * dev.a1 d k) + dev.b d))
+            + ∑ k, P.q0 k * dev.a0 k from by
+        rw [← hqsum]
+        simp only [mul_add, Finset.sum_add_distrib]
+        ring]
+      ring
+    have hrootFeas : seqRootBudget J P z i devSeq := by
+      unfold seqRootBudget
+      rw [hrootSeq]
+      have h1 := hdev.2.2.2.2.2.2.1
+      rw [firmRootResources_eq_seq_add_theta_inv] at h1
+      linarith
+    have hmidFeas : ∀ d, seqMidBudget J P z i devSeq d := by
+      intro d
+      have hspend : seqMidSpend P devSeq d
+          = firmMidSpend P dev d
+            - ∑ k, dev.c1 d k * firmRevLeaf P (z k) d := by
+        unfold firmMidSpend seqMidSpend
+        simp only [hdevSeq, mul_zero, Finset.sum_const_zero,
+          add_zero]
+        have h1 : (∑ k, P.r1 d k * dev.c1 d k)
+            = ∑ k, dev.c1 d k * firmRevLeaf P (z k) d :=
+          Finset.sum_congr rfl fun k _ => by
+            rw [hr1' d k]; ring
+        linarith [h1]
+      have hres : seqMidResources J P z i devSeq d
+          = firmMidResources J P (firmFullPayoutPolicy P z)
+              i dev d
+            - ∑ k, dev.c1 d k * firmRevLeaf P (z k) d := by
+        rw [firmMidResources_fullPayout]
+        unfold seqMidResources
+        simp only [hdevSeq]
+        ring
+      unfold seqMidBudget
+      rw [hspend, hres]
+      have h1 := hdev.2.2.2.2.2.2.2 d
+      linarith
+    have hseqFeas : seqFeasible J P z i devSeq :=
+      ⟨hdev.1, hdev.2.1, hdev.2.2.1, fun _ => le_refl 0,
+        hdev.2.2.2.2.1, fun _ _ => le_refl 0, hrootFeas,
+        hmidFeas⟩
+    have hcons : planLeafWithDividends (sectorOutMid z)
+          (sectorOutLeaf z) (seqBundle devSeq)
+        = firmConsumption dev := by
+      funext n g
+      cases n with
+      | inl _ => rfl
+      | inr n =>
+          cases n with
+          | inl d =>
+              simp [hdevSeq, planLeafWithDividends, seqBundle,
+                firmConsumption]
+          | inr de =>
+              obtain ⟨d, e⟩ := de
+              simp [hdevSeq, planLeafWithDividends, seqBundle,
+                firmConsumption]
+    have hle := hopt i devSeq hseqFeas
+    rw [hcons, ← firmConsumption_firmPlanOfSeqPlan] at hle
+    exact hle
+  · have hsum : (∑ i, (firmPlanOfSeqPlan z (plans i)).xMid d g)
+        = (∑ i, (plans i).xMid d g)
+          + ∑ k, (z k).2.2.2.2.1 d g := by
+      unfold firmPlanOfSeqPlan sectorOutMid
+      rw [Finset.sum_add_distrib, Finset.sum_comm]
+      refine congrArg _ (Finset.sum_congr rfl fun k _ => ?_)
+      rw [← Finset.sum_mul, ha0clear k, one_mul]
+    rw [hsum]
+    have h1 := hclearM d g
+    linarith
+  · have hsum : (∑ i,
+          (firmPlanOfSeqPlan z (plans i)).xLeaf d e g)
+        = (∑ i, (plans i).xLeaf d e g)
+          + ∑ k, (z k).2.2.2.2.2 d e g := by
+      unfold firmPlanOfSeqPlan sectorOutLeaf
+      rw [Finset.sum_add_distrib, Finset.sum_comm]
+      refine congrArg _ (Finset.sum_congr rfl fun k _ => ?_)
+      rw [← Finset.sum_mul, hc1clear d k, one_mul]
+    rw [hsum, hclearL d e g]
+
+/-- R16 headline, PROVED as stated under `jointLeafBoxLarge`
+and PARTIAL as a firm equilibrium. There exist sequential
+prices, sector tuples and household plans forming a
+sequential equilibrium with sector cash budgets, node
+optimality and required investment, and if at that returned
+equilibrium both strip prices equal cash dividend value and
+`sum rho <= 1`, then there are firm plans forming a firm
+equilibrium at the full payout policy with purchased
+consumption equal to sequential consumption. The implication
+may be vacuous at the returned equilibrium: conditional
+existence is not existence, and unconditional firm
+equilibrium existence remains OPEN. The proof composes
+`jointLeaf_sector_cash_sequential_exists` and
+`firmEquilibrium_of_seqEquilibrium_of_strip_eq` by name. -/
+theorem jointLeaf_firm_balance_sheet_conditional_exists
+    [DecidableEq L]
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J) :
+    ∃ (P : SeqPrices D L G K)
+      (z : K -> TreeTuple D L G)
+      (plans : I -> SeqPlan D L G K),
+      seqEquilibrium J P z plans
+      ∧ sectorCashBudgets J P z plans
+      ∧ (∀ k d, sectorNodeOptimal J.S P k d ((z k).1 d)
+            (sectorContOf (z k) d))
+      ∧ (∀ k, (∀ g, (z k).2.2.1 g
+              = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+                  (fun _ => (z k).1) k g)
+            ∧ ∀ d g, (z k).2.2.2.1 d g
+                = reqMid J.S.Δ (fun _ => (z k).1)
+                    (fun _ => (z k).2.1) k d g)
+      ∧ ((∀ k, P.q0 k
+              = seqDivValueRoot P (sectorOutMid z) k)
+            ∧ (∀ d k, P.r1 d k
+                = seqDivValueMid P (sectorOutLeaf z) d k)
+            ∧ (∑ d, P.rho d) ≤ 1
+            -> ∃ firmPlans : I -> SeqPlan D L G K,
+                firmEquilibrium J P z
+                    (firmFullPayoutPolicy P z) firmPlans
+                  ∧ ∀ i, firmConsumption (firmPlans i)
+                      = planLeafWithDividends
+                          (sectorOutMid z) (sectorOutLeaf z)
+                          (seqBundle (plans i))) := by
+  obtain ⟨P, z, plans, heq, hcash, hnode, hreq⟩ :=
+    jointLeaf_sector_cash_sequential_exists J hM
+  refine ⟨P, z, plans, heq, hcash, hnode, hreq,
+    fun ⟨hq0, hr1, hrho⟩ => ?_⟩
+  obtain ⟨hfirm, hcons⟩ :=
+    firmEquilibrium_of_seqEquilibrium_of_strip_eq J P z
+      plans heq hq0 hr1 hrho
+  exact ⟨fun i => firmPlanOfSeqPlan z (plans i), hfirm,
+    hcons⟩
+
+/-- R16 witness, applying the conditional headline by name
+to `jointLeafWitnessEconomy` and retaining the sequential
+equilibrium, cash budget, node optimality, required
+investment and conditional firm equilibrium conjunctions,
+with box bound `10` and initial holdings one half.
+Interiority, strip equality and the bond price sum bound
+are not asserted. -/
+theorem jointLeaf_firm_balance_sheet_witness :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium jointLeafWitnessEconomy P z plans
+      ∧ sectorCashBudgets jointLeafWitnessEconomy P z plans
+      ∧ (∀ k d, sectorNodeOptimal jointLeafWitnessEconomy.S
+            P k d ((z k).1 d) (sectorContOf (z k) d))
+      ∧ (∀ k, (∀ g, (z k).2.2.1 g
+              = reqRoot jointLeafWitnessEconomy.S.Δ
+                  (fun _ =>
+                    jointLeafWitnessEconomy.S.stockRoot k)
+                  (fun _ => (z k).1) k g)
+            ∧ ∀ d g, (z k).2.2.2.1 d g
+                = reqMid jointLeafWitnessEconomy.S.Δ
+                    (fun _ => (z k).1) (fun _ => (z k).2.1)
+                    k d g)
+      ∧ ((∀ k, P.q0 k
+              = seqDivValueRoot P (sectorOutMid z) k)
+            ∧ (∀ d k, P.r1 d k
+                = seqDivValueMid P (sectorOutLeaf z) d k)
+            ∧ (∑ d, P.rho d) ≤ 1
+            -> ∃ firmPlans :
+                Fin 2 -> SeqPlan Bool Bool Unit Unit,
+                firmEquilibrium jointLeafWitnessEconomy P z
+                    (firmFullPayoutPolicy P z) firmPlans
+                  ∧ ∀ i, firmConsumption (firmPlans i)
+                      = planLeafWithDividends
+                          (sectorOutMid z) (sectorOutLeaf z)
+                          (seqBundle (plans i)))
+      ∧ jointLeafWitnessEconomy.M = 10
+      ∧ ∀ i k, leafWitnessEconomy.theta i k = 1 / 2 := by
+  obtain ⟨P, z, plans, heq, hcash, hnode, hreq, hcond⟩ :=
+    jointLeaf_firm_balance_sheet_conditional_exists
+      jointLeafWitnessEconomy jointLeafWitness_boxLarge
+  exact ⟨P, z, plans, heq, hcash, hnode, hreq, hcond, rfl,
+    fun i k => rfl⟩
+
+/-- Cash carry arbitrage, PROVED as stated: if
+`sum rho > 1`, every feasible tuple and policy admit a
+feasible policy deviation of arbitrarily large equity
+value, by issuing sector bonds, retaining the proceeds as
+cash carried to every node, and paying the excess as
+intermediate dividends. Hence no sector optimal policy
+exists at such prices. -/
+theorem firm_no_sector_optimal_of_sum_rho_gt_one
+    (S : SectorTech K D L G) (P : SeqPrices D L G K)
+    (k : K) (hsum : 1 < ∑ d, P.rho d)
+    (tuple : TreeTuple D L G) (pol : FirmPolicy D K)
+    (hfeas : firmPolicyFeasibleAt S P k tuple pol)
+    (T : ℝ) :
+    ∃ pol' : FirmPolicy D K,
+      firmPolicyFeasibleAt S P k tuple pol'
+      ∧ T < firmEquityValueAt P k pol' := by
+  obtain ⟨hmem, heqR, heqM, hcash, hdivM, hdivL, hcashM,
+    hdivT, hroot, hnode, hterm⟩ := hfeas
+  have hrho_pos : 0 < ∑ d, P.rho d :=
+    Finset.sum_pos (fun d _ => P.rho_pos d)
+      ⟨Classical.arbitrary D, Finset.mem_univ _⟩
+  set t : ℝ := (|T| + |firmEquityValueAt P k pol| + 1)
+    / ((∑ d, P.rho d) * ((∑ d, P.rho d) - 1)) with ht
+  have ht_pos : 0 < t := by
+    rw [ht]
+    refine div_pos ?_ (mul_pos hrho_pos (by linarith))
+    have h1 : 0 ≤ |T| := abs_nonneg T
+    have h2 : 0 ≤ |firmEquityValueAt P k pol| :=
+      abs_nonneg _
+    linarith
+  refine ⟨{ equityRoot := pol.equityRoot
+            equityMid := pol.equityMid
+            bond := fun d k' => pol.bond d k'
+              + if k' = k then t else 0
+            cashRoot := fun k' => pol.cashRoot k'
+              + if k' = k then t * (∑ d, P.rho d) else 0
+            divMid := fun d k' => pol.divMid d k'
+              + if k' = k
+                  then t * ((∑ d, P.rho d) - 1) else 0
+            divLeaf := pol.divLeaf
+            cashMid := pol.cashMid
+            divTerm := pol.divTerm }, ?_, ?_⟩
+  · refine ⟨hmem, heqR, heqM, ?_, ?_, hdivL, hcashM, hdivT,
+      ?_, fun d => ?_, hterm⟩
+    · simp only [if_pos rfl]
+      have h1 : 0 ≤ t * (∑ d, P.rho d) :=
+        mul_nonneg ht_pos.le hrho_pos.le
+      linarith
+    · intro d
+      simp only [if_pos rfl]
+      have h1 : 0 ≤ t * ((∑ d, P.rho d) - 1) :=
+        mul_nonneg ht_pos.le (by linarith)
+      have h2 := hdivM d
+      linarith
+    · simp only [if_pos rfl]
+      have hsum_bond : (∑ d, P.rho d
+            * (pol.bond d k + t))
+          = (∑ d, P.rho d * pol.bond d k)
+            + t * (∑ d, P.rho d) := by
+        simp only [mul_add, Finset.sum_add_distrib,
+          ← Finset.sum_mul]
+        ring
+      rw [hsum_bond]
+      linarith [hroot]
+    · simp only [if_pos rfl]
+      have h1 := hnode d
+      linarith
+  · have hvalue : firmEquityValueAt P k
+          { equityRoot := pol.equityRoot
+            equityMid := pol.equityMid
+            bond := fun d k' => pol.bond d k'
+              + if k' = k then t else 0
+            cashRoot := fun k' => pol.cashRoot k'
+              + if k' = k then t * (∑ d, P.rho d) else 0
+            divMid := fun d k' => pol.divMid d k'
+              + if k' = k
+                  then t * ((∑ d, P.rho d) - 1) else 0
+            divLeaf := pol.divLeaf
+            cashMid := pol.cashMid
+            divTerm := pol.divTerm }
+        = firmEquityValueAt P k pol
+          + t * ((∑ d, P.rho d)
+              * ((∑ d, P.rho d) - 1)) := by
+      unfold firmEquityValueAt
+      simp only [if_pos rfl]
+      have hsum_div : (∑ d, P.rho d
+            * (pol.divMid d k
+                + t * ((∑ d, P.rho d) - 1)
+              + pol.divLeaf d k + pol.divTerm d k))
+          = (∑ d, P.rho d
+              * (pol.divMid d k + pol.divLeaf d k
+                + pol.divTerm d k))
+            + t * ((∑ d, P.rho d)
+                * ((∑ d, P.rho d) - 1)) := by
+        simp only [mul_add, Finset.sum_add_distrib,
+          ← Finset.sum_mul]
+        ring
+      rw [hsum_div]
+      ring
+    rw [hvalue, ht]
+    rw [div_mul_cancel₀]
+    · have h1 : T ≤ |T| := le_abs_self T
+      have h2 : -firmEquityValueAt P k pol
+          ≤ |firmEquityValueAt P k pol| :=
+        neg_le_abs _
+      linarith
+    · exact ne_of_gt (mul_pos hrho_pos (by linarith))
+
+/-- Derived bond price sum bound, PROVED as stated: at
+every firm equilibrium with a nonempty sector set,
+`sum rho <= 1`. The bound is not in the predicate; it
+follows from sector optimality against bond financed cash
+retention. With no sector the sector leg is vacuous and no
+bound is claimed. -/
+theorem firmEquilibrium_sum_rho_le_one
+    [Nonempty K]
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (pol : FirmPolicy D K)
+    (plans : I -> SeqPlan D L G K)
+    (heq : firmEquilibrium J P z pol plans) :
+    (∑ d, P.rho d) ≤ 1 := by
+  by_contra hgt
+  push Not at hgt
+  obtain ⟨k⟩ := inferInstanceAs (Nonempty K)
+  obtain ⟨pol', hfeas', hgt'⟩ :=
+    firm_no_sector_optimal_of_sum_rho_gt_one J.S P k hgt
+      (z k) pol (heq.1 k).1 (firmEquityValueAt P k pol)
+  have hle := (heq.1 k).2.1 (z k) pol' hfeas'
+  linarith
+
+/-- Sum with one coordinate shifted, price weighted. -/
+theorem firm_sum_mul_add_ite {α : Type*} [Fintype α]
+    [DecidableEq α] (f a : α -> ℝ) (x : α) (ε : ℝ) :
+    (∑ y, f y * (a y + if y = x then ε else 0))
+      = (∑ y, f y * a y) + f x * ε := by
+  simp only [mul_add, mul_ite, mul_zero,
+    Finset.sum_add_distrib, Finset.sum_ite_eq,
+    Finset.mem_univ, if_true]
+
+/-- Sum with one coordinate shifted, claim weighted. -/
+theorem firm_sum_add_ite_mul {α : Type*} [Fintype α]
+    [DecidableEq α] (a f : α -> ℝ) (x : α) (ε : ℝ) :
+    (∑ y, (a y + if y = x then ε else 0) * f y)
+      = (∑ y, a y * f y) + ε * f x := by
+  simp only [add_mul, ite_mul, zero_mul,
+    Finset.sum_add_distrib, Finset.sum_ite_eq,
+    Finset.mem_univ, if_true]
+
+/-- Root strip deviation: shifting the root strip holding
+by `ε`, shifting every bond holding by the intermediate
+dividend claim, and buying `δg` more of root good `g0`
+strictly improves consumption whenever the root budget
+change is negative. Node budgets are unchanged because
+dividend income and bond repayment move together. -/
+theorem firm_root_strip_deviation_false
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (pol : FirmPolicy D K)
+    (plans : I -> SeqPlan D L G K)
+    (heq : firmEquilibrium J P z pol plans)
+    (i : I) (k0 : K) (g0 : G) (ε δg : ℝ)
+    (hδg : 0 < δg)
+    (ha0 : ∀ k, 0 ≤ (plans i).a0 k
+      + if k = k0 then ε else 0)
+    (hbudget : P.piRoot g0 * δg + ε * P.q0 k0
+      - ε * (∑ d, P.rho d * pol.divMid d k0) < 0) :
+    False := by
+  obtain ⟨_hsector, hhouse, hopt, _hclearR, _hclearM,
+    _hclearL, _ha0clear, _ha1clear, _hc1clear,
+    _hbondclear⟩ := heq
+  set dev : SeqPlan D L G K :=
+    { plans i with
+      xRoot := fun g => (plans i).xRoot g
+        + if g = g0 then δg else 0
+      a0 := fun k => (plans i).a0 k
+        + if k = k0 then ε else 0
+      b := fun d => (plans i).b d - ε * pol.divMid d k0 }
+    with hdev
+  have hrootSpend : firmRootSpend J P pol i dev
+      = firmRootSpend J P pol i (plans i)
+        + (P.piRoot g0 * δg + ε * P.q0 k0
+          - ε * (∑ d, P.rho d * pol.divMid d k0)) := by
+    unfold firmRootSpend seqRootSpend
+    simp only [hdev]
+    rw [firm_sum_mul_add_ite, firm_sum_mul_add_ite]
+    have hbond : (∑ d, P.rho d
+          * ((∑ k, P.r1 d k * (plans i).a1 d k)
+            + ((plans i).b d - ε * pol.divMid d k0)))
+        = (∑ d, P.rho d
+            * ((∑ k, P.r1 d k * (plans i).a1 d k)
+              + (plans i).b d))
+          - ε * (∑ d, P.rho d * pol.divMid d k0) := by
+      rw [Finset.mul_sum]
+      simp only [mul_sub, mul_add, Finset.sum_sub_distrib]
+      refine congrArg _ ?_
+      exact Finset.sum_congr rfl fun d _ => by ring
+    rw [hbond]
+    ring
+  have hmidRes : ∀ d, firmMidResources J P pol i dev d
+      = firmMidResources J P pol i (plans i) d := by
+    intro d
+    unfold firmMidResources
+    simp only [hdev]
+    rw [firm_sum_add_ite_mul]
+    ring
+  have hfeas : firmFeasible J P pol i dev := by
+    refine ⟨fun g => add_nonneg ((hhouse i).1.1 g)
+        (by split <;> linarith [hδg]),
+      (hhouse i).1.2.1, (hhouse i).1.2.2.1, ha0,
+      (hhouse i).1.2.2.2.1, (hhouse i).1.2.2.2.2.1,
+      ?_, fun d => ?_⟩
+    · rw [hrootSpend, (hhouse i).2.1]
+      linarith [hbudget]
+    · have hspend : firmMidSpend P dev d
+          = firmMidSpend P (plans i) d := rfl
+      rw [hspend, hmidRes d, (hhouse i).2.2.1 d]
+  have hle_cons : ∀ n g, firmConsumption (plans i) n g
+      ≤ firmConsumption dev n g := by
+    intro n g
+    cases n with
+    | inl _ =>
+        show (plans i).xRoot g
+          ≤ (plans i).xRoot g + if g = g0 then δg else 0
+        split <;> linarith [hδg]
+    | inr n =>
+        cases n with
+        | inl d => exact le_refl _
+        | inr de => exact le_refl _
+  have hstrict : firmConsumption (plans i) (Sum.inl ())
+        g0 < firmConsumption dev (Sum.inl ()) g0 := by
+    show (plans i).xRoot g0
+      < (plans i).xRoot g0 + if g0 = g0 then δg else 0
+    simp only [if_pos rfl]
+    linarith [hδg]
+  have hU := J.E.U_mono i (firmConsumption (plans i))
+    (firmConsumption dev) hle_cons
+    ⟨Sum.inl (), g0, hstrict⟩
+  have hle := hopt i dev hfeas
+  linarith
+
+/-- Contingent strip deviation: shifting the final holding
+at node `d0` by `ε` and buying `δg` more of intermediate
+good `g0` at that node strictly improves consumption
+whenever the node budget change is negative. The root
+budget and other node budgets are unchanged. -/
+theorem firm_contingent_strip_deviation_false
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (pol : FirmPolicy D K)
+    (plans : I -> SeqPlan D L G K)
+    (heq : firmEquilibrium J P z pol plans)
+    (i : I) (d0 : D) (k0 : K) (g0 : G) (ε δg : ℝ)
+    (hδg : 0 < δg)
+    (hc1 : ∀ k, 0 ≤ (plans i).c1 d0 k
+      + if k = k0 then ε else 0)
+    (hbudget : P.piMid d0 g0 * δg + ε * P.r1 d0 k0
+      - ε * (pol.divLeaf d0 k0 + pol.divTerm d0 k0) < 0) :
+    False := by
+  obtain ⟨_hsector, hhouse, hopt, _hclearR, _hclearM,
+    _hclearL, _ha0clear, _ha1clear, _hc1clear,
+    _hbondclear⟩ := heq
+  set dev : SeqPlan D L G K :=
+    { plans i with
+      xMid := Function.update (plans i).xMid d0
+        (fun g => (plans i).xMid d0 g
+          + if g = g0 then δg else 0)
+      c1 := Function.update (plans i).c1 d0
+        (fun k => (plans i).c1 d0 k
+          + if k = k0 then ε else 0) } with hdev
+  have hfeas : firmFeasible J P pol i dev := by
+    refine ⟨(hhouse i).1.1, fun d g => ?_,
+      (hhouse i).1.2.2.1, (hhouse i).1.2.2.2.1,
+      (hhouse i).1.2.2.2.2.1, fun d k => ?_, ?_,
+      fun d => ?_⟩
+    · by_cases hd : d = d0
+      · subst hd
+        show 0 ≤ Function.update (plans i).xMid d0 _ d0 g
+        rw [Function.update_self]
+        exact add_nonneg ((hhouse i).1.2.1 d0 g)
+          (by split <;> linarith [hδg])
+      · show 0 ≤ Function.update (plans i).xMid d0 _ d g
+        rw [Function.update_of_ne hd]
+        exact (hhouse i).1.2.1 d g
+    · by_cases hd : d = d0
+      · subst hd
+        show 0 ≤ Function.update (plans i).c1 d0 _ d0 k
+        rw [Function.update_self]
+        exact hc1 k
+      · show 0 ≤ Function.update (plans i).c1 d0 _ d k
+        rw [Function.update_of_ne hd]
+        exact (hhouse i).1.2.2.2.2.2.1 d k
+    · have hspend : firmRootSpend J P pol i dev
+          = firmRootSpend J P pol i (plans i) := rfl
+      rw [hspend, (hhouse i).2.1]
+    · by_cases hd : d = d0
+      · subst hd
+        have hspend : firmMidSpend P dev d0
+            = firmMidSpend P (plans i) d0
+              + (P.piMid d0 g0 * δg
+                + ε * P.r1 d0 k0) := by
+          unfold firmMidSpend seqMidSpend
+          simp only [hdev, Function.update_self]
+          rw [firm_sum_mul_add_ite, firm_sum_mul_add_ite]
+          ring
+        have hres : firmMidResources J P pol i dev d0
+            = firmMidResources J P pol i (plans i) d0
+              + ε * (pol.divLeaf d0 k0
+                + pol.divTerm d0 k0) := by
+          unfold firmMidResources
+          simp only [hdev, Function.update_self]
+          rw [firm_sum_add_ite_mul]
+          ring
+        rw [hspend, hres, (hhouse i).2.2.1 d0]
+        linarith [hbudget]
+      · have hspend : firmMidSpend P dev d
+            = firmMidSpend P (plans i) d := by
+          unfold firmMidSpend seqMidSpend
+          simp only [hdev, Function.update_of_ne hd]
+        have hres : firmMidResources J P pol i dev d
+            = firmMidResources J P pol i (plans i) d := by
+          unfold firmMidResources
+          simp only [hdev, Function.update_of_ne hd]
+        rw [hspend, hres, (hhouse i).2.2.1 d]
+  have hle_cons : ∀ n g, firmConsumption (plans i) n g
+      ≤ firmConsumption dev n g := by
+    intro n g
+    cases n with
+    | inl _ => exact le_refl _
+    | inr n =>
+        cases n with
+        | inl d =>
+            by_cases hd : d = d0
+            · subst hd
+              show (plans i).xMid d0 g
+                ≤ Function.update (plans i).xMid d0 _ d0 g
+              rw [Function.update_self]
+              split <;> linarith [hδg]
+            · show (plans i).xMid d g
+                ≤ Function.update (plans i).xMid d0 _ d g
+              rw [Function.update_of_ne hd]
+        | inr de => exact le_refl _
+  have hstrict : firmConsumption (plans i)
+        (Sum.inr (Sum.inl d0)) g0
+      < firmConsumption dev (Sum.inr (Sum.inl d0)) g0 := by
+    show (plans i).xMid d0 g0
+      < Function.update (plans i).xMid d0 _ d0 g0
+    rw [Function.update_self]
+    simp only [if_pos rfl]
+    linarith [hδg]
+  have hU := J.E.U_mono i (firmConsumption (plans i))
+    (firmConsumption dev) hle_cons
+    ⟨Sum.inr (Sum.inl d0), g0, hstrict⟩
+  have hle := hopt i dev hfeas
+  linarith
+
+/-- Derived strip price equality, PROVED as stated: at
+every firm equilibrium the root strip price equals the
+present value of intermediate cash dividends and every
+contingent strip price equals leaf plus terminal cash
+dividends. Equality is not in the predicate. Both
+directions use explicit deviations and strict monotonicity
+of utility in purchased goods; the decreasing direction
+uses a household with positive holding, which exists by
+strip clearing. -/
+theorem firmEquilibrium_strip_price_eq
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (pol : FirmPolicy D K)
+    (plans : I -> SeqPlan D L G K)
+    (heq : firmEquilibrium J P z pol plans) :
+    (∀ k, P.q0 k = ∑ d, P.rho d * pol.divMid d k)
+      ∧ ∀ d k, P.r1 d k
+          = pol.divLeaf d k + pol.divTerm d k := by
+  obtain ⟨g0⟩ := inferInstanceAs (Nonempty G)
+  obtain ⟨i0⟩ := inferInstanceAs (Nonempty I)
+  constructor
+  · intro k0
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with hlt | hgt
+    · -- Buy more root strip, financed by bond issuance.
+      set ε : ℝ := 1 with hε
+      set δg : ℝ := ((∑ d, P.rho d * pol.divMid d k0)
+          - P.q0 k0) / (2 * P.piRoot g0) with hδg
+      have hδg_pos : 0 < δg := by
+        rw [hδg]
+        exact div_pos (by linarith)
+          (mul_pos two_pos (P.piRoot_pos g0))
+      refine firm_root_strip_deviation_false J P z pol plans
+        heq i0 k0 g0 ε δg hδg_pos (fun k => ?_) ?_
+      · by_cases hk : k = k0
+        · subst hk
+          simp only [if_pos rfl]
+          have h1 := (heq.2.1 i0).1.2.2.2.1 k0
+          linarith
+        · simp only [if_neg hk, add_zero]
+          exact (heq.2.1 i0).1.2.2.2.1 k
+      · have hcalc : P.piRoot g0 * δg
+            = ((∑ d, P.rho d * pol.divMid d k0)
+              - P.q0 k0) / 2 := by
+          have hpi : P.piRoot g0 ≠ 0 :=
+            ne_of_gt (P.piRoot_pos g0)
+          rw [hδg]
+          field_simp
+        rw [hε]
+        linarith [hlt, hcalc]
+    · -- Sell root strip from a positive holder.
+      have hex : ∃ i, 0 < (plans i).a0 k0 := by
+        by_contra hcon
+        push Not at hcon
+        have hsum : (∑ i, (plans i).a0 k0) = 0 :=
+          Finset.sum_eq_zero fun i _ =>
+            le_antisymm (hcon i)
+              ((heq.2.1 i).1.2.2.2.1 k0)
+        rw [heq.2.2.2.2.2.2.1 k0] at hsum
+        norm_num at hsum
+      obtain ⟨i, hi⟩ := hex
+      set ε : ℝ := -((plans i).a0 k0 / 2) with hε
+      set δg : ℝ := ((plans i).a0 k0 / 2)
+          * (P.q0 k0 - ∑ d, P.rho d * pol.divMid d k0)
+          / (2 * P.piRoot g0) with hδg
+      have hδg_pos : 0 < δg := by
+        rw [hδg]
+        refine div_pos (mul_pos (by linarith) (by linarith))
+          (mul_pos two_pos (P.piRoot_pos g0))
+      refine firm_root_strip_deviation_false J P z pol plans
+        heq i k0 g0 ε δg hδg_pos (fun k => ?_) ?_
+      · by_cases hk : k = k0
+        · subst hk
+          simp only [if_pos rfl, hε]
+          linarith [hi]
+        · simp only [if_neg hk, add_zero]
+          exact (heq.2.1 i).1.2.2.2.1 k
+      · have hcalc : P.piRoot g0 * δg
+            = ((plans i).a0 k0 / 2)
+              * (P.q0 k0
+                - ∑ d, P.rho d * pol.divMid d k0) / 2 := by
+          have hpi : P.piRoot g0 ≠ 0 :=
+            ne_of_gt (P.piRoot_pos g0)
+          rw [hδg]
+          field_simp
+          ring
+        have h1 : 0 < (plans i).a0 k0 / 2
+            * (P.q0 k0
+              - ∑ d, P.rho d * pol.divMid d k0) :=
+          mul_pos (by linarith) (by linarith)
+        rw [hε]
+        linarith [h1, hcalc]
+  · intro d0 k0
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with hlt | hgt
+    · set ε : ℝ := 1 with hε
+      set δg : ℝ := ((pol.divLeaf d0 k0 + pol.divTerm d0 k0)
+          - P.r1 d0 k0) / (2 * P.piMid d0 g0) with hδg
+      have hδg_pos : 0 < δg := by
+        rw [hδg]
+        exact div_pos (by linarith)
+          (mul_pos two_pos (P.piMid_pos d0 g0))
+      refine firm_contingent_strip_deviation_false J P z pol
+        plans heq i0 d0 k0 g0 ε δg hδg_pos (fun k => ?_) ?_
+      · by_cases hk : k = k0
+        · subst hk
+          simp only [if_pos rfl]
+          have h1 := (heq.2.1 i0).1.2.2.2.2.2.1 d0 k0
+          linarith
+        · simp only [if_neg hk, add_zero]
+          exact (heq.2.1 i0).1.2.2.2.2.2.1 d0 k
+      · have hcalc : P.piMid d0 g0 * δg
+            = ((pol.divLeaf d0 k0 + pol.divTerm d0 k0)
+              - P.r1 d0 k0) / 2 := by
+          have hpi : P.piRoot g0 ≠ 0 :=
+            ne_of_gt (P.piRoot_pos g0)
+          rw [hδg]
+          field_simp
+        rw [hε]
+        linarith [hlt, hcalc]
+    · have hex : ∃ i, 0 < (plans i).c1 d0 k0 := by
+        by_contra hcon
+        push Not at hcon
+        have hsum : (∑ i, (plans i).c1 d0 k0) = 0 :=
+          Finset.sum_eq_zero fun i _ =>
+            le_antisymm (hcon i)
+              ((heq.2.1 i).1.2.2.2.2.2.1 d0 k0)
+        rw [heq.2.2.2.2.2.2.2.2.1 d0 k0] at hsum
+        norm_num at hsum
+      obtain ⟨i, hi⟩ := hex
+      set ε : ℝ := -((plans i).c1 d0 k0 / 2) with hε
+      set δg : ℝ := ((plans i).c1 d0 k0 / 2)
+          * (P.r1 d0 k0
+            - (pol.divLeaf d0 k0 + pol.divTerm d0 k0))
+          / (2 * P.piMid d0 g0) with hδg
+      have hδg_pos : 0 < δg := by
+        rw [hδg]
+        refine div_pos (mul_pos (by linarith) (by linarith))
+          (mul_pos two_pos (P.piMid_pos d0 g0))
+      refine firm_contingent_strip_deviation_false J P z pol
+        plans heq i d0 k0 g0 ε δg hδg_pos (fun k => ?_) ?_
+      · by_cases hk : k = k0
+        · subst hk
+          simp only [if_pos rfl, hε]
+          linarith [hi]
+        · simp only [if_neg hk, add_zero]
+          exact (heq.2.1 i).1.2.2.2.2.2.1 d0 k
+      · have hcalc : P.piMid d0 g0 * δg
+            = ((plans i).c1 d0 k0 / 2)
+              * (P.r1 d0 k0
+                - (pol.divLeaf d0 k0
+                  + pol.divTerm d0 k0)) / 2 := by
+          have hpi : P.piMid d0 g0 ≠ 0 :=
+            ne_of_gt (P.piMid_pos d0 g0)
+          rw [hδg]
+          field_simp
+          ring
+        have h1 : 0 < (plans i).c1 d0 k0 / 2
+            * (P.r1 d0 k0
+              - (pol.divLeaf d0 k0 + pol.divTerm d0 k0)) :=
+          mul_pos (by linarith) (by linarith)
+        rw [hε]
+        linarith [h1, hcalc]
+
+/-- NEGATIVE, dropping exactly `sum rho <= 1` breaks sector
+optimality and firm equilibrium existence at those prices.
+At unit spot prices with `rho = 1` at each of two nodes, so
+`sum rho = 2`, the comparator tuple with its full payout
+policy is balance sheet feasible, feasible deviations have
+arbitrarily large equity value by
+`firm_no_sector_optimal_of_sum_rho_gt_one` composed by name,
+no sector optimal tuple and policy exist, and no firm
+equilibrium exists at those prices in any economy with
+these type indices. -/
+theorem firm_cash_carry_arbitrage_NEGATIVE :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (tuple : TreeTuple Bool Bool Unit)
+      (pol : FirmPolicy Bool Unit),
+      (∑ d, P.rho d) = 2
+      ∧ tuple ∈ treeTupleSet sectorWitnessTech ()
+      ∧ firmPolicyFeasibleAt sectorWitnessTech P ()
+          tuple pol
+      ∧ (∀ T : ℝ, ∃ pol' : FirmPolicy Bool Unit,
+          firmPolicyFeasibleAt sectorWitnessTech P ()
+              tuple pol'
+            ∧ T < firmEquityValueAt P () pol')
+      ∧ ¬ (∃ (tuple' : TreeTuple Bool Bool Unit)
+            (pol' : FirmPolicy Bool Unit),
+          firmPolicyFeasibleAt sectorWitnessTech P ()
+              tuple' pol'
+            ∧ ∀ (tuple'' : TreeTuple Bool Bool Unit)
+                (pol'' : FirmPolicy Bool Unit),
+              firmPolicyFeasibleAt sectorWitnessTech P ()
+                  tuple'' pol'' ->
+              firmEquityValueAt P () pol''
+                ≤ firmEquityValueAt P () pol')
+      ∧ ∀ (J : JointLeafEconomy (Fin 2) Unit Bool Bool Unit)
+          (z : Unit -> TreeTuple Bool Bool Unit)
+          (pol' : FirmPolicy Bool Unit)
+          (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+        ¬ firmEquilibrium J P z pol' plans := by
+  set P : SeqPrices Bool Bool Unit Unit :=
+    { piRoot := fun _ => 1
+      piMid := fun _ _ => 1
+      piLeaf := fun _ _ _ => 1
+      q0 := fun _ => 1
+      r1 := fun _ _ => 1
+      rho := fun _ => 1
+      piRoot_pos := fun _ => one_pos
+      piMid_pos := fun _ _ => one_pos
+      piLeaf_pos := fun _ _ _ => one_pos
+      q0_nonneg := fun _ => zero_le_one
+      r1_nonneg := fun _ _ => zero_le_one
+      rho_pos := fun _ => one_pos
+      piRoot_sum := by simp
+      piMid_sum := fun _ => by simp } with hP
+  set tuple : TreeTuple Bool Bool Unit :=
+    ((fun _ _ => 3 / 2), (fun _ _ _ => 7 / 4),
+      (fun _ => 1), (fun _ _ => 1), (fun _ _ => 3 / 2),
+      (fun _ _ _ => 7 / 4)) with htuple
+  have hmem : tuple ∈ treeTupleSet sectorWitnessTech () := by
+    rw [htuple, mem_treeTupleSet]
+    refine ⟨⟨fun d g => by norm_num, fun d e g => by
+        norm_num, fun g => zero_le_one,
+        fun d g => zero_le_one,
+        fun d => by
+          intro g
+          exact ⟨by norm_num, le_refl _, by norm_num⟩,
+        fun d e => by
+          intro g
+          exact ⟨by norm_num, le_refl _, by norm_num⟩,
+        fun d g => ?_, fun d e g => ?_⟩,
+      fun g => le_refl 1, fun d g => le_refl 1⟩
+    · norm_num [sectorWitnessTech]
+    · norm_num [sectorWitnessTech]
+  have hsum : (∑ d, P.rho d) = 2 := by
+    norm_num [hP, Fintype.sum_bool]
+  refine ⟨P, tuple, firmFullPayoutPolicy P (fun _ => tuple),
+    hsum, hmem,
+    firmFullPayoutPolicy_feasibleAt sectorWitnessTech P
+      (fun _ => tuple) () hmem,
+    fun T => firm_no_sector_optimal_of_sum_rho_gt_one
+      sectorWitnessTech P () (by rw [hsum]; norm_num)
+      tuple (firmFullPayoutPolicy P (fun _ => tuple))
+      (firmFullPayoutPolicy_feasibleAt sectorWitnessTech P
+        (fun _ => tuple) () hmem) T,
+    ?_, fun J z pol' plans heq => ?_⟩
+  · rintro ⟨tuple', pol', hfeas', hopt'⟩
+    obtain ⟨pol'', hfeas'', hgt⟩ :=
+      firm_no_sector_optimal_of_sum_rho_gt_one
+        sectorWitnessTech P () (by rw [hsum]; norm_num)
+        tuple' pol' hfeas' (firmEquityValueAt P () pol')
+    have hle := hopt' tuple' pol'' hfeas''
+    linarith
+  · have hle := firmEquilibrium_sum_rho_le_one J P z pol'
+      plans heq
+    rw [hsum] at hle
+    norm_num at hle
+
+/-! R16 closing limits. Proved in this round: a genuine
+firm balance sheet with output sold for cash, investment
+bought for cash with the theta deduction removed, chosen
+cash dividends, theta pro rata equity calls, sector node
+bonds clearing against household holdings, retained cash
+carried to every node and terminal liquidation counted
+once; the equity value identity with retained cash priced
+by `((sum rho) - 1) * cashRoot`; a numeric feasible policy
+with every field strictly positive; conditional embedding
+of a sequential equilibrium under strip equality and
+`sum rho <= 1` at full payout with zero bonds and zero
+retained cash, composing the R15 headline by name; derived
+strip price equality and derived `sum rho <= 1` at every
+firm equilibrium with a sector, neither inserted in the
+predicate; and unbounded bond financed retention when
+`sum rho > 1`, with the cash carry NEGATIVE. PARTIAL and
+OPEN: unconditional firm equilibrium existence, which needs
+a new fixed point and may fail at a strict discount
+sequential equilibrium or at bond prices with sum above
+one; deriving strip equality or the bond price sum bound
+at the returned sequential equilibrium, so the headline
+implication may be vacuous there; new strip issuance and
+dilution; market rather than mandatory theta pro rata
+equity calls; default and sector solvency beyond balance
+and nonnegativity; household cash carry, whose absence is
+the named asymmetry behind `sum rho <= 1` rather than
+equality; value function recursion; sequential price
+formation; leaf spot markets; terminal stock value; and
+deriving box largeness or cap slack at equilibrium prices.
+No quantity is paid twice: output is paid once as revenue,
+investment once as a sector purchase, equity calls and
+bonds cancel between household and sector budgets under
+theta aggregation and bond clearing, dividends are paid
+once in the node balance to strip holders, retained cash
+is one stock priced once, and the strip gap is zero under
+the derived equality. -/
+
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -24078,3 +25736,41 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_sector_cash_witness
 #print axioms GeneralOwnershipTreeTrade.sector_cash_numeric_witness
 #print axioms GeneralOwnershipTreeTrade.sector_myopic_node_cash_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.FirmPolicy
+#print axioms GeneralOwnershipTreeTrade.firmRevMid
+#print axioms GeneralOwnershipTreeTrade.firmRevLeaf
+#print axioms GeneralOwnershipTreeTrade.firmInvRootValue
+#print axioms GeneralOwnershipTreeTrade.firmInvMidValue
+#print axioms GeneralOwnershipTreeTrade.firmPolicyFeasibleAt
+#print axioms GeneralOwnershipTreeTrade.firmEquityValueAt
+#print axioms GeneralOwnershipTreeTrade.firmConsumption
+#print axioms GeneralOwnershipTreeTrade.firmRootSpend
+#print axioms GeneralOwnershipTreeTrade.firmRootResources
+#print axioms GeneralOwnershipTreeTrade.firmMidSpend
+#print axioms GeneralOwnershipTreeTrade.firmMidResources
+#print axioms GeneralOwnershipTreeTrade.firmFeasible
+#print axioms GeneralOwnershipTreeTrade.firmEquilibrium
+#print axioms GeneralOwnershipTreeTrade.firmFullPayoutPolicy
+#print axioms GeneralOwnershipTreeTrade.firmPlanOfSeqPlan
+#print axioms GeneralOwnershipTreeTrade.seqSectorProfit_eq_firm_values
+#print axioms GeneralOwnershipTreeTrade.firmEquityValueAt_eq_seqSectorProfit_add_cash
+#print axioms GeneralOwnershipTreeTrade.firmFullPayoutPolicy_feasibleAt
+#print axioms GeneralOwnershipTreeTrade.firmEquityValueAt_fullPayout
+#print axioms GeneralOwnershipTreeTrade.firm_balance_sheet_numeric_witness
+#print axioms GeneralOwnershipTreeTrade.firmConsumption_firmPlanOfSeqPlan
+#print axioms GeneralOwnershipTreeTrade.firm_theta_invRoot_sum
+#print axioms GeneralOwnershipTreeTrade.firm_theta_invMid_sum
+#print axioms GeneralOwnershipTreeTrade.firmRootResources_eq_seq_add_theta_inv
+#print axioms GeneralOwnershipTreeTrade.firmMidSpend_firmPlanOfSeqPlan
+#print axioms GeneralOwnershipTreeTrade.firmMidResources_fullPayout
+#print axioms GeneralOwnershipTreeTrade.firmEquilibrium_of_seqEquilibrium_of_strip_eq
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_firm_balance_sheet_conditional_exists
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_firm_balance_sheet_witness
+#print axioms GeneralOwnershipTreeTrade.firm_no_sector_optimal_of_sum_rho_gt_one
+#print axioms GeneralOwnershipTreeTrade.firmEquilibrium_sum_rho_le_one
+#print axioms GeneralOwnershipTreeTrade.firm_sum_mul_add_ite
+#print axioms GeneralOwnershipTreeTrade.firm_sum_add_ite_mul
+#print axioms GeneralOwnershipTreeTrade.firm_root_strip_deviation_false
+#print axioms GeneralOwnershipTreeTrade.firm_contingent_strip_deviation_false
+#print axioms GeneralOwnershipTreeTrade.firmEquilibrium_strip_price_eq
+#print axioms GeneralOwnershipTreeTrade.firm_cash_carry_arbitrage_NEGATIVE
