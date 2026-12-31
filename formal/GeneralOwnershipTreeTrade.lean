@@ -340,6 +340,63 @@ NOWHERE. Full statement, leak table, witness, standalone
 equality witness and interiority NEGATIVE are in the R10
 section at the end of the file.
 
+Sharp dichotomy, node accounting and profit incidence
+round (R11), PARTIAL.
+`jointLeaf_sharp_dichotomy_node_budget_profit` composes
+`jointLeaf_boxLarge_equilibrium_exists` by name and
+retains sector maximality: partial dividend value on
+each household held support at most strip price at most
+full dividend value for both strips, the sharp price
+dichotomy with strict discount only at a corner and gap
+at most missed value, interiority implying equality,
+exact root and intermediate node leg accounting with no
+per-node budget balance asserted, strip holdings
+financing plan dividends up to exact gap terms, and
+sector profit incidence into theta net strip proceeds
+plus dividend gaps, with theta profit in wealth only
+under strip equality. The strict corner example shows
+a strict strip discount and a per-node budget deficit
+under exact clearing, so interiority and per-node
+budget balance are not derivable from current
+primitives. Sequential spot resale, a per-node split of
+the root strip price and a differentiable Euler
+equation remain OPEN. Full statement, leak table,
+witness and NEGATIVE are in the R11 section at the end
+of the file.
+
+Sequential node spot budget disaggregation round (R12),
+PARTIAL.
+`jointLeaf_sequential_spot_equivalence` composes
+`jointLeaf_boxLarge_equilibrium_exists` by name on the
+reallocated exact clearing allocation and disaggregates
+the Arrow equilibrium into a root spot budget and one
+spot budget below each intermediate node. Spot prices
+are derived from Arrow prices under the supplied
+normalisation that node goods prices sum to one in spot
+units, leaf goods are traded forward at the intermediate
+node, contingent strips are bought at the root and
+resold or marked to market at the node, and supplied
+zero-sum node transfers, unrestricted in sign with no
+borrowing constraint and no issuer in the model, make
+every spot budget an equality. Sequential budgets imply
+the Arrow budget with transfers and contingent
+purchases cancelling, and optimality over the
+sequential feasible projection holds. This is not
+genuine sequential equilibrium existence, not sequential
+price formation, and not per-node budgets derived
+without the supplied transfers: the corner NEGATIVE
+shows the false node budget fails at transfer zero for
+every admissible contingent holding. The root strip
+has no per-node price split, dividends are paid in kind
+once and are not cash budget entries, investment is
+theta deducted once in spot resources, sector profit
+reaches initial owners through theta net strip proceeds
+with theta profit only under strip equality, and resale
+neutrality holds only at equality with post-trade
+nonnegativity. Full statement, leak table, witness and
+NEGATIVEs are in the R12 section at the end of the
+file.
+
 -/
 
 noncomputable section
@@ -18793,6 +18850,1982 @@ charged once to initial owners and used once in goods
 clearing, and node leg deficits cancel only against node
 leg surpluses through the single root Arrow budget. -/
 
+/-! ### Sequential node spot budget disaggregation round (R12)
+
+Status: PROVED as stated, PARTIAL as a sequential spot
+market and as a firm equilibrium. This round is not a
+genuine sequential equilibrium existence theorem and does
+not derive per-node budgets from an Arrow allocation
+without added instruments. It disaggregates the Arrow
+equilibrium of R9, on the reallocated allocation with
+exact clearing of every commodity, into a root spot budget
+and one spot budget below each intermediate node, using
+supplied zero-sum node transfers `t i d`. The transfers
+are an Arrow securities or completeness asset: they are
+unrestricted in sign, there is no borrowing constraint,
+no transfer issuer inside the model, and no sequential
+price formation. Spot prices are derived from the Arrow
+price vector under the supplied normalisation that the
+goods prices at each node sum to one in spot units. The
+normalisation weights `lambdaRoot` and `lambdaMid` are
+sums of positive Arrow goods prices; they carry no
+probability or discount interpretation. Leaf goods below
+`d` are traded forward at node `d` and priced in node
+`d` spot units. The sector remains root timed: sector
+choice is the R9 capped profit maximisation at Arrow
+prices, with no sector cash budget at any node.
+
+Audit caveats, worst first. First, the transfers do the
+work: with `t` unrestricted and chosen after the Arrow
+allocation, per-node budget equality is an accounting
+disaggregation, not a derived sequential constraint, and
+the corner NEGATIVE below shows the false node budget
+fails for household zero at `t = 0` for every admissible
+contingent holding with aggregate clearing one. Second,
+the root strip has no per-node price split: `spotQ0` is
+one root spot price for the whole intermediate dividend
+bundle, and no per-node Euler equation for the root
+strip is stated. Third, contingent strips are bought at
+the root as `a1`, resold or marked to market at node
+`d` at `spotR1`, and the final holding is the Arrow
+contingent holding; in the disaggregation `a1` equals
+that final holding, so no resale trade need occur and
+no resale price formation is proved. Fourth, dividends
+are paid in kind and are not cash entries in the spot
+budgets; the gross plan financing identities are stated
+separately with their gap terms, so output value is not
+counted both in kind and in cash. Fifth, investment is
+already deducted from initial owner endowments in
+proportion to `theta` in the spot resources and is not
+charged again in any spot budget. Sixth, interiority,
+cap largeness and box largeness at equilibrium prices
+are not derived; strip equality and theta profit in
+wealth hold only under the named interiority or
+equality conditions. Seventh, resale and rebalancing
+neutrality hold only at strip price equality and with
+post-trade nonnegativity; the feasibility NEGATIVE
+below shows zero-sum resale can drive a holding
+negative when that hypothesis is dropped.
+
+Overlap audit, exact names reused. The headline composes
+`jointLeaf_boxLarge_equilibrium_exists` by name and uses
+its reallocated allocation, so exact clearing, plan
+equality and budget exhaustion are the R9 facts for
+`jointLeafReallocate`, not facts mixed from a different
+existential. It reuses `rootNodeSpend`, `midNodeSpend`,
+`rootNodeResources`, `midNodeResources`,
+`val_eq_root_add_midNodeSpend`,
+`jointLeafWealth_eq_root_add_midNodeResources`,
+`leaf_plan_value_eq_spend_add_strip1_add_gap`,
+`mid_plan_value_eq_spend_add_strip0_add_gap`,
+`sectorProfit_eq_net_strip_proceeds_add_gaps`,
+`jointLeafWealth_eq_goods_add_theta_net_strip`,
+`jointLeafWealth_eq_goods_add_theta_profit_of_strip_eq`,
+`strip0_partial_replication_le_price`,
+`strip1_partial_replication_le_price`,
+`strip0_dividend_value_le_price_of_interior`,
+`strip1_dividend_value_le_price_of_interior`,
+`resaleStrip0_neutral_of_price_eq`,
+`resaleStrip1_neutral_of_price_eq`,
+`resaleStrip0_zero_sum`, `resaleStrip1_zero_sum`,
+`jointLeafExcess_root`, `jointLeafExcess_mid`,
+`jointLeafExcess_leaf`, `jointLeafExcess_strip0`,
+`jointLeafExcess_strip1`, `theta_sum_mul`,
+`jointLeafWitnessEconomy`, `jointLeafWitness_boxLarge`
+and `strict_strip_gap_equilibrium_NEGATIVE`, all by
+name. The witness applies the R12 headline by name to
+`jointLeafWitnessEconomy`.
+
+Spot budget form. The transfer `t i d` is measured in
+node `d` spot units, received at node `d`, and paid for
+at the root at the Arrow price ratio
+`lambdaMid p d / lambdaRoot p` per unit. The root spot
+budget is root goods at `piRoot`, plus the root strip
+at `spotQ0`, plus contingent strip purchases `a1` and
+transfers, both at the ratio times their node spot
+value, at most root goods endowment net of the theta
+share of root investment at `piRoot`, plus theta root
+strip value at `spotQ0`, plus theta contingent strip
+value at the ratio times `spotR1`. The node `d` spot
+budget is intermediate goods at `piMid`, plus leaf
+goods below `d` at `piLeaf`, plus the final contingent
+holding at `spotR1`, at most intermediate endowment
+net of the theta share of intermediate investment at
+`piMid`, plus leaf endowment at `piLeaf`, plus resale
+or mark to market proceeds `spotR1` times `a1`, plus
+the transfer `t i d`. Weighting the root budget by
+`lambdaRoot` and each node budget by `lambdaMid` and
+adding recovers the Arrow budget exactly: transfers and
+`a1` cancel. Conversely, at budget exhaustion the
+transfer defined as node goods spending less node goods
+resources in spot units, with `a1` equal to the final
+contingent holding, makes every spot budget an equality,
+and aggregate transfers are zero at each node under
+exact goods and contingent strip clearing. The transfer
+formula in Arrow node legs is `lambdaMid` times `t`
+equals mid node spending less final contingent strip
+value, less mid node resources less theta contingent
+strip value; the contingent strip terms are netted
+because `a1` is bought at the root and resold at the
+node.
+
+Leak table, R12.
+* Root and contingent strip purchases: PAID by buyers
+  to selling households through the root spot budget at
+  `spotQ0` and at the ratio times `spotR1`; aggregate
+  net purchases CANCELS under exact strip clearing with
+  initial holdings summing to one.
+* Contingent strip resale or mark to market at node
+  `d`: PAID by the final holder to the root purchaser
+  of `a1` in the node spot budget; in the disaggregation
+  `a1` equals the final holding, so the leg CANCELS
+  household by household and no resale counterparty
+  trade need occur.
+* Node transfers `t i d`: PAID by households with
+  negative transfer to households with positive transfer
+  at each node, aggregate zero under exact clearing,
+  CANCELS across households; the transfer issuer and
+  the completeness market that would trade them
+  sequentially are NOWHERE, supplied instruments only.
+* Intermediate and leaf output: PAID in kind once to
+  strip holders through the plan; output buyer as a
+  cash counterparty of the sector is NOWHERE, and the
+  dividend gap leg in the financing identities is
+  NOWHERE as cash, captured in kind by strip holders.
+* Investment: PAID once as the theta deduction from
+  initial owner endowments in spot resources and used
+  once in goods clearing; investment supplier as a cash
+  counterparty is NOWHERE, and investment is not
+  charged again in the spot budgets.
+* Sector profit: net strip proceeds PAID to initial
+  owners in proportion to `theta` through wealth;
+  theta profit in wealth only under strip equality at
+  both strips; sector retained cash and profit receiver
+  as a cash payment are NOWHERE.
+* Issuance proceeds, capital gains between nodes and
+  sequential spot price formation: NOWHERE, and none
+  is claimed.
+
+Witness and NEGATIVE. `jointLeaf_sequential_spot_witness`
+applies the headline by name and retains its conjuncts
+at the witness numbers. The NEGATIVE is the same model
+strict corner example of R11: spot weights `3 / 25`,
+spot goods prices one, leaf spot price `1 / 2`, root
+strip spot price `4 / 3`, contingent spot price one,
+constructed transfers `1` and `-1` at the false node,
+and at `t = 0` the false node budget of household zero
+fails for every nonnegative contingent holding profile
+with aggregate holding one. It drops exactly the
+supplied transfers. A second NEGATIVE shows zero-sum
+resale with post-trade nonnegativity dropped drives the
+corner root strip holding negative. -/
+
+/-- Root spot normalisation weight: the sum of positive
+Arrow root goods prices. No probability or discount
+interpretation is asserted. -/
+def lambdaRoot (p : CommodityLeaf G D L K -> ℝ) : ℝ :=
+  ∑ g, rootPricesLeaf p g
+
+/-- Intermediate node spot normalisation weight: the sum
+of positive Arrow intermediate goods prices at node
+`d`. No probability or discount interpretation is
+asserted. -/
+def lambdaMid (p : CommodityLeaf G D L K -> ℝ) (d : D) : ℝ :=
+  ∑ g, midPricesLeaf p d g
+
+/-- Root spot goods prices under the supplied
+normalisation that root spot goods prices sum to one. -/
+def piRoot (p : CommodityLeaf G D L K -> ℝ) (g : G) : ℝ :=
+  rootPricesLeaf p g / lambdaRoot p
+
+/-- Intermediate spot goods prices at node `d` under the
+supplied normalisation that spot goods prices at `d`
+sum to one. -/
+def piMid (p : CommodityLeaf G D L K -> ℝ) (d : D)
+    (g : G) : ℝ :=
+  midPricesLeaf p d g / lambdaMid p d
+
+/-- Leaf spot prices in node `d` spot units: leaf goods
+below `d` are traded forward at node `d`, so their
+Arrow prices are divided by the node `d` weight, not by
+a leaf node weight. -/
+def piLeaf (p : CommodityLeaf G D L K -> ℝ) (d : D)
+    (e : L) (g : G) : ℝ :=
+  leafPrices p d e g / lambdaMid p d
+
+/-- Root strip spot price in root spot units. This is
+one price for the whole intermediate dividend bundle;
+there is no per-node split of the root strip price. -/
+def spotQ0 (p : CommodityLeaf G D L K -> ℝ) (k : K) : ℝ :=
+  p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) / lambdaRoot p
+
+/-- Contingent strip spot price at node `d` in node `d`
+spot units. Its root spot purchase price is the ratio
+`lambdaMid p d / lambdaRoot p` times this price. -/
+def spotR1 (p : CommodityLeaf G D L K -> ℝ) (d : D)
+    (k : K) : ℝ :=
+  p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+    / lambdaMid p d
+
+/-- Spot normalisation: root spot goods prices sum to
+one and spot goods prices at every intermediate node
+sum to one. Leaf spot prices are forward prices in node
+units and are not normalised to sum to one. -/
+def spotNormalised (p : CommodityLeaf G D L K -> ℝ) : Prop :=
+  (∑ g, piRoot p g) = 1 ∧ ∀ d, (∑ g, piMid p d g) = 1
+
+/-- Spot consistency: weighting spot prices by the
+normalisation weights recovers the Arrow prices, and
+the root spot price of a contingent strip is the weight
+ratio times its node spot price. -/
+def spotConsistent (p : CommodityLeaf G D L K -> ℝ) : Prop :=
+  (∀ g, lambdaRoot p * piRoot p g = rootPricesLeaf p g)
+    ∧ (∀ d g, lambdaMid p d * piMid p d g
+        = midPricesLeaf p d g)
+    ∧ (∀ d e g, lambdaMid p d * piLeaf p d e g
+        = leafPrices p d e g)
+    ∧ (∀ k, lambdaRoot p * spotQ0 p k
+        = p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+    ∧ (∀ d k, lambdaMid p d * spotR1 p d k
+        = p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+    ∧ ∀ d k, (lambdaMid p d / lambdaRoot p) * spotR1 p d k
+        = p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+          / lambdaRoot p
+
+theorem lambdaRoot_pos (p : CommodityLeaf G D L K -> ℝ)
+    (hp : ∀ g, 0 < p (Sum.inl g)) : 0 < lambdaRoot p := by
+  unfold lambdaRoot rootPricesLeaf
+  exact Finset.sum_pos (fun g _ => hp g)
+    ⟨Classical.arbitrary G, Finset.mem_univ _⟩
+
+theorem lambdaMid_pos (p : CommodityLeaf G D L K -> ℝ)
+    (hp : ∀ d g, 0 < p (Sum.inr (Sum.inl (d, g)))) (d : D) :
+    0 < lambdaMid p d := by
+  unfold lambdaMid midPricesLeaf
+  exact Finset.sum_pos (fun g _ => hp d g)
+    ⟨Classical.arbitrary G, Finset.mem_univ _⟩
+
+theorem spot_normalised_consistent_of_pos
+    (p : CommodityLeaf G D L K -> ℝ)
+    (hpRoot : ∀ g, 0 < p (Sum.inl g))
+    (hpMid : ∀ d g, 0 < p (Sum.inr (Sum.inl (d, g))))
+    (hpLeaf : ∀ d e g,
+      0 < p (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))) :
+    0 < lambdaRoot p ∧ (∀ d, 0 < lambdaMid p d)
+      ∧ spotNormalised p ∧ spotConsistent p
+      ∧ (∀ g, 0 < piRoot p g)
+      ∧ (∀ d g, 0 < piMid p d g)
+      ∧ ∀ d e g, 0 < piLeaf p d e g := by
+  have hlamR : 0 < lambdaRoot p := lambdaRoot_pos p hpRoot
+  have hlamM : ∀ d, 0 < lambdaMid p d :=
+    fun d => lambdaMid_pos p hpMid d
+  refine ⟨hlamR, hlamM, ⟨?_, fun d => ?_⟩,
+    ⟨fun g => by
+      unfold piRoot
+      field_simp,
+     fun d g => by
+      unfold piMid
+      field_simp,
+     fun d e g => by
+      unfold piLeaf
+      field_simp,
+     fun k => by
+      unfold spotQ0
+      field_simp,
+     fun d k => by
+      unfold spotR1
+      field_simp,
+     fun d k => by
+      unfold spotR1
+      field_simp
+      ring⟩,
+    fun g => div_pos (hpRoot g) hlamR,
+    fun d g => div_pos (hpMid d g) (hlamM d),
+    fun d e g => div_pos (hpLeaf d e g) (hlamM d)⟩
+  · unfold piRoot lambdaRoot
+    rw [← Finset.sum_div]
+    exact div_self hlamR.ne'
+  · unfold piMid lambdaMid
+    rw [← Finset.sum_div]
+    exact div_self (hlamM d).ne'
+
+/-- Root spot spending: root goods, root strip, and
+contingent strip purchases `a1` plus node transfers
+`t`, the last two paid at the root at the weight ratio
+times node spot value. Dividends in kind are not cash
+entries here. -/
+def rootSpotSpend (p : CommodityLeaf G D L K -> ℝ)
+    (y : CommodityLeaf G D L K -> ℝ)
+    (a1 : D -> K -> ℝ) (t : D -> ℝ) : ℝ :=
+  (∑ g, piRoot p g * y (Sum.inl g))
+    + (∑ k, spotQ0 p k
+        * y (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+    + ∑ d, (lambdaMid p d / lambdaRoot p)
+        * ((∑ k, spotR1 p d k * a1 d k) + t d)
+
+/-- Root spot resources: root endowment net of the theta
+share of root investment, theta root strip value, and
+theta contingent strip value at root spot purchase
+prices. Investment is deducted here once and is not
+charged again. -/
+def rootSpotResources (J : JointLeafEconomy I K D L G)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G) (i : I) : ℝ :=
+  (∑ g, piRoot p g * (J.E.omegaRoot i g
+      - ∑ k, J.E.theta i k * (z k).2.2.1 g))
+    + (∑ k, spotQ0 p k * J.E.theta i k)
+    + ∑ d, (lambdaMid p d / lambdaRoot p)
+        * ∑ k, spotR1 p d k * J.E.theta i k
+
+/-- Node `d` spot spending: intermediate goods, leaf
+goods below `d` traded forward at `d`, and the final
+contingent holding at `spotR1`. Dividends in kind are
+not cash entries here. -/
+def midSpotSpend (p : CommodityLeaf G D L K -> ℝ)
+    (y : CommodityLeaf G D L K -> ℝ) (d : D) : ℝ :=
+  (∑ g, piMid p d g * y (Sum.inr (Sum.inl (d, g))))
+    + (∑ e, ∑ g, piLeaf p d e g
+        * y (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+    + ∑ k, spotR1 p d k
+        * y (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+
+/-- Node `d` spot resources: intermediate endowment net
+of the theta share of intermediate investment, leaf
+endowment below `d`, resale or mark to market proceeds
+on the root purchase `a1`, and the supplied transfer
+`t d` in node spot units. -/
+def midSpotResources (J : JointLeafEconomy I K D L G)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G) (i : I) (d : D)
+    (a1 : D -> K -> ℝ) (t : D -> ℝ) : ℝ :=
+  (∑ g, piMid p d g * (J.E.omegaMid i d g
+      - ∑ k, J.E.theta i k * (z k).2.2.2.1 d g))
+    + (∑ e, ∑ g, piLeaf p d e g * J.E.endowLeaf i d e g)
+    + (∑ k, spotR1 p d k * a1 d k)
+    + t d
+
+/-- Root spot budget, net form. -/
+def rootSpotBudget (J : JointLeafEconomy I K D L G)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G) (i : I)
+    (y : CommodityLeaf G D L K -> ℝ)
+    (a1 : D -> K -> ℝ) (t : D -> ℝ) : Prop :=
+  rootSpotSpend p y a1 t ≤ rootSpotResources J p z i
+
+/-- Intermediate node spot budget, net form. The
+transfer is supplied and unrestricted in sign; there is
+no borrowing constraint in this definition. -/
+def midSpotBudget (J : JointLeafEconomy I K D L G)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G) (i : I) (d : D)
+    (y : CommodityLeaf G D L K -> ℝ)
+    (a1 : D -> K -> ℝ) (t : D -> ℝ) : Prop :=
+  midSpotSpend p y d ≤ midSpotResources J p z i d a1 t
+
+theorem mul_sum_div_mul {α : Type*} [Fintype α]
+    (c : ℝ) (hc : c ≠ 0) (f y : α -> ℝ) :
+    c * (∑ a, (f a / c) * y a) = ∑ a, f a * y a := by
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun a _ => by field_simp; ring
+
+theorem mul_sum_sum_div_mul {α β : Type*} [Fintype α]
+    [Fintype β] (c : ℝ) (hc : c ≠ 0)
+    (f y : α -> β -> ℝ) :
+    c * (∑ a, ∑ b, (f a b / c) * y a b)
+      = ∑ a, ∑ b, f a b * y a b := by
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun a _ =>
+    mul_sum_div_mul c hc (f a) (y a)
+
+theorem lambdaRoot_mul_rootSpotSpend
+    (p : CommodityLeaf G D L K -> ℝ)
+    (y : CommodityLeaf G D L K -> ℝ)
+    (a1 : D -> K -> ℝ) (t : D -> ℝ)
+    (hlam : lambdaRoot p ≠ 0) :
+    lambdaRoot p * rootSpotSpend p y a1 t
+      = rootNodeSpend p y
+        + ∑ d, lambdaMid p d
+            * ((∑ k, spotR1 p d k * a1 d k) + t d) := by
+  unfold rootSpotSpend rootNodeSpend piRoot spotQ0
+  rw [mul_add, mul_add,
+    mul_sum_div_mul _ hlam,
+    mul_sum_div_mul _ hlam, Finset.mul_sum]
+  refine congrArg _ (Finset.sum_congr rfl fun d _ => ?_)
+  field_simp
+  ring
+
+theorem lambdaRoot_mul_rootSpotResources
+    (J : JointLeafEconomy I K D L G)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G) (i : I)
+    (hlamR : lambdaRoot p ≠ 0)
+    (hlamM : ∀ d, lambdaMid p d ≠ 0) :
+    lambdaRoot p * rootSpotResources J p z i
+      = rootNodeResources J p z i
+        + ∑ d, ∑ k,
+            p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+              * J.E.theta i k := by
+  unfold rootSpotResources rootNodeResources piRoot spotQ0
+    spotR1
+  rw [mul_add, mul_add,
+    mul_sum_div_mul _ hlamR,
+    mul_sum_div_mul _ hlamR, Finset.mul_sum]
+  refine congrArg _ (Finset.sum_congr rfl fun d _ => ?_)
+  rw [show lambdaRoot p
+        * ((lambdaMid p d / lambdaRoot p)
+          * ∑ k, (p (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inr (d, k)))))
+              / lambdaMid p d) * J.E.theta i k)
+      = lambdaMid p d
+          * ∑ k, (p (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inr (d, k)))))
+              / lambdaMid p d) * J.E.theta i k from by
+    field_simp; ring]
+  exact mul_sum_div_mul _ (hlamM d) _ _
+
+theorem lambdaMid_mul_midSpotSpend
+    (p : CommodityLeaf G D L K -> ℝ)
+    (y : CommodityLeaf G D L K -> ℝ) (d : D)
+    (hlam : lambdaMid p d ≠ 0) :
+    lambdaMid p d * midSpotSpend p y d
+      = midNodeSpend p y d := by
+  unfold midSpotSpend midNodeSpend piMid piLeaf spotR1
+  rw [mul_add, mul_add,
+    mul_sum_div_mul _ hlam,
+    mul_sum_sum_div_mul _ hlam,
+    mul_sum_div_mul _ hlam]
+
+theorem lambdaMid_mul_midSpotResources
+    (J : JointLeafEconomy I K D L G)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G) (i : I) (d : D)
+    (a1 : D -> K -> ℝ) (t : D -> ℝ)
+    (hlam : lambdaMid p d ≠ 0) :
+    lambdaMid p d * midSpotResources J p z i d a1 t
+      = midNodeResources J p z i d
+        - (∑ k, p (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k))))) * J.E.theta i k)
+        + (∑ k, p (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k))))) * a1 d k)
+        + lambdaMid p d * t d := by
+  unfold midSpotResources midNodeResources piMid piLeaf
+    spotR1
+  rw [mul_add, mul_add, mul_add,
+    mul_sum_div_mul _ hlam,
+    mul_sum_sum_div_mul _ hlam,
+    mul_sum_div_mul _ hlam]
+  ring
+
+/-- Sequential spot budgets imply the Arrow budget:
+weighting the root budget by `lambdaRoot` and each node
+budget by `lambdaMid` and adding, transfers and the
+contingent purchase `a1` cancel, composing
+`val_eq_root_add_midNodeSpend` and
+`jointLeafWealth_eq_root_add_midNodeResources` by name. -/
+theorem sequential_budgets_imply_arrow_budget
+    (J : JointLeafEconomy I K D L G)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G) (i : I)
+    (y : CommodityLeaf G D L K -> ℝ)
+    (a1 : D -> K -> ℝ) (t : D -> ℝ)
+    (hpRoot : ∀ g, 0 < p (Sum.inl g))
+    (hpMid : ∀ d g, 0 < p (Sum.inr (Sum.inl (d, g))))
+    (hroot : rootSpotBudget J p z i y a1 t)
+    (hmid : ∀ d, midSpotBudget J p z i d y a1 t) :
+    MaximumTheorem.val p y ≤ jointLeafWealth J p z i := by
+  have hlamR : 0 < lambdaRoot p := lambdaRoot_pos p hpRoot
+  have hlamM : ∀ d, 0 < lambdaMid p d :=
+    fun d => lambdaMid_pos p hpMid d
+  have hrootW := mul_le_mul_of_nonneg_left hroot hlamR.le
+  rw [lambdaRoot_mul_rootSpotSpend p y a1 t hlamR.ne',
+    lambdaRoot_mul_rootSpotResources J p z i hlamR.ne'
+      (fun d => (hlamM d).ne')] at hrootW
+  have hmidW : ∀ d, midNodeSpend p y d
+      ≤ midNodeResources J p z i d
+        - (∑ k, p (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k))))) * J.E.theta i k)
+        + (∑ k, p (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k))))) * a1 d k)
+        + lambdaMid p d * t d := by
+    intro d
+    have h := mul_le_mul_of_nonneg_left (hmid d) (hlamM d).le
+    rw [lambdaMid_mul_midSpotSpend p y d (hlamM d).ne',
+      lambdaMid_mul_midSpotResources J p z i d a1 t
+        (hlamM d).ne'] at h
+    exact h
+  have hcancel : ∀ d, lambdaMid p d
+        * ((∑ k, spotR1 p d k * a1 d k) + t d)
+      = (∑ k, p (Sum.inr (Sum.inr
+            (Sum.inr (Sum.inr (d, k))))) * a1 d k)
+        + lambdaMid p d * t d := by
+    intro d
+    rw [mul_add]
+    refine congrArg (· + lambdaMid p d * t d) ?_
+    unfold spotR1
+    exact mul_sum_div_mul _ (hlamM d).ne' _ _
+  rw [Finset.sum_congr rfl (fun d _ => hcancel d)] at hrootW
+  have hsumMid := Finset.sum_le_sum
+    (fun d _ => hmidW d)
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
+    Finset.sum_sub_distrib] at hsumMid
+  rw [val_eq_root_add_midNodeSpend p y,
+    jointLeafWealth_eq_root_add_midNodeResources J p z i]
+  linarith
+
+/-- Optimality over the sequential feasible projection:
+any nonnegative bundle with some contingent purchase
+profile and some supplied transfers satisfying the root
+and node spot budgets is Arrow budget feasible by
+`sequential_budgets_imply_arrow_budget`, hence no better
+than an unboxed Arrow optimum. -/
+theorem sequential_feasible_projection_optimal
+    (J : JointLeafEconomy I K D L G)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G) (i : I)
+    (x : CommodityLeaf G D L K -> ℝ)
+    (hpRoot : ∀ g, 0 < p (Sum.inl g))
+    (hpMid : ∀ d g, 0 < p (Sum.inr (Sum.inl (d, g))))
+    (hopt : ∀ y : CommodityLeaf G D L K -> ℝ,
+      (∀ s, 0 ≤ y s) ->
+      MaximumTheorem.val p y ≤ jointLeafWealth J p z i ->
+      J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z) y)
+        ≤ J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) x))
+    (y : CommodityLeaf G D L K -> ℝ)
+    (a1 : D -> K -> ℝ) (t : D -> ℝ)
+    (hy : ∀ s, 0 ≤ y s)
+    (hroot : rootSpotBudget J p z i y a1 t)
+    (hmid : ∀ d, midSpotBudget J p z i d y a1 t) :
+    J.E.U i (planLeafWithDividends
+        (sectorOutMid z) (sectorOutLeaf z) y)
+      ≤ J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z) x) :=
+  hopt y hy (sequential_budgets_imply_arrow_budget
+    J p z i y a1 t hpRoot hpMid hroot hmid)
+
+/-- Constructed node transfer in node spot units: node
+goods spending, intermediate and leaf forward, less node
+goods resources, intermediate net endowment and leaf
+endowment. Equivalently, `lambdaMid` times the transfer
+is mid node spending less final contingent strip value,
+less mid node resources less theta contingent strip
+value, by `lambdaMid_mul_nodeSpotTransfer`. The
+transfer is supplied after the Arrow allocation and is
+unrestricted in sign. -/
+def nodeSpotTransfer (J : JointLeafEconomy I K D L G)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G)
+    (y : CommodityLeaf G D L K -> ℝ) (i : I) (d : D) : ℝ :=
+  ((∑ g, piMid p d g * y (Sum.inr (Sum.inl (d, g))))
+      + ∑ e, ∑ g, piLeaf p d e g
+          * y (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+    - ((∑ g, piMid p d g * (J.E.omegaMid i d g
+          - ∑ k, J.E.theta i k * (z k).2.2.2.1 d g))
+        + ∑ e, ∑ g, piLeaf p d e g
+            * J.E.endowLeaf i d e g)
+
+theorem lambdaMid_mul_nodeSpotTransfer
+    (J : JointLeafEconomy I K D L G)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G)
+    (y : CommodityLeaf G D L K -> ℝ) (i : I) (d : D)
+    (hlam : lambdaMid p d ≠ 0) :
+    lambdaMid p d * nodeSpotTransfer J p z y i d
+      = (midNodeSpend p y d
+          - ∑ k, p (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inr (d, k)))))
+              * y (Sum.inr (Sum.inr
+                  (Sum.inr (Sum.inr (d, k))))))
+        - (midNodeResources J p z i d
+          - ∑ k, p (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inr (d, k)))))
+              * J.E.theta i k) := by
+  unfold nodeSpotTransfer midNodeSpend midNodeResources
+    piMid piLeaf
+  rw [mul_sub, mul_add, mul_add,
+    mul_sum_div_mul _ hlam,
+    mul_sum_sum_div_mul _ hlam,
+    mul_sum_div_mul _ hlam,
+    mul_sum_sum_div_mul _ hlam]
+  ring
+
+/-- Arrow budget exhaustion disaggregates into spot
+budget equality at the root and at every intermediate
+node, with contingent purchase `a1` equal to the final
+contingent holding and transfers `nodeSpotTransfer`.
+This is an accounting disaggregation with supplied
+transfers, not a sequential equilibrium existence
+theorem. -/
+theorem arrow_budget_disaggregates
+    (J : JointLeafEconomy I K D L G)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G) (i : I)
+    (y : CommodityLeaf G D L K -> ℝ)
+    (hpRoot : ∀ g, 0 < p (Sum.inl g))
+    (hpMid : ∀ d g, 0 < p (Sum.inr (Sum.inl (d, g))))
+    (hexhaust : MaximumTheorem.val p y
+      = jointLeafWealth J p z i) :
+    rootSpotSpend p y
+        (fun d k => y (Sum.inr (Sum.inr
+          (Sum.inr (Sum.inr (d, k))))))
+        (fun d => nodeSpotTransfer J p z y i d)
+      = rootSpotResources J p z i
+      ∧ ∀ d, midSpotSpend p y d
+        = midSpotResources J p z i d
+            (fun d k => y (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k))))))
+            (fun d => nodeSpotTransfer J p z y i d) := by
+  have hlamR : 0 < lambdaRoot p := lambdaRoot_pos p hpRoot
+  have hlamM : ∀ d, 0 < lambdaMid p d :=
+    fun d => lambdaMid_pos p hpMid d
+  have hnode : ∀ d, midSpotSpend p y d
+      = midSpotResources J p z i d
+          (fun d k => y (Sum.inr (Sum.inr
+            (Sum.inr (Sum.inr (d, k))))))
+          (fun d => nodeSpotTransfer J p z y i d) := by
+    intro d
+    unfold midSpotSpend midSpotResources nodeSpotTransfer
+    ring
+  refine ⟨?_, hnode⟩
+  have hrootW : lambdaRoot p
+        * rootSpotSpend p y
+            (fun d k => y (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k))))))
+            (fun d => nodeSpotTransfer J p z y i d)
+      = lambdaRoot p * rootSpotResources J p z i := by
+    rw [lambdaRoot_mul_rootSpotSpend p y _ _ hlamR.ne',
+      lambdaRoot_mul_rootSpotResources J p z i hlamR.ne'
+        (fun d => (hlamM d).ne')]
+    have hnodeW : ∀ d, midNodeSpend p y d
+        = midNodeResources J p z i d
+          - (∑ k, p (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inr (d, k)))))
+              * J.E.theta i k)
+          + (∑ k, p (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inr (d, k)))))
+              * y (Sum.inr (Sum.inr
+                  (Sum.inr (Sum.inr (d, k))))))
+          + lambdaMid p d * nodeSpotTransfer J p z y i d := by
+      intro d
+      have h := congrArg (lambdaMid p d * ·) (hnode d)
+      rw [lambdaMid_mul_midSpotSpend p y d (hlamM d).ne',
+        lambdaMid_mul_midSpotResources J p z i d _ _
+          (hlamM d).ne'] at h
+      exact h
+    have hcancel : ∀ d, lambdaMid p d
+          * ((∑ k, spotR1 p d k
+                * y (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inr (d, k))))))
+              + nodeSpotTransfer J p z y i d)
+        = (∑ k, p (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k)))))
+            * y (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inr (d, k))))))
+          + lambdaMid p d
+              * nodeSpotTransfer J p z y i d := by
+      intro d
+      rw [mul_add]
+      refine congrArg (· + lambdaMid p d
+        * nodeSpotTransfer J p z y i d) ?_
+      unfold spotR1
+      exact mul_sum_div_mul _ (hlamM d).ne' _ _
+    rw [Finset.sum_congr rfl (fun d _ => hcancel d)]
+    have hsumNode := Finset.sum_congr rfl
+      (fun d _ => hnodeW d)
+    rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
+      Finset.sum_sub_distrib] at hsumNode
+    have htotal := hexhaust
+    rw [val_eq_root_add_midNodeSpend p y,
+      jointLeafWealth_eq_root_add_midNodeResources
+        J p z i] at htotal
+    linarith
+  exact mul_left_cancel₀ hlamR.ne' hrootW
+
+/-- Aggregate constructed transfers are zero at each
+node under exact intermediate goods, leaf goods and
+contingent strip clearing. The exact aggregate formula
+before clearing is node goods spending less node goods
+resources summed over households; clearing makes the
+two sides equal, with theta shares of investment
+summing to the whole investment leg. -/
+theorem aggregate_nodeSpotTransfer_eq_zero
+    (J : JointLeafEconomy I K D L G)
+    (p : CommodityLeaf G D L K -> ℝ)
+    (z : K -> TreeTuple D L G)
+    (y : I -> CommodityLeaf G D L K -> ℝ) (d : D)
+    (hmid_clear : ∀ g,
+      (∑ i, y i (Sum.inr (Sum.inl (d, g))))
+        + ∑ k, (z k).2.2.2.1 d g
+      = ∑ i, J.E.omegaMid i d g)
+    (hleaf_clear : ∀ e g,
+      (∑ i, y i (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+      = ∑ i, J.E.endowLeaf i d e g) :
+    (∑ i, nodeSpotTransfer J p z (y i) i d) = 0 := by
+  unfold nodeSpotTransfer
+  rw [Finset.sum_sub_distrib]
+  have hspend : (∑ i, ((∑ g, piMid p d g
+          * y i (Sum.inr (Sum.inl (d, g))))
+        + ∑ e, ∑ g, piLeaf p d e g
+            * y i (Sum.inr (Sum.inr
+                (Sum.inl ((d, e), g))))))
+      = (∑ g, piMid p d g
+            * ((∑ i, J.E.omegaMid i d g)
+              - ∑ k, (z k).2.2.2.1 d g))
+        + ∑ e, ∑ g, piLeaf p d e g
+            * ∑ i, J.E.endowLeaf i d e g := by
+    rw [Finset.sum_add_distrib]
+    refine congrArg₂ (· + ·) ?_ ?_
+    · rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun g _ => ?_
+      rw [← Finset.mul_sum]
+      have h := hmid_clear g
+      have hagg : (∑ i, y i (Sum.inr (Sum.inl (d, g))))
+          = (∑ i, J.E.omegaMid i d g)
+            - ∑ k, (z k).2.2.2.1 d g := by linarith
+      rw [hagg]
+    · rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun e _ => ?_
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun g _ => ?_
+      rw [← Finset.mul_sum, hleaf_clear e g]
+  have hres : (∑ i, ((∑ g, piMid p d g
+          * (J.E.omegaMid i d g
+            - ∑ k, J.E.theta i k * (z k).2.2.2.1 d g))
+        + ∑ e, ∑ g, piLeaf p d e g
+            * J.E.endowLeaf i d e g))
+      = (∑ g, piMid p d g
+            * ((∑ i, J.E.omegaMid i d g)
+              - ∑ k, (z k).2.2.2.1 d g))
+        + ∑ e, ∑ g, piLeaf p d e g
+            * ∑ i, J.E.endowLeaf i d e g := by
+    rw [Finset.sum_add_distrib]
+    refine congrArg₂ (· + ·) ?_ ?_
+    · rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun g _ => ?_
+      rw [← Finset.mul_sum]
+      refine congrArg _ ?_
+      rw [Finset.sum_sub_distrib]
+      refine congrArg _ ?_
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [← Finset.sum_mul, J.E.theta_sum k, one_mul]
+    · rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun e _ => ?_
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun g _ => ?_
+      rw [← Finset.mul_sum]
+  rw [hspend, hres, sub_self]
+
+/-- Spot dividend value of the root strip in root spot
+units: each node dividend valued at node spot prices
+and converted at the weight ratio. There is no per-node
+split of the root strip price in this definition; the
+sum over nodes is the whole bundle value. -/
+def spotDivValueRoot (p : CommodityLeaf G D L K -> ℝ)
+    (dm : K -> D -> G -> ℝ) (k : K) : ℝ :=
+  ∑ d, (lambdaMid p d / lambdaRoot p)
+    * ∑ g, piMid p d g * dm k d g
+
+/-- Spot dividend value of a contingent strip in node
+spot units, leaf output valued at forward leaf spot
+prices. -/
+def spotDivValueMid (p : CommodityLeaf G D L K -> ℝ)
+    (dl : K -> D -> L -> G -> ℝ) (d : D) (k : K) : ℝ :=
+  ∑ e, ∑ g, piLeaf p d e g * dl k d e g
+
+theorem spotDivValueRoot_eq
+    (p : CommodityLeaf G D L K -> ℝ)
+    (dm : K -> D -> G -> ℝ) (k : K)
+    (hlamR : lambdaRoot p ≠ 0)
+    (hlamM : ∀ d, lambdaMid p d ≠ 0) :
+    spotDivValueRoot p dm k
+      = (∑ d, ∑ g, midPricesLeaf p d g * dm k d g)
+        / lambdaRoot p := by
+  unfold spotDivValueRoot piMid
+  rw [Finset.sum_div]
+  refine Finset.sum_congr rfl fun d _ => ?_
+  rw [Finset.sum_div]
+  refine Finset.sum_congr rfl fun g _ => ?_
+  field_simp
+  ring
+
+theorem spotDivValueMid_eq
+    (p : CommodityLeaf G D L K -> ℝ)
+    (dl : K -> D -> L -> G -> ℝ) (d : D) (k : K)
+    (hlam : lambdaMid p d ≠ 0) :
+    spotDivValueMid p dl d k
+      = (∑ e, ∑ g, leafPrices p d e g * dl k d e g)
+        / lambdaMid p d := by
+  unfold spotDivValueMid piLeaf
+  rw [Finset.sum_div]
+  refine Finset.sum_congr rfl fun e _ => ?_
+  rw [Finset.sum_div]
+  refine Finset.sum_congr rfl fun g _ => ?_
+  field_simp
+  ring
+
+
+/-- R12 headline, PROVED as stated under
+`jointLeafBoxLarge` and PARTIAL as a sequential spot
+market and as a firm equilibrium. Composing
+`jointLeaf_boxLarge_equilibrium_exists` by name and
+taking the reallocated allocation, so exact clearing,
+plan equality and budget exhaustion are facts about one
+allocation: simplex Arrow prices, sector feasibility,
+capped profit maximality and nonnegative profit,
+positive root, intermediate and leaf goods prices,
+strip dichotomy and strip prices at most dividend
+value, budget exhaustion, unboxed optimality, exact
+clearing of every commodity and sector investment equal
+to required minima; spot normalisation and consistency
+with positive spot goods prices; contingent purchases
+equal to final contingent holdings, nonnegative and
+clearing in aggregate; root and node spot budget
+equality with supplied zero-sum transfers; optimality
+over the sequential feasible projection; variational
+Euler bounds in spot form, partial replication value at
+most spot strip price at most full spot dividend value,
+with equality under named interiority; gross plan
+financing identities with gap terms; sector profit
+incidence and theta net strip proceeds in wealth, with
+theta profit in wealth only under strip equality at
+both strips; and resale neutrality only at equality
+with post-trade nonnegativity, plus zero-sum resale
+with post-trade nonnegativity. Genuine sequential
+equilibrium existence, sequential price formation, a
+per-node split of the root strip price, a differentiable
+Euler equation, deriving interiority or cap or box
+largeness, a sector cash budget, and cash receivers for
+output, investment, transfers and the profit gap leg
+remain OPEN or NOWHERE as stated in the section
+header. -/
+theorem jointLeaf_sequential_spot_equivalence
+    [DecidableEq L]
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J) :
+    ∃ (p : CommodityLeaf G D L K -> ℝ)
+      (z : K -> TreeTuple D L G)
+      (y : I -> CommodityLeaf G D L K -> ℝ)
+      (a1 : I -> D -> K -> ℝ) (t : I -> D -> ℝ),
+      p ∈ GEOverlap.priceSimplex (CommodityLeaf G D L K) ∧
+      (∀ k, z k ∈ treeTupleSet J.S k ∧
+        (∀ z' : TreeTuple D L G,
+          z' ∈ treeTupleSet J.S k ->
+          sectorProfit (rootPricesLeaf p) (midPricesLeaf p)
+              (leafPrices p) z'
+            ≤ sectorProfit (rootPricesLeaf p)
+                (midPricesLeaf p) (leafPrices p) (z k)) ∧
+        0 ≤ sectorProfit (rootPricesLeaf p) (midPricesLeaf p)
+            (leafPrices p) (z k)) ∧
+      (∀ i, 0 < jointLeafWealth J p z i ∧
+        (∀ s, 0 ≤ y i s) ∧ (∀ s, y i s < J.M) ∧
+        MaximumTheorem.val p (y i)
+          = jointLeafWealth J p z i ∧
+        ∀ y' : CommodityLeaf G D L K -> ℝ,
+          (∀ s, 0 ≤ y' s) ->
+          MaximumTheorem.val p y'
+            ≤ jointLeafWealth J p z i ->
+          J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z) y')
+            ≤ J.E.U i (planLeafWithDividends
+                (sectorOutMid z) (sectorOutLeaf z)
+                (y i))) ∧
+      (∀ g, 0 < p (Sum.inl g)) ∧
+      (∀ d g, 0 < p (Sum.inr (Sum.inl (d, g)))) ∧
+      (∀ d e g,
+        0 < p (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))) ∧
+      (∀ k, 0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+        ∨ ∀ d g, sectorOutMid z k d g = 0) ∧
+      (∀ d k,
+        0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        ∨ ∀ e g, sectorOutLeaf z k d e g = 0) ∧
+      (∀ k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+        ≤ ∑ d, ∑ g, midPricesLeaf p d g
+            * sectorOutMid z k d g) ∧
+      (∀ d k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        ≤ ∑ e, ∑ g, (leafPrices p) d e g
+            * sectorOutLeaf z k d e g) ∧
+      (∀ s, jointLeafExcess J y z s = 0) ∧
+      (∀ g, (∑ i, y i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+        = ∑ i, J.E.omegaRoot i g) ∧
+      (∀ d g, (∑ i, y i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g
+        = ∑ i, J.E.omegaMid i d g) ∧
+      (∀ d e g, (∑ i, y i
+            (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+        = ∑ i, J.E.endowLeaf i d e g) ∧
+      (∀ k, (∑ i, y i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))) = 1) ∧
+      (∀ d k, (∑ i, y i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+        = 1) ∧
+      (∀ d g, (∑ i, planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) (y i)
+            (Sum.inr (Sum.inl d)) g)
+        = ((∑ i, J.E.omegaMid i d g)
+            - ∑ k, (z k).2.2.2.1 d g)
+          + ∑ k, sectorOutMid z k d g) ∧
+      (∀ d e g, (∑ i, planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) (y i)
+            (Sum.inr (Sum.inr (d, e))) g)
+        = (∑ i, J.E.endowLeaf i d e g)
+          + ∑ k, sectorOutLeaf z k d e g) ∧
+      (∀ k, (∀ g, (z k).2.2.1 g
+          = reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
+              (fun _ => (z k).1) k g)
+        ∧ ∀ d g, (z k).2.2.2.1 d g
+            = reqMid J.S.Δ (fun _ => (z k).1)
+                (fun _ => (z k).2.1) k d g) ∧
+      (0 < lambdaRoot p ∧ (∀ d, 0 < lambdaMid p d)
+        ∧ spotNormalised p ∧ spotConsistent p
+        ∧ (∀ g, 0 < piRoot p g)
+        ∧ (∀ d g, 0 < piMid p d g)
+        ∧ ∀ d e g, 0 < piLeaf p d e g) ∧
+      ((∀ i d k, a1 i d k
+          = y i (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k))))))
+        ∧ (∀ i d k, 0 ≤ a1 i d k)
+        ∧ ∀ d k, (∑ i, a1 i d k) = 1) ∧
+      (∀ i, rootSpotSpend p (y i) (a1 i) (t i)
+        = rootSpotResources J p z i) ∧
+      (∀ i d, midSpotSpend p (y i) d
+        = midSpotResources J p z i d (a1 i) (t i)) ∧
+      (∀ d, (∑ i, t i d) = 0) ∧
+      (∀ i (y' : CommodityLeaf G D L K -> ℝ)
+          (a1' : D -> K -> ℝ) (t' : D -> ℝ),
+        (∀ s, 0 ≤ y' s) ->
+        rootSpotBudget J p z i y' a1' t' ->
+        (∀ d, midSpotBudget J p z i d y' a1' t') ->
+        J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) y')
+          ≤ J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z) (y i))) ∧
+      (∀ k i, (∑ dg ∈ Finset.univ.filter
+            (fun dg : D × G => 0 < y i (Sum.inr (Sum.inl dg))),
+          (lambdaMid p dg.1 / lambdaRoot p)
+            * piMid p dg.1 dg.2
+            * sectorOutMid z k dg.1 dg.2)
+          ≤ spotQ0 p k
+        ∧ spotQ0 p k
+          ≤ spotDivValueRoot p (sectorOutMid z) k) ∧
+      (∀ d k i, (∑ eg ∈ Finset.univ.filter
+            (fun eg : L × G => 0 < y i
+              (Sum.inr (Sum.inr (Sum.inl ((d, eg.1), eg.2))))),
+          piLeaf p d eg.1 eg.2
+            * sectorOutLeaf z k d eg.1 eg.2)
+          ≤ spotR1 p d k
+        ∧ spotR1 p d k
+          ≤ spotDivValueMid p (sectorOutLeaf z) d k) ∧
+      (∀ k, (∃ i ε, 0 < ε ∧ ∀ d g,
+          ε * sectorOutMid z k d g
+            ≤ y i (Sum.inr (Sum.inl (d, g)))) ->
+        spotQ0 p k = spotDivValueRoot p (sectorOutMid z) k) ∧
+      (∀ d k, (∃ i ε, 0 < ε ∧ ∀ e g,
+          ε * sectorOutLeaf z k d e g
+            ≤ y i (Sum.inr (Sum.inr
+                (Sum.inl ((d, e), g))))) ->
+        spotR1 p d k
+          = spotDivValueMid p (sectorOutLeaf z) d k) ∧
+      (∀ i d, (∑ e, ∑ g, (leafPrices p) d e g
+            * planLeafWithDividends (sectorOutMid z)
+                (sectorOutLeaf z) (y i)
+                (Sum.inr (Sum.inr (d, e))) g)
+          = (∑ e, ∑ g, (leafPrices p) d e g
+                * y i (Sum.inr (Sum.inr
+                    (Sum.inl ((d, e), g)))) )
+            + (∑ k, p (Sum.inr (Sum.inr
+                  (Sum.inr (Sum.inr (d, k)))))
+                * y i (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inr (d, k))))))
+            + ∑ k, y i (Sum.inr (Sum.inr
+                  (Sum.inr (Sum.inr (d, k)))))
+                * ((∑ e, ∑ g, (leafPrices p) d e g
+                      * sectorOutLeaf z k d e g)
+                  - p (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d, k))))))) ∧
+      (∀ i, (∑ d, ∑ g, midPricesLeaf p d g
+            * planLeafWithDividends (sectorOutMid z)
+                (sectorOutLeaf z) (y i)
+                (Sum.inr (Sum.inl d)) g)
+          = (∑ d, ∑ g, midPricesLeaf p d g
+                * y i (Sum.inr (Sum.inl (d, g))))
+            + (∑ k, p (Sum.inr (Sum.inr
+                  (Sum.inr (Sum.inl k))))
+                * y i (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inl k)))))
+            + ∑ k, y i (Sum.inr (Sum.inr
+                  (Sum.inr (Sum.inl k))))
+                * ((∑ d, ∑ g, midPricesLeaf p d g
+                      * sectorOutMid z k d g)
+                  - p (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inl k)))))) ∧
+      (∀ k, sectorProfit (rootPricesLeaf p)
+            (midPricesLeaf p) (leafPrices p) (z k)
+          = (p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+              + (∑ d, p (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inr (d, k))))))
+              - ((∑ g, rootPricesLeaf p g * (z k).2.2.1 g)
+                + ∑ d, ∑ g, midPricesLeaf p d g
+                    * (z k).2.2.2.1 d g))
+            + (((∑ d, ∑ g, midPricesLeaf p d g
+                    * sectorOutMid z k d g)
+                  - p (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inl k)))))
+              + ∑ d, ((∑ e, ∑ g, (leafPrices p) d e g
+                    * sectorOutLeaf z k d e g)
+                  - p (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d, k))))))))
+        ∧ (∑ i, J.E.theta i k
+            * (p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+              + (∑ d, p (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inr (d, k))))))
+              - ((∑ g, rootPricesLeaf p g * (z k).2.2.1 g)
+                + ∑ d, ∑ g, midPricesLeaf p d g
+                    * (z k).2.2.2.1 d g))))
+          = p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+            + (∑ d, p (Sum.inr (Sum.inr
+                  (Sum.inr (Sum.inr (d, k))))))
+            - ((∑ g, rootPricesLeaf p g * (z k).2.2.1 g)
+              + ∑ d, ∑ g, midPricesLeaf p d g
+                  * (z k).2.2.2.1 d g))) ∧
+      (∀ i, jointLeafWealth J p z i
+          = ((∑ g, rootPricesLeaf p g * J.E.omegaRoot i g)
+              + (∑ d, ∑ g, midPricesLeaf p d g
+                  * J.E.omegaMid i d g)
+              + ∑ d, ∑ e, ∑ g, (leafPrices p) d e g
+                  * J.E.endowLeaf i d e g)
+            + ∑ k, J.E.theta i k
+                * (p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                  + (∑ d, p (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d, k))))))
+                  - ((∑ g, rootPricesLeaf p g
+                        * (z k).2.2.1 g)
+                    + ∑ d, ∑ g, midPricesLeaf p d g
+                        * (z k).2.2.2.1 d g)))) ∧
+      ((∀ k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+          = ∑ d, ∑ g, midPricesLeaf p d g
+              * sectorOutMid z k d g) ->
+        (∀ d k, p (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k)))))
+          = ∑ e, ∑ g, (leafPrices p) d e g
+              * sectorOutLeaf z k d e g) ->
+        ∀ i, jointLeafWealth J p z i
+          = ((∑ g, rootPricesLeaf p g * J.E.omegaRoot i g)
+              + (∑ d, ∑ g, midPricesLeaf p d g
+                  * J.E.omegaMid i d g)
+              + ∑ d, ∑ e, ∑ g, (leafPrices p) d e g
+                  * J.E.endowLeaf i d e g)
+            + ∑ k, J.E.theta i k
+                * sectorProfit (rootPricesLeaf p)
+                    (midPricesLeaf p) (leafPrices p)
+                    (z k)) ∧
+      (∀ k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+            = ∑ d, ∑ g, midPricesLeaf p d g
+                * sectorOutMid z k d g ->
+          ∀ i ε, (∀ s, 0 ≤ (y i
+                + rebalanceStrip0 L (sectorOutMid z) k ε) s) ->
+            MaximumTheorem.val p
+                  (y i + rebalanceStrip0 L (sectorOutMid z)
+                    k ε)
+                = jointLeafWealth J p z i
+              ∧ planLeafWithDividends (sectorOutMid z)
+                    (sectorOutLeaf z)
+                    (y i + rebalanceStrip0 L (sectorOutMid z)
+                      k ε)
+                  = planLeafWithDividends (sectorOutMid z)
+                      (sectorOutLeaf z) (y i)
+              ∧ J.E.U i (planLeafWithDividends
+                    (sectorOutMid z) (sectorOutLeaf z)
+                    (y i + rebalanceStrip0 L (sectorOutMid z)
+                      k ε))
+                  = J.E.U i (planLeafWithDividends
+                      (sectorOutMid z) (sectorOutLeaf z)
+                      (y i))) ∧
+      (∀ d k, p (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k)))))
+            = ∑ e, ∑ g, (leafPrices p) d e g
+                * sectorOutLeaf z k d e g ->
+          ∀ i ε, (∀ s, 0 ≤ (y i
+                + rebalanceStrip1 (sectorOutLeaf z)
+                    d k ε) s) ->
+            MaximumTheorem.val p
+                  (y i + rebalanceStrip1 (sectorOutLeaf z)
+                    d k ε)
+                = jointLeafWealth J p z i
+              ∧ planLeafWithDividends (sectorOutMid z)
+                    (sectorOutLeaf z)
+                    (y i + rebalanceStrip1 (sectorOutLeaf z)
+                      d k ε)
+                  = planLeafWithDividends (sectorOutMid z)
+                      (sectorOutLeaf z) (y i)
+              ∧ J.E.U i (planLeafWithDividends
+                    (sectorOutMid z) (sectorOutLeaf z)
+                    (y i + rebalanceStrip1 (sectorOutLeaf z)
+                      d k ε))
+                  = J.E.U i (planLeafWithDividends
+                      (sectorOutMid z) (sectorOutLeaf z)
+                      (y i))) ∧
+      (∀ k (ε : I -> ℝ), (∑ i, ε i) = 0 ->
+        (∀ i s, 0 ≤ (y i
+            + rebalanceStrip0 L (sectorOutMid z) k (ε i)) s) ->
+        (∀ s, (∑ i, (y i
+              + rebalanceStrip0 L (sectorOutMid z)
+                k (ε i)) s)
+            = ∑ i, y i s)
+          ∧ ∀ i, planLeafWithDividends (sectorOutMid z)
+                (sectorOutLeaf z)
+                (y i + rebalanceStrip0 L (sectorOutMid z)
+                  k (ε i))
+              = planLeafWithDividends (sectorOutMid z)
+                  (sectorOutLeaf z) (y i)
+            ∧ J.E.U i (planLeafWithDividends
+                  (sectorOutMid z) (sectorOutLeaf z)
+                  (y i + rebalanceStrip0 L (sectorOutMid z)
+                    k (ε i)))
+                = J.E.U i (planLeafWithDividends
+                    (sectorOutMid z) (sectorOutLeaf z)
+                    (y i))
+            ∧ MaximumTheorem.val p
+                  (y i + rebalanceStrip0 L (sectorOutMid z)
+                    k (ε i))
+                = jointLeafWealth J p z i
+                  + ε i * (p (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inl k))))
+                      - ∑ d, ∑ g, midPricesLeaf p d g
+                          * sectorOutMid z k d g)) ∧
+      (∀ d k (ε : I -> ℝ), (∑ i, ε i) = 0 ->
+        (∀ i s, 0 ≤ (y i
+            + rebalanceStrip1 (sectorOutLeaf z)
+                d k (ε i)) s) ->
+        (∀ s, (∑ i, (y i
+              + rebalanceStrip1 (sectorOutLeaf z)
+                d k (ε i)) s)
+            = ∑ i, y i s)
+          ∧ ∀ i, planLeafWithDividends (sectorOutMid z)
+                (sectorOutLeaf z)
+                (y i + rebalanceStrip1 (sectorOutLeaf z)
+                  d k (ε i))
+              = planLeafWithDividends (sectorOutMid z)
+                  (sectorOutLeaf z) (y i)
+            ∧ J.E.U i (planLeafWithDividends
+                  (sectorOutMid z) (sectorOutLeaf z)
+                  (y i + rebalanceStrip1 (sectorOutLeaf z)
+                    d k (ε i)))
+                = J.E.U i (planLeafWithDividends
+                    (sectorOutMid z) (sectorOutLeaf z)
+                    (y i))
+            ∧ MaximumTheorem.val p
+                  (y i + rebalanceStrip1 (sectorOutLeaf z)
+                    d k (ε i))
+                = jointLeafWealth J p z i
+                  + ε i * (p (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d, k)))))
+                      - ∑ e, ∑ g, (leafPrices p) d e g
+                          * sectorOutLeaf z k d e g)) := by
+  obtain ⟨p, z, x, hp, hsector, hhouse, _hexcess, _hwal,
+    _hx_lt, hprice_root, hprice_mid, hprice_leaf,
+    hdich0, hdich1, hstrip0_le, hstrip1_le,
+    hexhaust, hunboxed, _hroot_exact, _hmid_exact,
+    _hleaf_exact, _hleaf_value_pos,
+    hrealloc_lt, hrealloc_val, hrealloc_plan,
+    hrealloc_excess, hrealloc_agg_mid, hrealloc_agg_leaf,
+    hinvestment_req⟩ :=
+    jointLeaf_boxLarge_equilibrium_exists J hM
+  set y : I -> CommodityLeaf G D L K -> ℝ :=
+    jointLeafReallocate J p x with hy_def
+  have hx_nonneg : ∀ i s, 0 ≤ x i s :=
+    fun i s => ((hhouse i).2.1.1 s).1
+  have hy_nonneg : ∀ i s, 0 ≤ y i s := by
+    intro i s
+    cases s with
+    | inl g => exact hx_nonneg i _
+    | inr s =>
+        cases s with
+        | inl dg => exact hx_nonneg i _
+        | inr s =>
+            cases s with
+            | inl deg => exact hx_nonneg i _
+            | inr s =>
+                cases s with
+                | inl k =>
+                    show 0 ≤ (if p (Sum.inr (Sum.inr
+                          (Sum.inr (Sum.inl k)))) = 0
+                        then J.E.theta i k
+                        else x i (Sum.inr (Sum.inr
+                          (Sum.inr (Sum.inl k)))))
+                    split_ifs
+                    · exact (J.E.theta_pos i k).le
+                    · exact hx_nonneg i _
+                | inr dk =>
+                    obtain ⟨d, k⟩ := dk
+                    show 0 ≤ (if p (Sum.inr (Sum.inr
+                          (Sum.inr (Sum.inr (d, k))))) = 0
+                        then J.E.theta i k
+                        else x i (Sum.inr (Sum.inr
+                          (Sum.inr (Sum.inr (d, k))))))
+                    split_ifs
+                    · exact (J.E.theta_pos i k).le
+                    · exact hx_nonneg i _
+  have hopt_y : ∀ i (y' : CommodityLeaf G D L K -> ℝ),
+      (∀ s, 0 ≤ y' s) ->
+      MaximumTheorem.val p y' ≤ jointLeafWealth J p z i ->
+      J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z) y')
+        ≤ J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) (y i)) := by
+    intro i y' hy' hval
+    have h := hunboxed i y' hy' hval
+    rw [hrealloc_plan i] at h
+    exact h
+  have hopt_val_y : ∀ i (y' : CommodityLeaf G D L K -> ℝ),
+      (∀ s, 0 ≤ y' s) ->
+      MaximumTheorem.val p y'
+        ≤ MaximumTheorem.val p (y i) ->
+      J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z) y')
+        ≤ J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) (y i)) :=
+    fun i y' hy' hval => hopt_y i y' hy'
+      (by rw [hrealloc_val i] at hval; exact hval)
+  have houtMid_nonneg : ∀ k d g, 0 ≤ sectorOutMid z k d g := by
+    intro k d g
+    have hfeas := (mem_treeTupleSet.mp (hsector k).1).1
+    exact J.S.Φ_nonneg k ((z k).1 d) 0 _
+      (hfeas.2.2.2.2.1 d) g
+  have houtLeaf_nonneg : ∀ k d e g,
+      0 ≤ sectorOutLeaf z k d e g := by
+    intro k d e g
+    have hfeas := (mem_treeTupleSet.mp (hsector k).1).1
+    exact J.S.Φ_nonneg k ((z k).2.1 d e) 0 _
+      (hfeas.2.2.2.2.2.1 d e) g
+  have hspot := spot_normalised_consistent_of_pos p
+    hprice_root hprice_mid hprice_leaf
+  have hlamR : 0 < lambdaRoot p := hspot.1
+  have hlamM : ∀ d, 0 < lambdaMid p d := hspot.2.1
+  have hroot_clear : ∀ g,
+      (∑ i, y i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+        = ∑ i, J.E.omegaRoot i g := by
+    intro g
+    have h := hrealloc_excess (Sum.inl g)
+    rw [jointLeafExcess_root] at h
+    linarith
+  have hmid_clear : ∀ d g,
+      (∑ i, y i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g
+        = ∑ i, J.E.omegaMid i d g := by
+    intro d g
+    have h := hrealloc_excess (Sum.inr (Sum.inl (d, g)))
+    rw [jointLeafExcess_mid] at h
+    linarith
+  have hleaf_clear : ∀ d e g,
+      (∑ i, y i (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+        = ∑ i, J.E.endowLeaf i d e g := by
+    intro d e g
+    have h := hrealloc_excess
+      (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+    rw [jointLeafExcess_leaf] at h
+    linarith
+  have hstrip0_clear : ∀ k,
+      (∑ i, y i (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+        = 1 := by
+    intro k
+    have h := hrealloc_excess
+      (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+    rw [jointLeafExcess_strip0] at h
+    linarith
+  have hstrip1_clear : ∀ d k,
+      (∑ i, y i (Sum.inr (Sum.inr
+          (Sum.inr (Sum.inr (d, k)))))) = 1 := by
+    intro d k
+    have h := hrealloc_excess
+      (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+    rw [jointLeafExcess_strip1] at h
+    linarith
+  have hdisagg : ∀ i,
+      rootSpotSpend p (y i)
+          (fun d k => y i (Sum.inr (Sum.inr
+            (Sum.inr (Sum.inr (d, k))))))
+          (fun d => nodeSpotTransfer J p z (y i) i d)
+        = rootSpotResources J p z i
+        ∧ ∀ d, midSpotSpend p (y i) d
+          = midSpotResources J p z i d
+              (fun d k => y i (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inr (d, k))))))
+              (fun d => nodeSpotTransfer J p z (y i) i d) :=
+    fun i => arrow_budget_disaggregates J p z i (y i)
+      hprice_root hprice_mid (hrealloc_val i)
+  have hpartial0 : ∀ k i,
+      (∑ dg ∈ Finset.univ.filter
+          (fun dg : D × G => 0 < y i (Sum.inr (Sum.inl dg))),
+        midPricesLeaf p dg.1 dg.2
+          * sectorOutMid z k dg.1 dg.2)
+        ≤ p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))) := by
+    intro k i
+    refine strip0_partial_replication_le_price J.E i p (y i)
+      (sectorOutMid z) (sectorOutLeaf z) houtMid_nonneg
+      (hy_nonneg i) (hopt_val_y i) hprice_root k
+      (Finset.univ.filter
+        (fun dg : D × G => 0 < y i (Sum.inr (Sum.inl dg))))
+      (fun dg hdg => (Finset.mem_filter.mp hdg).2)
+  have hpartial1 : ∀ d k i,
+      (∑ eg ∈ Finset.univ.filter
+          (fun eg : L × G => 0 < y i
+            (Sum.inr (Sum.inr (Sum.inl ((d, eg.1), eg.2))))),
+        (leafPrices p) d eg.1 eg.2
+          * sectorOutLeaf z k d eg.1 eg.2)
+        ≤ p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))) := by
+    intro d k i
+    refine strip1_partial_replication_le_price J.E i p (y i)
+      (sectorOutMid z) (sectorOutLeaf z) houtLeaf_nonneg
+      (hy_nonneg i) (hopt_val_y i) hprice_root d k
+      (Finset.univ.filter
+        (fun eg : L × G => 0 < y i
+          (Sum.inr (Sum.inr (Sum.inl ((d, eg.1), eg.2))))))
+      (fun eg heg => (Finset.mem_filter.mp heg).2)
+  refine ⟨p, z, y,
+    fun i d k => y i (Sum.inr (Sum.inr
+      (Sum.inr (Sum.inr (d, k))))),
+    fun i d => nodeSpotTransfer J p z (y i) i d,
+    hp, hsector,
+    fun i => ⟨(hhouse i).1, hy_nonneg i, hrealloc_lt i,
+      hrealloc_val i, hopt_y i⟩,
+    hprice_root, hprice_mid, hprice_leaf, hdich0, hdich1,
+    hstrip0_le, hstrip1_le, hrealloc_excess,
+    hroot_clear, hmid_clear, hleaf_clear,
+    hstrip0_clear, hstrip1_clear,
+    hrealloc_agg_mid, hrealloc_agg_leaf, hinvestment_req,
+    hspot,
+    ⟨fun i d k => rfl, fun i d k => hy_nonneg i _,
+      fun d k => hstrip1_clear d k⟩,
+    fun i => (hdisagg i).1,
+    fun i d => (hdisagg i).2 d,
+    fun d => aggregate_nodeSpotTransfer_eq_zero J p z y d
+      (fun g => hmid_clear d g)
+      (fun e g => hleaf_clear d e g),
+    fun i y' a1' t' hy' hroot hmid =>
+      sequential_feasible_projection_optimal J p z i (y i)
+        hprice_root hprice_mid (hopt_y i) y' a1' t' hy'
+        hroot hmid,
+    ?_, ?_, ?_, ?_,
+    fun i d => leaf_plan_value_eq_spend_add_strip1_add_gap
+      p (y i) (sectorOutMid z) (sectorOutLeaf z) d,
+    fun i => mid_plan_value_eq_spend_add_strip0_add_gap
+      p (y i) (sectorOutMid z) (sectorOutLeaf z),
+    fun k => ⟨sectorProfit_eq_net_strip_proceeds_add_gaps
+        p z k, theta_sum_mul J.E k _⟩,
+    fun i => jointLeafWealth_eq_goods_add_theta_net_strip
+      J p z i,
+    fun heq0 heq1 i =>
+      jointLeafWealth_eq_goods_add_theta_profit_of_strip_eq
+        J p z i heq0 heq1,
+    ?_, ?_, ?_, ?_⟩
+  · intro k i
+    have hpart_spot : (∑ dg ∈ Finset.univ.filter
+          (fun dg : D × G => 0 < y i (Sum.inr (Sum.inl dg))),
+        (lambdaMid p dg.1 / lambdaRoot p)
+          * piMid p dg.1 dg.2
+          * sectorOutMid z k dg.1 dg.2)
+        = (∑ dg ∈ Finset.univ.filter
+            (fun dg : D × G =>
+              0 < y i (Sum.inr (Sum.inl dg))),
+          midPricesLeaf p dg.1 dg.2
+            * sectorOutMid z k dg.1 dg.2) / lambdaRoot p := by
+      rw [Finset.sum_div]
+      refine Finset.sum_congr rfl fun dg _ => ?_
+      unfold piMid
+      field_simp
+      ring
+    refine ⟨?_, ?_⟩
+    · rw [hpart_spot]
+      unfold spotQ0
+      exact (div_le_div_right hlamR).mpr (hpartial0 k i)
+    · rw [spotDivValueRoot_eq p (sectorOutMid z) k
+        hlamR.ne' (fun d => (hlamM d).ne')]
+      unfold spotQ0
+      exact (div_le_div_right hlamR).mpr (hstrip0_le k)
+  · intro d k i
+    have hpart_spot : (∑ eg ∈ Finset.univ.filter
+          (fun eg : L × G => 0 < y i
+            (Sum.inr (Sum.inr (Sum.inl ((d, eg.1), eg.2))))),
+        piLeaf p d eg.1 eg.2
+          * sectorOutLeaf z k d eg.1 eg.2)
+        = (∑ eg ∈ Finset.univ.filter
+            (fun eg : L × G => 0 < y i
+              (Sum.inr (Sum.inr
+                (Sum.inl ((d, eg.1), eg.2))))),
+          (leafPrices p) d eg.1 eg.2
+            * sectorOutLeaf z k d eg.1 eg.2)
+          / lambdaMid p d := by
+      rw [Finset.sum_div]
+      refine Finset.sum_congr rfl fun eg _ => ?_
+      unfold piLeaf
+      field_simp
+      ring
+    refine ⟨?_, ?_⟩
+    · rw [hpart_spot]
+      unfold spotR1
+      exact (div_le_div_right (hlamM d)).mpr
+        (hpartial1 d k i)
+    · rw [spotDivValueMid_eq p (sectorOutLeaf z) d k
+        (hlamM d).ne']
+      unfold spotR1
+      exact (div_le_div_right (hlamM d)).mpr
+        (hstrip1_le d k)
+  · intro k hinterior
+    obtain ⟨i, ε, hε, hgoods⟩ := hinterior
+    have heq : p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+        = ∑ d, ∑ g, midPricesLeaf p d g
+            * sectorOutMid z k d g :=
+      le_antisymm (hstrip0_le k)
+        (strip0_dividend_value_le_price_of_interior J.E i p
+          (y i) (sectorOutMid z) (sectorOutLeaf z)
+          (hy_nonneg i) (hopt_val_y i) hprice_root k
+          ⟨ε, hε, hgoods⟩)
+    rw [spotDivValueRoot_eq p (sectorOutMid z) k
+      hlamR.ne' (fun d => (hlamM d).ne')]
+    unfold spotQ0
+    rw [heq]
+  · intro d k hinterior
+    obtain ⟨i, ε, hε, hgoods⟩ := hinterior
+    have heq : p (Sum.inr (Sum.inr
+          (Sum.inr (Sum.inr (d, k)))))
+        = ∑ e, ∑ g, (leafPrices p) d e g
+            * sectorOutLeaf z k d e g :=
+      le_antisymm (hstrip1_le d k)
+        (strip1_dividend_value_le_price_of_interior J.E i p
+          (y i) (sectorOutMid z) (sectorOutLeaf z)
+          (hy_nonneg i) (hopt_val_y i) hprice_root d k
+          ⟨ε, hε, hgoods⟩)
+    rw [spotDivValueMid_eq p (sectorOutLeaf z) d k
+      (hlamM d).ne']
+    unfold spotR1
+    rw [heq]
+  · intro k heq i ε _hpost
+    obtain ⟨hval, hplan⟩ :=
+      resaleStrip0_neutral_of_price_eq p (sectorOutMid z)
+        (sectorOutLeaf z) (y i) k ε heq
+    exact ⟨by rw [hval, hrealloc_val i], hplan,
+      by rw [hplan]⟩
+  · intro d k heq i ε _hpost
+    obtain ⟨hval, hplan⟩ :=
+      resaleStrip1_neutral_of_price_eq p (sectorOutMid z)
+        (sectorOutLeaf z) (y i) d k ε heq
+    exact ⟨by rw [hval, hrealloc_val i], hplan,
+      by rw [hplan]⟩
+  · intro k ε hsum _hpost
+    obtain ⟨hagg, hplan⟩ := resaleStrip0_zero_sum
+      (sectorOutMid z) (sectorOutLeaf z) y k ε hsum
+    refine ⟨hagg, fun i => ⟨hplan i, by rw [hplan i], ?_⟩⟩
+    rw [val_add_bundle, val_rebalanceStrip0, hrealloc_val i]
+  · intro d k ε hsum _hpost
+    obtain ⟨hagg, hplan⟩ := resaleStrip1_zero_sum
+      (sectorOutMid z) (sectorOutLeaf z) y d k ε hsum
+    refine ⟨hagg, fun i => ⟨hplan i, by rw [hplan i], ?_⟩⟩
+    rw [val_add_bundle, val_rebalanceStrip1, hrealloc_val i]
+
+/-- R12 witness, applying
+`jointLeaf_sequential_spot_equivalence` by name to
+`jointLeafWitnessEconomy` with
+`jointLeafWitness_boxLarge` and retaining every headline
+conjunct at the witness economy, with box bound `10`,
+initial holdings one half, and aggregate root,
+intermediate and leaf endowments each `2`, so retained
+exact clearing is clearing against `2` after sector
+investment. No unique price and no strip price equality
+is asserted at the witness allocation. -/
+theorem jointLeaf_sequential_spot_witness :
+    ∃ (p : CommodityLeaf Unit Bool Bool Unit -> ℝ)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (y : Fin 2 -> CommodityLeaf Unit Bool Bool Unit -> ℝ)
+      (a1 : Fin 2 -> Bool -> Unit -> ℝ) (t : Fin 2 -> Bool -> ℝ),
+      p ∈ GEOverlap.priceSimplex (CommodityLeaf Unit Bool Bool Unit) ∧
+      (∀ k, z k ∈ treeTupleSet jointLeafWitnessEconomy.S k ∧
+        (∀ z' : TreeTuple Bool Bool Unit,
+          z' ∈ treeTupleSet jointLeafWitnessEconomy.S k ->
+          sectorProfit (rootPricesLeaf p) (midPricesLeaf p)
+              (leafPrices p) z'
+            ≤ sectorProfit (rootPricesLeaf p)
+                (midPricesLeaf p) (leafPrices p) (z k)) ∧
+        0 ≤ sectorProfit (rootPricesLeaf p) (midPricesLeaf p)
+            (leafPrices p) (z k)) ∧
+      (∀ i, 0 < jointLeafWealth jointLeafWitnessEconomy p z i ∧
+        (∀ s, 0 ≤ y i s) ∧ (∀ s, y i s < jointLeafWitnessEconomy.M) ∧
+        MaximumTheorem.val p (y i)
+          = jointLeafWealth jointLeafWitnessEconomy p z i ∧
+        ∀ y' : CommodityLeaf Unit Bool Bool Unit -> ℝ,
+          (∀ s, 0 ≤ y' s) ->
+          MaximumTheorem.val p y'
+            ≤ jointLeafWealth jointLeafWitnessEconomy p z i ->
+          jointLeafWitnessEconomy.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z) y')
+            ≤ jointLeafWitnessEconomy.E.U i (planLeafWithDividends
+                (sectorOutMid z) (sectorOutLeaf z)
+                (y i))) ∧
+      (∀ g, 0 < p (Sum.inl g)) ∧
+      (∀ d g, 0 < p (Sum.inr (Sum.inl (d, g)))) ∧
+      (∀ d e g,
+        0 < p (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))) ∧
+      (∀ k, 0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+        ∨ ∀ d g, sectorOutMid z k d g = 0) ∧
+      (∀ d k,
+        0 < p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        ∨ ∀ e g, sectorOutLeaf z k d e g = 0) ∧
+      (∀ k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+        ≤ ∑ d, ∑ g, midPricesLeaf p d g
+            * sectorOutMid z k d g) ∧
+      (∀ d k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k)))))
+        ≤ ∑ e, ∑ g, (leafPrices p) d e g
+            * sectorOutLeaf z k d e g) ∧
+      (∀ s, jointLeafExcess jointLeafWitnessEconomy y z s = 0) ∧
+      (∀ g, (∑ i, y i (Sum.inl g)) + ∑ k, (z k).2.2.1 g
+        = ∑ i, jointLeafWitnessEconomy.E.omegaRoot i g) ∧
+      (∀ d g, (∑ i, y i (Sum.inr (Sum.inl (d, g))))
+          + ∑ k, (z k).2.2.2.1 d g
+        = ∑ i, jointLeafWitnessEconomy.E.omegaMid i d g) ∧
+      (∀ d e g, (∑ i, y i
+            (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+        = ∑ i, jointLeafWitnessEconomy.E.endowLeaf i d e g) ∧
+      (∀ k, (∑ i, y i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))) = 1) ∧
+      (∀ d k, (∑ i, y i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+        = 1) ∧
+      (∀ d g, (∑ i, planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) (y i)
+            (Sum.inr (Sum.inl d)) g)
+        = ((∑ i, jointLeafWitnessEconomy.E.omegaMid i d g)
+            - ∑ k, (z k).2.2.2.1 d g)
+          + ∑ k, sectorOutMid z k d g) ∧
+      (∀ d e g, (∑ i, planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) (y i)
+            (Sum.inr (Sum.inr (d, e))) g)
+        = (∑ i, jointLeafWitnessEconomy.E.endowLeaf i d e g)
+          + ∑ k, sectorOutLeaf z k d e g) ∧
+      (∀ k, (∀ g, (z k).2.2.1 g
+          = reqRoot jointLeafWitnessEconomy.S.Δ (fun _ => jointLeafWitnessEconomy.S.stockRoot k)
+              (fun _ => (z k).1) k g)
+        ∧ ∀ d g, (z k).2.2.2.1 d g
+            = reqMid jointLeafWitnessEconomy.S.Δ (fun _ => (z k).1)
+                (fun _ => (z k).2.1) k d g) ∧
+      (0 < lambdaRoot p ∧ (∀ d, 0 < lambdaMid p d)
+        ∧ spotNormalised p ∧ spotConsistent p
+        ∧ (∀ g, 0 < piRoot p g)
+        ∧ (∀ d g, 0 < piMid p d g)
+        ∧ ∀ d e g, 0 < piLeaf p d e g) ∧
+      ((∀ i d k, a1 i d k
+          = y i (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k))))))
+        ∧ (∀ i d k, 0 ≤ a1 i d k)
+        ∧ ∀ d k, (∑ i, a1 i d k) = 1) ∧
+      (∀ i, rootSpotSpend p (y i) (a1 i) (t i)
+        = rootSpotResources jointLeafWitnessEconomy p z i) ∧
+      (∀ i d, midSpotSpend p (y i) d
+        = midSpotResources jointLeafWitnessEconomy p z i d (a1 i) (t i)) ∧
+      (∀ d, (∑ i, t i d) = 0) ∧
+      (∀ i (y' : CommodityLeaf Unit Bool Bool Unit -> ℝ)
+          (a1' : Bool -> Unit -> ℝ) (t' : Bool -> ℝ),
+        (∀ s, 0 ≤ y' s) ->
+        rootSpotBudget jointLeafWitnessEconomy p z i y' a1' t' ->
+        (∀ d, midSpotBudget jointLeafWitnessEconomy p z i d y' a1' t') ->
+        jointLeafWitnessEconomy.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z) y')
+          ≤ jointLeafWitnessEconomy.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z) (y i))) ∧
+      (∀ k i, (∑ dg ∈ Finset.univ.filter
+            (fun dg : Bool × Unit => 0 < y i (Sum.inr (Sum.inl dg))),
+          (lambdaMid p dg.1 / lambdaRoot p)
+            * piMid p dg.1 dg.2
+            * sectorOutMid z k dg.1 dg.2)
+          ≤ spotQ0 p k
+        ∧ spotQ0 p k
+          ≤ spotDivValueRoot p (sectorOutMid z) k) ∧
+      (∀ d k i, (∑ eg ∈ Finset.univ.filter
+            (fun eg : Bool × Unit => 0 < y i
+              (Sum.inr (Sum.inr (Sum.inl ((d, eg.1), eg.2))))),
+          piLeaf p d eg.1 eg.2
+            * sectorOutLeaf z k d eg.1 eg.2)
+          ≤ spotR1 p d k
+        ∧ spotR1 p d k
+          ≤ spotDivValueMid p (sectorOutLeaf z) d k) ∧
+      (∀ k, (∃ i ε, 0 < ε ∧ ∀ d g,
+          ε * sectorOutMid z k d g
+            ≤ y i (Sum.inr (Sum.inl (d, g)))) ->
+        spotQ0 p k = spotDivValueRoot p (sectorOutMid z) k) ∧
+      (∀ d k, (∃ i ε, 0 < ε ∧ ∀ e g,
+          ε * sectorOutLeaf z k d e g
+            ≤ y i (Sum.inr (Sum.inr
+                (Sum.inl ((d, e), g))))) ->
+        spotR1 p d k
+          = spotDivValueMid p (sectorOutLeaf z) d k) ∧
+      (∀ i d, (∑ e, ∑ g, (leafPrices p) d e g
+            * planLeafWithDividends (sectorOutMid z)
+                (sectorOutLeaf z) (y i)
+                (Sum.inr (Sum.inr (d, e))) g)
+          = (∑ e, ∑ g, (leafPrices p) d e g
+                * y i (Sum.inr (Sum.inr
+                    (Sum.inl ((d, e), g)))) )
+            + (∑ k, p (Sum.inr (Sum.inr
+                  (Sum.inr (Sum.inr (d, k)))))
+                * y i (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inr (d, k))))))
+            + ∑ k, y i (Sum.inr (Sum.inr
+                  (Sum.inr (Sum.inr (d, k)))))
+                * ((∑ e, ∑ g, (leafPrices p) d e g
+                      * sectorOutLeaf z k d e g)
+                  - p (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d, k))))))) ∧
+      (∀ i, (∑ d, ∑ g, midPricesLeaf p d g
+            * planLeafWithDividends (sectorOutMid z)
+                (sectorOutLeaf z) (y i)
+                (Sum.inr (Sum.inl d)) g)
+          = (∑ d, ∑ g, midPricesLeaf p d g
+                * y i (Sum.inr (Sum.inl (d, g))))
+            + (∑ k, p (Sum.inr (Sum.inr
+                  (Sum.inr (Sum.inl k))))
+                * y i (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inl k)))))
+            + ∑ k, y i (Sum.inr (Sum.inr
+                  (Sum.inr (Sum.inl k))))
+                * ((∑ d, ∑ g, midPricesLeaf p d g
+                      * sectorOutMid z k d g)
+                  - p (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inl k)))))) ∧
+      (∀ k, sectorProfit (rootPricesLeaf p)
+            (midPricesLeaf p) (leafPrices p) (z k)
+          = (p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+              + (∑ d, p (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inr (d, k))))))
+              - ((∑ g, rootPricesLeaf p g * (z k).2.2.1 g)
+                + ∑ d, ∑ g, midPricesLeaf p d g
+                    * (z k).2.2.2.1 d g))
+            + (((∑ d, ∑ g, midPricesLeaf p d g
+                    * sectorOutMid z k d g)
+                  - p (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inl k)))))
+              + ∑ d, ((∑ e, ∑ g, (leafPrices p) d e g
+                    * sectorOutLeaf z k d e g)
+                  - p (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d, k))))))))
+        ∧ (∑ i, jointLeafWitnessEconomy.E.theta i k
+            * (p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+              + (∑ d, p (Sum.inr (Sum.inr
+                    (Sum.inr (Sum.inr (d, k))))))
+              - ((∑ g, rootPricesLeaf p g * (z k).2.2.1 g)
+                + ∑ d, ∑ g, midPricesLeaf p d g
+                    * (z k).2.2.2.1 d g))))
+          = p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+            + (∑ d, p (Sum.inr (Sum.inr
+                  (Sum.inr (Sum.inr (d, k))))))
+            - ((∑ g, rootPricesLeaf p g * (z k).2.2.1 g)
+              + ∑ d, ∑ g, midPricesLeaf p d g
+                  * (z k).2.2.2.1 d g))) ∧
+      (∀ i, jointLeafWealth jointLeafWitnessEconomy p z i
+          = ((∑ g, rootPricesLeaf p g * jointLeafWitnessEconomy.E.omegaRoot i g)
+              + (∑ d, ∑ g, midPricesLeaf p d g
+                  * jointLeafWitnessEconomy.E.omegaMid i d g)
+              + ∑ d, ∑ e, ∑ g, (leafPrices p) d e g
+                  * jointLeafWitnessEconomy.E.endowLeaf i d e g)
+            + ∑ k, jointLeafWitnessEconomy.E.theta i k
+                * (p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                  + (∑ d, p (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d, k))))))
+                  - ((∑ g, rootPricesLeaf p g
+                        * (z k).2.2.1 g)
+                    + ∑ d, ∑ g, midPricesLeaf p d g
+                        * (z k).2.2.2.1 d g)))) ∧
+      ((∀ k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+          = ∑ d, ∑ g, midPricesLeaf p d g
+              * sectorOutMid z k d g) ->
+        (∀ d k, p (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k)))))
+          = ∑ e, ∑ g, (leafPrices p) d e g
+              * sectorOutLeaf z k d e g) ->
+        ∀ i, jointLeafWealth jointLeafWitnessEconomy p z i
+          = ((∑ g, rootPricesLeaf p g * jointLeafWitnessEconomy.E.omegaRoot i g)
+              + (∑ d, ∑ g, midPricesLeaf p d g
+                  * jointLeafWitnessEconomy.E.omegaMid i d g)
+              + ∑ d, ∑ e, ∑ g, (leafPrices p) d e g
+                  * jointLeafWitnessEconomy.E.endowLeaf i d e g)
+            + ∑ k, jointLeafWitnessEconomy.E.theta i k
+                * sectorProfit (rootPricesLeaf p)
+                    (midPricesLeaf p) (leafPrices p)
+                    (z k)) ∧
+      (∀ k, p (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+            = ∑ d, ∑ g, midPricesLeaf p d g
+                * sectorOutMid z k d g ->
+          ∀ i ε, (∀ s, 0 ≤ (y i
+                + rebalanceStrip0 Bool (sectorOutMid z) k ε) s) ->
+            MaximumTheorem.val p
+                  (y i + rebalanceStrip0 Bool (sectorOutMid z)
+                    k ε)
+                = jointLeafWealth jointLeafWitnessEconomy p z i
+              ∧ planLeafWithDividends (sectorOutMid z)
+                    (sectorOutLeaf z)
+                    (y i + rebalanceStrip0 Bool (sectorOutMid z)
+                      k ε)
+                  = planLeafWithDividends (sectorOutMid z)
+                      (sectorOutLeaf z) (y i)
+              ∧ jointLeafWitnessEconomy.E.U i (planLeafWithDividends
+                    (sectorOutMid z) (sectorOutLeaf z)
+                    (y i + rebalanceStrip0 Bool (sectorOutMid z)
+                      k ε))
+                  = jointLeafWitnessEconomy.E.U i (planLeafWithDividends
+                      (sectorOutMid z) (sectorOutLeaf z)
+                      (y i))) ∧
+      (∀ d k, p (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k)))))
+            = ∑ e, ∑ g, (leafPrices p) d e g
+                * sectorOutLeaf z k d e g ->
+          ∀ i ε, (∀ s, 0 ≤ (y i
+                + rebalanceStrip1 (sectorOutLeaf z)
+                    d k ε) s) ->
+            MaximumTheorem.val p
+                  (y i + rebalanceStrip1 (sectorOutLeaf z)
+                    d k ε)
+                = jointLeafWealth jointLeafWitnessEconomy p z i
+              ∧ planLeafWithDividends (sectorOutMid z)
+                    (sectorOutLeaf z)
+                    (y i + rebalanceStrip1 (sectorOutLeaf z)
+                      d k ε)
+                  = planLeafWithDividends (sectorOutMid z)
+                      (sectorOutLeaf z) (y i)
+              ∧ jointLeafWitnessEconomy.E.U i (planLeafWithDividends
+                    (sectorOutMid z) (sectorOutLeaf z)
+                    (y i + rebalanceStrip1 (sectorOutLeaf z)
+                      d k ε))
+                  = jointLeafWitnessEconomy.E.U i (planLeafWithDividends
+                      (sectorOutMid z) (sectorOutLeaf z)
+                      (y i))) ∧
+      (∀ k (ε : Fin 2 -> ℝ), (∑ i, ε i) = 0 ->
+        (∀ i s, 0 ≤ (y i
+            + rebalanceStrip0 Bool (sectorOutMid z) k (ε i)) s) ->
+        (∀ s, (∑ i, (y i
+              + rebalanceStrip0 Bool (sectorOutMid z)
+                k (ε i)) s)
+            = ∑ i, y i s)
+          ∧ ∀ i, planLeafWithDividends (sectorOutMid z)
+                (sectorOutLeaf z)
+                (y i + rebalanceStrip0 Bool (sectorOutMid z)
+                  k (ε i))
+              = planLeafWithDividends (sectorOutMid z)
+                  (sectorOutLeaf z) (y i)
+            ∧ jointLeafWitnessEconomy.E.U i (planLeafWithDividends
+                  (sectorOutMid z) (sectorOutLeaf z)
+                  (y i + rebalanceStrip0 Bool (sectorOutMid z)
+                    k (ε i)))
+                = jointLeafWitnessEconomy.E.U i (planLeafWithDividends
+                    (sectorOutMid z) (sectorOutLeaf z)
+                    (y i))
+            ∧ MaximumTheorem.val p
+                  (y i + rebalanceStrip0 Bool (sectorOutMid z)
+                    k (ε i))
+                = jointLeafWealth jointLeafWitnessEconomy p z i
+                  + ε i * (p (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inl k))))
+                      - ∑ d, ∑ g, midPricesLeaf p d g
+                          * sectorOutMid z k d g)) ∧
+      (∀ d k (ε : Fin 2 -> ℝ), (∑ i, ε i) = 0 ->
+        (∀ i s, 0 ≤ (y i
+            + rebalanceStrip1 (sectorOutLeaf z)
+                d k (ε i)) s) ->
+        (∀ s, (∑ i, (y i
+              + rebalanceStrip1 (sectorOutLeaf z)
+                d k (ε i)) s)
+            = ∑ i, y i s)
+          ∧ ∀ i, planLeafWithDividends (sectorOutMid z)
+                (sectorOutLeaf z)
+                (y i + rebalanceStrip1 (sectorOutLeaf z)
+                  d k (ε i))
+              = planLeafWithDividends (sectorOutMid z)
+                  (sectorOutLeaf z) (y i)
+            ∧ jointLeafWitnessEconomy.E.U i (planLeafWithDividends
+                  (sectorOutMid z) (sectorOutLeaf z)
+                  (y i + rebalanceStrip1 (sectorOutLeaf z)
+                    d k (ε i)))
+                = jointLeafWitnessEconomy.E.U i (planLeafWithDividends
+                    (sectorOutMid z) (sectorOutLeaf z)
+                    (y i))
+            ∧ MaximumTheorem.val p
+                  (y i + rebalanceStrip1 (sectorOutLeaf z)
+                    d k (ε i))
+                = jointLeafWealth jointLeafWitnessEconomy p z i
+                  + ε i * (p (Sum.inr (Sum.inr
+                        (Sum.inr (Sum.inr (d, k)))))
+                      - ∑ e, ∑ g, (leafPrices p) d e g
+                          * sectorOutLeaf z k d e g)) ∧
+      jointLeafWitnessEconomy.M = 10 ∧
+      (∀ i k, leafWitnessEconomy.theta i k = 1 / 2) ∧
+      (∀ g, (∑ i, jointLeafWitnessEconomy.E.omegaRoot i g)
+        = 2) ∧
+      (∀ d g, (∑ i, jointLeafWitnessEconomy.E.omegaMid i d g)
+        = 2) ∧
+      (∀ d e g,
+        (∑ i, jointLeafWitnessEconomy.E.endowLeaf i d e g)
+          = 2) := by
+  obtain ⟨p, z, y, a1, t, h⟩ :=
+    jointLeaf_sequential_spot_equivalence
+      jointLeafWitnessEconomy jointLeafWitness_boxLarge
+  refine ⟨p, z, y, a1, t, h, rfl, fun i k => rfl,
+    fun g => ?_, fun d g => ?_, fun d e g => ?_⟩
+  · norm_num [jointLeafWitnessEconomy, leafWitnessEconomy,
+      witnessEconomy, Fin.sum_univ_two]
+  · norm_num [jointLeafWitnessEconomy, leafWitnessEconomy,
+      witnessEconomy, Fin.sum_univ_two]
+  · norm_num [jointLeafWitnessEconomy, leafWitnessEconomy,
+      Fin.sum_univ_two]
+
+/-- NEGATIVE, supplied transfers are load-bearing. In
+the same model strict corner example of R11, composing
+`strict_strip_gap_equilibrium_NEGATIVE` by name for
+budget exhaustion, unboxed optimality and exact strip
+clearing: spot weights are `3 / 25`, spot goods prices
+are one, leaf spot price is `1 / 2`, root strip spot
+price is `4 / 3`, contingent spot price is one, and the
+constructed transfers at the false node are `1` for
+household zero and `-1` for household one. At transfer
+zero, the false node spot budget of household zero
+fails for every nonnegative contingent holding profile
+with aggregate holding one at the false node. Dropping
+exactly the supplied transfers therefore destroys the
+node budget in an exact clearing optimum. -/
+theorem sequential_spot_transfer_NEGATIVE :
+    (∀ i, MaximumTheorem.val cornerPrices (cornerAlloc i)
+      = jointLeafWealth cornerJointEconomy cornerPrices
+          cornerSector i)
+    ∧ (∀ i (y : CommodityLeaf Unit Bool Bool Unit -> ℝ),
+        (∀ s, 0 ≤ y s) ->
+        MaximumTheorem.val cornerPrices y
+          ≤ jointLeafWealth cornerJointEconomy cornerPrices
+              cornerSector i ->
+        cornerEconomy.U i (planLeafWithDividends
+            (sectorOutMid cornerSector)
+            (sectorOutLeaf cornerSector) y)
+          ≤ cornerEconomy.U i (planLeafWithDividends
+              (sectorOutMid cornerSector)
+              (sectorOutLeaf cornerSector)
+              (cornerAlloc i)))
+    ∧ (∀ k, (∑ i, cornerAlloc i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))) = 1)
+    ∧ (∀ d k, (∑ i, cornerAlloc i
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+        = 1)
+    ∧ lambdaRoot cornerPrices = 3 / 25
+    ∧ (∀ d, lambdaMid cornerPrices d = 3 / 25)
+    ∧ (∀ g, piRoot cornerPrices g = 1)
+    ∧ (∀ d g, piMid cornerPrices d g = 1)
+    ∧ (∀ d e g, piLeaf cornerPrices d e g = 1 / 2)
+    ∧ (∀ k, spotQ0 cornerPrices k = 4 / 3)
+    ∧ (∀ d k, spotR1 cornerPrices d k = 1)
+    ∧ nodeSpotTransfer cornerJointEconomy cornerPrices
+        cornerSector (cornerAlloc 0) 0 false = 1
+    ∧ nodeSpotTransfer cornerJointEconomy cornerPrices
+        cornerSector (cornerAlloc 1) 1 false = -1
+    ∧ ∀ a1 : Fin 2 -> Bool -> Unit -> ℝ,
+        (∀ i d k, 0 ≤ a1 i d k) ->
+        (∑ i, a1 i false ()) = 1 ->
+        ¬ midSpotBudget cornerJointEconomy cornerPrices
+            cornerSector 0 false cornerAlloc (a1 0)
+            (fun _ => 0) := by
+  obtain ⟨_hsimplex, _hrootpos, _hmidpos, _hleafpos,
+    _hsector_mem, _hsector_max, _hprofit, _halloc_nonneg,
+    hexhaust, _hwealth, hoptimal, _hroot_clear,
+    _hmid_clear, _hleaf_clear, hstrip0_clear,
+    hstrip1_clear, _hprice_eq, _hdiv_eq, _hprice_lt,
+    _hcorner, _hno_interior, _hpartial, _hstrip1_eq,
+    _hnode_deficit, _hnode_diff, _hgap⟩ :=
+    strict_strip_gap_equilibrium_NEGATIVE
+  have hlamR : lambdaRoot cornerPrices = 3 / 25 := by
+    norm_num [lambdaRoot, rootPricesLeaf, cornerPrices]
+  have hlamM : ∀ d, lambdaMid cornerPrices d = 3 / 25 := by
+    intro d
+    norm_num [lambdaMid, midPricesLeaf, cornerPrices]
+  refine ⟨hexhaust, hoptimal, hstrip0_clear, hstrip1_clear,
+    hlamR, hlamM, fun g => ?_, fun d g => ?_,
+    fun d e g => ?_, fun k => ?_, fun d k => ?_, ?_, ?_,
+    ?_⟩
+  · norm_num [piRoot, hlamR, rootPricesLeaf, cornerPrices]
+  · norm_num [piMid, hlamM d, midPricesLeaf, cornerPrices]
+  · norm_num [piLeaf, hlamM d, leafPrices, cornerPrices]
+  · norm_num [spotQ0, hlamR, cornerPrices]
+  · norm_num [spotR1, hlamM d, cornerPrices]
+  · norm_num [nodeSpotTransfer, piMid, piLeaf, hlamM,
+      midPricesLeaf, leafPrices, cornerPrices, cornerAlloc,
+      cornerJointEconomy, cornerEconomy, cornerSector,
+      Fintype.sum_bool]
+  · norm_num [nodeSpotTransfer, piMid, piLeaf, hlamM,
+      midPricesLeaf, leafPrices, cornerPrices, cornerAlloc,
+      cornerJointEconomy, cornerEconomy, cornerSector,
+      Fintype.sum_bool]
+  · intro a1 ha1 hagg hbudget
+    have hagg2 : a1 0 false () + a1 1 false () = 1 := by
+      have h := hagg
+      rw [Fin.sum_univ_two] at h
+      exact h
+    have ha1_1 : 0 ≤ a1 1 false () := ha1 1 false ()
+    unfold midSpotBudget midSpotSpend midSpotResources
+      at hbudget
+    norm_num [piMid, piLeaf, spotR1, hlamM, midPricesLeaf,
+      leafPrices, cornerPrices, cornerAlloc,
+      cornerJointEconomy, cornerEconomy, cornerSector,
+      Fintype.sum_bool] at hbudget
+    linarith
+
+/-- NEGATIVE, post-trade nonnegativity is load-bearing
+for resale feasibility. Zero-sum root strip resale in
+the corner example with trade sizes `-1` and `1` drives
+household zero root strip holding from `1 / 2` to
+`-1 / 2`, so the post-trade nonnegativity hypothesis in
+the headline resale conjuncts cannot be dropped. -/
+theorem zero_sum_resale_feasibility_NEGATIVE :
+    ∃ ε : Fin 2 -> ℝ, (∑ i, ε i) = 0
+      ∧ ¬ ∀ i s, 0 ≤ (cornerAlloc i
+          + rebalanceStrip0 Bool (sectorOutMid cornerSector)
+              () (ε i)) s := by
+  refine ⟨fun i => if i = 0 then -1 else 1, ?_, ?_⟩
+  · norm_num [Fin.sum_univ_two]
+  · intro h
+    have h0 := h 0
+      (Sum.inr (Sum.inr (Sum.inr (Sum.inl ()))))
+    norm_num [cornerAlloc, rebalanceStrip0_strip0] at h0
+
+/-! R12 closing limits. Proved in this round: spot
+normalisation and consistency from positive Arrow goods
+prices, root and node spot budgets in exact net form,
+sequential budgets implying the Arrow budget with
+transfers and contingent purchases cancelling,
+optimality over the sequential feasible projection,
+Arrow exhaustion disaggregating into root and node spot
+budget equality on the reallocated exact clearing
+allocation with aggregate transfers zero, the headline
+composing `jointLeaf_boxLarge_equilibrium_exists` by
+name with sector maximality, positive goods prices,
+exhaustion, unboxed optimality, exact clearing,
+variational Euler bounds in spot form with equality
+only under interiority, gross financing identities with
+gaps, profit incidence with theta profit only under
+strip equality, and resale neutrality only at equality
+with post-trade nonnegativity, the witness applying the
+headline by name, the corner NEGATIVE at transfer zero,
+and the resale feasibility NEGATIVE. PARTIAL and OPEN:
+genuine sequential equilibrium existence and sequential
+price formation, per-node budgets derived without
+supplied unrestricted transfers, a per-node split of
+the root strip price, a differentiable Euler equation
+without differentiability primitives, deriving
+interiority, cap largeness or box largeness at
+equilibrium prices, a sector cash budget at any node,
+issuance, capital gains, and cash receivers for output,
+investment, the transfer issuer and the profit gap leg.
+No quantity is paid twice: strip purchases and resale
+are paid once through spot budgets and cancel in
+aggregate under exact clearing, transfers cancel across
+households and between root and node budgets, output is
+paid in kind once, investment is deducted once in spot
+resources and used once in goods clearing, and net
+strip proceeds are paid once to initial owners through
+wealth. -/
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -19083,3 +21116,41 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.strip0_equality_with_corner_witness
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_sharp_dichotomy_node_budget_profit
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_sharp_dichotomy_witness
+#print axioms GeneralOwnershipTreeTrade.lambdaRoot
+#print axioms GeneralOwnershipTreeTrade.lambdaMid
+#print axioms GeneralOwnershipTreeTrade.piRoot
+#print axioms GeneralOwnershipTreeTrade.piMid
+#print axioms GeneralOwnershipTreeTrade.piLeaf
+#print axioms GeneralOwnershipTreeTrade.spotQ0
+#print axioms GeneralOwnershipTreeTrade.spotR1
+#print axioms GeneralOwnershipTreeTrade.spotNormalised
+#print axioms GeneralOwnershipTreeTrade.spotConsistent
+#print axioms GeneralOwnershipTreeTrade.lambdaRoot_pos
+#print axioms GeneralOwnershipTreeTrade.lambdaMid_pos
+#print axioms GeneralOwnershipTreeTrade.spot_normalised_consistent_of_pos
+#print axioms GeneralOwnershipTreeTrade.rootSpotSpend
+#print axioms GeneralOwnershipTreeTrade.rootSpotResources
+#print axioms GeneralOwnershipTreeTrade.midSpotSpend
+#print axioms GeneralOwnershipTreeTrade.midSpotResources
+#print axioms GeneralOwnershipTreeTrade.rootSpotBudget
+#print axioms GeneralOwnershipTreeTrade.midSpotBudget
+#print axioms GeneralOwnershipTreeTrade.mul_sum_div_mul
+#print axioms GeneralOwnershipTreeTrade.mul_sum_sum_div_mul
+#print axioms GeneralOwnershipTreeTrade.lambdaRoot_mul_rootSpotSpend
+#print axioms GeneralOwnershipTreeTrade.lambdaRoot_mul_rootSpotResources
+#print axioms GeneralOwnershipTreeTrade.lambdaMid_mul_midSpotSpend
+#print axioms GeneralOwnershipTreeTrade.lambdaMid_mul_midSpotResources
+#print axioms GeneralOwnershipTreeTrade.sequential_budgets_imply_arrow_budget
+#print axioms GeneralOwnershipTreeTrade.sequential_feasible_projection_optimal
+#print axioms GeneralOwnershipTreeTrade.nodeSpotTransfer
+#print axioms GeneralOwnershipTreeTrade.lambdaMid_mul_nodeSpotTransfer
+#print axioms GeneralOwnershipTreeTrade.arrow_budget_disaggregates
+#print axioms GeneralOwnershipTreeTrade.aggregate_nodeSpotTransfer_eq_zero
+#print axioms GeneralOwnershipTreeTrade.spotDivValueRoot
+#print axioms GeneralOwnershipTreeTrade.spotDivValueMid
+#print axioms GeneralOwnershipTreeTrade.spotDivValueRoot_eq
+#print axioms GeneralOwnershipTreeTrade.spotDivValueMid_eq
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_sequential_spot_equivalence
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_sequential_spot_witness
+#print axioms GeneralOwnershipTreeTrade.sequential_spot_transfer_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.zero_sum_resale_feasibility_NEGATIVE
