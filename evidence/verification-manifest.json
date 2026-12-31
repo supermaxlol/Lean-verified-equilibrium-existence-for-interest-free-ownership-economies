@@ -16,8 +16,8 @@
     "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
-  "module_count": 2124,
-  "audited_endpoints": 23839,
+  "module_count": 2125,
+  "audited_endpoints": 23841,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -48086,6 +48086,19 @@
         "CoreUnifiedFlagship.unified_flagship_witness"
       ],
       "compiled": "CI draft-check run 52917379451; build completed successfully, 0 errors, 0 formal warnings in the target module, standard axioms only"
+    },
+    "CoreCommonWitnessAccounting": {
+      "stage": "CORE",
+      "title": "Common-witness accounting obstruction and incompatibility",
+      "source": "formal/CoreCommonWitnessAccounting.lean",
+      "source_sha256": "8522f6f21af4d3d3f7c6bbff3aa16720e6f08360da2ae2e5d2656ba6692c99f8",
+      "audit_log": "evidence/axioms/CoreCommonWitnessAccounting.txt",
+      "audit_log_sha256": "2867680895fc2864894367cd127e055e8fc92eeefaa655eb97d6ab10c01f94ec",
+      "audited_declarations": [
+        "CoreCommonWitnessAccounting.complete_stands_force_unit_price",
+        "CoreCommonWitnessAccounting.complete_stands_incompatible_NEGATIVE"
+      ],
+      "compiled": "Pending changed-module draft-check on closure-common-witness-evidence-20261231"
     }
   },
   "controls": {
