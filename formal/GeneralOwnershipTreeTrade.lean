@@ -36108,6 +36108,7 @@ theorem seqMidSpend_trimLeg (J : JointLeafEconomy I K D L G)
     by_cases hr : P.r1 d k = 0
     · simp [hr]
     · simp [hr]
+      ring
 
 /-- A trimmed feasible leg is feasible at the solvent
 target state. -/
@@ -36583,21 +36584,28 @@ theorem hhConsumption_trim_dist_le
               ≤ (∑ k, ∑ d', ∑ g', |dm k d' g'|) * dist s t := by
             refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
             rw [Finset.sum_mul]
-            refine le_trans (Finset.sum_le_sum fun k _ => ?_)
-              ?_
+            refine le_trans (Finset.sum_le_sum
+              (g := fun k => |dm k d g| * dist s t)
+              fun k _ => ?_) ?_
             · rw [abs_mul]
-              exact mul_le_mul_of_nonneg_right
-                (hcoord.2.1 k) (abs_nonneg _)
+              calc |s.2.1 k - t.2.1 k| * |dm k d g|
+                  ≤ dist s t * |dm k d g| :=
+                    mul_le_mul_of_nonneg_right
+                      (hcoord.2.1 k) (abs_nonneg _)
+                _ = |dm k d g| * dist s t := by ring
             · refine Finset.sum_le_sum fun k _ => ?_
               apply mul_le_mul_of_nonneg_right _ hdist
               refine le_trans (Finset.single_le_sum
+                (f := fun g' => |dm k d g'|)
                 (fun g' _ => abs_nonneg _)
                 (Finset.mem_univ g)) ?_
               refine le_trans (Finset.single_le_sum
+                (f := fun d' => ∑ g', |dm k d' g'|)
                 (fun d' _ => Finset.sum_nonneg fun g' _ =>
                   abs_nonneg _)
                 (Finset.mem_univ d)) ?_
               exact Finset.single_le_sum
+                (f := fun k' => ∑ d', ∑ g', |dm k' d' g'|)
                 (fun k' _ => Finset.sum_nonneg fun d' _ =>
                   Finset.sum_nonneg fun g' _ => abs_nonneg _)
                 (Finset.mem_univ k)
@@ -37093,9 +37101,11 @@ theorem hhConsumption_mem_closedBall
             · refine Finset.sum_le_sum fun k _ => ?_
               apply mul_le_mul_of_nonneg_left _ hR
               refine le_trans (Finset.single_le_sum
+                (f := fun g' => |dm k d g'|)
                 (fun g' _ => abs_nonneg _)
                 (Finset.mem_univ g)) ?_
               exact Finset.single_le_sum
+                (f := fun d' => ∑ g', |dm k d' g'|)
                 (fun d' _ => Finset.sum_nonneg fun g' _ =>
                   abs_nonneg _)
                 (Finset.mem_univ d)
