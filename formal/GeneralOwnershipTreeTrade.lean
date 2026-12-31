@@ -23086,8 +23086,8 @@ theorem seqSectorProfit_eq_net_add_gaps
               - P.r1 d k) := by
   unfold seqSectorProfit sectorProfit sectorNetStripProceeds
     seqDivValueRoot seqDivValueMid sectorOutMid sectorOutLeaf
-  simp only [mul_add, mul_sub, Finset.mul_sum,
-    Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  simp only [mul_sub, Finset.mul_sum,
+    Finset.sum_sub_distrib]
   ring
 
 /-- Household present value wealth is goods endowment
@@ -23106,29 +23106,36 @@ theorem seqWealth_eq_goods_add_theta_net
                     P.piLeaf d e g * J.E.endowLeaf i d e g))
         + ∑ k, J.E.theta i k
             * sectorNetStripProceeds P z k := by
-  have hswap : ∀ f : K -> D -> ℝ,
-      (∑ d, P.rho d * ∑ k, J.E.theta i k * f k d)
-        = ∑ k, J.E.theta i k * ∑ d, P.rho d * f k d := by
-    intro f
-    calc (∑ d, P.rho d * ∑ k, J.E.theta i k * f k d)
-        = ∑ d, ∑ k, P.rho d * (J.E.theta i k * f k d) :=
-          Finset.sum_congr rfl fun d _ => Finset.mul_sum ..
-      _ = ∑ k, ∑ d, P.rho d * (J.E.theta i k * f k d) :=
-          Finset.sum_comm
-      _ = ∑ k, J.E.theta i k * ∑ d, P.rho d * f k d :=
-          Finset.sum_congr rfl fun k _ => by
-            rw [Finset.mul_sum]
-            exact Finset.sum_congr rfl fun d _ => by ring
+  have hroot : (∑ g, ∑ k, P.piRoot g
+        * (J.E.theta i k * (z k).2.2.1 g))
+      = ∑ k, ∑ g, J.E.theta i k
+          * (P.piRoot g * (z k).2.2.1 g) := by
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun k _ =>
+      Finset.sum_congr rfl fun g _ => by ring
+  have hq0 : (∑ k, P.q0 k * J.E.theta i k)
+      = ∑ k, J.E.theta i k * P.q0 k :=
+    Finset.sum_congr rfl fun k _ => by ring
+  have hstrip : (∑ d, ∑ k, P.rho d
+        * (P.r1 d k * J.E.theta i k))
+      = ∑ k, ∑ d, J.E.theta i k * (P.rho d * P.r1 d k) := by
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun k _ =>
+      Finset.sum_congr rfl fun d _ => by ring
+  have hmid : (∑ d, ∑ k, ∑ g, P.rho d
+        * (P.piMid d g
+          * (J.E.theta i k * (z k).2.2.2.1 d g)))
+      = ∑ k, ∑ d, ∑ g, J.E.theta i k
+          * (P.rho d * (P.piMid d g * (z k).2.2.2.1 d g)) := by
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun k _ =>
+      Finset.sum_congr rfl fun d _ =>
+        Finset.sum_congr rfl fun g _ => by ring
   unfold seqWealth seqRootResources seqNodeEndowmentValue
     sectorNetStripProceeds
   simp only [mul_add, mul_sub, Finset.mul_sum,
-    Finset.sum_mul, Finset.sum_add_distrib,
-    Finset.sum_sub_distrib]
-  have h := hswap (fun k d =>
-    ∑ g, P.piMid d g * (z k).2.2.2.1 d g)
-  simp only [mul_add, mul_sub, Finset.mul_sum,
-    Finset.sum_add_distrib, Finset.sum_sub_distrib] at h
-  linarith [h]
+    Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  linarith [hroot, hq0, hstrip, hmid]
 
 /-- Sector cash budgets hold at every sequential
 equilibrium, composing the clearing and strip bound
@@ -23364,29 +23371,33 @@ theorem sector_req_of_seqEquilibrium
     have hlt : reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
           (fun _ => (z k).1) k g < (z k).2.2.1 g :=
       lt_of_le_of_ne (hreqR_le g) (Ne.symm hne)
-    obtain ⟨tuple', htuple'⟩ : ∃ t : TreeTuple D L G,
-        t = ((z k).1, (z k).2.1,
+    have hmem : (((z k).1, (z k).2.1,
           fun g' => reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
             (fun _ => (z k).1) k g',
-          (z k).2.2.2.1, (z k).2.2.2.2.1, (z k).2.2.2.2.2) :=
-      ⟨_, rfl⟩
-    have hmem : tuple' ∈ treeTupleSet J.S k := by
-      rw [htuple', mem_treeTupleSet]
+          (z k).2.2.2.1, (z k).2.2.2.2.1,
+          (z k).2.2.2.2.2) : TreeTuple D L G)
+        ∈ treeTupleSet J.S k := by
+      rw [mem_treeTupleSet]
       refine ⟨⟨hsM, hsL,
-        fun g' => reqRoot_nonneg _ _ _ k g', hiM, hoM, hoL,
+        fun g' => reqRoot_nonneg J.S.Δ (fun _ => J.S.stockRoot k) (fun _ => (z k).1) k g', hiM, hoM, hoL,
         fun d g' => stockMid_le_reqRoot J.S.Δ
           (fun _ => J.S.stockRoot k) (fun _ => (z k).1)
           k d g', hrecL⟩,
         fun g' => le_trans (hreqR_le g') (hcapR g'),
         hcapM⟩
-    have hle := hmax tuple' hmem
-    have hprofit : seqSectorProfit P tuple'
+    have hle := hmax _ hmem
+    have hprofit : seqSectorProfit P
+          (((z k).1, (z k).2.1,
+            fun g' => reqRoot J.S.Δ
+              (fun _ => J.S.stockRoot k)
+              (fun _ => (z k).1) k g',
+            (z k).2.2.2.1, (z k).2.2.2.2.1,
+            (z k).2.2.2.2.2) : TreeTuple D L G)
         - seqSectorProfit P (z k)
         = ∑ g', P.piRoot g'
             * ((z k).2.2.1 g'
               - reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
                   (fun _ => (z k).1) k g') := by
-      rw [htuple']
       unfold seqSectorProfit sectorProfit
       dsimp only
       simp only [mul_sub, Finset.sum_sub_distrib,
@@ -23407,16 +23418,14 @@ theorem sector_req_of_seqEquilibrium
     have hlt : reqMid J.S.Δ (fun _ => (z k).1)
           (fun _ => (z k).2.1) k d g < (z k).2.2.2.1 d g :=
       lt_of_le_of_ne (hreqM_le d g) (Ne.symm hne)
-    obtain ⟨tuple', htuple'⟩ : ∃ t : TreeTuple D L G,
-        t = ((z k).1, (z k).2.1, (z k).2.2.1,
+    have hmem : (((z k).1, (z k).2.1, (z k).2.2.1,
           fun d' g' => reqMid J.S.Δ (fun _ => (z k).1)
             (fun _ => (z k).2.1) k d' g',
-          (z k).2.2.2.2.1, (z k).2.2.2.2.2) :=
-      ⟨_, rfl⟩
-    have hmem : tuple' ∈ treeTupleSet J.S k := by
-      rw [htuple', mem_treeTupleSet]
+          (z k).2.2.2.2.1, (z k).2.2.2.2.2) : TreeTuple D L G)
+        ∈ treeTupleSet J.S k := by
+      rw [mem_treeTupleSet]
       refine ⟨⟨hsM, hsL, hiR,
-        fun d' g' => reqMid_nonneg _ _ _ k d' g', hoM, hoL,
+        fun d' g' => reqMid_nonneg J.S.Δ (fun _ => (z k).1) (fun _ => (z k).2.1) k d' g', hoM, hoL,
         hrecM,
         fun d' e g' => stockLeaf_le_reqMid J.S.Δ
           (fun _ => (z k).1) (fun _ => (z k).2.1)
@@ -23424,14 +23433,17 @@ theorem sector_req_of_seqEquilibrium
         hcapR,
         fun d' g' => le_trans (hreqM_le d' g')
           (hcapM d' g')⟩
-    have hle := hmax tuple' hmem
-    have hprofit : seqSectorProfit P tuple'
+    have hle := hmax _ hmem
+    have hprofit : seqSectorProfit P
+          (((z k).1, (z k).2.1, (z k).2.2.1,
+            fun d' g' => reqMid J.S.Δ (fun _ => (z k).1)
+              (fun _ => (z k).2.1) k d' g',
+            (z k).2.2.2.2.1, (z k).2.2.2.2.2) : TreeTuple D L G)
         - seqSectorProfit P (z k)
         = ∑ d', P.rho d' * ∑ g', P.piMid d' g'
             * ((z k).2.2.2.1 d' g'
               - reqMid J.S.Δ (fun _ => (z k).1)
                   (fun _ => (z k).2.1) k d' g') := by
-      rw [htuple']
       unfold seqSectorProfit sectorProfit
       dsimp only
       simp only [mul_sub, Finset.sum_sub_distrib,
@@ -23540,13 +23552,13 @@ theorem sector_cash_numeric_witness :
       ∧ sectorProfit (fun _ => 1) (fun _ _ => 1)
           (fun _ _ _ => 1) z = 7
       ∧ (∑ g : Unit, (1 : ℝ) * z.2.2.1 g) = 1
-      ∧ (∀ d, (∑ g : Unit, (1 : ℝ) * z.2.2.2.1 d g) = 1)
-      ∧ (∀ d, (∑ g : Unit, (1 : ℝ)
+      ∧ (∀ d : Bool, (∑ g : Unit, (1 : ℝ) * z.2.2.2.1 d g) = 1)
+      ∧ (∀ d : Bool, (∑ g : Unit, (1 : ℝ)
           * ((fun _ _ => (3 / 2 : ℝ)) d g)) = 3 / 2)
-      ∧ (∀ d e, (∑ g : Unit, (1 : ℝ)
+      ∧ (∀ d e : Bool, (∑ g : Unit, (1 : ℝ)
           * ((fun _ _ _ => (7 / 4 : ℝ)) d e g)) = 7 / 4)
       ∧ ((1 : ℝ) - 1 = 0)
-      ∧ ∀ d, (1 : ℝ) + 3 / 2 - 1 - 3 / 2 = 0 := by
+      ∧ ∀ d : Bool, (1 : ℝ) + 3 / 2 - 1 - 3 / 2 = 0 := by
   obtain ⟨z, hz, hprofit, hinvR, hinvM, _hreqR, _hreqM,
     _hzero⟩ := sectorWitness_best_response
   refine ⟨z, hz, hprofit, ?_, fun d => ?_,
