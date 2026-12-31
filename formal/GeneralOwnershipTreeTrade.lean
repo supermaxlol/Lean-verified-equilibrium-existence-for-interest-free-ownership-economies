@@ -35423,9 +35423,10 @@ theorem hhStateValue_continuousOn_solventSet
             hhStateResources J P z i (u (φ n)).1 d ≤ B d := by
           intro d
           have hlt : hhStateResources J P z i s0.1 d
-              < B d := by show hhStateResources J P z i s0.1 d
-                  < hhStateResources J P z i s0.1 d + 1
-                linarith
+              < B d := by
+            show hhStateResources J P z i s0.1 d
+              < hhStateResources J P z i s0.1 d + 1
+            linarith
           exact ((hresφ d).eventually
             (eventually_lt_nhds hlt)).mono
             fun n hn => hn.le
