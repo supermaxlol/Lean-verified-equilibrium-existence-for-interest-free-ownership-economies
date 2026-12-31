@@ -1,0 +1,17 @@
+'GeneralOwnershipSequential.aggregate_dividend_nodeValueSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipSequential.aggregate_weighted_dividend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipSequential.value_eq_sum_vd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipSequential.claimValue_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipSequential.claimValue_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipSequential.prod_sequential_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipSequential.infinite_sequential_shock_valuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipSequential.infinite_sequential_shock_valuation_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipSequential.claimValue_NEGATIVE_beta_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipSequential.aggregate_nodeDividend_NEGATIVE_share_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipSequential.share_sum_leak_example' depends on axioms: [propext, Classical.choice, Quot.sound]

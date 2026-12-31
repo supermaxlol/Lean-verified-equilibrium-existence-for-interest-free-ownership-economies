@@ -1,0 +1,19 @@
+'GeneralOwnershipClaimTrade.ClaimEconomy.plan_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipClaimTrade.ClaimEconomy.utilityOf_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipClaimTrade.ClaimEconomy.utilityOf_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipClaimTrade.ClaimEconomy.utilityOf_semistrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipClaimTrade.ClaimEconomy.utilityOf_nonsatiation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipClaimTrade.val_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipClaimTrade.rootValue_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipClaimTrade.claimPortfolioValue_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipClaimTrade.ClaimEconomy.claim_trade_equilibrium_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipClaimTrade.witness_claim_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipClaimTrade.theta_sum_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
