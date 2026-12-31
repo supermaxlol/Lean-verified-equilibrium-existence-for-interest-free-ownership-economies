@@ -29899,7 +29899,7 @@ value at prices `q` with weight `w`, plus child values
 charged once. Every child receives the full bound, with
 no conservation of stock across children. -/
 def sectorBellmanLeg (S : SectorTech K D L G) (k : K)
-    {C : Type} [Fintype C] (q : G -> ℝ) (w : ℝ)
+    {C : Type _} [Fintype C] (q : G -> ℝ) (w : ℝ)
     (rho : C -> ℝ) (W : C -> (G -> ℝ) -> ℝ)
     (s i : G -> ℝ) : ℝ :=
   w * sectorOutputValue S k q s
@@ -29909,7 +29909,7 @@ def sectorBellmanLeg (S : SectorTech K D L G) (k : K)
 /-- Abstract Bellman value: supremum of the leg over the
 shared investment in the cap box. -/
 def sectorBellmanValue (S : SectorTech K D L G) (k : K)
-    {C : Type} [Fintype C] (q : G -> ℝ) (w : ℝ)
+    {C : Type _} [Fintype C] (q : G -> ℝ) (w : ℝ)
     (rho : C -> ℝ) (W : C -> (G -> ℝ) -> ℝ)
     (s : G -> ℝ) : ℝ :=
   sSup (sectorBellmanLeg S k q w rho W s
@@ -29917,7 +29917,7 @@ def sectorBellmanValue (S : SectorTech K D L G) (k : K)
 
 theorem sectorBellmanLeg_le_bound_exists
     (S : SectorTech K D L G) (k : K)
-    {C : Type} [Fintype C] {q : G -> ℝ} {w : ℝ}
+    {C : Type _} [Fintype C] {q : G -> ℝ} {w : ℝ}
     {rho : C -> ℝ} {W : C -> (G -> ℝ) -> ℝ}
     (hq : ∀ g, 0 ≤ q g) (hw : 0 ≤ w)
     (hrho : ∀ c, 0 ≤ rho c)
@@ -29946,7 +29946,7 @@ theorem sectorBellmanLeg_le_bound_exists
 
 theorem sectorBellmanLeg_continuousOn_inv
     (S : SectorTech K D L G) (k : K)
-    {C : Type} [Fintype C] (q : G -> ℝ) (w : ℝ)
+    {C : Type _} [Fintype C] (q : G -> ℝ) (w : ℝ)
     (rho : C -> ℝ) {W : C -> (G -> ℝ) -> ℝ}
     {s : G -> ℝ} (hs : s ∈ sectorStockOrthant G)
     (hW : ∀ c, sectorValueBundle (W c)) :
@@ -29971,7 +29971,7 @@ theorem sectorBellmanLeg_continuousOn_inv
 investment is attained in the cap box. -/
 theorem sectorBellmanValue_attained
     (S : SectorTech K D L G) (k : K)
-    {C : Type} [Fintype C] {q : G -> ℝ} {w : ℝ}
+    {C : Type _} [Fintype C] {q : G -> ℝ} {w : ℝ}
     {rho : C -> ℝ} {W : C -> (G -> ℝ) -> ℝ}
     (hq : ∀ g, 0 ≤ q g) (hw : 0 ≤ w)
     (hrho : ∀ c, 0 ≤ rho c)
@@ -29997,7 +29997,7 @@ theorem sectorBellmanValue_attained
 
 theorem sectorBellmanLeg_le_value
     (S : SectorTech K D L G) (k : K)
-    {C : Type} [Fintype C] {q : G -> ℝ} {w : ℝ}
+    {C : Type _} [Fintype C] {q : G -> ℝ} {w : ℝ}
     {rho : C -> ℝ} {W : C -> (G -> ℝ) -> ℝ}
     (hq : ∀ g, 0 ≤ q g) (hw : 0 ≤ w)
     (hrho : ∀ c, 0 ≤ rho c)
@@ -30014,7 +30014,7 @@ theorem sectorBellmanLeg_le_value
 
 theorem sectorBellmanValue_nonneg
     (S : SectorTech K D L G) (k : K)
-    {C : Type} [Fintype C] {q : G -> ℝ} {w : ℝ}
+    {C : Type _} [Fintype C] {q : G -> ℝ} {w : ℝ}
     {rho : C -> ℝ} {W : C -> (G -> ℝ) -> ℝ}
     (hq : ∀ g, 0 ≤ q g) (hw : 0 ≤ w)
     (hrho : ∀ c, 0 ≤ rho c)
@@ -30044,7 +30044,7 @@ theorem sectorBellmanValue_nonneg
 
 theorem sectorBellmanLeg_mono_stock
     (S : SectorTech K D L G) (k : K)
-    {C : Type} [Fintype C] {q : G -> ℝ} {w : ℝ}
+    {C : Type _} [Fintype C] {q : G -> ℝ} {w : ℝ}
     {rho : C -> ℝ} {W : C -> (G -> ℝ) -> ℝ}
     (hq : ∀ g, 0 ≤ q g) (hw : 0 ≤ w)
     (hrho : ∀ c, 0 ≤ rho c)
@@ -30075,7 +30075,7 @@ theorem sectorBellmanLeg_mono_stock
 
 theorem sectorBellmanValue_mono
     (S : SectorTech K D L G) (k : K)
-    {C : Type} [Fintype C] {q : G -> ℝ} {w : ℝ}
+    {C : Type _} [Fintype C] {q : G -> ℝ} {w : ℝ}
     {rho : C -> ℝ} {W : C -> (G -> ℝ) -> ℝ}
     (hq : ∀ g, 0 ≤ q g) (hw : 0 ≤ w)
     (hrho : ∀ c, 0 ≤ rho c)
@@ -30093,7 +30093,7 @@ theorem sectorBellmanValue_mono
 
 theorem sectorBellmanValue_concave
     (S : SectorTech K D L G) (k : K)
-    {C : Type} [Fintype C] {q : G -> ℝ} {w : ℝ}
+    {C : Type _} [Fintype C] {q : G -> ℝ} {w : ℝ}
     {rho : C -> ℝ} {W : C -> (G -> ℝ) -> ℝ}
     (hq : ∀ g, 0 ≤ q g) (hw : 0 ≤ w)
     (hrho : ∀ c, 0 ≤ rho c)
@@ -30197,7 +30197,7 @@ compact investment box of a jointly continuous extended
 leg function, clamping stock at zero. -/
 theorem sectorBellmanValue_continuousOn
     (S : SectorTech K D L G) (k : K)
-    {C : Type} [Fintype C] {q : G -> ℝ} (w : ℝ)
+    {C : Type _} [Fintype C] {q : G -> ℝ} (w : ℝ)
     (rho : C -> ℝ) {W : C -> (G -> ℝ) -> ℝ}
     (hq : ∀ g, 0 ≤ q g)
     (hW : ∀ c, sectorValueBundle (W c)) :
@@ -30250,7 +30250,7 @@ theorem sectorBellmanValue_continuousOn
 
 theorem sectorBellmanValue_le_bound_exists
     (S : SectorTech K D L G) (k : K)
-    {C : Type} [Fintype C] {q : G -> ℝ} {w : ℝ}
+    {C : Type _} [Fintype C] {q : G -> ℝ} {w : ℝ}
     {rho : C -> ℝ} {W : C -> (G -> ℝ) -> ℝ}
     (hq : ∀ g, 0 ≤ q g) (hw : 0 ≤ w)
     (hrho : ∀ c, 0 ≤ rho c)
@@ -30269,7 +30269,7 @@ theorem sectorBellmanValue_le_bound_exists
 bundled Bellman value. -/
 theorem sectorBellmanValue_bundle
     (S : SectorTech K D L G) (k : K)
-    {C : Type} [Fintype C] {q : G -> ℝ} {w : ℝ}
+    {C : Type _} [Fintype C] {q : G -> ℝ} {w : ℝ}
     {rho : C -> ℝ} {W : C -> (G -> ℝ) -> ℝ}
     (hq : ∀ g, 0 ≤ q g) (hw : 0 ≤ w)
     (hrho : ∀ c, 0 ≤ rho c)
@@ -30291,7 +30291,7 @@ generalises `sectorNodeLeg_euler_quotients`. No equality,
 differentiability or supergradient is claimed. -/
 theorem sectorBellman_euler_quotients
     (S : SectorTech K D L G) (k : K)
-    {C : Type} [Fintype C] {q : G -> ℝ} {w : ℝ}
+    {C : Type _} [Fintype C] {q : G -> ℝ} {w : ℝ}
     {rho : C -> ℝ} {W : C -> (G -> ℝ) -> ℝ}
     (hq : ∀ g, 0 ≤ q g) (hw : 0 ≤ w)
     (hrho : ∀ c, 0 ≤ rho c)
@@ -30392,16 +30392,16 @@ theorem sectorBellman_euler_quotients
 
 /-- Depth indexed price and weight schedule. Depth `0` is
 a leaf price vector. Depth `n + 1` is a child index type
-in `Type 0` with a `Fintype` instance, a price vector, an
+in an arbitrary universe with a `Fintype` instance, a price vector, an
 output weight, child weights and a child schedule of
 depth `n` at every child. Prices and weights are
 nonnegative. The technology is not part of the schedule:
 the same technology is used at every depth. -/
-inductive SectorSchedule.{u} (G : Type u) :
-    ℕ -> Type (max 1 u) where
+inductive SectorSchedule.{u,v} (G : Type u) :
+    ℕ -> Type (max (max 1 u) v) where
   | leaf (q : G -> ℝ) (hq : ∀ g, 0 ≤ q g) :
       SectorSchedule G 0
-  | node {n : ℕ} {C : Type} [Fintype C]
+  | node {n : ℕ} {C : Type v} [Fintype C]
       (q : G -> ℝ) (hq : ∀ g, 0 ≤ q g)
       (w : ℝ) (hw : 0 ≤ w)
       (rho : C -> ℝ) (hrho : ∀ c, 0 ≤ rho c)
@@ -30425,7 +30425,7 @@ theorem sectorScheduleValue_leaf
 
 theorem sectorScheduleValue_node
     (S : SectorTech K D L G) (k : K)
-    {n : ℕ} {C : Type} [Fintype C]
+    {n : ℕ} {C : Type _} [Fintype C]
     (q : G -> ℝ) (hq : ∀ g, 0 ≤ q g)
     (w : ℝ) (hw : 0 ≤ w)
     (rho : C -> ℝ) (hrho : ∀ c, 0 ≤ rho c)
@@ -30469,7 +30469,7 @@ schedule, from the abstract leg lemma and the bundle at
 the child depth. -/
 theorem sectorScheduleValue_node_attained_euler
     (S : SectorTech K D L G) (k : K)
-    {n : ℕ} {C : Type} [Fintype C]
+    {n : ℕ} {C : Type _} [Fintype C]
     (q : G -> ℝ) (hq : ∀ g, 0 ≤ q g)
     (w : ℝ) (hw : 0 ≤ w)
     (rho : C -> ℝ) (hrho : ∀ c, 0 ≤ rho c)
