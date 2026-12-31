@@ -706,3 +706,23 @@ Quot.sound]
 'GeneralOwnershipTreeTrade.sector_schedule_global_concavity_NEGATIVE' depends on axioms: [propext,
 Classical.choice,
 Quot.sound]
+'GeneralOwnershipTreeTrade.sectorScheduleDepth2Join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorScheduleDepth2Join_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sectorSchedule_depth2_universe_scope' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.sectorSchedule_equilibrium_identification' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_schedule_equilibrium_join_exists' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.sector_schedule_join_maximality_NEGATIVE' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_schedule_equilibrium_join_witness' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.sectorScheduleDepth2Join_attained_euler' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
