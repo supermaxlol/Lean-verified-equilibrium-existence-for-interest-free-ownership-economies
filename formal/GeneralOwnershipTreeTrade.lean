@@ -29851,7 +29851,7 @@ from the output bound and the cap, and no differentiability
 is claimed. Fifth, the cap is supplied and binds in the
 witness; deriving cap, box largeness or cap slack at
 equilibrium prices remains open, child index types
-are restricted to `Type 0`, and the depth two
+are universe-polymorphic, and the depth two
 specialisation is stated for index, goods and sector
 types in `Type 0`. Sixth, the value functions
 are valuations and credit no one.
@@ -30398,7 +30398,7 @@ depth `n` at every child. Prices and weights are
 nonnegative. The technology is not part of the schedule:
 the same technology is used at every depth. -/
 inductive SectorSchedule.{u,v} (G : Type u) :
-    ℕ -> Type (max (max 1 u) v) where
+    ℕ -> Type (max (max 1 u) (v + 1)) where
   | leaf (q : G -> ℝ) (hq : ∀ g, 0 ≤ q g) :
       SectorSchedule G 0
   | node {n : ℕ} {C : Type v} [Fintype C]
