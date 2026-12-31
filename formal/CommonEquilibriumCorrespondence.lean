@@ -69,4 +69,63 @@ theorem common_ownership_coordinate
     ownershipShare R.rights R.object R.right R.date i =
       ownershipShare R.rights R.object R.right R.date i := rfl
 
+
+/-! ## Recovery against the repository's actual physical and claims systems -/
+
+section LegacySystems
+
+open DatedJointExistence CompleteLoopTree CompleteLoopVoteTree CoreClaimsTree
+
+variable {Nd I κ J : Type*}
+  [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
+
+/-- The common-register valuation-wedge identity, now stated directly
+using the repository's existing physical and claims voting definitions. -/
+theorem legacy_claims_share_from_physical
+    (V : VTree Nd I κ J) (ρ q : Nd → ℝ → ℝ)
+    (z : Plan Nd) (v : Nd → ℝ) (a : I → Nd → ℝ)
+    (n : Nd) (i : I)
+    (hCapital : kN V ρ z n ≠ 0)
+    (hClaims : vIn V q v n ≠ 0) :
+    CoreClaimsTree.xM V q v z a n i =
+      (kN V ρ z n / vIn V q v n) *
+        CompleteLoopVoteTree.xN V ρ z a n i :=
+  CommonVotingOntologyBridge.legacy_shares_from_common_register
+    V ρ q z v a n i hCapital hClaims
+
+/-- When the valuation wedge is positive, the ordering of individual
+voting coordinates is preserved between the physical and claims bases.
+This is an ordering result, not invariance of every coalition decision. -/
+theorem claims_order_iff_physical_order
+    (V : VTree Nd I κ J) (ρ q : Nd → ℝ → ℝ)
+    (z : Plan Nd) (v : Nd → ℝ) (a : I → Nd → ℝ)
+    (n : Nd) (i j : I)
+    (hCapital : kN V ρ z n ≠ 0)
+    (hClaims : vIn V q v n ≠ 0)
+    (hWedge : 0 < kN V ρ z n / vIn V q v n) :
+    CoreClaimsTree.xM V q v z a n i ≤ CoreClaimsTree.xM V q v z a n j
+      ↔
+    CompleteLoopVoteTree.xN V ρ z a n i ≤ CompleteLoopVoteTree.xN V ρ z a n j := by
+  rw [legacy_claims_share_from_physical V ρ q z v a n i hCapital hClaims,
+    legacy_claims_share_from_physical V ρ q z v a n j hCapital hClaims]
+  exact mul_le_mul_iff_of_pos_left hWedge
+
+/-- The same positive-wedge correspondence preserves strict ordering
+between individual physical and claims voting coordinates. -/
+theorem claims_strict_order_iff_physical
+    (V : VTree Nd I κ J) (ρ q : Nd → ℝ → ℝ)
+    (z : Plan Nd) (v : Nd → ℝ) (a : I → Nd → ℝ)
+    (n : Nd) (i j : I)
+    (hCapital : kN V ρ z n ≠ 0)
+    (hClaims : vIn V q v n ≠ 0)
+    (hWedge : 0 < kN V ρ z n / vIn V q v n) :
+    CoreClaimsTree.xM V q v z a n i < CoreClaimsTree.xM V q v z a n j
+      ↔
+    CompleteLoopVoteTree.xN V ρ z a n i < CompleteLoopVoteTree.xN V ρ z a n j := by
+  rw [legacy_claims_share_from_physical V ρ q z v a n i hCapital hClaims,
+    legacy_claims_share_from_physical V ρ q z v a n j hCapital hClaims]
+  exact mul_lt_mul_iff_of_pos_left hWedge
+
+end LegacySystems
+
 end CommonEquilibriumCorrespondence
