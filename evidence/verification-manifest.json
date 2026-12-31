@@ -48091,7 +48091,7 @@
       "stage": "CORE",
       "title": "Common-witness accounting obstruction and incompatibility",
       "source": "formal/CoreCommonWitnessAccounting.lean",
-      "source_sha256": "8522f6f21af4d3d3f7c6bbff3aa16720e6f08360da2ae2e5d2656ba6692c99f8",
+      "source_sha256": "fa90ab12dd79e96eb82e3ca884b311d959f7e6f166f01808b1e1e4f42ac5eab8",
       "audit_log": "evidence/axioms/CoreCommonWitnessAccounting.txt",
       "audit_log_sha256": "2867680895fc2864894367cd127e055e8fc92eeefaa655eb97d6ab10c01f94ec",
       "audited_declarations": [
