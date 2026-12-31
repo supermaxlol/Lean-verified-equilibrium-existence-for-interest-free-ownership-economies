@@ -726,3 +726,30 @@ Quot.sound]
 'GeneralOwnershipTreeTrade.sectorScheduleDepth2Join_attained_euler' depends on axioms: [propext,
 Classical.choice,
 Quot.sound]
+'GeneralOwnershipTreeTrade.hhUtility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhCappedFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhContFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhRootLegFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhRootValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhContValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhNodeValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqRootSpend_eq_of_rootLeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhCappedFeasible_of_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhContFeasible_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhContValue_bddAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhRootValue_eq_contSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqEquilibrium_hhCapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqEquilibrium_hhRootValue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqEquilibrium_hhContValue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqEquilibrium_hhContValue_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqEquilibrium_hhNodeValue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqEquilibrium_hhContValue_strict_b' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_household_value_recursion_exists' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_household_value_recursion_witness' depends on axioms: [propext,
+Classical.choice,
+Quot.sound]
+'GeneralOwnershipTreeTrade.household_value_cap_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
