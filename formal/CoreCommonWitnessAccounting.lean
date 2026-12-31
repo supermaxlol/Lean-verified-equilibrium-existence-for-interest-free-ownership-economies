@@ -37,13 +37,12 @@ namespace CoreCommonWitnessAccounting
 
 universe u
 
-variable {S : Type u} [Fintype S] [DecidableEq S]
+variable {S : Type u} [Fintype S]
 variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J]
 
 /-- If the same plans satisfy the original complete-loop clearing equation and
 the secondary-claims clearing equation, the secondary-market claim price is
 one at every node. -/
-omit [DecidableEq S] in
 theorem complete_stands_force_unit_price
     {E : Grow I κ J} (hok : GrowOK E) {W : VInf S I κ J}
     {e : S → Disturbance} {x0 : InstitutionalAccessControl.InstitutionalState} {f : LevyRule S}
