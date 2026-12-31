@@ -134,7 +134,13 @@ theorem self_governing_and_flagship_two_witnesses
       Complete e x0 (tightRule x0) P E.det u cS zS aS ∧
       ∀ n : IHist S,
         (0 < W.lam n → zS n 2 = E.det.tlo) ∧
-        1 / 2 < ∑ i ∈ G, xN (W.full cS) plain zS aS n i) ∧
+        1 / 2 < ∑ i ∈ G, xN (W.full cS) plain zS aS n i ∧
+        (∀ i ∈ G, E.det.ℓ i < xN (W.full cS) plain zS aS n i) ∧
+        (∀ j ∉ G, xN (W.full cS) plain zS aS n j < E.det.ℓ j) ∧
+        ∀ H : Finset I, Disjoint H G →
+          ¬ VotingPower.Decisive
+            ((majorityRule (I := I)).weights (xN (W.full cS) plain zS aS n))
+            (majorityRule (I := I)).quota H) ∧
     (∃ (mF MF v0F vtF cF chF : ℝ) (zF : Plan (IHist S))
         (vF : IHist S → ℝ) (aF : I → IHist S → ℝ),
       0 < mF ∧ 0 < v0F ∧ 0 < cF ∧
@@ -168,7 +174,7 @@ theorem self_governing_and_flagship_two_witnesses
   obtain ⟨mF, MF, v0F, vtF, cF, chF, zF, vF, aF,
     hmF, hv0F, hcF, hEqF, _, _, _, _, _, hFull⟩ := hFlag
   exact ⟨⟨mS, MS, cS, chS, zS, aS, hmS, hcS, hComplete,
-      fun n => ⟨(hGov n).1, (hGov n).2.1⟩⟩,
+      hGov⟩,
     ⟨mF, MF, v0F, vtF, cF, chF, zF, vF, aF,
       hmF, hv0F, hcF, hEqF, hFull⟩⟩
 
