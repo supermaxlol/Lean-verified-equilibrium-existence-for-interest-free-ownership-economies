@@ -37745,6 +37745,7 @@ theorem neg_exp_neg_concave_coord
   have hexp : -(a * c n () + b * c' n ())
       = a * (-(c n ())) + b * (-(c' n ())) := by ring
   rw [hexp]
+  simp only [smul_eq_mul] at h
   linarith [h]
 
 /-- The exponential utility is continuous. -/
