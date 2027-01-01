@@ -51528,10 +51528,10 @@ theorem incomplete_span_affine_NEGATIVE :
             ≤ cornerJointEconomy.E.U i c'
           ↔ cornerJointEconomy.E.U j c
             ≤ cornerJointEconomy.E.U j c')
-    ∧ ¬ ∃ (U0 : (Node Bool Bool -> Unit -> ℝ) -> ℝ)
+    ∧ (¬ ∃ (U0 : (Node Bool Bool -> Unit -> ℝ) -> ℝ)
         (w c : Fin 2 -> ℝ), (∀ i, 0 < w i)
           ∧ (∀ i, cornerJointEconomy.E.U i
-              = fun x => w i * U0 x + c i)
+              = fun x => w i * U0 x + c i))
     ∧ nodeSpotTransfer cornerJointEconomy cornerPrices
         cornerSector (cornerAlloc 0) 0 false = 1
     ∧ nodeSpotTransfer cornerJointEconomy cornerPrices
@@ -52503,9 +52503,9 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_q0_pos_exists
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_q0_pos_witness
 #print axioms GeneralOwnershipTreeTrade.affineExpUtility
-#print axioms GeneralOwnershipTreeTrade.affineExpUtility_continuous
-#print axioms GeneralOwnershipTreeTrade.affineExpUtility_concave
-#print axioms GeneralOwnershipTreeTrade.affineExpUtility_mono
+#print axioms GeneralOwnershipTreeTrade.weightedExpUtility_continuous
+#print axioms GeneralOwnershipTreeTrade.weightedExpUtility_concave
+#print axioms GeneralOwnershipTreeTrade.weightedExpUtility_mono
 #print axioms GeneralOwnershipTreeTrade.weightedTreeEconomy
 #print axioms GeneralOwnershipTreeTrade.weightedJointEconomy
 #print axioms GeneralOwnershipTreeTrade.weightedJoint_boxLarge
@@ -52519,7 +52519,7 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.weightedJoint_strip_le_of_seqEquilibrium
 #print axioms GeneralOwnershipTreeTrade.weightedJoint_strip_small_exists
 #print axioms GeneralOwnershipTreeTrade.weightedJoint_strip_no_uniform_lower_bound
-#print axioms GeneralOwnershipTreeTrade.affineExpUtility_zero_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.weightedExpUtility_zero_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_strip_no_uniform_lower_bound_exists
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_strip_no_uniform_lower_bound_witness
 #print axioms GeneralOwnershipTreeTrade.rootStripBumpPlan
