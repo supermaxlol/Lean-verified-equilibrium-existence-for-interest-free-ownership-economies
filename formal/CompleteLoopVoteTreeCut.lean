@@ -235,6 +235,29 @@ theorem SupportProb.dsum_weighted_eq [Fintype S]
   intro p hp
   exact hterm ⟨t, p⟩
 
+/-- If two payoff streams agree on probability support, and their
+finite discounted expected sums converge, then the limiting values agree.
+This separates the support argument from the analytic assumptions needed
+for infinite-horizon valuation. -/
+theorem SupportProb.dsum_limit_eq [Fintype S]
+    {W : VInf S I κ J} (h : SupportProb W) (j : I)
+    {f g : IHist S → ℝ} {Lf Lg : ℝ}
+    (hfg : ∀ n, Supported W n → f n = g n)
+    (hf : Tendsto (fun N => dsum N
+      (fun n => W.P.β j ^ (itree S).rank n * W.pr n * f n))
+      atTop (𝓝 Lf))
+    (hg : Tendsto (fun N => dsum N
+      (fun n => W.P.β j ^ (itree S).rank n * W.pr n * g n))
+      atTop (𝓝 Lg)) : Lf = Lg := by
+  have heq : (fun N => dsum N
+      (fun n => W.P.β j ^ (itree S).rank n * W.pr n * f n)) =
+      (fun N => dsum N
+      (fun n => W.P.β j ^ (itree S).rank n * W.pr n * g n)) := by
+    funext N
+    exact h.dsum_weighted_eq j N hfg
+  rw [heq] at hf
+  exact tendsto_nhds_unique hf hg
+
 /-- Every child probability is bounded by its parent's probability. -/
 theorem SupportProb.child_le_parent [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) (n : IHist S) (s : S) :
