@@ -1172,4 +1172,36 @@ Quot.sound]
 'GeneralOwnershipTreeTrade.jointLeaf_strip_no_uniform_lower_bound_witness' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'GeneralOwnershipTreeTrade.rootStripBumpPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.resaleStripBumpPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.weightedJoint_q0_ge_of_seqEquilibrium' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.weightedJoint_r1_ge_of_seqEquilibrium' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.weightedJoint_strip_bounds_of_seqEquilibrium' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.weightedJoint_strip_uniform_lower_bound_of_weight_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.seqEquilibrium_weighted_one_of_expJoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.expJoint_strip_bounds_of_seqEquilibrium' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.expJoint_strip_uniform_lower_bound_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.seqEquilibrium_strip_zero_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_fixed_strip_bounds_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_fixed_strip_bounds_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 Build completed successfully (9063 jobs).
