@@ -1347,4 +1347,22 @@ Quot.sound]
  Classical.choice,
  Quot.sound]
 'GeneralOwnershipTreeTrade.incomplete_span_affine_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.groupAvgSeqPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.groupAvgSeqPlan_eq_of_group_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sum_mul_fibre_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.sum_group_average_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqRootResources_eq_of_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqNodeEndowmentValue_eq_of_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqMidResources_eq_of_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqFeasible_of_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqMidResources_groupAvg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.incEquilibrium_iff_bond_zero_of_seqEquilibrium' depends on axioms: [propext,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.seqEquilibrium_groupAvg_bond_condition' depends on axioms: [propext,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_two_group_bond_condition_exists' depends on axioms: [propext,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.affineExpJoint_two_group_bond_condition_exists' depends on axioms: [propext,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.two_group_bond_condition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (9063 jobs).

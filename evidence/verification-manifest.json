@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 2120,
-  "audited_endpoints": 24521,
+  "audited_endpoints": 24535,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -47727,11 +47727,11 @@
     },
     "GeneralOwnershipTreeTrade": {
       "stage": "CORE",
-      "title": "Depth-two dated-commodity strip trade, sector best response, joint excess-demand assembly, box-nonbinding upgrade, cap-large round, leaf goods market and Kakutani leaf join, strip equality under interiority and resale rebalancing, sharp dichotomy, intermediate node accounting and profit incidence, sequential node spot budget disaggregation, genuine sequential market primitives and existence, incomplete asset span conditional existence, sector node cash budgets and sequential firm choice, genuine firm balance sheet and conditional firm equilibrium, value function recursion, value regularity and Bellman decomposition, depth indexed finite tree recursion, household continuation value regularity, boundary continuity, Lipschitz regularity on the solvent set, global Lipschitz exp utility NEGATIVE, nonnegative root global Lipschitz, joint state dividend Lipschitz nonnegative root, signed mid dividend and box necessity, signed leaf dividend and box dichotomy, resale price positivity dichotomy, root strip price positivity dichotomy, no uniform lower bound on strip prices over the productive weighted class, strip price bounds at every equilibrium of the fixed exponential economy, bond and leaf price bounds at every equilibrium of the fixed exponential economy, equilibrium price set closure compactness at the fixed exponential economy, equilibrium price set closedness and limit equilibrium at the fixed exponential economy, identical household incomplete span existence by symmetrisation, identical ranking and resources incomplete span existence",
+      "title": "Depth-two dated-commodity strip trade, sector best response, joint excess-demand assembly, box-nonbinding upgrade, cap-large round, leaf goods market and Kakutani leaf join, strip equality under interiority and resale rebalancing, sharp dichotomy, intermediate node accounting and profit incidence, sequential node spot budget disaggregation, genuine sequential market primitives and existence, incomplete asset span conditional existence, sector node cash budgets and sequential firm choice, genuine firm balance sheet and conditional firm equilibrium, value function recursion, value regularity and Bellman decomposition, depth indexed finite tree recursion, household continuation value regularity, boundary continuity, Lipschitz regularity on the solvent set, global Lipschitz exp utility NEGATIVE, nonnegative root global Lipschitz, joint state dividend Lipschitz nonnegative root, signed mid dividend and box necessity, signed leaf dividend and box dichotomy, resale price positivity dichotomy, root strip price positivity dichotomy, no uniform lower bound on strip prices over the productive weighted class, strip price bounds at every equilibrium of the fixed exponential economy, bond and leaf price bounds at every equilibrium of the fixed exponential economy, equilibrium price set closure compactness at the fixed exponential economy, equilibrium price set closedness and limit equilibrium at the fixed exponential economy, identical household incomplete span existence by symmetrisation, identical ranking and resources incomplete span existence, two group averaging and exact bond condition",
       "source": "formal/GeneralOwnershipTreeTrade.lean",
-      "source_sha256": "a8d3c495aedd859616a4d2ba8760b109df9ba3e173f6c68ebb51122668a01441",
+      "source_sha256": "e420d94681abc098d2751428b747c54f2843007a75facdece99baec087432e53",
       "audit_log": "evidence/axioms/GeneralOwnershipTreeTrade.txt",
-      "audit_log_sha256": "8e4b5710942db1aa523e6f1e07d47ecb25ba0c58d770b32fd5295c380bb86e34",
+      "audit_log_sha256": "af3d02fd23ab5c9fa2db4e5695b8e01a8bd1a18905ca1f1d4015010cd204f4d0",
       "audited_declarations": [
         "GeneralOwnershipTreeTrade.reqRoot_nonneg",
         "GeneralOwnershipTreeTrade.reqMid_nonneg",
@@ -48721,9 +48721,23 @@
         "GeneralOwnershipTreeTrade.affineExpJointEconomy",
         "GeneralOwnershipTreeTrade.affineExpJoint_boxLarge",
         "GeneralOwnershipTreeTrade.affineExpJoint_incomplete_span_exists",
-        "GeneralOwnershipTreeTrade.incomplete_span_affine_NEGATIVE"
+        "GeneralOwnershipTreeTrade.incomplete_span_affine_NEGATIVE",
+        "GeneralOwnershipTreeTrade.groupAvgSeqPlan",
+        "GeneralOwnershipTreeTrade.groupAvgSeqPlan_eq_of_group_eq",
+        "GeneralOwnershipTreeTrade.sum_mul_fibre_average",
+        "GeneralOwnershipTreeTrade.sum_group_average_coord",
+        "GeneralOwnershipTreeTrade.seqRootResources_eq_of_group",
+        "GeneralOwnershipTreeTrade.seqNodeEndowmentValue_eq_of_group",
+        "GeneralOwnershipTreeTrade.seqMidResources_eq_of_group",
+        "GeneralOwnershipTreeTrade.seqFeasible_of_group",
+        "GeneralOwnershipTreeTrade.seqMidResources_groupAvg",
+        "GeneralOwnershipTreeTrade.incEquilibrium_iff_bond_zero_of_seqEquilibrium",
+        "GeneralOwnershipTreeTrade.seqEquilibrium_groupAvg_bond_condition",
+        "GeneralOwnershipTreeTrade.jointLeaf_two_group_bond_condition_exists",
+        "GeneralOwnershipTreeTrade.affineExpJoint_two_group_bond_condition_exists",
+        "GeneralOwnershipTreeTrade.two_group_bond_condition_NEGATIVE"
       ],
-      "compiled": "CI draft-check run 53138187477; module built, 0 errors, 0 formal warnings, standard axioms only"
+      "compiled": "CI draft-check run 53147232812; module built, 0 errors, 0 formal warnings, standard axioms only"
     }
   },
   "controls": {
