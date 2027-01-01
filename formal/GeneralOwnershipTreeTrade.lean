@@ -56482,6 +56482,413 @@ theorem twoGroup_strictConcave_bond_NEGATIVE :
     norm_num [twoGroupStrictOffsetPlans, twoGroupGroup] at hb
 
 
+/-! ### Offset continuum and equilibrium selection
+(R43)
+
+Statement first. R42 used one offset size, `1 / 16`,
+superposing a within group offset and a cross group
+offset. This round separates the two sizes. Let `s`
+be the within group offset at each household favoured
+node, positive for households `0` and `2` and negative
+for `1` and `3`, and let `t` be the cross group offset
+at the false node, positive for the false group and
+negative for the true group. Contingent purchases move
+by the offsets and bond holdings move by minus the
+offsets, so the financing sum at every node is the base
+value. The admissible region is exactly the polygon cut
+out by nonnegative contingent purchases: the favoured
+node base purchase is `1 / 8`, the disfavoured node
+base purchase is `3 / 8`, and the four binding
+inequalities are `-1 / 8 ≤ s`, `s ≤ 1 / 8`,
+`-1 / 8 - s ≤ t`, `s - 1 / 8 ≤ t` and `t ≤ 3 / 8`.
+Every admissible pair gives a sequential equilibrium
+of the strictly concave economy at the same explicit
+prices and corner sector tuple, with the same
+consumption bundle and utility for every household as
+the base equilibrium. The parametrisation is injective,
+so this is a genuine two parameter continuum of
+equilibria, not a relabelling. Selection is exact and
+separate in the two parameters: the false group bond
+condition holds exactly when `t = 0`, group common
+plans hold exactly when `s = 0`, and both together
+exactly at the base plans. Prices, consumption,
+utility and strict concavity therefore do not select
+the holdings. The explicit averaged selection is the
+`s = 0` member: it is group common, its false group
+and true group bond holdings at the false node are
+`-t` and `t`, and it is an incomplete span equilibrium
+exactly when `t = 0`. Averaging kills the within group
+parameter and cannot kill the cross group parameter.
+The R42 equilibrium is the member `s = t = 1 / 16`.
+Dropping exactly the contingent purchase bound, at
+`s = 1 / 4` and `t = 0` household `1` has contingent
+purchase `-1 / 8` at the false node and the plans are
+not a sequential equilibrium, so the admissible bound
+is load bearing.
+
+Status: PROVED as stated for this fixed strictly
+concave two group instance, PARTIAL as a general
+incomplete asset span sequential market and as
+equilibrium selection. Prices are explicit and not
+formed, the unit contingent strip price is load
+bearing for the offset, the economy is mirror
+symmetric, and no selection dynamics, stability,
+learning, price formation or general economy claim is
+made. Unconditional heterogeneous incomplete span
+existence, deriving the bond condition from stronger
+primitives, firm equilibrium existence, leaf spot
+markets, strip equality in general and deriving box
+largeness or cap conditions remain OPEN.
+
+Overlap audit, exact names reused. Equilibrium of
+every admissible member composes
+`twoGroupStrict_seqEquilibrium_of_offset` by name.
+The incomplete span equivalence for the averaged
+selection composes
+`incEquilibrium_iff_bond_zero_of_seqEquilibrium` by
+name. The R42 member equality is definitional against
+`twoGroupStrictOffsetPlans`, whose equilibrium is
+`twoGroupStrictOffsetPlans_seqEquilibrium` by name.
+No definition is restated.
+
+Leak table, R43.
+* Contingent strip purchases and bond legs: PAID
+  once in the root spot budget at bond price times
+  node value, resale and bond repayment PAID once in
+  node resources, both legs CANCEL in aggregate under
+  clearing at every admissible pair. The offset moves
+  value between the two legs inside one household
+  budget; no counterparty is created or dropped, and
+  issuance proceeds of new strips are NOWHERE.
+* Averaging counterparty: NOWHERE. The averaged
+  selection is the explicit `s = 0` equilibrium, not
+  a trade; its bond legs at nonzero `t` are exactly
+  the cross group legs the incomplete span reading
+  cannot carry.
+* Intermediate and leaf output: PAID in kind once to
+  strip holders through the consumption plan, the
+  same bundle at every admissible pair; output buyer
+  as a cash counterparty of the sector is NOWHERE.
+* Investment: zero at the corner tuple, vacuous in
+  this instance; investment supplier as a cash
+  counterparty is NOWHERE.
+* Sector profit `2` at sequential prices: retained
+  cash, sector node budgets and profit receiver as a
+  cash payment are NOWHERE; output is already paid in
+  kind through the strips and profit is not added to
+  wealth, so nothing is paid twice.
+* Utility weights are representation parameters paid
+  by nobody. Gap cash between strip price and
+  dividend value and sequential price formation
+  dynamics are NOWHERE.
+
+Witness and NEGATIVE. The witness is the member
+`s = t = 1 / 16`, equal to the R42 offset plans, with
+every headline conjunct retained. The NEGATIVE drops
+exactly the contingent purchase nonnegativity bound
+at `s = 1 / 4`, `t = 0`, with every other part of the
+construction retained. -/
+
+/-- Admissible offset sizes: exactly the polygon cut
+out by nonnegative contingent purchases in the two
+parameter offset family. -/
+def twoGroupStrictOffsetAdmissible (s t : ℝ) : Prop :=
+  -1 / 8 ≤ s ∧ s ≤ 1 / 8 ∧ -1 / 8 - s ≤ t
+    ∧ s - 1 / 8 ≤ t ∧ t ≤ 3 / 8
+
+/-- Two parameter offset plans of the strictly concave
+variant: within group offset `s` at the favoured node
+and cross group offset `t` at the false node, with
+contingent purchases raised and bond holdings lowered
+by the superposed offsets. -/
+def twoGroupStrictOffsetPlansAt (s t : ℝ) (i : Fin 4) :
+    SeqPlan Bool Bool Unit Unit :=
+  { twoGroupStrictBasePlans i with
+    a1 := fun d _ =>
+      (twoGroupStrictBasePlans i).a1 d ()
+        + (if d = twoGroupGroup i then
+            (if i = 0 ∨ i = 2 then s else -s)
+          else 0)
+        + (if d = false then
+            (if twoGroupGroup i = false then t else -t)
+          else 0)
+    b := fun d =>
+      - ((if d = twoGroupGroup i then
+            (if i = 0 ∨ i = 2 then s else -s)
+          else 0)
+        + (if d = false then
+            (if twoGroupGroup i = false then t else -t)
+          else 0)) }
+
+/-- Bond holdings of the offset family at the false
+node, PROVED as stated by direct computation. -/
+theorem twoGroupStrictOffsetPlansAt_b_false (s t : ℝ) :
+    (twoGroupStrictOffsetPlansAt s t 0).b false = -(s + t)
+    ∧ (twoGroupStrictOffsetPlansAt s t 1).b false = s - t
+    ∧ (twoGroupStrictOffsetPlansAt s t 2).b false = t
+    ∧ (twoGroupStrictOffsetPlansAt s t 3).b false = t := by
+  norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup]
+
+/-- Every admissible offset pair gives a sequential
+equilibrium of the strictly concave variant, PROVED
+as stated by composing the R42 offset invariance
+assembly by name. -/
+theorem twoGroupStrictOffsetPlansAt_seqEquilibrium
+    {s t : ℝ} (h : twoGroupStrictOffsetAdmissible s t) :
+    seqEquilibrium twoGroupStrictJointEconomy
+      twoGroupPrices cornerSector
+      (twoGroupStrictOffsetPlansAt s t) := by
+  obtain ⟨hs1, hs2, ht1, ht2, ht3⟩ := h
+  apply twoGroupStrict_seqEquilibrium_of_offset
+  · intro i
+    exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+  · intro i d
+    fin_cases i <;> cases d <;>
+      norm_num [twoGroupStrictOffsetPlansAt,
+        twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup, twoGroupPrices,
+        Finset.univ_unique] <;> linarith
+  · intro i d k
+    fin_cases i <;> cases d <;> cases k <;>
+      norm_num [twoGroupStrictOffsetPlansAt,
+        twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup] <;> linarith
+  · intro d k
+    cases d <;> cases k <;>
+      norm_num [twoGroupStrictOffsetPlansAt,
+        twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup, Fin.sum_univ_four] <;> linarith
+  · intro d
+    cases d <;>
+      norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup,
+        Fin.sum_univ_four] <;> linarith
+
+/-- Consumption and utility do not move along the
+offset continuum, PROVED as stated: every member has
+the base consumption bundle for every household. -/
+theorem twoGroupStrictOffsetPlansAt_bundle (s t : ℝ)
+    (i : Fin 4) :
+    seqBundle (twoGroupStrictOffsetPlansAt s t i)
+      = seqBundle (twoGroupStrictBasePlans i) := by
+  funext n
+  cases n with
+  | inl g => rfl
+  | inr n =>
+      cases n with
+      | inl dg => rfl
+      | inr n =>
+          cases n with
+          | inl deg => rfl
+          | inr n =>
+              cases n with
+              | inl k => rfl
+              | inr dk => rfl
+
+/-- The offset parametrisation is injective, PROVED as
+stated: the false node bond holdings of households
+`0` and `1` recover both parameters, so distinct
+admissible pairs are distinct equilibria. -/
+theorem twoGroupStrictOffsetPlansAt_injective :
+    Function.Injective
+      (fun p : ℝ × ℝ =>
+        twoGroupStrictOffsetPlansAt p.1 p.2) := by
+  intro p q hpq
+  have h0 := congrFun hpq 0
+  have h1 := congrFun hpq 1
+  have hb0 := congrArg (fun plan => plan.b false) h0
+  have hb1 := congrArg (fun plan => plan.b false) h1
+  norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup]
+    at hb0 hb1
+  apply Prod.ext <;> linarith
+
+/-- Bond condition selection, PROVED as stated: the
+false group aggregate bond holding vanishes at every
+node exactly when the cross group offset is zero. -/
+theorem twoGroupStrictOffsetPlansAt_bond_condition_iff
+    (s t : ℝ) :
+    (∀ d, ∑ i : {i : Fin 4 // twoGroupGroup i = false},
+        (twoGroupStrictOffsetPlansAt s t i.1).b d = 0)
+      ↔ t = 0 := by
+  have huniv : (Finset.univ :
+        Finset {i : Fin 4 // twoGroupGroup i = false})
+      = {⟨0, rfl⟩, ⟨1, rfl⟩} := by decide
+  constructor
+  · intro h
+    have hF := h false
+    rw [huniv, Finset.sum_pair (by decide)] at hF
+    norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup]
+      at hF
+    linarith
+  · intro ht d
+    rw [huniv, Finset.sum_pair (by decide)]
+    cases d <;>
+      norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup,
+        ht]
+
+/-- Group common selection, PROVED as stated: the
+offset plans are group common exactly when the within
+group offset is zero. -/
+theorem twoGroupStrictOffsetPlansAt_group_common_iff
+    (s t : ℝ) :
+    (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+        twoGroupStrictOffsetPlansAt s t i
+          = twoGroupStrictOffsetPlansAt s t j)
+      ↔ s = 0 := by
+  constructor
+  · intro h
+    have h01 := h 0 1 rfl
+    have hb := congrArg (fun plan => plan.b false) h01
+    norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup]
+      at hb
+    linarith
+  · intro hs i j hij
+    fin_cases i <;> fin_cases j <;>
+      norm_num [twoGroupStrictOffsetPlansAt,
+        twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup, hs] at hij ⊢
+
+/-- The explicit averaged selection, PROVED as stated:
+at `s = 0` the offset plans are group common, form a
+sequential equilibrium when admissible, have false
+group and true group bond holdings `-t` and `t` at the
+false node, and form an incomplete span equilibrium
+exactly when `t = 0`, composing the incomplete span
+bond zero equivalence by name. Averaging kills `s`
+and cannot kill `t`. -/
+theorem twoGroupStrictOffsetPlansAt_averaged_selection
+    {t : ℝ} (h : twoGroupStrictOffsetAdmissible 0 t) :
+    seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector
+        (twoGroupStrictOffsetPlansAt 0 t)
+    ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+        twoGroupStrictOffsetPlansAt 0 t i
+          = twoGroupStrictOffsetPlansAt 0 t j)
+    ∧ (twoGroupStrictOffsetPlansAt 0 t 0).b false = -t
+    ∧ (twoGroupStrictOffsetPlansAt 0 t 2).b false = t
+    ∧ (incEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (fun i => incPlanOfSeq
+            (twoGroupStrictOffsetPlansAt 0 t i))
+        ↔ t = 0) := by
+  have heq := twoGroupStrictOffsetPlansAt_seqEquilibrium h
+  refine ⟨heq,
+    (twoGroupStrictOffsetPlansAt_group_common_iff 0 t).mpr
+      rfl, by
+      norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup],
+    by norm_num [twoGroupStrictOffsetPlansAt,
+      twoGroupGroup], ?_⟩
+  have hiff := incEquilibrium_iff_bond_zero_of_seqEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector
+    (twoGroupStrictOffsetPlansAt 0 t) heq
+  constructor
+  · intro hinc
+    have hb := hiff.mpr hinc 0 false
+    norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup]
+      at hb
+    linarith
+  · intro ht
+    apply hiff.mp
+    intro i d
+    fin_cases i <;> cases d <;>
+      norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup,
+        ht]
+
+/-- The R42 equilibrium is the member `s = t = 1 / 16`
+of the offset continuum, PROVED as stated. -/
+theorem twoGroupStrictOffsetPlansAt_one_sixteenth :
+    twoGroupStrictOffsetPlansAt (1 / 16) (1 / 16)
+      = twoGroupStrictOffsetPlans := rfl
+
+/-- NEGATIVE dropping exactly the contingent purchase
+bound, PROVED as stated: at `s = 1 / 4`, `t = 0`
+household `1` has contingent purchase `-1 / 8` at the
+false node and the plans are not a sequential
+equilibrium. The admissible bound is load bearing. -/
+theorem twoGroupStrictOffsetPlansAt_bound_NEGATIVE :
+    (twoGroupStrictOffsetPlansAt (1 / 4) 0 1).a1 false ()
+        = -1 / 8
+    ∧ ¬ seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector
+        (twoGroupStrictOffsetPlansAt (1 / 4) 0) := by
+  constructor
+  · norm_num [twoGroupStrictOffsetPlansAt,
+      twoGroupStrictBasePlans, twoGroupBasePlan,
+      twoGroupGroup]
+  · intro heq
+    have hnn := (heq.2.1 1).1.2.2.2.2.1 false ()
+    norm_num [twoGroupStrictOffsetPlansAt,
+      twoGroupStrictBasePlans, twoGroupBasePlan,
+      twoGroupGroup] at hnn
+
+/-- R43 headline, PROVED as stated for this fixed
+strictly concave two group instance and PARTIAL as a
+general incomplete asset span sequential market and
+as equilibrium selection. Every admissible offset pair
+gives a sequential equilibrium at the same prices with
+the same consumption bundles, the parametrisation is
+injective, the bond condition holds exactly at
+`t = 0`, group common plans exactly at `s = 0`, the
+averaged selection is incomplete span exactly at
+`t = 0`, the R42 equilibrium is the member
+`s = t = 1 / 16`, and dropping exactly the contingent
+purchase bound the plans are not an equilibrium.
+Prices, consumption, utility and strict concavity do
+not select the holdings. -/
+theorem twoGroup_offset_continuum_selection :
+    (∀ s t : ℝ, twoGroupStrictOffsetAdmissible s t ->
+      seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector
+        (twoGroupStrictOffsetPlansAt s t))
+    ∧ Function.Injective
+        (fun p : ℝ × ℝ =>
+          twoGroupStrictOffsetPlansAt p.1 p.2)
+    ∧ (∀ s t : ℝ, ∀ i : Fin 4,
+        seqBundle (twoGroupStrictOffsetPlansAt s t i)
+          = seqBundle (twoGroupStrictBasePlans i))
+    ∧ (∀ s t : ℝ,
+        (∀ d,
+          ∑ i : {i : Fin 4 // twoGroupGroup i = false},
+            (twoGroupStrictOffsetPlansAt s t i.1).b d = 0)
+          ↔ t = 0)
+    ∧ (∀ s t : ℝ,
+        (∀ i j : Fin 4,
+          twoGroupGroup i = twoGroupGroup j ->
+          twoGroupStrictOffsetPlansAt s t i
+            = twoGroupStrictOffsetPlansAt s t j)
+          ↔ s = 0)
+    ∧ (∀ t : ℝ, twoGroupStrictOffsetAdmissible 0 t ->
+        incEquilibrium twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector
+            (fun i => incPlanOfSeq
+              (twoGroupStrictOffsetPlansAt 0 t i))
+          ↔ t = 0)
+    ∧ twoGroupStrictOffsetPlansAt (1 / 16) (1 / 16)
+        = twoGroupStrictOffsetPlans
+    ∧ seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector
+        twoGroupStrictOffsetPlans
+    ∧ (twoGroupStrictOffsetPlansAt (1 / 4) 0 1).a1
+          false ()
+        = -1 / 8
+    ∧ ¬ seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector
+        (twoGroupStrictOffsetPlansAt (1 / 4) 0) := by
+  refine ⟨fun s t h =>
+      twoGroupStrictOffsetPlansAt_seqEquilibrium h,
+    twoGroupStrictOffsetPlansAt_injective,
+    fun s t i => twoGroupStrictOffsetPlansAt_bundle s t i,
+    fun s t =>
+      twoGroupStrictOffsetPlansAt_bond_condition_iff s t,
+    fun s t =>
+      twoGroupStrictOffsetPlansAt_group_common_iff s t,
+    fun t h =>
+      (twoGroupStrictOffsetPlansAt_averaged_selection h).2.2.2.2,
+    twoGroupStrictOffsetPlansAt_one_sixteenth,
+    twoGroupStrictOffsetPlans_seqEquilibrium,
+    twoGroupStrictOffsetPlansAt_bound_NEGATIVE.1,
+    twoGroupStrictOffsetPlansAt_bound_NEGATIVE.2⟩
+
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -57534,3 +57941,15 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlans_seqEquilibrium
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrict_group_hypotheses
 #print axioms GeneralOwnershipTreeTrade.twoGroup_strictConcave_bond_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetAdmissible
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_b_false
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_bundle
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_injective
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_bond_condition_iff
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_group_common_iff
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_averaged_selection
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_one_sixteenth
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_bound_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.twoGroup_offset_continuum_selection
