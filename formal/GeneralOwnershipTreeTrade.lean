@@ -57910,7 +57910,7 @@ theorem subtype_indicator_sum [DecidableEq I]
     · rw [ite_eq_left hgroup, ite_eq_left hd,
         Finset.sum_eq_single
           (⟨i, hgroup⟩ : {m // group m = b})]
-      · simp [hd]
+      · simp
       · intro m _ hm
         have hmi : m.1 ≠ i := by
           intro hc
@@ -57921,7 +57921,7 @@ theorem subtype_indicator_sum [DecidableEq I]
     · rw [ite_eq_left hgroup, ite_eq_right hd]
       apply Finset.sum_eq_zero
       intro m _
-      simp [hd]
+      simp
   · rw [ite_eq_right hgroup]
     apply Finset.sum_eq_zero
     intro m _
