@@ -57006,36 +57006,48 @@ theorem twoGroupStrictOffsetPlansAt_groupAvg (s t : ℝ) :
         Finset {j : Fin 4 // twoGroupGroup j
           = twoGroupGroup 3})
       = {⟨2, rfl⟩, ⟨3, rfl⟩} := by decide
+  have hc0 : Fintype.card
+        {j : Fin 4 // twoGroupGroup j = twoGroupGroup 0}
+      = 2 := by decide
+  have hc1 : Fintype.card
+        {j : Fin 4 // twoGroupGroup j = twoGroupGroup 1}
+      = 2 := by decide
+  have hc2 : Fintype.card
+        {j : Fin 4 // twoGroupGroup j = twoGroupGroup 2}
+      = 2 := by decide
+  have hc3 : Fintype.card
+        {j : Fin 4 // twoGroupGroup j = twoGroupGroup 3}
+      = 2 := by decide
   funext i
   fin_cases i
   · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
       intros <;>
       simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
-      rw [h0] <;>
+      rw [h0, Finset.sum_pair (by decide), hc0] <;>
       norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
-        twoGroupGroup] <;> ring_nf <;> norm_num
+        twoGroupGroup] <;> ring
   · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
       intros <;>
       simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
-      rw [h1] <;>
+      rw [h1, Finset.sum_pair (by decide), hc1] <;>
       norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
-        twoGroupGroup] <;> ring_nf <;> norm_num
+        twoGroupGroup] <;> ring
   · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
       intros <;>
       simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
-      rw [h2] <;>
+      rw [h2, Finset.sum_pair (by decide), hc2] <;>
       norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
-        twoGroupGroup] <;> ring_nf <;> norm_num
+        twoGroupGroup] <;> ring
   · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
       intros <;>
       simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
-      rw [h3] <;>
+      rw [h3, Finset.sum_pair (by decide), hc3] <;>
       norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
-        twoGroupGroup] <;> ring_nf <;> norm_num
+        twoGroupGroup] <;> ring
 
 /-- The origin of the offset continuum is the base
 plans, PROVED as stated. -/
@@ -57130,7 +57142,8 @@ theorem twoGroupStrictOffsetPlansAt_infinite :
         twoGroupStrictOffsetPlansAt (1 / (n + 16)) 0)
       Set.univ := by
     intro m _ n _ h
-    have hpair := twoGroupStrictOffsetPlansAt_injective h
+    have hpair := @twoGroupStrictOffsetPlansAt_injective
+        (1 / (m + 16), 0) (1 / (n + 16), 0) h
     have hval : (1 : ℝ) / (m + 16) = 1 / (n + 16) :=
       congrArg Prod.fst hpair
     have hm : (0 : ℝ) < m + 16 := by positivity
