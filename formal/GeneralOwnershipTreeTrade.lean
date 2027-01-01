@@ -40518,10 +40518,12 @@ theorem household_jointDividend_unboxed_lipschitz_NEGATIVE
     rw [htdef]
     have h := le_max_right (C : ℝ) (1 / R)
     linarith
-  have htpos : 0 < t := by linarith
+  have htpos : 0 < t := by
+    have h : (0 : ℝ) < 1 / R := by positivity
+    linarith
   have htC : (C : ℝ) < t := by
     rw [htdef]
-    have h := le_max_left (C : ℝ) 1
+    have h := le_max_left (C : ℝ) (1 / R)
     linarith
   have hq : (expJointState P z i 0, (fun _ _ _ => t), 0)
       ∈ {q : hhJointStateDividend
@@ -40564,8 +40566,7 @@ theorem household_jointDividend_unboxed_lipschitz_NEGATIVE
       refine max_le ?_ ?_
       · rw [dist_pi_le_iff (by positivity : (0 : ℝ) ≤ 1 / t)]
         intro g
-        simp [expJointState, abs_of_pos (by positivity :
-          (0 : ℝ) < 1 / t)]
+        simp [expJointState, htpos.le]
       · rw [Prod.dist_eq]
         refine max_le ?_ ?_
         · rw [dist_pi_le_iff (by positivity : (0 : ℝ) ≤ 1 / t)]
@@ -40581,12 +40582,11 @@ theorem household_jointDividend_unboxed_lipschitz_NEGATIVE
             rw [dist_pi_le_iff (by positivity :
                 (0 : ℝ) ≤ 1 / t)]
             intro k
-            simp [expJointState, abs_of_pos (by positivity :
-              (0 : ℝ) < 1 / t)]
+            simp [expJointState, htpos.le]
           · rw [dist_pi_le_iff (by positivity :
                 (0 : ℝ) ≤ 1 / t)]
             intro d
-            simp [expJointState]
+            simp [expJointState, htpos.le]
     · rw [Prod.dist_eq]
       refine max_le ?_ ?_ <;>
         simp only [dist_self] <;> positivity
@@ -40672,7 +40672,7 @@ theorem jointLeaf_signedMid_boxNecessity_exists :
                 (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
                 (hhJointDividendValue P z i)
                 (hhNonnegRootJointDomain P z i R B))
-      ∧ (∀ i R B : ℝ, 0 ≤ R -> 0 ≤ B ->
+      ∧ (∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
             LipschitzOnWith
               (Real.toNNReal (7 * Real.exp (R * B)
                 * (hhLipC0Bound P B + max R 1)))
@@ -40734,7 +40734,7 @@ theorem jointLeaf_signedMid_boxNecessity_witness :
                 (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
                 (hhJointDividendValue P z i)
                 (hhNonnegRootJointDomain P z i R B))
-      ∧ (∀ i R B : ℝ, 0 ≤ R -> 0 ≤ B ->
+      ∧ (∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
             LipschitzOnWith
               (Real.toNNReal (7 * Real.exp (R * B)
                 * (hhLipC0Bound P B + max R 1)))
