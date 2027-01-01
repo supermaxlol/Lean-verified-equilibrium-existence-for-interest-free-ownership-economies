@@ -1,4 +1,5 @@
 import CommonEconomicOntology
+import CommonOwnershipGrowthBridge
 import Mathlib
 
 /-!
