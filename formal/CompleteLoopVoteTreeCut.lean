@@ -192,6 +192,21 @@ structure SupportProb [Fintype S] (W : VInf S I κ J) : Prop where
 unconditional history probability is positive. -/
 def Supported (W : VInf S I κ J) (n : IHist S) : Prop := 0 < W.pr n
 
+/-- Probability-weighted node data are determined entirely by
+their values on the probability support. At an unsupported history the
+unconditional probability is zero, so its contribution vanishes. -/
+theorem SupportProb.weighted_eq_of_supported_eq [Fintype S]
+    {W : VInf S I κ J} (h : SupportProb W)
+    {f g : IHist S → ℝ}
+    (hfg : ∀ n, Supported W n → f n = g n) :
+    ∀ n, W.pr n * f n = W.pr n * g n := by
+  intro n
+  by_cases hn : Supported W n
+  · rw [hfg n hn]
+  · have hle : W.pr n ≤ 0 := le_of_not_gt hn
+    have hz : W.pr n = 0 := le_antisymm hle (h.pr_nonneg n)
+    simp [hz]
+
 /-- Every child probability is bounded by its parent's probability. -/
 theorem SupportProb.child_le_parent [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) (n : IHist S) (s : S) :
