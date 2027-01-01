@@ -42055,7 +42055,7 @@ theorem seqEquilibrium_r1_pos_iff
     intro k' d' e g
     have hmem := (mem_treeTupleSet.mp (heq.1 k').1).1
     exact J.S.Φ_nonneg k' ((z k').2.1 d' e) 0
-      ((z k').2.2.2.2.2 d' e) (hmem.2.2.2.2.2 d' e) g
+      ((z k').2.2.2.2.2 d' e) (hmem.2.2.2.2.2.1 d' e) g
   by_cases hex : ∃ e g, 0 < sectorOutLeaf z k d e g
   · obtain ⟨e0, g0, hpos⟩ := hex
     have hr1 : 0 < P.r1 d k := by
@@ -42077,17 +42077,22 @@ theorem seqEquilibrium_r1_pos_iff
       have hspend : ∀ d', seqMidSpend P plan' d'
           = seqMidSpend P (plans i) d' := by
         intro d'
+        have hsum : (∑ k', P.r1 d' k' * plan'.c1 d' k')
+            = ∑ k', P.r1 d' k' * (plans i).c1 d' k' := by
+          refine Finset.sum_congr rfl fun k' _ => ?_
+          show P.r1 d' k' * ((plans i).c1 d' k'
+              + (if d' = d ∧ k' = k then (1 : ℝ) else 0))
+            = P.r1 d' k' * (plans i).c1 d' k'
+          by_cases hcase : d' = d ∧ k' = k
+          · rw [if_pos hcase, hcase.1, hcase.2, hr10]
+            ring
+          · rw [if_neg hcase]
+            ring
         unfold seqMidSpend
-        refine congrArg _ (congrArg _ ?_)
-        refine Finset.sum_congr rfl fun k' _ => ?_
-        show P.r1 d' k' * ((plans i).c1 d' k'
-            + (if d' = d ∧ k' = k then (1 : ℝ) else 0))
-          = P.r1 d' k' * (plans i).c1 d' k'
-        by_cases hcase : d' = d ∧ k' = k
-        · rw [if_pos hcase, hcase.1, hcase.2, hr10]
-          ring
-        · rw [if_neg hcase]
-          ring
+        exact congrArg (fun s =>
+          ((∑ g, P.piMid d' g * (plans i).xMid d' g)
+            + (∑ e, ∑ g, P.piLeaf d' e g
+                * (plans i).xLeaf d' e g)) + s) hsum
       have hfeas0 := (heq.2.1 i).1
       have hfeas' : seqFeasible J P z i plan' := by
         refine ⟨hfeas0.1, hfeas0.2.1, hfeas0.2.2.1,
@@ -42134,6 +42139,12 @@ theorem seqEquilibrium_r1_pos_iff
             < plan'.xLeaf d e0 g0
               + ∑ k', plan'.c1 d k'
                   * sectorOutLeaf z k' d e0 g0
+          show (plans i).xLeaf d e0 g0
+              + ∑ k', (plans i).c1 d k'
+                  * sectorOutLeaf z k' d e0 g0
+            < (plans i).xLeaf d e0 g0
+              + ∑ k', plan'.c1 d k'
+                  * sectorOutLeaf z k' d e0 g0
           refine add_lt_add_left ?_ _
           refine Finset.sum_lt_sum
             (fun k' _ => mul_le_mul_of_nonneg_right
@@ -42154,7 +42165,7 @@ theorem seqEquilibrium_r1_pos_iff
               < (plans i).c1 d k + 1 by linarith) hpos
           linarith [h]
       linarith [hopt, hstrict]
-    refine ⟨⟨fun _ => hex, fun _ => hr1⟩, ⟨fun h => ?_,
+    refine ⟨⟨fun _ => ⟨e0, g0, hpos⟩, fun _ => hr1⟩, ⟨fun h => ?_,
       fun h => ?_⟩⟩
     · exact absurd h (ne_of_gt hr1)
     · rw [h e0 g0] at hpos
@@ -42285,10 +42296,11 @@ theorem expJoint_sectorOutLeaf_ge_one_of_seqEquilibrium
             exact le_max_left _ _
           · have hcoeff : 0 < P.rho d * P.piLeaf d e () :=
               mul_pos (P.rho_pos d) (P.piLeaf_pos d e ())
+            have hcon' : w.2.2.2.2.2 d e () < 1 := hcon
             have hout : w.2.2.2.2.2 d e ()
                 < max (w.2.2.2.2.2 d e ()) 1 := by
-              rw [max_eq_right hcon.le]
-              exact hcon
+              rw [max_eq_right hcon'.le]
+              exact hcon'
             exact mul_lt_mul_of_pos_left hout hcoeff
     have hinvR : (∑ g, P.piRoot g * tuple.2.2.1 g)
         = ∑ g, P.piRoot g * w.2.2.1 g := rfl
@@ -42426,7 +42438,7 @@ theorem seqEquilibrium_r1_zero_NEGATIVE :
   have hout : ∀ e g, sectorOutLeaf z () d e g = 0 := by
     intro e g
     have hmem := (mem_treeTupleSet.mp (heq.1 ()).1).1
-    have hΦ := hmem.2.2.2.2.2 d e
+    have hΦ := hmem.2.2.2.2.2.1 d e
     have h : (z ()).2.2.2.2.2 d e = 0 :=
       Set.mem_singleton_iff.mp hΦ
     show (z ()).2.2.2.2.2 d e g = 0
