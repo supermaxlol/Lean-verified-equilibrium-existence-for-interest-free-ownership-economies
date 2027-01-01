@@ -5,6 +5,9 @@ Author: Shehzad Ahmed
 -/
 import CoreUnifiedFlagship
 import CoreSelfGoverningLoop
+import CompleteLoopVoteTreeJoin
+import CoreGrowth
+import CoreOneEconomy
 
 /-!
 # Common-witness accounting obstruction
@@ -20,6 +23,16 @@ CoreUnifiedFlagship.flagship_price_one_impossible_NEGATIVE.
 -/
 
 open CompleteLoopVoteTreeJoin CoreClaimsPrice CoreClaimsBand CoreUnifiedFlagship
+open CoreGrowth CoreOneEconomy
+open CoreSectors (Net NetReg lam sα sω)
+open CompleteLoopTreeVoteTree (VData Plan)
+open CompleteLoopVoteTreeRange (VoteBase)
+open CompleteLoopTreeInf
+open CompleteLoopVoteTreeCut
+open CompleteLoopRepairRisk
+open CompleteLoopTree
+open InstitutionalAccessControl
+open DatedJointExistence InstitutionalAccessControl EndogenousLoopClosure CompleteLoopProduction
 
 namespace CoreCommonWitnessAccounting
 
