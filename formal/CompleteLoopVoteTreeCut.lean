@@ -348,6 +348,15 @@ def SupportProb.transition [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) (n : SupportHist W) (s : S) : ℝ :=
   W.pr (ich n.1 s) / W.pr n.1
 
+/-- The conditional transition probability reconstructs the
+unconditional probability of every child from its supported parent. -/
+theorem SupportProb.transition_mul_parent_eq_child [Fintype S]
+    {W : VInf S I κ J} (h : SupportProb W)
+    (n : SupportHist W) (s : S) :
+    W.pr n.1 * h.transition n s = W.pr (ich n.1 s) := by
+  unfold SupportProb.transition
+  field_simp
+
 /-- Conditional transition probabilities are nonnegative. -/
 theorem SupportProb.transition_nonneg [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) (n : SupportHist W) (s : S) :
