@@ -45179,7 +45179,7 @@ theorem weightedJoint_r1_ge_of_seqEquilibrium
         expTreeEconomy, leafWitnessEconomy, witnessEconomy]
     rw [hendow] at h
     exact h
-  have hc1clear := heq.2.2.2.2.2.2.2.1 d ()
+  have hc1clear := heq.2.2.2.2.2.2.2.2.1 d ()
   have hinvMid_le : (z ()).2.2.2.1 d () ≤ 1 := hcapM d ()
   have hxLeaf_le : ∀ i e, (plans i).xLeaf d e () ≤ 2 := by
     intro i e
@@ -45263,7 +45263,8 @@ theorem weightedJoint_r1_ge_of_seqEquilibrium
         hpiMid d'] at h ⊢
       by_cases hd : d' = d
       · subst hd
-        simp only [ite_eq_left rfl, hr_def] at h ⊢
+        simp only [ite_true, hr_def,
+          show (default : Unit) = () from rfl] at h ⊢
         linarith [h]
       · simp only [ite_eq_right hd, sub_zero, add_zero] at h ⊢
         exact h
@@ -45285,8 +45286,8 @@ theorem weightedJoint_r1_ge_of_seqEquilibrium
         - (if d' = d then r * delta else 0) := by
     intro d'
     simp [hc'_def, hc_def, hplan'_def, planLeafWithDividends,
-      seqBundle, resaleStripBumpPlan, hmid_c d']
-    by_cases hd : d' = d <;> simp [hd]
+      seqBundle, resaleStripBumpPlan]
+    by_cases hd : d' = d <;> simp [hd] <;> ring
   have hleaf_c : ∀ e, c (Sum.inr (Sum.inr (d, e))) ()
       = (plans i).xLeaf d e ()
         + (plans i).c1 d () * sectorOutLeaf z () d e () := by
@@ -45303,7 +45304,7 @@ theorem weightedJoint_r1_ge_of_seqEquilibrium
       seqBundle, resaleStripBumpPlan]
     by_cases hd : d' = d
     · subst hd
-      simp only [ite_eq_left rfl]
+      simp only [ite_true]
       ring
     · simp only [ite_eq_right hd, add_zero]
   set xM := c (Sum.inr (Sum.inl d)) () with hxM_def
@@ -45353,25 +45354,25 @@ theorem weightedJoint_r1_ge_of_seqEquilibrium
         Real.exp_add]
     by_cases hd : d = false
     · subst hd
-      simp only [ite_eq_left rfl,
+      simp only [ite_true,
         ite_eq_right (by decide : ¬ (true = false)),
         sub_zero, add_zero] at hopt'
       have hxM' : xM = c (Sum.inr (Sum.inl false)) () := rfl
       rw [← hxM', eM, eL false, eL true] at hopt'
       ring_nf at hopt' ⊢
-    linarith [hopt']
+      linarith [hopt']
     · have hd' : d = true := by
         cases d with
         | false => exact absurd rfl hd
         | true => rfl
       subst hd'
-      simp only [ite_eq_left rfl,
+      simp only [ite_true,
         ite_eq_right (by decide : ¬ (false = true)),
         sub_zero, add_zero] at hopt'
       have hxM' : xM = c (Sum.inr (Sum.inl true)) () := rfl
       rw [← hxM', eM, eL false, eL true] at hopt'
       ring_nf at hopt' ⊢
-    linarith [hopt']
+      linarith [hopt']
   have hgain : t ^ 2 * Real.exp (-5) * delta
       ≤ t ^ 2
         * (Real.exp (-(c (Sum.inr (Sum.inr (d, false))) ()))
