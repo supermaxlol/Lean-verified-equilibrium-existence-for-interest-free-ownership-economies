@@ -50434,7 +50434,7 @@ theorem jointLeaf_incomplete_span_identical_two_exists
       fun d k => ?_, fun d k => ?_, fun d => ?_,
       hq0le, hr1le⟩
     · have h := hclearR g
-      rw [Fin.sum_univ_two] at h
+      simp only [Fin.sum_univ_two] at h
       simp only [Fin.sum_univ_two]
       show ((plans 0).xRoot g + (plans 1).xRoot g) / 2
           + ((plans 0).xRoot g + (plans 1).xRoot g) / 2
@@ -50442,7 +50442,7 @@ theorem jointLeaf_incomplete_span_identical_two_exists
         = J.E.omegaRoot 0 g + J.E.omegaRoot 1 g
       linarith
     · have h := hclearM d g
-      rw [Fin.sum_univ_two] at h
+      simp only [Fin.sum_univ_two] at h
       simp only [Fin.sum_univ_two]
       show ((plans 0).xMid d g + (plans 1).xMid d g) / 2
           + ((plans 0).xMid d g + (plans 1).xMid d g) / 2
@@ -50450,7 +50450,7 @@ theorem jointLeaf_incomplete_span_identical_two_exists
         = J.E.omegaMid 0 d g + J.E.omegaMid 1 d g
       linarith
     · have h := hclearL d e g
-      rw [Fin.sum_univ_two] at h
+      simp only [Fin.sum_univ_two] at h
       simp only [Fin.sum_univ_two]
       show ((plans 0).xLeaf d e g
             + (plans 1).xLeaf d e g) / 2
