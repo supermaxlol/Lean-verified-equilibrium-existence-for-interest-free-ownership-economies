@@ -57172,6 +57172,1380 @@ theorem twoGroupStrictOffsetPlansAt_infinite :
   constructor <;> [linarith; constructor <;> [linarith;
     constructor <;> [linarith; constructor <;> linarith]]]
 
+/-! ### General offset invariance of sequential
+equilibrium (R44)
+
+Statement first. R42 and R43 found offset equilibria
+only inside one calibrated two group economy, where
+the contingent strip price is `1`. This round lifts
+the mechanism to every sequential equilibrium of
+every economy in these types. At given prices `P`,
+household `i` enters the root budget and the node
+`d` budget only through the financing sum
+`(∑ k, P.r1 d k * a1 d k) + b d`: the root spend
+charges it at the bond price and the node resources
+credit it in node spot units. The consumption
+bundle `seqBundle` contains neither `a1` nor `b`.
+So for any contingent purchase offset
+`delta : I -> D -> K -> ℝ`, raising `a1` by `delta`
+and lowering `b d` by `∑ k, P.r1 d k * delta i d k`
+preserves every budget, the bundle, utility and
+optimality household by household. The offset plans
+form a sequential equilibrium at the same prices and
+sector tuples exactly when the offsets clear,
+`∑ i, delta i d k = 0` at every node and strip, and
+the raised contingent purchases stay nonnegative.
+That is an exact classification within the offset
+family, not a claim that every equilibrium is an
+offset of the base. The parametrisation by `delta`
+is injective and the zero offset is the identity.
+Composing the R43 family by name, the two parameter
+offset plans are exactly the general offsets of the
+two group base plans for an explicit delta, and
+their equilibrium is recovered through the general
+headline. A pair offset between two households at
+one node and strip gives an injective infinite
+continuum of equilibria whenever the donor holds a
+positive contingent purchase, with bond holdings
+moving by exactly the strip price times the offset;
+at a positive strip price and zero base bonds every
+positive pair offset is a sequential equilibrium
+that is not an incomplete span equilibrium. Under
+the R39 group hypotheses, composing
+`seqEquilibrium_groupAvg_bond_condition` by name,
+the false group aggregate bond holding of a pair
+offset shifts by exactly the strip price times the
+offset when the pair crosses groups and is invariant
+when the pair is within a group, so a cross group
+offset destroys or exactly repairs the bond
+condition according to the stated slack equation.
+Two group witnesses realise both cases at offset
+`1 / 16`.
+
+Status: PROVED as stated, as a conditional general
+theorem about holdings indeterminacy at given
+prices. PARTIAL as equilibrium selection and as an
+incomplete asset span sequential market: prices are
+given, not formed; no selection dynamics, stability
+or learning is claimed; donor interiority and a
+positive strip price are hypotheses, not derived at
+the equilibrium returned by
+`jointLeaf_sequential_market_exists`, and
+`seqEquilibrium_r1_zero_NEGATIVE` shows the strip
+price can be zero at equilibrium, where the bond
+movement is exactly zero. Unconditional incomplete
+span existence, price formation and deriving donor
+interiority remain OPEN.
+
+Overlap audit, exact names reused. The base
+equilibrium components are composed componentwise;
+solvency is `seqFeasible_solvent` by name. The two
+group witness composes
+`twoGroupStrictBasePlans_seqEquilibrium`,
+`twoGroupStrictOffsetAdmissible_iff_a1nn` and
+`seqPlan_eq_of_fields` by name. The incomplete span
+conclusions compose
+`incEquilibrium_iff_bond_zero_of_seqEquilibrium` by
+name and averaging composes
+`seqEquilibrium_groupAvg_bond_condition` by name
+with `twoGroupStrict_group_hypotheses` for the
+witnesses. The R42 offset lemma is not refactored.
+
+Leak table, R44.
+* Consumption bundle and utility: PAID unchanged,
+  household by household, since `seqBundle` contains
+  neither contingent purchases nor bonds.
+* Contingent strip leg and bond leg: CANCEL in each
+  household budget through the financing sum, and
+  CANCEL in aggregate under offset clearing. The
+  strip purchase is paid at the root and credited as
+  resale proceeds at the node; the bond holding is
+  the offsetting financing position. No new cash is
+  created.
+* Sector profit receiver, output buyer, investment
+  supplier, strip issuance counterparty and
+  averaging counterparty: NOWHERE, as before.
+  Averaging is a symmetrisation of plans, not a
+  trade with a counterparty inside the model.
+* Prices: given. Price formation, selection
+  dynamics and stability: NOWHERE.
+
+Witness and NEGATIVES. The witness is the R43 two
+parameter family realised as general offsets, plus
+the pair offset witnesses at `1 / 16`. The first
+NEGATIVE drops exactly offset clearing, concentrated
+on one household, with nonnegativity retained and
+contingent purchase clearing failing by `1 / 16`.
+The second drops exactly donor slack in a pair
+offset, with clearing, financing and consumption
+retained and feasibility failing. -/
+
+/-- General offset plans: contingent purchases raised
+by `delta` and bond holdings lowered by the strip
+value of the offset at each node, every other field
+unchanged. -/
+def seqOffsetPlans (base : I -> SeqPlan D L G K)
+    (delta : I -> D -> K -> ℝ) (P : SeqPrices D L G K) :
+    I -> SeqPlan D L G K :=
+  fun i => { base i with
+    a1 := fun d k => (base i).a1 d k + delta i d k
+    b := fun d => (base i).b d
+      - ∑ k, P.r1 d k * delta i d k }
+
+/-- The financing sum at each household and node is
+invariant under a general offset, PROVED as stated
+by distributing the strip price over the raised
+contingent purchases. -/
+theorem seqOffsetPlans_financing
+    (base : I -> SeqPlan D L G K)
+    (delta : I -> D -> K -> ℝ) (P : SeqPrices D L G K)
+    (i : I) (d : D) :
+    (∑ k, P.r1 d k
+        * (seqOffsetPlans base delta P i).a1 d k)
+      + (seqOffsetPlans base delta P i).b d
+    = (∑ k, P.r1 d k * (base i).a1 d k)
+      + (base i).b d := by
+  have hsum : (∑ k, P.r1 d k
+        * (seqOffsetPlans base delta P i).a1 d k)
+      = (∑ k, P.r1 d k * (base i).a1 d k)
+        + ∑ k, P.r1 d k * delta i d k := by
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro k _
+    show P.r1 d k * ((base i).a1 d k + delta i d k) = _
+    ring
+  rw [hsum]
+  show _ + ((base i).b d
+      - ∑ k, P.r1 d k * delta i d k) = _
+  ring
+
+/-- The consumption bundle does not move under a
+general offset, PROVED as stated field by field,
+since the bundle contains neither contingent
+purchases nor bonds. -/
+theorem seqOffsetPlans_bundle
+    (base : I -> SeqPlan D L G K)
+    (delta : I -> D -> K -> ℝ) (P : SeqPrices D L G K)
+    (i : I) :
+    seqBundle (seqOffsetPlans base delta P i)
+      = seqBundle (base i) := by
+  funext s
+  cases s with
+  | inl g => rfl
+  | inr s =>
+      cases s with
+      | inl dg => rfl
+      | inr s =>
+          cases s with
+          | inl deg => rfl
+          | inr s =>
+              cases s with
+              | inl k => rfl
+              | inr dk => rfl
+
+/-- Dividend augmented consumption and utility do
+not move under a general offset, PROVED as stated
+by composing the bundle identity by name. -/
+theorem seqOffsetPlans_bundle_utility
+    (J : JointLeafEconomy I K D L G)
+    (z : K -> TreeTuple D L G)
+    (base : I -> SeqPlan D L G K)
+    (delta : I -> D -> K -> ℝ) (P : SeqPrices D L G K)
+    (i : I) :
+    seqBundle (seqOffsetPlans base delta P i)
+        = seqBundle (base i)
+      ∧ J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (seqBundle (seqOffsetPlans base delta P i)))
+        = J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (seqBundle (base i))) := by
+  refine ⟨seqOffsetPlans_bundle base delta P i, ?_⟩
+  rw [seqOffsetPlans_bundle base delta P i]
+
+/-- General offset invariance, PROVED as stated. Any
+zero sum contingent purchase offset that keeps
+contingent purchases nonnegative sends a sequential
+equilibrium to a sequential equilibrium at the same
+prices and sector tuples, composing the base
+equilibrium componentwise and `seqFeasible_solvent`
+by name. Holdings move; consumption, budgets,
+optimality and clearing do not. -/
+theorem seqEquilibrium_offset
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (base : I -> SeqPlan D L G K)
+    (delta : I -> D -> K -> ℝ)
+    (heq : seqEquilibrium J P z base)
+    (hclear : ∀ d k, ∑ i, delta i d k = 0)
+    (ha1nn : ∀ i d k,
+      0 ≤ (seqOffsetPlans base delta P i).a1 d k) :
+    seqEquilibrium J P z (seqOffsetPlans base delta P) := by
+  obtain ⟨hsector, hhouse, hopt, hclearR, hclearM,
+    hclearL, ha0clear, ha1clear, hc1clear, hbondclear,
+    hq0le, hr1le⟩ := heq
+  have hrootSpend : ∀ i, seqRootSpend P
+        (seqOffsetPlans base delta P i)
+      = seqRootSpend P (base i) := by
+    intro i
+    unfold seqRootSpend
+    congr 1
+    apply Finset.sum_congr rfl
+    intro d _
+    congr 1
+    exact seqOffsetPlans_financing base delta P i d
+  have hmidSpend : ∀ i d, seqMidSpend P
+        (seqOffsetPlans base delta P i) d
+      = seqMidSpend P (base i) d := by
+    intro i d
+    rfl
+  have hmidRes : ∀ i d, seqMidResources J P z i
+        (seqOffsetPlans base delta P i) d
+      = seqMidResources J P z i (base i) d := by
+    intro i d
+    unfold seqMidResources
+    have hfin := seqOffsetPlans_financing base delta P i d
+    linarith
+  refine ⟨hsector, fun i => ?_, fun i plan' hfeas' => ?_,
+    fun g => hclearR g, fun d g => hclearM d g,
+    fun d e g => hclearL d e g, fun k => ha0clear k,
+    fun d k => ?_, fun d k => hc1clear d k,
+    fun d => ?_, hq0le, hr1le⟩
+  · have hb := hhouse i
+    have hfeas : seqFeasible J P z i
+        (seqOffsetPlans base delta P i) := by
+      refine ⟨hb.1.1, hb.1.2.1, hb.1.2.2.1,
+        hb.1.2.2.2.1, ha1nn i, hb.1.2.2.2.2.1, ?_,
+        fun d => ?_⟩
+      · unfold seqRootBudget
+        rw [hrootSpend i]
+        exact le_of_eq hb.2.1
+      · unfold seqMidBudget
+        rw [hmidSpend i d, hmidRes i d]
+        exact le_of_eq (hb.2.2.1 d)
+    have hmidEq : ∀ d, seqMidSpend P
+          (seqOffsetPlans base delta P i) d
+        = seqMidResources J P z i
+            (seqOffsetPlans base delta P i) d := by
+      intro d
+      rw [hmidSpend i d, hmidRes i d]
+      exact hb.2.2.1 d
+    exact ⟨hfeas, by rw [hrootSpend i]; exact hb.2.1,
+      hmidEq,
+      seqFeasible_solvent J P z i
+        (seqOffsetPlans base delta P i) hfeas⟩
+  · have hopt' := hopt i plan' hfeas'
+    rw [seqOffsetPlans_bundle base delta P i]
+    exact hopt'
+  · have hsum : (∑ i,
+          (seqOffsetPlans base delta P i).a1 d k)
+        = (∑ i, (base i).a1 d k)
+          + ∑ i, delta i d k := by
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro i _
+      rfl
+    rw [hsum, ha1clear d k, hclear d k, add_zero]
+  · have hweighted : (∑ i, ∑ k,
+          P.r1 d k * delta i d k) = 0 := by
+      rw [Finset.sum_comm]
+      apply Finset.sum_eq_zero
+      intro k _
+      rw [← Finset.mul_sum, hclear d k, mul_zero]
+    have hsum : (∑ i,
+          (seqOffsetPlans base delta P i).b d)
+        = (∑ i, (base i).b d)
+          - ∑ i, ∑ k, P.r1 d k * delta i d k := by
+      rw [← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro i _
+      rfl
+    rw [hsum, hbondclear d, hweighted, sub_zero]
+
+/-- Exact classification within the offset family,
+PROVED as stated: given a base sequential
+equilibrium, the offset plans form a sequential
+equilibrium exactly when the offsets clear at every
+node and strip and raised contingent purchases stay
+nonnegative. This classifies offsets only, not
+every equilibrium. -/
+theorem seqEquilibrium_offset_iff
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (base : I -> SeqPlan D L G K)
+    (delta : I -> D -> K -> ℝ)
+    (heq : seqEquilibrium J P z base) :
+    seqEquilibrium J P z (seqOffsetPlans base delta P)
+      ↔ (∀ d k, ∑ i, delta i d k = 0)
+        ∧ ∀ i d k, 0 ≤ (base i).a1 d k + delta i d k := by
+  obtain ⟨-, -, -, -, -, -, -, ha1clear, -, -, -, -⟩ := heq
+  constructor
+  · intro hoff
+    obtain ⟨-, hhouse, -, -, -, -, -, ha1clearOff,
+      -, -, -, -⟩ := hoff
+    constructor
+    · intro d k
+      have hsum : (∑ i,
+            (seqOffsetPlans base delta P i).a1 d k)
+          = (∑ i, (base i).a1 d k)
+            + ∑ i, delta i d k := by
+        rw [← Finset.sum_add_distrib]
+        apply Finset.sum_congr rfl
+        intro i _
+        rfl
+      rw [ha1clearOff d k, ha1clear d k] at hsum
+      linarith
+    · intro i d k
+      exact (hhouse i).1.2.2.2.2.1 d k
+  · rintro ⟨hclear, ha1nn⟩
+    exact seqEquilibrium_offset J P z base delta heq
+      hclear ha1nn
+
+/-- The offset parametrisation is injective in the
+offset, PROVED as stated: the offset is recovered
+from the contingent purchase fields. -/
+theorem seqOffsetPlans_injective_delta
+    (base : I -> SeqPlan D L G K)
+    (P : SeqPrices D L G K) :
+    Function.Injective
+      (fun delta : I -> D -> K -> ℝ =>
+        seqOffsetPlans base delta P) := by
+  intro delta delta' h
+  funext i d k
+  have ha := congrArg
+    (fun plans => (plans i).a1 d k) h
+  exact add_left_cancel ha
+
+/-- Pointwise field equality gives plan equality in
+general types, PROVED as stated by cases on both
+plans. -/
+theorem seqPlan_ext_of_fields
+    {p q : SeqPlan D L G K}
+    (hRoot : ∀ g, p.xRoot g = q.xRoot g)
+    (hMid : ∀ d g, p.xMid d g = q.xMid d g)
+    (hLeaf : ∀ d e g, p.xLeaf d e g = q.xLeaf d e g)
+    (hA0 : ∀ k, p.a0 k = q.a0 k)
+    (hA1 : ∀ d k, p.a1 d k = q.a1 d k)
+    (hC1 : ∀ d k, p.c1 d k = q.c1 d k)
+    (hB : ∀ d, p.b d = q.b d) : p = q := by
+  cases p
+  cases q
+  simp only [SeqPlan.mk.injEq]
+  exact ⟨funext hRoot, funext fun d => funext (hMid d),
+    funext fun d => funext fun e => funext (hLeaf d e),
+    funext hA0, funext fun d => funext (hA1 d),
+    funext fun d => funext (hC1 d), funext hB⟩
+
+/-- The zero offset is the identity, PROVED as
+stated by the general field extensionality lemma. -/
+theorem seqOffsetPlans_zero
+    (base : I -> SeqPlan D L G K)
+    (P : SeqPrices D L G K) :
+    seqOffsetPlans base 0 P = base := by
+  funext i
+  refine seqPlan_ext_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
+    intros <;> simp [seqOffsetPlans]
+
+/-- The R43 two parameter offset as a general delta:
+within group offset `s` at the favoured node and
+cross group offset `t` at the false node. -/
+def twoGroupStrictOffsetDelta (s t : ℝ) :
+    Fin 4 -> Bool -> Unit -> ℝ :=
+  fun i d _ =>
+    (if d = twoGroupGroup i then
+        (if i = 0 ∨ i = 2 then s else -s)
+      else 0)
+    + (if d = false then
+        (if twoGroupGroup i = false then t else -t)
+      else 0)
+
+/-- The R43 offset family is exactly the general
+offset of the two group base plans, PROVED as stated
+by field equality, composing `seqPlan_eq_of_fields`
+by name; the bond field uses contingent strip price
+`1` at `twoGroupPrices`. -/
+theorem seqOffsetPlans_twoGroupStrict (s t : ℝ) :
+    seqOffsetPlans twoGroupStrictBasePlans
+        (twoGroupStrictOffsetDelta s t) twoGroupPrices
+      = twoGroupStrictOffsetPlansAt s t := by
+  funext i
+  refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · intro g
+    rfl
+  · intro d g
+    rfl
+  · intro d e g
+    rfl
+  · intro k
+    rfl
+  · intro d k
+    show (twoGroupStrictBasePlans i).a1 d k
+          + twoGroupStrictOffsetDelta s t i d k
+        = (twoGroupStrictOffsetPlansAt s t i).a1 d k
+    simp only [twoGroupStrictOffsetDelta,
+      twoGroupStrictOffsetPlansAt]
+    ring
+  · intro d k
+    rfl
+  · intro d
+    show (twoGroupStrictBasePlans i).b d
+          - ∑ k, twoGroupPrices.r1 d k
+            * twoGroupStrictOffsetDelta s t i d k
+        = (twoGroupStrictOffsetPlansAt s t i).b d
+    simp only [twoGroupStrictOffsetDelta,
+      twoGroupStrictOffsetPlansAt,
+      twoGroupStrictBasePlans, twoGroupBasePlan,
+      twoGroupPrices, Finset.univ_unique]
+    ring
+
+/-- The R43 delta clears at every node, PROVED as
+stated by direct computation. -/
+theorem twoGroupStrictOffsetDelta_sum_zero (s t : ℝ)
+    (d : Bool) (k : Unit) :
+    ∑ i, twoGroupStrictOffsetDelta s t i d k = 0 := by
+  cases d <;> cases k <;>
+    norm_num [twoGroupStrictOffsetDelta, twoGroupGroup,
+      Fin.sum_univ_four] <;> ring
+
+/-- The R43 offset equilibrium recovered through the
+general offset headline, PROVED as stated by
+composing `twoGroupStrictBasePlans_seqEquilibrium`
+and `twoGroupStrictOffsetAdmissible_iff_a1nn` by
+name. -/
+theorem twoGroupStrict_seqEquilibrium_via_offset
+    {s t : ℝ} (h : twoGroupStrictOffsetAdmissible s t) :
+    seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector
+        (twoGroupStrictOffsetPlansAt s t)
+      ∧ seqOffsetPlans twoGroupStrictBasePlans
+          (twoGroupStrictOffsetDelta s t) twoGroupPrices
+        = twoGroupStrictOffsetPlansAt s t := by
+  refine ⟨?_, seqOffsetPlans_twoGroupStrict s t⟩
+  rw [← seqOffsetPlans_twoGroupStrict s t]
+  apply seqEquilibrium_offset
+  · exact twoGroupStrictBasePlans_seqEquilibrium
+  · exact twoGroupStrictOffsetDelta_sum_zero s t
+  · intro i d k
+    rw [seqOffsetPlans_twoGroupStrict s t]
+    exact (twoGroupStrictOffsetAdmissible_iff_a1nn s t).mp
+      h i d k
+
+/-- NEGATIVE dropping exactly offset clearing, PROVED
+as stated: an offset concentrated on household `0`
+at the false node keeps contingent purchases
+nonnegative but contingent purchase clearing fails
+by `1 / 16`, so the offset plans are not a sequential
+equilibrium. Clearing is load bearing. -/
+theorem seqOffsetPlans_clearing_NEGATIVE :
+    (∀ i d k, 0 ≤ (seqOffsetPlans
+        twoGroupStrictBasePlans
+        (fun i d _ => if i = 0 ∧ d = false
+          then 1 / 16 else 0)
+        twoGroupPrices i).a1 d k)
+    ∧ (∑ i, (seqOffsetPlans twoGroupStrictBasePlans
+          (fun i d _ => if i = 0 ∧ d = false
+            then 1 / 16 else 0)
+          twoGroupPrices i).a1 false ()) = 1 + 1 / 16
+    ∧ ¬ seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector
+        (seqOffsetPlans twoGroupStrictBasePlans
+          (fun i d _ => if i = 0 ∧ d = false
+            then 1 / 16 else 0)
+          twoGroupPrices) := by
+  refine ⟨fun i d k => ?_, ?_, fun heq => ?_⟩
+  · fin_cases i <;> cases d <;> cases k <;>
+      norm_num [seqOffsetPlans, twoGroupStrictBasePlans,
+        twoGroupBasePlan, twoGroupGroup]
+  · norm_num [seqOffsetPlans, twoGroupStrictBasePlans,
+      twoGroupBasePlan, twoGroupGroup, Fin.sum_univ_four]
+  · obtain ⟨-, -, -, -, -, -, -, ha1clear, -, -, -, -⟩ := heq
+    have hclear := ha1clear false ()
+    norm_num [seqOffsetPlans, twoGroupStrictBasePlans,
+      twoGroupBasePlan, twoGroupGroup,
+      Fin.sum_univ_four] at hclear
+
+/-- Pair offset delta: household `i` gains `eps` of
+strip `k0` at node `d0`, household `j` loses `eps`,
+every other coordinate zero. -/
+def seqPairOffsetDelta [DecidableEq I] (i j : I)
+    (d0 : D) (k0 : K) (eps : ℝ) : I -> D -> K -> ℝ :=
+  fun m d k =>
+    (if m = i then if d = d0 then if k = k0 then eps
+      else 0 else 0 else 0)
+    + (if m = j then if d = d0 then if k = k0 then -eps
+      else 0 else 0 else 0)
+
+/-- A pair offset delta clears at every node and
+strip, PROVED as stated. -/
+theorem seqPairOffsetDelta_sum_zero [DecidableEq I]
+    (i j : I) (d0 : D) (k0 : K) (eps : ℝ)
+    (d : D) (k : K) :
+    ∑ m, seqPairOffsetDelta i j d0 k0 eps m d k = 0 := by
+  show (∑ m, ((if m = i then if d = d0 then
+        if k = k0 then eps else 0 else 0 else 0)
+      + (if m = j then if d = d0 then
+        if k = k0 then -eps else 0 else 0 else 0))) = 0
+  rw [Finset.sum_add_distrib]
+  have h1 : (∑ m, if m = i then if d = d0 then
+        if k = k0 then eps else 0 else 0 else 0)
+      = if d = d0 then if k = k0 then eps else 0
+        else 0 := by
+    simp [Finset.sum_ite_eq', Finset.mem_univ]
+  have h2 : (∑ m, if m = j then if d = d0 then
+        if k = k0 then -eps else 0 else 0 else 0)
+      = if d = d0 then if k = k0 then -eps else 0
+        else 0 := by
+    simp [Finset.sum_ite_eq', Finset.mem_univ]
+  rw [h1, h2]
+  split_ifs <;> simp
+
+/-- Strip value of a pair offset at one household and
+node, PROVED as stated: exactly the strip price
+times `eps` for the gaining household at `d0`,
+exactly its negative for the donor, zero elsewhere. -/
+theorem seqPairOffsetDelta_weighted [DecidableEq I]
+    (P : SeqPrices D L G K) (i j : I) (d0 : D) (k0 : K)
+    (eps : ℝ) (m : I) (d : D) :
+    (∑ k, P.r1 d k
+        * seqPairOffsetDelta i j d0 k0 eps m d k)
+      = (if m = i then if d = d0
+          then P.r1 d0 k0 * eps else 0 else 0)
+        + (if m = j then if d = d0
+          then -(P.r1 d0 k0 * eps) else 0 else 0) := by
+  have hterm : ∀ k, P.r1 d k
+        * seqPairOffsetDelta i j d0 k0 eps m d k
+      = (if m = i then if d = d0 then if k = k0
+          then P.r1 d0 k0 * eps else 0 else 0 else 0)
+        + (if m = j then if d = d0 then if k = k0
+          then -(P.r1 d0 k0 * eps) else 0 else 0
+          else 0) := by
+    intro k
+    by_cases hm : m = i <;> by_cases hj : m = j <;>
+      by_cases hd : d = d0 <;> by_cases hk : k = k0 <;>
+      simp [seqPairOffsetDelta, hm, hj, hd, hk] <;> ring
+  rw [Finset.sum_congr rfl (fun k _ => hterm k),
+    Finset.sum_add_distrib]
+  have hsum : ∀ (c : ℝ) (m' : I),
+      (∑ k, if m = m' then if d = d0 then
+          if k = k0 then c else 0 else 0 else 0)
+        = if m = m' then if d = d0 then c else 0
+          else 0 := by
+    intro c m'
+    by_cases hm : m = m' <;> by_cases hd : d = d0 <;>
+      simp [hm, hd, Finset.sum_ite_eq', Finset.mem_univ]
+  rw [hsum, hsum]
+
+/-- Pair offset equilibrium, PROVED as stated by
+composing the general offset invariance by name:
+any offset size between zero and the donor contingent
+purchase gives a sequential equilibrium at the same
+prices and sector tuples. Donor interiority is a
+hypothesis, not derived. -/
+theorem seqEquilibrium_pairOffset [DecidableEq I]
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (base : I -> SeqPlan D L G K)
+    (i j : I) (d0 : D) (k0 : K) (eps : ℝ)
+    (heq : seqEquilibrium J P z base)
+    (hij : i ≠ j) (heps0 : 0 ≤ eps)
+    (hepsle : eps ≤ (base j).a1 d0 k0) :
+    seqEquilibrium J P z
+      (seqOffsetPlans base
+        (seqPairOffsetDelta i j d0 k0 eps) P) := by
+  apply seqEquilibrium_offset J P z base _ heq
+  · exact seqPairOffsetDelta_sum_zero i j d0 k0 eps
+  · intro m d k
+    have hbase_nn := (heq.2.1 m).1.2.2.2.2.1 d k
+    show 0 ≤ (base m).a1 d k
+      + seqPairOffsetDelta i j d0 k0 eps m d k
+    unfold seqPairOffsetDelta
+    split_ifs <;> subst_vars <;>
+      linarith [hbase_nn, heps0, hepsle]
+
+/-- Bond holdings move by exactly the strip price
+times the pair offset, PROVED as stated from the
+strip value formula by name. At strip price zero the
+movement is exactly zero. -/
+theorem seqPairOffset_bond_eq [DecidableEq I]
+    (base : I -> SeqPlan D L G K)
+    (P : SeqPrices D L G K)
+    (i j : I) (d0 : D) (k0 : K) (eps : ℝ)
+    (hij : i ≠ j) :
+    (seqOffsetPlans base
+        (seqPairOffsetDelta i j d0 k0 eps) P i).b d0
+      = (base i).b d0 - P.r1 d0 k0 * eps
+    ∧ (seqOffsetPlans base
+        (seqPairOffsetDelta i j d0 k0 eps) P j).b d0
+      = (base j).b d0 + P.r1 d0 k0 * eps := by
+  constructor
+  · show (base i).b d0
+        - ∑ k, P.r1 d0 k
+          * seqPairOffsetDelta i j d0 k0 eps i d0 k
+      = (base i).b d0 - P.r1 d0 k0 * eps
+    rw [seqPairOffsetDelta_weighted]
+    simp [hij]
+  · show (base j).b d0
+        - ∑ k, P.r1 d0 k
+          * seqPairOffsetDelta i j d0 k0 eps j d0 k
+      = (base j).b d0 + P.r1 d0 k0 * eps
+    rw [seqPairOffsetDelta_weighted]
+    simp [Ne.symm hij]
+
+/-- The pair offset parametrisation is injective in
+the offset size, PROVED as stated from the gaining
+household contingent purchase. -/
+theorem seqPairOffset_injective_eps [DecidableEq I]
+    (base : I -> SeqPlan D L G K)
+    (P : SeqPrices D L G K)
+    (i j : I) (d0 : D) (k0 : K) (hij : i ≠ j) :
+    Function.Injective (fun eps : ℝ =>
+      seqOffsetPlans base
+        (seqPairOffsetDelta i j d0 k0 eps) P) := by
+  intro eps eps' h
+  have ha := congrArg (fun plans => (plans i).a1 d0 k0) h
+  simp only [seqOffsetPlans, seqPairOffsetDelta] at ha
+  simp [hij] at ha
+  linarith
+
+/-- Pair offsets give an infinite continuum of
+distinct sequential equilibria at the same prices
+whenever the donor contingent purchase is positive,
+PROVED as stated from injectivity on the sequence of
+offset sizes donor divided by `n + 2`. This is
+holdings indeterminacy, not price or consumption
+multiplicity. -/
+theorem seqPairOffset_infinite [DecidableEq I]
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (base : I -> SeqPlan D L G K)
+    (i j : I) (d0 : D) (k0 : K)
+    (heq : seqEquilibrium J P z base)
+    (hij : i ≠ j)
+    (hdonor : 0 < (base j).a1 d0 k0) :
+    Set.Infinite {plans : I -> SeqPlan D L G K |
+      ∃ eps : ℝ, 0 ≤ eps ∧ eps ≤ (base j).a1 d0 k0
+        ∧ plans = seqOffsetPlans base
+            (seqPairOffsetDelta i j d0 k0 eps) P
+        ∧ seqEquilibrium J P z plans} := by
+  have hinj : Set.InjOn (fun n : ℕ =>
+        seqOffsetPlans base (seqPairOffsetDelta i j d0 k0
+          ((base j).a1 d0 k0 / (n + 2))) P) Set.univ := by
+    intro m _ n _ h
+    have heps := seqPairOffset_injective_eps base P
+      i j d0 k0 hij h
+    have hm : (0 : ℝ) < m + 2 := by positivity
+    have hn : (0 : ℝ) < n + 2 := by positivity
+    rw [div_eq_div_iff hm.ne' hn.ne'] at heps
+    have hmn := mul_left_cancel₀ (ne_of_gt hdonor) heps
+    have hcast : (m : ℝ) = n := by linarith
+    exact_mod_cast hcast
+  apply (Set.infinite_univ.image hinj).mono
+  rintro plans ⟨n, -, rfl⟩
+  have hle : (base j).a1 d0 k0 / (n + 2)
+      ≤ (base j).a1 d0 k0 := by
+    apply div_le_self hdonor.le
+    have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+    linarith
+  refine ⟨(base j).a1 d0 k0 / (n + 2),
+    div_nonneg hdonor.le (by positivity), hle, rfl,
+    seqEquilibrium_pairOffset J P z base i j d0 k0 _
+      heq hij (div_nonneg hdonor.le (by positivity))
+      hle⟩
+
+/-- A positive pair offset at a positive strip price
+from zero base bonds is a sequential equilibrium
+that is not an incomplete span equilibrium, PROVED
+as stated by composing
+`incEquilibrium_iff_bond_zero_of_seqEquilibrium` by
+name. -/
+theorem seqPairOffset_not_incEquilibrium
+    [DecidableEq I]
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (base : I -> SeqPlan D L G K)
+    (i j : I) (d0 : D) (k0 : K) (eps : ℝ)
+    (heq : seqEquilibrium J P z base)
+    (hij : i ≠ j) (hr1 : 0 < P.r1 d0 k0)
+    (heps0 : 0 < eps)
+    (hepsle : eps ≤ (base j).a1 d0 k0)
+    (hb0 : ∀ m d, (base m).b d = 0) :
+    seqEquilibrium J P z
+        (seqOffsetPlans base
+          (seqPairOffsetDelta i j d0 k0 eps) P)
+      ∧ ¬ incEquilibrium J P z (fun m => incPlanOfSeq
+          (seqOffsetPlans base
+            (seqPairOffsetDelta i j d0 k0 eps) P m)) := by
+  have heqoff := seqEquilibrium_pairOffset J P z base
+    i j d0 k0 eps heq hij heps0.le hepsle
+  refine ⟨heqoff, fun hinc => ?_⟩
+  have hiff := incEquilibrium_iff_bond_zero_of_seqEquilibrium
+    J P z _ heqoff
+  have hb := hiff.mpr hinc i d0
+  rw [(seqPairOffset_bond_eq base P i j d0 k0 eps
+    hij).1, hb0 i d0] at hb
+  have hpos : 0 < P.r1 d0 k0 * eps := mul_pos hr1 heps0
+  linarith
+
+/-- Subtype indicator sum, PROVED as stated: summing
+a coordinate indicator over a group fibre gives the
+indicator of the household lying in that fibre. -/
+theorem subtype_indicator_sum (group : I -> Bool)
+    (b : Bool) (i : I) (d d0 : D) (c : ℝ) :
+    (∑ m : {m // group m = b},
+        if m.1 = i then if d = d0 then c else 0 else 0)
+      = if group i = b then if d = d0 then c else 0
+        else 0 := by
+  by_cases hgroup : group i = b
+  · by_cases hd : d = d0
+    · rw [if_pos hgroup, if_pos hd]
+      refine Finset.sum_eq_single ⟨i, hgroup⟩ ?_ ?_
+      · intro m _ hm
+        have hmi : m.1 ≠ i := by
+          intro hc
+          exact hm (Subtype.ext hc)
+        simp [hmi]
+      · intro hmem
+        exact absurd (Finset.mem_univ _) hmem
+    · rw [if_pos hgroup, if_neg hd]
+      apply Finset.sum_eq_zero
+      intro m _
+      simp [hd]
+  · rw [if_neg hgroup]
+    apply Finset.sum_eq_zero
+    intro m _
+    have hmi : m.1 ≠ i := by
+      intro hc
+      apply hgroup
+      rw [← hc]
+      exact m.2
+    simp [hmi]
+
+/-- Group aggregate bond holding of a pair offset,
+PROVED as stated: the base aggregate shifted by
+exactly the strip price times the offset, with sign
+according to which side of the pair lies in the
+group, at node `d0` only. -/
+theorem seqPairOffset_aggregate [DecidableEq I]
+    (group : I -> Bool) (b : Bool) (d : D)
+    (base : I -> SeqPlan D L G K)
+    (P : SeqPrices D L G K)
+    (i j : I) (d0 : D) (k0 : K) (eps : ℝ) :
+    (∑ m : {m // group m = b},
+        (seqOffsetPlans base
+          (seqPairOffsetDelta i j d0 k0 eps) P m.1).b d)
+      = (∑ m : {m // group m = b}, (base m.1).b d)
+        - ((if group i = b then if d = d0
+              then P.r1 d0 k0 * eps else 0 else 0)
+            - (if group j = b then if d = d0
+              then P.r1 d0 k0 * eps else 0 else 0)) := by
+  have hpoint : ∀ m : {m // group m = b},
+      (seqOffsetPlans base
+          (seqPairOffsetDelta i j d0 k0 eps) P m.1).b d
+        = (base m.1).b d
+          - ((if m.1 = i then if d = d0
+                then P.r1 d0 k0 * eps else 0 else 0)
+              + (if m.1 = j then if d = d0
+                then -(P.r1 d0 k0 * eps) else 0
+                else 0)) := by
+    intro m
+    show (base m.1).b d
+        - ∑ k, P.r1 d k
+          * seqPairOffsetDelta i j d0 k0 eps m.1 d k = _
+    rw [seqPairOffsetDelta_weighted]
+  rw [Finset.sum_congr rfl (fun m _ => hpoint m),
+    Finset.sum_sub_distrib, Finset.sum_add_distrib,
+    subtype_indicator_sum, subtype_indicator_sum]
+  congr 1
+  split_ifs <;> simp <;> ring
+
+/-- Averaging dichotomy for pair offsets, PROVED as
+stated under the R39 group hypotheses by composing
+`seqEquilibrium_groupAvg_bond_condition` by name.
+The averaged plans of the offset equilibrium exist
+with every R39 property retained. The false group
+aggregate shifts by exactly the strip price times
+the offset across groups and is invariant within a
+group. The bond condition for the offset holds
+exactly when the base aggregate vanishes away from
+`d0` and equals the stated signed slack at `d0`, so
+a cross group offset destroys or exactly repairs it
+according to that equation. -/
+theorem seqPairOffset_groupAvg_dichotomy
+    [DecidableEq I]
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (hfalse : ∃ i, group i = false)
+    (htrue : ∃ i, group i = true)
+    (hRank : ∀ i j, group i = group j ->
+      ∀ c c' : Node D L -> G -> ℝ,
+        J.E.U i c ≤ J.E.U i c'
+          ↔ J.E.U j c ≤ J.E.U j c')
+    (hTheta : ∀ i j, group i = group j ->
+      ∀ k, J.E.theta i k = J.E.theta j k)
+    (hOmegaRoot : ∀ i j, group i = group j ->
+      ∀ g, J.E.omegaRoot i g = J.E.omegaRoot j g)
+    (hOmegaMid : ∀ i j, group i = group j ->
+      ∀ d g, J.E.omegaMid i d g = J.E.omegaMid j d g)
+    (hOmegaLeaf : ∀ i j, group i = group j ->
+      ∀ d e g, J.E.endowLeaf i d e g
+        = J.E.endowLeaf j d e g)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (base : I -> SeqPlan D L G K)
+    (i j : I) (d0 : D) (k0 : K) (eps : ℝ)
+    (heq : seqEquilibrium J P z base)
+    (hij : i ≠ j) (heps0 : 0 ≤ eps)
+    (hepsle : eps ≤ (base j).a1 d0 k0) :
+    ∃ plans' : I -> SeqPlan D L G K,
+      seqEquilibrium J P z
+          (seqOffsetPlans base
+            (seqPairOffsetDelta i j d0 k0 eps) P)
+      ∧ seqEquilibrium J P z plans'
+      ∧ (∀ i j, group i = group j -> plans' i = plans' j)
+      ∧ (∀ i j d, group i = group j ->
+          (plans' i).b d = (plans' j).b d)
+      ∧ (∀ (b : Bool) (d : D) (i0 : I), group i0 = b ->
+          (Fintype.card {i // group i = b} : ℝ)
+              * (plans' i0).b d
+            = ∑ m : {m // group m = b},
+              (seqOffsetPlans base
+                (seqPairOffsetDelta i j d0 k0 eps)
+                P m.1).b d)
+      ∧ (∀ (d : D) (i0 i1 : I), group i0 = false ->
+          group i1 = true ->
+          (Fintype.card {i // group i = false} : ℝ)
+              * (plans' i0).b d
+            + (Fintype.card {i // group i = true} : ℝ)
+              * (plans' i1).b d = 0)
+      ∧ ((∀ d, ∑ m : {m // group m = false},
+            (seqOffsetPlans base
+              (seqPairOffsetDelta i j d0 k0 eps)
+              P m.1).b d = 0)
+          ↔ ∀ m d, (plans' m).b d = 0)
+      ∧ ((∀ m d, (plans' m).b d = 0)
+          ↔ incEquilibrium J P z
+              (fun m => incPlanOfSeq (plans' m)))
+      ∧ (∀ (b : Bool) (d : D),
+          (∑ m : {m // group m = b},
+              (seqOffsetPlans base
+                (seqPairOffsetDelta i j d0 k0 eps)
+                P m.1).b d)
+            = (∑ m : {m // group m = b}, (base m.1).b d)
+              - ((if group i = b then if d = d0
+                    then P.r1 d0 k0 * eps else 0 else 0)
+                  - (if group j = b then if d = d0
+                    then P.r1 d0 k0 * eps else 0
+                    else 0)))
+      ∧ ((∀ d, ∑ m : {m // group m = false},
+            (seqOffsetPlans base
+              (seqPairOffsetDelta i j d0 k0 eps)
+              P m.1).b d = 0)
+          ↔ (∀ d, d ≠ d0 ->
+              ∑ m : {m // group m = false},
+                (base m.1).b d = 0)
+            ∧ (∑ m : {m // group m = false},
+                (base m.1).b d0)
+              = (if group i = false
+                  then P.r1 d0 k0 * eps else 0)
+                - (if group j = false
+                  then P.r1 d0 k0 * eps else 0))
+      ∧ (group i = group j -> ∀ (b : Bool) (d : D),
+          (∑ m : {m // group m = b},
+              (seqOffsetPlans base
+                (seqPairOffsetDelta i j d0 k0 eps)
+                P m.1).b d)
+            = ∑ m : {m // group m = b}, (base m.1).b d)
+      ∧ (group i = false -> group j = true ->
+          ∀ d, (∑ m : {m // group m = false},
+              (seqOffsetPlans base
+                (seqPairOffsetDelta i j d0 k0 eps)
+                P m.1).b d)
+            = (∑ m : {m // group m = false},
+                (base m.1).b d)
+              - (if d = d0 then P.r1 d0 k0 * eps
+                else 0))
+      ∧ (group i = true -> group j = false ->
+          ∀ d, (∑ m : {m // group m = false},
+              (seqOffsetPlans base
+                (seqPairOffsetDelta i j d0 k0 eps)
+                P m.1).b d)
+            = (∑ m : {m // group m = false},
+                (base m.1).b d)
+              + (if d = d0 then P.r1 d0 k0 * eps
+                else 0)) := by
+  have heqoff := seqEquilibrium_pairOffset J P z base
+    i j d0 k0 eps heq hij heps0 hepsle
+  obtain ⟨plans', hplans'eq, hcommon, hbondconst,
+    haggpres, hclearform, hbcond, hinc⟩ :=
+    seqEquilibrium_groupAvg_bond_condition J group
+      hfalse htrue hRank hTheta hOmegaRoot hOmegaMid
+      hOmegaLeaf P z _ heqoff
+  have hagg : ∀ (b : Bool) (d : D),
+      (∑ m : {m // group m = b},
+          (seqOffsetPlans base
+            (seqPairOffsetDelta i j d0 k0 eps) P m.1).b d)
+        = (∑ m : {m // group m = b}, (base m.1).b d)
+          - ((if group i = b then if d = d0
+                then P.r1 d0 k0 * eps else 0 else 0)
+              - (if group j = b then if d = d0
+                then P.r1 d0 k0 * eps else 0 else 0)) :=
+    fun b d => seqPairOffset_aggregate group b d base
+      P i j d0 k0 eps
+  refine ⟨plans', heqoff, hplans'eq, hcommon,
+    hbondconst, haggpres, hclearform, hbcond, hinc,
+    hagg, ?_, ?_, ?_, ?_⟩
+  · constructor
+    · intro hcond
+      constructor
+      · intro d hd
+        have h := hagg false d
+        rw [hcond d] at h
+        simp [hd] at h
+        linarith
+      · have h := hagg false d0
+        rw [hcond d0] at h
+        simp only [if_true] at h
+        linarith
+    · rintro ⟨hoff, hd0⟩ d
+      rw [hagg false d]
+      by_cases hd : d = d0
+      · subst hd
+        simp only [if_true]
+        linarith
+      · have hbase0 := hoff d hd
+        simp [hd, hbase0]
+  · intro hgroup b d
+    rw [hagg b d]
+    have hind : (if group i = b then if d = d0
+          then P.r1 d0 k0 * eps else 0 else 0)
+        = (if group j = b then if d = d0
+          then P.r1 d0 k0 * eps else 0 else 0) := by
+      rw [hgroup]
+    rw [hind]
+    simp
+  · intro hi hj d
+    rw [hagg false d]
+    simp [hi, hj]
+  · intro hi hj d
+    rw [hagg false d]
+    simp only [hi, hj, Bool.true_eq_false,
+      Bool.false_eq_true, if_false, if_true]
+    split_ifs <;> simp <;> ring
+
+/-- Pair offset witnesses in the two group economy,
+PROVED as stated composing the averaging dichotomy
+and `twoGroupStrict_group_hypotheses` by name. The
+cross group pair `0` and `2` at offset `1 / 16`
+shifts the false group aggregate bond holding at the
+false node to `-1 / 16` and its averaged plans are
+not an incomplete span equilibrium. The within group
+pair `0` and `1` leaves every group aggregate
+invariant and its averaged plans form an incomplete
+span equilibrium. -/
+theorem twoGroupStrict_pairOffset_witnesses :
+    seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector
+        (seqOffsetPlans twoGroupStrictBasePlans
+          (seqPairOffsetDelta 0 2 false () (1 / 16))
+          twoGroupPrices)
+    ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (seqOffsetPlans twoGroupStrictBasePlans
+          (seqPairOffsetDelta 0 2 false () (1 / 16))
+          twoGroupPrices m.1).b false) = -1 / 16
+    ∧ (∃ plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
+        seqEquilibrium twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector plans'
+        ∧ (∀ i j : Fin 4, twoGroupGroup i
+              = twoGroupGroup j -> plans' i = plans' j)
+        ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector
+            (fun m => incPlanOfSeq (plans' m)))
+    ∧ seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector
+        (seqOffsetPlans twoGroupStrictBasePlans
+          (seqPairOffsetDelta 0 1 false () (1 / 16))
+          twoGroupPrices)
+    ∧ (∀ (b : Bool) (d : Bool),
+        (∑ m : {m : Fin 4 // twoGroupGroup m = b},
+            (seqOffsetPlans twoGroupStrictBasePlans
+              (seqPairOffsetDelta 0 1 false () (1 / 16))
+              twoGroupPrices m.1).b d)
+          = ∑ m : {m : Fin 4 // twoGroupGroup m = b},
+            (twoGroupStrictBasePlans m.1).b d)
+    ∧ (∃ plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
+        seqEquilibrium twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector plans'
+        ∧ (∀ i j : Fin 4, twoGroupGroup i
+              = twoGroupGroup j -> plans' i = plans' j)
+        ∧ incEquilibrium twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector
+            (fun m => incPlanOfSeq (plans' m))) := by
+  have hhyp := twoGroupStrict_group_hypotheses
+  have hbaseAgg : ∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0 := by
+    intro d
+    apply Finset.sum_eq_zero
+    intro m _
+    rfl
+  obtain ⟨plansC, heqC, hplansC, hcommonC, -, -, -,
+    hbcondC, hincC, haggC, -, -, hcrossC, -⟩ :=
+    seqPairOffset_groupAvg_dichotomy
+      twoGroupStrictJointEconomy twoGroupGroup
+      hhyp.1 hhyp.2.1 hhyp.2.2.2.2.1 hhyp.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.1 hhyp.2.2.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.2.2.1
+      twoGroupPrices cornerSector twoGroupStrictBasePlans
+      0 2 false () (1 / 16)
+      twoGroupStrictBasePlans_seqEquilibrium
+      (by decide) (by norm_num) (by
+        norm_num [twoGroupStrictBasePlans, twoGroupBasePlan,
+          twoGroupGroup])
+  obtain ⟨plansW, heqW, hplansW, hcommonW, -, -, -,
+    hbcondW, hincW, -, -, hwithinW, -, -⟩ :=
+    seqPairOffset_groupAvg_dichotomy
+      twoGroupStrictJointEconomy twoGroupGroup
+      hhyp.1 hhyp.2.1 hhyp.2.2.2.2.1 hhyp.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.1 hhyp.2.2.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.2.2.1
+      twoGroupPrices cornerSector twoGroupStrictBasePlans
+      0 1 false () (1 / 16)
+      twoGroupStrictBasePlans_seqEquilibrium
+      (by decide) (by norm_num) (by
+        norm_num [twoGroupStrictBasePlans, twoGroupBasePlan,
+          twoGroupGroup])
+  have haggCross : (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false},
+        (seqOffsetPlans twoGroupStrictBasePlans
+          (seqPairOffsetDelta 0 2 false () (1 / 16))
+          twoGroupPrices m.1).b false) = -1 / 16 := by
+    rw [hcrossC rfl rfl false, hbaseAgg false]
+    norm_num [twoGroupPrices]
+  refine ⟨heqC, haggCross, ⟨plansC, hplansC, hcommonC,
+    fun hinc => ?_⟩, heqW, hwithinW rfl, ⟨plansW,
+    hplansW, hcommonW, ?_⟩⟩
+  · have hb0 := hincC.mpr hinc
+    have hcond := hbcondC.mpr hb0 false
+    rw [haggCross] at hcond
+    norm_num at hcond
+  · apply hincW.mp
+    apply hbcondW.mp
+    intro d
+    rw [hwithinW rfl false d]
+    exact hbaseAgg d
+
+/-- NEGATIVE dropping exactly donor slack in a pair
+offset, PROVED as stated: offset `1 / 4` from donor
+household `1` holding `1 / 8` at the false node gives
+contingent purchase `-1 / 8` and the plans are not a
+sequential equilibrium, while contingent purchase
+clearing, bond clearing and every consumption bundle
+are retained. Donor slack is load bearing. -/
+theorem seqPairOffset_donor_NEGATIVE :
+    (seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 1 false () (1 / 4))
+        twoGroupPrices 1).a1 false () = -1 / 8
+    ∧ (∀ d k, (∑ i, (seqOffsetPlans
+          twoGroupStrictBasePlans
+          (seqPairOffsetDelta 0 1 false () (1 / 4))
+          twoGroupPrices i).a1 d k) = 1)
+    ∧ (∀ d, (∑ i, (seqOffsetPlans
+          twoGroupStrictBasePlans
+          (seqPairOffsetDelta 0 1 false () (1 / 4))
+          twoGroupPrices i).b d) = 0)
+    ∧ (∀ i, seqBundle (seqOffsetPlans
+          twoGroupStrictBasePlans
+          (seqPairOffsetDelta 0 1 false () (1 / 4))
+          twoGroupPrices i)
+        = seqBundle (twoGroupStrictBasePlans i))
+    ∧ ¬ seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector
+        (seqOffsetPlans twoGroupStrictBasePlans
+          (seqPairOffsetDelta 0 1 false () (1 / 4))
+          twoGroupPrices) := by
+  refine ⟨?_, fun d k => ?_, fun d => ?_,
+    fun i => seqOffsetPlans_bundle _ _ _ i,
+    fun heq => ?_⟩
+  · norm_num [seqOffsetPlans, seqPairOffsetDelta,
+      twoGroupStrictBasePlans, twoGroupBasePlan,
+      twoGroupGroup]
+  · cases d <;> cases k <;>
+      norm_num [seqOffsetPlans, seqPairOffsetDelta,
+        twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup, Fin.sum_univ_four]
+  · cases d <;>
+      norm_num [seqOffsetPlans, seqPairOffsetDelta,
+        twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup, twoGroupPrices, Fin.sum_univ_four,
+        Finset.univ_unique]
+  · have hnn := (heq.2.1 1).1.2.2.2.2.1 false ()
+    norm_num [seqOffsetPlans, seqPairOffsetDelta,
+      twoGroupStrictBasePlans, twoGroupBasePlan,
+      twoGroupGroup] at hnn
+
+/-- R44 headline, PROVED as stated as a conditional
+general theorem and PARTIAL as equilibrium selection
+and as an incomplete asset span sequential market.
+General offset invariance with exact classification
+within the offset family, bundle and utility
+invariance, injectivity in the offset, zero offset
+identity, the R43 family realised as general offsets
+with equilibrium through the general headline, the
+clearing NEGATIVE, the pair offset continuum with
+exact bond movement and incomplete span failure at
+positive strip price from zero base bonds, the
+averaging dichotomy with exact aggregate shift and
+bond condition slack equation, the two group pair
+witnesses and the donor slack NEGATIVE, every
+conjunct retained. Prices are given, not formed;
+donor interiority and positive strip price are
+hypotheses, not derived; no claim that every
+equilibrium is an offset of the base. -/
+theorem seqOffset_invariance_headline :
+    (∀ (J : JointLeafEconomy I K D L G)
+        (P : SeqPrices D L G K)
+        (z : K -> TreeTuple D L G)
+        (base : I -> SeqPlan D L G K)
+        (delta : I -> D -> K -> ℝ),
+      seqEquilibrium J P z base ->
+      (∀ d k, ∑ i, delta i d k = 0) ->
+      (∀ i d k,
+        0 ≤ (seqOffsetPlans base delta P i).a1 d k) ->
+      seqEquilibrium J P z (seqOffsetPlans base delta P))
+    ∧ (∀ (J : JointLeafEconomy I K D L G)
+        (P : SeqPrices D L G K)
+        (z : K -> TreeTuple D L G)
+        (base : I -> SeqPlan D L G K)
+        (delta : I -> D -> K -> ℝ),
+      seqEquilibrium J P z base ->
+      (seqEquilibrium J P z (seqOffsetPlans base delta P)
+        ↔ (∀ d k, ∑ i, delta i d k = 0)
+          ∧ ∀ i d k,
+            0 ≤ (base i).a1 d k + delta i d k))
+    ∧ (∀ (J : JointLeafEconomy I K D L G)
+        (z : K -> TreeTuple D L G)
+        (base : I -> SeqPlan D L G K)
+        (delta : I -> D -> K -> ℝ)
+        (P : SeqPrices D L G K) (i : I),
+      seqBundle (seqOffsetPlans base delta P i)
+          = seqBundle (base i)
+        ∧ J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z)
+              (seqBundle (seqOffsetPlans base delta P i)))
+          = J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z)
+              (seqBundle (base i))))
+    ∧ (∀ (base : I -> SeqPlan D L G K)
+        (P : SeqPrices D L G K),
+      Function.Injective
+        (fun delta : I -> D -> K -> ℝ =>
+          seqOffsetPlans base delta P))
+    ∧ (∀ (base : I -> SeqPlan D L G K)
+        (P : SeqPrices D L G K),
+      seqOffsetPlans base 0 P = base)
+    ∧ (∀ s t : ℝ, twoGroupStrictOffsetAdmissible s t ->
+        seqEquilibrium twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector
+            (twoGroupStrictOffsetPlansAt s t)
+          ∧ seqOffsetPlans twoGroupStrictBasePlans
+              (twoGroupStrictOffsetDelta s t) twoGroupPrices
+            = twoGroupStrictOffsetPlansAt s t)
+    ∧ ((∀ i d k, 0 ≤ (seqOffsetPlans
+          twoGroupStrictBasePlans
+          (fun i d _ => if i = 0 ∧ d = false
+            then 1 / 16 else 0)
+          twoGroupPrices i).a1 d k)
+      ∧ (∑ i, (seqOffsetPlans twoGroupStrictBasePlans
+            (fun i d _ => if i = 0 ∧ d = false
+              then 1 / 16 else 0)
+            twoGroupPrices i).a1 false ()) = 1 + 1 / 16
+      ∧ ¬ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (seqOffsetPlans twoGroupStrictBasePlans
+            (fun i d _ => if i = 0 ∧ d = false
+              then 1 / 16 else 0)
+            twoGroupPrices))
+    ∧ (∀ [DecidableEq I]
+        (J : JointLeafEconomy I K D L G)
+        (P : SeqPrices D L G K)
+        (z : K -> TreeTuple D L G)
+        (base : I -> SeqPlan D L G K)
+        (i j : I) (d0 : D) (k0 : K),
+      seqEquilibrium J P z base -> i ≠ j ->
+      0 < (base j).a1 d0 k0 -> 0 < P.r1 d0 k0 ->
+      (∀ m d, (base m).b d = 0) ->
+      (∀ eps : ℝ, 0 ≤ eps -> eps ≤ (base j).a1 d0 k0 ->
+        seqEquilibrium J P z
+          (seqOffsetPlans base
+            (seqPairOffsetDelta i j d0 k0 eps) P)
+        ∧ (seqOffsetPlans base
+              (seqPairOffsetDelta i j d0 k0 eps) P i).b d0
+            = (base i).b d0 - P.r1 d0 k0 * eps
+        ∧ (seqOffsetPlans base
+              (seqPairOffsetDelta i j d0 k0 eps) P j).b d0
+            = (base j).b d0 + P.r1 d0 k0 * eps)
+      ∧ Function.Injective (fun eps : ℝ =>
+          seqOffsetPlans base
+            (seqPairOffsetDelta i j d0 k0 eps) P)
+      ∧ Set.Infinite {plans : I -> SeqPlan D L G K |
+          ∃ eps : ℝ, 0 ≤ eps
+            ∧ eps ≤ (base j).a1 d0 k0
+            ∧ plans = seqOffsetPlans base
+                (seqPairOffsetDelta i j d0 k0 eps) P
+            ∧ seqEquilibrium J P z plans}
+      ∧ (∀ eps : ℝ, 0 < eps ->
+          eps ≤ (base j).a1 d0 k0 ->
+          ¬ incEquilibrium J P z (fun m =>
+            incPlanOfSeq (seqOffsetPlans base
+              (seqPairOffsetDelta i j d0 k0 eps) P m))))
+    ∧ (∀ [DecidableEq I]
+        (J : JointLeafEconomy I K D L G)
+        (group : I -> Bool),
+      (∃ i, group i = false) -> (∃ i, group i = true) ->
+      (∀ i j, group i = group j ->
+        ∀ c c' : Node D L -> G -> ℝ,
+          J.E.U i c ≤ J.E.U i c'
+            ↔ J.E.U j c ≤ J.E.U j c') ->
+      (∀ i j, group i = group j ->
+        ∀ k, J.E.theta i k = J.E.theta j k) ->
+      (∀ i j, group i = group j ->
+        ∀ g, J.E.omegaRoot i g = J.E.omegaRoot j g) ->
+      (∀ i j, group i = group j ->
+        ∀ d g, J.E.omegaMid i d g
+          = J.E.omegaMid j d g) ->
+      (∀ i j, group i = group j ->
+        ∀ d e g, J.E.endowLeaf i d e g
+          = J.E.endowLeaf j d e g) ->
+      ∀ (P : SeqPrices D L G K)
+        (z : K -> TreeTuple D L G)
+        (base : I -> SeqPlan D L G K)
+        (i j : I) (d0 : D) (k0 : K) (eps : ℝ),
+      seqEquilibrium J P z base -> i ≠ j ->
+      0 ≤ eps -> eps ≤ (base j).a1 d0 k0 ->
+      ∃ plans' : I -> SeqPlan D L G K,
+        seqEquilibrium J P z plans'
+        ∧ (∀ i j, group i = group j ->
+            plans' i = plans' j)
+        ∧ ((∀ d, ∑ m : {m // group m = false},
+              (seqOffsetPlans base
+                (seqPairOffsetDelta i j d0 k0 eps)
+                P m.1).b d = 0)
+            ↔ incEquilibrium J P z
+                (fun m => incPlanOfSeq (plans' m)))
+        ∧ (∀ (b : Bool) (d : D),
+            (∑ m : {m // group m = b},
+                (seqOffsetPlans base
+                  (seqPairOffsetDelta i j d0 k0 eps)
+                  P m.1).b d)
+              = (∑ m : {m // group m = b},
+                  (base m.1).b d)
+                - ((if group i = b then if d = d0
+                      then P.r1 d0 k0 * eps else 0
+                      else 0)
+                    - (if group j = b then if d = d0
+                      then P.r1 d0 k0 * eps else 0
+                      else 0)))
+        ∧ (group i = group j -> ∀ (b : Bool) (d : D),
+            (∑ m : {m // group m = b},
+                (seqOffsetPlans base
+                  (seqPairOffsetDelta i j d0 k0 eps)
+                  P m.1).b d)
+              = ∑ m : {m // group m = b},
+                (base m.1).b d)
+        ∧ (group i = false -> group j = true ->
+            ∀ d, (∑ m : {m // group m = false},
+                (seqOffsetPlans base
+                  (seqPairOffsetDelta i j d0 k0 eps)
+                  P m.1).b d)
+              = (∑ m : {m // group m = false},
+                  (base m.1).b d)
+                - (if d = d0 then P.r1 d0 k0 * eps
+                  else 0)))
+    ∧ (seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices m.1).b false) = -1 / 16
+      ∧ (∃ plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
+          seqEquilibrium twoGroupStrictJointEconomy
+              twoGroupPrices cornerSector plans'
+          ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+              twoGroupPrices cornerSector
+              (fun m => incPlanOfSeq (plans' m)))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices)
+      ∧ (∃ plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
+          seqEquilibrium twoGroupStrictJointEconomy
+              twoGroupPrices cornerSector plans'
+          ∧ incEquilibrium twoGroupStrictJointEconomy
+              twoGroupPrices cornerSector
+              (fun m => incPlanOfSeq (plans' m))))
+    ∧ ((seqOffsetPlans twoGroupStrictBasePlans
+          (seqPairOffsetDelta 0 1 false () (1 / 4))
+          twoGroupPrices 1).a1 false () = -1 / 8
+      ∧ ¬ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 1 false () (1 / 4))
+            twoGroupPrices)) := by
+  refine ⟨fun J P z base delta heq hclear ha1nn =>
+      seqEquilibrium_offset J P z base delta heq
+        hclear ha1nn,
+    fun J P z base delta heq =>
+      seqEquilibrium_offset_iff J P z base delta heq,
+    fun J z base delta P i =>
+      seqOffsetPlans_bundle_utility J z base delta P i,
+    fun base P => seqOffsetPlans_injective_delta base P,
+    fun base P => seqOffsetPlans_zero base P,
+    fun s t h => twoGroupStrict_seqEquilibrium_via_offset h,
+    seqOffsetPlans_clearing_NEGATIVE,
+    fun J P z base i j d0 k0 heq hij hdonor hr1 hb0 =>
+      ⟨fun eps heps0 hepsle =>
+          ⟨seqEquilibrium_pairOffset J P z base i j d0 k0
+              eps heq hij heps0 hepsle,
+            (seqPairOffset_bond_eq base P i j d0 k0 eps
+              hij).1,
+            (seqPairOffset_bond_eq base P i j d0 k0 eps
+              hij).2⟩,
+        seqPairOffset_injective_eps base P i j d0 k0 hij,
+        seqPairOffset_infinite J P z base i j d0 k0 heq
+          hij hdonor,
+        fun eps heps0 hepsle =>
+          (seqPairOffset_not_incEquilibrium J P z base
+            i j d0 k0 eps heq hij hr1 heps0 hepsle
+            hb0).2⟩,
+    fun J group hfalse htrue hRank hTheta hOmegaRoot
+        hOmegaMid hOmegaLeaf P z base i j d0 k0 eps heq
+        hij heps0 hepsle => ?_,
+    ?_, ?_⟩
+  · obtain ⟨plans', -, hplans'eq, hcommon, -, -, -,
+      hbcond, hinc, hagg, -, hwithin, hcross, -⟩ :=
+      seqPairOffset_groupAvg_dichotomy J group hfalse
+        htrue hRank hTheta hOmegaRoot hOmegaMid
+        hOmegaLeaf P z base i j d0 k0 eps heq hij heps0
+        hepsle
+    exact ⟨plans', hplans'eq, hcommon,
+      hbcond.trans hinc, hagg, hwithin, hcross⟩
+  · obtain ⟨heqC, haggC, ⟨plansC, hplansC, -, hnotC⟩,
+      heqW, -, ⟨plansW, hplansW, -, hincW⟩⟩ :=
+      twoGroupStrict_pairOffset_witnesses
+    exact ⟨heqC, haggC, ⟨plansC, hplansC, hnotC⟩, heqW,
+      ⟨plansW, hplansW, hincW⟩⟩
+  · exact ⟨seqPairOffset_donor_NEGATIVE.1,
+      seqPairOffset_donor_NEGATIVE.2.2.2.2⟩
+
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -58246,3 +59620,31 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetAdmissible_zero_of_admissible
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_incEquilibrium_iff
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_infinite
+#print axioms GeneralOwnershipTreeTrade.seqOffsetPlans
+#print axioms GeneralOwnershipTreeTrade.seqOffsetPlans_financing
+#print axioms GeneralOwnershipTreeTrade.seqOffsetPlans_bundle
+#print axioms GeneralOwnershipTreeTrade.seqOffsetPlans_bundle_utility
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_offset
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_offset_iff
+#print axioms GeneralOwnershipTreeTrade.seqOffsetPlans_injective_delta
+#print axioms GeneralOwnershipTreeTrade.seqPlan_ext_of_fields
+#print axioms GeneralOwnershipTreeTrade.seqOffsetPlans_zero
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetDelta
+#print axioms GeneralOwnershipTreeTrade.seqOffsetPlans_twoGroupStrict
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetDelta_sum_zero
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrict_seqEquilibrium_via_offset
+#print axioms GeneralOwnershipTreeTrade.seqOffsetPlans_clearing_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.seqPairOffsetDelta
+#print axioms GeneralOwnershipTreeTrade.seqPairOffsetDelta_sum_zero
+#print axioms GeneralOwnershipTreeTrade.seqPairOffsetDelta_weighted
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_pairOffset
+#print axioms GeneralOwnershipTreeTrade.seqPairOffset_bond_eq
+#print axioms GeneralOwnershipTreeTrade.seqPairOffset_injective_eps
+#print axioms GeneralOwnershipTreeTrade.seqPairOffset_infinite
+#print axioms GeneralOwnershipTreeTrade.seqPairOffset_not_incEquilibrium
+#print axioms GeneralOwnershipTreeTrade.subtype_indicator_sum
+#print axioms GeneralOwnershipTreeTrade.seqPairOffset_aggregate
+#print axioms GeneralOwnershipTreeTrade.seqPairOffset_groupAvg_dichotomy
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrict_pairOffset_witnesses
+#print axioms GeneralOwnershipTreeTrade.seqPairOffset_donor_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.seqOffset_invariance_headline
