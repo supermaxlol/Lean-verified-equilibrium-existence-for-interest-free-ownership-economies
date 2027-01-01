@@ -101,6 +101,38 @@ theorem complete_stands_incompatible_NEGATIVE [Nonempty G] [Fintype S] [Nonempty
   exact hNoUnit W m0 M v0 vt c ch k z v a
     hprod hδ hβ hσ hx hK hStands hunit
 
+
+/-- A core equilibrium lifts to the claims-market representation when
+financing remains open, carried capital survives, and the uniform certificates
+required by Stands are available. The allocation and household plans are
+unchanged, and the constructed claims value is the carried-capital coordinate. -/
+theorem lift_core_to_stands
+    {W : VInf S I κ J}
+    {lbar c : ℝ} {k : ℕ} {m0 M ch : ℝ}
+    {z : Plan (IHist S)} {a : I → IHist S → ℝ}
+    (hopen : ∀ n, W.kap n = 1)
+    (hcore : W.VoteEq c z a)
+    (hcapital : ∀ n,
+      (1 - W.P.δ) * kN (W.full c) plain z n ≤ z n 0)
+    (hok : InfOK W lbar k)
+    (hm0 : 0 < m0)
+    (hc : 0 < c)
+    (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M)
+    (hhyp : VHypT (W.full c) lbar M ch (fun _ => m0))
+    (hbox : z ∈ ZBox (W.full c) M ch) :
+    Stands W lbar k m0 M m0 M c ch z (fun n => z n 0) a := by
+  refine
+    { ok := hok
+      eq := (core_is_one (W := W) (c := c) (z := z) (a := a) hopen).2
+        ⟨hcore, hcapital⟩
+      m0_pos := hm0
+      v0_pos := hm0
+      c_pos := hc
+      band := hband
+      bandV := hband
+      hyp := hhyp
+      box := hbox }
+
 end CoreCommonWitnessAccounting
 
 #print axioms CoreCommonWitnessAccounting.complete_stands_force_unit_price
