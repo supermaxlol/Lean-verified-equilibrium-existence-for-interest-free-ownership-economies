@@ -44918,6 +44918,8 @@ theorem weightedJoint_q0_ge_of_seqEquilibrium
     rw [homega] at h
     simpa using h
   have ha0clear := heq.2.2.2.2.2.2.1 ()
+  have hrootclear := hrootclear ()
+  have ha0clear := ha0clear ()
   simp only [Finset.univ_unique, Finset.sum_singleton]
     at hrootclear ha0clear
   have homegaRoot : (∑ i,
@@ -47865,7 +47867,7 @@ theorem seqRootSpend_coord
       = seqRootSpendCoord (seqPriceCoord P)
           (seqPlanCoord plan) := by
   simp [seqRootSpend, seqRootSpendCoord, seqPriceCoord,
-    seqPlanCoord, Fintype.sum_bool]
+    seqPlanCoord]
   ring
 
 /-- Root resources of the fixed economy are their
@@ -47877,7 +47879,7 @@ theorem seqRootResources_coord
       = seqRootResourcesCoord (seqPriceCoord P) (z ()) := by
   simp [seqRootResources, seqRootResourcesCoord,
     seqPriceCoord, expJointEconomy, expTreeEconomy,
-    leafWitnessEconomy, witnessEconomy, Fintype.sum_bool]
+    leafWitnessEconomy, witnessEconomy]
   ring
 
 /-- Node spending is its coordinate expression. -/
@@ -47903,7 +47905,7 @@ theorem seqNodeEndowmentValue_coord
     simp [seqNodeEndowmentValue, seqNodeEndowmentCoord,
       seqPriceCoord, expJointEconomy, expTreeEconomy,
       leafWitnessEconomy, witnessEconomy,
-      Fintype.sum_bool] <;> ring
+      ] <;> ring
 
 /-- Node resources are their coordinate expression. -/
 theorem seqMidResources_coord
@@ -47925,7 +47927,7 @@ theorem seqSectorProfit_coord
     seqSectorProfit P z
       = seqProfitCoord (seqPriceCoord P) z := by
   simp [seqSectorProfit, sectorProfit, seqProfitCoord,
-    seqPriceCoord, Fintype.sum_bool]
+    seqPriceCoord]
   ring
 
 /-- Household utility with dividends is its coordinate
@@ -47972,7 +47974,8 @@ theorem seqPlanCoord_abs_le_of_seqEquilibrium
     (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit)
     (heq : seqEquilibrium expJointEconomy P z plans)
     (i : Fin 2) (j : Fin 14) :
-    |seqPlanCoord (plans i) j| ≤ 1 + 28 * Real.exp 4 := by
+    |seqPlanCoord (plans i) j| ≤ 1 + 32 * Real.exp 4 := by
+  have heq0 := heq
   obtain ⟨hz, hhouse, -, hrootclear, hmidclear, hleafclear,
     ha0clear, ha1clear, hc1clear, hbclear, -⟩ := heq
   have hfeas : ∀ i, seqFeasible expJointEconomy P z i
@@ -47984,7 +47987,7 @@ theorem seqPlanCoord_abs_le_of_seqEquilibrium
     mem_treeTupleSet.mp (hz ()).1
   obtain ⟨hpiRoot, hpiMid, -, -, hr1, hrho, hpiLeaf⟩ :=
     expJoint_all_prices_bounds_of_seqEquilibrium
-      P z plans heq
+      P z plans heq0
   have he4 : (1 : ℝ) ≤ Real.exp 4 := by
     have h := Real.exp_le_exp.mpr
       (show (0 : ℝ) ≤ 4 by norm_num)
@@ -47992,17 +47995,17 @@ theorem seqPlanCoord_abs_le_of_seqEquilibrium
   have homegaRoot : (∑ i,
       expJointEconomy.E.omegaRoot i ()) = 2 := by
     simp [expJointEconomy, expTreeEconomy,
-      leafWitnessEconomy, witnessEconomy, Fin.sum_univ_two]
+      leafWitnessEconomy, witnessEconomy]
   have homegaMid : ∀ d, (∑ i,
       expJointEconomy.E.omegaMid i d ()) = 2 := by
     intro d
     simp [expJointEconomy, expTreeEconomy,
-      leafWitnessEconomy, witnessEconomy, Fin.sum_univ_two]
+      leafWitnessEconomy, witnessEconomy]
   have hendowLeaf : ∀ d e, (∑ i,
       expJointEconomy.E.endowLeaf i d e ()) = 2 := by
     intro d e
     simp [expJointEconomy, expTreeEconomy,
-      leafWitnessEconomy, witnessEconomy, Fin.sum_univ_two]
+      leafWitnessEconomy, witnessEconomy]
   simp only [Finset.univ_unique, Finset.sum_singleton]
     at hrootclear ha0clear
   have hxRoot_le : ∀ i, (plans i).xRoot () ≤ 2 := by
@@ -48040,8 +48043,6 @@ theorem seqPlanCoord_abs_le_of_seqEquilibrium
       (fun j _ => (hfeas j).2.2.2.2.1 d ())
       (Finset.mem_univ i)
     have hclear := ha1clear d ()
-    simp only [Finset.univ_unique, Finset.sum_singleton]
-      at hclear
     linarith [hclear, hsingle]
   have hc1_le : ∀ i d, (plans i).c1 d () ≤ 1 := by
     intro i d
@@ -48049,11 +48050,9 @@ theorem seqPlanCoord_abs_le_of_seqEquilibrium
       (fun j _ => (hfeas j).2.2.2.2.2.1 d ())
       (Finset.mem_univ i)
     have hclear := hc1clear d ()
-    simp only [Finset.univ_unique, Finset.sum_singleton]
-      at hclear
     linarith [hclear, hsingle]
   have hb_le : ∀ i d,
-      |(plans i).b d| ≤ 1 + 28 * Real.exp 4 := by
+      |(plans i).b d| ≤ 1 + 32 * Real.exp 4 := by
     intro i d
     have hother : ∃ i' : Fin 2, i' ≠ i ∧
         (plans i).b d = -(plans i').b d := by
@@ -48061,16 +48060,18 @@ theorem seqPlanCoord_abs_le_of_seqEquilibrium
       · refine ⟨1, by decide, ?_⟩
         have hclear := hbclear d
         rw [Fin.sum_univ_two] at hclear
+        show (plans 0).b d = -(plans 1).b d
         linarith
       · refine ⟨0, by decide, ?_⟩
         have hclear := hbclear d
         rw [Fin.sum_univ_two] at hclear
+        show (plans 1).b d = -(plans 0).b d
         linarith
     obtain ⟨i', -, hbi⟩ := hother
     have hsolv' := hsolv i' d
     have hnode_le :
         seqNodeEndowmentValue expJointEconomy P z i' d
-          ≤ 1 + 4 * Real.exp 4 := by
+          ≤ 1 + 8 * Real.exp 4 := by
       rw [seqNodeEndowmentValue_coord]
       cases d <;>
         simp [seqNodeEndowmentCoord, seqPriceCoord,
@@ -48091,7 +48092,7 @@ theorem seqPlanCoord_abs_le_of_seqEquilibrium
       linarith
     have hnode_i :
         seqNodeEndowmentValue expJointEconomy P z i d
-          ≤ 1 + 4 * Real.exp 4 := by
+          ≤ 1 + 8 * Real.exp 4 := by
       rw [seqNodeEndowmentValue_coord]
       cases d <;>
         simp [seqNodeEndowmentCoord, seqPriceCoord,
@@ -48110,12 +48111,12 @@ theorem seqPlanCoord_abs_le_of_seqEquilibrium
           ((hfeas i).2.2.2.2.1 d ())
           (by positivity)
       linarith
-    have hlower : -(1 + 28 * Real.exp 4)
+    have hlower : -(1 + 32 * Real.exp 4)
         ≤ (plans i).b d := by
       have hsolvi := hsolv i d
       linarith [hsolvi, hnode_i, hr1a1_i]
     have hupper : (plans i).b d
-        ≤ 1 + 28 * Real.exp 4 := by
+        ≤ 1 + 32 * Real.exp 4 := by
       rw [hbi]
       linarith [hsolv', hnode_le, hr1a1_le]
     exact abs_le.mpr ⟨hlower, hupper⟩
@@ -48182,16 +48183,17 @@ theorem expEqPriceSet_limit_mem
     {v : Fin 12 -> ℝ}
     (hlim : Filter.Tendsto u Filter.atTop (nhds v)) :
     v ∈ expEqPriceSet := by
+  have hu0 := hu
   choose P z plans heq hcoord using hu
   have hvclosure : v ∈ closure expEqPriceSet :=
     mem_closure_of_tendsto hlim
-      (Filter.Eventually.of_forall hu)
+      (Filter.Eventually.of_forall hu0)
   have hbox : ∀ i : Fin 12,
       Real.exp (-5) / 4 ≤ v i ∧ v i ≤ 24 * Real.exp 4 :=
     closure_expEqPriceSet_subset_box v hvclosure
   have hspot : v 0 = 1 ∧ v 1 = 1 ∧ v 2 = 1 :=
     closure_expEqPriceSet_spot_eq_one v hvclosure
-  set B : ℝ := 1 + 28 * Real.exp 4 with hB_def
+  set B : ℝ := 1 + 32 * Real.exp 4 with hB_def
   set K : Set ((Fin 12 -> ℝ)
       × TreeTuple Bool Bool Unit
       × (Fin 14 -> ℝ) × (Fin 14 -> ℝ)) :=
@@ -48205,16 +48207,16 @@ theorem expEqPriceSet_limit_mem
           (fun _ : Fin 14 => Set.Icc (-B) B)) with hK_def
   have hKcompact : IsCompact K := by
     rw [hK_def]
-    exact ((isCompact_univ_pi fun _ => isCompact_Icc).prod
-      (treeTupleSet_compact expJointEconomy.S ())).prod
-      ((isCompact_univ_pi fun _ => isCompact_Icc).prod
-        (isCompact_univ_pi fun _ => isCompact_Icc))
+    exact (isCompact_univ_pi fun _ => isCompact_Icc).prod
+      ((treeTupleSet_compact expJointEconomy.S ()).prod
+        ((isCompact_univ_pi fun _ => isCompact_Icc).prod
+          (isCompact_univ_pi fun _ => isCompact_Icc)))
   have hmemK : ∀ n,
       (u n, z n (), seqPlanCoord (plans n 0),
         seqPlanCoord (plans n 1)) ∈ K := by
     intro n
-    refine ⟨⟨fun i _ => expEqPriceSet_subset_box (u n)
-        (hu n) i, (heq n).1 () |>.1⟩,
+    refine ⟨fun i _ => expEqPriceSet_subset_box (u n)
+        (hu0 n) i, (heq n).1 () |>.1,
       fun j _ => abs_le.mp
         (seqPlanCoord_abs_le_of_seqEquilibrium
           (P n) (z n) (plans n) (heq n) 0 j),
@@ -48256,7 +48258,7 @@ theorem expEqPriceSet_limit_mem
   set plansStar : Fin 2 -> SeqPlan Bool Bool Unit Unit :=
     fun i => seqPlanOfCoord (w i) with hplansStar_def
   have hzstar_mem : x.2.1 ∈ treeTupleSet
-      expJointEconomy.S () := hxK.1.2
+      expJointEconomy.S () := hxK.2.1
   obtain ⟨⟨hzsM, hzsL, hziR, hziM, hzoM, hzoL, hzrecM,
       hzrecL⟩, hzcapR, hzcapM⟩ :=
     mem_treeTupleSet.mp hzstar_mem
@@ -48266,48 +48268,227 @@ theorem expEqPriceSet_limit_mem
       seqPlanCoord (plansStar i) = w i :=
     fun i => seqPlanCoord_ofCoord (w i)
   -- Continuity of the coordinate expressions.
+  have hcV : ∀ i : Fin 12, Continuous
+      fun p : (Fin 12 -> ℝ) × (Fin 14 -> ℝ) => p.1 i :=
+    fun i => (continuous_apply i).comp continuous_fst
+  have hcW : ∀ j : Fin 14, Continuous
+      fun p : (Fin 12 -> ℝ) × (Fin 14 -> ℝ) => p.2 j :=
+    fun j => (continuous_apply j).comp continuous_snd
+  have hcVZ : ∀ i : Fin 12, Continuous
+      fun p : (Fin 12 -> ℝ)
+          × TreeTuple Bool Bool Unit => p.1 i :=
+    fun i => (continuous_apply i).comp continuous_fst
+  have hcInvRoot : Continuous
+      fun p : (Fin 12 -> ℝ)
+          × TreeTuple Bool Bool Unit => p.2.2.2.1 () :=
+    (continuous_apply ()).comp
+      ((continuous_fst.comp
+        (continuous_snd.comp continuous_snd)).comp
+        continuous_snd)
+  have hcInvMid : ∀ d : Bool, Continuous
+      fun p : (Fin 12 -> ℝ)
+          × TreeTuple Bool Bool Unit =>
+        p.2.2.2.2.1 d () := by
+    intro d
+    cases d <;>
+      exact (continuous_apply ()).comp
+        ((continuous_apply _).comp
+          ((continuous_fst.comp
+            (continuous_snd.comp
+              (continuous_snd.comp continuous_snd))).comp
+            continuous_snd))
   have hcontRootSpend : Continuous
       fun p : (Fin 12 -> ℝ) × (Fin 14 -> ℝ) =>
         seqRootSpendCoord p.1 p.2 := by
     unfold seqRootSpendCoord
-    continuity
+    exact (((hcV 0).mul (hcW 0)).add
+      ((hcV 7).mul (hcW 7))).add
+      ((hcV 10).mul (((hcV 8).mul (hcW 8)).add
+        (hcW 12))) |>.add
+      ((hcV 11).mul (((hcV 9).mul (hcW 9)).add
+        (hcW 13)))
   have hcontRootRes : Continuous
       fun p : (Fin 12 -> ℝ)
           × TreeTuple Bool Bool Unit =>
         seqRootResourcesCoord p.1 p.2 := by
     unfold seqRootResourcesCoord
-    continuity
+    exact ((((hcVZ 0).mul
+      (continuous_const.sub (hcInvRoot.div_const 2))).add
+      ((hcVZ 7).div_const 2)).add
+      (((hcVZ 10).mul (hcVZ 8)).div_const 2)).add
+      (((hcVZ 11).mul (hcVZ 9)).div_const 2)
   have hcontMidSpend : ∀ d : Bool, Continuous
       fun p : (Fin 12 -> ℝ) × (Fin 14 -> ℝ) =>
         seqMidSpendCoord p.1 p.2 d := by
     intro d
-    cases d <;> unfold seqMidSpendCoord <;> continuity
+    cases d <;> unfold seqMidSpendCoord <;>
+      simp only [Bool.false_eq_true, if_false, if_true]
+    · exact (((hcV 1).mul (hcW 1)).add
+        ((hcV 3).mul (hcW 3))).add
+        ((hcV 4).mul (hcW 4)) |>.add
+        ((hcV 8).mul (hcW 10))
+    · exact (((hcV 2).mul (hcW 2)).add
+        ((hcV 5).mul (hcW 5))).add
+        ((hcV 6).mul (hcW 6)) |>.add
+        ((hcV 9).mul (hcW 11))
   have hcontNodeEndow : ∀ d : Bool, Continuous
       fun p : (Fin 12 -> ℝ)
           × TreeTuple Bool Bool Unit =>
         seqNodeEndowmentCoord p.1 p.2 d := by
     intro d
-    cases d <;> unfold seqNodeEndowmentCoord <;> continuity
+    cases d <;> unfold seqNodeEndowmentCoord <;>
+      simp only [Bool.false_eq_true, if_false, if_true]
+    · exact (((hcVZ 1).mul
+        (continuous_const.sub
+          ((hcInvMid false).div_const 2))).add
+        (hcVZ 3)).add (hcVZ 4)
+    · exact (((hcVZ 2).mul
+        (continuous_const.sub
+          ((hcInvMid true).div_const 2))).add
+        (hcVZ 5)).add (hcVZ 6)
   have hcontMidRes : ∀ d : Bool, Continuous
       fun p : (Fin 12 -> ℝ)
           × TreeTuple Bool Bool Unit × (Fin 14 -> ℝ) =>
         seqMidResourcesCoord p.1 p.2.1 p.2.2 d := by
     intro d
-    cases d <;>
-      unfold seqMidResourcesCoord seqNodeEndowmentCoord <;>
-      continuity
+    have h1 : Continuous
+        fun p : (Fin 12 -> ℝ)
+            × TreeTuple Bool Bool Unit × (Fin 14 -> ℝ) =>
+          seqNodeEndowmentCoord p.1 p.2.1 d :=
+      (hcontNodeEndow d).comp
+        (continuous_fst.prodMk
+          (continuous_fst.comp continuous_snd))
+    have hcV' : ∀ i : Fin 12, Continuous
+        fun p : (Fin 12 -> ℝ)
+            × TreeTuple Bool Bool Unit
+            × (Fin 14 -> ℝ) => p.1 i :=
+      fun i => (continuous_apply i).comp continuous_fst
+    have hcW' : ∀ j : Fin 14, Continuous
+        fun p : (Fin 12 -> ℝ)
+            × TreeTuple Bool Bool Unit
+            × (Fin 14 -> ℝ) => p.2.2 j :=
+      fun j => (continuous_apply j).comp
+        (continuous_snd.comp continuous_snd)
+    cases d <;> unfold seqMidResourcesCoord <;>
+      simp only [Bool.false_eq_true, if_false, if_true]
+    · exact h1.add (((hcV' 8).mul (hcW' 8)).add
+        (hcW' 12))
+    · exact h1.add (((hcV' 9).mul (hcW' 9)).add
+        (hcW' 13))
   have hcontProfit : Continuous
       fun p : (Fin 12 -> ℝ)
           × TreeTuple Bool Bool Unit =>
         seqProfitCoord p.1 p.2 := by
+    have hcOutMid : ∀ d : Bool, Continuous
+        fun p : (Fin 12 -> ℝ)
+            × TreeTuple Bool Bool Unit =>
+          p.2.2.2.2.2.1 d () := by
+      intro d
+      cases d <;>
+        exact (continuous_apply ()).comp
+          ((continuous_apply _).comp
+            ((continuous_fst.comp
+              (continuous_snd.comp
+                (continuous_snd.comp
+                  (continuous_snd.comp
+                    continuous_snd)))).comp
+              continuous_snd))
+    have hcOutLeaf : ∀ d e : Bool, Continuous
+        fun p : (Fin 12 -> ℝ)
+            × TreeTuple Bool Bool Unit =>
+          p.2.2.2.2.2.2 d e () := by
+      intro d e
+      cases d <;> cases e <;>
+        exact (continuous_apply ()).comp
+          ((continuous_apply _).comp
+            ((continuous_apply _).comp
+              ((continuous_snd.comp
+                (continuous_snd.comp
+                  (continuous_snd.comp
+                    (continuous_snd.comp
+                      continuous_snd)))).comp
+                continuous_snd)))
     unfold seqProfitCoord
-    continuity
+    exact (((((hcVZ 10).mul (hcVZ 1)).mul
+        (hcOutMid false)).add
+        (((hcVZ 11).mul (hcVZ 2)).mul
+          (hcOutMid true))).add
+        (((((hcVZ 10).mul (hcVZ 3)).mul
+            (hcOutLeaf false false)).add
+            (((hcVZ 10).mul (hcVZ 4)).mul
+              (hcOutLeaf false true))).add
+            (((hcVZ 11).mul (hcVZ 5)).mul
+              (hcOutLeaf true false))).add
+            (((hcVZ 11).mul (hcVZ 6)).mul
+              (hcOutLeaf true true)))).sub
+        ((hcVZ 0).mul hcInvRoot)).sub
+        ((((hcVZ 10).mul (hcVZ 1)).mul
+            (hcInvMid false)).add
+          (((hcVZ 11).mul (hcVZ 2)).mul
+            (hcInvMid true)))
   have hcontUtility : Continuous
       fun p : TreeTuple Bool Bool Unit
           × (Fin 14 -> ℝ) =>
         seqUtilityCoord p.1 p.2 := by
+    have hcW'' : ∀ j : Fin 14, Continuous
+        fun p : TreeTuple Bool Bool Unit
+            × (Fin 14 -> ℝ) => p.2 j :=
+      fun j => (continuous_apply j).comp continuous_snd
+    have hcOutMid : ∀ d : Bool, Continuous
+        fun p : TreeTuple Bool Bool Unit
+            × (Fin 14 -> ℝ) =>
+          p.1.2.2.2.2.1 d () := by
+      intro d
+      cases d <;>
+        exact (continuous_apply ()).comp
+          ((continuous_apply _).comp
+            ((continuous_fst.comp
+              (continuous_snd.comp
+                (continuous_snd.comp
+                  (continuous_snd.comp
+                    continuous_snd)))).comp
+              continuous_fst))
+    have hcOutLeaf : ∀ d e : Bool, Continuous
+        fun p : TreeTuple Bool Bool Unit
+            × (Fin 14 -> ℝ) =>
+          p.1.2.2.2.2.2 d e () := by
+      intro d e
+      cases d <;> cases e <;>
+        exact (continuous_apply ()).comp
+          ((continuous_apply _).comp
+            ((continuous_apply _).comp
+              ((continuous_snd.comp
+                (continuous_snd.comp
+                  (continuous_snd.comp
+                    (continuous_snd.comp
+                      continuous_snd)))).comp
+                continuous_fst)))
     unfold seqUtilityCoord
-    continuity
+    apply Continuous.neg
+    exact (((((Real.continuous_exp.comp
+        ((hcW'' 0).neg)).add
+        (Real.continuous_exp.comp
+          (((hcW'' 1).add
+            ((hcW'' 7).mul (hcOutMid false))).neg))).add
+        (Real.continuous_exp.comp
+          (((hcW'' 2).add
+            ((hcW'' 7).mul (hcOutMid true))).neg))).add
+        (Real.continuous_exp.comp
+          (((hcW'' 3).add
+            ((hcW'' 10).mul
+              (hcOutLeaf false false))).neg))).add
+        (Real.continuous_exp.comp
+          (((hcW'' 4).add
+            ((hcW'' 10).mul
+              (hcOutLeaf false true))).neg))).add
+        (Real.continuous_exp.comp
+          (((hcW'' 5).add
+            ((hcW'' 11).mul
+              (hcOutLeaf true false))).neg))) |>.add
+        (Real.continuous_exp.comp
+          (((hcW'' 6).add
+            ((hcW'' 11).mul
+              (hcOutLeaf true true))).neg))
   -- Budget equalities in the limit, in coordinates.
   have hrootEq : ∀ i : Fin 2,
       seqRootSpendCoord v (w i)
@@ -49213,7 +49394,7 @@ theorem weightedEqPriceSet_not_isClosed_NEGATIVE :
   have ht : ∀ n : ℕ, (0 : ℝ) < 1 / (n + 1 : ℝ) := by
     intro n
     positivity
-  choose P z plans heq using fun n =>
+  choose P z plans heq using fun n : ℕ =>
     jointLeaf_sequential_market_exists
       (weightedJointEconomy (1 / (n + 1 : ℝ)) (ht n))
       (weightedJoint_boxLarge _ (ht n))
@@ -49235,9 +49416,7 @@ theorem weightedEqPriceSet_not_isClosed_NEGATIVE :
       (nhds ![1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]) := by
     rw [tendsto_pi_nhds]
     intro i
-    fin_cases i <;> simp only [Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons,
-      Matrix.cons_val_fin_one]
+    fin_cases i
     · have h1 : ∀ n, (P n).piRoot () = 1 := by
         intro n
         have h := (P n).piRoot_sum
@@ -49253,7 +49432,8 @@ theorem weightedEqPriceSet_not_isClosed_NEGATIVE :
         have h := (P n).piMid_sum true
         simpa using h
       simp [seqPriceCoord, h1]
-    · apply hsqueeze (4 * Real.exp 4)
+    · change Filter.Tendsto (fun n => seqPriceCoord (P n) 3) Filter.atTop (nhds 0)
+      apply hsqueeze (4 * Real.exp 4)
       · intro n
         simp [seqPriceCoord, ((P n).piLeaf_pos
           false false ()).le]
@@ -49265,7 +49445,8 @@ theorem weightedEqPriceSet_not_isClosed_NEGATIVE :
         calc (P n).piLeaf false false ()
             ≤ 4 * Real.exp 4 * (1 / (n + 1 : ℝ)) := h
           _ = 4 * Real.exp 4 / (n + 1 : ℝ) := by ring
-    · apply hsqueeze (4 * Real.exp 4)
+    · change Filter.Tendsto (fun n => seqPriceCoord (P n) 4) Filter.atTop (nhds 0)
+      apply hsqueeze (4 * Real.exp 4)
       · intro n
         simp [seqPriceCoord, ((P n).piLeaf_pos
           false true ()).le]
@@ -49277,7 +49458,8 @@ theorem weightedEqPriceSet_not_isClosed_NEGATIVE :
         calc (P n).piLeaf false true ()
             ≤ 4 * Real.exp 4 * (1 / (n + 1 : ℝ)) := h
           _ = 4 * Real.exp 4 / (n + 1 : ℝ) := by ring
-    · apply hsqueeze (4 * Real.exp 4)
+    · change Filter.Tendsto (fun n => seqPriceCoord (P n) 5) Filter.atTop (nhds 0)
+      apply hsqueeze (4 * Real.exp 4)
       · intro n
         simp [seqPriceCoord, ((P n).piLeaf_pos
           true false ()).le]
@@ -49289,7 +49471,8 @@ theorem weightedEqPriceSet_not_isClosed_NEGATIVE :
         calc (P n).piLeaf true false ()
             ≤ 4 * Real.exp 4 * (1 / (n + 1 : ℝ)) := h
           _ = 4 * Real.exp 4 / (n + 1 : ℝ) := by ring
-    · apply hsqueeze (4 * Real.exp 4)
+    · change Filter.Tendsto (fun n => seqPriceCoord (P n) 6) Filter.atTop (nhds 0)
+      apply hsqueeze (4 * Real.exp 4)
       · intro n
         simp [seqPriceCoord, ((P n).piLeaf_pos
           true true ()).le]
@@ -49301,7 +49484,8 @@ theorem weightedEqPriceSet_not_isClosed_NEGATIVE :
         calc (P n).piLeaf true true ()
             ≤ 4 * Real.exp 4 * (1 / (n + 1 : ℝ)) := h
           _ = 4 * Real.exp 4 / (n + 1 : ℝ) := by ring
-    · apply hsqueeze (16 * Real.exp 2)
+    · change Filter.Tendsto (fun n => seqPriceCoord (P n) 7) Filter.atTop (nhds 0)
+      apply hsqueeze (16 * Real.exp 2)
       · intro n
         simp [seqPriceCoord, (P n).q0_nonneg ()]
       · intro n
@@ -49312,7 +49496,8 @@ theorem weightedEqPriceSet_not_isClosed_NEGATIVE :
         calc (P n).q0 ()
             ≤ 16 * Real.exp 2 * (1 / (n + 1 : ℝ)) := h
           _ = 16 * Real.exp 2 / (n + 1 : ℝ) := by ring
-    · apply hsqueeze (24 * Real.exp 4)
+    · change Filter.Tendsto (fun n => seqPriceCoord (P n) 8) Filter.atTop (nhds 0)
+      apply hsqueeze (24 * Real.exp 4)
       · intro n
         simp [seqPriceCoord, (P n).r1_nonneg false ()]
       · intro n
@@ -49323,7 +49508,8 @@ theorem weightedEqPriceSet_not_isClosed_NEGATIVE :
         calc (P n).r1 false ()
             ≤ 24 * Real.exp 4 * (1 / (n + 1 : ℝ)) := h
           _ = 24 * Real.exp 4 / (n + 1 : ℝ) := by ring
-    · apply hsqueeze (24 * Real.exp 4)
+    · change Filter.Tendsto (fun n => seqPriceCoord (P n) 9) Filter.atTop (nhds 0)
+      apply hsqueeze (24 * Real.exp 4)
       · intro n
         simp [seqPriceCoord, (P n).r1_nonneg true ()]
       · intro n
@@ -49334,7 +49520,8 @@ theorem weightedEqPriceSet_not_isClosed_NEGATIVE :
         calc (P n).r1 true ()
             ≤ 24 * Real.exp 4 * (1 / (n + 1 : ℝ)) := h
           _ = 24 * Real.exp 4 / (n + 1 : ℝ) := by ring
-    · apply hsqueeze (4 * Real.exp 2)
+    · change Filter.Tendsto (fun n => seqPriceCoord (P n) 10) Filter.atTop (nhds 0)
+      apply hsqueeze (4 * Real.exp 2)
       · intro n
         simp [seqPriceCoord, ((P n).rho_pos false).le]
       · intro n
@@ -49345,7 +49532,8 @@ theorem weightedEqPriceSet_not_isClosed_NEGATIVE :
         calc (P n).rho false
             ≤ 4 * Real.exp 2 * (1 / (n + 1 : ℝ)) := h
           _ = 4 * Real.exp 2 / (n + 1 : ℝ) := by ring
-    · apply hsqueeze (4 * Real.exp 2)
+    · change Filter.Tendsto (fun n => seqPriceCoord (P n) 11) Filter.atTop (nhds 0)
+      apply hsqueeze (4 * Real.exp 2)
       · intro n
         simp [seqPriceCoord, ((P n).rho_pos true).le]
       · intro n
