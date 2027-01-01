@@ -54528,7 +54528,7 @@ theorem seqFeasible_midpoint
       Fintype.sum_bool, hcard]
     simp only [Bool.false_eq_true, ite_false, ite_true]
     have hres : seqMidResources J P z i
-          (finAvgSeqPlan fun b => if b then q else p) d
+          (finAvgSeqPlan (fun b : Bool => if b then q else p)) d
         = seqNodeEndowmentValue J P z i d
           + ((∑ k, P.r1 d k * p.a1 d k) + p.b d
               + ((∑ k, P.r1 d k * q.a1 d k) + q.b d)) / 2 := by
@@ -54830,67 +54830,67 @@ theorem twoGroupStrictUtility_tangent_le
       hgroup, Bool.false_eq_true, Bool.true_eq_false,
       ite_true, ite_false]
   · have h1 := neg_mul_exp_neg_le_tangent
-        (w := Real.exp (7 / 4)) (m := 1)
-        (x := c (Sum.inr (Sum.inl false)) ())
-        (xstar := 7 / 4) (Real.exp_pos _).le
-        hexp74.symm
-      have h2 := neg_mul_exp_neg_le_tangent
-        (w := (1 / 2) * Real.exp (1 / 4)) (m := 1 / 2)
-        (x := c (Sum.inr (Sum.inl true)) ())
-        (xstar := 1 / 4) (by positivity)
-        (by rw [mul_assoc, hexp14, mul_one])
-      have h3 := neg_mul_exp_neg_le_tangent
-        (w := (1 / 2) * Real.exp (5 / 8)) (m := 1 / 2)
-        (x := c (Sum.inr (Sum.inr (false, false))) ())
-        (xstar := 5 / 8) (by positivity)
-        (by rw [mul_assoc, hexp58, mul_one])
-      have h4 := neg_mul_exp_neg_le_tangent
-        (w := (1 / 2) * Real.exp (5 / 8)) (m := 1 / 2)
-        (x := c (Sum.inr (Sum.inr (false, true))) ())
-        (xstar := 5 / 8) (by positivity)
-        (by rw [mul_assoc, hexp58, mul_one])
-      have h5 := neg_mul_exp_neg_le_tangent
-        (w := (1 / 2) * Real.exp (15 / 8)) (m := 1 / 2)
-        (x := c (Sum.inr (Sum.inr (true, false))) ())
-        (xstar := 15 / 8) (by positivity)
-        (by rw [mul_assoc, hexp158, mul_one])
-      have h6 := neg_mul_exp_neg_le_tangent
-        (w := (1 / 2) * Real.exp (15 / 8)) (m := 1 / 2)
-        (x := c (Sum.inr (Sum.inr (true, true))) ())
-        (xstar := 15 / 8) (by positivity)
-        (by rw [mul_assoc, hexp158, mul_one])
-      linarith
+      (w := Real.exp (7 / 4)) (m := 1)
+      (x := c (Sum.inr (Sum.inl false)) ())
+      (xstar := 7 / 4) (Real.exp_pos _).le
+      hexp74.symm
+    have h2 := neg_mul_exp_neg_le_tangent
+      (w := (1 / 2) * Real.exp (1 / 4)) (m := 1 / 2)
+      (x := c (Sum.inr (Sum.inl true)) ())
+      (xstar := 1 / 4) (by positivity)
+      (by rw [mul_assoc, hexp14, mul_one])
+    have h3 := neg_mul_exp_neg_le_tangent
+      (w := (1 / 2) * Real.exp (5 / 8)) (m := 1 / 2)
+      (x := c (Sum.inr (Sum.inr (false, false))) ())
+      (xstar := 5 / 8) (by positivity)
+      (by rw [mul_assoc, hexp58, mul_one])
+    have h4 := neg_mul_exp_neg_le_tangent
+      (w := (1 / 2) * Real.exp (5 / 8)) (m := 1 / 2)
+      (x := c (Sum.inr (Sum.inr (false, true))) ())
+      (xstar := 5 / 8) (by positivity)
+      (by rw [mul_assoc, hexp58, mul_one])
+    have h5 := neg_mul_exp_neg_le_tangent
+      (w := (1 / 2) * Real.exp (15 / 8)) (m := 1 / 2)
+      (x := c (Sum.inr (Sum.inr (true, false))) ())
+      (xstar := 15 / 8) (by positivity)
+      (by rw [mul_assoc, hexp158, mul_one])
+    have h6 := neg_mul_exp_neg_le_tangent
+      (w := (1 / 2) * Real.exp (15 / 8)) (m := 1 / 2)
+      (x := c (Sum.inr (Sum.inr (true, true))) ())
+      (xstar := 15 / 8) (by positivity)
+      (by rw [mul_assoc, hexp158, mul_one])
+    linarith
   · have h1 := neg_mul_exp_neg_le_tangent
-        (w := (1 / 2) * Real.exp (1 / 4)) (m := 1 / 2)
-        (x := c (Sum.inr (Sum.inl false)) ())
-        (xstar := 1 / 4) (by positivity)
-        (by rw [mul_assoc, hexp14, mul_one])
-      have h2 := neg_mul_exp_neg_le_tangent
-        (w := Real.exp (7 / 4)) (m := 1)
-        (x := c (Sum.inr (Sum.inl true)) ())
-        (xstar := 7 / 4) (Real.exp_pos _).le
-        hexp74.symm
-      have h3 := neg_mul_exp_neg_le_tangent
-        (w := (1 / 2) * Real.exp (15 / 8)) (m := 1 / 2)
-        (x := c (Sum.inr (Sum.inr (false, false))) ())
-        (xstar := 15 / 8) (by positivity)
-        (by rw [mul_assoc, hexp158, mul_one])
-      have h4 := neg_mul_exp_neg_le_tangent
-        (w := (1 / 2) * Real.exp (15 / 8)) (m := 1 / 2)
-        (x := c (Sum.inr (Sum.inr (false, true))) ())
-        (xstar := 15 / 8) (by positivity)
-        (by rw [mul_assoc, hexp158, mul_one])
-      have h5 := neg_mul_exp_neg_le_tangent
-        (w := (1 / 2) * Real.exp (5 / 8)) (m := 1 / 2)
-        (x := c (Sum.inr (Sum.inr (true, false))) ())
-        (xstar := 5 / 8) (by positivity)
-        (by rw [mul_assoc, hexp58, mul_one])
-      have h6 := neg_mul_exp_neg_le_tangent
-        (w := (1 / 2) * Real.exp (5 / 8)) (m := 1 / 2)
-        (x := c (Sum.inr (Sum.inr (true, true))) ())
-        (xstar := 5 / 8) (by positivity)
-        (by rw [mul_assoc, hexp58, mul_one])
-      linarith
+      (w := (1 / 2) * Real.exp (1 / 4)) (m := 1 / 2)
+      (x := c (Sum.inr (Sum.inl false)) ())
+      (xstar := 1 / 4) (by positivity)
+      (by rw [mul_assoc, hexp14, mul_one])
+    have h2 := neg_mul_exp_neg_le_tangent
+      (w := Real.exp (7 / 4)) (m := 1)
+      (x := c (Sum.inr (Sum.inl true)) ())
+      (xstar := 7 / 4) (Real.exp_pos _).le
+      hexp74.symm
+    have h3 := neg_mul_exp_neg_le_tangent
+      (w := (1 / 2) * Real.exp (15 / 8)) (m := 1 / 2)
+      (x := c (Sum.inr (Sum.inr (false, false))) ())
+      (xstar := 15 / 8) (by positivity)
+      (by rw [mul_assoc, hexp158, mul_one])
+    have h4 := neg_mul_exp_neg_le_tangent
+      (w := (1 / 2) * Real.exp (15 / 8)) (m := 1 / 2)
+      (x := c (Sum.inr (Sum.inr (false, true))) ())
+      (xstar := 15 / 8) (by positivity)
+      (by rw [mul_assoc, hexp158, mul_one])
+    have h5 := neg_mul_exp_neg_le_tangent
+      (w := (1 / 2) * Real.exp (5 / 8)) (m := 1 / 2)
+      (x := c (Sum.inr (Sum.inr (true, false))) ())
+      (xstar := 5 / 8) (by positivity)
+      (by rw [mul_assoc, hexp58, mul_one])
+    have h6 := neg_mul_exp_neg_le_tangent
+      (w := (1 / 2) * Real.exp (5 / 8)) (m := 1 / 2)
+      (x := c (Sum.inr (Sum.inr (true, true))) ())
+      (xstar := 5 / 8) (by positivity)
+      (by rw [mul_assoc, hexp58, mul_one])
+    linarith
 
 
 /-- One coordinate segment bound for the calibrated
@@ -54981,168 +54981,169 @@ theorem twoGroupStrictUtility_strictConcave (i : Fin 4) :
       Pi.smul_apply,
       smul_eq_mul]
   · have h1 := neg_mul_exp_neg_segment_le
+      (w := Real.exp (7 / 4)) (a := a) (b := b)
+      (x := c (Sum.inr (Sum.inl false)) ())
+      (y := c' (Sum.inr (Sum.inl false)) ())
+      (Real.exp_pos _).le ha.le hb.le hab
+    have h2 := neg_mul_exp_neg_segment_le
+      (w := (1 / 2) * Real.exp (1 / 4)) (a := a) (b := b)
+      (x := c (Sum.inr (Sum.inl true)) ())
+      (y := c' (Sum.inr (Sum.inl true)) ())
+      (by positivity) ha.le hb.le hab
+    have h3 := neg_mul_exp_neg_segment_le
+      (w := (1 / 2) * Real.exp (5 / 8)) (a := a) (b := b)
+      (x := c (Sum.inr (Sum.inr (false, false))) ())
+      (y := c' (Sum.inr (Sum.inr (false, false))) ())
+      (by positivity) ha.le hb.le hab
+    have h4 := neg_mul_exp_neg_segment_le
+      (w := (1 / 2) * Real.exp (5 / 8)) (a := a) (b := b)
+      (x := c (Sum.inr (Sum.inr (false, true))) ())
+      (y := c' (Sum.inr (Sum.inr (false, true))) ())
+      (by positivity) ha.le hb.le hab
+    have h5 := neg_mul_exp_neg_segment_le
+      (w := (1 / 2) * Real.exp (15 / 8)) (a := a) (b := b)
+      (x := c (Sum.inr (Sum.inr (true, false))) ())
+      (y := c' (Sum.inr (Sum.inr (true, false))) ())
+      (by positivity) ha.le hb.le hab
+    have h6 := neg_mul_exp_neg_segment_le
+      (w := (1 / 2) * Real.exp (15 / 8)) (a := a) (b := b)
+      (x := c (Sum.inr (Sum.inr (true, true))) ())
+      (y := c' (Sum.inr (Sum.inr (true, true))) ())
+      (by positivity) ha.le hb.le hab
+    rcases hdiff with hd | hd | hd | hd | hd | hd | hd
+    · have hs := neg_mul_exp_neg_segment_lt
+        (w := 2 * Real.exp 1) (a := a) (b := b)
+        (x := c (Sum.inl ()) ())
+        (y := c' (Sum.inl ()) ())
+        (by positivity) ha hb hab hd
+      linarith
+    · have hs := neg_mul_exp_neg_segment_lt
         (w := Real.exp (7 / 4)) (a := a) (b := b)
         (x := c (Sum.inr (Sum.inl false)) ())
         (y := c' (Sum.inr (Sum.inl false)) ())
-        (Real.exp_pos _).le ha.le hb.le hab
-      have h2 := neg_mul_exp_neg_segment_le
-        (w := (1 / 2) * Real.exp (1 / 4)) (a := a) (b := b)
+        (Real.exp_pos _) ha hb hab hd
+      linarith
+    · have hs := neg_mul_exp_neg_segment_lt
+        (w := (1 / 2) * Real.exp (1 / 4)) (a := a)
+        (b := b)
         (x := c (Sum.inr (Sum.inl true)) ())
         (y := c' (Sum.inr (Sum.inl true)) ())
-        (by positivity) ha.le hb.le hab
-      have h3 := neg_mul_exp_neg_segment_le
-        (w := (1 / 2) * Real.exp (5 / 8)) (a := a) (b := b)
+        (by positivity) ha hb hab hd
+      linarith
+    · have hs := neg_mul_exp_neg_segment_lt
+        (w := (1 / 2) * Real.exp (5 / 8)) (a := a)
+        (b := b)
         (x := c (Sum.inr (Sum.inr (false, false))) ())
         (y := c' (Sum.inr (Sum.inr (false, false))) ())
-        (by positivity) ha.le hb.le hab
-      have h4 := neg_mul_exp_neg_segment_le
-        (w := (1 / 2) * Real.exp (5 / 8)) (a := a) (b := b)
+        (by positivity) ha hb hab hd
+      linarith
+    · have hs := neg_mul_exp_neg_segment_lt
+        (w := (1 / 2) * Real.exp (5 / 8)) (a := a)
+        (b := b)
         (x := c (Sum.inr (Sum.inr (false, true))) ())
         (y := c' (Sum.inr (Sum.inr (false, true))) ())
-        (by positivity) ha.le hb.le hab
-      have h5 := neg_mul_exp_neg_segment_le
-        (w := (1 / 2) * Real.exp (15 / 8)) (a := a) (b := b)
+        (by positivity) ha hb hab hd
+      linarith
+    · have hs := neg_mul_exp_neg_segment_lt
+        (w := (1 / 2) * Real.exp (15 / 8)) (a := a)
+        (b := b)
         (x := c (Sum.inr (Sum.inr (true, false))) ())
         (y := c' (Sum.inr (Sum.inr (true, false))) ())
-        (by positivity) ha.le hb.le hab
-      have h6 := neg_mul_exp_neg_segment_le
-        (w := (1 / 2) * Real.exp (15 / 8)) (a := a) (b := b)
+        (by positivity) ha hb hab hd
+      linarith
+    · have hs := neg_mul_exp_neg_segment_lt
+        (w := (1 / 2) * Real.exp (15 / 8)) (a := a)
+        (b := b)
         (x := c (Sum.inr (Sum.inr (true, true))) ())
         (y := c' (Sum.inr (Sum.inr (true, true))) ())
-        (by positivity) ha.le hb.le hab
-      rcases hdiff with hd | hd | hd | hd | hd | hd | hd
-      · have hs := neg_mul_exp_neg_segment_lt
-          (w := 2 * Real.exp 1) (a := a) (b := b)
-          (x := c (Sum.inl ()) ())
-          (y := c' (Sum.inl ()) ())
-          (by positivity) ha hb hab hd
-        linarith
-      · have hs := neg_mul_exp_neg_segment_lt
-          (w := Real.exp (7 / 4)) (a := a) (b := b)
-          (x := c (Sum.inr (Sum.inl false)) ())
-          (y := c' (Sum.inr (Sum.inl false)) ())
-          (Real.exp_pos _) ha hb hab hd
-        linarith
-      · have hs := neg_mul_exp_neg_segment_lt
-          (w := (1 / 2) * Real.exp (1 / 4)) (a := a)
-          (b := b)
-          (x := c (Sum.inr (Sum.inl true)) ())
-          (y := c' (Sum.inr (Sum.inl true)) ())
-          (by positivity) ha hb hab hd
-        linarith
-      · have hs := neg_mul_exp_neg_segment_lt
-          (w := (1 / 2) * Real.exp (5 / 8)) (a := a)
-          (b := b)
-          (x := c (Sum.inr (Sum.inr (false, false))) ())
-          (y := c' (Sum.inr (Sum.inr (false, false))) ())
-          (by positivity) ha hb hab hd
-        linarith
-      · have hs := neg_mul_exp_neg_segment_lt
-          (w := (1 / 2) * Real.exp (5 / 8)) (a := a)
-          (b := b)
-          (x := c (Sum.inr (Sum.inr (false, true))) ())
-          (y := c' (Sum.inr (Sum.inr (false, true))) ())
-          (by positivity) ha hb hab hd
-        linarith
-      · have hs := neg_mul_exp_neg_segment_lt
-          (w := (1 / 2) * Real.exp (15 / 8)) (a := a)
-          (b := b)
-          (x := c (Sum.inr (Sum.inr (true, false))) ())
-          (y := c' (Sum.inr (Sum.inr (true, false))) ())
-          (by positivity) ha hb hab hd
-        linarith
-      · have hs := neg_mul_exp_neg_segment_lt
-          (w := (1 / 2) * Real.exp (15 / 8)) (a := a)
-          (b := b)
-          (x := c (Sum.inr (Sum.inr (true, true))) ())
-          (y := c' (Sum.inr (Sum.inr (true, true))) ())
-          (by positivity) ha hb hab hd
-        linarith
+        (by positivity) ha hb hab hd
+      linarith
   · have h1 := neg_mul_exp_neg_segment_le
-        (w := (1 / 2) * Real.exp (1 / 4)) (a := a) (b := b)
+      (w := (1 / 2) * Real.exp (1 / 4)) (a := a) (b := b)
+      (x := c (Sum.inr (Sum.inl false)) ())
+      (y := c' (Sum.inr (Sum.inl false)) ())
+      (by positivity) ha.le hb.le hab
+    have h2 := neg_mul_exp_neg_segment_le
+      (w := Real.exp (7 / 4)) (a := a) (b := b)
+      (x := c (Sum.inr (Sum.inl true)) ())
+      (y := c' (Sum.inr (Sum.inl true)) ())
+      (Real.exp_pos _).le ha.le hb.le hab
+    have h3 := neg_mul_exp_neg_segment_le
+      (w := (1 / 2) * Real.exp (15 / 8)) (a := a) (b := b)
+      (x := c (Sum.inr (Sum.inr (false, false))) ())
+      (y := c' (Sum.inr (Sum.inr (false, false))) ())
+      (by positivity) ha.le hb.le hab
+    have h4 := neg_mul_exp_neg_segment_le
+      (w := (1 / 2) * Real.exp (15 / 8)) (a := a) (b := b)
+      (x := c (Sum.inr (Sum.inr (false, true))) ())
+      (y := c' (Sum.inr (Sum.inr (false, true))) ())
+      (by positivity) ha.le hb.le hab
+    have h5 := neg_mul_exp_neg_segment_le
+      (w := (1 / 2) * Real.exp (5 / 8)) (a := a) (b := b)
+      (x := c (Sum.inr (Sum.inr (true, false))) ())
+      (y := c' (Sum.inr (Sum.inr (true, false))) ())
+      (by positivity) ha.le hb.le hab
+    have h6 := neg_mul_exp_neg_segment_le
+      (w := (1 / 2) * Real.exp (5 / 8)) (a := a) (b := b)
+      (x := c (Sum.inr (Sum.inr (true, true))) ())
+      (y := c' (Sum.inr (Sum.inr (true, true))) ())
+      (by positivity) ha.le hb.le hab
+    rcases hdiff with hd | hd | hd | hd | hd | hd | hd
+    · have hs := neg_mul_exp_neg_segment_lt
+        (w := 2 * Real.exp 1) (a := a) (b := b)
+        (x := c (Sum.inl ()) ())
+        (y := c' (Sum.inl ()) ())
+        (by positivity) ha hb hab hd
+      linarith
+    · have hs := neg_mul_exp_neg_segment_lt
+        (w := (1 / 2) * Real.exp (1 / 4)) (a := a)
+        (b := b)
         (x := c (Sum.inr (Sum.inl false)) ())
         (y := c' (Sum.inr (Sum.inl false)) ())
-        (by positivity) ha.le hb.le hab
-      have h2 := neg_mul_exp_neg_segment_le
+        (by positivity) ha hb hab hd
+      linarith
+    · have hs := neg_mul_exp_neg_segment_lt
         (w := Real.exp (7 / 4)) (a := a) (b := b)
         (x := c (Sum.inr (Sum.inl true)) ())
         (y := c' (Sum.inr (Sum.inl true)) ())
-        (Real.exp_pos _).le ha.le hb.le hab
-      have h3 := neg_mul_exp_neg_segment_le
-        (w := (1 / 2) * Real.exp (15 / 8)) (a := a) (b := b)
+        (Real.exp_pos _) ha hb hab hd
+      linarith
+    · have hs := neg_mul_exp_neg_segment_lt
+        (w := (1 / 2) * Real.exp (15 / 8)) (a := a)
+        (b := b)
         (x := c (Sum.inr (Sum.inr (false, false))) ())
         (y := c' (Sum.inr (Sum.inr (false, false))) ())
-        (by positivity) ha.le hb.le hab
-      have h4 := neg_mul_exp_neg_segment_le
-        (w := (1 / 2) * Real.exp (15 / 8)) (a := a) (b := b)
+        (by positivity) ha hb hab hd
+      linarith
+    · have hs := neg_mul_exp_neg_segment_lt
+        (w := (1 / 2) * Real.exp (15 / 8)) (a := a)
+        (b := b)
         (x := c (Sum.inr (Sum.inr (false, true))) ())
         (y := c' (Sum.inr (Sum.inr (false, true))) ())
-        (by positivity) ha.le hb.le hab
-      have h5 := neg_mul_exp_neg_segment_le
-        (w := (1 / 2) * Real.exp (5 / 8)) (a := a) (b := b)
+        (by positivity) ha hb hab hd
+      linarith
+    · have hs := neg_mul_exp_neg_segment_lt
+        (w := (1 / 2) * Real.exp (5 / 8)) (a := a)
+        (b := b)
         (x := c (Sum.inr (Sum.inr (true, false))) ())
         (y := c' (Sum.inr (Sum.inr (true, false))) ())
-        (by positivity) ha.le hb.le hab
-      have h6 := neg_mul_exp_neg_segment_le
-        (w := (1 / 2) * Real.exp (5 / 8)) (a := a) (b := b)
+        (by positivity) ha hb hab hd
+      linarith
+    · have hs := neg_mul_exp_neg_segment_lt
+        (w := (1 / 2) * Real.exp (5 / 8)) (a := a)
+        (b := b)
         (x := c (Sum.inr (Sum.inr (true, true))) ())
         (y := c' (Sum.inr (Sum.inr (true, true))) ())
-        (by positivity) ha.le hb.le hab
-      rcases hdiff with hd | hd | hd | hd | hd | hd | hd
-      · have hs := neg_mul_exp_neg_segment_lt
-          (w := 2 * Real.exp 1) (a := a) (b := b)
-          (x := c (Sum.inl ()) ())
-          (y := c' (Sum.inl ()) ())
-          (by positivity) ha hb hab hd
-        linarith
-      · have hs := neg_mul_exp_neg_segment_lt
-          (w := (1 / 2) * Real.exp (1 / 4)) (a := a)
-          (b := b)
-          (x := c (Sum.inr (Sum.inl false)) ())
-          (y := c' (Sum.inr (Sum.inl false)) ())
-          (by positivity) ha hb hab hd
-        linarith
-      · have hs := neg_mul_exp_neg_segment_lt
-          (w := Real.exp (7 / 4)) (a := a) (b := b)
-          (x := c (Sum.inr (Sum.inl true)) ())
-          (y := c' (Sum.inr (Sum.inl true)) ())
-          (Real.exp_pos _) ha hb hab hd
-        linarith
-      · have hs := neg_mul_exp_neg_segment_lt
-          (w := (1 / 2) * Real.exp (15 / 8)) (a := a)
-          (b := b)
-          (x := c (Sum.inr (Sum.inr (false, false))) ())
-          (y := c' (Sum.inr (Sum.inr (false, false))) ())
-          (by positivity) ha hb hab hd
-        linarith
-      · have hs := neg_mul_exp_neg_segment_lt
-          (w := (1 / 2) * Real.exp (15 / 8)) (a := a)
-          (b := b)
-          (x := c (Sum.inr (Sum.inr (false, true))) ())
-          (y := c' (Sum.inr (Sum.inr (false, true))) ())
-          (by positivity) ha hb hab hd
-        linarith
-      · have hs := neg_mul_exp_neg_segment_lt
-          (w := (1 / 2) * Real.exp (5 / 8)) (a := a)
-          (b := b)
-          (x := c (Sum.inr (Sum.inr (true, false))) ())
-          (y := c' (Sum.inr (Sum.inr (true, false))) ())
-          (by positivity) ha hb hab hd
-        linarith
-      · have hs := neg_mul_exp_neg_segment_lt
-          (w := (1 / 2) * Real.exp (5 / 8)) (a := a)
-          (b := b)
-          (x := c (Sum.inr (Sum.inr (true, true))) ())
-          (y := c' (Sum.inr (Sum.inr (true, true))) ())
-          (by positivity) ha hb hab hd
-        linarith
+        (by positivity) ha hb hab hd
+      linarith
 
 /-- The calibrated utility is continuous. -/
 theorem twoGroupStrictUtility_continuous (i : Fin 4) :
     Continuous (twoGroupStrictUtility i) := by
+  unfold twoGroupStrictUtility
   cases hgroup : twoGroupGroup i <;>
-    simp only [twoGroupStrictUtility, hgroup,
-      Bool.true_eq_false, ite_true, ite_false] <;>
+    simp only [hgroup, Bool.true_eq_false,
+      ite_true, ite_false] <;>
     continuity
 
 /-- The calibrated utility is strictly monotone in the
@@ -55209,89 +55210,89 @@ theorem twoGroupStrictUtility_mono (i : Fin 4)
     simp only [twoGroupStrictUtility, hgroup,
       Bool.true_eq_false, ite_true, ite_false]
   · have h0 := hcoord (2 * Real.exp 1) (Sum.inl ())
-        (by positivity)
-      have h1 := hcoord (Real.exp (7 / 4))
-        (Sum.inr (Sum.inl false)) (Real.exp_pos _)
-      have h2 := hcoord ((1 / 2) * Real.exp (1 / 4))
-        (Sum.inr (Sum.inl true)) (by positivity)
-      have h3 := hcoord ((1 / 2) * Real.exp (5 / 8))
-        (Sum.inr (Sum.inr (false, false))) (by positivity)
-      have h4 := hcoord ((1 / 2) * Real.exp (5 / 8))
-        (Sum.inr (Sum.inr (false, true))) (by positivity)
-      have h5 := hcoord ((1 / 2) * Real.exp (15 / 8))
-        (Sum.inr (Sum.inr (true, false))) (by positivity)
-      have h6 := hcoord ((1 / 2) * Real.exp (15 / 8))
-        (Sum.inr (Sum.inr (true, true))) (by positivity)
-      rcases hstrict with hs | hs | hs | hs | hs | hs | hs
-      · have hlt' := hcoord_lt (2 * Real.exp 1)
-          (Sum.inl ()) (by positivity) hs
-        linarith
-      · have hlt' := hcoord_lt (Real.exp (7 / 4))
-          (Sum.inr (Sum.inl false)) (Real.exp_pos _) hs
-        linarith
-      · have hlt' := hcoord_lt ((1 / 2) * Real.exp (1 / 4))
-          (Sum.inr (Sum.inl true)) (by positivity) hs
-        linarith
-      · have hlt' := hcoord_lt ((1 / 2) * Real.exp (5 / 8))
-          (Sum.inr (Sum.inr (false, false)))
-          (by positivity) hs
-        linarith
-      · have hlt' := hcoord_lt ((1 / 2) * Real.exp (5 / 8))
-          (Sum.inr (Sum.inr (false, true)))
-          (by positivity) hs
-        linarith
-      · have hlt' := hcoord_lt
-          ((1 / 2) * Real.exp (15 / 8))
-          (Sum.inr (Sum.inr (true, false)))
-          (by positivity) hs
-        linarith
-      · have hlt' := hcoord_lt
-          ((1 / 2) * Real.exp (15 / 8))
-          (Sum.inr (Sum.inr (true, true)))
-          (by positivity) hs
-        linarith
+      (by positivity)
+    have h1 := hcoord (Real.exp (7 / 4))
+      (Sum.inr (Sum.inl false)) (Real.exp_pos _)
+    have h2 := hcoord ((1 / 2) * Real.exp (1 / 4))
+      (Sum.inr (Sum.inl true)) (by positivity)
+    have h3 := hcoord ((1 / 2) * Real.exp (5 / 8))
+      (Sum.inr (Sum.inr (false, false))) (by positivity)
+    have h4 := hcoord ((1 / 2) * Real.exp (5 / 8))
+      (Sum.inr (Sum.inr (false, true))) (by positivity)
+    have h5 := hcoord ((1 / 2) * Real.exp (15 / 8))
+      (Sum.inr (Sum.inr (true, false))) (by positivity)
+    have h6 := hcoord ((1 / 2) * Real.exp (15 / 8))
+      (Sum.inr (Sum.inr (true, true))) (by positivity)
+    rcases hstrict with hs | hs | hs | hs | hs | hs | hs
+    · have hlt' := hcoord_lt (2 * Real.exp 1)
+        (Sum.inl ()) (by positivity) hs
+      linarith
+    · have hlt' := hcoord_lt (Real.exp (7 / 4))
+        (Sum.inr (Sum.inl false)) (Real.exp_pos _) hs
+      linarith
+    · have hlt' := hcoord_lt ((1 / 2) * Real.exp (1 / 4))
+        (Sum.inr (Sum.inl true)) (by positivity) hs
+      linarith
+    · have hlt' := hcoord_lt ((1 / 2) * Real.exp (5 / 8))
+        (Sum.inr (Sum.inr (false, false)))
+        (by positivity) hs
+      linarith
+    · have hlt' := hcoord_lt ((1 / 2) * Real.exp (5 / 8))
+        (Sum.inr (Sum.inr (false, true)))
+        (by positivity) hs
+      linarith
+    · have hlt' := hcoord_lt
+        ((1 / 2) * Real.exp (15 / 8))
+        (Sum.inr (Sum.inr (true, false)))
+        (by positivity) hs
+      linarith
+    · have hlt' := hcoord_lt
+        ((1 / 2) * Real.exp (15 / 8))
+        (Sum.inr (Sum.inr (true, true)))
+        (by positivity) hs
+      linarith
   · have h0 := hcoord (2 * Real.exp 1) (Sum.inl ())
-        (by positivity)
-      have h1 := hcoord ((1 / 2) * Real.exp (1 / 4))
-        (Sum.inr (Sum.inl false)) (by positivity)
-      have h2 := hcoord (Real.exp (7 / 4))
-        (Sum.inr (Sum.inl true)) (Real.exp_pos _)
-      have h3 := hcoord ((1 / 2) * Real.exp (15 / 8))
-        (Sum.inr (Sum.inr (false, false))) (by positivity)
-      have h4 := hcoord ((1 / 2) * Real.exp (15 / 8))
-        (Sum.inr (Sum.inr (false, true))) (by positivity)
-      have h5 := hcoord ((1 / 2) * Real.exp (5 / 8))
-        (Sum.inr (Sum.inr (true, false))) (by positivity)
-      have h6 := hcoord ((1 / 2) * Real.exp (5 / 8))
-        (Sum.inr (Sum.inr (true, true))) (by positivity)
-      rcases hstrict with hs | hs | hs | hs | hs | hs | hs
-      · have hlt' := hcoord_lt (2 * Real.exp 1)
-          (Sum.inl ()) (by positivity) hs
-        linarith
-      · have hlt' := hcoord_lt ((1 / 2) * Real.exp (1 / 4))
-          (Sum.inr (Sum.inl false)) (by positivity) hs
-        linarith
-      · have hlt' := hcoord_lt (Real.exp (7 / 4))
-          (Sum.inr (Sum.inl true)) (Real.exp_pos _) hs
-        linarith
-      · have hlt' := hcoord_lt
-          ((1 / 2) * Real.exp (15 / 8))
-          (Sum.inr (Sum.inr (false, false)))
-          (by positivity) hs
-        linarith
-      · have hlt' := hcoord_lt
-          ((1 / 2) * Real.exp (15 / 8))
-          (Sum.inr (Sum.inr (false, true)))
-          (by positivity) hs
-        linarith
-      · have hlt' := hcoord_lt ((1 / 2) * Real.exp (5 / 8))
-          (Sum.inr (Sum.inr (true, false)))
-          (by positivity) hs
-        linarith
-      · have hlt' := hcoord_lt ((1 / 2) * Real.exp (5 / 8))
-          (Sum.inr (Sum.inr (true, true)))
-          (by positivity) hs
-        linarith
+      (by positivity)
+    have h1 := hcoord ((1 / 2) * Real.exp (1 / 4))
+      (Sum.inr (Sum.inl false)) (by positivity)
+    have h2 := hcoord (Real.exp (7 / 4))
+      (Sum.inr (Sum.inl true)) (Real.exp_pos _)
+    have h3 := hcoord ((1 / 2) * Real.exp (15 / 8))
+      (Sum.inr (Sum.inr (false, false))) (by positivity)
+    have h4 := hcoord ((1 / 2) * Real.exp (15 / 8))
+      (Sum.inr (Sum.inr (false, true))) (by positivity)
+    have h5 := hcoord ((1 / 2) * Real.exp (5 / 8))
+      (Sum.inr (Sum.inr (true, false))) (by positivity)
+    have h6 := hcoord ((1 / 2) * Real.exp (5 / 8))
+      (Sum.inr (Sum.inr (true, true))) (by positivity)
+    rcases hstrict with hs | hs | hs | hs | hs | hs | hs
+    · have hlt' := hcoord_lt (2 * Real.exp 1)
+        (Sum.inl ()) (by positivity) hs
+      linarith
+    · have hlt' := hcoord_lt ((1 / 2) * Real.exp (1 / 4))
+        (Sum.inr (Sum.inl false)) (by positivity) hs
+      linarith
+    · have hlt' := hcoord_lt (Real.exp (7 / 4))
+        (Sum.inr (Sum.inl true)) (Real.exp_pos _) hs
+      linarith
+    · have hlt' := hcoord_lt
+        ((1 / 2) * Real.exp (15 / 8))
+        (Sum.inr (Sum.inr (false, false)))
+        (by positivity) hs
+      linarith
+    · have hlt' := hcoord_lt
+        ((1 / 2) * Real.exp (15 / 8))
+        (Sum.inr (Sum.inr (false, true)))
+        (by positivity) hs
+      linarith
+    · have hlt' := hcoord_lt ((1 / 2) * Real.exp (5 / 8))
+        (Sum.inr (Sum.inr (true, false)))
+        (by positivity) hs
+      linarith
+    · have hlt' := hcoord_lt ((1 / 2) * Real.exp (5 / 8))
+        (Sum.inr (Sum.inr (true, true)))
+        (by positivity) hs
+      linarith
 
 /-- Strict tangent upper bound away from the base
 bundle, by the weak tangent bound at the midpoint and
