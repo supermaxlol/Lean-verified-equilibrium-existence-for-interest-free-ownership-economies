@@ -48172,7 +48172,7 @@ theorem seqPlanCoord_abs_le_of_seqEquilibrium
   · simpa [seqPlanCoord] using hb_le i true
 
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 8000000 in
 /-- Limit equilibrium: a convergent sequence of
 equilibrium price coordinates of the fixed economy
 converges to the price coordinate of an equilibrium.
