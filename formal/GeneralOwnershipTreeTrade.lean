@@ -48172,12 +48172,12 @@ theorem seqPlanCoord_abs_le_of_seqEquilibrium
   · simpa [seqPlanCoord] using hb_le i true
 
 
+set_option maxHeartbeats 1600000 in
 /-- Limit equilibrium: a convergent sequence of
 equilibrium price coordinates of the fixed economy
 converges to the price coordinate of an equilibrium.
 Sector tuple and plans converge along a subsequence in
 coordinate form inside the proof. -/
-set_option maxHeartbeats 1600000 in
 theorem expEqPriceSet_limit_mem
     {u : ℕ -> Fin 12 -> ℝ}
     (hu : ∀ n, u n ∈ expEqPriceSet)
@@ -48565,7 +48565,7 @@ theorem expEqPriceSet_limit_mem
         rw [seqRootSpend_coord, seqRootResources_coord,
           ← hcoord (φ n)] at h
         exact h
-      exact Filter.Tendsto.congr' hev
+      exact Filter.Tendsto.congr' hev.symm
         ((hcontRootRes.tendsto (v, x.2.1)).comp
           (hvlim.prodMk_nhds hzlim))
   have hmidEq : ∀ (i : Fin 2) (d : Bool),
@@ -48588,7 +48588,7 @@ theorem expEqPriceSet_limit_mem
         rw [seqMidSpend_coord, seqMidResources_coord,
           ← hcoord (φ n)] at h
         exact h
-      exact Filter.Tendsto.congr' hev
+      exact Filter.Tendsto.congr' hev.symm
         (((hcontMidRes d).tendsto (v, x.2.1, w i)).comp
           (hvlim.prodMk_nhds (hzlim.prodMk_nhds (hwlim i))))
   -- Nonnegativity of limit plan coordinates.
@@ -48627,6 +48627,46 @@ theorem expEqPriceSet_limit_mem
       Filter.Tendsto (fun n => f (z (φ n) ()))
         Filter.atTop (nhds (f x.2.1)) :=
     fun f hf => (hf.tendsto x.2.1).comp hzlim
+  have hzInvRoot_tendsto : Filter.Tendsto
+      (fun n => (z (φ n) ()).2.2.1 ()) Filter.atTop
+      (nhds (x.2.1.2.2.1 ())) :=
+    hzcomp_tendsto _ ((continuous_apply ()).comp
+      (continuous_fst.comp
+        (continuous_snd.comp continuous_snd)))
+  have hzInvMid_tendsto : ∀ d : Bool, Filter.Tendsto
+      (fun n => (z (φ n) ()).2.2.2.1 d ()) Filter.atTop
+      (nhds (x.2.1.2.2.2.1 d ())) := by
+    intro d
+    cases d <;>
+      exact hzcomp_tendsto _ ((continuous_apply ()).comp
+        ((continuous_apply _).comp
+          (continuous_fst.comp
+            (continuous_snd.comp
+              (continuous_snd.comp continuous_snd)))))
+  have hzOutMid_tendsto : ∀ d : Bool, Filter.Tendsto
+      (fun n => (z (φ n) ()).2.2.2.2.1 d ()) Filter.atTop
+      (nhds (x.2.1.2.2.2.2.1 d ())) := by
+    intro d
+    cases d <;>
+      exact hzcomp_tendsto _ ((continuous_apply ()).comp
+        ((continuous_apply _).comp
+          (continuous_fst.comp
+            (continuous_snd.comp
+              (continuous_snd.comp
+                (continuous_snd.comp continuous_snd))))))
+  have hzOutLeaf_tendsto : ∀ d e : Bool, Filter.Tendsto
+      (fun n => (z (φ n) ()).2.2.2.2.2 d e ())
+      Filter.atTop
+      (nhds (x.2.1.2.2.2.2.2 d e ())) := by
+    intro d e
+    cases d <;> cases e <;>
+      exact hzcomp_tendsto _ ((continuous_apply ()).comp
+        ((continuous_apply _).comp
+          ((continuous_apply _).comp
+            (continuous_snd.comp
+              (continuous_snd.comp
+                (continuous_snd.comp
+                  (continuous_snd.comp continuous_snd)))))))
   have hclearRoot : w 0 0 + w 1 0 + x.2.1.2.2.1 () = 2 := by
     apply tendsto_nhds_unique (l := Filter.atTop)
       (f := fun n => seqPlanCoord (plans (φ n) 0) 0
@@ -48634,7 +48674,7 @@ theorem expEqPriceSet_limit_mem
         + (z (φ n) ()).2.2.1 ())
     · exact ((hcoord_tendsto 0 0).add
         (hcoord_tendsto 1 0)).add
-        (hzcomp_tendsto _ (by continuity))
+        hzInvRoot_tendsto
     · have hev : (fun n =>
             seqPlanCoord (plans (φ n) 0) 0
               + seqPlanCoord (plans (φ n) 1) 0
@@ -48649,12 +48689,11 @@ theorem expEqPriceSet_limit_mem
         have homega : (∑ i,
             expJointEconomy.E.omegaRoot i ()) = 2 := by
           simp [expJointEconomy, expTreeEconomy,
-            leafWitnessEconomy, witnessEconomy,
-            Fin.sum_univ_two]
+            leafWitnessEconomy, witnessEconomy]
         rw [homega] at h
         simp [seqPlanCoord]
         linarith [h]
-      exact Filter.Tendsto.congr' hev tendsto_const_nhds
+      exact Filter.Tendsto.congr' hev.symm tendsto_const_nhds
   have hclearMid : ∀ d : Bool,
       w 0 (if d then 2 else 1)
         + w 1 (if d then 2 else 1)
@@ -48668,7 +48707,7 @@ theorem expEqPriceSet_limit_mem
           + (z (φ n) ()).2.2.2.1 d ())
     · exact ((hcoord_tendsto 0 _).add
         (hcoord_tendsto 1 _)).add
-        (hzcomp_tendsto _ (by cases d <;> continuity))
+        (hzInvMid_tendsto d)
     · have hev : (fun n =>
             seqPlanCoord (plans (φ n) 0)
                 (if d then 2 else 1)
@@ -48685,11 +48724,10 @@ theorem expEqPriceSet_limit_mem
         have homega : (∑ i,
             expJointEconomy.E.omegaMid i d ()) = 2 := by
           simp [expJointEconomy, expTreeEconomy,
-            leafWitnessEconomy, witnessEconomy,
-            Fin.sum_univ_two]
+            leafWitnessEconomy, witnessEconomy]
         rw [homega] at h
         cases d <;> simp [seqPlanCoord] <;> linarith [h]
-      exact Filter.Tendsto.congr' hev tendsto_const_nhds
+      exact Filter.Tendsto.congr' hev.symm tendsto_const_nhds
   have hclearLeaf : ∀ d e : Bool,
       w 0 (if d then (if e then 6 else 5)
             else (if e then 4 else 3))
@@ -48720,12 +48758,11 @@ theorem expEqPriceSet_limit_mem
         have hendow : (∑ i,
             expJointEconomy.E.endowLeaf i d e ()) = 2 := by
           simp [expJointEconomy, expTreeEconomy,
-            leafWitnessEconomy, witnessEconomy,
-            Fin.sum_univ_two]
+            leafWitnessEconomy, witnessEconomy]
         rw [hendow] at h
         cases d <;> cases e <;>
           simp [seqPlanCoord] <;> linarith [h]
-      exact Filter.Tendsto.congr' hev tendsto_const_nhds
+      exact Filter.Tendsto.congr' hev.symm tendsto_const_nhds
   have hclearHold : ∀ j : Fin 14,
       j = 7 ∨ j = 8 ∨ j = 9 ∨ j = 10 ∨ j = 11 ->
       w 0 j + w 1 j = 1 := by
@@ -48742,36 +48779,26 @@ theorem expEqPriceSet_limit_mem
         intro n
         rcases hj with rfl | rfl | rfl | rfl | rfl
         · have h := (heq (φ n)).2.2.2.2.2.2.1 ()
-          simp only [Finset.univ_unique,
-            Finset.sum_singleton] at h
           rw [Fin.sum_univ_two] at h
           simp [seqPlanCoord]
           linarith [h]
         · have h := (heq (φ n)).2.2.2.2.2.2.2.1 false ()
-          simp only [Finset.univ_unique,
-            Finset.sum_singleton] at h
           rw [Fin.sum_univ_two] at h
           simp [seqPlanCoord]
           linarith [h]
         · have h := (heq (φ n)).2.2.2.2.2.2.2.1 true ()
-          simp only [Finset.univ_unique,
-            Finset.sum_singleton] at h
           rw [Fin.sum_univ_two] at h
           simp [seqPlanCoord]
           linarith [h]
         · have h := (heq (φ n)).2.2.2.2.2.2.2.2.1 false ()
-          simp only [Finset.univ_unique,
-            Finset.sum_singleton] at h
           rw [Fin.sum_univ_two] at h
           simp [seqPlanCoord]
           linarith [h]
         · have h := (heq (φ n)).2.2.2.2.2.2.2.2.1 true ()
-          simp only [Finset.univ_unique,
-            Finset.sum_singleton] at h
           rw [Fin.sum_univ_two] at h
           simp [seqPlanCoord]
           linarith [h]
-      exact Filter.Tendsto.congr' hev tendsto_const_nhds
+      exact Filter.Tendsto.congr' hev.symm tendsto_const_nhds
   have hclearBond : ∀ d : Bool,
       w 0 (if d then 13 else 12)
         + w 1 (if d then 13 else 12) = 0 := by
@@ -48793,7 +48820,7 @@ theorem expEqPriceSet_limit_mem
         have h := (heq (φ n)).2.2.2.2.2.2.2.2.2.1 d
         rw [Fin.sum_univ_two] at h
         cases d <;> simp [seqPlanCoord] <;> linarith [h]
-      exact Filter.Tendsto.congr' hev tendsto_const_nhds
+      exact Filter.Tendsto.congr' hev.symm tendsto_const_nhds
   -- Sector maximality and strip bounds in the limit.
   have hprofit_max : ∀ tuple : TreeTuple Bool Bool Unit,
       tuple ∈ treeTupleSet expJointEconomy.S () ->
@@ -48837,10 +48864,10 @@ theorem expEqPriceSet_limit_mem
         apply Filter.Tendsto.mul
       · exact (tendsto_pi_nhds.mp hvlim) 10
       · exact (tendsto_pi_nhds.mp hvlim) 1
-      · exact hzcomp_tendsto _ (by continuity)
+      · exact hzOutMid_tendsto false
       · exact (tendsto_pi_nhds.mp hvlim) 11
       · exact (tendsto_pi_nhds.mp hvlim) 2
-      · exact hzcomp_tendsto _ (by continuity)
+      · exact hzOutMid_tendsto true
     have hle := le_of_tendsto_of_tendsto' hlim1 hlim2
       (fun n => by
         have h := (heq (φ n)).2.2.2.2.2.2.2.2.2.2.1 ()
@@ -48872,9 +48899,9 @@ theorem expEqPriceSet_limit_mem
         apply Filter.Tendsto.add <;>
           apply Filter.Tendsto.mul
         · exact (tendsto_pi_nhds.mp hvlim) 3
-        · exact hzcomp_tendsto _ (by continuity)
+        · exact hzOutLeaf_tendsto false false
         · exact (tendsto_pi_nhds.mp hvlim) 4
-        · exact hzcomp_tendsto _ (by continuity)
+        · exact hzOutLeaf_tendsto false true
       exact le_of_tendsto_of_tendsto' hlim1 hlim2
         (fun n => by
           have h := (heq (φ n)).2.2.2.2.2.2.2.2.2.2.2
@@ -48897,9 +48924,9 @@ theorem expEqPriceSet_limit_mem
         apply Filter.Tendsto.add <;>
           apply Filter.Tendsto.mul
         · exact (tendsto_pi_nhds.mp hvlim) 5
-        · exact hzcomp_tendsto _ (by continuity)
+        · exact hzOutLeaf_tendsto true false
         · exact (tendsto_pi_nhds.mp hvlim) 6
-        · exact hzcomp_tendsto _ (by continuity)
+        · exact hzOutLeaf_tendsto true true
       exact le_of_tendsto_of_tendsto' hlim1 hlim2
         (fun n => by
           have h := (heq (φ n)).2.2.2.2.2.2.2.2.2.2.2
