@@ -48177,6 +48177,7 @@ equilibrium price coordinates of the fixed economy
 converges to the price coordinate of an equilibrium.
 Sector tuple and plans converge along a subsequence in
 coordinate form inside the proof. -/
+set_option maxHeartbeats 1600000 in
 theorem expEqPriceSet_limit_mem
     {u : ℕ -> Fin 12 -> ℝ}
     (hu : ∀ n, u n ∈ expEqPriceSet)
@@ -48552,7 +48553,7 @@ theorem expEqPriceSet_limit_mem
       (f := fun n => seqRootSpendCoord (u (φ n))
         (seqPlanCoord (plans (φ n) i)))
     · exact (hcontRootSpend.tendsto (v, w i)).comp
-        (hvlim.prodMk (hwlim i))
+        (hvlim.prodMk_nhds (hwlim i))
     · have hev : (fun n => seqRootSpendCoord (u (φ n))
             (seqPlanCoord (plans (φ n) i)))
           =ᶠ[Filter.atTop]
@@ -48566,7 +48567,7 @@ theorem expEqPriceSet_limit_mem
         exact h
       exact Filter.Tendsto.congr' hev
         ((hcontRootRes.tendsto (v, x.2.1)).comp
-          (hvlim.prodMk hzlim))
+          (hvlim.prodMk_nhds hzlim))
   have hmidEq : ∀ (i : Fin 2) (d : Bool),
       seqMidSpendCoord v (w i) d
         = seqMidResourcesCoord v x.2.1 (w i) d := by
@@ -48575,7 +48576,7 @@ theorem expEqPriceSet_limit_mem
       (f := fun n => seqMidSpendCoord (u (φ n))
         (seqPlanCoord (plans (φ n) i)) d)
     · exact ((hcontMidSpend d).tendsto (v, w i)).comp
-        (hvlim.prodMk (hwlim i))
+        (hvlim.prodMk_nhds (hwlim i))
     · have hev : (fun n => seqMidSpendCoord (u (φ n))
             (seqPlanCoord (plans (φ n) i)) d)
           =ᶠ[Filter.atTop]
@@ -48589,7 +48590,7 @@ theorem expEqPriceSet_limit_mem
         exact h
       exact Filter.Tendsto.congr' hev
         (((hcontMidRes d).tendsto (v, x.2.1, w i)).comp
-          (hvlim.prodMk (hzlim.prodMk (hwlim i))))
+          (hvlim.prodMk_nhds (hzlim.prodMk_nhds (hwlim i))))
   -- Nonnegativity of limit plan coordinates.
   have hw_nonneg : ∀ (i : Fin 2) (j : Fin 14),
       j ≠ 12 -> j ≠ 13 -> 0 ≤ w i j := by
@@ -48802,9 +48803,9 @@ theorem expEqPriceSet_limit_mem
       (f := fun n => seqProfitCoord (u (φ n)) tuple)
       (g := fun n => seqProfitCoord (u (φ n)) (z (φ n) ()))
     · exact (hcontProfit.tendsto (v, tuple)).comp
-        (hvlim.prodMk tendsto_const_nhds)
+        (hvlim.prodMk_nhds tendsto_const_nhds)
     · exact (hcontProfit.tendsto (v, x.2.1)).comp
-        (hvlim.prodMk hzlim)
+        (hvlim.prodMk_nhds hzlim)
     · intro n
       have h := ((heq (φ n)).1 ()).2.1 tuple htuple
       rw [seqSectorProfit_coord, seqSectorProfit_coord,
@@ -48813,7 +48814,7 @@ theorem expEqPriceSet_limit_mem
   have hprofit_nonneg : 0 ≤ seqProfitCoord v x.2.1 := by
     apply le_of_tendsto_of_tendsto' tendsto_const_nhds
       ((hcontProfit.tendsto (v, x.2.1)).comp
-        (hvlim.prodMk hzlim))
+        (hvlim.prodMk_nhds hzlim))
     intro n
     have h := ((heq (φ n)).1 ()).2.2
     rw [seqSectorProfit_coord, ← hcoord (φ n)] at h
@@ -49004,14 +49005,14 @@ theorem expEqPriceSet_limit_mem
           exact tendsto_const_nhds.mul
             ((hcontRootSpend.tendsto
               (v, seqPlanCoord plan')).comp
-              (hvlim.prodMk tendsto_const_nhds))
+              (hvlim.prodMk_nhds tendsto_const_nhds))
         have hlimR : Filter.Tendsto
             (fun n => seqRootResourcesCoord (u (φ n))
               (z (φ n) ()))
             Filter.atTop
             (nhds (seqRootResourcesCoord v x.2.1)) :=
           (hcontRootRes.tendsto (v, x.2.1)).comp
-            (hvlim.prodMk hzlim)
+            (hvlim.prodMk_nhds hzlim)
         have hstrict : t * seqRootSpendCoord v
               (seqPlanCoord plan')
             < seqRootResourcesCoord v x.2.1 := by
@@ -49068,7 +49069,7 @@ theorem expEqPriceSet_limit_mem
           exact tendsto_const_nhds.mul
             (((hcontMidSpend d).tendsto
               (v, seqPlanCoord plan')).comp
-              (hvlim.prodMk tendsto_const_nhds))
+              (hvlim.prodMk_nhds tendsto_const_nhds))
         have hlimR : Filter.Tendsto
             (fun n => seqMidResourcesCoord (u (φ n))
               (z (φ n) ())
@@ -49081,15 +49082,15 @@ theorem expEqPriceSet_limit_mem
           simp only [hres_eq]
           apply Filter.Tendsto.add
           · exact ((hcontNodeEndow d).tendsto
-              (v, x.2.1)).comp (hvlim.prodMk hzlim)
+              (v, x.2.1)).comp (hvlim.prodMk_nhds hzlim)
           · apply tendsto_const_nhds.mul
             apply Filter.Tendsto.sub
             · exact (((hcontMidRes d).tendsto
                 (v, x.2.1, seqPlanCoord plan')).comp
-                (hvlim.prodMk
-                  (hzlim.prodMk tendsto_const_nhds)))
+                (hvlim.prodMk_nhds
+                  (hzlim.prodMk_nhds tendsto_const_nhds)))
             · exact ((hcontNodeEndow d).tendsto
-                (v, x.2.1)).comp (hvlim.prodMk hzlim)
+                (v, x.2.1)).comp (hvlim.prodMk_nhds hzlim)
         have hstrict : t * seqMidSpendCoord v
               (seqPlanCoord plan') d
             < seqNodeEndowmentCoord v x.2.1 d
@@ -49157,9 +49158,9 @@ theorem expEqPriceSet_limit_mem
       exact le_of_tendsto_of_tendsto
         ((hcontUtility.tendsto
           (x.2.1, fun j => t * seqPlanCoord plan' j)).comp
-          (hzlim.prodMk tendsto_const_nhds))
+          (hzlim.prodMk_nhds tendsto_const_nhds))
         ((hcontUtility.tendsto (x.2.1, w i)).comp
-          (hzlim.prodMk (hwlim i)))
+          (hzlim.prodMk_nhds (hwlim i)))
         hutil_eventually
     have hutil_le : seqUtilityCoord x.2.1
           (seqPlanCoord plan')
@@ -49190,7 +49191,7 @@ theorem expEqPriceSet_limit_mem
             (seqPlanCoord plan'))) := by
         apply (hcontUtility.tendsto
           (x.2.1, seqPlanCoord plan')).comp
-        apply tendsto_const_nhds.prodMk
+        apply tendsto_const_nhds.prodMk_nhds
         rw [tendsto_pi_nhds]
         intro j
         have h1 : Filter.Tendsto
