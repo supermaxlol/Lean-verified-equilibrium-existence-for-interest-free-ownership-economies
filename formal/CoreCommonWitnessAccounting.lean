@@ -278,8 +278,6 @@ theorem complete_no_last_date_conditional_stands [Nonempty S] [Nonempty I]
       Complete e x0 f P D u cT z a ∧
       (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
       (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
-      (∀ n, (1 - (onTree e x0 f P D u).P.δ) *
-        kN ((onTree e x0 f P D u).full cT) plain z n ≤ z n 0) ∧
       ((∀ n, (1 - (onTree e x0 f P D u).P.δ) *
         kN ((onTree e x0 f P D u).full cT) plain z n ≤ z n 0) →
         Stands (onTree e x0 f P D u) lbar k m0 M m0 M cT ch z
@@ -290,12 +288,9 @@ theorem complete_no_last_date_conditional_stands [Nonempty S] [Nonempty I]
       (lbar := lbar) (k := k) b hj hu hx0 hP hP1 hlev hrow
   have hok : InfOK (onTree e x0 f P D u) lbar k :=
     CompleteLoopVoteTreeJoin.onTree_ok hu hP hP1 hlev hrow
-  refine ⟨m0, M, cT, ch, z, a, hm0, hc, hcomplete, hband, hcap, ?_, ?_⟩
-  · intro n
-    exact (le_of_lt (hcomplete.votes.pos.1 n)).trans (le_of_lt (hcomplete.votes.pos.2 n))
-  · intro hcapital
-    exact complete_to_stands hcomplete hopen hcapital hok hm0 hc hband hhyp hbox
-
+  refine ⟨m0, M, cT, ch, z, a, hm0, hc, hcomplete, hband, hcap, ?_⟩
+  intro hcapital
+  exact complete_to_stands hcomplete hopen hcapital hok hm0 hc hband hhyp hbox
 
 end CoreCommonWitnessAccounting
 
