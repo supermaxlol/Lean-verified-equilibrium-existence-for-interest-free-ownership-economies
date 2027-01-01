@@ -133,6 +133,34 @@ theorem lift_core_to_stands [Nonempty S]
       hyp := hhyp
       box := hbox }
 
+
+/-- The lifted witness has unit secondary-market price at every history.
+This is the constructive side of the boundary: whenever the core allocation
+meets the claims-market certificate interface, the common representation is
+realised rather than merely shown compatible at the level of equations. -/
+theorem lift_core_price_one [Nonempty S]
+    {E : Grow I κ J} (hok : GrowOK E)
+    {W : VInf S I κ J}
+    {lbar c : ℝ} {k : ℕ} {m0 M ch : ℝ}
+    {z : Plan (IHist S)} {a : I → IHist S → ℝ}
+    (hopen : ∀ n, W.kap n = 1)
+    (hcore : W.VoteEq c z a)
+    (hcapital : ∀ n,
+      (1 - W.P.δ) * kN (W.full c) plain z n ≤ z n 0)
+    (hokW : InfOK W lbar k)
+    (hm0 : 0 < m0)
+    (hc : 0 < c)
+    (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M)
+    (hhyp : VHypT (W.full c) lbar M ch (fun _ => m0))
+    (hbox : z ∈ ZBox (W.full c) M ch) :
+    ∀ n, claimPriceL E z (fun n => z n 0) n = 1 := by
+  have hstands := lift_core_to_stands (W := W) hopen hcore hcapital
+    hokW hm0 hc hband hhyp hbox
+  intro n
+  rw [claimPriceL_eq hok z (fun n => z n 0) n]
+  unfold CoreClaimsBand.price
+  exact div_self ((hstands.m0_pos.trans_le (hstands.band n).1).ne')
+
 end CoreCommonWitnessAccounting
 
 #print axioms CoreCommonWitnessAccounting.complete_stands_force_unit_price
