@@ -58562,6 +58562,542 @@ theorem seqOffset_invariance_headline :
       seqPairOffset_donor_NEGATIVE.2.2.2.2⟩
 
 
+/-! ### Same bundle offset classification (R45)
+
+Statement first. R44 classified offsets of a given
+sequential equilibrium: an offset is again a sequential
+equilibrium exactly when it clears and raised contingent
+purchases stay nonnegative. This round proves the
+converse classification across equilibria at the same
+prices and sector tuples. For every economy, prices,
+sector tuples and plan families `plans` and `plans'`,
+if both are sequential equilibria and every household
+has the same consumption bundle in both, then `plans'`
+is exactly the offset of `plans` by the difference of
+contingent purchases, that difference clears at every
+node and strip, and the raised contingent purchases are
+nonnegative. Conversely, composing
+`seqEquilibrium_offset_iff` by name, an offset of an
+equilibrium with clearing and nonnegative raised
+contingent purchases is an equilibrium with the same
+bundle for every household. Together: at fixed prices
+and sector tuples, the equilibria sharing one bundle
+profile are exactly the clearing nonnegative offsets of
+any one of them. The two group pair offset at `1 / 16`
+witnesses two distinct equilibria with identical
+bundles and identical utility household by household,
+so prices, bundle and utility together do not select
+holdings.
+
+Proof route, no new primitive. Bundle equality is
+unfolded to field equalities for root goods, node
+goods, leaf goods, root strip and final contingent
+holdings; the bundle contains neither contingent
+purchases nor bonds. Node budget equality in both
+equilibria, with node spending equal by bundle
+equality, gives equality of the financing sum
+`(∑ k, P.r1 d k * a1 d k) + b d` at every household
+and node, which forces the bond field to be the offset
+bond field. Field extensionality is
+`seqPlan_ext_of_fields` by name. Clearing of the
+difference is the difference of the two contingent
+purchase clearing equations, and nonnegativity is
+feasibility of the second equilibrium. R44 is composed
+by name, not rederived.
+
+Status: PROVED as stated, as a classification of
+equilibria sharing a bundle profile at given prices
+and sector tuples. PARTIAL as equilibrium selection:
+equilibria with different bundle profiles are not
+classified here, and no claim is made that the bundle
+profile itself is unique. Price formation and
+selection dynamics remain OPEN; prices and sector
+tuples are given, not formed, and nothing here says
+which offset, if any, a market process reaches.
+
+Overlap audit, exact names reused.
+`seqPlan_ext_of_fields` for plan equality,
+`seqOffsetPlans_bundle` and
+`seqOffsetPlans_bundle_utility` for bundle and utility
+invariance, `seqEquilibrium_offset_iff` for the
+converse, `twoGroupStrict_pairOffset_witnesses` and
+`twoGroupStrictBasePlans_seqEquilibrium` for the
+witness, and `seqOffsetPlans_clearing_NEGATIVE` for
+the NEGATIVE.
+
+Leak table, R45.
+* Consumption bundle and utility: PAID unchanged,
+  household by household, in both directions.
+* Contingent strip leg and bond leg: CANCEL in each
+  household financing sum, and CANCEL in aggregate
+  under clearing of the difference. The strip
+  purchase is paid at the root and credited as resale
+  proceeds at the node; the bond holding is the
+  offsetting financing position. No new cash is
+  created.
+* Cash receivers, sector profit receiver, output
+  buyer, investment supplier, strip issuance
+  counterparty and averaging counterparty: NOWHERE,
+  as before. No averaging is used in this round.
+* Prices and sector tuples: given. Price formation
+  and selection dynamics: NOWHERE.
+
+Witness and NEGATIVE. The witness is the two group
+pair offset between households `0` and `1` at the
+false node with offset `1 / 16`: distinct equilibria,
+identical bundles, identical utility, contingent
+purchases and bonds moved by exactly `1 / 16` for
+household `0`. The NEGATIVE drops exactly the second
+equilibrium: the R44 clearing failure offset has the
+same bundle as the base equilibrium and nonnegative
+contingent purchases, but it is not a sequential
+equilibrium and its difference does not clear, so one
+equilibrium plus the same bundle does not classify
+without clearing and nonnegativity. -/
+
+/-- Bundle equality unfolded to field equalities,
+PROVED as stated: equal bundles give equal root
+goods, node goods, leaf goods, root strip holdings
+and final contingent holdings. Contingent purchases
+and bonds are not in the bundle and are not concluded
+here. -/
+theorem seqBundle_eq_fields {p q : SeqPlan D L G K}
+    (h : seqBundle p = seqBundle q) :
+    (∀ g, p.xRoot g = q.xRoot g)
+      ∧ (∀ d g, p.xMid d g = q.xMid d g)
+      ∧ (∀ d e g, p.xLeaf d e g = q.xLeaf d e g)
+      ∧ (∀ k, p.a0 k = q.a0 k)
+      ∧ ∀ d k, p.c1 d k = q.c1 d k :=
+  ⟨fun g => congrFun h (Sum.inl g),
+    fun d g => congrFun h (Sum.inr (Sum.inl (d, g))),
+    fun d e g =>
+      congrFun h (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))),
+    fun k =>
+      congrFun h (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))),
+    fun d k =>
+      congrFun h (Sum.inr (Sum.inr (Sum.inr
+        (Sum.inr (d, k)))))⟩
+
+/-- Same bundle offset classification, forward
+direction, PROVED as stated. Two sequential
+equilibria at the same prices and sector tuples with
+the same bundle for every household differ exactly by
+the contingent purchase difference offset: the second
+is the offset of the first by that difference, the
+difference clears at every node and strip, and raised
+contingent purchases are nonnegative. Bundle equality
+gives the consumption fields; node budget equality
+plus bundle equality gives financing sum equality at
+every household and node, which forces the bond
+field. -/
+theorem seqEquilibrium_sameBundle_offset
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans plans' : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans)
+    (heq' : seqEquilibrium J P z plans')
+    (hbundle : ∀ i,
+      seqBundle (plans' i) = seqBundle (plans i)) :
+    plans' = seqOffsetPlans plans
+        (fun i d k =>
+          (plans' i).a1 d k - (plans i).a1 d k) P
+      ∧ (∀ d k, ∑ i,
+          ((plans' i).a1 d k - (plans i).a1 d k) = 0)
+      ∧ ∀ i d k, 0 ≤ (plans i).a1 d k
+          + ((plans' i).a1 d k - (plans i).a1 d k) := by
+  have hfields : ∀ i,
+      (∀ g, (plans' i).xRoot g = (plans i).xRoot g)
+        ∧ (∀ d g, (plans' i).xMid d g
+            = (plans i).xMid d g)
+        ∧ (∀ d e g, (plans' i).xLeaf d e g
+            = (plans i).xLeaf d e g)
+        ∧ (∀ k, (plans' i).a0 k = (plans i).a0 k)
+        ∧ ∀ d k, (plans' i).c1 d k
+            = (plans i).c1 d k :=
+    fun i => seqBundle_eq_fields (hbundle i)
+  have hfin : ∀ i d,
+      (∑ k, P.r1 d k * (plans' i).a1 d k)
+          + (plans' i).b d
+        = (∑ k, P.r1 d k * (plans i).a1 d k)
+          + (plans i).b d := by
+    intro i d
+    have hspend : seqMidSpend P (plans' i) d
+        = seqMidSpend P (plans i) d := by
+      unfold seqMidSpend
+      simp only [(hfields i).2.1, (hfields i).2.2.1,
+        (hfields i).2.2.2.2]
+    have hmid := (heq.2.1 i).2.2.1 d
+    have hmid' := (heq'.2.1 i).2.2.1 d
+    unfold seqMidResources at hmid hmid'
+    linarith
+  have hbond : ∀ i d, (plans' i).b d
+      = (plans i).b d
+        - ∑ k, P.r1 d k
+          * ((plans' i).a1 d k - (plans i).a1 d k) := by
+    intro i d
+    have hsum : (∑ k, P.r1 d k
+          * ((plans' i).a1 d k - (plans i).a1 d k))
+        = (∑ k, P.r1 d k * (plans' i).a1 d k)
+          - ∑ k, P.r1 d k * (plans i).a1 d k := by
+      rw [← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro k _
+      ring
+    have h := hfin i d
+    linarith
+  refine ⟨?_, ?_, ?_⟩
+  · funext i
+    refine seqPlan_ext_of_fields (hfields i).1
+      (hfields i).2.1 (hfields i).2.2.1
+      (hfields i).2.2.2.1 ?_ (hfields i).2.2.2.2 ?_
+    · intro d k
+      show (plans' i).a1 d k
+          = (plans i).a1 d k
+            + ((plans' i).a1 d k - (plans i).a1 d k)
+      ring
+    · intro d
+      exact hbond i d
+  · intro d k
+    have ha1clear := heq.2.2.2.2.2.2.2.1 d k
+    have ha1clear' := heq'.2.2.2.2.2.2.2.1 d k
+    rw [Finset.sum_sub_distrib, ha1clear', ha1clear,
+      sub_self]
+  · intro i d k
+    have hnn := (heq'.2.1 i).1.2.2.2.2.1 d k
+    linarith
+
+/-- Same bundle offset classification, converse
+direction, PROVED as stated by composing
+`seqEquilibrium_offset_iff` and `seqOffsetPlans_bundle`
+by name: an offset of a sequential equilibrium whose
+offset clears and whose raised contingent purchases
+are nonnegative is a sequential equilibrium with the
+same bundle for every household. -/
+theorem seqEquilibrium_offset_sameBundle
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (delta : I -> D -> K -> ℝ)
+    (heq : seqEquilibrium J P z plans)
+    (hclear : ∀ d k, ∑ i, delta i d k = 0)
+    (ha1nn : ∀ i d k,
+      0 ≤ (plans i).a1 d k + delta i d k) :
+    seqEquilibrium J P z (seqOffsetPlans plans delta P)
+      ∧ ∀ i, seqBundle (seqOffsetPlans plans delta P i)
+          = seqBundle (plans i) :=
+  ⟨(seqEquilibrium_offset_iff J P z plans delta
+      heq).mpr ⟨hclear, ha1nn⟩,
+    fun i => seqOffsetPlans_bundle plans delta P i⟩
+
+/-- Same bundle offset classification as an exact
+equivalence, PROVED as stated by composing the two
+directions by name: given one sequential equilibrium,
+a plan family is a sequential equilibrium with the
+same bundle for every household exactly when it is a
+clearing offset of the given equilibrium with
+nonnegative raised contingent purchases. Equilibria
+with different bundle profiles are not classified. -/
+theorem seqEquilibrium_sameBundle_iff_offset
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans plans' : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) :
+    (seqEquilibrium J P z plans'
+        ∧ ∀ i, seqBundle (plans' i)
+            = seqBundle (plans i))
+      ↔ ∃ delta : I -> D -> K -> ℝ,
+          plans' = seqOffsetPlans plans delta P
+            ∧ (∀ d k, ∑ i, delta i d k = 0)
+            ∧ ∀ i d k, 0 ≤ (plans i).a1 d k
+                + delta i d k := by
+  constructor
+  · rintro ⟨heq', hbundle⟩
+    obtain ⟨hplans, hclear, ha1nn⟩ :=
+      seqEquilibrium_sameBundle_offset J P z plans
+        plans' heq heq' hbundle
+    exact ⟨fun i d k =>
+      (plans' i).a1 d k - (plans i).a1 d k,
+      hplans, hclear, ha1nn⟩
+  · rintro ⟨delta, hplans, hclear, ha1nn⟩
+    obtain ⟨heqoff, hbundle⟩ :=
+      seqEquilibrium_offset_sameBundle J P z plans
+        delta heq hclear ha1nn
+    refine ⟨?_, ?_⟩
+    · rw [hplans]
+      exact heqoff
+    · intro i
+      rw [hplans]
+      exact hbundle i
+
+/-- Two group witness, PROVED as stated composing
+`twoGroupStrict_pairOffset_witnesses`,
+`twoGroupStrictBasePlans_seqEquilibrium` and
+`seqOffsetPlans_bundle_utility` by name. The pair
+offset between households `0` and `1` at the false
+node with offset `1 / 16` and the base plans are
+distinct sequential equilibria at the same prices
+with identical bundles and identical utility for
+every household, while household `0` contingent
+purchases rise by exactly `1 / 16` and its bond
+holding falls by exactly `1 / 16`. Prices, bundle and
+utility together do not select holdings. -/
+theorem twoGroupStrict_sameBundle_offset_witness :
+    seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector
+        twoGroupStrictBasePlans
+    ∧ seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector
+        (seqOffsetPlans twoGroupStrictBasePlans
+          (seqPairOffsetDelta 0 1 false () (1 / 16))
+          twoGroupPrices)
+    ∧ seqOffsetPlans twoGroupStrictBasePlans
+          (seqPairOffsetDelta 0 1 false () (1 / 16))
+          twoGroupPrices
+        ≠ twoGroupStrictBasePlans
+    ∧ (∀ i, seqBundle (seqOffsetPlans
+          twoGroupStrictBasePlans
+          (seqPairOffsetDelta 0 1 false () (1 / 16))
+          twoGroupPrices i)
+        = seqBundle (twoGroupStrictBasePlans i))
+    ∧ (∀ i, twoGroupStrictJointEconomy.E.U i
+          (planLeafWithDividends
+            (sectorOutMid cornerSector)
+            (sectorOutLeaf cornerSector)
+            (seqBundle (seqOffsetPlans
+              twoGroupStrictBasePlans
+              (seqPairOffsetDelta 0 1 false () (1 / 16))
+              twoGroupPrices i)))
+        = twoGroupStrictJointEconomy.E.U i
+            (planLeafWithDividends
+              (sectorOutMid cornerSector)
+              (sectorOutLeaf cornerSector)
+              (seqBundle (twoGroupStrictBasePlans i))))
+    ∧ (seqOffsetPlans twoGroupStrictBasePlans
+          (seqPairOffsetDelta 0 1 false () (1 / 16))
+          twoGroupPrices 0).a1 false ()
+        = (twoGroupStrictBasePlans 0).a1 false ()
+          + 1 / 16
+    ∧ (seqOffsetPlans twoGroupStrictBasePlans
+          (seqPairOffsetDelta 0 1 false () (1 / 16))
+          twoGroupPrices 0).b false
+        = (twoGroupStrictBasePlans 0).b false
+          - 1 / 16 := by
+  have ha1 : (seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices 0).a1 false ()
+      = (twoGroupStrictBasePlans 0).a1 false ()
+        + 1 / 16 := by
+    norm_num [seqOffsetPlans, seqPairOffsetDelta]
+  have hb : (seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices 0).b false
+      = (twoGroupStrictBasePlans 0).b false
+        - 1 / 16 := by
+    norm_num [seqOffsetPlans, seqPairOffsetDelta,
+      twoGroupPrices, Finset.univ_unique]
+  refine ⟨twoGroupStrictBasePlans_seqEquilibrium,
+    twoGroupStrict_pairOffset_witnesses.2.2.2.1,
+    fun h => ?_,
+    fun i => seqOffsetPlans_bundle _ _ _ i,
+    fun i => (seqOffsetPlans_bundle_utility
+      twoGroupStrictJointEconomy cornerSector
+      twoGroupStrictBasePlans
+      (seqPairOffsetDelta 0 1 false () (1 / 16))
+      twoGroupPrices i).2,
+    ha1, hb⟩
+  have hcoord := congrArg
+    (fun plans => (plans 0).a1 false ()) h
+  rw [ha1] at hcoord
+  linarith
+
+/-- NEGATIVE dropping exactly the second equilibrium,
+PROVED as stated composing
+`seqOffsetPlans_clearing_NEGATIVE`,
+`twoGroupStrictBasePlans_seqEquilibrium` and
+`seqOffsetPlans_bundle` by name. The offset
+concentrated on household `0` at the false node has
+the same bundle as the base equilibrium for every
+household and nonnegative contingent purchases, but
+its difference sums to `1 / 16`, not zero, and it is
+not a sequential equilibrium. One equilibrium plus
+the same bundle does not classify without clearing
+and nonnegativity. -/
+theorem seqOffsetPlans_sameBundle_NEGATIVE :
+    seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector
+        twoGroupStrictBasePlans
+    ∧ (∀ i, seqBundle (seqOffsetPlans
+          twoGroupStrictBasePlans
+          (fun i d _ => if i = 0 ∧ d = false
+            then 1 / 16 else 0)
+          twoGroupPrices i)
+        = seqBundle (twoGroupStrictBasePlans i))
+    ∧ (∀ i d k, 0 ≤ (seqOffsetPlans
+          twoGroupStrictBasePlans
+          (fun i d _ => if i = 0 ∧ d = false
+            then 1 / 16 else 0)
+          twoGroupPrices i).a1 d k)
+    ∧ (∑ i, (fun i d _ => if i = 0 ∧ d = false
+          then (1 / 16 : ℝ) else 0) i false ()) = 1 / 16
+    ∧ ¬ (∀ d k, ∑ i, (fun i d _ => if i = 0 ∧ d = false
+          then (1 / 16 : ℝ) else 0) i d k = 0)
+    ∧ ¬ seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector
+        (seqOffsetPlans twoGroupStrictBasePlans
+          (fun i d _ => if i = 0 ∧ d = false
+            then 1 / 16 else 0)
+          twoGroupPrices) := by
+  obtain ⟨ha1nn, -, hnot⟩ :=
+    seqOffsetPlans_clearing_NEGATIVE
+  have hsum : (∑ i, (fun i d _ => if i = 0 ∧ d = false
+        then (1 / 16 : ℝ) else 0) i false ()) = 1 / 16 := by
+    norm_num [Fin.sum_univ_four]
+  refine ⟨twoGroupStrictBasePlans_seqEquilibrium,
+    fun i => seqOffsetPlans_bundle _ _ _ i,
+    ha1nn, hsum, fun hclear => ?_, hnot⟩
+  rw [hclear false ()] at hsum
+  norm_num at hsum
+
+/-- R45 headline, PROVED as stated as a classification
+of equilibria sharing a bundle profile at given
+prices and sector tuples, and PARTIAL as equilibrium
+selection. The forward classification with every
+conjunct retained, the converse through
+`seqEquilibrium_offset_iff`, the exact equivalence,
+the two group witness with distinct equilibria,
+identical bundles and identical utility at offset
+`1 / 16`, and the NEGATIVE dropping exactly the
+second equilibrium. Equilibria with different bundle
+profiles are not classified; price formation and
+selection dynamics remain OPEN. -/
+theorem seqSameBundle_offset_classification_headline :
+    (∀ (J : JointLeafEconomy I K D L G)
+        (P : SeqPrices D L G K)
+        (z : K -> TreeTuple D L G)
+        (plans plans' : I -> SeqPlan D L G K),
+      seqEquilibrium J P z plans ->
+      seqEquilibrium J P z plans' ->
+      (∀ i, seqBundle (plans' i)
+          = seqBundle (plans i)) ->
+      plans' = seqOffsetPlans plans
+          (fun i d k =>
+            (plans' i).a1 d k - (plans i).a1 d k) P
+        ∧ (∀ d k, ∑ i,
+            ((plans' i).a1 d k
+              - (plans i).a1 d k) = 0)
+        ∧ ∀ i d k, 0 ≤ (plans i).a1 d k
+            + ((plans' i).a1 d k
+              - (plans i).a1 d k))
+    ∧ (∀ (J : JointLeafEconomy I K D L G)
+        (P : SeqPrices D L G K)
+        (z : K -> TreeTuple D L G)
+        (plans : I -> SeqPlan D L G K)
+        (delta : I -> D -> K -> ℝ),
+      seqEquilibrium J P z plans ->
+      (∀ d k, ∑ i, delta i d k = 0) ->
+      (∀ i d k, 0 ≤ (plans i).a1 d k + delta i d k) ->
+      seqEquilibrium J P z
+          (seqOffsetPlans plans delta P)
+        ∧ ∀ i, seqBundle
+            (seqOffsetPlans plans delta P i)
+          = seqBundle (plans i))
+    ∧ (∀ (J : JointLeafEconomy I K D L G)
+        (P : SeqPrices D L G K)
+        (z : K -> TreeTuple D L G)
+        (plans plans' : I -> SeqPlan D L G K),
+      seqEquilibrium J P z plans ->
+      ((seqEquilibrium J P z plans'
+          ∧ ∀ i, seqBundle (plans' i)
+              = seqBundle (plans i))
+        ↔ ∃ delta : I -> D -> K -> ℝ,
+            plans' = seqOffsetPlans plans delta P
+              ∧ (∀ d k, ∑ i, delta i d k = 0)
+              ∧ ∀ i d k, 0 ≤ (plans i).a1 d k
+                  + delta i d k))
+    ∧ (seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          twoGroupStrictBasePlans
+        ∧ seqEquilibrium twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector
+            (seqOffsetPlans twoGroupStrictBasePlans
+              (seqPairOffsetDelta 0 1 false () (1 / 16))
+              twoGroupPrices)
+        ∧ seqOffsetPlans twoGroupStrictBasePlans
+              (seqPairOffsetDelta 0 1 false () (1 / 16))
+              twoGroupPrices
+            ≠ twoGroupStrictBasePlans
+        ∧ (∀ i, seqBundle (seqOffsetPlans
+              twoGroupStrictBasePlans
+              (seqPairOffsetDelta 0 1 false () (1 / 16))
+              twoGroupPrices i)
+            = seqBundle (twoGroupStrictBasePlans i))
+        ∧ (∀ i, twoGroupStrictJointEconomy.E.U i
+              (planLeafWithDividends
+                (sectorOutMid cornerSector)
+                (sectorOutLeaf cornerSector)
+                (seqBundle (seqOffsetPlans
+                  twoGroupStrictBasePlans
+                  (seqPairOffsetDelta 0 1 false ()
+                    (1 / 16))
+                  twoGroupPrices i)))
+            = twoGroupStrictJointEconomy.E.U i
+                (planLeafWithDividends
+                  (sectorOutMid cornerSector)
+                  (sectorOutLeaf cornerSector)
+                  (seqBundle
+                    (twoGroupStrictBasePlans i))))
+        ∧ (seqOffsetPlans twoGroupStrictBasePlans
+              (seqPairOffsetDelta 0 1 false () (1 / 16))
+              twoGroupPrices 0).a1 false ()
+            = (twoGroupStrictBasePlans 0).a1 false ()
+              + 1 / 16
+        ∧ (seqOffsetPlans twoGroupStrictBasePlans
+              (seqPairOffsetDelta 0 1 false () (1 / 16))
+              twoGroupPrices 0).b false
+            = (twoGroupStrictBasePlans 0).b false
+              - 1 / 16)
+    ∧ (seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          twoGroupStrictBasePlans
+        ∧ (∀ i, seqBundle (seqOffsetPlans
+              twoGroupStrictBasePlans
+              (fun i d _ => if i = 0 ∧ d = false
+                then 1 / 16 else 0)
+              twoGroupPrices i)
+            = seqBundle (twoGroupStrictBasePlans i))
+        ∧ (∀ i d k, 0 ≤ (seqOffsetPlans
+              twoGroupStrictBasePlans
+              (fun i d _ => if i = 0 ∧ d = false
+                then 1 / 16 else 0)
+              twoGroupPrices i).a1 d k)
+        ∧ (∑ i, (fun i d _ => if i = 0 ∧ d = false
+              then (1 / 16 : ℝ) else 0) i false ())
+            = 1 / 16
+        ∧ ¬ (∀ d k, ∑ i,
+              (fun i d _ => if i = 0 ∧ d = false
+                then (1 / 16 : ℝ) else 0) i d k = 0)
+        ∧ ¬ seqEquilibrium twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector
+            (seqOffsetPlans twoGroupStrictBasePlans
+              (fun i d _ => if i = 0 ∧ d = false
+                then 1 / 16 else 0)
+              twoGroupPrices)) :=
+  ⟨fun J P z plans plans' heq heq' hbundle =>
+      seqEquilibrium_sameBundle_offset J P z plans
+        plans' heq heq' hbundle,
+    fun J P z plans delta heq hclear ha1nn =>
+      seqEquilibrium_offset_sameBundle J P z plans
+        delta heq hclear ha1nn,
+    fun J P z plans plans' heq =>
+      seqEquilibrium_sameBundle_iff_offset J P z plans
+        plans' heq,
+    twoGroupStrict_sameBundle_offset_witness,
+    seqOffsetPlans_sameBundle_NEGATIVE⟩
+
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -59664,3 +60200,10 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrict_pairOffset_witnesses
 #print axioms GeneralOwnershipTreeTrade.seqPairOffset_donor_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.seqOffset_invariance_headline
+#print axioms GeneralOwnershipTreeTrade.seqBundle_eq_fields
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_sameBundle_offset
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_offset_sameBundle
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_sameBundle_iff_offset
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_offset_witness
+#print axioms GeneralOwnershipTreeTrade.seqOffsetPlans_sameBundle_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.seqSameBundle_offset_classification_headline
