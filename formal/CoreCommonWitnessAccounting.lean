@@ -259,6 +259,44 @@ theorem unit_price_flagship_to_complete
     CompleteLoopVoteNode.node_chain (infinite_follows hP) hx0 hkeep hlinks
   exact ⟨hcore.1, hchain, hsplit⟩
 
+
+/-- **Existence of a complete-loop witness with a conditional common lift.**
+The infinite-horizon construction supplies the feasibility and plan-band
+certificates. If financing remains open and carried capital satisfies the
+survival inequality along that witness, the very same plans admit the Stands
+representation. No allocation or household ballot is changed. -/
+theorem complete_no_last_date_conditional_stands [Nonempty S] [Nonempty I]
+    (b : VoteBase D lbar)
+    (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1)
+    (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
+    (hP : ∀ h s, 0 < P h s) (hP1 : ∀ h, ∑ s, P h s = 1)
+    (hlev : ∀ n : IHist S, (levyAt e x0 f (ihl n) : ℝ) * u ≤ lbar)
+    (hrow : ∀ n, row (itree S) (fun n => switchAt e x0 f (ihl n)) n ≤ k)
+    (hopen : ∀ n, (onTree e x0 f P D u).kap n = 1) :
+    ∃ (m0 M cT ch : ℝ) (z : Plan (IHist S)) (a : I → IHist S → ℝ),
+      0 < m0 ∧ 0 < cT ∧
+      Complete e x0 f P D u cT z a ∧
+      (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
+      (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
+      (∀ n, (1 - (onTree e x0 f P D u).P.δ) *
+        kN ((onTree e x0 f P D u).full cT) plain z n ≤ z n 0) ∧
+      ((∀ n, (1 - (onTree e x0 f P D u).P.δ) *
+        kN ((onTree e x0 f P D u).full cT) plain z n ≤ z n 0) →
+        Stands (onTree e x0 f P D u) lbar k m0 M m0 M cT ch z
+          (fun n => z n 0) a) := by
+  obtain ⟨m0, M, cT, ch, z, a, hm0, hc, hcomplete, hband, hcap, hhyp, hbox⟩ :=
+    CompleteLoopVoteTreeJoin.complete_no_last_date_with_certificates
+      (e := e) (x0 := x0) (f := f) (P := P) (D := D) (u := u)
+      (lbar := lbar) (k := k) b hj hu hx0 hP hP1 hlev hrow
+  have hok : InfOK (onTree e x0 f P D u) lbar k :=
+    CompleteLoopVoteTreeJoin.onTree_ok hu hP hP1 hlev hrow
+  refine ⟨m0, M, cT, ch, z, a, hm0, hc, hcomplete, hband, hcap, ?_, ?_⟩
+  · intro n
+    exact (le_of_lt (hcomplete.votes.pos.1 n)).trans (le_of_lt (hcomplete.votes.pos.2 n))
+  · intro hcapital
+    exact complete_to_stands hcomplete hopen hcapital hok hm0 hc hband hhyp hbox
+
+
 end CoreCommonWitnessAccounting
 
 #print axioms CoreCommonWitnessAccounting.complete_stands_force_unit_price
