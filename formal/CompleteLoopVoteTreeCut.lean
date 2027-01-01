@@ -192,6 +192,10 @@ structure SupportProb [Fintype S] (W : VInf S I κ J) : Prop where
 unconditional history probability is positive. -/
 def Supported (W : VInf S I κ J) (n : IHist S) : Prop := 0 < W.pr n
 
+/-- Classical decidability is used only to split histories by positive mass. -/
+local instance (p : Prop) : Decidable p := Classical.propDecidable p
+
+
 /-- Probability-weighted node data are determined entirely by
 their values on the probability support. At an unsupported history the
 unconditional probability is zero, so its contribution vanishes. -/
@@ -300,9 +304,6 @@ theorem SupportProb.root_supported [Fintype S] {W : VInf S I κ J}
 original history space, so economic objects remain indexed by their
 original histories without changing their values. -/
 abbrev SupportHist (W : VInf S I κ J) := {n : IHist S // Supported W n}
-
-/-- Classical decidability is used only to split histories by positive mass. -/
-local instance (p : Prop) : Decidable p := Classical.propDecidable p
 
 /-- The parent of a supported non-root history is itself supported. -/
 theorem SupportProb.parent_supported [Fintype S] {W : VInf S I κ J}
