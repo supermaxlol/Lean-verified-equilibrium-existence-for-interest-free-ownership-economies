@@ -227,6 +227,56 @@ theorem complete_no_last_date [Fintype St] [DecidableEq St] [Nonempty St] [Nonem
     (node_links b (fun n => mul_nonneg (Nat.cast_nonneg _) hu) hlev hkept hK hC hf)
   exact ⟨m0, M, cT, ch, z, a, h1, h2, ⟨hv, hch, hsp⟩, hband, hcap⟩
 
+/-- **The complete loop with its existence certificates (PROVED).**
+This companion retains the VHypT and ZBox certificates produced by
+vote_equilibrium_no_last_date, alongside the complete-loop witness. It does
+not alter the original theorem's interface. -/
+theorem complete_no_last_date_with_certificates [Fintype St] [DecidableEq St]
+    [Nonempty St] [Nonempty I]
+    (b : VoteBase D lbar)
+    (hj : ∀ j, 0 < D.ℓ j ∨ D.P.β j * (1 - D.P.δ) ^ (1 - D.σ j) < 1)
+    (hu : 0 ≤ u) (hx0 : InstitutionalViability x0)
+    (hP : ∀ h s, 0 < P h s) (hP1 : ∀ h, ∑ s, P h s = 1)
+    (hlev : ∀ n : IHist St, (levyAt e x0 f (ihl n) : ℝ) * u ≤ lbar)
+    (hrow : ∀ n, row (itree St) (fun n => switchAt e x0 f (ihl n)) n ≤ k) :
+    ∃ (m0 M cT ch : ℝ) (z : Plan (IHist St)) (a : I → IHist St → ℝ),
+      0 < m0 ∧ 0 < cT ∧
+      Complete e x0 f P D u cT z a ∧
+      (∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M) ∧
+      (∀ n, cT ≤ z n 1 ∧ z n 1 ≤ ch) ∧
+      VHypT ((onTree e x0 f P D u).full cT) lbar M ch (fun _ => m0) ∧
+      z ∈ ZBox ((onTree e x0 f P D u).full cT) M ch := by
+  obtain ⟨m0, M, cT, ch, z, a, h1, h2, hv, hband, hcap, hfull, hzB⟩ :=
+    vote_equilibrium_no_last_date (W := onTree e x0 f P D u) b
+      (onTree_ok hu hP hP1 hlev hrow) hj
+  let V := voteOn (itree St) ihl e x0 f P D u (fun _ => cT)
+  have hK : ∀ n, 0 < kN V plain z n := fun n => by
+    show 0 < kN ((onTree e x0 f P D u).full cT) plain z n
+    unfold kN
+    rcases ((onTree e x0 f P D u).full cT).tr.par n with _ | p
+    · exact b.reg.K0_pos
+    · exact h1.trans_le (hband p).1
+  have hC : ∀ n, 0 < cap V z n := fun n => by
+    show 0 < cap ((onTree e x0 f P D u).full cT) z n
+    unfold cap
+    rcases ((onTree e x0 f P D u).full cT).tr.par n with _ | p
+    · exact CompleteLoopRationed.capTot_pos b.reg
+    · exact h2.trans_le (hcap p).1
+  have hf : ∀ n, Inner V n → baseN V z n ≤ topN V plain z n := fun n hi => by
+    have hbase := base_le_top hfull hzB n
+    have htop := topN_plain (V := (onTree e x0 f P D u).full cT)
+      (ψ := fun _ => m0) (M := M) (fun n _ => hband n) hi
+    rw [htop] at hbase
+    exact hbase
+  have hkept : Kept V z a :=
+    ⟨hv.limits, hv.pos, hv.clear, hv.build, hv.split_mem, hv.share_mem⟩
+  obtain ⟨hch, hsp⟩ := node_chain (infinite_follows hP) hx0 hkept
+    (node_links b (fun n => mul_nonneg (Nat.cast_nonneg _) hu)
+      hlev hkept hK hC hf)
+  have hcomplete : Complete e x0 f P D u cT z a :=
+    ⟨hv, hch, hsp⟩
+  exact ⟨m0, M, cT, ch, z, a, h1, h2, hcomplete, hband, hcap, hfull, hzB⟩
+
 /-! ## Chosen hours -/
 
 /-- **With chosen hours, the labour market clears at every node (PROVED).** The
