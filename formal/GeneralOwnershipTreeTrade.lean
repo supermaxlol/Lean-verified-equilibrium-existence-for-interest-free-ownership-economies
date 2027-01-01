@@ -47249,6 +47249,433 @@ budgets, dividends are PAID in kind once, the gap cash
 is NOWHERE, and sector profit receiver, output buyer
 and investment supplier remain NOWHERE. -/
 
+/-! R35: equilibrium price set of the fixed exponential
+economy, coordinate form, and compactness of its
+closure. PROVED as stated, PARTIAL as a general claim.
+R34 proved every price field lies in a fixed positive
+interval at every equilibrium of the fixed economy.
+This round encodes the twelve price coordinates
+(root spot, two intermediate spot, four leaf forward,
+root strip, two resale strip, two bond) as a point of
+`Fin 12 -> ℝ`, defines the equilibrium price set as
+the coordinate image of sequential equilibria, and
+proves it is nonempty, contained in one explicit
+positive box, and that its closure is compact, with
+every sequence of equilibrium price coordinates having
+a subsequence converging to a closure point whose root
+and intermediate spot coordinates are one and whose
+every coordinate keeps the positive box bounds. The
+closedness of the price set itself is not proved: a
+closure point is not shown to be the price coordinate
+of an equilibrium, and that limit equilibrium
+question, with plans and sector tuple convergence, is
+OPEN. No general economy claim is made: the box is
+the R34 fixed economy bounds by name, the spot
+coordinates are one by unit goods normalisation, and
+the coordinate encoding drops the `SeqPrices` proof
+fields, positivity being recovered only as the box
+lower bound. Caveats, worst first: compactness of the
+closure of a bounded finite dimensional set is the
+standard bounded closure argument, the new content is
+nonemptiness and the uniform positive box at every
+equilibrium; dropping the fixed weight destroys even
+boundedness, since over the weighted class the root
+strip price is unbounded above by the R33 lower bound
+at large weight, so the weighted price set closure is
+not compact, the NEGATIVE below; price formation,
+uniqueness, sharpness and regularity in prices remain
+OPEN. Leak table: no new quantity is paid to anyone in
+this round; at equilibrium the bond leg is PAID lender
+to issuer and CANCELS in aggregate, leaf forward
+purchases are PAID in node budgets, dividends are
+PAID in kind once, the strip gap cash is NOWHERE, and
+sector profit receiver, output buyer and investment
+supplier remain NOWHERE. -/
+
+/-- The twelve sequential price coordinates at unit
+goods: root spot, intermediate spot at both nodes,
+leaf forward at all four leaf nodes, root strip,
+resale strip at both nodes, bond at both nodes. The
+`SeqPrices` proof fields are not coordinates. -/
+def seqPriceCoord (P : SeqPrices Bool Bool Unit Unit) :
+    Fin 12 -> ℝ :=
+  ![P.piRoot (), P.piMid false (), P.piMid true (),
+    P.piLeaf false false (), P.piLeaf false true (),
+    P.piLeaf true false (), P.piLeaf true true (),
+    P.q0 (), P.r1 false (), P.r1 true (),
+    P.rho false, P.rho true]
+
+/-- Equilibrium price coordinate set of the fixed
+exponential economy: coordinates of sequential
+equilibrium prices, sector tuple and plans existential
+inside. -/
+def expEqPriceSet : Set (Fin 12 -> ℝ) :=
+  {v | ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium expJointEconomy P z plans
+        ∧ v = seqPriceCoord P}
+
+/-- Equilibrium price coordinate set of the whole
+weighted class, weight existential inside. Dropping
+the fixed weight is the NEGATIVE direction below. -/
+def weightedEqPriceSet : Set (Fin 12 -> ℝ) :=
+  {v | ∃ (t : ℝ) (ht : 0 < t)
+      (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium (weightedJointEconomy t ht) P z plans
+        ∧ v = seqPriceCoord P}
+
+/-- The fixed economy equilibrium price set is
+nonempty, by sequential market existence by name under
+box largeness by name. -/
+theorem expEqPriceSet_nonempty : expEqPriceSet.Nonempty := by
+  obtain ⟨P, z, plans, heq⟩ :=
+    jointLeaf_sequential_market_exists expJointEconomy
+      expJoint_boxLarge
+  exact ⟨seqPriceCoord P, P, z, plans, heq, rfl⟩
+
+/-- Every equilibrium price coordinate of the fixed
+economy lies in the explicit positive box
+`exp (-5) / 4` to `24 * exp 4`, from the R34 all price
+bounds by name. The box is crude and uniform over
+coordinates; sharpness is not claimed. -/
+theorem expEqPriceSet_subset_box :
+    ∀ v ∈ expEqPriceSet, ∀ i : Fin 12,
+      Real.exp (-5) / 4 ≤ v i ∧ v i ≤ 24 * Real.exp 4 := by
+  rintro v ⟨P, z, plans, heq, rfl⟩ i
+  obtain ⟨hroot, hmid, hq0_ge, hq0_le, hr1, hrho, hpi⟩ :=
+    expJoint_all_prices_bounds_of_seqEquilibrium
+      P z plans heq
+  have he5 : (0 : ℝ) < Real.exp (-5) := Real.exp_pos _
+  have he4 : (0 : ℝ) < Real.exp (-4) := Real.exp_pos _
+  have he2 : (0 : ℝ) < Real.exp 2 := Real.exp_pos _
+  have he4p : (0 : ℝ) < Real.exp 4 := Real.exp_pos _
+  have h55 : Real.exp (-5) ≤ Real.exp (-4) :=
+    Real.exp_le_exp.mpr (by norm_num)
+  have h51 : Real.exp (-5) ≤ 1 := by
+    have h := Real.exp_le_exp.mpr
+      (show (-5 : ℝ) ≤ 0 by norm_num)
+    simpa using h
+  have h24 : Real.exp 2 ≤ Real.exp 4 :=
+    Real.exp_le_exp.mpr (by norm_num)
+  have h14 : (1 : ℝ) ≤ Real.exp 4 := by
+    have h := Real.exp_le_exp.mpr
+      (show (0 : ℝ) ≤ 4 by norm_num)
+    simpa using h
+  fin_cases i <;>
+    simp only [seqPriceCoord, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons,
+      Matrix.cons_val_succ, Matrix.tail_cons] <;>
+    constructor <;> linarith [hroot, hmid false, hmid true,
+      hq0_ge, hq0_le, (hr1 false).1, (hr1 false).2,
+      (hr1 true).1, (hr1 true).2, (hrho false).1,
+      (hrho false).2, (hrho true).1, (hrho true).2,
+      (hpi false false).1, (hpi false false).2,
+      (hpi false true).1, (hpi false true).2,
+      (hpi true false).1, (hpi true false).2,
+      (hpi true true).1, (hpi true true).2,
+      he5, he4, he2, he4p, h55, h51, h24, h14]
+
+/-- Spot coordinates on the fixed economy equilibrium
+price set: root and both intermediate spot coordinates
+are one, by unit goods normalisation in the R34 all
+price bounds by name. -/
+theorem expEqPriceSet_spot_eq_one :
+    ∀ v ∈ expEqPriceSet,
+      v 0 = 1 ∧ v 1 = 1 ∧ v 2 = 1 := by
+  rintro v ⟨P, z, plans, heq, rfl⟩
+  obtain ⟨hroot, hmid, -⟩ :=
+    expJoint_all_prices_bounds_of_seqEquilibrium
+      P z plans heq
+  refine ⟨?_, ?_, ?_⟩ <;>
+    simp only [seqPriceCoord, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons,
+      Matrix.cons_val_succ, Matrix.tail_cons]
+  · exact hroot
+  · exact hmid false
+  · exact hmid true
+
+/-- The closure of the fixed economy equilibrium price
+set is contained in the same positive box, by closure
+minimality against the closed box. A closure point is
+not shown to be an equilibrium price coordinate. -/
+theorem closure_expEqPriceSet_subset_box :
+    ∀ v ∈ closure expEqPriceSet, ∀ i : Fin 12,
+      Real.exp (-5) / 4 ≤ v i ∧ v i ≤ 24 * Real.exp 4 := by
+  have hsub : expEqPriceSet ⊆
+      Set.pi Set.univ
+        (fun _ : Fin 12 =>
+          Set.Icc (Real.exp (-5) / 4) (24 * Real.exp 4)) := by
+    intro v hv i _
+    exact expEqPriceSet_subset_box v hv i
+  have hclosed : IsClosed
+      (Set.pi Set.univ
+        (fun _ : Fin 12 =>
+          Set.Icc (Real.exp (-5) / 4) (24 * Real.exp 4))) :=
+    isClosed_univ_pi fun _ => isClosed_Icc
+  intro v hv i
+  exact closure_minimal hsub hclosed hv i (Set.mem_univ i)
+
+/-- Spot coordinates on the closure: root and both
+intermediate spot coordinates stay one at every
+closure point, by closure minimality against each
+closed coordinate equality set. -/
+theorem closure_expEqPriceSet_spot_eq_one :
+    ∀ v ∈ closure expEqPriceSet,
+      v 0 = 1 ∧ v 1 = 1 ∧ v 2 = 1 := by
+  intro v hv
+  have hcoord : ∀ j : Fin 12,
+      (∀ w ∈ expEqPriceSet, w j = 1) ->
+      v j = 1 := by
+    intro j hj
+    have hsub : expEqPriceSet ⊆ {w : Fin 12 -> ℝ | w j = 1} :=
+      fun w hw => hj w hw
+    have hclosed : IsClosed {w : Fin 12 -> ℝ | w j = 1} :=
+      isClosed_eq (continuous_apply j) continuous_const
+    exact closure_minimal hsub hclosed hv
+  exact ⟨hcoord 0 fun w hw =>
+      (expEqPriceSet_spot_eq_one w hw).1,
+    hcoord 1 fun w hw =>
+      (expEqPriceSet_spot_eq_one w hw).2.1,
+    hcoord 2 fun w hw =>
+      (expEqPriceSet_spot_eq_one w hw).2.2⟩
+
+/-- Compactness of the closure of the fixed economy
+equilibrium price set: the closure is a closed subset
+of the compact explicit box. This is compactness of
+the closure only; closedness of the price set itself,
+and that a closure point is an equilibrium price,
+remain OPEN. -/
+theorem isCompact_closure_expEqPriceSet :
+    IsCompact (closure expEqPriceSet) := by
+  have hbox : IsCompact
+      (Set.pi Set.univ
+        (fun _ : Fin 12 =>
+          Set.Icc (Real.exp (-5) / 4) (24 * Real.exp 4))) :=
+    isCompact_univ_pi fun _ => isCompact_Icc
+  refine hbox.of_isClosed_subset isClosed_closure ?_
+  intro v hv i _
+  exact closure_expEqPriceSet_subset_box v hv i
+
+/-- Sequential form: every sequence of fixed economy
+equilibrium price coordinates has a subsequence
+converging to a closure point with spot coordinates
+one and every coordinate in the positive box. The
+limit is not shown to be an equilibrium price. -/
+theorem expEqPriceSet_seq_tendsto_subseq_closure
+    (u : ℕ -> Fin 12 -> ℝ)
+    (hu : ∀ n, u n ∈ expEqPriceSet) :
+    ∃ (v : Fin 12 -> ℝ) (φ : ℕ -> ℕ),
+      StrictMono φ
+        ∧ Filter.Tendsto (u ∘ φ) Filter.atTop (nhds v)
+        ∧ v ∈ closure expEqPriceSet
+        ∧ v 0 = 1 ∧ v 1 = 1 ∧ v 2 = 1
+        ∧ ∀ i : Fin 12,
+            Real.exp (-5) / 4 ≤ v i
+              ∧ v i ≤ 24 * Real.exp 4 := by
+  obtain ⟨v, hv, φ, hφ, hlim⟩ :=
+    isCompact_closure_expEqPriceSet.tendsto_subseq
+      (fun n => subset_closure (hu n))
+  exact ⟨v, φ, hφ, hlim, hv,
+    (closure_expEqPriceSet_spot_eq_one v hv).1,
+    (closure_expEqPriceSet_spot_eq_one v hv).2.1,
+    (closure_expEqPriceSet_spot_eq_one v hv).2.2,
+    closure_expEqPriceSet_subset_box v hv⟩
+
+/-- R35 NEGATIVE, dropping exactly the fixed weight:
+over the weighted class the root strip price coordinate
+is unbounded above at equilibria, by existence by name
+at large weight and the R33 weighted strip lower bound
+by name. Fixed or bounded weight is load bearing for
+boundedness, beside the R32 to R34 scaling NEGATIVEs
+for lower bounds at small weight. -/
+theorem weightedEqPriceSet_q0_unbounded_NEGATIVE :
+    ¬ ∃ R : ℝ, ∀ v ∈ weightedEqPriceSet, v 7 ≤ R := by
+  rintro ⟨R, hR⟩
+  set t := 2 * Real.exp 4 * (|R| + 1) + 1 with ht_def
+  have ht : 0 < t := by
+    rw [ht_def]
+    have h1 : (0 : ℝ) ≤ |R| + 1 := by
+      linarith [abs_nonneg R]
+    positivity
+  obtain ⟨P, z, plans, heq⟩ :=
+    jointLeaf_sequential_market_exists
+      (weightedJointEconomy t ht) (weightedJoint_boxLarge t ht)
+  have hq0_ge :=
+    (weightedJoint_strip_bounds_of_seqEquilibrium
+      t ht P z plans heq).1
+  have hmem : seqPriceCoord P ∈ weightedEqPriceSet :=
+    ⟨t, ht, P, z, plans, heq, rfl⟩
+  have hle := hR (seqPriceCoord P) hmem
+  have hcoord : seqPriceCoord P 7 = P.q0 () := rfl
+  rw [hcoord] at hle
+  have hprod : Real.exp 4 * Real.exp (-4) = 1 := by
+    rw [← Real.exp_add]
+    norm_num
+  have hge : |R| + 1 ≤ P.q0 () := by
+    refine le_trans ?_ hq0_ge
+    rw [ht_def]
+    have he4 : (0 : ℝ) < Real.exp (-4) := Real.exp_pos _
+    have h1 : (2 * Real.exp 4 * (|R| + 1) + 1)
+        * Real.exp (-4) / 2
+        = |R| + 1 + Real.exp (-4) / 2 := by
+      field_simp
+      nlinarith [hprod, abs_nonneg R]
+    rw [h1]
+    linarith [he4]
+  linarith [hge, hle, le_abs_self R]
+
+/-- R35 NEGATIVE corollary: the closure of the weighted
+class equilibrium price set is not compact, since a
+compact closure would bound the root strip coordinate
+above through its continuous coordinate image,
+against the unboundedness NEGATIVE by name. -/
+theorem not_isCompact_closure_weightedEqPriceSet_NEGATIVE :
+    ¬ IsCompact (closure weightedEqPriceSet) := by
+  intro hcompact
+  have himage : IsCompact
+      ((fun v : Fin 12 -> ℝ => v 7) ''
+        closure weightedEqPriceSet) :=
+    hcompact.image (continuous_apply 7)
+  have hnonempty :
+      ((fun v : Fin 12 -> ℝ => v 7) ''
+        closure weightedEqPriceSet).Nonempty := by
+    obtain ⟨v, hv⟩ := expEqPriceSet_nonempty
+    obtain ⟨P, z, plans, heq, rfl⟩ := hv
+    exact ⟨seqPriceCoord P 7,
+      subset_closure ⟨1, one_pos, P, z, plans,
+        seqEquilibrium_weighted_one_of_expJoint
+          P z plans heq, rfl⟩, rfl⟩
+  obtain ⟨m, hm, hmax⟩ :=
+    himage.exists_isMaxOn hnonempty continuousOn_id
+  refine weightedEqPriceSet_q0_unbounded_NEGATIVE ⟨m, ?_⟩
+  intro v hv
+  exact hmax ⟨v, subset_closure hv, rfl⟩
+
+/-- R35 headline: a sequential equilibrium of the fixed
+exponential economy by name, its price coordinate in
+the equilibrium price set, the set nonempty and in the
+positive box with spot coordinates one, compactness of
+its closure with the sequential subsequence form and
+closure coordinate bounds, and the weighted class
+NEGATIVEs dropping exactly the fixed weight. Closedness
+of the price set itself is not claimed. -/
+theorem jointLeaf_fixed_price_set_closure_compact_exists :
+    (∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium expJointEconomy P z plans
+        ∧ seqPriceCoord P ∈ expEqPriceSet
+        ∧ (∀ i : Fin 12,
+            Real.exp (-5) / 4 ≤ seqPriceCoord P i
+              ∧ seqPriceCoord P i ≤ 24 * Real.exp 4)
+        ∧ seqPriceCoord P 0 = 1
+        ∧ seqPriceCoord P 1 = 1
+        ∧ seqPriceCoord P 2 = 1)
+      ∧ expEqPriceSet.Nonempty
+      ∧ (∀ v ∈ expEqPriceSet, ∀ i : Fin 12,
+          Real.exp (-5) / 4 ≤ v i ∧ v i ≤ 24 * Real.exp 4)
+      ∧ (∀ v ∈ expEqPriceSet,
+          v 0 = 1 ∧ v 1 = 1 ∧ v 2 = 1)
+      ∧ IsCompact (closure expEqPriceSet)
+      ∧ (∀ v ∈ closure expEqPriceSet, ∀ i : Fin 12,
+          Real.exp (-5) / 4 ≤ v i ∧ v i ≤ 24 * Real.exp 4)
+      ∧ (∀ v ∈ closure expEqPriceSet,
+          v 0 = 1 ∧ v 1 = 1 ∧ v 2 = 1)
+      ∧ (∀ u : ℕ -> Fin 12 -> ℝ,
+          (∀ n, u n ∈ expEqPriceSet) ->
+          ∃ (v : Fin 12 -> ℝ) (φ : ℕ -> ℕ),
+            StrictMono φ
+              ∧ Filter.Tendsto (u ∘ φ) Filter.atTop (nhds v)
+              ∧ v ∈ closure expEqPriceSet
+              ∧ v 0 = 1 ∧ v 1 = 1 ∧ v 2 = 1
+              ∧ ∀ i : Fin 12,
+                  Real.exp (-5) / 4 ≤ v i
+                    ∧ v i ≤ 24 * Real.exp 4)
+      ∧ (¬ ∃ R : ℝ, ∀ v ∈ weightedEqPriceSet, v 7 ≤ R)
+      ∧ ¬ IsCompact (closure weightedEqPriceSet) := by
+  obtain ⟨P, z, plans, heq⟩ :=
+    jointLeaf_sequential_market_exists expJointEconomy
+      expJoint_boxLarge
+  have hmem : seqPriceCoord P ∈ expEqPriceSet :=
+    ⟨P, z, plans, heq, rfl⟩
+  exact ⟨⟨P, z, plans, heq, hmem,
+      expEqPriceSet_subset_box _ hmem,
+      (expEqPriceSet_spot_eq_one _ hmem).1,
+      (expEqPriceSet_spot_eq_one _ hmem).2.1,
+      (expEqPriceSet_spot_eq_one _ hmem).2.2⟩,
+    expEqPriceSet_nonempty,
+    expEqPriceSet_subset_box,
+    expEqPriceSet_spot_eq_one,
+    isCompact_closure_expEqPriceSet,
+    closure_expEqPriceSet_subset_box,
+    closure_expEqPriceSet_spot_eq_one,
+    fun u hu => expEqPriceSet_seq_tendsto_subseq_closure u hu,
+    weightedEqPriceSet_q0_unbounded_NEGATIVE,
+    not_isCompact_closure_weightedEqPriceSet_NEGATIVE⟩
+
+/-- R35 witness, applying the headline by name with
+every conjunction retained, beside the concrete
+constant sequence at the returned equilibrium price
+coordinate and its convergent subsequence from the
+headline sequential form. -/
+theorem jointLeaf_fixed_price_set_closure_compact_witness :
+    (∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium expJointEconomy P z plans
+        ∧ seqPriceCoord P ∈ expEqPriceSet
+        ∧ (∀ i : Fin 12,
+            Real.exp (-5) / 4 ≤ seqPriceCoord P i
+              ∧ seqPriceCoord P i ≤ 24 * Real.exp 4)
+        ∧ seqPriceCoord P 0 = 1
+        ∧ seqPriceCoord P 1 = 1
+        ∧ seqPriceCoord P 2 = 1
+        ∧ ∃ (v : Fin 12 -> ℝ) (φ : ℕ -> ℕ),
+            StrictMono φ
+              ∧ Filter.Tendsto
+                  ((fun _ : ℕ => seqPriceCoord P) ∘ φ)
+                  Filter.atTop (nhds v)
+              ∧ v ∈ closure expEqPriceSet
+              ∧ v 0 = 1 ∧ v 1 = 1 ∧ v 2 = 1
+              ∧ ∀ i : Fin 12,
+                  Real.exp (-5) / 4 ≤ v i
+                    ∧ v i ≤ 24 * Real.exp 4)
+      ∧ expEqPriceSet.Nonempty
+      ∧ IsCompact (closure expEqPriceSet)
+      ∧ (¬ ∃ R : ℝ, ∀ v ∈ weightedEqPriceSet, v 7 ≤ R)
+      ∧ ¬ IsCompact (closure weightedEqPriceSet) := by
+  obtain ⟨⟨P, z, plans, heq, hmem, hbox, h0, h1, h2⟩,
+    hnonempty, -, -, hcompact, -, -, hseq,
+    hunbounded, hnotcompact⟩ :=
+    jointLeaf_fixed_price_set_closure_compact_exists
+  exact ⟨⟨P, z, plans, heq, hmem, hbox, h0, h1, h2,
+      hseq (fun _ => seqPriceCoord P) (fun _ => hmem)⟩,
+    hnonempty, hcompact, hunbounded, hnotcompact⟩
+
+/-! R35 closing limits. Proved in this round: the
+twelve coordinate equilibrium price set of the fixed
+exponential economy is nonempty, lies in the explicit
+positive box `exp (-5) / 4` to `24 * exp 4` with spot
+coordinates one, its closure is compact and keeps the
+box and spot coordinates, and every sequence of
+equilibrium price coordinates has a subsequence
+converging to such a closure point; dropping exactly
+the fixed weight, the weighted class root strip
+coordinate is unbounded above and its price set closure
+is not compact. Not proved: closedness of the price set
+itself, that a closure point is an equilibrium price
+coordinate, convergence of plans or sector tuples,
+uniqueness, sharpness, price formation or regularity
+in prices, and no general economy claim is made. The
+box is the R34 bounds by name and compactness of the
+closure is the bounded finite dimensional argument;
+the gap cash and sector profit receiver, output buyer
+and investment supplier remain NOWHERE. -/
+
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -48164,3 +48591,17 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.weightedJoint_bond_leaf_no_uniform_lower_bound_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_fixed_bond_leaf_bounds_exists
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_fixed_bond_leaf_bounds_witness
+#print axioms GeneralOwnershipTreeTrade.seqPriceCoord
+#print axioms GeneralOwnershipTreeTrade.expEqPriceSet
+#print axioms GeneralOwnershipTreeTrade.weightedEqPriceSet
+#print axioms GeneralOwnershipTreeTrade.expEqPriceSet_nonempty
+#print axioms GeneralOwnershipTreeTrade.expEqPriceSet_subset_box
+#print axioms GeneralOwnershipTreeTrade.expEqPriceSet_spot_eq_one
+#print axioms GeneralOwnershipTreeTrade.closure_expEqPriceSet_subset_box
+#print axioms GeneralOwnershipTreeTrade.closure_expEqPriceSet_spot_eq_one
+#print axioms GeneralOwnershipTreeTrade.isCompact_closure_expEqPriceSet
+#print axioms GeneralOwnershipTreeTrade.expEqPriceSet_seq_tendsto_subseq_closure
+#print axioms GeneralOwnershipTreeTrade.weightedEqPriceSet_q0_unbounded_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.not_isCompact_closure_weightedEqPriceSet_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_fixed_price_set_closure_compact_exists
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_fixed_price_set_closure_compact_witness
