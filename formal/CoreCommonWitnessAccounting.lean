@@ -187,6 +187,33 @@ theorem complete_to_stands [Nonempty S]
   exact lift_core_to_stands (W := onTree e x0 f P D u)
     hopen hComplete.votes hcapital hok hm0 hc hband hhyp hbox
 
+
+/-- Capital survival is not a dispensable technical side condition. With
+financing always open and the claims value fixed to carried capital, any
+claims-market equilibrium forces the carried-capital lower bound at every
+history. -/
+theorem core_lift_requires_capital_survival [Nonempty S]
+    {W : VInf S I κ J}
+    {c : ℝ} {z : Plan (IHist S)} {a : I → IHist S → ℝ}
+    (hopen : ∀ n, W.kap n = 1)
+    (hmarket : VoteEqF W c z (fun n => z n 0) a) :
+    ∀ n, (1 - W.P.δ) * kN (W.full c) plain z n ≤ z n 0 := by
+  exact ((core_is_one (W := W) (c := c) (z := z) (a := a) hopen).1
+    hmarket).2
+
+/-- If carried capital falls below the survival threshold at even one
+history, the same-plan, unit-value lift is impossible. -/
+theorem core_lift_impossible_below_survival [Nonempty S]
+    {W : VInf S I κ J}
+    {c : ℝ} {z : Plan (IHist S)} {a : I → IHist S → ℝ}
+    (hopen : ∀ n, W.kap n = 1)
+    (n₀ : IHist S)
+    (hfail : z n₀ 0 < (1 - W.P.δ) * kN (W.full c) plain z n₀) :
+    ¬ VoteEqF W c z (fun n => z n 0) a := by
+  intro hmarket
+  have hsurvive := core_lift_requires_capital_survival hopen hmarket
+  exact (not_le_of_gt hfail) (hsurvive n₀)
+
 end CoreCommonWitnessAccounting
 
 #print axioms CoreCommonWitnessAccounting.complete_stands_force_unit_price
