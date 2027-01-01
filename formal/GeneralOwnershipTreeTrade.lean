@@ -56681,9 +56681,13 @@ theorem twoGroupStrictOffsetPlansAt_seqEquilibrium
         twoGroupStrictBasePlans, twoGroupBasePlan,
         twoGroupGroup, Fin.sum_univ_four] <;> ring
   · intro d
-    cases d <;>
-      norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup,
-        Fin.sum_univ_four] <;> ring
+    cases d
+    · norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup,
+        Fin.sum_univ_four]
+      ring
+    · norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup,
+        Fin.sum_univ_four]
+      ring
 
 /-- Consumption and utility do not move along the
 offset continuum, PROVED as stated: every member has
@@ -56987,39 +56991,49 @@ theorem twoGroupStrictOffsetPlansAt_groupAvg (s t : ℝ) :
     groupAvgSeqPlan twoGroupGroup
         (twoGroupStrictOffsetPlansAt s t)
       = twoGroupStrictOffsetPlansAt 0 t := by
-  have hF : (Finset.univ :
-        Finset {j : Fin 4 // twoGroupGroup j = false})
+  have h0 : (Finset.univ :
+        Finset {j : Fin 4 // twoGroupGroup j
+          = twoGroupGroup 0})
       = {⟨0, rfl⟩, ⟨1, rfl⟩} := by decide
-  have hT : (Finset.univ :
-        Finset {j : Fin 4 // twoGroupGroup j = true})
+  have h1 : (Finset.univ :
+        Finset {j : Fin 4 // twoGroupGroup j
+          = twoGroupGroup 1})
+      = {⟨0, rfl⟩, ⟨1, rfl⟩} := by decide
+  have h2 : (Finset.univ :
+        Finset {j : Fin 4 // twoGroupGroup j
+          = twoGroupGroup 2})
+      = {⟨2, rfl⟩, ⟨3, rfl⟩} := by decide
+  have h3 : (Finset.univ :
+        Finset {j : Fin 4 // twoGroupGroup j
+          = twoGroupGroup 3})
       = {⟨2, rfl⟩, ⟨3, rfl⟩} := by decide
   funext i
   fin_cases i
   · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
       intros <;>
       simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
-      rw [hF] <;>
+      rw [h0] <;>
       norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
         twoGroupGroup] <;> ring
   · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
       intros <;>
       simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
-      rw [hF] <;>
+      rw [h1] <;>
       norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
         twoGroupGroup] <;> ring
   · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
       intros <;>
       simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
-      rw [hT] <;>
+      rw [h2] <;>
       norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
         twoGroupGroup] <;> ring
   · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
       intros <;>
       simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
-      rw [hT] <;>
+      rw [h3] <;>
       norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
         twoGroupGroup] <;> ring
