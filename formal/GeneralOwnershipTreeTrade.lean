@@ -44006,6 +44006,7 @@ theorem weightedJoint_rho_le_of_seqEquilibrium
       have hxM' : xM = c (Sum.inr (Sum.inl false)) () := rfl
       rw [← hxM'] at hopt'
       rw [e2] at hopt'
+      simp only [sub_zero] at hopt'
       linear_combination hopt'
     · have hd' : d = true := by
         cases d with
@@ -44018,6 +44019,7 @@ theorem weightedJoint_rho_le_of_seqEquilibrium
       have hxM' : xM = c (Sum.inr (Sum.inl true)) () := rfl
       rw [← hxM'] at hopt'
       rw [e2] at hopt'
+      simp only [sub_zero] at hopt'
       linear_combination hopt'
   have hlow : Real.exp (-2) * (P.rho d * delta / 2)
       ≤ Real.exp (-xR)
@@ -44053,8 +44055,8 @@ theorem weightedJoint_rho_le_of_seqEquilibrium
   have hexp2 : Real.exp 2 * Real.exp (-2) = 1 := by
     rw [← Real.exp_add]
     norm_num
-  refine (mul_le_mul_right
-    (mul_pos (Real.exp_pos _) hdelta_pos)).mp ?_
+  refine le_of_mul_le_mul_right ?_
+    (mul_pos (Real.exp_pos _) hdelta_pos)
   have h4 : (4 * Real.exp 2 * t) * (Real.exp (-2) * delta)
       = 4 * t * delta := by
     calc (4 * Real.exp 2 * t) * (Real.exp (-2) * delta)
@@ -44187,7 +44189,7 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
       unfold seqMidBudget seqMidSpend seqMidResources
         leafBumpPlan
       simp only [Finset.univ_unique, Finset.sum_singleton,
-        hpiMid d', Fin.sum_univ_two] at h ⊢
+        hpiMid d'] at h ⊢
       by_cases hd : d' = d
       · subst hd
         by_cases he : e = false
@@ -44278,12 +44280,12 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
     · subst hd
       by_cases he : e = false
       · subst he
-        simp only [ite_true, ite_false, and_true, true_and,
-          Bool.false_eq_true] at hopt'
+        simp only [ite_true, and_true, true_and] at hopt'
         have hxM' : xM = c (Sum.inr (Sum.inl false)) () := rfl
         have hxL' : xL
             = c (Sum.inr (Sum.inr (false, false))) () := rfl
         rw [← hxM', ← hxL', e1, e2] at hopt'
+        simp only [sub_zero] at hopt'
         linear_combination hopt'
       · have he' : e = true := by
           cases e with
@@ -44296,6 +44298,7 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
         have hxL' : xL
             = c (Sum.inr (Sum.inr (false, true))) () := rfl
         rw [← hxM', ← hxL', e1, e2] at hopt'
+        simp only [sub_zero] at hopt'
         linear_combination hopt'
     · have hd' : d = true := by
         cases d with
@@ -44305,11 +44308,12 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
       by_cases he : e = false
       · subst he
         simp only [ite_true, ite_false, and_true, true_and,
-          Bool.false_eq_true, Bool.true_eq_false] at hopt'
+          Bool.false_eq_true] at hopt'
         have hxM' : xM = c (Sum.inr (Sum.inl true)) () := rfl
         have hxL' : xL
             = c (Sum.inr (Sum.inr (true, false))) () := rfl
         rw [← hxM', ← hxL', e1, e2] at hopt'
+        simp only [sub_zero] at hopt'
         linear_combination hopt'
       · have he' : e = true := by
           cases e with
@@ -44322,6 +44326,7 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
         have hxL' : xL
             = c (Sum.inr (Sum.inr (true, true))) () := rfl
         rw [← hxM', ← hxL', e1, e2] at hopt'
+        simp only [sub_zero] at hopt'
         linear_combination hopt'
   have hlow : t * Real.exp (-4)
         * (P.piLeaf d e () * delta / 2)
@@ -44360,8 +44365,8 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
   have hexp4 : Real.exp 4 * Real.exp (-4) = 1 := by
     rw [← Real.exp_add]
     norm_num
-  refine (mul_le_mul_right
-    (mul_pos (Real.exp_pos _) (mul_pos ht hdelta_pos))).mp ?_
+  refine le_of_mul_le_mul_right ?_
+    (mul_pos (Real.exp_pos _) (mul_pos ht hdelta_pos))
   have h4 : (4 * Real.exp 4 * t) * (Real.exp (-4) * (t * delta))
       = 4 * t ^ 2 * delta := by
     calc (4 * Real.exp 4 * t) * (Real.exp (-4) * (t * delta))
@@ -44423,8 +44428,7 @@ theorem weightedJoint_strip_le_of_seqEquilibrium
     unfold seqDivValueRoot at hbound
     simp only [Fintype.sum_bool, Finset.univ_unique,
       Finset.sum_singleton, hpiMid, one_mul] at hbound
-    change P.q0 () ≤ P.rho false * sectorOutMid z () false ()
-      + P.rho true * sectorOutMid z () true () at hbound
+    simp only [show (default : Unit) = () from rfl] at hbound
     have hterm : ∀ d, P.rho d * sectorOutMid z () d ()
         ≤ 8 * Real.exp 2 * t := by
       intro d
@@ -44442,10 +44446,7 @@ theorem weightedJoint_strip_le_of_seqEquilibrium
     unfold seqDivValueMid at hbound
     simp only [Fintype.sum_bool, Finset.univ_unique,
       Finset.sum_singleton] at hbound
-    change P.r1 d () ≤ P.piLeaf d false ()
-        * sectorOutLeaf z () d false ()
-      + P.piLeaf d true () * sectorOutLeaf z () d true ()
-      at hbound
+    simp only [show (default : Unit) = () from rfl] at hbound
     have hterm : ∀ e, P.piLeaf d e ()
           * sectorOutLeaf z () d e ()
         ≤ 12 * Real.exp 4 * t := by
