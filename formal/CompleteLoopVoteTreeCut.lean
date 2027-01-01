@@ -180,6 +180,39 @@ structure InfOK [Fintype S] (W : VInf S I κ J) (lbar : ℝ) (k : ℕ) : Prop wh
   pr_root : ∀ h, W.pr ⟨0, h⟩ = 1
   pr_sum : ∀ n, ∑ s, W.pr (ich n s) = W.pr n
 
+/-- Probability laws that permit zero-probability branches.  Unlike
+`InfOK`, this structure imposes nonnegativity rather than strict positivity
+at every history. -/
+structure SupportProb [Fintype S] (W : VInf S I κ J) : Prop where
+  pr_nonneg : ∀ n, 0 ≤ W.pr n
+  pr_root : ∀ h, W.pr ⟨0, h⟩ = 1
+  pr_sum : ∀ n, ∑ s, W.pr (ich n s) = W.pr n
+
+/-- A history belongs to the probability support exactly when its
+unconditional history probability is positive. -/
+def Supported (W : VInf S I κ J) (n : IHist S) : Prop := 0 < W.pr n
+
+/-- Every child probability is bounded by its parent's probability. -/
+theorem SupportProb.child_le_parent [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) (n : IHist S) (s : S) :
+    W.pr (ich n s) ≤ W.pr n := by
+  rw [← h.pr_sum n]
+  exact Finset.single_le_sum (fun r hr => h.pr_nonneg (ich n r)) (Finset.mem_univ s)
+
+/-- The probability support is prefix-closed: a supported child has a
+supported parent. -/
+theorem SupportProb.child_supported_parent [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) (n : IHist S) (s : S)
+    (hs : Supported W (ich n s)) : Supported W n :=
+  lt_of_lt_of_le hs (h.child_le_parent n s)
+
+/-- Every root history is supported, even when some later transitions
+have zero probability. -/
+theorem SupportProb.root_supported [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) (r : Fin 0 → S) : Supported W ⟨0, r⟩ := by
+  rw [h.pr_root r]
+  exact one_pos
+
 omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
 /-- Closures in a row on the cut tree are those on the infinite tree. -/
 theorem row_emb (kap : IHist S → ℝ) (T : ℕ) (n : Hist S T) :
@@ -2194,3 +2227,7 @@ end CompleteLoopVoteTreeCut
 #print axioms CompleteLoopVoteTreeCut.VInf.keep_cut
 #print axioms CompleteLoopVoteTreeCut.VInf.Plain.out
 #print axioms CompleteLoopVoteTreeCut.VInf.Plain.y
+
+#print axioms CompleteLoopVoteTreeCut.SupportProb.child_le_parent
+#print axioms CompleteLoopVoteTreeCut.SupportProb.child_supported_parent
+#print axioms CompleteLoopVoteTreeCut.SupportProb.root_supported
