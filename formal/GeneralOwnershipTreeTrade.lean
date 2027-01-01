@@ -53743,11 +53743,11 @@ theorem twoGroupPlans_seqEquilibrium :
   · intro d k
     cases d <;> cases k <;>
       norm_num [twoGroupPlans, twoGroupBasePlan,
-        twoGroupGroup, Fin.sum_univ_four]
+        twoGroupGroup, Fin.sum_univ_four] <;> ring
   · intro d k
     cases d <;> cases k <;>
       norm_num [twoGroupPlans, twoGroupBasePlan,
-        twoGroupGroup, Fin.sum_univ_four]
+        twoGroupGroup, Fin.sum_univ_four] <;> ring
   · intro d
     cases d <;>
       norm_num [twoGroupPlans, twoGroupBasePlan,
@@ -53811,11 +53811,11 @@ theorem twoGroupBondPlans_seqEquilibrium :
   · intro d k
     cases d <;> cases k <;>
       norm_num [twoGroupBondPlans, twoGroupBasePlan,
-        twoGroupGroup, Fin.sum_univ_four]
+        twoGroupGroup, Fin.sum_univ_four] <;> ring
   · intro d k
     cases d <;> cases k <;>
       norm_num [twoGroupBondPlans, twoGroupBasePlan,
-        twoGroupGroup, Fin.sum_univ_four]
+        twoGroupGroup, Fin.sum_univ_four] <;> ring
   · intro d
     cases d <;>
       norm_num [twoGroupBondPlans, twoGroupBasePlan,
@@ -56216,7 +56216,7 @@ theorem twoGroupStrictOffsetPlans_seqEquilibrium :
     cases d <;> cases k <;>
       norm_num [twoGroupStrictOffsetPlans,
         twoGroupStrictBasePlans, twoGroupBasePlan,
-        twoGroupGroup, Fin.sum_univ_four]
+        twoGroupGroup, Fin.sum_univ_four] <;> ring
   · intro d
     cases d <;>
       norm_num [twoGroupStrictOffsetPlans, twoGroupGroup,
@@ -56589,6 +56589,26 @@ exactly the contingent purchase nonnegativity bound
 at `s = 1 / 4`, `t = 0`, with every other part of the
 construction retained. -/
 
+
+/-- Pointwise field equality gives plan equality,
+PROVED as stated by cases on both plans. -/
+theorem seqPlan_eq_of_fields
+    {p q : SeqPlan Bool Bool Unit Unit}
+    (hRoot : ∀ g, p.xRoot g = q.xRoot g)
+    (hMid : ∀ d g, p.xMid d g = q.xMid d g)
+    (hLeaf : ∀ d e g, p.xLeaf d e g = q.xLeaf d e g)
+    (hA0 : ∀ k, p.a0 k = q.a0 k)
+    (hA1 : ∀ d k, p.a1 d k = q.a1 d k)
+    (hC1 : ∀ d k, p.c1 d k = q.c1 d k)
+    (hB : ∀ d, p.b d = q.b d) : p = q := by
+  cases p
+  cases q
+  simp only [SeqPlan.mk.injEq]
+  exact ⟨funext hRoot, funext fun d => funext (hMid d),
+    funext fun d => funext fun e => funext (hLeaf d e),
+    funext hA0, funext fun d => funext (hA1 d),
+    funext fun d => funext (hC1 d), funext hB⟩
+
 /-- Admissible offset sizes: exactly the polygon cut
 out by nonnegative contingent purchases in the two
 parameter offset family. -/
@@ -56628,8 +56648,8 @@ theorem twoGroupStrictOffsetPlansAt_b_false (s t : ℝ) :
     ∧ (twoGroupStrictOffsetPlansAt s t 2).b false = t
     ∧ (twoGroupStrictOffsetPlansAt s t 3).b false = t := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup] <;>
-    ring
+    norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup]
+  ring
 
 /-- Every admissible offset pair gives a sequential
 equilibrium of the strictly concave variant, PROVED
@@ -56659,7 +56679,7 @@ theorem twoGroupStrictOffsetPlansAt_seqEquilibrium
     cases d <;> cases k <;>
       norm_num [twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
-        twoGroupGroup, Fin.sum_univ_four]
+        twoGroupGroup, Fin.sum_univ_four] <;> ring
   · intro d
     cases d <;>
       norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup,
@@ -56802,7 +56822,9 @@ theorem twoGroupStrictOffsetPlansAt_one_sixteenth :
     twoGroupStrictOffsetPlansAt (1 / 16) (1 / 16)
       = twoGroupStrictOffsetPlans := by
   funext i
-  fin_cases i <;> ext d k <;>
+  fin_cases i <;>
+    refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
+    intros <;>
     norm_num [twoGroupStrictOffsetPlansAt,
       twoGroupStrictOffsetPlans, twoGroupGroup]
 
@@ -56864,11 +56886,11 @@ theorem twoGroup_offset_continuum_selection :
             = twoGroupStrictOffsetPlansAt s t j)
           ↔ s = 0)
     ∧ (∀ t : ℝ, twoGroupStrictOffsetAdmissible 0 t ->
-        incEquilibrium twoGroupStrictJointEconomy
+        (incEquilibrium twoGroupStrictJointEconomy
             twoGroupPrices cornerSector
             (fun i => incPlanOfSeq
               (twoGroupStrictOffsetPlansAt 0 t i))
-          ↔ t = 0)
+          ↔ t = 0))
     ∧ twoGroupStrictOffsetPlansAt (1 / 16) (1 / 16)
         = twoGroupStrictOffsetPlans
     ∧ seqEquilibrium twoGroupStrictJointEconomy
@@ -56966,7 +56988,9 @@ theorem twoGroupStrictOffsetPlansAt_groupAvg (s t : ℝ) :
         (twoGroupStrictOffsetPlansAt s t)
       = twoGroupStrictOffsetPlansAt 0 t := by
   funext i
-  fin_cases i <;> ext d k <;>
+  fin_cases i <;>
+    refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
+    intros <;>
     norm_num [groupAvgSeqPlan, finAvgSeqPlan,
       twoGroupStrictOffsetPlansAt, twoGroupStrictBasePlans,
       twoGroupBasePlan, twoGroupGroup] <;> ring
@@ -56977,7 +57001,8 @@ theorem twoGroupStrictOffsetPlansAt_zero_zero :
     twoGroupStrictOffsetPlansAt 0 0
       = twoGroupStrictBasePlans := by
   funext i
-  ext d k <;> simp [twoGroupStrictOffsetPlansAt]
+  refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
+    intros <;> simp [twoGroupStrictOffsetPlansAt]
 
 
 end GeneralOwnershipTreeTrade
@@ -58049,3 +58074,4 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetAdmissible_of_mem_square
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_groupAvg
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_zero_zero
+#print axioms GeneralOwnershipTreeTrade.seqPlan_eq_of_fields
