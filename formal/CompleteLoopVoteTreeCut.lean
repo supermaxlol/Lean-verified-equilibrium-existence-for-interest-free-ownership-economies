@@ -207,6 +207,34 @@ theorem SupportProb.weighted_eq_of_supported_eq [Fintype S]
     have hz : W.pr n = 0 := le_antisymm hle (h.pr_nonneg n)
     simp [hz]
 
+/-- Finite discounted expected sums depend only on payoff values
+at supported histories. The discount factor is kept separate from the
+unconditional history probability, matching the household weights in
+`VInf.house`. -/
+theorem SupportProb.dsum_weighted_eq [Fintype S]
+    {W : VInf S I κ J} (h : SupportProb W) (j : I) (N : ℕ)
+    {f g : IHist S → ℝ}
+    (hfg : ∀ n, Supported W n → f n = g n) :
+    dsum N (fun n => W.P.β j ^ (itree S).rank n * W.pr n * f n) =
+      dsum N (fun n => W.P.β j ^ (itree S).rank n * W.pr n * g n) := by
+  have hterm : ∀ n,
+      W.P.β j ^ (itree S).rank n * W.pr n * f n =
+        W.P.β j ^ (itree S).rank n * W.pr n * g n := by
+    intro n
+    have hw := h.weighted_eq_of_supported_eq hfg n
+    calc
+      W.P.β j ^ (itree S).rank n * W.pr n * f n =
+          W.P.β j ^ (itree S).rank n * (W.pr n * f n) := by ring
+      _ = W.P.β j ^ (itree S).rank n * (W.pr n * g n) :=
+        congrArg (fun x : ℝ => W.P.β j ^ (itree S).rank n * x) hw
+      _ = W.P.β j ^ (itree S).rank n * W.pr n * g n := by ring
+  unfold dsum
+  apply Finset.sum_congr rfl
+  intro t ht
+  apply Finset.sum_congr rfl
+  intro p hp
+  exact hterm ⟨t, p⟩
+
 /-- Every child probability is bounded by its parent's probability. -/
 theorem SupportProb.child_le_parent [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) (n : IHist S) (s : S) :
