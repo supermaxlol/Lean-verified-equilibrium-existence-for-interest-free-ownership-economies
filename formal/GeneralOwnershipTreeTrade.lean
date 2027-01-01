@@ -44224,7 +44224,7 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
     intro d'
     simp [hc'_def, hc_def, hplan'_def, planLeafWithDividends,
       seqBundle, leafBumpPlan]
-    by_cases hd : d' = d <;> simp [hd] <;> ring
+    by_cases hd : d' = d <;> simp [hd]; ring
   have hleaf_c : ∀ d' e', c (Sum.inr (Sum.inr (d', e'))) ()
       = (plans i).xLeaf d' e' ()
         + (plans i).c1 d' () * sectorOutLeaf z () d' e' () := by
@@ -44237,7 +44237,7 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
     intro d' e'
     simp [hc'_def, hc_def, hplan'_def, planLeafWithDividends,
       seqBundle, leafBumpPlan]
-    by_cases hd : d' = d ∧ e' = e <;> simp [hd] <;> ring
+    by_cases hd : d' = d ∧ e' = e <;> simp [hd]; ring
   set xM := c (Sum.inr (Sum.inl d)) () with hxM_def
   set xL := c (Sum.inr (Sum.inr (d, e))) () with hxL_def
   have hxM_eq : xM = (plans i).xMid d ()
