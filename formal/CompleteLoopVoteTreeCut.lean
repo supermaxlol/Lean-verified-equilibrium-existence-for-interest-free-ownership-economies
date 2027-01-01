@@ -253,6 +253,20 @@ theorem SupportProb.tree_rank [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) (n : SupportHist W) :
     (h.tree).rank n = n.1.1 := rfl
 
+/-- Form a supported child without changing its underlying history. -/
+def SupportProb.child [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) (n : SupportHist W) (s : S)
+    (hs : Supported W (ich n.1 s)) : SupportHist W :=
+  ⟨ich n.1 s, hs⟩
+
+/-- The induced support-tree parent of a supported child is its original
+supported parent. -/
+theorem SupportProb.parent_child [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) (n : SupportHist W) (s : S)
+    (hs : Supported W (ich n.1 s)) :
+    (h.tree).par (h.child n s hs) = some n := by
+  simp [SupportProb.tree, SupportProb.child, ipar_ich]
+
 omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
 /-- Closures in a row on the cut tree are those on the infinite tree. -/
 theorem row_emb (kap : IHist S → ℝ) (T : ℕ) (n : Hist S T) :
@@ -2275,3 +2289,6 @@ end CompleteLoopVoteTreeCut
 #print axioms CompleteLoopVoteTreeCut.SupportProb.parent_supported
 #print axioms CompleteLoopVoteTreeCut.SupportProb.tree
 #print axioms CompleteLoopVoteTreeCut.SupportProb.tree_rank
+
+#print axioms CompleteLoopVoteTreeCut.SupportProb.child
+#print axioms CompleteLoopVoteTreeCut.SupportProb.parent_child
