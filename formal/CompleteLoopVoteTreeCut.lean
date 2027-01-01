@@ -555,6 +555,37 @@ structure VInf.Alloc : Prop where
   split_mem : ∀ n, z n 2 ∈ Set.Icc (W.lo n) (W.hi n)
   share_mem : ∀ n, z n 3 ∈ Set.Icc (0 : ℝ) 1
 
+/-- A support-relative allocation. Household limit feasibility and
+optimality retain their original global meanings, because they are
+tree-wide properties of feasible plans and continuation values. The
+pointwise node laws, by contrast, are required only at histories with
+positive probability. -/
+structure VInf.SupportAlloc (hp : SupportProb W) : Prop where
+  limits : ∀ j, Limits (W.house c) j (a j)
+  pos : ∀ j n, Supported W n → 0 < cN (W.house c) (W.r c z) (W.y c z) j (a j) n
+  best : ∀ j b, Limits (W.house c) j b → (∀ n, Supported W n →
+      0 < cN (W.house c) (W.r c z) (W.y c z) j b n) →
+    ∀ ε > 0, ∀ᶠ N in atTop,
+      valN (W.at c z (W.y c z)) 0 j b N ≤
+        valN (W.at c z (W.y c z)) 0 j (a j) N + ε
+  clear : ∀ n, Supported W n → z n 0 = ∑ j, a j n
+  build : ∀ n, Supported W n → z n 1 = capOut (W.full c) plain z n
+  split_mem : ∀ n, Supported W n → z n 2 ∈ Set.Icc (W.lo n) (W.hi n)
+  share_mem : ∀ n, Supported W n → z n 3 ∈ Set.Icc (0 : ℝ) 1
+
+/-- Every global allocation restricts to a support-relative allocation.
+The household optimality clause is preserved with its original global
+meaning; all node-by-node equilibrium laws are restricted to support. -/
+theorem VInf.Alloc.toSupportAlloc (hp : SupportProb W)
+    (h : W.Alloc c z a) : W.SupportAlloc c z a hp where
+  limits := h.limits
+  pos := fun j n hn => h.pos j n
+  best := fun j b hb hpos ε hε => h.best j b hb (fun n => hpos n (hp.pr_pos n)) ε hε
+  clear := fun n hn => h.clear n
+  build := fun n hn => h.build n
+  split_mem := fun n hn => h.split_mem n
+  share_mem := fun n hn => h.share_mem n
+
 /-- **A vote equilibrium with no last date.** At every node: each household
 keeps its limits and consumes a positive amount, the claims add up to
 capital, capacity is what the floor rule and the voted investment build, and
