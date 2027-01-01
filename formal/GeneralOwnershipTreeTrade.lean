@@ -43969,7 +43969,7 @@ theorem weightedJoint_rho_le_of_seqEquilibrium
     intro d'
     simp [hc'_def, hc_def, hplan'_def, planLeafWithDividends,
       seqBundle, rhoBumpPlan]
-    by_cases hd : d' = d <;> simp [hd] <;> ring
+    by_cases hd : d' = d <;> simp [hd]; ring
   have hleaf_c' : ∀ d' e',
       c' (Sum.inr (Sum.inr (d', e'))) ()
         = c (Sum.inr (Sum.inr (d', e'))) () := by
@@ -44280,7 +44280,8 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
     · subst hd
       by_cases he : e = false
       · subst he
-        simp only [ite_true, and_true, true_and] at hopt'
+        simp only [ite_true, ite_false, and_true, true_and,
+          Bool.true_eq_false] at hopt'
         have hxM' : xM = c (Sum.inr (Sum.inl false)) () := rfl
         have hxL' : xL
             = c (Sum.inr (Sum.inr (false, false))) () := rfl
@@ -44291,8 +44292,8 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
           | false => exact absurd rfl he
           | true => rfl
         subst he'
-        simp only [ite_true, ite_false, and_true, true_and,
-          false_and, and_false, Bool.false_eq_true,
+        simp only [ite_true, ite_false, and_true,
+          and_false, Bool.false_eq_true,
           Bool.true_eq_false] at hopt'
         have hxM' : xM = c (Sum.inr (Sum.inl false)) () := rfl
         have hxL' : xL
@@ -44308,7 +44309,8 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
       by_cases he : e = false
       · subst he
         simp only [ite_true, ite_false, and_true, true_and,
-          false_and, and_false, Bool.false_eq_true] at hopt'
+          false_and, Bool.false_eq_true,
+          Bool.true_eq_false] at hopt'
         have hxM' : xM = c (Sum.inr (Sum.inl true)) () := rfl
         have hxL' : xL
             = c (Sum.inr (Sum.inr (true, false))) () := rfl
@@ -44320,8 +44322,8 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
           | false => exact absurd rfl he
           | true => rfl
         subst he'
-        simp only [ite_true, ite_false, and_true, true_and,
-          false_and, and_false, Bool.false_eq_true] at hopt'
+        simp only [ite_true, ite_false, and_true,
+          and_false, Bool.false_eq_true] at hopt'
         have hxM' : xM = c (Sum.inr (Sum.inl true)) () := rfl
         have hxL' : xL
             = c (Sum.inr (Sum.inr (true, true))) () := rfl
