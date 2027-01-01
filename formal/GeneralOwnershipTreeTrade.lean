@@ -56683,8 +56683,7 @@ theorem twoGroupStrictOffsetPlansAt_seqEquilibrium
   · intro d
     cases d <;>
       norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup,
-        Fin.sum_univ_four]
-      all_goals linarith
+        Fin.sum_univ_four] <;> ring
 
 /-- Consumption and utility do not move along the
 offset continuum, PROVED as stated: every member has
@@ -56988,14 +56987,42 @@ theorem twoGroupStrictOffsetPlansAt_groupAvg (s t : ℝ) :
     groupAvgSeqPlan twoGroupGroup
         (twoGroupStrictOffsetPlansAt s t)
       = twoGroupStrictOffsetPlansAt 0 t := by
+  have hF : (Finset.univ :
+        Finset {j : Fin 4 // twoGroupGroup j = false})
+      = {⟨0, rfl⟩, ⟨1, rfl⟩} := by decide
+  have hT : (Finset.univ :
+        Finset {j : Fin 4 // twoGroupGroup j = true})
+      = {⟨2, rfl⟩, ⟨3, rfl⟩} := by decide
   funext i
-  fin_cases i <;>
-    refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
-    intros <;>
-    simp [groupAvgSeqPlan, finAvgSeqPlan,
-      Finset.sum_subtype_eq_sum_filter, Fin.sum_univ_four,
-      twoGroupStrictOffsetPlansAt, twoGroupStrictBasePlans,
-      twoGroupBasePlan, twoGroupGroup] <;> ring
+  fin_cases i
+  · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
+      intros <;>
+      simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
+      rw [hF] <;>
+      norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
+        twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup] <;> ring
+  · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
+      intros <;>
+      simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
+      rw [hF] <;>
+      norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
+        twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup] <;> ring
+  · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
+      intros <;>
+      simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
+      rw [hT] <;>
+      norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
+        twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup] <;> ring
+  · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
+      intros <;>
+      simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
+      rw [hT] <;>
+      norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
+        twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup] <;> ring
 
 /-- The origin of the offset continuum is the base
 plans, PROVED as stated. -/
@@ -57006,6 +57033,98 @@ theorem twoGroupStrictOffsetPlansAt_zero_zero :
   refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
     intros <;> simp [twoGroupStrictOffsetPlansAt,
       twoGroupStrictBasePlans, twoGroupBasePlan]
+
+
+/-- Dividend augmented consumption and utility do not
+move along the offset continuum, PROVED as stated by
+composing the bundle identity and the base consumption
+identity by name. -/
+theorem twoGroupStrictOffsetPlansAt_consumption_utility
+    (s t : ℝ) (i : Fin 4) :
+    planLeafWithDividends (sectorOutMid cornerSector)
+        (sectorOutLeaf cornerSector)
+        (seqBundle (twoGroupStrictOffsetPlansAt s t i))
+      = twoGroupStrictBaseConsumption i
+    ∧ twoGroupStrictJointEconomy.E.U i
+        (planLeafWithDividends (sectorOutMid cornerSector)
+          (sectorOutLeaf cornerSector)
+          (seqBundle (twoGroupStrictOffsetPlansAt s t i)))
+      = twoGroupStrictJointEconomy.E.U i
+          (twoGroupStrictBaseConsumption i) := by
+  have hcons :
+      planLeafWithDividends (sectorOutMid cornerSector)
+          (sectorOutLeaf cornerSector)
+          (seqBundle (twoGroupStrictOffsetPlansAt s t i))
+        = twoGroupStrictBaseConsumption i := by
+    rw [twoGroupStrictOffsetPlansAt_bundle]
+    exact twoGroupStrict_base_consumption i
+  exact ⟨hcons, by rw [hcons]⟩
+
+/-- Admissibility transfers to the averaged member,
+PROVED as stated: an admissible pair has averaged
+offset in the admissible range at `s = 0`. -/
+theorem twoGroupStrictOffsetAdmissible_zero_of_admissible
+    {s t : ℝ} (h : twoGroupStrictOffsetAdmissible s t) :
+    twoGroupStrictOffsetAdmissible 0 t := by
+  obtain ⟨hs1, hs2, ht1, ht2, ht3⟩ := h
+  unfold twoGroupStrictOffsetAdmissible
+  constructor <;> [norm_num; constructor <;> [norm_num;
+    constructor <;> [linarith; constructor <;> linarith]]]
+
+/-- The original offset plans are an incomplete span
+equilibrium exactly at the origin, PROVED as stated
+for admissible pairs by composing the incomplete span
+bond zero equivalence by name. Averaging is what
+removes the within group parameter. -/
+theorem twoGroupStrictOffsetPlansAt_incEquilibrium_iff
+    {s t : ℝ} (h : twoGroupStrictOffsetAdmissible s t) :
+    incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector
+        (fun i => incPlanOfSeq
+          (twoGroupStrictOffsetPlansAt s t i))
+      ↔ s = 0 ∧ t = 0 := by
+  have heq := twoGroupStrictOffsetPlansAt_seqEquilibrium h
+  have hiff := incEquilibrium_iff_bond_zero_of_seqEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector
+    (twoGroupStrictOffsetPlansAt s t) heq
+  constructor
+  · intro hinc
+    have hb := hiff.mpr hinc
+    have hb2f := hb 2 false
+    have hb2t := hb 2 true
+    norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup]
+      at hb2f hb2t
+    constructor <;> linarith
+  · intro hst
+    obtain ⟨rfl, rfl⟩ := hst
+    apply hiff.mp
+    intro i d
+    fin_cases i <;> cases d <;>
+      norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup]
+
+/-- The admissible offset equilibria form an infinite
+set of distinct holdings at the same prices, PROVED
+as stated from injectivity on the admissible segment
+`t = 0`. This is holdings indeterminacy, not price or
+consumption multiplicity. -/
+theorem twoGroupStrictOffsetPlansAt_infinite :
+    Set.Infinite {plans : Fin 4 ->
+        SeqPlan Bool Bool Unit Unit |
+      ∃ s t : ℝ, twoGroupStrictOffsetAdmissible s t
+        ∧ plans = twoGroupStrictOffsetPlansAt s t} := by
+  have hinj : Set.InjOn
+      (fun s : ℝ => twoGroupStrictOffsetPlansAt s 0)
+      (Set.Icc (-1 / 8) (1 / 8)) := by
+    intro a _ b _ hab
+    have h := twoGroupStrictOffsetPlansAt_injective
+      (p := (a, 0)) (q := (b, 0)) hab
+    exact congrArg Prod.fst h
+  have hinf := (Set.infinite_Icc.mpr
+    (by norm_num : (-1 / 8 : ℝ) < 1 / 8)).image hinj
+  apply hinf.mono
+  rintro plans ⟨s, hs, rfl⟩
+  exact ⟨s, 0, ⟨hs.1, hs.2, by linarith, by linarith,
+    by norm_num⟩, rfl⟩
 
 
 end GeneralOwnershipTreeTrade
@@ -58078,3 +58197,7 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_groupAvg
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_zero_zero
 #print axioms GeneralOwnershipTreeTrade.seqPlan_eq_of_fields
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_consumption_utility
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetAdmissible_zero_of_admissible
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_incEquilibrium_iff
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_infinite
