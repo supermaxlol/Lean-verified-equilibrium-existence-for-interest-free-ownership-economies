@@ -53652,7 +53652,7 @@ theorem twoGroup_seqEquilibrium_of
         seqNodeEndowmentValue, twoGroupJointEconomy,
         twoGroupTreeEconomy, h, twoGroupPrices,
         cornerSector, Fintype.sum_bool, Finset.univ_unique,
-        Finset.sum_singleton, if_true, if_false,
+        Finset.sum_singleton, ite_true, ite_false,
         Bool.false_eq_true, Bool.true_eq_false]
         at hr hmF hmT ⊢ <;>
       linarith
@@ -53703,7 +53703,7 @@ theorem twoGroupPlans_seqEquilibrium :
     refine ⟨fun g => ?_, fun d g => ?_, fun d e g => ?_,
       fun k => ?_, fun d k => ?_, fun d k => ?_⟩ <;>
       dsimp only [twoGroupPlans, twoGroupBasePlan] <;>
-      try split <;> try split <;> norm_num
+      (try split) <;> (try split) <;> norm_num
   · intro i
     fin_cases i <;>
       norm_num [seqRootSpend, seqRootResources,
@@ -53771,7 +53771,7 @@ theorem twoGroupBondPlans_seqEquilibrium :
     refine ⟨fun g => ?_, fun d g => ?_, fun d e g => ?_,
       fun k => ?_, fun d k => ?_, fun d k => ?_⟩ <;>
       dsimp only [twoGroupBondPlans, twoGroupBasePlan] <;>
-      try split <;> try split <;> norm_num
+      (try split) <;> (try split) <;> norm_num
   · intro i
     fin_cases i <;>
       norm_num [seqRootSpend, seqRootResources,
