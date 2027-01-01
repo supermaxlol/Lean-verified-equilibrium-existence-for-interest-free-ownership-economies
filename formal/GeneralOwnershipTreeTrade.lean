@@ -45015,7 +45015,7 @@ theorem weightedJoint_q0_ge_of_seqEquilibrium
         + delta * sectorOutMid z () d () := by
     intro d
     simp [hc'_def, hc_def, hplan'_def, planLeafWithDividends,
-      seqBundle, rootStripBumpPlan, hmid_c d]
+      seqBundle, rootStripBumpPlan]
     ring
   have hleaf_c' : ∀ d e,
       c' (Sum.inr (Sum.inr (d, e))) ()
@@ -45062,7 +45062,8 @@ theorem weightedJoint_q0_ge_of_seqEquilibrium
             + -(delta * sectorOutMid z () d ()) by ring,
         Real.exp_add]
     rw [e0, e1 false, e1 true] at hopt'
-    linear_combination -hopt'
+    ring_nf at hopt' ⊢
+    linarith [hopt']
   have hgain : t * Real.exp (-4) * delta
       ≤ t * (Real.exp (-(c (Sum.inr (Sum.inl false)) ()))
           * (1 - Real.exp (-(delta
@@ -45121,9 +45122,11 @@ theorem weightedJoint_q0_ge_of_seqEquilibrium
       _ = 2 * q * delta := by ring
   have hkey : t * Real.exp (-4) * delta ≤ 2 * q * delta :=
     le_trans hgain (le_trans hineq hloss)
-  have h := le_of_mul_le_mul_right
-    (a := t * Real.exp (-4)) (b := 2 * q) (c := delta)
-    (by linarith [hkey]) hdelta_pos
+  have h : t * Real.exp (-4) ≤ 2 * q :=
+    le_of_mul_le_mul_right
+      (by linarith [hkey] :
+        (t * Real.exp (-4)) * delta ≤ (2 * q) * delta)
+      hdelta_pos
   rw [hq_def] at h ⊢
   linarith [h]
 
@@ -45177,8 +45180,6 @@ theorem weightedJoint_r1_ge_of_seqEquilibrium
     rw [hendow] at h
     exact h
   have hc1clear := heq.2.2.2.2.2.2.2.1 d ()
-  simp only [Finset.univ_unique, Finset.sum_singleton]
-    at hc1clear
   have hinvMid_le : (z ()).2.2.2.1 d () ≤ 1 := hcapM d ()
   have hxLeaf_le : ∀ i e, (plans i).xLeaf d e () ≤ 2 := by
     intro i e
@@ -45357,7 +45358,8 @@ theorem weightedJoint_r1_ge_of_seqEquilibrium
         sub_zero, add_zero] at hopt'
       have hxM' : xM = c (Sum.inr (Sum.inl false)) () := rfl
       rw [← hxM', eM, eL false, eL true] at hopt'
-      linear_combination -hopt'
+      ring_nf at hopt' ⊢
+    linarith [hopt']
     · have hd' : d = true := by
         cases d with
         | false => exact absurd rfl hd
@@ -45368,7 +45370,8 @@ theorem weightedJoint_r1_ge_of_seqEquilibrium
         sub_zero, add_zero] at hopt'
       have hxM' : xM = c (Sum.inr (Sum.inl true)) () := rfl
       rw [← hxM', eM, eL false, eL true] at hopt'
-      linear_combination -hopt'
+      ring_nf at hopt' ⊢
+    linarith [hopt']
   have hgain : t ^ 2 * Real.exp (-5) * delta
       ≤ t ^ 2
         * (Real.exp (-(c (Sum.inr (Sum.inr (d, false))) ()))
@@ -45501,7 +45504,7 @@ theorem weightedJoint_strip_uniform_lower_bound_of_weight_ge
   constructor
   · refine le_trans ?_ hq0_ge
     have h1 : t0 * Real.exp (-5) ≤ t * Real.exp (-4) :=
-      mul_le_mul ht0t hexp (Real.exp_pos _).le ht0.le
+      mul_le_mul ht0t hexp (Real.exp_pos _).le ht.le
     linarith
   · intro d
     refine le_trans ?_ (hr1 d).1
@@ -45907,7 +45910,8 @@ theorem jointLeaf_fixed_strip_bounds_witness :
                 ∧ ∀ d, epsilon ≤ P.r1 d ()) := by
   obtain ⟨hwit, hfamily⟩ :=
     jointLeaf_strip_no_uniform_lower_bound_witness
-  obtain ⟨P, z, plans, heq, -⟩ := hwit
+  have hwit' := hwit
+  obtain ⟨P, z, plans, heq, -⟩ := hwit'
   exact ⟨hwit, hfamily,
     ⟨P, z, plans, heq,
       expJoint_strip_bounds_of_seqEquilibrium
