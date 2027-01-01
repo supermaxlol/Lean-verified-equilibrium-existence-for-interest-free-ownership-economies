@@ -601,6 +601,27 @@ structure VInf.VoteEq : Prop extends VInf.Alloc W c z a where
 
 end NoLastDate
 
+/-- A support-relative voting equilibrium. Node laws and no-deviation
+conditions are imposed only at histories with positive probability.
+Household gain comparisons retain the original infinite-tree definition,
+so off-support continuation constraints inside a deviation are not silently
+discarded. -/
+structure VInf.SupportVoteEq (hp : SupportProb W) : Prop
+    extends W.SupportAlloc c z a hp where
+  split_unbeaten : ∀ n, Supported W n →
+    ∀ τ ∈ Set.Icc (W.lo n) (W.hi n),
+      ¬ W.Moves c z a n (ySplit (W.full c) plain z a n τ)
+  invest_unbeaten : ∀ n, Supported W n →
+    ∀ θ ∈ Set.Icc (0 : ℝ) 1,
+      ¬ W.Moves c z a n (yInv (W.full c) plain z a n θ)
+
+/-- A global vote equilibrium induces a support-relative vote equilibrium. -/
+theorem VInf.VoteEq.toSupportVoteEq (hp : SupportProb W)
+    (h : W.VoteEq c z a) : W.SupportVoteEq c z a hp where
+  toSupportAlloc := h.toSupportAlloc hp
+  split_unbeaten := fun n hn τ hτ => h.split_unbeaten n τ hτ
+  invest_unbeaten := fun n hn θ hθ => h.invest_unbeaten n θ hθ
+
 /-! ## Each finite vote equilibrium is a finite-date equilibrium of one family -/
 
 section Family
