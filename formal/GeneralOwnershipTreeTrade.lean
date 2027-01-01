@@ -58940,9 +58940,11 @@ theorem seqOffsetPlans_sameBundle_NEGATIVE :
           (fun i d _ => if i = 0 ∧ d = false
             then 1 / 16 else 0)
           twoGroupPrices i).a1 d k)
-    ∧ (∑ i, (fun i d _ => if i = 0 ∧ d = false
+    ∧ (∑ i, (fun (i : Fin 4) (d : Bool) (_ : Unit) =>
+            if i = 0 ∧ d = false
           then (1 / 16 : ℝ) else 0) i false ()) = 1 / 16
-    ∧ ¬ (∀ d k, ∑ i, (fun i d _ => if i = 0 ∧ d = false
+    ∧ ¬ (∀ (d : Bool) (k : Unit), ∑ i, (fun (i : Fin 4) (d : Bool) (_ : Unit) =>
+            if i = 0 ∧ d = false
           then (1 / 16 : ℝ) else 0) i d k = 0)
     ∧ ¬ seqEquilibrium twoGroupStrictJointEconomy
         twoGroupPrices cornerSector
@@ -58952,7 +58954,8 @@ theorem seqOffsetPlans_sameBundle_NEGATIVE :
           twoGroupPrices) := by
   obtain ⟨ha1nn, -, hnot⟩ :=
     seqOffsetPlans_clearing_NEGATIVE
-  have hsum : (∑ i, (fun i d _ => if i = 0 ∧ d = false
+  have hsum : (∑ i, (fun (i : Fin 4) (d : Bool) (_ : Unit) =>
+            if i = 0 ∧ d = false
         then (1 / 16 : ℝ) else 0) i false ()) = 1 / 16 := by
     norm_num [Fin.sum_univ_four]
   refine ⟨twoGroupStrictBasePlans_seqEquilibrium,
@@ -59073,11 +59076,13 @@ theorem seqSameBundle_offset_classification_headline :
               (fun i d _ => if i = 0 ∧ d = false
                 then 1 / 16 else 0)
               twoGroupPrices i).a1 d k)
-        ∧ (∑ i, (fun i d _ => if i = 0 ∧ d = false
+        ∧ (∑ i, (fun (i : Fin 4) (d : Bool) (_ : Unit) =>
+            if i = 0 ∧ d = false
               then (1 / 16 : ℝ) else 0) i false ())
             = 1 / 16
-        ∧ ¬ (∀ d k, ∑ i,
-              (fun i d _ => if i = 0 ∧ d = false
+        ∧ ¬ (∀ (d : Bool) (k : Unit), ∑ i,
+              (fun (i : Fin 4) (d : Bool) (_ : Unit) =>
+            if i = 0 ∧ d = false
                 then (1 / 16 : ℝ) else 0) i d k = 0)
         ∧ ¬ seqEquilibrium twoGroupStrictJointEconomy
             twoGroupPrices cornerSector
