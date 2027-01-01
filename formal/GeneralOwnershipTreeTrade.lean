@@ -52502,7 +52502,7 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.seqEquilibrium_q0_pos_universal_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_q0_pos_exists
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_q0_pos_witness
-#print axioms GeneralOwnershipTreeTrade.affineExpUtility
+#print axioms GeneralOwnershipTreeTrade.weightedExpUtility
 #print axioms GeneralOwnershipTreeTrade.weightedExpUtility_continuous
 #print axioms GeneralOwnershipTreeTrade.weightedExpUtility_concave
 #print axioms GeneralOwnershipTreeTrade.weightedExpUtility_mono
