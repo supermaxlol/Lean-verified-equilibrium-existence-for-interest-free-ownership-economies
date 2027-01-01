@@ -1365,4 +1365,22 @@ Quot.sound]
 'GeneralOwnershipTreeTrade.affineExpJoint_two_group_bond_condition_exists' depends on axioms: [propext,
  Quot.sound]
 'GeneralOwnershipTreeTrade.two_group_bond_condition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroupGroup' does not depend on any axioms
+'GeneralOwnershipTreeTrade.twoGroupUtility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroupTreeEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroupJointEconomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroupJoint_boxLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroupPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroupBasePlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroupPlans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroupBondPlans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroupUtility_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroup_seqEquilibrium_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroupPlans_seqEquilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroupBondPlans_seqEquilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroup_within_and_across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroup_genuine_bond_condition_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroup_bond_condition_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (9063 jobs).
