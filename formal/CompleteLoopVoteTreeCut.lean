@@ -210,6 +210,7 @@ theorem SupportProb.child_supported_parent [Fintype S] {W : VInf S I κ J}
 have zero probability. -/
 theorem SupportProb.root_supported [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) (r : Fin 0 → S) : Supported W ⟨0, r⟩ := by
+  unfold Supported
   rw [h.pr_root r]
   exact one_pos
 
@@ -225,28 +226,72 @@ theorem SupportProb.parent_supported [Fintype S] {W : VInf S I κ J}
   obtain ⟨s, rfl⟩ := ich_of_par hn
   exact h.child_supported_parent p s hs
 
+/-- The parent of a supported history in the induced support tree, when it
+has one. -/
+def SupportProb.par [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) (n : SupportHist W) : Option (SupportHist W) :=
+  match hn : ipar n.1 with
+  | none => none
+  | some p => some ⟨p, h.parent_supported (n := n.1) (p := p) hn n.2⟩
+
+theorem SupportProb.par_eq_none [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) {n : SupportHist W} (hn : ipar n.1 = none) :
+    h.par n = none := by
+  unfold SupportProb.par
+  split
+  · rfl
+  · rename_i p hp
+    rw [hn] at hp
+    cases hp
+
+theorem SupportProb.par_eq_some [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) {n : SupportHist W} {p : IHist S}
+    (hn : ipar n.1 = some p) :
+    h.par n = some ⟨p, h.parent_supported (n := n.1) (p := p) hn n.2⟩ := by
+  unfold SupportProb.par
+  split
+  · rename_i hp
+    rw [hn] at hp
+    cases hp
+  · rename_i q hq
+    rw [hn] at hq
+    cases hq
+    rfl
+
 /-- The tree induced by positive-probability histories.  Zero-probability
 branches are absent, while every retained node keeps its original date. -/
 def SupportProb.tree [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) : CompleteLoopTree.Tree (SupportHist W) where
-  par n := (ipar n.1).map fun p =>
-    ⟨p, h.parent_supported (n := n.1) (p := p) rfl n.2⟩
+  par := h.par
   rank n := n.1.1
   rank_par := by
-    intro n p hp
-    simp only [Option.map_eq_some_iff] at hp
-    obtain ⟨q, hq, rfl⟩ := hp
-    exact (CompleteLoopTreeInf.itree S).rank_par n.1 q hq
+    intro n m hm
+    cases hpar : ipar n.1 with
+    | none =>
+      rw [h.par_eq_none hpar] at hm
+      cases hm
+    | some p =>
+      rw [h.par_eq_some hpar] at hm
+      have hmv : m = ⟨p, h.parent_supported (n := n.1) (p := p) hpar n.2⟩ :=
+        (Option.some.inj hm).symm
+      rw [hmv]
+      exact (CompleteLoopTreeInf.itree S).rank_par n.1 p hpar
   rank_root := by
     intro n hn
-    have hnone : ipar n.1 = none := by
-      simpa using hn
-    exact (CompleteLoopTreeInf.itree S).rank_root n.1 hnone
+    cases hpar : ipar n.1 with
+    | none => exact (CompleteLoopTreeInf.itree S).rank_root n.1 hpar
+    | some p =>
+      rw [h.par_eq_some hpar] at hn
+      cases hn
 
 /-- Every supported root history is a root of the induced tree. -/
 theorem SupportProb.root_mem_support [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) (r : Fin 0 → S) :
-    SupportHist W := ⟨⟨0, r⟩, h.root_supported r⟩
+    (h.tree).par ⟨⟨0, r⟩, h.root_supported r⟩ = none := by
+  change h.par ⟨⟨0, r⟩, h.root_supported r⟩ = none
+  apply h.par_eq_none
+  unfold ipar
+  simp
 
 /-- The support tree has the same date as its underlying history. -/
 theorem SupportProb.tree_rank [Fintype S] {W : VInf S I κ J}
@@ -265,7 +310,9 @@ theorem SupportProb.parent_child [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) (n : SupportHist W) (s : S)
     (hs : Supported W (ich n.1 s)) :
     (h.tree).par (h.child n s hs) = some n := by
-  simp [SupportProb.tree, SupportProb.child, ipar_ich]
+  change h.par ⟨ich n.1 s, hs⟩ = some n
+  rw [h.par_eq_some (ipar_ich n.1 s)]
+  rfl
 
 omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
 /-- Closures in a row on the cut tree are those on the infinite tree. -/
