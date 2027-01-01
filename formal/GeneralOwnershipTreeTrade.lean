@@ -38168,6 +38168,778 @@ receiver, output buyer and investment supplier as cash
 counterparties remain NOWHERE. -/
 
 
+/-! R26 global Lipschitz regularity on the nonnegative root
+solvent set with exponential utility. Status: PROVED as
+stated, PARTIAL as regularity. The R25 NEGATIVE showed no
+single Lipschitz constant on the whole unbounded solvent
+set, driven by root goods falling without bound. This round
+proves the matching positive result on the solvent set
+restricted to nonnegative root goods and nonnegative root
+strip holdings, with the explicit constant seven times the
+R24 consumption trimming constant, and proves that root
+goods nonnegativity alone does not suffice: at unit mid
+dividends and zero leaf dividends, supplied bundles and not
+equilibrium sector output dividends, solvent states with
+zero root goods and root strip holding `-t` at the minimal
+solvent bond position still escape every Lipschitz
+constant, since at a binding node with zero resources no
+intermediate goods can offset the strip dividend in mid
+consumption. Both root restrictions are
+therefore necessary in general for this utility. Audit
+caveats, worst first. First, the nonnegative root solvent
+set is a restriction of the solvent set by definition, not
+a consequence of solvency: solvent continuation states need
+not satisfy it, and the R25 and R26 counterexample states
+do not. Root feasible plans do satisfy it, proved below as
+`hhRootLegFeasible_mem_nonnegRootSolventSet`, so equilibrium
+root states lie in the set, but that is a fact about root
+feasibility, not about the solvent set, and equilibrium
+plan states lie in the set by sequential feasibility and
+solvency, asserted in the headline. Second, dividend
+nonnegativity is supplied in the standalone theorem and
+derived only in the headline, where sector output dividends
+are nonnegative by the production operator nonnegativity at
+the equilibrium sector tuples; at arbitrary supplied
+dividend bundles with negative entries the consumption
+nonnegativity step fails and no constant is claimed. Third,
+the constant depends on prices and dividends through the
+trimming constant and is not uniform in prices, is not a
+price, and no differentiability, Euler equality or price
+formation is claimed. Fourth, the exponential utility slope
+is at most one exactly on nonnegative consumption, which is
+what the restriction buys; consumption at attainer and
+trimmed legs is nonnegative from the restriction plus leg
+nonnegativity, and trimmed away goods and holdings are
+received by nobody. Values are in utility units and credit
+no one; dividends are paid in kind once through the plan,
+investment is charged once and is not charged again, the
+attainer, trimmed leg and zero leg have no clearing or
+counterparty, and sector profit receiver, output buyer and
+investment supplier as cash counterparties remain NOWHERE. -/
+
+/-- The nonnegative root solvent set: solvent states with
+nonnegative root goods and nonnegative root strip holdings.
+A restriction of the solvent set by definition; solvency
+alone implies neither root condition. -/
+def hhNonnegRootSolventSet (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) : Set (hhState D G K) :=
+  {s | s ∈ hhSolventSet J P z i ∧ (∀ g, 0 ≤ s.1 g)
+    ∧ ∀ k, 0 ≤ s.2.1 k}
+
+/-- One exponential utility coordinate is one Lipschitz on
+nonnegative consumption: the slope `exp (-a)` is at most
+one there. -/
+theorem neg_exp_neg_abs_sub_le_of_nonneg {a b : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    |(-Real.exp (-a)) - (-Real.exp (-b))| ≤ |a - b| := by
+  have key : ∀ x y : ℝ, 0 ≤ x -> x ≤ y ->
+      |(-Real.exp (-x)) - (-Real.exp (-y))| ≤ |x - y| := by
+    intro x y hx hxy
+    have hdiff : (-Real.exp (-x)) - (-Real.exp (-y))
+        = -(Real.exp (-x) * (1 - Real.exp (-(y - x)))) := by
+      have hsplit : Real.exp (-y)
+          = Real.exp (-x) * Real.exp (-(y - x)) := by
+        rw [← Real.exp_add]
+        congr 1
+        ring
+      rw [hsplit]
+      ring
+    have hexpx : Real.exp (-x) ≤ 1 := by
+      have h := Real.exp_le_exp.mpr (neg_nonpos.mpr hx)
+      rwa [Real.exp_zero] at h
+    have h1 : 1 - Real.exp (-(y - x)) ≤ y - x := by
+      have h := Real.add_one_le_exp (-(y - x))
+      linarith
+    have h2 : 0 ≤ 1 - Real.exp (-(y - x)) := by
+      have h := Real.exp_le_exp.mpr
+        (neg_nonpos.mpr (sub_nonneg.mpr hxy))
+      rw [Real.exp_zero] at h
+      linarith
+    have hprod : Real.exp (-x) * (1 - Real.exp (-(y - x)))
+        ≤ y - x :=
+      le_trans (mul_le_mul hexpx h1 h2 zero_le_one)
+        (by rw [one_mul])
+    rw [hdiff, abs_neg,
+      abs_of_nonneg (mul_nonneg (Real.exp_pos _).le h2),
+      abs_of_nonpos (sub_nonpos.mpr hxy)]
+    linarith
+  rcases le_total a b with hab | hab
+  · exact key a b ha hab
+  · have h := key b a hb hab
+    rwa [abs_sub_comm (-Real.exp (-b)) (-Real.exp (-a)),
+      abs_sub_comm b a] at h
+
+/-- Exponential utility is seven Lipschitz in the sup norm
+on nonnegative consumption, one per coordinate. -/
+theorem expUtility_abs_sub_le_of_nonneg
+    (c c' : Node Bool Bool -> Unit -> ℝ)
+    (hc : ∀ n, 0 ≤ c n ()) (hc' : ∀ n, 0 ≤ c' n ()) :
+    |expUtility c - expUtility c'| ≤ 7 * dist c c' := by
+  have hcoord : ∀ n, |c n () - c' n ()| ≤ dist c c' := by
+    intro n
+    have h1 := (dist_pi_le_iff dist_nonneg).mp
+      (le_refl (dist c c')) n
+    have h2 := (dist_pi_le_iff dist_nonneg).mp h1 ()
+    rwa [Real.dist_eq] at h2
+  have h0 := le_trans
+    (neg_exp_neg_abs_sub_le_of_nonneg (hc (Sum.inl ()))
+      (hc' (Sum.inl ()))) (hcoord (Sum.inl ()))
+  have h1 := le_trans
+    (neg_exp_neg_abs_sub_le_of_nonneg
+      (hc (Sum.inr (Sum.inl false)))
+      (hc' (Sum.inr (Sum.inl false))))
+    (hcoord (Sum.inr (Sum.inl false)))
+  have h2 := le_trans
+    (neg_exp_neg_abs_sub_le_of_nonneg
+      (hc (Sum.inr (Sum.inl true)))
+      (hc' (Sum.inr (Sum.inl true))))
+    (hcoord (Sum.inr (Sum.inl true)))
+  have h3 := le_trans
+    (neg_exp_neg_abs_sub_le_of_nonneg
+      (hc (Sum.inr (Sum.inr (false, false))))
+      (hc' (Sum.inr (Sum.inr (false, false)))))
+    (hcoord (Sum.inr (Sum.inr (false, false))))
+  have h4 := le_trans
+    (neg_exp_neg_abs_sub_le_of_nonneg
+      (hc (Sum.inr (Sum.inr (false, true))))
+      (hc' (Sum.inr (Sum.inr (false, true)))))
+    (hcoord (Sum.inr (Sum.inr (false, true))))
+  have h5 := le_trans
+    (neg_exp_neg_abs_sub_le_of_nonneg
+      (hc (Sum.inr (Sum.inr (true, false))))
+      (hc' (Sum.inr (Sum.inr (true, false)))))
+    (hcoord (Sum.inr (Sum.inr (true, false))))
+  have h6 := le_trans
+    (neg_exp_neg_abs_sub_le_of_nonneg
+      (hc (Sum.inr (Sum.inr (true, true))))
+      (hc' (Sum.inr (Sum.inr (true, true)))))
+    (hcoord (Sum.inr (Sum.inr (true, true))))
+  have heq : expUtility c - expUtility c'
+      = ((-Real.exp (-(c (Sum.inl ()) ())))
+          - (-Real.exp (-(c' (Sum.inl ()) ()))))
+        + ((-Real.exp (-(c (Sum.inr (Sum.inl false)) ())))
+          - (-Real.exp (-(c' (Sum.inr (Sum.inl false)) ()))))
+        + ((-Real.exp (-(c (Sum.inr (Sum.inl true)) ())))
+          - (-Real.exp (-(c' (Sum.inr (Sum.inl true)) ()))))
+        + ((-Real.exp
+            (-(c (Sum.inr (Sum.inr (false, false))) ())))
+          - (-Real.exp
+            (-(c' (Sum.inr (Sum.inr (false, false))) ()))))
+        + ((-Real.exp
+            (-(c (Sum.inr (Sum.inr (false, true))) ())))
+          - (-Real.exp
+            (-(c' (Sum.inr (Sum.inr (false, true))) ()))))
+        + ((-Real.exp
+            (-(c (Sum.inr (Sum.inr (true, false))) ())))
+          - (-Real.exp
+            (-(c' (Sum.inr (Sum.inr (true, false))) ()))))
+        + ((-Real.exp
+            (-(c (Sum.inr (Sum.inr (true, true))) ())))
+          - (-Real.exp
+            (-(c' (Sum.inr (Sum.inr (true, true))) ())))) := by
+    unfold expUtility
+    ring
+  obtain ⟨h0a, h0b⟩ := abs_le.mp h0
+  obtain ⟨h1a, h1b⟩ := abs_le.mp h1
+  obtain ⟨h2a, h2b⟩ := abs_le.mp h2
+  obtain ⟨h3a, h3b⟩ := abs_le.mp h3
+  obtain ⟨h4a, h4b⟩ := abs_le.mp h4
+  obtain ⟨h5a, h5b⟩ := abs_le.mp h5
+  obtain ⟨h6a, h6b⟩ := abs_le.mp h6
+  rw [heq]
+  exact abs_le.mpr ⟨by linarith, by linarith⟩
+
+/-- Consumption at a nonnegative root solvent state and a
+feasible leg is nonnegative at every node when both
+dividend bundles are nonnegative: root goods and root strip
+holdings are nonnegative by the set restriction, node legs
+and final holdings by leg feasibility. -/
+theorem hhConsumption_nonneg_of_nonneg_root
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (dm : K -> D -> G -> ℝ)
+    (dl : K -> D -> L -> G -> ℝ)
+    (hdm : ∀ k d g, 0 ≤ dm k d g)
+    (hdl : ∀ k d e g, 0 ≤ dl k d e g)
+    (s : hhState D G K)
+    (hs : s ∈ hhNonnegRootSolventSet J P z i)
+    (leg : hhLeg D L G K)
+    (hleg : hhLegFeasible J P z i s leg) :
+    ∀ n g, 0 ≤ hhConsumption dm dl s leg n g := by
+  intro n g
+  have happ := hhConsumption_apply dm dl s leg g
+  cases n with
+  | inl u =>
+      cases u
+      rw [happ.1]
+      exact hs.2.1 g
+  | inr n =>
+      cases n with
+      | inl d =>
+          rw [happ.2.1 d]
+          exact add_nonneg (hleg.1 d g)
+            (Finset.sum_nonneg fun k _ =>
+              mul_nonneg (hs.2.2 k) (hdm k d g))
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          rw [happ.2.2 d e]
+          exact add_nonneg (hleg.2.1 d e g)
+            (Finset.sum_nonneg fun k _ =>
+              mul_nonneg (hleg.2.2.1 d k) (hdl k d e g))
+
+/-- The state of a root feasible plan lies in the
+nonnegative root solvent set: root goods and root strip
+purchases are nonnegative and node solvency is part of root
+leg feasibility. The restriction is therefore satisfied at
+root feasible and equilibrium root states, while solvent
+continuation states need not satisfy it. -/
+theorem hhRootLegFeasible_mem_nonnegRootSolventSet
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (rootLeg : SeqPlan D L G K)
+    (hroot : hhRootLegFeasible J P z i rootLeg) :
+    (rootLeg.xRoot, rootLeg.a0, rootLeg.a1, rootLeg.b)
+      ∈ hhNonnegRootSolventSet J P z i :=
+  ⟨fun d => hroot.2.2.2.2.2.2 d, hroot.1, hroot.2.1⟩
+
+/-- Global Lipschitz regularity of the exponential utility
+state value on the nonnegative root solvent set, with the
+explicit constant seven times the R24 consumption trimming
+constant, at arbitrary given prices and nonnegative
+dividend bundles. No bounded ball restriction is needed:
+nonnegative consumption caps the exponential slope at one
+per coordinate. -/
+theorem expStateValue_lipschitzOnWith_nonnegRoot
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (dm : Unit -> Bool -> Unit -> ℝ)
+    (dl : Unit -> Bool -> Bool -> Unit -> ℝ)
+    (i : Fin 2)
+    (hdm : ∀ k d g, 0 ≤ dm k d g)
+    (hdl : ∀ k d e g, 0 ≤ dl k d e g) :
+    LipschitzOnWith (Real.toNNReal (7 * hhLipC0 P dm dl))
+      (hhStateValue expJointEconomy P z dm dl i)
+      (hhNonnegRootSolventSet expJointEconomy P z i) := by
+  have hC0 : 0 ≤ hhLipC0 P dm dl := hhLipC0_nonneg P dm dl
+  have hsub : ∀ s ∈ hhNonnegRootSolventSet expJointEconomy
+        P z i,
+      ∀ t ∈ hhNonnegRootSolventSet expJointEconomy P z i,
+      hhStateValue expJointEconomy P z dm dl i s
+          - hhStateValue expJointEconomy P z dm dl i t
+        ≤ 7 * hhLipC0 P dm dl * dist s t := by
+    intro s hs t ht
+    obtain ⟨leg, hleg, hval⟩ :=
+      hhStateValue_attained_leg expJointEconomy P z dm dl i
+        hs.1
+    have htrimfeas := hhLegFeasible_trim expJointEconomy P z
+      i s t hleg ht.1
+    have htle : hhUtility expJointEconomy dm dl i
+          (hhPlanOfStateLeg t
+            (hhTrimLeg expJointEconomy P z i s t leg))
+        ≤ hhStateValue expJointEconomy P z dm dl i t :=
+      hhUtility_leg_le_stateValue expJointEconomy P z dm dl
+        i t _ htrimfeas
+    rw [hhUtility_eq_consumption] at hval htle
+    have hUs : expJointEconomy.E.U i
+          (hhConsumption dm dl s leg)
+        = expUtility (hhConsumption dm dl s leg) := rfl
+    have hUt : expJointEconomy.E.U i
+          (hhConsumption dm dl t
+            (hhTrimLeg expJointEconomy P z i s t leg))
+        = expUtility (hhConsumption dm dl t
+            (hhTrimLeg expJointEconomy P z i s t leg)) := rfl
+    rw [hUs] at hval
+    rw [hUt] at htle
+    have hcons_s := hhConsumption_nonneg_of_nonneg_root
+      expJointEconomy P z i dm dl hdm hdl s hs leg hleg
+    have hcons_t := hhConsumption_nonneg_of_nonneg_root
+      expJointEconomy P z i dm dl hdm hdl t ht _
+      htrimfeas
+    have hUdist : |expUtility (hhConsumption dm dl s leg)
+          - expUtility (hhConsumption dm dl t
+              (hhTrimLeg expJointEconomy P z i s t leg))|
+        ≤ 7 * hhLipC0 P dm dl * dist s t := by
+      refine le_trans (expUtility_abs_sub_le_of_nonneg _ _
+        (fun n => hcons_s n ()) (fun n => hcons_t n ())) ?_
+      have hcdist := hhConsumption_trim_dist_le
+        expJointEconomy P z dm dl i s t hleg ht.1
+      calc 7 * dist (hhConsumption dm dl s leg)
+              (hhConsumption dm dl t
+                (hhTrimLeg expJointEconomy P z i s t leg))
+          ≤ 7 * (hhLipC0 P dm dl * dist s t) :=
+            mul_le_mul_of_nonneg_left hcdist (by norm_num)
+        _ = 7 * hhLipC0 P dm dl * dist s t := by ring
+    have hdiff : hhStateValue expJointEconomy P z dm dl i s
+          - hhStateValue expJointEconomy P z dm dl i t
+        ≤ expUtility (hhConsumption dm dl s leg)
+          - expUtility (hhConsumption dm dl t
+              (hhTrimLeg expJointEconomy P z i s t leg)) := by
+      linarith [hval, htle]
+    exact le_trans hdiff
+      (le_trans (le_abs_self _) hUdist)
+  refine LipschitzOnWith.of_dist_le_mul fun s hs t ht => ?_
+  have h1 := hsub s hs t ht
+  have h2 := hsub t ht s hs
+  rw [dist_comm t s] at h2
+  rw [Real.dist_eq]
+  have hK : ((Real.toNNReal (7 * hhLipC0 P dm dl) : NNReal)
+        : ℝ)
+      = 7 * hhLipC0 P dm dl :=
+    Real.coe_toNNReal _ (mul_nonneg (by norm_num) hC0)
+  rw [hK]
+  exact abs_le.mpr ⟨by linarith, h1⟩
+
+/-- Counterexample state for root goods nonnegativity
+alone: zero root goods, root strip holding `-t`, zero
+contingent purchases, bond position `B` at both nodes.
+Solvency does not see the root strip coordinate. -/
+def expStripState (t B : ℝ) : hhState Bool Unit Unit :=
+  ((fun _ => 0), (fun _ => -t), (fun _ _ => 0),
+    (fun _ => B))
+
+/-- Node resources at a strip counterexample state are node
+endowment value plus the bond position, independent of the
+root strip holding. -/
+theorem hhStateResources_expStripState
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (i : Fin 2) (t B : ℝ) (d : Bool) :
+    hhStateResources expJointEconomy P z i
+        (expStripState t B) d
+      = seqNodeEndowmentValue expJointEconomy P z i d
+        + B := by
+  unfold hhStateResources expStripState
+  simp
+
+/-- The strip counterexample state is solvent whenever the
+bond position covers node endowment value at both nodes,
+for every root strip level `t`, and its root goods are
+zero. -/
+theorem expStripState_solvent
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (i : Fin 2) (t B : ℝ)
+    (hB : ∀ d, 0 ≤ seqNodeEndowmentValue expJointEconomy
+        P z i d + B) :
+    expStripState t B
+      ∈ hhSolventSet expJointEconomy P z i := by
+  intro d
+  rw [hhStateResources_expStripState]
+  exact hB d
+
+/-- Strip counterexample states two units apart in the root
+strip holding are distance two in the state norm. -/
+theorem expStripState_dist (t B : ℝ) :
+    dist (expStripState t B) (expStripState (t + 2) B)
+      = 2 := by
+  apply le_antisymm
+  · rw [Prod.dist_eq]
+    refine max_le ?_ ?_
+    · rw [dist_pi_le_iff (by norm_num : (0 : ℝ) ≤ 2)]
+      intro g
+      simp [expStripState]
+    · rw [Prod.dist_eq]
+      refine max_le ?_ ?_
+      · rw [dist_pi_le_iff (by norm_num : (0 : ℝ) ≤ 2)]
+        intro k
+        simp only [expStripState]
+        rw [Real.dist_eq]
+        have h : |(-t : ℝ) - (-(t + 2))| = 2 := by
+          rw [show (-t : ℝ) - (-(t + 2)) = 2 by ring]
+          norm_num
+        exact le_of_eq h
+      · rw [Prod.dist_eq]
+        refine max_le ?_ ?_
+        · rw [dist_pi_le_iff (by norm_num : (0 : ℝ) ≤ 2)]
+          intro d
+          rw [dist_pi_le_iff (by norm_num : (0 : ℝ) ≤ 2)]
+          intro k
+          simp [expStripState]
+        · rw [dist_pi_le_iff (by norm_num : (0 : ℝ) ≤ 2)]
+          intro d
+          simp [expStripState]
+  · have h := (hhState_coord_dist_le (expStripState t B)
+      (expStripState (t + 2) B)).2.1 ()
+    simp only [expStripState] at h
+    have h1 : |(-t : ℝ) - (-(t + 2))| = 2 := by
+      rw [show (-t : ℝ) - (-(t + 2)) = 2 by ring]
+      norm_num
+    rw [h1] at h
+    exact h
+
+/-- Exponential utility is at most any single intermediate
+coordinate term, since every other coordinate term is
+negative. -/
+theorem expUtility_le_neg_exp_mid
+    (c : Node Bool Bool -> Unit -> ℝ) (d : Bool) :
+    expUtility c
+      ≤ -Real.exp (-(c (Sum.inr (Sum.inl d)) ())) := by
+  unfold expUtility
+  have h0 := (Real.exp_pos (-(c (Sum.inl ()) ()))).le
+  have h1 := (Real.exp_pos
+    (-(c (Sum.inr (Sum.inl false)) ()))).le
+  have h2 := (Real.exp_pos
+    (-(c (Sum.inr (Sum.inl true)) ()))).le
+  have h3 := (Real.exp_pos
+    (-(c (Sum.inr (Sum.inr (false, false))) ()))).le
+  have h4 := (Real.exp_pos
+    (-(c (Sum.inr (Sum.inr (false, true))) ()))).le
+  have h5 := (Real.exp_pos
+    (-(c (Sum.inr (Sum.inr (true, false))) ()))).le
+  have h6 := (Real.exp_pos
+    (-(c (Sum.inr (Sum.inr (true, true))) ()))).le
+  cases d <;> linarith [h0, h1, h2, h3, h4, h5, h6]
+
+/-- Lower value bound at a solvent strip counterexample
+state with unit mid dividends and zero leaf dividends: the
+zero leg is feasible and its utility is `-2 * exp t - 5`,
+root and leaf terms `-5` and two intermediate terms
+`-exp t` each. -/
+theorem expStripStateValue_lower
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (i : Fin 2) (t B : ℝ)
+    (hs : expStripState t B
+      ∈ hhSolventSet expJointEconomy P z i) :
+    -2 * Real.exp t - 5
+      ≤ hhStateValue expJointEconomy P z
+          (fun _ _ _ => 1) (fun _ _ _ _ => 0) i
+          (expStripState t B) := by
+  have hleg : hhLegFeasible expJointEconomy P z i
+      (expStripState t B) (0, 0, 0) := by
+    refine ⟨fun d g => le_refl 0, fun d e g => le_refl 0,
+      fun d k => le_refl 0, fun d k => zero_le_one,
+      fun d => ?_⟩
+    unfold seqMidSpend hhPlanOfStateLeg
+    simp only [Pi.zero_apply, mul_zero,
+      Finset.sum_const_zero, add_zero]
+    exact hs d
+  refine le_trans ?_
+    (hhUtility_leg_le_stateValue expJointEconomy P z
+      (fun _ _ _ => 1) (fun _ _ _ _ => 0) i
+      (expStripState t B) (0, 0, 0) hleg)
+  have hutil : hhUtility expJointEconomy
+        (fun _ _ _ => 1) (fun _ _ _ _ => 0) i
+        (hhPlanOfStateLeg (expStripState t B) (0, 0, 0))
+      = -2 * Real.exp t - 5 := by
+    simp [hhUtility, expJointEconomy, expTreeEconomy,
+      expUtility, hhPlanOfStateLeg, expStripState,
+      planLeafWithDividends, seqBundle]
+    ring
+  rw [hutil]
+
+/-- Upper value bound at a solvent strip counterexample
+state with unit mid dividends and zero leaf dividends at a
+binding node, where node resources are zero: an attainer
+spends nothing on intermediate goods at that node, since
+spending is at most resources over the spot price, so
+intermediate consumption there is exactly the strip
+dividend `-t` and utility is at most `-exp t`. -/
+theorem expStripStateValue_upper
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (i : Fin 2) (t B : ℝ) (d : Bool)
+    (hs : expStripState t B
+      ∈ hhSolventSet expJointEconomy P z i)
+    (hbind : seqNodeEndowmentValue expJointEconomy P z i d
+        + B = 0) :
+    hhStateValue expJointEconomy P z
+        (fun _ _ _ => 1) (fun _ _ _ _ => 0) i
+        (expStripState t B)
+      ≤ -Real.exp t := by
+  obtain ⟨leg, hleg, hval⟩ :=
+    hhStateValue_attained_leg expJointEconomy P z
+      (fun _ _ _ => 1) (fun _ _ _ _ => 0) i hs
+  rw [← hval, hhUtility_eq_consumption]
+  have hU : expJointEconomy.E.U i
+        (hhConsumption (fun _ _ _ => 1)
+          (fun _ _ _ _ => 0) (expStripState t B) leg)
+      = expUtility (hhConsumption (fun _ _ _ => 1)
+          (fun _ _ _ _ => 0) (expStripState t B) leg) := rfl
+  rw [hU]
+  refine le_trans (expUtility_le_neg_exp_mid _ d) ?_
+  have happ := (hhConsumption_apply (fun _ _ _ => 1)
+    (fun _ _ _ _ => 0) (expStripState t B) leg ()).2.1 d
+  rw [happ]
+  have hsum : (∑ k : Unit,
+        (expStripState t B).2.1 k
+          * (fun _ _ _ => (1 : ℝ)) k d ()) = -t := by
+    simp [expStripState]
+  rw [hsum]
+  have hx := hhLegFeasible_xMid_le expJointEconomy P z i
+    (expStripState t B) leg hleg d ()
+  rw [hhStateResources_expStripState, hbind, zero_div] at hx
+  have hexp : Real.exp t
+      ≤ Real.exp (-(leg.1 d () + -t)) :=
+    Real.exp_le_exp.mpr (by linarith [hx])
+  linarith [hexp]
+
+/-- NEGATIVE, dropping exactly root strip nonnegativity
+and keeping solvent states with nonnegative root goods: in
+the exponential utility economy at arbitrary given prices
+and sector tuple, at unit mid dividends and zero leaf
+dividends, which are supplied dividend bundles and not
+equilibrium sector output dividends, no single Lipschitz
+constant holds for the state value on solvent states with
+nonnegative root goods. The bond position is the minimal
+solvent one, the maximum of the two negated node endowment
+values, so resources at a binding node are zero and no
+intermediate goods can be bought there to offset the strip
+dividend. Counterexample states with zero root goods and
+root strip holdings `-t` and `-(t + 2)` are distance two
+apart with value difference at least
+`exp t * (exp 2 - 2) - 5`, unbounded in `t`. Root goods
+nonnegativity alone does not repair the R25 failure; the
+root strip restriction in `hhNonnegRootSolventSet` is
+necessary in general. This NEGATIVE is at the stated unit
+and zero dividend bundles only and is not claimed at
+equilibrium sector output dividends. -/
+theorem household_value_nonnegRootGoods_lipschitz_NEGATIVE
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (i : Fin 2) :
+    ¬ ∃ C : NNReal, LipschitzOnWith C
+        (hhStateValue expJointEconomy P z
+          (fun _ _ _ => 1) (fun _ _ _ _ => 0) i)
+        {s | s ∈ hhSolventSet expJointEconomy P z i
+          ∧ ∀ g, 0 ≤ s.1 g} := by
+  rintro ⟨C, hC⟩
+  set B := max
+      (-(seqNodeEndowmentValue expJointEconomy P z i false))
+      (-(seqNodeEndowmentValue expJointEconomy P z i true))
+    with hBdef
+  set t := 2 * (C : ℝ) + 6 with htdef
+  have hB : ∀ d, 0 ≤ seqNodeEndowmentValue expJointEconomy
+      P z i d + B := by
+    intro d
+    cases d with
+    | false =>
+        have h := le_max_left
+          (-(seqNodeEndowmentValue expJointEconomy P z i
+            false))
+          (-(seqNodeEndowmentValue expJointEconomy P z i
+            true))
+        simp only [hBdef]
+        linarith [h]
+    | true =>
+        have h := le_max_right
+          (-(seqNodeEndowmentValue expJointEconomy P z i
+            false))
+          (-(seqNodeEndowmentValue expJointEconomy P z i
+            true))
+        simp only [hBdef]
+        linarith [h]
+  obtain ⟨d, hbind⟩ : ∃ d : Bool,
+      seqNodeEndowmentValue expJointEconomy P z i d + B
+        = 0 := by
+    rcases le_total
+        (-(seqNodeEndowmentValue expJointEconomy P z i
+          false))
+        (-(seqNodeEndowmentValue expJointEconomy P z i
+          true)) with hle | hle
+    · refine ⟨true, ?_⟩
+      rw [hBdef, max_eq_right hle]
+      ring
+    · refine ⟨false, ?_⟩
+      rw [hBdef, max_eq_left hle]
+      ring
+  have hs1 := expStripState_solvent P z i t B hB
+  have hs2 := expStripState_solvent P z i (t + 2) B hB
+  have hmem1 : expStripState t B
+      ∈ {s | s ∈ hhSolventSet expJointEconomy P z i
+          ∧ ∀ g, 0 ≤ s.1 g} :=
+    ⟨hs1, fun g => le_refl 0⟩
+  have hmem2 : expStripState (t + 2) B
+      ∈ {s | s ∈ hhSolventSet expJointEconomy P z i
+          ∧ ∀ g, 0 ≤ s.1 g} :=
+    ⟨hs2, fun g => le_refl 0⟩
+  have h := hC.dist_le_mul (expStripState t B) hmem1
+    (expStripState (t + 2) B) hmem2
+  rw [expStripState_dist t B, Real.dist_eq] at h
+  have hlow := expStripStateValue_lower P z i t B hs1
+  have hup := expStripStateValue_upper P z i (t + 2) B d
+    hs2 hbind
+  have hsplit : Real.exp (t + 2)
+      = Real.exp t * Real.exp 2 := Real.exp_add t 2
+  rw [hsplit] at hup
+  have hdiff : Real.exp t * (Real.exp 2 - 2) - 5
+      ≤ |hhStateValue expJointEconomy P z
+            (fun _ _ _ => 1) (fun _ _ _ _ => 0) i
+            (expStripState t B)
+          - hhStateValue expJointEconomy P z
+              (fun _ _ _ => 1) (fun _ _ _ _ => 0) i
+              (expStripState (t + 2) B)| := by
+    refine le_trans ?_ (le_abs_self _)
+    nlinarith [hlow, hup]
+  have hexp2 : (3 : ℝ) ≤ Real.exp 2 := by
+    have h1 := Real.add_one_le_exp (2 : ℝ)
+    norm_num at h1
+    exact h1
+  have hexpt : 2 * (C : ℝ) + 7 ≤ Real.exp t := by
+    have h1 := Real.add_one_le_exp t
+    rw [htdef] at h1
+    linarith
+  have hprod : Real.exp t
+      ≤ Real.exp t * (Real.exp 2 - 2) :=
+    le_mul_of_one_le_right (Real.exp_pos t).le
+      (by linarith)
+  have hCnn : (0 : ℝ) ≤ (C : ℝ) := C.2
+  linarith [h, hdiff, hexpt, hprod, hCnn]
+
+/-- The state of an equilibrium plan lies in the
+nonnegative root solvent set: root goods and root strip
+holdings are nonnegative by sequential feasibility and node
+resources are nonnegative by sequential solvency. -/
+theorem seqEquilibrium_planState_mem_nonnegRootSolventSet
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) (i : I) :
+    ((plans i).xRoot, (plans i).a0, (plans i).a1,
+        (plans i).b)
+      ∈ hhNonnegRootSolventSet J P z i := by
+  refine ⟨fun d => ?_, (heq.2.1 i).1.1,
+    (heq.2.1 i).1.2.2.2.1⟩
+  have hsolv := (heq.2.1 i).2.2.2 d
+  show 0 ≤ seqNodeEndowmentValue J P z i d
+      + (∑ k, P.r1 d k * (plans i).a1 d k) + (plans i).b d
+  linarith [hsolv]
+
+
+/-- R26 headline, composing the R25 headline by name on the
+exponential utility economy: sequential equilibrium with
+the local and bounded ball Lipschitz regularity bundle at
+sector output dividends for every household, no single
+Lipschitz constant for the state value on the whole
+unbounded solvent set at those equilibrium prices and
+dividends, the explicit global Lipschitz constant
+`Real.toNNReal (7 * hhLipC0 P (sectorOutMid z)
+(sectorOutLeaf z))` on the nonnegative root solvent set at
+the same prices and dividends, dividend nonnegativity
+derived from the equilibrium sector tuples, and every
+equilibrium plan state in the nonnegative root solvent
+set. Global regularity fails on the solvent set and holds
+with the stated constant on its nonnegative root part,
+which contains the equilibrium states. -/
+theorem jointLeaf_nonnegRoot_lipschitz_exists :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium expJointEconomy P z plans
+      ∧ (∀ i, hhStateLipschitzRegularity expJointEconomy P z
+            (sectorOutMid z) (sectorOutLeaf z) i)
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhSolventSet expJointEconomy P z i))
+      ∧ (∀ i, LipschitzOnWith
+            (Real.toNNReal (7 * hhLipC0 P (sectorOutMid z)
+              (sectorOutLeaf z)))
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhNonnegRootSolventSet expJointEconomy P z i))
+      ∧ ∀ i, ((plans i).xRoot, (plans i).a0, (plans i).a1,
+            (plans i).b)
+          ∈ hhNonnegRootSolventSet expJointEconomy P z i := by
+  obtain ⟨P, z, plans, heq, hlip, hneg⟩ :=
+    jointLeaf_global_lipschitz_NEGATIVE_exists
+  have hdm : ∀ k d g, 0 ≤ sectorOutMid z k d g := by
+    intro k d g
+    have hfeas := (mem_treeTupleSet.mp (heq.1 k).1).1
+    exact expJointEconomy.S.Φ_nonneg k _ _ _
+      (hfeas.2.2.2.2.1 d) g
+  have hdl : ∀ k d e g, 0 ≤ sectorOutLeaf z k d e g := by
+    intro k d e g
+    have hfeas := (mem_treeTupleSet.mp (heq.1 k).1).1
+    exact expJointEconomy.S.Φ_nonneg k _ _ _
+      (hfeas.2.2.2.2.2.1 d e) g
+  exact ⟨P, z, plans, heq, hlip, hneg,
+    fun i => expStateValue_lipschitzOnWith_nonnegRoot P z
+      (sectorOutMid z) (sectorOutLeaf z) i hdm hdl,
+    fun i =>
+      seqEquilibrium_planState_mem_nonnegRootSolventSet
+        expJointEconomy P z plans heq i⟩
+
+/-- R26 witness, applying the headline by name and retaining
+its conjunctions, with box bound `10`, box largeness, no
+global Lipschitz constant on the whole solvent set, the
+explicit global constant on the nonnegative root solvent
+set and every equilibrium plan state in that set, at the
+returned equilibrium prices and sector output dividends. -/
+theorem jointLeaf_nonnegRoot_lipschitz_witness :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium expJointEconomy P z plans
+      ∧ (∀ i, hhStateLipschitzRegularity expJointEconomy P z
+            (sectorOutMid z) (sectorOutLeaf z) i)
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhSolventSet expJointEconomy P z i))
+      ∧ (∀ i, LipschitzOnWith
+            (Real.toNNReal (7 * hhLipC0 P (sectorOutMid z)
+              (sectorOutLeaf z)))
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhNonnegRootSolventSet expJointEconomy P z i))
+      ∧ (∀ i, ((plans i).xRoot, (plans i).a0, (plans i).a1,
+            (plans i).b)
+          ∈ hhNonnegRootSolventSet expJointEconomy P z i)
+      ∧ expJointEconomy.M = 10
+      ∧ jointLeafBoxLarge expJointEconomy := by
+  obtain ⟨P, z, plans, heq, hlip, hneg, hglob, hmem⟩ :=
+    jointLeaf_nonnegRoot_lipschitz_exists
+  exact ⟨P, z, plans, heq, hlip, hneg, hglob, hmem, rfl,
+    expJoint_boxLarge⟩
+
+/-! R26 closing limits. Proved in this round: the
+nonnegative root solvent set; one Lipschitz exponential
+coordinate and seven Lipschitz exponential utility on
+nonnegative consumption; consumption nonnegative at
+nonnegative root states with feasible legs and nonnegative
+dividends; root feasible plan states and equilibrium plan
+states in the set; global Lipschitz regularity of the
+exponential state value on the nonnegative root solvent set
+with explicit constant `Real.toNNReal (7 * hhLipC0 P dm
+dl)` at arbitrary given prices and nonnegative dividends;
+strip counterexample states with zero root goods, distance
+two between strip levels two apart, zero leg lower bound
+`-2 * exp t - 5` and binding node upper bound `-exp t` at
+unit mid dividends and zero leaf dividends with the minimal
+solvent bond position; the NEGATIVE dropping exactly root
+strip nonnegativity at those supplied unit and zero
+dividend bundles, not at equilibrium sector output
+dividends, so root goods nonnegativity alone does not
+repair the R25 failure and both root restrictions are
+necessary in general; and the headline composing R25 by
+name with equilibrium, the local and bounded ball bundle,
+the global NEGATIVE on the whole solvent set, the explicit
+global constant on the nonnegative root part and
+equilibrium plan states in that part at equilibrium prices
+and sector output dividends. PARTIAL and OPEN: the set
+restriction is a definition change, not derived from
+solvency, and solvent continuation states outside it are
+exactly where both NEGATIVEs live; dividend nonnegativity
+is supplied in the standalone theorem and derived only at
+equilibrium sector output; the strip NEGATIVE is at unit
+mid and zero leaf dividends only and whether root goods
+nonnegativity alone fails at equilibrium dividends is not
+settled here; the constant depends on prices and dividends,
+is not uniform and is not a price; differentiability,
+Euler equality, price formation and Lipschitz regularity
+in prices or dividends are not claimed; the linear utility
+witness economy global constant question on either set is
+not settled here; attainers, trimmed legs and the zero leg
+have no clearing or counterparty, trimmed away goods and
+holdings are received by nobody, and every bump is unpaid
+with counterparty NOWHERE inside the value function.
+Values credit no one, dividends are paid in kind once,
+investment is charged once, and sector profit receiver,
+output buyer and investment supplier as cash counterparties
+remain NOWHERE. -/
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -38951,3 +39723,20 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.household_value_global_lipschitz_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_global_lipschitz_NEGATIVE_exists
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_global_lipschitz_NEGATIVE_witness
+#print axioms GeneralOwnershipTreeTrade.hhNonnegRootSolventSet
+#print axioms GeneralOwnershipTreeTrade.neg_exp_neg_abs_sub_le_of_nonneg
+#print axioms GeneralOwnershipTreeTrade.expUtility_abs_sub_le_of_nonneg
+#print axioms GeneralOwnershipTreeTrade.hhConsumption_nonneg_of_nonneg_root
+#print axioms GeneralOwnershipTreeTrade.hhRootLegFeasible_mem_nonnegRootSolventSet
+#print axioms GeneralOwnershipTreeTrade.expStateValue_lipschitzOnWith_nonnegRoot
+#print axioms GeneralOwnershipTreeTrade.expStripState
+#print axioms GeneralOwnershipTreeTrade.hhStateResources_expStripState
+#print axioms GeneralOwnershipTreeTrade.expStripState_solvent
+#print axioms GeneralOwnershipTreeTrade.expStripState_dist
+#print axioms GeneralOwnershipTreeTrade.expUtility_le_neg_exp_mid
+#print axioms GeneralOwnershipTreeTrade.expStripStateValue_lower
+#print axioms GeneralOwnershipTreeTrade.expStripStateValue_upper
+#print axioms GeneralOwnershipTreeTrade.household_value_nonnegRootGoods_lipschitz_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_planState_mem_nonnegRootSolventSet
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_nonnegRoot_lipschitz_exists
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_nonnegRoot_lipschitz_witness
