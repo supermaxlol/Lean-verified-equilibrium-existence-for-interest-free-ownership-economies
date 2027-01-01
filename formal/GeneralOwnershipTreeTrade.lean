@@ -56994,60 +56994,66 @@ theorem twoGroupStrictOffsetPlansAt_groupAvg (s t : ℝ) :
         Finset {j : Fin 4 // twoGroupGroup j
           = twoGroupGroup 0})
       = {⟨0, rfl⟩, ⟨1, rfl⟩} := by decide
-  have h1 : (Finset.univ :
-        Finset {j : Fin 4 // twoGroupGroup j
-          = twoGroupGroup 1})
-      = {⟨0, rfl⟩, ⟨1, rfl⟩} := by decide
   have h2 : (Finset.univ :
         Finset {j : Fin 4 // twoGroupGroup j
           = twoGroupGroup 2})
       = {⟨2, rfl⟩, ⟨3, rfl⟩} := by decide
-  have h3 : (Finset.univ :
-        Finset {j : Fin 4 // twoGroupGroup j
-          = twoGroupGroup 3})
-      = {⟨2, rfl⟩, ⟨3, rfl⟩} := by decide
   have hc0 : Fintype.card
         {j : Fin 4 // twoGroupGroup j = twoGroupGroup 0}
-      = 2 := by decide
-  have hc1 : Fintype.card
-        {j : Fin 4 // twoGroupGroup j = twoGroupGroup 1}
       = 2 := by decide
   have hc2 : Fintype.card
         {j : Fin 4 // twoGroupGroup j = twoGroupGroup 2}
       = 2 := by decide
-  have hc3 : Fintype.card
-        {j : Fin 4 // twoGroupGroup j = twoGroupGroup 3}
-      = 2 := by decide
-  funext i
-  fin_cases i
-  · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
-      intros <;>
+  have hrep0 : groupAvgSeqPlan twoGroupGroup
+        (twoGroupStrictOffsetPlansAt s t) 0
+      = twoGroupStrictOffsetPlansAt 0 t 0 := by
+    refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
+      intros x <;> cases x <;>
+      (try intros y) <;> (try cases y) <;>
+      (try intros z) <;> (try cases z) <;>
       simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
       rw [h0, Finset.sum_pair (by decide), hc0] <;>
-      norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
+      norm_num [twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
         twoGroupGroup] <;> ring
-  · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
-      intros <;>
-      simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
-      rw [h1, Finset.sum_pair (by decide), hc1] <;>
-      norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
-        twoGroupStrictBasePlans, twoGroupBasePlan,
-        twoGroupGroup] <;> ring
-  · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
-      intros <;>
+  have hrep2 : groupAvgSeqPlan twoGroupGroup
+        (twoGroupStrictOffsetPlansAt s t) 2
+      = twoGroupStrictOffsetPlansAt 0 t 2 := by
+    refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
+      intros x <;> cases x <;>
+      (try intros y) <;> (try cases y) <;>
+      (try intros z) <;> (try cases z) <;>
       simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
       rw [h2, Finset.sum_pair (by decide), hc2] <;>
-      norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
+      norm_num [twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
         twoGroupGroup] <;> ring
-  · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
-      intros <;>
-      simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
-      rw [h3, Finset.sum_pair (by decide), hc3] <;>
-      norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
-        twoGroupStrictBasePlans, twoGroupBasePlan,
-        twoGroupGroup] <;> ring
+  have hcommon := (twoGroupStrictOffsetPlansAt_group_common_iff
+    0 t).mpr rfl
+  funext i
+  by_cases hg : twoGroupGroup i = false
+  · calc groupAvgSeqPlan twoGroupGroup
+          (twoGroupStrictOffsetPlansAt s t) i
+        = groupAvgSeqPlan twoGroupGroup
+            (twoGroupStrictOffsetPlansAt s t) 0 :=
+          groupAvgSeqPlan_eq_of_group_eq twoGroupGroup
+            (twoGroupStrictOffsetPlansAt s t) hg
+      _ = twoGroupStrictOffsetPlansAt 0 t 0 := hrep0
+      _ = twoGroupStrictOffsetPlansAt 0 t i :=
+          hcommon 0 i hg.symm
+  · have hgtrue : twoGroupGroup i = true := by
+      cases hgi : twoGroupGroup i with
+      | false => exact absurd hgi hg
+      | true => rfl
+    calc groupAvgSeqPlan twoGroupGroup
+          (twoGroupStrictOffsetPlansAt s t) i
+        = groupAvgSeqPlan twoGroupGroup
+            (twoGroupStrictOffsetPlansAt s t) 2 :=
+          groupAvgSeqPlan_eq_of_group_eq twoGroupGroup
+            (twoGroupStrictOffsetPlansAt s t) hgtrue
+      _ = twoGroupStrictOffsetPlansAt 0 t 2 := hrep2
+      _ = twoGroupStrictOffsetPlansAt 0 t i :=
+          hcommon 2 i hgtrue.symm
 
 /-- The origin of the offset continuum is the base
 plans, PROVED as stated. -/
