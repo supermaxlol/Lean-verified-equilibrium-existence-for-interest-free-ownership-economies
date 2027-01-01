@@ -41279,7 +41279,7 @@ theorem hhLipC0_le_hhLipC0Bound_of_r1_zero
       exact div_nonneg
         (le_trans (abs_nonneg _) (by
           have h := hhDividendMid_coord_abs_le hdm () d ()
-          exact le_trans (le_abs_self (dm () d ())) h))
+          exact h))
         (P.r1_nonneg d k)
   have hA := hhLipA_nonneg P
   have hinner : (∑ d, ∑ g, 1 / P.piMid d g)
@@ -41563,7 +41563,7 @@ theorem expJointLeafValue_resource_ge
       have hc : (∑ k, P.r1 d k * leg.2.2 d k)
           = P.r1 d () * leg.2.2 d () := by simp
       rw [hc]
-      by_cases hr : P.r1 d () = 0 <;> simp [hlegdef, hr]
+      by_cases hr : P.r1 d () = 0 <;> simp [hlegdef, hr, mul_one_div]
   refine le_trans ?_
     (hhUtility_leg_le_stateValue expJointEconomy P z
       0 (fun _ _ _ _ => t) i (expJointLeafState P z i t)
@@ -41862,7 +41862,7 @@ theorem jointLeaf_signedLeaf_boxNecessity_exists :
         P z i R B hR hB hr1,
     fun hr1 i =>
       household_jointDividend_unboxedLeaf_lipschitz_NEGATIVE
-        P z i le_rfl le_rfl hr1⟩
+        P z i zero_le_one zero_le_one hr1⟩
 
 /-- R29 witness, applying the headline by name and
 retaining its conjunctions, with box bound `10` and
