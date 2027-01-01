@@ -51632,6 +51632,1207 @@ output buyer, investment supplier and profit cash
 receiver are nowhere. -/
 
 
+
+/-! ### Two group averaging and the exact bond
+condition for incomplete span (R39)
+
+Statement first. Households are split into two groups
+by `group : I -> Bool`, both fibres nonempty. Within
+each group, households have identical ordinal ranking,
+namely for every pair in the same group and every pair
+of consumption bundles one weakly prefers the first
+bundle to the second exactly when the other does, and
+identical resources as primitives, namely theta, root
+endowments, intermediate endowments and leaf
+endowments equal for every pair in the same group.
+Cross group heterogeneity in ranking and resources is
+allowed and is not assumed different. For any
+sequential equilibrium at prices `P` and sector tuples
+`z` with plans `plans`, the within group averaged
+plans, the equal weight average over the fibre subtype
+of each household, form a sequential equilibrium at
+the same `P` and `z`, are group common, have bond
+holdings constant within each group, preserve each
+group aggregate bond holding, and satisfy the exact
+clearing form: the false group count times a false
+group bond holding plus the true group count times a
+true group bond holding is zero at every node. The
+exact bond condition is the equivalence of three
+statements at this fixed tuple: the false group
+aggregate bond holding of the original plans is zero
+at every node; every averaged bond holding is zero;
+and the averaged plans read in the incomplete span
+primitives form an incomplete span equilibrium. The
+group common conclusion and the reduction to one bond
+scalar per node and group are retained as explicit
+conjuncts, since the equivalence alone, at a fixed
+tuple, is near definitional and is not the whole
+headline. As an existence corollary, under
+`jointLeafBoxLarge` there exist prices, sector tuples
+and group common plans forming a sequential
+equilibrium with bond holdings constant within each
+group, the same clearing form, and the bond condition
+on those plans equivalent to every bond holding zero
+and to the incomplete span equilibrium. The bond
+condition is not claimed to hold: it is a supplied
+outcome of the equilibrium, not derived from the
+primitives. A general lemma is proved first in
+effect: at any sequential equilibrium, every bond
+holding zero is equivalent to the incomplete span
+equilibrium of the same plans, the forward direction
+composing `incEquilibrium_of_seqEquilibrium` by name
+and the reverse direction by node budget subtraction,
+since incomplete span node spending equals sequential
+node spending and node resources differ by exactly the
+bond holding. Identical ranking equalises utility
+values within a group; it does not replace concavity.
+Jensen still uses primitive per household concavity
+through `utilityLeafWithDividends_concave` by name.
+Two groups are not load bearing against a finite
+partition: the same averaging argument is stated for
+two groups because the bond condition then reduces to
+one scalar equation per node, and no claim is made
+that two is a threshold.
+
+Status: PROVED as stated as a conditional
+characterisation and symmetrisation for two groups
+with identical ranking and identical resources within
+each group, PARTIAL as a general incomplete asset
+span sequential market. Unconditional heterogeneous
+or two group incomplete span existence, deriving the
+bond condition from primitives, firm equilibrium
+existence and sequential price formation remain OPEN.
+
+Audit caveats, worst first. First, the bond condition
+is a supplied outcome, not derived from primitives:
+cross group net bond trade is generic, the false group
+aggregate need not vanish, and unconditional
+heterogeneous and two group incomplete span existence
+remain OPEN. Second, the equivalence at a fixed tuple
+holds at any sequential equilibrium once plans are
+group averaged; its content is the group common
+symmetrisation and the reduction to one bond scalar
+per node and group, and an existence level equivalence
+is false or unproved, since the condition is neither
+necessary nor known to hold for existence of an
+incomplete span equilibrium at other prices or plans.
+Third, the witness is hollow for genuine two group
+heterogeneity and for averaging: singleton fibres,
+identical ranking and identical resources across
+groups, representation difference only, and no
+genuinely different two group instance is exhibited,
+which remains OPEN; it is not evidence that the bond
+condition is satisfiable under genuine heterogeneity.
+Fourth, the NEGATIVE is allocation level with
+singleton groups, so averaging there is vacuous; it
+does not prove the condition fails at the R13
+equilibrium or that no incomplete span equilibrium
+exists at other prices. Fifth, rho is a valuation
+weight in the price structure, not a traded bond price
+in the incomplete span reading, the sector maximises
+present value profit, and there is no sector cash
+budget at any node. Sixth, `jointLeafBoxLarge`, cap
+affordability inside `JointLeafEconomy` and sector cap
+slack at equilibrium prices are not derived. Seventh,
+two groups are not load bearing against a finite
+partition, as stated above, and strip prices are at
+most dividend value, with equality only under the
+named interiority conditions of R10 and R12.
+
+Overlap audit, exact names reused. The group average
+is `finAvgSeqPlan` by name at the fibre subtype index,
+and budget and bundle linearity compose
+`seqRootSpend_finAvg`, `seqMidSpend_finAvg` and
+`seqBundle_finAvg` by name at the subtype. Optimality
+of the average composes
+`utilityLeafWithDividends_concave` by name through
+Jensen `ConcaveOn.le_map_sum` at equal weights over
+the fibre subtype. Solvency composes
+`seqFeasible_solvent` by name. The incomplete span
+reading composes `incEquilibrium_of_seqEquilibrium`
+by name in the general bond lemma. Existence composes
+`jointLeaf_sequential_market_exists` by name and then
+the headline by name. The witness composes
+`affineExpJoint_incomplete_span_exists` by name and
+then the headline by name. The NEGATIVE composes
+`incomplete_span_affine_NEGATIVE` by name, which
+itself composes `incomplete_span_identical_NEGATIVE`.
+The R38 global transfer lemmas take hypotheses for
+every pair of households and cannot be composed by
+name under within group hypotheses, so feasibility
+and resource transfer are reproved relativised to a
+group pair; that is pattern reuse from R38, named as
+such, and no R38 headline is reproved. New
+declarations are only the group average plan, its
+group equality, the coordinate clearing sum, the
+relativised resource and feasibility transfer lemmas,
+node resources at the group average, the general bond
+equivalence lemma, the two group headline, the
+existence corollary, the witness and the NEGATIVE.
+No definition is restated.
+
+Leak table, R39.
+* Within group averaging: aggregate preserved, every
+  aggregate leg PAID as in R38 and CANCELS under exact
+  clearing, since the group count times the group
+  average is the group aggregate; the averaging
+  counterparty is NOWHERE, as symmetrisation is a
+  construction on plans, not a trade.
+* Cross group bond leg when the bond condition fails:
+  PAID household to household, false group lenders or
+  issuers against true group issuers or lenders, and
+  CANCELS in aggregate as the false group count times
+  its common bond holding is minus the true group
+  count times its common bond holding at every node.
+  When the condition holds there is no bond leg and
+  none is dropped unpaid.
+* Contingent strip resale at node d: PAID by the
+  final holder to the root purchaser in the node spot
+  budget at r1 d; aggregate root purchases and final
+  holdings each clear to one, so the resale leg
+  CANCELS in aggregate.
+* Intermediate and leaf output: PAID in kind once to
+  strip holders through the consumption plan; output
+  buyer as a cash counterparty of the sector is
+  NOWHERE.
+* Investment: PAID once as the theta deduction from
+  initial owner endowments in spot resources and used
+  once in goods clearing; investment supplier as a
+  cash counterparty is NOWHERE.
+* Sector profit: net strip proceeds PAID to initial
+  owners in proportion to theta through wealth in the
+  R12 accounting composed through R13; sector retained
+  cash, sector node budgets and profit receiver as a
+  cash payment are NOWHERE.
+* The bond condition equation itself: paid by nobody
+  and received by nobody; it is one scalar equation
+  per node on group aggregate bond holdings, not a
+  payment, and rho as a traded bond price in the
+  incomplete span reading, issuance proceeds of new
+  strips, leaf spot price formation and sequential
+  price formation dynamics are NOWHERE.
+
+Witness and NEGATIVE. The witness applies the
+headline by name to the weighted exponential economy
+with singleton groups `decide (i = 1)`, composing
+`affineExpJoint_incomplete_span_exists` by name for a
+sequential equilibrium with every bond holding zero,
+so the bond condition itself holds and is retained as
+a conjunct beside group common plans, every averaged
+bond holding zero and the full incomplete span
+equilibrium predicate. It is labelled plainly HOLLOW
+for genuine two group heterogeneity and for averaging:
+singleton fibres, identical ranking and identical
+resources across groups, representation difference
+only. No genuinely different two group instance is
+exhibited; that remains OPEN, and the witness is not
+evidence that the condition is satisfiable under
+genuine heterogeneity. The NEGATIVE is the corner
+economy with two singleton groups, where within group
+ranking and resources hold vacuously and resources are
+identical across households, composing
+`incomplete_span_affine_NEGATIVE` by name: constructed
+bond transfers at node false are 1 for household zero,
+the false group, and -1 for household one, the true
+group, clearing to zero, so the false group aggregate
+transfer is 1 and the bond condition fails at
+allocation level, and the incomplete span node false
+budget of household zero fails for every nonnegative
+contingent strip purchase profile with aggregate
+purchase one. That NEGATIVE is allocation level only
+with singleton averaging vacuous; it does not prove
+the condition fails at the R13 equilibrium or that no
+incomplete span equilibrium exists at other prices.
+Heterogeneous existence remains OPEN. -/
+
+/-- Within group equal weight average plan: the finite
+average, by `finAvgSeqPlan` at the fibre subtype
+index, of the plans of the households in the same
+group as household `i`. -/
+def groupAvgSeqPlan (group : I -> Bool)
+    (plans : I -> SeqPlan D L G K) (i : I) :
+    SeqPlan D L G K :=
+  finAvgSeqPlan (fun j : {j // group j = group i} =>
+    plans j.1)
+
+/-- The group average plan depends only on the group:
+households in the same group have the same averaged
+plan. -/
+theorem groupAvgSeqPlan_eq_of_group_eq
+    (group : I -> Bool)
+    (plans : I -> SeqPlan D L G K) {i j : I}
+    (hij : group i = group j) :
+    groupAvgSeqPlan group plans i
+      = groupAvgSeqPlan group plans j := by
+  unfold groupAvgSeqPlan
+  rw [hij]
+
+/-- Coordinate clearing for group averaging: summing
+the within group average of any coordinate over all
+households returns the original aggregate, by
+splitting the sum over the two fibres with
+`Fintype.sum_fiberwise` by name, each fibre count
+times its average being the fibre aggregate. Both
+fibres are nonempty so no fibre count is zero. -/
+theorem sum_group_average_coord (group : I -> Bool)
+    (hfalse : ∃ i, group i = false)
+    (htrue : ∃ i, group i = true) (f : I -> ℝ) :
+    (∑ i, (∑ j : {j // group j = group i}, f j.1)
+        / (Fintype.card {j // group j = group i} : ℝ))
+      = ∑ i, f i := by
+  have hcard : ∀ b : Bool,
+      (Fintype.card {i // group i = b} : ℝ) ≠ 0 := by
+    intro b
+    cases b
+    · obtain ⟨i, hi⟩ := hfalse
+      haveI : Nonempty {i // group i = false} :=
+        ⟨⟨i, hi⟩⟩
+      exact Nat.cast_ne_zero.mpr Fintype.card_pos.ne'
+    · obtain ⟨i, hi⟩ := htrue
+      haveI : Nonempty {i // group i = true} :=
+        ⟨⟨i, hi⟩⟩
+      exact Nat.cast_ne_zero.mpr Fintype.card_pos.ne'
+  have hfibre : ∀ b : Bool,
+      (∑ i : {i // group i = b},
+          (∑ j : {j // group j = group i.1}, f j.1)
+            / (Fintype.card {j // group j = group i.1}
+              : ℝ))
+        = ∑ i : {i // group i = b}, f i.1 := by
+    intro b
+    have hterm : ∀ i : {i // group i = b},
+        (∑ j : {j // group j = group i.1}, f j.1)
+            / (Fintype.card {j // group j = group i.1}
+              : ℝ)
+          = (∑ j : {j // group j = b}, f j.1)
+            / (Fintype.card {j // group j = b} : ℝ) := by
+      intro i
+      rw [i.2]
+    simp only [hterm, Finset.sum_const, Finset.card_univ,
+      nsmul_eq_mul]
+    exact mul_div_cancel_left₀ _ (hcard b)
+  calc (∑ i, (∑ j : {j // group j = group i}, f j.1)
+          / (Fintype.card {j // group j = group i} : ℝ))
+      = ∑ b : Bool, ∑ i : {i // group i = b},
+          (∑ j : {j // group j = group i.1}, f j.1)
+            / (Fintype.card {j // group j = group i.1}
+              : ℝ) :=
+        (Fintype.sum_fiberwise group
+          (fun i => (∑ j : {j // group j = group i},
+              f j.1)
+            / (Fintype.card {j // group j = group i}
+              : ℝ))).symm
+    _ = ∑ b : Bool, ∑ i : {i // group i = b}, f i.1 :=
+        Finset.sum_congr rfl fun b _ => hfibre b
+    _ = ∑ i, f i := Fintype.sum_fiberwise group f
+
+/-- Identical resources within a group give identical
+root spot resources for a pair in the same group at
+every price and sector tuple, the R38 transfer pattern
+relativised to the group pair. -/
+theorem seqRootResources_eq_of_group
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    {i j : I} (hij : group i = group j)
+    (hTheta : ∀ i j, group i = group j ->
+      ∀ k, J.E.theta i k = J.E.theta j k)
+    (hOmegaRoot : ∀ i j, group i = group j ->
+      ∀ g, J.E.omegaRoot i g = J.E.omegaRoot j g) :
+    seqRootResources J P z i
+      = seqRootResources J P z j := by
+  unfold seqRootResources
+  simp only [hTheta i j hij, hOmegaRoot i j hij]
+
+/-- Identical resources within a group give identical
+node endowment value for a pair in the same group at
+every price and sector tuple, the R38 transfer pattern
+relativised to the group pair. -/
+theorem seqNodeEndowmentValue_eq_of_group
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    {i j : I} (hij : group i = group j) (d : D)
+    (hTheta : ∀ i j, group i = group j ->
+      ∀ k, J.E.theta i k = J.E.theta j k)
+    (hOmegaMid : ∀ i j, group i = group j ->
+      ∀ d g, J.E.omegaMid i d g = J.E.omegaMid j d g)
+    (hOmegaLeaf : ∀ i j, group i = group j ->
+      ∀ d e g, J.E.endowLeaf i d e g
+        = J.E.endowLeaf j d e g) :
+    seqNodeEndowmentValue J P z i d
+      = seqNodeEndowmentValue J P z j d := by
+  unfold seqNodeEndowmentValue
+  simp only [hTheta i j hij, hOmegaMid i j hij,
+    hOmegaLeaf i j hij]
+
+/-- Node spot resources of a plan depend on the
+household only through node endowment value, so
+identical resources within a group give identical node
+resources for the same plan and a pair in the same
+group. -/
+theorem seqMidResources_eq_of_group
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    {i j : I} (hij : group i = group j)
+    (plan : SeqPlan D L G K) (d : D)
+    (hTheta : ∀ i j, group i = group j ->
+      ∀ k, J.E.theta i k = J.E.theta j k)
+    (hOmegaMid : ∀ i j, group i = group j ->
+      ∀ d g, J.E.omegaMid i d g = J.E.omegaMid j d g)
+    (hOmegaLeaf : ∀ i j, group i = group j ->
+      ∀ d e g, J.E.endowLeaf i d e g
+        = J.E.endowLeaf j d e g) :
+    seqMidResources J P z i plan d
+      = seqMidResources J P z j plan d := by
+  unfold seqMidResources
+  rw [seqNodeEndowmentValue_eq_of_group J group P z hij
+    d hTheta hOmegaMid hOmegaLeaf]
+
+/-- Sequential feasibility transfers within a group: a
+plan feasible for one household is feasible for every
+household in the same group, because every budget leg
+faces identical resources, the R38 transfer pattern
+relativised to the group pair. -/
+theorem seqFeasible_of_group
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    {i j : I} (hij : group i = group j)
+    (plan : SeqPlan D L G K)
+    (hTheta : ∀ i j, group i = group j ->
+      ∀ k, J.E.theta i k = J.E.theta j k)
+    (hOmegaRoot : ∀ i j, group i = group j ->
+      ∀ g, J.E.omegaRoot i g = J.E.omegaRoot j g)
+    (hOmegaMid : ∀ i j, group i = group j ->
+      ∀ d g, J.E.omegaMid i d g = J.E.omegaMid j d g)
+    (hOmegaLeaf : ∀ i j, group i = group j ->
+      ∀ d e g, J.E.endowLeaf i d e g
+        = J.E.endowLeaf j d e g)
+    (h : seqFeasible J P z i plan) :
+    seqFeasible J P z j plan := by
+  refine ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1,
+    h.2.2.2.2.2.1, ?_, fun d => ?_⟩
+  · have hroot := h.2.2.2.2.2.2.1
+    unfold seqRootBudget at hroot ⊢
+    rw [← seqRootResources_eq_of_group J group P z hij
+      hTheta hOmegaRoot]
+    exact hroot
+  · have hmid := h.2.2.2.2.2.2.2 d
+    unfold seqMidBudget at hmid ⊢
+    rw [← seqMidResources_eq_of_group J group P z hij
+      plan d hTheta hOmegaMid hOmegaLeaf]
+    exact hmid
+
+/-- Node spot resources at the group average plan,
+expanded: node endowment value plus the within group
+average of contingent resale proceeds and bond
+repayment, composing `seqMidResources_finAvg` by name
+at the fibre subtype. -/
+theorem seqMidResources_groupAvg
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (plans : I -> SeqPlan D L G K) (d : D) :
+    seqMidResources J P z i
+        (groupAvgSeqPlan group plans i) d
+      = seqNodeEndowmentValue J P z i d
+        + (∑ j : {j // group j = group i},
+            ((∑ k, P.r1 d k * (plans j.1).a1 d k)
+              + (plans j.1).b d))
+          / (Fintype.card {j // group j = group i}
+            : ℝ) :=
+  seqMidResources_finAvg J P z i
+    (fun j : {j // group j = group i} => plans j.1) d
+
+/-- General bond equivalence at any sequential
+equilibrium: every bond holding zero exactly when the
+same plans read in the incomplete span primitives form
+an incomplete span equilibrium. The forward direction
+composes `incEquilibrium_of_seqEquilibrium` by name.
+The reverse direction is node budget subtraction:
+incomplete span node spending equals sequential node
+spending and node resources differ by exactly the bond
+holding, so the two node budget equalities force the
+bond holding to zero. This equivalence alone is near
+definitional at a fixed tuple and is not an existence
+claim. -/
+theorem incEquilibrium_iff_bond_zero_of_seqEquilibrium
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) :
+    (∀ i d, (plans i).b d = 0)
+      ↔ incEquilibrium J P z
+          (fun i => incPlanOfSeq (plans i)) := by
+  constructor
+  · intro hb
+    exact incEquilibrium_of_seqEquilibrium J P z plans
+      heq hb
+  · intro hinc i d
+    have hseqmid := (heq.2.1 i).2.2.1 d
+    have hincmid := (hinc.2.1 i).2.2.1 d
+    have hspend :
+        incMidSpend P (incPlanOfSeq (plans i)) d
+          = seqMidSpend P (plans i) d := rfl
+    unfold seqMidResources at hseqmid
+    unfold incMidResources incNodeTransfer at hincmid
+    simp only [incPlanOfSeq] at hincmid
+    linarith
+
+/-- R39 headline, PROVED as stated as a conditional
+characterisation and symmetrisation for two groups
+with identical ordinal ranking and identical resources
+within each group, and PARTIAL as a general incomplete
+asset span sequential market. For any sequential
+equilibrium, the within group averaged plans form a
+sequential equilibrium at the same prices and sector
+tuples, are group common, have bond holdings constant
+within each group, preserve each group aggregate bond
+holding in the form group count times a group bond
+holding equals the group aggregate of the original
+plans, and satisfy exact clearing in the form false
+group count times a false group bond holding plus true
+group count times a true group bond holding equals
+zero. The exact bond condition is retained as two
+equivalences: false group aggregate bond holding of
+the original plans zero at every node exactly when
+every averaged bond holding is zero, and that exactly
+when the averaged plans form an incomplete span
+equilibrium. The bond condition is not claimed to
+hold and is not derived from primitives; unconditional
+heterogeneous and two group incomplete span existence,
+firm equilibrium existence, sequential price
+formation, deriving box largeness or cap slack and a
+genuinely different two group instance remain OPEN as
+stated in the section header. -/
+theorem seqEquilibrium_groupAvg_bond_condition
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (hfalse : ∃ i, group i = false)
+    (htrue : ∃ i, group i = true)
+    (hRank : ∀ i j, group i = group j ->
+      ∀ c c' : Node D L -> G -> ℝ,
+        J.E.U i c ≤ J.E.U i c'
+          ↔ J.E.U j c ≤ J.E.U j c')
+    (hTheta : ∀ i j, group i = group j ->
+      ∀ k, J.E.theta i k = J.E.theta j k)
+    (hOmegaRoot : ∀ i j, group i = group j ->
+      ∀ g, J.E.omegaRoot i g = J.E.omegaRoot j g)
+    (hOmegaMid : ∀ i j, group i = group j ->
+      ∀ d g, J.E.omegaMid i d g = J.E.omegaMid j d g)
+    (hOmegaLeaf : ∀ i j, group i = group j ->
+      ∀ d e g, J.E.endowLeaf i d e g
+        = J.E.endowLeaf j d e g)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) :
+    ∃ plans' : I -> SeqPlan D L G K,
+      seqEquilibrium J P z plans'
+      ∧ (∀ i j, group i = group j -> plans' i = plans' j)
+      ∧ (∀ i j d, group i = group j ->
+          (plans' i).b d = (plans' j).b d)
+      ∧ (∀ (b : Bool) (d : D) (i0 : I), group i0 = b ->
+          (Fintype.card {i // group i = b} : ℝ)
+              * (plans' i0).b d
+            = ∑ i : {i // group i = b}, (plans i.1).b d)
+      ∧ (∀ (d : D) (i0 i1 : I), group i0 = false ->
+          group i1 = true ->
+          (Fintype.card {i // group i = false} : ℝ)
+              * (plans' i0).b d
+            + (Fintype.card {i // group i = true} : ℝ)
+              * (plans' i1).b d = 0)
+      ∧ ((∀ d, ∑ i : {i // group i = false},
+            (plans i.1).b d = 0)
+          ↔ ∀ i d, (plans' i).b d = 0)
+      ∧ ((∀ i d, (plans' i).b d = 0)
+          ↔ incEquilibrium J P z
+              (fun i => incPlanOfSeq (plans' i))) := by
+  obtain ⟨hsector, hhouse, hopt, hclearR, hclearM,
+    hclearL, ha0clear, ha1clear, hc1clear, hbondclear,
+    hq0le, hr1le⟩ := heq
+  have hcard : ∀ b : Bool,
+      (Fintype.card {i // group i = b} : ℝ) ≠ 0 := by
+    intro b
+    cases b
+    · obtain ⟨i, hi⟩ := hfalse
+      haveI : Nonempty {i // group i = false} :=
+        ⟨⟨i, hi⟩⟩
+      exact Nat.cast_ne_zero.mpr Fintype.card_pos.ne'
+    · obtain ⟨i, hi⟩ := htrue
+      haveI : Nonempty {i // group i = true} :=
+        ⟨⟨i, hi⟩⟩
+      exact Nat.cast_ne_zero.mpr Fintype.card_pos.ne'
+  have hn : ∀ i,
+      (Fintype.card {j // group j = group i} : ℝ) ≠ 0 := by
+    intro i
+    haveI : Nonempty {j // group j = group i} :=
+      ⟨⟨i, rfl⟩⟩
+    exact Nat.cast_ne_zero.mpr Fintype.card_pos.ne'
+  have hfeas_transfer : ∀ i j, group j = group i ->
+      seqFeasible J P z i (plans j) :=
+    fun i j hij => seqFeasible_of_group J group P z hij
+      (plans j) hTheta hOmegaRoot hOmegaMid hOmegaLeaf
+      (hhouse j).1
+  have hUeq : ∀ i (j : {j // group j = group i}),
+      J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (seqBundle (plans j.1)))
+        = J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (seqBundle (plans i))) := by
+    intro i j
+    apply le_antisymm
+    · exact hopt i (plans j.1)
+        (hfeas_transfer i j.1 j.2)
+    · have h := hopt j.1 (plans i)
+        (hfeas_transfer j.1 i j.2.symm)
+      exact (hRank j.1 i j.2 _ _).mp h
+  have hopt_avg : ∀ i (plan' : SeqPlan D L G K),
+      seqFeasible J P z i plan' ->
+      J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (seqBundle plan'))
+        ≤ J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (seqBundle (groupAvgSeqPlan group plans i))) := by
+    intro i plan' hplan'
+    refine le_trans (hopt i plan' hplan') ?_
+    have hsumw :
+        (∑ _j : {j // group j = group i},
+            1 / (Fintype.card {j // group j = group i}
+              : ℝ)) = 1 := by
+      rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
+        mul_one_div, div_self (hn i)]
+    have hconc :
+        (∑ j : {j // group j = group i},
+            (1 / (Fintype.card {j // group j = group i}
+                : ℝ))
+              • J.E.U i (planLeafWithDividends
+                  (sectorOutMid z) (sectorOutLeaf z)
+                  (seqBundle (plans j.1))))
+          ≤ J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z)
+              (∑ j : {j // group j = group i},
+                (1 / (Fintype.card
+                    {j // group j = group i} : ℝ))
+                  • seqBundle (plans j.1))) :=
+      (utilityLeafWithDividends_concave J.E i
+        (sectorOutMid z) (sectorOutLeaf z)).le_map_sum
+        (t := Finset.univ)
+        (w := fun _ =>
+          1 / (Fintype.card {j // group j = group i}
+            : ℝ))
+        (p := fun j : {j // group j = group i} =>
+          seqBundle (plans j.1))
+        (fun j _ => by positivity) hsumw
+        (fun j _ => Set.mem_univ _)
+    rw [← seqBundle_finAvg
+      (fun j : {j // group j = group i} =>
+        plans j.1)] at hconc
+    have hLHS :
+        (∑ j : {j // group j = group i},
+            (1 / (Fintype.card {j // group j = group i}
+                : ℝ))
+              • J.E.U i (planLeafWithDividends
+                  (sectorOutMid z) (sectorOutLeaf z)
+                  (seqBundle (plans j.1))))
+          = J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z)
+              (seqBundle (plans i))) := by
+      calc (∑ j : {j // group j = group i},
+              (1 / (Fintype.card {j // group j = group i}
+                  : ℝ))
+                • J.E.U i (planLeafWithDividends
+                    (sectorOutMid z) (sectorOutLeaf z)
+                    (seqBundle (plans j.1))))
+          = ∑ _j : {j // group j = group i},
+              (1 / (Fintype.card {j // group j = group i}
+                  : ℝ))
+                * J.E.U i (planLeafWithDividends
+                    (sectorOutMid z) (sectorOutLeaf z)
+                    (seqBundle (plans i))) :=
+            Finset.sum_congr rfl fun j _ => by
+              rw [smul_eq_mul, hUeq i j]
+        _ = J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z)
+              (seqBundle (plans i))) := by
+            rw [Finset.sum_const, Finset.card_univ,
+              nsmul_eq_mul, ← mul_assoc, mul_one_div,
+              div_self (hn i), one_mul]
+    rw [hLHS] at hconc
+    exact hconc
+  have hrootEq : ∀ i,
+      seqRootSpend P (groupAvgSeqPlan group plans i)
+        = seqRootResources J P z i := by
+    intro i
+    show seqRootSpend P
+          (finAvgSeqPlan
+            (fun j : {j // group j = group i} =>
+              plans j.1))
+        = seqRootResources J P z i
+    rw [seqRootSpend_finAvg]
+    have hterm : ∀ j : {j // group j = group i},
+        seqRootSpend P (plans j.1)
+          = seqRootResources J P z i := by
+      intro j
+      rw [(hhouse j.1).2.1]
+      exact seqRootResources_eq_of_group J group P z j.2
+        hTheta hOmegaRoot
+    simp only [hterm, Finset.sum_const, Finset.card_univ,
+      nsmul_eq_mul]
+    exact mul_div_cancel_left₀ _ (hn i)
+  have hmidEq : ∀ i d,
+      seqMidSpend P (groupAvgSeqPlan group plans i) d
+        = seqMidResources J P z i
+            (groupAvgSeqPlan group plans i) d := by
+    intro i d
+    show seqMidSpend P
+          (finAvgSeqPlan
+            (fun j : {j // group j = group i} =>
+              plans j.1)) d
+        = seqMidResources J P z i
+            (groupAvgSeqPlan group plans i) d
+    rw [seqMidSpend_finAvg,
+      seqMidResources_groupAvg J group P z i plans d]
+    have hterm : ∀ j : {j // group j = group i},
+        seqMidSpend P (plans j.1) d
+          = seqNodeEndowmentValue J P z i d
+            + ((∑ k, P.r1 d k * (plans j.1).a1 d k)
+              + (plans j.1).b d) := by
+      intro j
+      rw [(hhouse j.1).2.2.1 d]
+      unfold seqMidResources
+      rw [seqNodeEndowmentValue_eq_of_group J group P z
+        j.2 d hTheta hOmegaMid hOmegaLeaf]
+      exact add_assoc _ _ _
+    simp only [hterm, Finset.sum_add_distrib,
+      Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    rw [add_div, mul_div_cancel_left₀ _ (hn i)]
+  have hfeas_avg : ∀ i,
+      seqFeasible J P z i
+        (groupAvgSeqPlan group plans i) := by
+    intro i
+    refine ⟨fun g => ?_, fun d g => ?_, fun d e g => ?_,
+      fun k => ?_, fun d k => ?_, fun d k => ?_, ?_,
+      fun d => ?_⟩
+    · show 0 ≤ (∑ j : {j // group j = group i},
+            (plans j.1).xRoot g)
+          / (Fintype.card {j // group j = group i} : ℝ)
+      exact div_nonneg
+        (Finset.sum_nonneg
+          fun j _ => (hhouse j.1).1.1 g)
+        (Nat.cast_nonneg _)
+    · show 0 ≤ (∑ j : {j // group j = group i},
+            (plans j.1).xMid d g)
+          / (Fintype.card {j // group j = group i} : ℝ)
+      exact div_nonneg
+        (Finset.sum_nonneg
+          fun j _ => (hhouse j.1).1.2.1 d g)
+        (Nat.cast_nonneg _)
+    · show 0 ≤ (∑ j : {j // group j = group i},
+            (plans j.1).xLeaf d e g)
+          / (Fintype.card {j // group j = group i} : ℝ)
+      exact div_nonneg
+        (Finset.sum_nonneg
+          fun j _ => (hhouse j.1).1.2.2.1 d e g)
+        (Nat.cast_nonneg _)
+    · show 0 ≤ (∑ j : {j // group j = group i},
+            (plans j.1).a0 k)
+          / (Fintype.card {j // group j = group i} : ℝ)
+      exact div_nonneg
+        (Finset.sum_nonneg
+          fun j _ => (hhouse j.1).1.2.2.2.1 k)
+        (Nat.cast_nonneg _)
+    · show 0 ≤ (∑ j : {j // group j = group i},
+            (plans j.1).a1 d k)
+          / (Fintype.card {j // group j = group i} : ℝ)
+      exact div_nonneg
+        (Finset.sum_nonneg
+          fun j _ => (hhouse j.1).1.2.2.2.2.1 d k)
+        (Nat.cast_nonneg _)
+    · show 0 ≤ (∑ j : {j // group j = group i},
+            (plans j.1).c1 d k)
+          / (Fintype.card {j // group j = group i} : ℝ)
+      exact div_nonneg
+        (Finset.sum_nonneg
+          fun j _ => (hhouse j.1).1.2.2.2.2.2.1 d k)
+        (Nat.cast_nonneg _)
+    · unfold seqRootBudget
+      exact le_of_eq (hrootEq i)
+    · unfold seqMidBudget
+      exact le_of_eq (hmidEq i d)
+  have hhouse_avg : ∀ i,
+      seqFeasible J P z i
+          (groupAvgSeqPlan group plans i)
+        ∧ seqRootSpend P (groupAvgSeqPlan group plans i)
+            = seqRootResources J P z i
+        ∧ (∀ d, seqMidSpend P
+              (groupAvgSeqPlan group plans i) d
+            = seqMidResources J P z i
+                (groupAvgSeqPlan group plans i) d)
+        ∧ seqSolvent J P z i
+            (groupAvgSeqPlan group plans i) :=
+    fun i => ⟨hfeas_avg i, hrootEq i, hmidEq i,
+      seqFeasible_solvent J P z i
+        (groupAvgSeqPlan group plans i) (hfeas_avg i)⟩
+  have hseq : seqEquilibrium J P z
+      (groupAvgSeqPlan group plans) := by
+    refine ⟨hsector, hhouse_avg, hopt_avg, fun g => ?_,
+      fun d g => ?_, fun d e g => ?_, fun k => ?_,
+      fun d k => ?_, fun d k => ?_, fun d => ?_,
+      hq0le, hr1le⟩
+    · show (∑ i, (∑ j : {j // group j = group i},
+              (plans j.1).xRoot g)
+            / (Fintype.card {j // group j = group i}
+              : ℝ))
+          + ∑ k, (z k).2.2.1 g
+        = ∑ i, J.E.omegaRoot i g
+      rw [sum_group_average_coord group hfalse htrue]
+      exact hclearR g
+    · show (∑ i, (∑ j : {j // group j = group i},
+              (plans j.1).xMid d g)
+            / (Fintype.card {j // group j = group i}
+              : ℝ))
+          + ∑ k, (z k).2.2.2.1 d g
+        = ∑ i, J.E.omegaMid i d g
+      rw [sum_group_average_coord group hfalse htrue]
+      exact hclearM d g
+    · show (∑ i, (∑ j : {j // group j = group i},
+              (plans j.1).xLeaf d e g)
+            / (Fintype.card {j // group j = group i}
+              : ℝ))
+        = ∑ i, J.E.endowLeaf i d e g
+      rw [sum_group_average_coord group hfalse htrue]
+      exact hclearL d e g
+    · show (∑ i, (∑ j : {j // group j = group i},
+              (plans j.1).a0 k)
+            / (Fintype.card {j // group j = group i}
+              : ℝ)) = 1
+      rw [sum_group_average_coord group hfalse htrue]
+      exact ha0clear k
+    · show (∑ i, (∑ j : {j // group j = group i},
+              (plans j.1).a1 d k)
+            / (Fintype.card {j // group j = group i}
+              : ℝ)) = 1
+      rw [sum_group_average_coord group hfalse htrue]
+      exact ha1clear d k
+    · show (∑ i, (∑ j : {j // group j = group i},
+              (plans j.1).c1 d k)
+            / (Fintype.card {j // group j = group i}
+              : ℝ)) = 1
+      rw [sum_group_average_coord group hfalse htrue]
+      exact hc1clear d k
+    · show (∑ i, (∑ j : {j // group j = group i},
+              (plans j.1).b d)
+            / (Fintype.card {j // group j = group i}
+              : ℝ)) = 0
+      rw [sum_group_average_coord group hfalse htrue]
+      exact hbondclear d
+  have hcommon : ∀ i j, group i = group j ->
+      groupAvgSeqPlan group plans i
+        = groupAvgSeqPlan group plans j :=
+    fun i j hij =>
+      groupAvgSeqPlan_eq_of_group_eq group plans hij
+  have hbondconst : ∀ i j d, group i = group j ->
+      (groupAvgSeqPlan group plans i).b d
+        = (groupAvgSeqPlan group plans j).b d :=
+    fun i j d hij => by rw [hcommon i j hij]
+  have hagg : ∀ (b : Bool) (d : D) (i0 : I),
+      group i0 = b ->
+      (Fintype.card {i // group i = b} : ℝ)
+          * (groupAvgSeqPlan group plans i0).b d
+        = ∑ i : {i // group i = b}, (plans i.1).b d := by
+    intro b d i0 hi0
+    have hb : (groupAvgSeqPlan group plans i0).b d
+        = (∑ j : {j // group j = group i0},
+            (plans j.1).b d)
+          / (Fintype.card {j // group j = group i0}
+            : ℝ) := rfl
+    rw [hb, hi0]
+    exact mul_div_cancel_left₀ _ (hcard b)
+  have hagg_sum : ∀ (b : Bool) (d : D),
+      (∑ i : {i // group i = b},
+          (groupAvgSeqPlan group plans i.1).b d)
+        = ∑ i : {i // group i = b}, (plans i.1).b d := by
+    intro b d
+    obtain ⟨i0, hi0⟩ : ∃ i, group i = b := by
+      cases b
+      · exact hfalse
+      · exact htrue
+    calc (∑ i : {i // group i = b},
+            (groupAvgSeqPlan group plans i.1).b d)
+        = ∑ _i : {i // group i = b},
+            (groupAvgSeqPlan group plans i0).b d :=
+          Finset.sum_congr rfl fun i _ => by
+            rw [hcommon i.1 i0 (by rw [i.2, hi0])]
+      _ = (Fintype.card {i // group i = b} : ℝ)
+            * (groupAvgSeqPlan group plans i0).b d := by
+          rw [Finset.sum_const, Finset.card_univ,
+            nsmul_eq_mul]
+      _ = ∑ i : {i // group i = b}, (plans i.1).b d :=
+          hagg b d i0 hi0
+  have hsplit : ∀ d,
+      (∑ i : {i // group i = false}, (plans i.1).b d)
+        + (∑ i : {i // group i = true}, (plans i.1).b d)
+        = ∑ i, (plans i).b d := by
+    intro d
+    have h := Fintype.sum_fiberwise group
+      (fun i => (plans i).b d)
+    rw [Fintype.sum_bool] at h
+    linarith
+  have hclearform : ∀ (d : D) (i0 i1 : I),
+      group i0 = false -> group i1 = true ->
+      (Fintype.card {i // group i = false} : ℝ)
+          * (groupAvgSeqPlan group plans i0).b d
+        + (Fintype.card {i // group i = true} : ℝ)
+          * (groupAvgSeqPlan group plans i1).b d
+        = 0 := by
+    intro d i0 i1 hi0 hi1
+    have h0 := hagg false d i0 hi0
+    have h1 := hagg true d i1 hi1
+    have hs := hsplit d
+    rw [hbondclear d] at hs
+    linarith
+  have hiff1 :
+      (∀ d, ∑ i : {i // group i = false},
+          (plans i.1).b d = 0)
+        ↔ ∀ i d, (groupAvgSeqPlan group plans i).b d
+            = 0 := by
+    constructor
+    · intro hA i d
+      rcases Bool.eq_false_or_eq_true (group i) with
+        hi | hi
+      · have htrue0 :
+            ∑ i : {i // group i = true},
+                (plans i.1).b d = 0 := by
+          have hs := hsplit d
+          rw [hbondclear d, hA d] at hs
+          linarith
+        have h := hagg true d i hi
+        rw [htrue0] at h
+        exact (mul_eq_zero.mp h).resolve_left
+          (hcard true)
+      · have h := hagg false d i hi
+        rw [hA d] at h
+        exact (mul_eq_zero.mp h).resolve_left
+          (hcard false)
+    · intro hB d
+      have h := hagg_sum false d
+      have hz : (∑ i : {i // group i = false},
+          (groupAvgSeqPlan group plans i.1).b d) = 0 :=
+        Finset.sum_eq_zero fun i _ => hB i.1 d
+      rw [hz] at h
+      exact h.symm
+  have hiff2 :
+      (∀ i d, (groupAvgSeqPlan group plans i).b d = 0)
+        ↔ incEquilibrium J P z
+            (fun i => incPlanOfSeq
+              (groupAvgSeqPlan group plans i)) :=
+    incEquilibrium_iff_bond_zero_of_seqEquilibrium J P z
+      (groupAvgSeqPlan group plans) hseq
+  exact ⟨groupAvgSeqPlan group plans, hseq, hcommon,
+    hbondconst, hagg, hclearform, hiff1, hiff2⟩
+
+/-- R39 existence corollary, PROVED as stated and
+PARTIAL as a general incomplete asset span sequential
+market. Under `jointLeafBoxLarge`, identical ranking
+and identical resources within each of two nonempty
+groups, composing `jointLeaf_sequential_market_exists`
+by name and then the headline by name, there exist
+prices, sector tuples and group common plans forming a
+sequential equilibrium with bond holdings constant
+within each group, exact clearing in the form false
+group count times a false group bond holding plus true
+group count times a true group bond holding equals
+zero, and the bond condition on those plans, false
+group aggregate bond holding zero at every node,
+equivalent to every bond holding zero and to the
+incomplete span equilibrium. The bond condition is
+not claimed to hold; it is a supplied outcome, and
+unconditional heterogeneous and two group incomplete
+span existence remains OPEN. This is not an
+implication only form: the sequential equilibrium,
+group common plans, bond constancy and clearing form
+are retained as conjuncts. -/
+theorem jointLeaf_two_group_bond_condition_exists
+    [DecidableEq L]
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (hM : jointLeafBoxLarge J)
+    (hfalse : ∃ i, group i = false)
+    (htrue : ∃ i, group i = true)
+    (hRank : ∀ i j, group i = group j ->
+      ∀ c c' : Node D L -> G -> ℝ,
+        J.E.U i c ≤ J.E.U i c'
+          ↔ J.E.U j c ≤ J.E.U j c')
+    (hTheta : ∀ i j, group i = group j ->
+      ∀ k, J.E.theta i k = J.E.theta j k)
+    (hOmegaRoot : ∀ i j, group i = group j ->
+      ∀ g, J.E.omegaRoot i g = J.E.omegaRoot j g)
+    (hOmegaMid : ∀ i j, group i = group j ->
+      ∀ d g, J.E.omegaMid i d g = J.E.omegaMid j d g)
+    (hOmegaLeaf : ∀ i j, group i = group j ->
+      ∀ d e g, J.E.endowLeaf i d e g
+        = J.E.endowLeaf j d e g) :
+    ∃ (P : SeqPrices D L G K)
+      (z : K -> TreeTuple D L G)
+      (plans : I -> SeqPlan D L G K),
+      seqEquilibrium J P z plans
+      ∧ (∀ i j, group i = group j -> plans i = plans j)
+      ∧ (∀ i j d, group i = group j ->
+          (plans i).b d = (plans j).b d)
+      ∧ (∀ (d : D) (i0 i1 : I), group i0 = false ->
+          group i1 = true ->
+          (Fintype.card {i // group i = false} : ℝ)
+              * (plans i0).b d
+            + (Fintype.card {i // group i = true} : ℝ)
+              * (plans i1).b d = 0)
+      ∧ ((∀ d, ∑ i : {i // group i = false},
+            (plans i.1).b d = 0)
+          ↔ ∀ i d, (plans i).b d = 0)
+      ∧ ((∀ i d, (plans i).b d = 0)
+          ↔ incEquilibrium J P z
+              (fun i => incPlanOfSeq (plans i))) := by
+  obtain ⟨P, z, plans0, heq0⟩ :=
+    jointLeaf_sequential_market_exists J hM
+  obtain ⟨plans, hseq, hcommon, hbondconst, hagg,
+    hclearform, hiff1, hiff2⟩ :=
+    seqEquilibrium_groupAvg_bond_condition J group
+      hfalse htrue hRank hTheta hOmegaRoot hOmegaMid
+      hOmegaLeaf P z plans0 heq0
+  have hsumfalse : ∀ d,
+      (∑ i : {i // group i = false}, (plans i.1).b d)
+        = ∑ i : {i // group i = false},
+            (plans0 i.1).b d := by
+    intro d
+    obtain ⟨i0, hi0⟩ := hfalse
+    calc (∑ i : {i // group i = false}, (plans i.1).b d)
+        = ∑ _i : {i // group i = false},
+            (plans i0).b d :=
+          Finset.sum_congr rfl fun i _ =>
+            hbondconst i.1 i0 d (by rw [i.2, hi0])
+      _ = (Fintype.card {i // group i = false} : ℝ)
+            * (plans i0).b d := by
+          rw [Finset.sum_const, Finset.card_univ,
+            nsmul_eq_mul]
+      _ = ∑ i : {i // group i = false},
+            (plans0 i.1).b d :=
+          hagg false d i0 hi0
+  have hcond :
+      (∀ d, ∑ i : {i // group i = false},
+          (plans i.1).b d = 0)
+        ↔ ∀ i d, (plans i).b d = 0 := by
+    have hcond0 :
+        (∀ d, ∑ i : {i // group i = false},
+            (plans i.1).b d = 0)
+          ↔ ∀ d, ∑ i : {i // group i = false},
+              (plans0 i.1).b d = 0 :=
+      ⟨fun h d => by rw [← hsumfalse d]; exact h d,
+        fun h d => by rw [hsumfalse d]; exact h d⟩
+    exact hcond0.trans hiff1
+  exact ⟨P, z, plans, hseq, hcommon, hbondconst,
+    hclearform, hcond, hiff2⟩
+
+/-- R39 witness, applying the headline by name to the
+weighted exponential economy with singleton groups
+`decide (i = 1)`, composing
+`affineExpJoint_incomplete_span_exists` by name for a
+sequential equilibrium with every bond holding zero.
+The sequential equilibrium, group common plans, the
+bond condition itself as a conjunct, every averaged
+bond holding zero, the full incomplete span
+equilibrium predicate and the distinct utility
+functions are retained. This witness is HOLLOW for
+genuine two group heterogeneity and for averaging:
+singleton fibres, identical ranking and identical
+resources across groups, representation difference
+only. No genuinely different two group instance is
+exhibited, that remains OPEN, and this is not evidence
+that the bond condition is satisfiable under genuine
+heterogeneity. -/
+theorem affineExpJoint_two_group_bond_condition_exists :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium affineExpJointEconomy P z plans
+      ∧ (∀ i j, decide (i = 1) = decide (j = 1) ->
+          plans i = plans j)
+      ∧ (∀ d, ∑ i : {i // decide (i = 1) = false},
+            (plans i.1).b d = 0)
+      ∧ (∀ i d, (plans i).b d = 0)
+      ∧ incEquilibrium affineExpJointEconomy P z
+          (fun i => incPlanOfSeq (plans i))
+      ∧ affineExpJointEconomy.E.U 0
+          ≠ affineExpJointEconomy.E.U 1 := by
+  obtain ⟨P, z, plans0, heq0, hbond0, _hcommon0,
+    _hinc0, hUne, _hv0, _hv1⟩ :=
+    affineExpJoint_incomplete_span_exists
+  have hRank : ∀ i j : Fin 2,
+      decide (i = 1) = decide (j = 1) ->
+      ∀ c c' : Node Bool Bool -> Unit -> ℝ,
+        affineExpJointEconomy.E.U i c
+            ≤ affineExpJointEconomy.E.U i c'
+          ↔ affineExpJointEconomy.E.U j c
+            ≤ affineExpJointEconomy.E.U j c' := by
+    intro i j _ c c'
+    show ((i.val : ℝ) + 1) * expUtility c + (i.val : ℝ)
+          ≤ ((i.val : ℝ) + 1) * expUtility c'
+            + (i.val : ℝ)
+        ↔ ((j.val : ℝ) + 1) * expUtility c + (j.val : ℝ)
+          ≤ ((j.val : ℝ) + 1) * expUtility c'
+            + (j.val : ℝ)
+    rw [add_le_add_iff_right, add_le_add_iff_right,
+      mul_le_mul_iff_of_pos_left (by positivity :
+        (0 : ℝ) < (i.val : ℝ) + 1),
+      mul_le_mul_iff_of_pos_left (by positivity :
+        (0 : ℝ) < (j.val : ℝ) + 1)]
+  obtain ⟨plans, hseq, hcommon, _hbondconst, _hagg,
+    _hclearform, hiff1, hiff2⟩ :=
+    seqEquilibrium_groupAvg_bond_condition
+      affineExpJointEconomy (fun i => decide (i = 1))
+      ⟨0, rfl⟩ ⟨1, rfl⟩ hRank
+      (fun i j _ k => rfl) (fun i j _ g => rfl)
+      (fun i j _ d g => rfl) (fun i j _ d e g => rfl)
+      P z plans0 heq0
+  have hcond0 : ∀ d,
+      ∑ i : {i // decide (i = 1) = false},
+          (plans0 i.1).b d = 0 :=
+    fun d => Finset.sum_eq_zero fun i _ => hbond0 i.1 d
+  have hallzero : ∀ i d, (plans i).b d = 0 :=
+    hiff1.mp hcond0
+  have hcond : ∀ d,
+      ∑ i : {i // decide (i = 1) = false},
+          (plans i.1).b d = 0 :=
+    fun d => Finset.sum_eq_zero fun i _ => hallzero i.1 d
+  exact ⟨P, z, plans, hseq, hcommon, hcond, hallzero,
+    hiff2.mp hallzero, hUne⟩
+
+/-- NEGATIVE, the bond condition fails at allocation
+level in the corner economy with two singleton groups
+`decide (i = 1)`, where both fibres are nonempty,
+within group identical ranking holds vacuously since
+each fibre is a singleton, and resources are identical
+within each group and across households. Composing
+`incomplete_span_affine_NEGATIVE` by name, which
+composes `incomplete_span_identical_NEGATIVE`:
+constructed bond transfers at node false are 1 for
+household zero, the false group, and -1 for household
+one, the true group, and clear to zero, so the false
+group aggregate transfer is 1 and the bond condition
+fails at allocation level, and the incomplete span
+node false budget of household zero fails for every
+nonnegative contingent strip purchase profile with
+aggregate purchase one. Singleton averaging is vacuous
+here; this does not prove the condition fails at the
+R13 equilibrium or that no incomplete span equilibrium
+exists at other prices. Heterogeneous existence
+remains OPEN. -/
+theorem two_group_bond_condition_NEGATIVE :
+    (∃ i : Fin 2, decide (i = 1) = false)
+    ∧ (∃ i : Fin 2, decide (i = 1) = true)
+    ∧ (∀ i j : Fin 2, decide (i = 1) = decide (j = 1) ->
+        ∀ c c' : Node Bool Bool -> Unit -> ℝ,
+          cornerJointEconomy.E.U i c
+              ≤ cornerJointEconomy.E.U i c'
+            ↔ cornerJointEconomy.E.U j c
+              ≤ cornerJointEconomy.E.U j c')
+    ∧ (∀ i j : Fin 2, decide (i = 1) = decide (j = 1) ->
+        ∀ k, cornerJointEconomy.E.theta i k
+          = cornerJointEconomy.E.theta j k)
+    ∧ (∀ i j : Fin 2, decide (i = 1) = decide (j = 1) ->
+        ∀ g, cornerJointEconomy.E.omegaRoot i g
+          = cornerJointEconomy.E.omegaRoot j g)
+    ∧ (∀ i j : Fin 2, decide (i = 1) = decide (j = 1) ->
+        ∀ d g, cornerJointEconomy.E.omegaMid i d g
+          = cornerJointEconomy.E.omegaMid j d g)
+    ∧ (∀ i j : Fin 2, decide (i = 1) = decide (j = 1) ->
+        ∀ d e g, cornerJointEconomy.E.endowLeaf i d e g
+          = cornerJointEconomy.E.endowLeaf j d e g)
+    ∧ nodeSpotTransfer cornerJointEconomy cornerPrices
+        cornerSector (cornerAlloc 0) 0 false = 1
+    ∧ nodeSpotTransfer cornerJointEconomy cornerPrices
+        cornerSector (cornerAlloc 1) 1 false = -1
+    ∧ (nodeSpotTransfer cornerJointEconomy cornerPrices
+          cornerSector (cornerAlloc 0) 0 false
+        + nodeSpotTransfer cornerJointEconomy cornerPrices
+            cornerSector (cornerAlloc 1) 1 false = 0)
+    ∧ ∀ a1 : Fin 2 -> Bool -> Unit -> ℝ,
+        (∀ i d k, 0 ≤ a1 i d k) ->
+        (∑ i, a1 i false ()) = 1 ->
+        ¬ incMidBudget cornerJointEconomy
+            (seqPricesOfArrow cornerPrices
+              (by norm_num [cornerPrices])
+              (by norm_num [cornerPrices])
+              (by norm_num [cornerPrices])
+              (by norm_num [cornerPrices])
+              (by norm_num [cornerPrices]))
+            cornerSector 0
+            (incPlanOfSeq (seqPlanOfBundle (cornerAlloc 0)
+              (a1 0) (fun _ => 0))) false := by
+  obtain ⟨htheta, homegaR, homegaM, homegaL, _hrankneg,
+    _haffneg, ht0, ht1, htsum, hfail⟩ :=
+    incomplete_span_affine_NEGATIVE
+  have hRank : ∀ i j : Fin 2,
+      decide (i = 1) = decide (j = 1) ->
+      ∀ c c' : Node Bool Bool -> Unit -> ℝ,
+        cornerJointEconomy.E.U i c
+            ≤ cornerJointEconomy.E.U i c'
+          ↔ cornerJointEconomy.E.U j c
+            ≤ cornerJointEconomy.E.U j c' := by
+    intro i j hij c c'
+    have hij' : i = j := by
+      fin_cases i <;> fin_cases j <;> simp_all
+    subst hij'
+    exact Iff.rfl
+  exact ⟨⟨0, rfl⟩, ⟨1, rfl⟩, hRank,
+    fun i j _ k => htheta i j k,
+    fun i j _ g => homegaR i j g,
+    fun i j _ d g => homegaM i j d g,
+    fun i j _ d e g => homegaL i j d e g,
+    ht0, ht1, htsum, hfail⟩
+
+/-! R39 closing limits. Proved in this round: the
+general bond equivalence at any sequential equilibrium,
+forward by name and reverse by node budget subtraction;
+two group symmetrisation of any sequential equilibrium
+under identical ranking and identical resources within
+each group, with group common plans, bond holdings
+constant within each group, group aggregate bond
+preserved, exact clearing as false group count times
+its common bond holding plus true group count times
+its common bond holding equals zero, and the exact
+bond condition as false group aggregate zero exactly
+when every averaged bond holding is zero exactly when
+the averaged plans form an incomplete span equilibrium;
+the existence corollary under box largeness composing
+the R13 existence and the headline by name, retaining
+the sequential equilibrium, group common plans, bond
+constancy, clearing form and the bond condition
+equivalence without claiming the condition holds; the
+weighted exponential witness with singleton groups
+retaining the bond condition itself, labelled hollow
+for genuine two group heterogeneity and averaging; and
+the corner NEGATIVE with two singleton groups at
+allocation level. PARTIAL and OPEN: deriving the bond
+condition from primitives, unconditional heterogeneous
+and two group incomplete span existence, a genuinely
+different two group instance, firm equilibrium
+existence, sequential price formation, dynamic
+programming recursion, sector node cash budgets, leaf
+spot markets, strip equality without interiority, and
+deriving box largeness or cap slack. No quantity is
+paid twice: within group averaging preserves every
+aggregate leg and the averaging counterparty is
+nowhere, the cross group bond leg when the condition
+fails is paid household to household and cancels as
+false group count times its bond holding is minus true
+group count times its bond holding, when the condition
+holds no bond leg is dropped, contingent resale is
+paid once at the node and cancels in aggregate, output
+is paid in kind once, investment is deducted once in
+spot resources and used once in goods clearing, net
+strip proceeds are paid once to initial owners through
+wealth, and the bond condition equation, output buyer,
+investment supplier and profit cash receiver are
+nowhere. -/
+
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -52623,3 +53824,16 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.affineExpJoint_boxLarge
 #print axioms GeneralOwnershipTreeTrade.affineExpJoint_incomplete_span_exists
 #print axioms GeneralOwnershipTreeTrade.incomplete_span_affine_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.groupAvgSeqPlan
+#print axioms GeneralOwnershipTreeTrade.groupAvgSeqPlan_eq_of_group_eq
+#print axioms GeneralOwnershipTreeTrade.sum_group_average_coord
+#print axioms GeneralOwnershipTreeTrade.seqRootResources_eq_of_group
+#print axioms GeneralOwnershipTreeTrade.seqNodeEndowmentValue_eq_of_group
+#print axioms GeneralOwnershipTreeTrade.seqMidResources_eq_of_group
+#print axioms GeneralOwnershipTreeTrade.seqFeasible_of_group
+#print axioms GeneralOwnershipTreeTrade.seqMidResources_groupAvg
+#print axioms GeneralOwnershipTreeTrade.incEquilibrium_iff_bond_zero_of_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_groupAvg_bond_condition
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_two_group_bond_condition_exists
+#print axioms GeneralOwnershipTreeTrade.affineExpJoint_two_group_bond_condition_exists
+#print axioms GeneralOwnershipTreeTrade.two_group_bond_condition_NEGATIVE
