@@ -37742,7 +37742,7 @@ theorem neg_exp_neg_concave_coord
     (Set.mem_univ (-(c n ()))) (Set.mem_univ (-(c' n ())))
     ha hb hab
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-  have hexp : -((a * c + b * c') n ())
+  have hexp : -((a • c + b • c') n ())
       = a * (-(c n ())) + b * (-(c' n ())) := by
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     ring
