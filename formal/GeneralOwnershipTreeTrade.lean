@@ -45287,7 +45287,7 @@ theorem weightedJoint_r1_ge_of_seqEquilibrium
     intro d'
     simp [hc'_def, hc_def, hplan'_def, planLeafWithDividends,
       seqBundle, resaleStripBumpPlan]
-    by_cases hd : d' = d <;> simp [hd] <;> ring
+    by_cases hd : d' = d <;> simp [hd]; ring
   have hleaf_c : ∀ e, c (Sum.inr (Sum.inr (d, e))) ()
       = (plans i).xLeaf d e ()
         + (plans i).c1 d () * sectorOutLeaf z () d e () := by
