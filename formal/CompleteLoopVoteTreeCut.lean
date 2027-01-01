@@ -276,6 +276,38 @@ theorem SupportProb.tree_rank [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) (n : SupportHist W) :
     (h.tree).rank n = n.1.1 := rfl
 
+/-- Conditional probability of a child, defined on a supported parent.
+The denominator is positive by membership in SupportHist. -/
+def SupportProb.transition [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) (n : SupportHist W) (s : S) : ℝ :=
+  W.pr (ich n.1 s) / W.pr n.1
+
+/-- Conditional transition probabilities are nonnegative. -/
+theorem SupportProb.transition_nonneg [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) (n : SupportHist W) (s : S) :
+    0 ≤ h.transition n s := by
+  unfold SupportProb.transition
+  exact div_nonneg (h.pr_nonneg _) (le_of_lt n.2)
+
+/-- Conditional transition probabilities sum to one at every
+supported history. -/
+theorem SupportProb.transition_sum_one [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) (n : SupportHist W) :
+    ∑ s, h.transition n s = 1 := by
+  classical
+  unfold SupportProb.transition
+  rw [← Finset.sum_div]
+  rw [h.pr_sum n.1]
+  exact div_self (ne_of_gt n.2)
+
+/-- A child has positive conditional probability exactly when it
+belongs to the probability support. -/
+theorem SupportProb.transition_pos_iff [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) (n : SupportHist W) (s : S) :
+    0 < h.transition n s ↔ Supported W (ich n.1 s) := by
+  unfold SupportProb.transition Supported
+  exact div_pos_iff_of_pos_right n.2
+
 /-- Form a supported child without changing its underlying history. -/
 def SupportProb.child [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) (n : SupportHist W) (s : S)
@@ -2317,3 +2349,8 @@ end CompleteLoopVoteTreeCut
 #print axioms CompleteLoopVoteTreeCut.SupportProb.parent_child
 
 #print axioms CompleteLoopVoteTreeCut.SupportProb.supported_children_sum
+
+#print axioms CompleteLoopVoteTreeCut.SupportProb.transition
+#print axioms CompleteLoopVoteTreeCut.SupportProb.transition_nonneg
+#print axioms CompleteLoopVoteTreeCut.SupportProb.transition_sum_one
+#print axioms CompleteLoopVoteTreeCut.SupportProb.transition_pos_iff
