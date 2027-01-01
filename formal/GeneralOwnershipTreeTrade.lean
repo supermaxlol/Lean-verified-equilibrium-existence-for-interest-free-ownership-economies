@@ -48614,8 +48614,6 @@ theorem expEqPriceSet_limit_mem
         | exact hfeas.2.2.2.2.1 true ()
         | exact hfeas.2.2.2.2.2.1 false ()
         | exact hfeas.2.2.2.2.2.1 true ()
-        | exact (hj12 rfl).elim
-        | exact (hj13 rfl).elim
   -- Clearing in the limit, in coordinates.
   have hcoord_tendsto : ∀ (i : Fin 2) (j : Fin 14),
       Filter.Tendsto
