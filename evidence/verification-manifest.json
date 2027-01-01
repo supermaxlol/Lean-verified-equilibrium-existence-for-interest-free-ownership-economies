@@ -43687,7 +43687,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TREE_JOIN",
       "source": "formal/CompleteLoopVoteTreeJoin.lean",
-      "source_sha256": "c7e4531c4dcf3c673241dc9801b47622de3df5f526e964529f3f1488f6e2fbed",
+      "source_sha256": "44e341b27b064755b47fc1b5f9c1fa965692d3b629fd398161c69005fb28b9a8",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeJoin.txt",
       "audit_log_sha256": "cbe0718d8454aaf6f247b8d73406d032d9a1a1a647352d9d13fe7e654c9af5cc",
       "audited_declarations": [
