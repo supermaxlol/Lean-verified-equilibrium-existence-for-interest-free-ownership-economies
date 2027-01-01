@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 2120,
-  "audited_endpoints": 24432,
+  "audited_endpoints": 24445,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -47727,11 +47727,11 @@
     },
     "GeneralOwnershipTreeTrade": {
       "stage": "CORE",
-      "title": "Depth-two dated-commodity strip trade, sector best response, joint excess-demand assembly, box-nonbinding upgrade, cap-large round, leaf goods market and Kakutani leaf join, strip equality under interiority and resale rebalancing, sharp dichotomy, intermediate node accounting and profit incidence, sequential node spot budget disaggregation, genuine sequential market primitives and existence, incomplete asset span conditional existence, sector node cash budgets and sequential firm choice, genuine firm balance sheet and conditional firm equilibrium, value function recursion, value regularity and Bellman decomposition, depth indexed finite tree recursion, household continuation value regularity, boundary continuity, Lipschitz regularity on the solvent set, global Lipschitz exp utility NEGATIVE, nonnegative root global Lipschitz, joint state dividend Lipschitz nonnegative root, signed mid dividend and box necessity, signed leaf dividend and box dichotomy, resale price positivity dichotomy, root strip price positivity dichotomy, no uniform lower bound on strip prices over the productive weighted class, strip price bounds at every equilibrium of the fixed exponential economy",
+      "title": "Depth-two dated-commodity strip trade, sector best response, joint excess-demand assembly, box-nonbinding upgrade, cap-large round, leaf goods market and Kakutani leaf join, strip equality under interiority and resale rebalancing, sharp dichotomy, intermediate node accounting and profit incidence, sequential node spot budget disaggregation, genuine sequential market primitives and existence, incomplete asset span conditional existence, sector node cash budgets and sequential firm choice, genuine firm balance sheet and conditional firm equilibrium, value function recursion, value regularity and Bellman decomposition, depth indexed finite tree recursion, household continuation value regularity, boundary continuity, Lipschitz regularity on the solvent set, global Lipschitz exp utility NEGATIVE, nonnegative root global Lipschitz, joint state dividend Lipschitz nonnegative root, signed mid dividend and box necessity, signed leaf dividend and box dichotomy, resale price positivity dichotomy, root strip price positivity dichotomy, no uniform lower bound on strip prices over the productive weighted class, strip price bounds at every equilibrium of the fixed exponential economy, bond and leaf price bounds at every equilibrium of the fixed exponential economy",
       "source": "formal/GeneralOwnershipTreeTrade.lean",
-      "source_sha256": "cb06eb93bb716deff91d646dec9d17e6abc85dda55ca1e92e3d6f7ecebb49d6b",
+      "source_sha256": "af2b266ccfccf61be1b6cbf0362e492b009c4d94f74c881c9733e5dce57a8138",
       "audit_log": "evidence/axioms/GeneralOwnershipTreeTrade.txt",
-      "audit_log_sha256": "954198b2a1a6f8f5ae32dff31e982597582764e8e1c35f217064267060ba96a7",
+      "audit_log_sha256": "efac66dcf3adc0eca5eb01d2b64cd4158247d6bcd7199a3aa3edbd71e9d0766a",
       "audited_declarations": [
         "GeneralOwnershipTreeTrade.reqRoot_nonneg",
         "GeneralOwnershipTreeTrade.reqMid_nonneg",
@@ -48632,9 +48632,22 @@
         "GeneralOwnershipTreeTrade.expJoint_strip_uniform_lower_bound_exists",
         "GeneralOwnershipTreeTrade.seqEquilibrium_strip_zero_NEGATIVE",
         "GeneralOwnershipTreeTrade.jointLeaf_fixed_strip_bounds_exists",
-        "GeneralOwnershipTreeTrade.jointLeaf_fixed_strip_bounds_witness"
+        "GeneralOwnershipTreeTrade.jointLeaf_fixed_strip_bounds_witness",
+        "GeneralOwnershipTreeTrade.reverseRhoBumpPlan",
+        "GeneralOwnershipTreeTrade.reverseLeafBumpPlan",
+        "GeneralOwnershipTreeTrade.weightedJoint_rho_ge_of_seqEquilibrium",
+        "GeneralOwnershipTreeTrade.weightedJoint_piLeaf_ge_of_seqEquilibrium",
+        "GeneralOwnershipTreeTrade.weightedJoint_bond_leaf_bounds_of_seqEquilibrium",
+        "GeneralOwnershipTreeTrade.weightedJoint_bond_leaf_uniform_lower_bound_of_weight_ge",
+        "GeneralOwnershipTreeTrade.expJoint_bond_leaf_bounds_of_seqEquilibrium",
+        "GeneralOwnershipTreeTrade.expJoint_bond_leaf_uniform_lower_bound_exists",
+        "GeneralOwnershipTreeTrade.expJoint_all_prices_bounds_of_seqEquilibrium",
+        "GeneralOwnershipTreeTrade.weightedJoint_bond_leaf_small_exists",
+        "GeneralOwnershipTreeTrade.weightedJoint_bond_leaf_no_uniform_lower_bound_NEGATIVE",
+        "GeneralOwnershipTreeTrade.jointLeaf_fixed_bond_leaf_bounds_exists",
+        "GeneralOwnershipTreeTrade.jointLeaf_fixed_bond_leaf_bounds_witness"
       ],
-      "compiled": "CI draft-check run 53096904201; module built, 0 errors, 0 formal warnings, standard axioms only"
+      "compiled": "CI draft-check run 53098863537; module built, 0 errors, 0 formal warnings, standard axioms only"
     }
   },
   "controls": {
