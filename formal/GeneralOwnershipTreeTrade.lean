@@ -54471,7 +54471,7 @@ theorem seqFeasible_midpoint
         (if b then q else p).xRoot g)
         / (Fintype.card Bool : ℝ)
     rw [Fintype.sum_bool, hcard]
-    simp only [Bool.false_eq_true, if_false, if_true]
+    simp only [Bool.false_eq_true, ite_false, ite_true]
     have h1 := hp.1 g
     have h2 := hq.1 g
     linarith
@@ -54479,7 +54479,7 @@ theorem seqFeasible_midpoint
         (if b then q else p).xMid d g)
         / (Fintype.card Bool : ℝ)
     rw [Fintype.sum_bool, hcard]
-    simp only [Bool.false_eq_true, if_false, if_true]
+    simp only [Bool.false_eq_true, ite_false, ite_true]
     have h1 := hp.2.1 d g
     have h2 := hq.2.1 d g
     linarith
@@ -54487,7 +54487,7 @@ theorem seqFeasible_midpoint
         (if b then q else p).xLeaf d e g)
         / (Fintype.card Bool : ℝ)
     rw [Fintype.sum_bool, hcard]
-    simp only [Bool.false_eq_true, if_false, if_true]
+    simp only [Bool.false_eq_true, ite_false, ite_true]
     have h1 := hp.2.2.1 d e g
     have h2 := hq.2.2.1 d e g
     linarith
@@ -54495,7 +54495,7 @@ theorem seqFeasible_midpoint
         (if b then q else p).a0 k)
         / (Fintype.card Bool : ℝ)
     rw [Fintype.sum_bool, hcard]
-    simp only [Bool.false_eq_true, if_false, if_true]
+    simp only [Bool.false_eq_true, ite_false, ite_true]
     have h1 := hp.2.2.2.1 k
     have h2 := hq.2.2.2.1 k
     linarith
@@ -54503,30 +54503,47 @@ theorem seqFeasible_midpoint
         (if b then q else p).a1 d k)
         / (Fintype.card Bool : ℝ)
     rw [Fintype.sum_bool, hcard]
-    simp only [Bool.false_eq_true, if_false, if_true]
+    simp only [Bool.false_eq_true, ite_false, ite_true]
     have h1 := hp.2.2.2.2.1 d k
-    have h2 := hq.2.2.2.1 d k
+    have h2 := hq.2.2.2.2.1 d k
     linarith
   · show 0 ≤ (∑ b : Bool,
         (if b then q else p).c1 d k)
         / (Fintype.card Bool : ℝ)
     rw [Fintype.sum_bool, hcard]
-    simp only [Bool.false_eq_true, if_false, if_true]
+    simp only [Bool.false_eq_true, ite_false, ite_true]
     have h1 := hp.2.2.2.2.2.1 d k
     have h2 := hq.2.2.2.2.2.1 d k
     linarith
   · unfold seqRootBudget
     rw [seqPlanMidpoint, seqRootSpend_finAvg,
       Fintype.sum_bool, hcard]
-    simp only [Bool.false_eq_true, if_false, if_true]
+    simp only [Bool.false_eq_true, ite_false, ite_true]
     have h1 := hp.2.2.2.2.2.2.1
     have h2 := hq.2.2.2.2.2.2.1
     unfold seqRootBudget at h1 h2
     linarith
   · unfold seqMidBudget
     rw [seqPlanMidpoint, seqMidSpend_finAvg,
-      seqMidResources_finAvg, Fintype.sum_bool, hcard]
-    simp only [Bool.false_eq_true, if_false, if_true]
+      Fintype.sum_bool, hcard]
+    simp only [Bool.false_eq_true, ite_false, ite_true]
+    have hres : seqMidResources J P z i
+          (seqPlanMidpoint p q) d
+        = seqNodeEndowmentValue J P z i d
+          + ((∑ k, P.r1 d k * p.a1 d k) + p.b d
+              + ((∑ k, P.r1 d k * q.a1 d k) + q.b d)) / 2 := by
+      unfold seqMidResources seqPlanMidpoint finAvgSeqPlan
+      simp only [Fintype.sum_bool, Bool.false_eq_true,
+        ite_false, ite_true, hcard]
+      have hsum : (∑ k, P.r1 d k
+            * ((q.a1 d k + p.a1 d k) / 2))
+          = ((∑ k, P.r1 d k * p.a1 d k)
+              + ∑ k, P.r1 d k * q.a1 d k) / 2 := by
+        rw [← Finset.sum_add_distrib, Finset.sum_div]
+        exact Finset.sum_congr rfl fun k _ => by ring
+      rw [hsum]
+      ring
+    rw [hres]
     have h1 := hp.2.2.2.2.2.2.2 d
     have h2 := hq.2.2.2.2.2.2.2 d
     unfold seqMidBudget seqMidResources at h1 h2
@@ -54549,11 +54566,11 @@ theorem seqConsumption_midpoint
     norm_num
   rw [seqPlanMidpoint, seqBundle_finAvg, Fintype.sum_bool,
     hcard]
-  simp only [Bool.false_eq_true, if_false, if_true]
+  simp only [Bool.false_eq_true, ite_false, ite_true]
   have h := planLeafWithDividends_affine (sectorOutMid z)
-    (sectorOutLeaf z) (seqBundle p) (seqBundle q)
+    (sectorOutLeaf z) (seqBundle q) (seqBundle p)
     (1 / 2 : ℝ) (1 / 2 : ℝ) (by norm_num)
-  exact h
+  rw [h, add_comm]
 
 /-- Within group consumption uniqueness at a sequential
 equilibrium under strict concavity, PROVED as stated.
@@ -54616,9 +54633,10 @@ theorem seqEquilibrium_consumption_eq_of_group_strict
     (plans j)) hmid_feas
   rw [seqConsumption_midpoint] at hmid_opt
   have hstrict := (hStrict i).2 (Set.mem_univ _)
-    (Set.mem_univ _) hne (a := (1 / 2 : ℝ))
-    (b := (1 / 2 : ℝ)) (by norm_num) (by norm_num)
-    (by norm_num)
+    (Set.mem_univ _) hne
+    (show (0 : ℝ) < 1 / 2 by norm_num)
+    (show (0 : ℝ) < 1 / 2 by norm_num)
+    (show (1 / 2 : ℝ) + 1 / 2 = 1 by norm_num)
   simp only [smul_eq_mul] at hstrict
   linarith
 
@@ -54809,8 +54827,7 @@ theorem twoGroupStrictUtility_tangent_le
   cases hgroup : twoGroupGroup i <;>
     simp only [twoGroupStrictUtility,
       twoGroupStrictBaseConsumption, twoGroupUtility,
-      hgroup, Bool.false_eq_true, Bool.true_eq_false,
-      eq_self_iff_true, if_true, if_false] <;>
+      hgroup, Bool.true_eq_false, ite_true, ite_false]
     · have h1 := neg_mul_exp_neg_le_tangent
         (w := Real.exp (7 / 4)) (m := 1)
         (x := c (Sum.inr (Sum.inl false)) ())
@@ -54932,7 +54949,7 @@ theorem twoGroupStrictUtility_strictConcave (i : Fin 4) :
       ∨ c (Sum.inr (Sum.inr (true, true))) ()
           ≠ c' (Sum.inr (Sum.inr (true, true))) () := by
     by_contra hnot
-    push_neg at hnot
+    push Not at hnot
     apply hne
     funext n g
     cases g
@@ -54959,10 +54976,9 @@ theorem twoGroupStrictUtility_strictConcave (i : Fin 4) :
     (by positivity) ha.le hb.le hab
   cases hgroup : twoGroupGroup i <;>
     simp only [twoGroupStrictUtility, hgroup,
-      Bool.false_eq_true, Bool.true_eq_false,
-      eq_self_iff_true, if_true, if_false, Pi.add_apply,
+      Bool.true_eq_false, ite_true, ite_false, Pi.add_apply,
       Pi.smul_apply,
-      smul_eq_mul] <;>
+      smul_eq_mul]
     · have h1 := neg_mul_exp_neg_segment_le
         (w := Real.exp (7 / 4)) (a := a) (b := b)
         (x := c (Sum.inr (Sum.inl false)) ())
@@ -55188,8 +55204,7 @@ theorem twoGroupStrictUtility_mono (i : Fin 4)
                 (Or.inr (Or.inr (Or.inr hn)))))
   cases hgroup : twoGroupGroup i <;>
     simp only [twoGroupStrictUtility, hgroup,
-      Bool.false_eq_true, Bool.true_eq_false,
-      eq_self_iff_true, if_true, if_false] <;>
+      Bool.true_eq_false, ite_true, ite_false]
     · have h0 := hcoord (2 * Real.exp 1) (Sum.inl ())
         (by positivity)
       have h1 := hcoord (Real.exp (7 / 4))
@@ -55288,7 +55303,7 @@ theorem twoGroupStrictUtility_tangent_lt_of_ne
             - twoGroupUtility i
                 (twoGroupStrictBaseConsumption i)) := by
   by_contra hnot
-  push_neg at hnot
+  push Not at hnot
   have heq : twoGroupStrictUtility i c
       = twoGroupStrictUtility i
           (twoGroupStrictBaseConsumption i)
@@ -55310,8 +55325,9 @@ theorem twoGroupStrictUtility_tangent_lt_of_ne
     ring
   have hstrict := (twoGroupStrictUtility_strictConcave i).2
     (Set.mem_univ c) (Set.mem_univ _) hne
-    (a := (1 / 2 : ℝ)) (b := (1 / 2 : ℝ))
-    (by norm_num) (by norm_num) (by norm_num)
+    (show (0 : ℝ) < 1 / 2 by norm_num)
+    (show (0 : ℝ) < 1 / 2 by norm_num)
+    (show (1 / 2 : ℝ) + 1 / 2 = 1 by norm_num)
   simp only [smul_eq_mul] at hstrict
   rw [← hmid] at hstrict
   linarith
@@ -55482,8 +55498,13 @@ theorem twoGroupStrictBasePlans_seqEquilibrium :
     have htangent := twoGroupStrictUtility_tangent_le i
       (planLeafWithDividends (sectorOutMid cornerSector)
         (sectorOutLeaf cornerSector) (seqBundle plan'))
-    rw [twoGroupUtility_support i plan',
-      twoGroupUtility_baseConsumption i] at htangent
+    have hsup : twoGroupUtility i
+          (planLeafWithDividends (sectorOutMid cornerSector)
+            (sectorOutLeaf cornerSector) (seqBundle plan'))
+        = 2 * seqBundleValue twoGroupPrices plan'
+          - (1 / 2) * plan'.xMid (!twoGroupGroup i) () :=
+      twoGroupUtility_support i plan'
+    rw [hsup, twoGroupUtility_baseConsumption i] at htangent
     have hdis' : 0 ≤ plan'.xMid (!twoGroupGroup i) () :=
       hfeas'.2.1 (!twoGroupGroup i) ()
     show twoGroupStrictJointEconomy.E.U i
@@ -55606,10 +55627,8 @@ theorem twoGroupStrict_ranking_reversal :
       * Real.exp (-(1 / 4 : ℝ)) = 1 / 2 := by
     rw [mul_assoc, ← Real.exp_add]
     norm_num
-  have hexp_lt : Real.exp (-1) < 1 := by
-    have h := Real.exp_lt_exp.mpr
-      (show (-1 : ℝ) < 0 by norm_num)
-    simpa using h
+  have hexp_lt : Real.exp (-1) < 1 :=
+    Real.exp_lt_one_iff.mpr (by norm_num)
   constructor <;>
     norm_num [twoGroupStrictUtility,
       twoGroupStrictBaseConsumption, twoGroupGroup] <;>
@@ -55796,7 +55815,14 @@ theorem twoGroup_strictConcave_twoGroup_exists :
       twoGroupGroup]
   · intro d i0 i1 hi0 hi1
     have h := hclearform d i0 i1 hi0 hi1
-    norm_num at h ⊢
+    have hcardF : Fintype.card
+        {i : Fin 4 // twoGroupGroup i = false} = 2 := by
+      decide
+    have hcardT : Fintype.card
+        {i : Fin 4 // twoGroupGroup i = true} = 2 := by
+      decide
+    rw [hcardF, hcardT] at h
+    norm_num at h
     linarith
 
 /-- NEGATIVE dropping exactly strict concavity. The R40
@@ -55835,8 +55861,9 @@ theorem twoGroup_strictConcave_NEGATIVE :
         intro heq
         have hcoord := congrFun (congrFun heq (Sum.inl ())) ()
         norm_num at hcoord)
-      (a := (1 / 2 : ℝ)) (b := (1 / 2 : ℝ))
-      (by norm_num) (by norm_num) (by norm_num)
+      (show (0 : ℝ) < 1 / 2 by norm_num)
+      (show (0 : ℝ) < 1 / 2 by norm_num)
+      (show (1 / 2 : ℝ) + 1 / 2 = 1 by norm_num)
     norm_num [twoGroupUtility, twoGroupGroup,
       Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hmid
   have hcons_ne : planLeafWithDividends
