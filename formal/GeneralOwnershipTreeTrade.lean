@@ -53771,7 +53771,7 @@ theorem twoGroupBondPlans_seqEquilibrium :
     refine ⟨fun g => ?_, fun d g => ?_, fun d e g => ?_,
       fun k => ?_, fun d k => ?_, fun d k => ?_⟩ <;>
       dsimp only [twoGroupBondPlans, twoGroupBasePlan] <;>
-      (try split) <;> (try split) <;> norm_num
+      (try split) <;> norm_num
   · intro i
     fin_cases i <;>
       norm_num [seqRootSpend, seqRootResources,
