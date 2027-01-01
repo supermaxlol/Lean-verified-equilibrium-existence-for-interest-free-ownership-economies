@@ -47668,6 +47668,1809 @@ the gap cash and sector profit receiver, output buyer
 and investment supplier remain NOWHERE. -/
 
 
+/-! R36: closedness of the equilibrium price set of the
+fixed exponential economy and limit equilibrium. PROVED
+as stated, PARTIAL as a general claim. R35 proved the
+closure of the price coordinate set is compact and left
+closedness of the set itself OPEN. This round proves the
+set is closed, hence compact itself, and that every
+sequence of equilibrium price coordinates has a
+subsequence converging to the price coordinate of an
+equilibrium, with sector tuple and household plans
+converging along the same subsequence in coordinate
+form. The proof encodes plans in fourteen coordinates,
+bounds every plan coordinate at equilibrium from
+clearing, nonnegativity, solvency of the other household
+and the R34 price box, extracts a convergent subsequence
+from the product of the price box, the compact sector
+tuple set and two plan boxes, reconstructs limit prices
+from the R35 box lower bound and spot coordinates, and
+passes every equilibrium condition to the limit by
+continuity of the coordinate expressions. Optimality is
+the hard step: a deviation feasible at the limit need
+not be feasible at approximating prices, so the scaled
+deviation at a fixed factor below one is used, eventually
+feasible because limit root resources and node
+endowment value are at least one half in this economy,
+then the factor tends to one. No general economy claim
+is made: strict resource positivity, the uniform price
+box and the concrete endowments and cap are load
+bearing. Dropping exactly the fixed weight, the weighted
+class price set is not closed: at small weight every
+non-spot coordinate is squeezed to zero by the weighted
+upper bounds, and the limit point is the coordinate of
+no sequential prices at all, since bond and leaf prices
+are strictly positive by definition. Uniqueness,
+sharpness, price formation and continuity in parameters
+remain OPEN. Leak table: no new quantity is paid to
+anyone in this round; at equilibrium the bond leg is
+PAID lender to issuer and CANCELS in aggregate, leaf
+forward purchases are PAID in node budgets, dividends
+are PAID in kind once, the strip gap cash is NOWHERE,
+and sector profit receiver, output buyer and investment
+supplier remain NOWHERE. The scaled deviation and the
+subsequence limits are counterfactuals with counterparty
+NOWHERE. -/
+
+/-- Fourteen coordinates of a sequential plan: root
+goods, intermediate goods at both nodes, leaf goods at
+all four leaf nodes, root strip, contingent purchases,
+final holdings and bond holdings at both nodes. -/
+def seqPlanCoord (plan : SeqPlan Bool Bool Unit Unit) :
+    Fin 14 -> ℝ :=
+  ![plan.xRoot (), plan.xMid false (), plan.xMid true (),
+    plan.xLeaf false false (), plan.xLeaf false true (),
+    plan.xLeaf true false (), plan.xLeaf true true (),
+    plan.a0 (), plan.a1 false (), plan.a1 true (),
+    plan.c1 false (), plan.c1 true (),
+    plan.b false, plan.b true]
+
+/-- Plan reconstructed from fourteen coordinates. -/
+def seqPlanOfCoord (w : Fin 14 -> ℝ) :
+    SeqPlan Bool Bool Unit Unit where
+  xRoot := fun _ => w 0
+  xMid := fun d _ => if d then w 2 else w 1
+  xLeaf := fun d e _ =>
+    if d then (if e then w 6 else w 5)
+    else (if e then w 4 else w 3)
+  a0 := fun _ => w 7
+  a1 := fun d _ => if d then w 9 else w 8
+  c1 := fun d _ => if d then w 11 else w 10
+  b := fun d => if d then w 13 else w 12
+
+/-- Coordinates of a reconstructed plan are the original
+coordinates. -/
+theorem seqPlanCoord_ofCoord (w : Fin 14 -> ℝ) :
+    seqPlanCoord (seqPlanOfCoord w) = w := by
+  funext i
+  fin_cases i <;> rfl
+
+/-- Prices reconstructed from twelve coordinates in the
+R35 positive box with spot coordinates one. Positivity
+is the box lower bound; the normalisations are the spot
+coordinates. -/
+def seqPricesOfCoord (v : Fin 12 -> ℝ)
+    (hbox : ∀ i : Fin 12,
+      Real.exp (-5) / 4 ≤ v i ∧ v i ≤ 24 * Real.exp 4)
+    (hspot : v 0 = 1 ∧ v 1 = 1 ∧ v 2 = 1) :
+    SeqPrices Bool Bool Unit Unit where
+  piRoot := fun _ => v 0
+  piMid := fun d _ => if d then v 2 else v 1
+  piLeaf := fun d e _ =>
+    if d then (if e then v 6 else v 5)
+    else (if e then v 4 else v 3)
+  q0 := fun _ => v 7
+  r1 := fun d _ => if d then v 9 else v 8
+  rho := fun d => if d then v 11 else v 10
+  piRoot_pos := fun _ =>
+    lt_of_lt_of_le
+      (div_pos (Real.exp_pos _) (by norm_num)) (hbox 0).1
+  piMid_pos := fun d _ => by
+    cases d <;> exact lt_of_lt_of_le
+      (div_pos (Real.exp_pos _) (by norm_num))
+      (hbox _).1
+  piLeaf_pos := fun d e _ => by
+    cases d <;> cases e <;> exact lt_of_lt_of_le
+      (div_pos (Real.exp_pos _) (by norm_num))
+      (hbox _).1
+  q0_nonneg := fun _ =>
+    le_trans (by positivity) (hbox 7).1
+  r1_nonneg := fun d _ => by
+    cases d <;> exact le_trans (by positivity) (hbox _).1
+  rho_pos := fun d => by
+    cases d <;> exact lt_of_lt_of_le
+      (div_pos (Real.exp_pos _) (by norm_num))
+      (hbox _).1
+  piRoot_sum := by simp [hspot.1]
+  piMid_sum := fun d => by
+    cases d <;> simp [hspot.2.1, hspot.2.2]
+
+/-- Price coordinates of reconstructed prices are the
+original coordinates. -/
+theorem seqPriceCoord_ofCoord (v : Fin 12 -> ℝ)
+    (hbox : ∀ i : Fin 12,
+      Real.exp (-5) / 4 ≤ v i ∧ v i ≤ 24 * Real.exp 4)
+    (hspot : v 0 = 1 ∧ v 1 = 1 ∧ v 2 = 1) :
+    seqPriceCoord (seqPricesOfCoord v hbox hspot) = v := by
+  funext i
+  fin_cases i <;> rfl
+
+/-- Root spot spending in price and plan coordinates. -/
+def seqRootSpendCoord (v : Fin 12 -> ℝ)
+    (w : Fin 14 -> ℝ) : ℝ :=
+  v 0 * w 0 + v 7 * w 7
+    + v 10 * (v 8 * w 8 + w 12)
+    + v 11 * (v 9 * w 9 + w 13)
+
+/-- Root spot resources of the fixed economy in price
+coordinates and the sector tuple: unit root endowment
+net of the half share of root investment, half the root
+strip value and half the contingent strip values. -/
+def seqRootResourcesCoord (v : Fin 12 -> ℝ)
+    (z : TreeTuple Bool Bool Unit) : ℝ :=
+  v 0 * (1 - z.2.2.1 () / 2) + v 7 / 2
+    + v 10 * v 8 / 2 + v 11 * v 9 / 2
+
+/-- Node spot spending in price and plan coordinates. -/
+def seqMidSpendCoord (v : Fin 12 -> ℝ)
+    (w : Fin 14 -> ℝ) (d : Bool) : ℝ :=
+  if d then v 2 * w 2 + v 5 * w 5 + v 6 * w 6 + v 9 * w 11
+  else v 1 * w 1 + v 3 * w 3 + v 4 * w 4 + v 8 * w 10
+
+/-- Node endowment value of the fixed economy in price
+coordinates and the sector tuple. -/
+def seqNodeEndowmentCoord (v : Fin 12 -> ℝ)
+    (z : TreeTuple Bool Bool Unit) (d : Bool) : ℝ :=
+  if d then v 2 * (1 - z.2.2.2.1 true () / 2) + v 5 + v 6
+  else v 1 * (1 - z.2.2.2.1 false () / 2) + v 3 + v 4
+
+/-- Node spot resources in coordinates. -/
+def seqMidResourcesCoord (v : Fin 12 -> ℝ)
+    (z : TreeTuple Bool Bool Unit) (w : Fin 14 -> ℝ)
+    (d : Bool) : ℝ :=
+  seqNodeEndowmentCoord v z d
+    + (if d then v 9 * w 9 + w 13 else v 8 * w 8 + w 12)
+
+/-- Sector present value profit in price coordinates and
+the sector tuple. -/
+def seqProfitCoord (v : Fin 12 -> ℝ)
+    (z : TreeTuple Bool Bool Unit) : ℝ :=
+  v 10 * v 1 * z.2.2.2.2.1 false ()
+    + v 11 * v 2 * z.2.2.2.2.1 true ()
+    + (v 10 * v 3 * z.2.2.2.2.2 false false ()
+      + v 10 * v 4 * z.2.2.2.2.2 false true ()
+      + v 11 * v 5 * z.2.2.2.2.2 true false ()
+      + v 11 * v 6 * z.2.2.2.2.2 true true ())
+    - v 0 * z.2.2.1 ()
+    - (v 10 * v 1 * z.2.2.2.1 false ()
+      + v 11 * v 2 * z.2.2.2.1 true ())
+
+/-- Exponential utility with dividends in kind, in sector
+tuple and plan coordinates. -/
+def seqUtilityCoord (z : TreeTuple Bool Bool Unit)
+    (w : Fin 14 -> ℝ) : ℝ :=
+  -(Real.exp (-w 0)
+    + Real.exp (-(w 1 + w 7 * z.2.2.2.2.1 false ()))
+    + Real.exp (-(w 2 + w 7 * z.2.2.2.2.1 true ()))
+    + Real.exp (-(w 3 + w 10 * z.2.2.2.2.2 false false ()))
+    + Real.exp (-(w 4 + w 10 * z.2.2.2.2.2 false true ()))
+    + Real.exp (-(w 5 + w 11 * z.2.2.2.2.2 true false ()))
+    + Real.exp (-(w 6 + w 11 * z.2.2.2.2.2 true true ())))
+
+/-- Root spending is its coordinate expression. -/
+theorem seqRootSpend_coord
+    (P : SeqPrices Bool Bool Unit Unit)
+    (plan : SeqPlan Bool Bool Unit Unit) :
+    seqRootSpend P plan
+      = seqRootSpendCoord (seqPriceCoord P)
+          (seqPlanCoord plan) := by
+  simp [seqRootSpend, seqRootSpendCoord, seqPriceCoord,
+    seqPlanCoord, Fintype.sum_bool]
+  ring
+
+/-- Root resources of the fixed economy are their
+coordinate expression. -/
+theorem seqRootResources_coord
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2) :
+    seqRootResources expJointEconomy P z i
+      = seqRootResourcesCoord (seqPriceCoord P) (z ()) := by
+  simp [seqRootResources, seqRootResourcesCoord,
+    seqPriceCoord, expJointEconomy, expTreeEconomy,
+    leafWitnessEconomy, witnessEconomy, Fintype.sum_bool]
+  ring
+
+/-- Node spending is its coordinate expression. -/
+theorem seqMidSpend_coord
+    (P : SeqPrices Bool Bool Unit Unit)
+    (plan : SeqPlan Bool Bool Unit Unit) (d : Bool) :
+    seqMidSpend P plan d
+      = seqMidSpendCoord (seqPriceCoord P)
+          (seqPlanCoord plan) d := by
+  cases d <;>
+    simp [seqMidSpend, seqMidSpendCoord, seqPriceCoord,
+      seqPlanCoord] <;> ring
+
+/-- Node endowment value of the fixed economy is its
+coordinate expression. -/
+theorem seqNodeEndowmentValue_coord
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    (d : Bool) :
+    seqNodeEndowmentValue expJointEconomy P z i d
+      = seqNodeEndowmentCoord (seqPriceCoord P) (z ()) d := by
+  cases d <;>
+    simp [seqNodeEndowmentValue, seqNodeEndowmentCoord,
+      seqPriceCoord, expJointEconomy, expTreeEconomy,
+      leafWitnessEconomy, witnessEconomy,
+      Fintype.sum_bool] <;> ring
+
+/-- Node resources are their coordinate expression. -/
+theorem seqMidResources_coord
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    (plan : SeqPlan Bool Bool Unit Unit) (d : Bool) :
+    seqMidResources expJointEconomy P z i plan d
+      = seqMidResourcesCoord (seqPriceCoord P) (z ())
+          (seqPlanCoord plan) d := by
+  cases d <;>
+    simp [seqMidResources, seqMidResourcesCoord,
+      seqNodeEndowmentValue_coord, seqPriceCoord,
+      seqPlanCoord] <;> ring
+
+/-- Sector profit is its coordinate expression. -/
+theorem seqSectorProfit_coord
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : TreeTuple Bool Bool Unit) :
+    seqSectorProfit P z
+      = seqProfitCoord (seqPriceCoord P) z := by
+  simp [seqSectorProfit, sectorProfit, seqProfitCoord,
+    seqPriceCoord, Fintype.sum_bool]
+  ring
+
+/-- Household utility with dividends is its coordinate
+expression. -/
+theorem expUtility_coord
+    (z : TreeTuple Bool Bool Unit)
+    (plan : SeqPlan Bool Bool Unit Unit) :
+    expUtility (planLeafWithDividends
+        (sectorOutMid (fun _ => z))
+        (sectorOutLeaf (fun _ => z)) (seqBundle plan))
+      = seqUtilityCoord z (seqPlanCoord plan) := by
+  simp [expUtility, seqUtilityCoord, planLeafWithDividends,
+    seqBundle, sectorOutMid, sectorOutLeaf, seqPlanCoord]
+
+/-- Scaled sequential plan, every coordinate including
+bond holdings scaled by the same factor. -/
+def scaleSeqPlan (t : ℝ)
+    (plan : SeqPlan Bool Bool Unit Unit) :
+    SeqPlan Bool Bool Unit Unit where
+  xRoot := fun g => t * plan.xRoot g
+  xMid := fun d g => t * plan.xMid d g
+  xLeaf := fun d e g => t * plan.xLeaf d e g
+  a0 := fun k => t * plan.a0 k
+  a1 := fun d k => t * plan.a1 d k
+  c1 := fun d k => t * plan.c1 d k
+  b := fun d => t * plan.b d
+
+/-- Coordinates of a scaled plan are scaled coordinates. -/
+theorem seqPlanCoord_scale (t : ℝ)
+    (plan : SeqPlan Bool Bool Unit Unit) :
+    seqPlanCoord (scaleSeqPlan t plan)
+      = fun j => t * seqPlanCoord plan j := by
+  funext j
+  fin_cases j <;> rfl
+
+/-- Every plan coordinate at an equilibrium of the fixed
+economy lies in one explicit box. Goods and holdings are
+bounded by clearing and nonnegativity; bond holdings are
+bounded by solvency of the other household, clearing to
+zero and the R34 price box. -/
+theorem seqPlanCoord_abs_le_of_seqEquilibrium
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit)
+    (heq : seqEquilibrium expJointEconomy P z plans)
+    (i : Fin 2) (j : Fin 14) :
+    |seqPlanCoord (plans i) j| ≤ 1 + 28 * Real.exp 4 := by
+  obtain ⟨hz, hhouse, -, hrootclear, hmidclear, hleafclear,
+    ha0clear, ha1clear, hc1clear, hbclear, -⟩ := heq
+  have hfeas : ∀ i, seqFeasible expJointEconomy P z i
+      (plans i) := fun i => (hhouse i).1
+  have hsolv : ∀ i, seqSolvent expJointEconomy P z i
+      (plans i) := fun i => (hhouse i).2.2.2
+  obtain ⟨⟨hsM, hsL, hiR, hiM, hoM, hoL, hrecM, hrecL⟩,
+    hcapR, hcapM⟩ :=
+    mem_treeTupleSet.mp (hz ()).1
+  obtain ⟨hpiRoot, hpiMid, -, -, hr1, hrho, hpiLeaf⟩ :=
+    expJoint_all_prices_bounds_of_seqEquilibrium
+      P z plans heq
+  have he4 : (1 : ℝ) ≤ Real.exp 4 := by
+    have h := Real.exp_le_exp.mpr
+      (show (0 : ℝ) ≤ 4 by norm_num)
+    rwa [Real.exp_zero] at h
+  have homegaRoot : (∑ i,
+      expJointEconomy.E.omegaRoot i ()) = 2 := by
+    simp [expJointEconomy, expTreeEconomy,
+      leafWitnessEconomy, witnessEconomy, Fin.sum_univ_two]
+  have homegaMid : ∀ d, (∑ i,
+      expJointEconomy.E.omegaMid i d ()) = 2 := by
+    intro d
+    simp [expJointEconomy, expTreeEconomy,
+      leafWitnessEconomy, witnessEconomy, Fin.sum_univ_two]
+  have hendowLeaf : ∀ d e, (∑ i,
+      expJointEconomy.E.endowLeaf i d e ()) = 2 := by
+    intro d e
+    simp [expJointEconomy, expTreeEconomy,
+      leafWitnessEconomy, witnessEconomy, Fin.sum_univ_two]
+  simp only [Finset.univ_unique, Finset.sum_singleton]
+    at hrootclear ha0clear
+  have hxRoot_le : ∀ i, (plans i).xRoot () ≤ 2 := by
+    intro i
+    have hsingle := Finset.single_le_sum
+      (fun j _ => (hfeas j).1 ()) (Finset.mem_univ i)
+    rw [homegaRoot] at hrootclear
+    linarith [hrootclear, hsingle, hiR ()]
+  have hxMid_le : ∀ i d, (plans i).xMid d () ≤ 2 := by
+    intro i d
+    have hsingle := Finset.single_le_sum
+      (fun j _ => (hfeas j).2.1 d ()) (Finset.mem_univ i)
+    have hclear := hmidclear d ()
+    simp only [Finset.univ_unique, Finset.sum_singleton]
+      at hclear
+    rw [homegaMid d] at hclear
+    linarith [hclear, hsingle, hiM d ()]
+  have hxLeaf_le : ∀ i d e,
+      (plans i).xLeaf d e () ≤ 2 := by
+    intro i d e
+    have hsingle := Finset.single_le_sum
+      (fun j _ => (hfeas j).2.2.1 d e ())
+      (Finset.mem_univ i)
+    have hclear := hleafclear d e ()
+    rw [hendowLeaf d e] at hclear
+    linarith [hclear, hsingle]
+  have ha0_le : ∀ i, (plans i).a0 () ≤ 1 := by
+    intro i
+    have hsingle := Finset.single_le_sum
+      (fun j _ => (hfeas j).2.2.2.1 ()) (Finset.mem_univ i)
+    linarith [ha0clear, hsingle]
+  have ha1_le : ∀ i d, (plans i).a1 d () ≤ 1 := by
+    intro i d
+    have hsingle := Finset.single_le_sum
+      (fun j _ => (hfeas j).2.2.2.2.1 d ())
+      (Finset.mem_univ i)
+    have hclear := ha1clear d ()
+    simp only [Finset.univ_unique, Finset.sum_singleton]
+      at hclear
+    linarith [hclear, hsingle]
+  have hc1_le : ∀ i d, (plans i).c1 d () ≤ 1 := by
+    intro i d
+    have hsingle := Finset.single_le_sum
+      (fun j _ => (hfeas j).2.2.2.2.2.1 d ())
+      (Finset.mem_univ i)
+    have hclear := hc1clear d ()
+    simp only [Finset.univ_unique, Finset.sum_singleton]
+      at hclear
+    linarith [hclear, hsingle]
+  have hb_le : ∀ i d,
+      |(plans i).b d| ≤ 1 + 28 * Real.exp 4 := by
+    intro i d
+    have hother : ∃ i' : Fin 2, i' ≠ i ∧
+        (plans i).b d = -(plans i').b d := by
+      fin_cases i
+      · refine ⟨1, by decide, ?_⟩
+        have hclear := hbclear d
+        rw [Fin.sum_univ_two] at hclear
+        linarith
+      · refine ⟨0, by decide, ?_⟩
+        have hclear := hbclear d
+        rw [Fin.sum_univ_two] at hclear
+        linarith
+    obtain ⟨i', -, hbi⟩ := hother
+    have hsolv' := hsolv i' d
+    have hnode_le :
+        seqNodeEndowmentValue expJointEconomy P z i' d
+          ≤ 1 + 4 * Real.exp 4 := by
+      rw [seqNodeEndowmentValue_coord]
+      cases d <;>
+        simp [seqNodeEndowmentCoord, seqPriceCoord,
+          hpiMid] <;>
+        linarith [(hpiLeaf false false).2,
+          (hpiLeaf false true).2, (hpiLeaf true false).2,
+          (hpiLeaf true true).2, hiM false (), hiM true (),
+          Real.exp_pos 4]
+    have hr1a1_le :
+        (∑ k, P.r1 d k * (plans i').a1 d k)
+          ≤ 24 * Real.exp 4 := by
+      simp only [Finset.univ_unique, Finset.sum_singleton]
+      have h1 : P.r1 d () * (plans i').a1 d ()
+          ≤ (24 * Real.exp 4) * 1 :=
+        mul_le_mul (hr1 d).2 (ha1_le i' d)
+          ((hfeas i').2.2.2.2.1 d ())
+          (by positivity)
+      linarith
+    have hnode_i :
+        seqNodeEndowmentValue expJointEconomy P z i d
+          ≤ 1 + 4 * Real.exp 4 := by
+      rw [seqNodeEndowmentValue_coord]
+      cases d <;>
+        simp [seqNodeEndowmentCoord, seqPriceCoord,
+          hpiMid] <;>
+        linarith [(hpiLeaf false false).2,
+          (hpiLeaf false true).2, (hpiLeaf true false).2,
+          (hpiLeaf true true).2, hiM false (), hiM true (),
+          Real.exp_pos 4]
+    have hr1a1_i :
+        (∑ k, P.r1 d k * (plans i).a1 d k)
+          ≤ 24 * Real.exp 4 := by
+      simp only [Finset.univ_unique, Finset.sum_singleton]
+      have h1 : P.r1 d () * (plans i).a1 d ()
+          ≤ (24 * Real.exp 4) * 1 :=
+        mul_le_mul (hr1 d).2 (ha1_le i d)
+          ((hfeas i).2.2.2.2.1 d ())
+          (by positivity)
+      linarith
+    have hlower : -(1 + 28 * Real.exp 4)
+        ≤ (plans i).b d := by
+      have hsolvi := hsolv i d
+      linarith [hsolvi, hnode_i, hr1a1_i]
+    have hupper : (plans i).b d
+        ≤ 1 + 28 * Real.exp 4 := by
+      rw [hbi]
+      linarith [hsolv', hnode_le, hr1a1_le]
+    exact abs_le.mpr ⟨hlower, hupper⟩
+  fin_cases j
+  · simp [seqPlanCoord]
+    exact abs_le.mpr ⟨by linarith [(hfeas i).1 (), he4],
+      by linarith [hxRoot_le i, he4]⟩
+  · simp [seqPlanCoord]
+    exact abs_le.mpr
+      ⟨by linarith [(hfeas i).2.1 false (), he4],
+        by linarith [hxMid_le i false, he4]⟩
+  · simp [seqPlanCoord]
+    exact abs_le.mpr
+      ⟨by linarith [(hfeas i).2.1 true (), he4],
+        by linarith [hxMid_le i true, he4]⟩
+  · simp [seqPlanCoord]
+    exact abs_le.mpr
+      ⟨by linarith [(hfeas i).2.2.1 false false (), he4],
+        by linarith [hxLeaf_le i false false, he4]⟩
+  · simp [seqPlanCoord]
+    exact abs_le.mpr
+      ⟨by linarith [(hfeas i).2.2.1 false true (), he4],
+        by linarith [hxLeaf_le i false true, he4]⟩
+  · simp [seqPlanCoord]
+    exact abs_le.mpr
+      ⟨by linarith [(hfeas i).2.2.1 true false (), he4],
+        by linarith [hxLeaf_le i true false, he4]⟩
+  · simp [seqPlanCoord]
+    exact abs_le.mpr
+      ⟨by linarith [(hfeas i).2.2.1 true true (), he4],
+        by linarith [hxLeaf_le i true true, he4]⟩
+  · simp [seqPlanCoord]
+    exact abs_le.mpr
+      ⟨by linarith [(hfeas i).2.2.2.1 (), he4],
+        by linarith [ha0_le i, he4]⟩
+  · simp [seqPlanCoord]
+    exact abs_le.mpr
+      ⟨by linarith [(hfeas i).2.2.2.2.1 false (), he4],
+        by linarith [ha1_le i false, he4]⟩
+  · simp [seqPlanCoord]
+    exact abs_le.mpr
+      ⟨by linarith [(hfeas i).2.2.2.2.1 true (), he4],
+        by linarith [ha1_le i true, he4]⟩
+  · simp [seqPlanCoord]
+    exact abs_le.mpr
+      ⟨by linarith [(hfeas i).2.2.2.2.2.1 false (), he4],
+        by linarith [hc1_le i false, he4]⟩
+  · simp [seqPlanCoord]
+    exact abs_le.mpr
+      ⟨by linarith [(hfeas i).2.2.2.2.2.1 true (), he4],
+        by linarith [hc1_le i true, he4]⟩
+  · simpa [seqPlanCoord] using hb_le i false
+  · simpa [seqPlanCoord] using hb_le i true
+
+
+/-- Limit equilibrium: a convergent sequence of
+equilibrium price coordinates of the fixed economy
+converges to the price coordinate of an equilibrium.
+Sector tuple and plans converge along a subsequence in
+coordinate form inside the proof. -/
+theorem expEqPriceSet_limit_mem
+    {u : ℕ -> Fin 12 -> ℝ}
+    (hu : ∀ n, u n ∈ expEqPriceSet)
+    {v : Fin 12 -> ℝ}
+    (hlim : Filter.Tendsto u Filter.atTop (nhds v)) :
+    v ∈ expEqPriceSet := by
+  choose P z plans heq hcoord using hu
+  have hvclosure : v ∈ closure expEqPriceSet :=
+    mem_closure_of_tendsto hlim
+      (Filter.Eventually.of_forall hu)
+  have hbox : ∀ i : Fin 12,
+      Real.exp (-5) / 4 ≤ v i ∧ v i ≤ 24 * Real.exp 4 :=
+    closure_expEqPriceSet_subset_box v hvclosure
+  have hspot : v 0 = 1 ∧ v 1 = 1 ∧ v 2 = 1 :=
+    closure_expEqPriceSet_spot_eq_one v hvclosure
+  set B : ℝ := 1 + 28 * Real.exp 4 with hB_def
+  set K : Set ((Fin 12 -> ℝ)
+      × TreeTuple Bool Bool Unit
+      × (Fin 14 -> ℝ) × (Fin 14 -> ℝ)) :=
+    (Set.pi Set.univ
+        (fun _ : Fin 12 =>
+          Set.Icc (Real.exp (-5) / 4) (24 * Real.exp 4)))
+      ×ˢ treeTupleSet expJointEconomy.S ()
+      ×ˢ (Set.pi Set.univ
+          (fun _ : Fin 14 => Set.Icc (-B) B))
+      ×ˢ (Set.pi Set.univ
+          (fun _ : Fin 14 => Set.Icc (-B) B)) with hK_def
+  have hKcompact : IsCompact K := by
+    rw [hK_def]
+    exact ((isCompact_univ_pi fun _ => isCompact_Icc).prod
+      (treeTupleSet_compact expJointEconomy.S ())).prod
+      ((isCompact_univ_pi fun _ => isCompact_Icc).prod
+        (isCompact_univ_pi fun _ => isCompact_Icc))
+  have hmemK : ∀ n,
+      (u n, z n (), seqPlanCoord (plans n 0),
+        seqPlanCoord (plans n 1)) ∈ K := by
+    intro n
+    refine ⟨⟨fun i _ => expEqPriceSet_subset_box (u n)
+        (hu n) i, (heq n).1 () |>.1⟩,
+      fun j _ => abs_le.mp
+        (seqPlanCoord_abs_le_of_seqEquilibrium
+          (P n) (z n) (plans n) (heq n) 0 j),
+      fun j _ => abs_le.mp
+        (seqPlanCoord_abs_le_of_seqEquilibrium
+          (P n) (z n) (plans n) (heq n) 1 j)⟩
+  obtain ⟨x, hxK, φ, hφ, hxlim⟩ :=
+    hKcompact.tendsto_subseq hmemK
+  have hvlim : Filter.Tendsto (fun n => u (φ n))
+      Filter.atTop (nhds v) :=
+    hlim.comp hφ.tendsto_atTop
+  have hx1 : x.1 = v := by
+    apply tendsto_nhds_unique
+      (f := fun n => u (φ n))
+    · exact (continuous_fst.tendsto x).comp hxlim
+    · exact hvlim
+  have hzlim : Filter.Tendsto (fun n => z (φ n) ())
+      Filter.atTop (nhds x.2.1) :=
+    ((continuous_fst.comp continuous_snd).tendsto x).comp
+      hxlim
+  set w : Fin 2 -> Fin 14 -> ℝ := ![x.2.2.1, x.2.2.2]
+    with hw_def
+  have hwlim : ∀ i : Fin 2,
+      Filter.Tendsto
+        (fun n => seqPlanCoord (plans (φ n) i))
+        Filter.atTop (nhds (w i)) := by
+    intro i
+    fin_cases i
+    · exact ((continuous_fst.comp
+          (continuous_snd.comp continuous_snd)).tendsto
+          x).comp hxlim
+    · exact ((continuous_snd.comp
+          (continuous_snd.comp continuous_snd)).tendsto
+          x).comp hxlim
+  set Pstar : SeqPrices Bool Bool Unit Unit :=
+    seqPricesOfCoord v hbox hspot with hPstar_def
+  set zstar : Unit -> TreeTuple Bool Bool Unit :=
+    fun _ => x.2.1 with hzstar_def
+  set plansStar : Fin 2 -> SeqPlan Bool Bool Unit Unit :=
+    fun i => seqPlanOfCoord (w i) with hplansStar_def
+  have hzstar_mem : x.2.1 ∈ treeTupleSet
+      expJointEconomy.S () := hxK.1.2
+  obtain ⟨⟨hzsM, hzsL, hziR, hziM, hzoM, hzoL, hzrecM,
+      hzrecL⟩, hzcapR, hzcapM⟩ :=
+    mem_treeTupleSet.mp hzstar_mem
+  have hcoordPstar : seqPriceCoord Pstar = v :=
+    seqPriceCoord_ofCoord v hbox hspot
+  have hcoordPlansStar : ∀ i,
+      seqPlanCoord (plansStar i) = w i :=
+    fun i => seqPlanCoord_ofCoord (w i)
+  -- Continuity of the coordinate expressions.
+  have hcontRootSpend : Continuous
+      fun p : (Fin 12 -> ℝ) × (Fin 14 -> ℝ) =>
+        seqRootSpendCoord p.1 p.2 := by
+    unfold seqRootSpendCoord
+    continuity
+  have hcontRootRes : Continuous
+      fun p : (Fin 12 -> ℝ)
+          × TreeTuple Bool Bool Unit =>
+        seqRootResourcesCoord p.1 p.2 := by
+    unfold seqRootResourcesCoord
+    continuity
+  have hcontMidSpend : ∀ d : Bool, Continuous
+      fun p : (Fin 12 -> ℝ) × (Fin 14 -> ℝ) =>
+        seqMidSpendCoord p.1 p.2 d := by
+    intro d
+    cases d <;> unfold seqMidSpendCoord <;> continuity
+  have hcontNodeEndow : ∀ d : Bool, Continuous
+      fun p : (Fin 12 -> ℝ)
+          × TreeTuple Bool Bool Unit =>
+        seqNodeEndowmentCoord p.1 p.2 d := by
+    intro d
+    cases d <;> unfold seqNodeEndowmentCoord <;> continuity
+  have hcontMidRes : ∀ d : Bool, Continuous
+      fun p : (Fin 12 -> ℝ)
+          × TreeTuple Bool Bool Unit × (Fin 14 -> ℝ) =>
+        seqMidResourcesCoord p.1 p.2.1 p.2.2 d := by
+    intro d
+    cases d <;>
+      unfold seqMidResourcesCoord seqNodeEndowmentCoord <;>
+      continuity
+  have hcontProfit : Continuous
+      fun p : (Fin 12 -> ℝ)
+          × TreeTuple Bool Bool Unit =>
+        seqProfitCoord p.1 p.2 := by
+    unfold seqProfitCoord
+    continuity
+  have hcontUtility : Continuous
+      fun p : TreeTuple Bool Bool Unit
+          × (Fin 14 -> ℝ) =>
+        seqUtilityCoord p.1 p.2 := by
+    unfold seqUtilityCoord
+    continuity
+  -- Budget equalities in the limit, in coordinates.
+  have hrootEq : ∀ i : Fin 2,
+      seqRootSpendCoord v (w i)
+        = seqRootResourcesCoord v x.2.1 := by
+    intro i
+    apply tendsto_nhds_unique
+      (f := fun n => seqRootSpendCoord (u (φ n))
+        (seqPlanCoord (plans (φ n) i)))
+    · exact (hcontRootSpend.tendsto (v, w i)).comp
+        (hvlim.prodMk (hwlim i))
+    · have hev : (fun n => seqRootSpendCoord (u (φ n))
+            (seqPlanCoord (plans (φ n) i)))
+          =ᶠ[Filter.atTop]
+          fun n => seqRootResourcesCoord (u (φ n))
+            (z (φ n) ()) := by
+        apply Filter.Eventually.of_forall
+        intro n
+        have h := ((heq (φ n)).2.1 i).2.1
+        rw [seqRootSpend_coord, seqRootResources_coord,
+          ← hcoord (φ n)] at h
+        exact h
+      exact Filter.Tendsto.congr' hev
+        ((hcontRootRes.tendsto (v, x.2.1)).comp
+          (hvlim.prodMk hzlim))
+  have hmidEq : ∀ (i : Fin 2) (d : Bool),
+      seqMidSpendCoord v (w i) d
+        = seqMidResourcesCoord v x.2.1 (w i) d := by
+    intro i d
+    apply tendsto_nhds_unique
+      (f := fun n => seqMidSpendCoord (u (φ n))
+        (seqPlanCoord (plans (φ n) i)) d)
+    · exact ((hcontMidSpend d).tendsto (v, w i)).comp
+        (hvlim.prodMk (hwlim i))
+    · have hev : (fun n => seqMidSpendCoord (u (φ n))
+            (seqPlanCoord (plans (φ n) i)) d)
+          =ᶠ[Filter.atTop]
+          fun n => seqMidResourcesCoord (u (φ n))
+            (z (φ n) ()) (seqPlanCoord (plans (φ n) i)) d := by
+        apply Filter.Eventually.of_forall
+        intro n
+        have h := ((heq (φ n)).2.1 i).2.2.1 d
+        rw [seqMidSpend_coord, seqMidResources_coord,
+          ← hcoord (φ n)] at h
+        exact h
+      exact Filter.Tendsto.congr' hev
+        (((hcontMidRes d).tendsto (v, x.2.1, w i)).comp
+          (hvlim.prodMk (hzlim.prodMk (hwlim i))))
+  -- Nonnegativity of limit plan coordinates.
+  have hw_nonneg : ∀ (i : Fin 2) (j : Fin 14),
+      j ≠ 12 -> j ≠ 13 -> 0 ≤ w i j := by
+    intro i j hj12 hj13
+    apply le_of_tendsto_of_tendsto' tendsto_const_nhds
+      ((tendsto_pi_nhds.mp (hwlim i)) j)
+    intro n
+    have hfeas := ((heq (φ n)).2.1 i).1
+    fin_cases j <;>
+      simp [seqPlanCoord] at hj12 hj13 ⊢ <;>
+      first
+        | exact hfeas.1 ()
+        | exact hfeas.2.1 false ()
+        | exact hfeas.2.1 true ()
+        | exact hfeas.2.2.1 false false ()
+        | exact hfeas.2.2.1 false true ()
+        | exact hfeas.2.2.1 true false ()
+        | exact hfeas.2.2.1 true true ()
+        | exact hfeas.2.2.2.1 ()
+        | exact hfeas.2.2.2.2.1 false ()
+        | exact hfeas.2.2.2.2.1 true ()
+        | exact hfeas.2.2.2.2.2.1 false ()
+        | exact hfeas.2.2.2.2.2.1 true ()
+        | simp at hj12
+        | simp at hj13
+  -- Clearing in the limit, in coordinates.
+  have hcoord_tendsto : ∀ (i : Fin 2) (j : Fin 14),
+      Filter.Tendsto
+        (fun n => seqPlanCoord (plans (φ n) i) j)
+        Filter.atTop (nhds (w i j)) :=
+    fun i j => (tendsto_pi_nhds.mp (hwlim i)) j
+  have hzcomp_tendsto : ∀ f : TreeTuple Bool Bool Unit
+        -> ℝ, Continuous f ->
+      Filter.Tendsto (fun n => f (z (φ n) ()))
+        Filter.atTop (nhds (f x.2.1)) :=
+    fun f hf => (hf.tendsto x.2.1).comp hzlim
+  have hclearRoot : w 0 0 + w 1 0 + x.2.1.2.2.1 () = 2 := by
+    apply tendsto_nhds_unique
+      (f := fun n => seqPlanCoord (plans (φ n) 0) 0
+        + seqPlanCoord (plans (φ n) 1) 0
+        + (z (φ n) ()).2.2.1 ())
+    · exact ((hcoord_tendsto 0 0).add
+        (hcoord_tendsto 1 0)).add
+        (hzcomp_tendsto _ (by continuity))
+    · have hev : (fun n =>
+            seqPlanCoord (plans (φ n) 0) 0
+              + seqPlanCoord (plans (φ n) 1) 0
+              + (z (φ n) ()).2.2.1 ())
+          =ᶠ[Filter.atTop] fun _ => (2 : ℝ) := by
+        apply Filter.Eventually.of_forall
+        intro n
+        have h := (heq (φ n)).2.2.2.1 ()
+        simp only [Finset.univ_unique, Finset.sum_singleton]
+          at h
+        rw [Fin.sum_univ_two] at h
+        have homega : (∑ i,
+            expJointEconomy.E.omegaRoot i ()) = 2 := by
+          simp [expJointEconomy, expTreeEconomy,
+            leafWitnessEconomy, witnessEconomy,
+            Fin.sum_univ_two]
+        rw [homega] at h
+        simp [seqPlanCoord]
+        linarith [h]
+      exact Filter.Tendsto.congr' hev tendsto_const_nhds
+  have hclearMid : ∀ d : Bool,
+      w 0 (if d then 2 else 1)
+        + w 1 (if d then 2 else 1)
+        + x.2.1.2.2.2.1 d () = 2 := by
+    intro d
+    apply tendsto_nhds_unique
+      (f := fun n =>
+        seqPlanCoord (plans (φ n) 0) (if d then 2 else 1)
+          + seqPlanCoord (plans (φ n) 1)
+              (if d then 2 else 1)
+          + (z (φ n) ()).2.2.2.1 d ())
+    · exact ((hcoord_tendsto 0 _).add
+        (hcoord_tendsto 1 _)).add
+        (hzcomp_tendsto _ (by cases d <;> continuity))
+    · have hev : (fun n =>
+            seqPlanCoord (plans (φ n) 0)
+                (if d then 2 else 1)
+              + seqPlanCoord (plans (φ n) 1)
+                  (if d then 2 else 1)
+              + (z (φ n) ()).2.2.2.1 d ())
+          =ᶠ[Filter.atTop] fun _ => (2 : ℝ) := by
+        apply Filter.Eventually.of_forall
+        intro n
+        have h := (heq (φ n)).2.2.2.2.1 d ()
+        simp only [Finset.univ_unique, Finset.sum_singleton]
+          at h
+        rw [Fin.sum_univ_two] at h
+        have homega : (∑ i,
+            expJointEconomy.E.omegaMid i d ()) = 2 := by
+          simp [expJointEconomy, expTreeEconomy,
+            leafWitnessEconomy, witnessEconomy,
+            Fin.sum_univ_two]
+        rw [homega] at h
+        cases d <;> simp [seqPlanCoord] <;> linarith [h]
+      exact Filter.Tendsto.congr' hev tendsto_const_nhds
+  have hclearLeaf : ∀ d e : Bool,
+      w 0 (if d then (if e then 6 else 5)
+            else (if e then 4 else 3))
+        + w 1 (if d then (if e then 6 else 5)
+            else (if e then 4 else 3)) = 2 := by
+    intro d e
+    apply tendsto_nhds_unique
+      (f := fun n =>
+        seqPlanCoord (plans (φ n) 0)
+            (if d then (if e then 6 else 5)
+             else (if e then 4 else 3))
+          + seqPlanCoord (plans (φ n) 1)
+              (if d then (if e then 6 else 5)
+               else (if e then 4 else 3)))
+    · exact (hcoord_tendsto 0 _).add (hcoord_tendsto 1 _)
+    · have hev : (fun n =>
+            seqPlanCoord (plans (φ n) 0)
+                (if d then (if e then 6 else 5)
+                 else (if e then 4 else 3))
+              + seqPlanCoord (plans (φ n) 1)
+                  (if d then (if e then 6 else 5)
+                   else (if e then 4 else 3)))
+          =ᶠ[Filter.atTop] fun _ => (2 : ℝ) := by
+        apply Filter.Eventually.of_forall
+        intro n
+        have h := (heq (φ n)).2.2.2.2.2.1 d e ()
+        rw [Fin.sum_univ_two] at h
+        have hendow : (∑ i,
+            expJointEconomy.E.endowLeaf i d e ()) = 2 := by
+          simp [expJointEconomy, expTreeEconomy,
+            leafWitnessEconomy, witnessEconomy,
+            Fin.sum_univ_two]
+        rw [hendow] at h
+        cases d <;> cases e <;>
+          simp [seqPlanCoord] <;> linarith [h]
+      exact Filter.Tendsto.congr' hev tendsto_const_nhds
+  have hclearHold : ∀ j : Fin 14,
+      j = 7 ∨ j = 8 ∨ j = 9 ∨ j = 10 ∨ j = 11 ->
+      w 0 j + w 1 j = 1 := by
+    intro j hj
+    apply tendsto_nhds_unique
+      (f := fun n => seqPlanCoord (plans (φ n) 0) j
+        + seqPlanCoord (plans (φ n) 1) j)
+    · exact (hcoord_tendsto 0 j).add (hcoord_tendsto 1 j)
+    · have hev : (fun n =>
+            seqPlanCoord (plans (φ n) 0) j
+              + seqPlanCoord (plans (φ n) 1) j)
+          =ᶠ[Filter.atTop] fun _ => (1 : ℝ) := by
+        apply Filter.Eventually.of_forall
+        intro n
+        rcases hj with rfl | rfl | rfl | rfl | rfl
+        · have h := (heq (φ n)).2.2.2.2.2.2.1 ()
+          simp only [Finset.univ_unique,
+            Finset.sum_singleton] at h
+          rw [Fin.sum_univ_two] at h
+          simp [seqPlanCoord]
+          linarith [h]
+        · have h := (heq (φ n)).2.2.2.2.2.2.2.1 false ()
+          simp only [Finset.univ_unique,
+            Finset.sum_singleton] at h
+          rw [Fin.sum_univ_two] at h
+          simp [seqPlanCoord]
+          linarith [h]
+        · have h := (heq (φ n)).2.2.2.2.2.2.2.1 true ()
+          simp only [Finset.univ_unique,
+            Finset.sum_singleton] at h
+          rw [Fin.sum_univ_two] at h
+          simp [seqPlanCoord]
+          linarith [h]
+        · have h := (heq (φ n)).2.2.2.2.2.2.2.2.1 false ()
+          simp only [Finset.univ_unique,
+            Finset.sum_singleton] at h
+          rw [Fin.sum_univ_two] at h
+          simp [seqPlanCoord]
+          linarith [h]
+        · have h := (heq (φ n)).2.2.2.2.2.2.2.2.1 true ()
+          simp only [Finset.univ_unique,
+            Finset.sum_singleton] at h
+          rw [Fin.sum_univ_two] at h
+          simp [seqPlanCoord]
+          linarith [h]
+      exact Filter.Tendsto.congr' hev tendsto_const_nhds
+  have hclearBond : ∀ d : Bool,
+      w 0 (if d then 13 else 12)
+        + w 1 (if d then 13 else 12) = 0 := by
+    intro d
+    apply tendsto_nhds_unique
+      (f := fun n =>
+        seqPlanCoord (plans (φ n) 0) (if d then 13 else 12)
+          + seqPlanCoord (plans (φ n) 1)
+              (if d then 13 else 12))
+    · exact (hcoord_tendsto 0 _).add (hcoord_tendsto 1 _)
+    · have hev : (fun n =>
+            seqPlanCoord (plans (φ n) 0)
+                (if d then 13 else 12)
+              + seqPlanCoord (plans (φ n) 1)
+                  (if d then 13 else 12))
+          =ᶠ[Filter.atTop] fun _ => (0 : ℝ) := by
+        apply Filter.Eventually.of_forall
+        intro n
+        have h := (heq (φ n)).2.2.2.2.2.2.2.2.2.1 d
+        rw [Fin.sum_univ_two] at h
+        cases d <;> simp [seqPlanCoord] <;> linarith [h]
+      exact Filter.Tendsto.congr' hev tendsto_const_nhds
+  -- Sector maximality and strip bounds in the limit.
+  have hprofit_max : ∀ tuple : TreeTuple Bool Bool Unit,
+      tuple ∈ treeTupleSet expJointEconomy.S () ->
+      seqProfitCoord v tuple ≤ seqProfitCoord v x.2.1 := by
+    intro tuple htuple
+    apply le_of_tendsto_of_tendsto'
+      (f := fun n => seqProfitCoord (u (φ n)) tuple)
+      (g := fun n => seqProfitCoord (u (φ n)) (z (φ n) ()))
+    · exact (hcontProfit.tendsto (v, tuple)).comp
+        (hvlim.prodMk tendsto_const_nhds)
+    · exact (hcontProfit.tendsto (v, x.2.1)).comp
+        (hvlim.prodMk hzlim)
+    · intro n
+      have h := ((heq (φ n)).1 ()).2.1 tuple htuple
+      rw [seqSectorProfit_coord, seqSectorProfit_coord,
+        ← hcoord (φ n)] at h
+      exact h
+  have hprofit_nonneg : 0 ≤ seqProfitCoord v x.2.1 := by
+    apply le_of_tendsto_of_tendsto' tendsto_const_nhds
+      ((hcontProfit.tendsto (v, x.2.1)).comp
+        (hvlim.prodMk hzlim))
+    intro n
+    have h := ((heq (φ n)).1 ()).2.2
+    rw [seqSectorProfit_coord, ← hcoord (φ n)] at h
+    exact h
+  have hq0_bound : v 7 ≤ v 10 * x.2.1.2.2.2.2.1 false ()
+      + v 11 * x.2.1.2.2.2.2.1 true () := by
+    have hlim1 : Filter.Tendsto (fun n => u (φ n) 7)
+        Filter.atTop (nhds (v 7)) :=
+      (tendsto_pi_nhds.mp hvlim) 7
+    have hlim2 : Filter.Tendsto
+        (fun n => u (φ n) 10 * u (φ n) 1
+            * (z (φ n) ()).2.2.2.2.1 false ()
+          + u (φ n) 11 * u (φ n) 2
+            * (z (φ n) ()).2.2.2.2.1 true ())
+        Filter.atTop
+        (nhds (v 10 * v 1 * x.2.1.2.2.2.2.1 false ()
+          + v 11 * v 2 * x.2.1.2.2.2.2.1 true ())) := by
+      apply Filter.Tendsto.add <;>
+        apply Filter.Tendsto.mul <;>
+        apply Filter.Tendsto.mul
+      · exact (tendsto_pi_nhds.mp hvlim) 10
+      · exact (tendsto_pi_nhds.mp hvlim) 1
+      · exact hzcomp_tendsto _ (by continuity)
+      · exact (tendsto_pi_nhds.mp hvlim) 11
+      · exact (tendsto_pi_nhds.mp hvlim) 2
+      · exact hzcomp_tendsto _ (by continuity)
+    have hle := le_of_tendsto_of_tendsto' hlim1 hlim2
+      (fun n => by
+        have h := (heq (φ n)).2.2.2.2.2.2.2.2.2.2.1 ()
+        simp [seqDivValueRoot, sectorOutMid,
+          Fintype.sum_bool, ← hcoord (φ n),
+          seqPriceCoord] at h
+        linarith [h])
+    rw [hspot.2.1, hspot.2.2] at hle
+    linarith [hle]
+  have hr1_bound : ∀ d : Bool,
+      (if d then v 9 else v 8)
+        ≤ (if d then v 5 * x.2.1.2.2.2.2.2 true false ()
+              + v 6 * x.2.1.2.2.2.2.2 true true ()
+            else v 3 * x.2.1.2.2.2.2.2 false false ()
+              + v 4 * x.2.1.2.2.2.2.2 false true ()) := by
+    intro d
+    cases d
+    · have hlim1 : Filter.Tendsto (fun n => u (φ n) 8)
+          Filter.atTop (nhds (v 8)) :=
+        (tendsto_pi_nhds.mp hvlim) 8
+      have hlim2 : Filter.Tendsto
+          (fun n => u (φ n) 3
+              * (z (φ n) ()).2.2.2.2.2 false false ()
+            + u (φ n) 4
+              * (z (φ n) ()).2.2.2.2.2 false true ())
+          Filter.atTop
+          (nhds (v 3 * x.2.1.2.2.2.2.2 false false ()
+            + v 4 * x.2.1.2.2.2.2.2 false true ())) := by
+        apply Filter.Tendsto.add <;>
+          apply Filter.Tendsto.mul
+        · exact (tendsto_pi_nhds.mp hvlim) 3
+        · exact hzcomp_tendsto _ (by continuity)
+        · exact (tendsto_pi_nhds.mp hvlim) 4
+        · exact hzcomp_tendsto _ (by continuity)
+      exact le_of_tendsto_of_tendsto' hlim1 hlim2
+        (fun n => by
+          have h := (heq (φ n)).2.2.2.2.2.2.2.2.2.2.2
+            false ()
+          simp [seqDivValueMid, sectorOutLeaf,
+            Fintype.sum_bool, ← hcoord (φ n),
+            seqPriceCoord] at h
+          linarith [h])
+    · have hlim1 : Filter.Tendsto (fun n => u (φ n) 9)
+          Filter.atTop (nhds (v 9)) :=
+        (tendsto_pi_nhds.mp hvlim) 9
+      have hlim2 : Filter.Tendsto
+          (fun n => u (φ n) 5
+              * (z (φ n) ()).2.2.2.2.2 true false ()
+            + u (φ n) 6
+              * (z (φ n) ()).2.2.2.2.2 true true ())
+          Filter.atTop
+          (nhds (v 5 * x.2.1.2.2.2.2.2 true false ()
+            + v 6 * x.2.1.2.2.2.2.2 true true ())) := by
+        apply Filter.Tendsto.add <;>
+          apply Filter.Tendsto.mul
+        · exact (tendsto_pi_nhds.mp hvlim) 5
+        · exact hzcomp_tendsto _ (by continuity)
+        · exact (tendsto_pi_nhds.mp hvlim) 6
+        · exact hzcomp_tendsto _ (by continuity)
+      exact le_of_tendsto_of_tendsto' hlim1 hlim2
+        (fun n => by
+          have h := (heq (φ n)).2.2.2.2.2.2.2.2.2.2.2
+            true ()
+          simp [seqDivValueMid, sectorOutLeaf,
+            Fintype.sum_bool, ← hcoord (φ n),
+            seqPriceCoord] at h
+          linarith [h])
+  -- Resource positivity at the limit, for scaling.
+  have hrootRes_ge : (1 : ℝ) / 2
+      ≤ seqRootResourcesCoord v x.2.1 := by
+    unfold seqRootResourcesCoord
+    have hcap : x.2.1.2.2.1 () ≤ 1 := hzcapR ()
+    have hv7 : 0 ≤ v 7 :=
+      le_trans (by positivity) (hbox 7).1
+    have hv8 : 0 ≤ v 8 :=
+      le_trans (by positivity) (hbox 8).1
+    have hv9 : 0 ≤ v 9 :=
+      le_trans (by positivity) (hbox 9).1
+    have hv10 : 0 ≤ v 10 :=
+      le_trans (by positivity) (hbox 10).1
+    have hv11 : 0 ≤ v 11 :=
+      le_trans (by positivity) (hbox 11).1
+    rw [hspot.1]
+    nlinarith [mul_nonneg hv10 hv8, mul_nonneg hv11 hv9,
+      hcap, hv7]
+  have hnodeEndow_ge : ∀ d : Bool, (1 : ℝ) / 2
+      ≤ seqNodeEndowmentCoord v x.2.1 d := by
+    intro d
+    cases d <;>
+      unfold seqNodeEndowmentCoord <;>
+      simp only [Bool.false_eq_true, if_false, if_true]
+    · have hcap : x.2.1.2.2.2.1 false () ≤ 1 :=
+        hzcapM false ()
+      have hv3 : 0 ≤ v 3 :=
+        le_trans (by positivity) (hbox 3).1
+      have hv4 : 0 ≤ v 4 :=
+        le_trans (by positivity) (hbox 4).1
+      rw [hspot.2.1]
+      linarith
+    · have hcap : x.2.1.2.2.2.1 true () ≤ 1 :=
+        hzcapM true ()
+      have hv5 : 0 ≤ v 5 :=
+        le_trans (by positivity) (hbox 5).1
+      have hv6 : 0 ≤ v 6 :=
+        le_trans (by positivity) (hbox 6).1
+      rw [hspot.2.2]
+      linarith
+  -- Optimality at the limit by scaled deviations.
+  have hoptimal : ∀ (i : Fin 2)
+      (plan' : SeqPlan Bool Bool Unit Unit),
+      seqFeasible expJointEconomy Pstar zstar i plan' ->
+      expUtility (planLeafWithDividends
+          (sectorOutMid zstar) (sectorOutLeaf zstar)
+          (seqBundle plan'))
+        ≤ expUtility (planLeafWithDividends
+            (sectorOutMid zstar) (sectorOutLeaf zstar)
+            (seqBundle (plansStar i))) := by
+    intro i plan' hfeas'
+    have hroot'_le : seqRootSpendCoord v
+          (seqPlanCoord plan')
+        ≤ seqRootResourcesCoord v x.2.1 := by
+      have h := hfeas'.2.2.2.2.2.2.1
+      unfold seqRootBudget at h
+      rw [seqRootSpend_coord, seqRootResources_coord,
+        hcoordPstar] at h
+      exact h
+    have hmid'_le : ∀ d : Bool,
+        seqMidSpendCoord v (seqPlanCoord plan') d
+          ≤ seqMidResourcesCoord v x.2.1
+              (seqPlanCoord plan') d := by
+      intro d
+      have h := hfeas'.2.2.2.2.2.2.2 d
+      unfold seqMidBudget at h
+      rw [seqMidSpend_coord, seqMidResources_coord,
+        hcoordPstar] at h
+      exact h
+    have hscaled_le : ∀ t : ℝ, 0 < t -> t < 1 ->
+        seqUtilityCoord x.2.1
+            (fun j => t * seqPlanCoord plan' j)
+          ≤ seqUtilityCoord x.2.1 (w i) := by
+      intro t ht0 ht1
+      have hroot_eventually : ∀ᶠ n in Filter.atTop,
+          seqRootSpendCoord (u (φ n))
+              (fun j => t * seqPlanCoord plan' j)
+            ≤ seqRootResourcesCoord (u (φ n))
+                (z (φ n) ()) := by
+        have hlin : ∀ v' : Fin 12 -> ℝ,
+            seqRootSpendCoord v'
+                (fun j => t * seqPlanCoord plan' j)
+              = t * seqRootSpendCoord v'
+                  (seqPlanCoord plan') := by
+          intro v'
+          unfold seqRootSpendCoord
+          ring
+        have hlimL : Filter.Tendsto
+            (fun n => seqRootSpendCoord (u (φ n))
+              (fun j => t * seqPlanCoord plan' j))
+            Filter.atTop
+            (nhds (t * seqRootSpendCoord v
+              (seqPlanCoord plan'))) := by
+          simp only [hlin]
+          exact tendsto_const_nhds.mul
+            ((hcontRootSpend.tendsto
+              (v, seqPlanCoord plan')).comp
+              (hvlim.prodMk tendsto_const_nhds))
+        have hlimR : Filter.Tendsto
+            (fun n => seqRootResourcesCoord (u (φ n))
+              (z (φ n) ()))
+            Filter.atTop
+            (nhds (seqRootResourcesCoord v x.2.1)) :=
+          (hcontRootRes.tendsto (v, x.2.1)).comp
+            (hvlim.prodMk hzlim)
+        have hstrict : t * seqRootSpendCoord v
+              (seqPlanCoord plan')
+            < seqRootResourcesCoord v x.2.1 := by
+          have h1 : t * seqRootSpendCoord v
+                (seqPlanCoord plan')
+              ≤ t * seqRootResourcesCoord v x.2.1 :=
+            mul_le_mul_of_nonneg_left hroot'_le ht0.le
+          have h2 : t * seqRootResourcesCoord v x.2.1
+              < seqRootResourcesCoord v x.2.1 := by
+            have hpos : 0 < seqRootResourcesCoord v x.2.1 :=
+              lt_of_lt_of_le (by norm_num) hrootRes_ge
+            nlinarith [ht1, hpos]
+          linarith
+        exact (hlimL.eventually_lt hlimR hstrict).mono
+          fun n hn => hn.le
+      have hmid_eventually : ∀ d : Bool,
+          ∀ᶠ n in Filter.atTop,
+            seqMidSpendCoord (u (φ n))
+                (fun j => t * seqPlanCoord plan' j) d
+              ≤ seqMidResourcesCoord (u (φ n))
+                  (z (φ n) ())
+                  (fun j => t * seqPlanCoord plan' j) d := by
+        intro d
+        have hlin : ∀ v' : Fin 12 -> ℝ,
+            seqMidSpendCoord v'
+                (fun j => t * seqPlanCoord plan' j) d
+              = t * seqMidSpendCoord v'
+                  (seqPlanCoord plan') d := by
+          intro v'
+          cases d <;> unfold seqMidSpendCoord <;>
+            simp only [Bool.false_eq_true, if_false,
+              if_true] <;> ring
+        have hres_eq : ∀ (v' : Fin 12 -> ℝ)
+            (z' : TreeTuple Bool Bool Unit),
+            seqMidResourcesCoord v' z'
+                (fun j => t * seqPlanCoord plan' j) d
+              = seqNodeEndowmentCoord v' z' d
+                + t * (seqMidResourcesCoord v' z'
+                    (seqPlanCoord plan') d
+                  - seqNodeEndowmentCoord v' z' d) := by
+          intro v' z'
+          cases d <;>
+            unfold seqMidResourcesCoord
+              seqNodeEndowmentCoord <;>
+            simp only [Bool.false_eq_true, if_false,
+              if_true] <;> ring
+        have hlimL : Filter.Tendsto
+            (fun n => seqMidSpendCoord (u (φ n))
+              (fun j => t * seqPlanCoord plan' j) d)
+            Filter.atTop
+            (nhds (t * seqMidSpendCoord v
+              (seqPlanCoord plan') d)) := by
+          simp only [hlin]
+          exact tendsto_const_nhds.mul
+            (((hcontMidSpend d).tendsto
+              (v, seqPlanCoord plan')).comp
+              (hvlim.prodMk tendsto_const_nhds))
+        have hlimR : Filter.Tendsto
+            (fun n => seqMidResourcesCoord (u (φ n))
+              (z (φ n) ())
+              (fun j => t * seqPlanCoord plan' j) d)
+            Filter.atTop
+            (nhds (seqNodeEndowmentCoord v x.2.1 d
+              + t * (seqMidResourcesCoord v x.2.1
+                  (seqPlanCoord plan') d
+                - seqNodeEndowmentCoord v x.2.1 d))) := by
+          simp only [hres_eq]
+          apply Filter.Tendsto.add
+          · exact ((hcontNodeEndow d).tendsto
+              (v, x.2.1)).comp (hvlim.prodMk hzlim)
+          · apply tendsto_const_nhds.mul
+            apply Filter.Tendsto.sub
+            · exact (((hcontMidRes d).tendsto
+                (v, x.2.1, seqPlanCoord plan')).comp
+                (hvlim.prodMk
+                  (hzlim.prodMk tendsto_const_nhds)))
+            · exact ((hcontNodeEndow d).tendsto
+                (v, x.2.1)).comp (hvlim.prodMk hzlim)
+        have hstrict : t * seqMidSpendCoord v
+              (seqPlanCoord plan') d
+            < seqNodeEndowmentCoord v x.2.1 d
+              + t * (seqMidResourcesCoord v x.2.1
+                  (seqPlanCoord plan') d
+                - seqNodeEndowmentCoord v x.2.1 d) := by
+          have h1 : t * seqMidSpendCoord v
+                (seqPlanCoord plan') d
+              ≤ t * seqMidResourcesCoord v x.2.1
+                  (seqPlanCoord plan') d :=
+            mul_le_mul_of_nonneg_left (hmid'_le d) ht0.le
+          have hpos : 0 < seqNodeEndowmentCoord v x.2.1 d :=
+            lt_of_lt_of_le (by norm_num) (hnodeEndow_ge d)
+          nlinarith [ht1, hpos, h1]
+        exact (hlimL.eventually_lt hlimR hstrict).mono
+          fun n hn => hn.le
+      have hfeas_eventually : ∀ᶠ n in Filter.atTop,
+          seqFeasible expJointEconomy (P (φ n)) (z (φ n))
+            i (scaleSeqPlan t plan') := by
+        filter_upwards [hroot_eventually,
+          hmid_eventually false, hmid_eventually true]
+          with n hnroot hnmidF hnmidT
+        refine ⟨fun g => mul_nonneg ht0.le (hfeas'.1 g),
+          fun d g => mul_nonneg ht0.le (hfeas'.2.1 d g),
+          fun d e g => mul_nonneg ht0.le
+            (hfeas'.2.2.1 d e g),
+          fun k => mul_nonneg ht0.le (hfeas'.2.2.2.1 k),
+          fun d k => mul_nonneg ht0.le
+            (hfeas'.2.2.2.2.1 d k),
+          fun d k => mul_nonneg ht0.le
+            (hfeas'.2.2.2.2.2.1 d k), ?_, fun d => ?_⟩
+        · unfold seqRootBudget
+          rw [seqRootSpend_coord, seqRootResources_coord,
+            seqPlanCoord_scale, ← hcoord (φ n)]
+          exact hnroot
+        · unfold seqMidBudget
+          rw [seqMidSpend_coord, seqMidResources_coord,
+            seqPlanCoord_scale, ← hcoord (φ n)]
+          cases d
+          · exact hnmidF
+          · exact hnmidT
+      have hutil_eventually : ∀ᶠ n in Filter.atTop,
+          seqUtilityCoord (z (φ n) ())
+              (fun j => t * seqPlanCoord plan' j)
+            ≤ seqUtilityCoord (z (φ n) ())
+                (seqPlanCoord (plans (φ n) i)) := by
+        filter_upwards [hfeas_eventually] with n hnfeas
+        have hopt := (heq (φ n)).2.2.1 i
+          (scaleSeqPlan t plan') hnfeas
+        have hopt' : expUtility (planLeafWithDividends
+              (sectorOutMid (z (φ n)))
+              (sectorOutLeaf (z (φ n)))
+              (seqBundle (scaleSeqPlan t plan')))
+            ≤ expUtility (planLeafWithDividends
+                (sectorOutMid (z (φ n)))
+                (sectorOutLeaf (z (φ n)))
+                (seqBundle (plans (φ n) i))) := hopt
+        rw [show sectorOutMid (z (φ n))
+              = sectorOutMid (fun _ => z (φ n) ()) from rfl,
+          show sectorOutLeaf (z (φ n))
+              = sectorOutLeaf (fun _ => z (φ n) ()) from rfl,
+          expUtility_coord, expUtility_coord,
+          seqPlanCoord_scale] at hopt'
+        exact hopt'
+      exact le_of_tendsto_of_tendsto
+        ((hcontUtility.tendsto
+          (x.2.1, fun j => t * seqPlanCoord plan' j)).comp
+          (hzlim.prodMk tendsto_const_nhds))
+        ((hcontUtility.tendsto (x.2.1, w i)).comp
+          (hzlim.prodMk (hwlim i)))
+        hutil_eventually
+    have hutil_le : seqUtilityCoord x.2.1
+          (seqPlanCoord plan')
+        ≤ seqUtilityCoord x.2.1 (w i) := by
+      have hseq : ∀ m : ℕ,
+          seqUtilityCoord x.2.1
+              (fun j => (1 - 1 / (m + 2 : ℝ))
+                * seqPlanCoord plan' j)
+            ≤ seqUtilityCoord x.2.1 (w i) := by
+        intro m
+        apply hscaled_le
+        · have h1 : (0 : ℝ) < 1 / (m + 2 : ℝ) := by
+            positivity
+          have h2 : (1 : ℝ) / (m + 2 : ℝ) ≤ 1 / 2 := by
+            apply one_div_le_one_div_of_le (by norm_num)
+            have hm : (0 : ℝ) ≤ m := by positivity
+            linarith
+          linarith
+        · have h1 : (0 : ℝ) < 1 / (m + 2 : ℝ) := by
+            positivity
+          linarith
+      have hlimL : Filter.Tendsto
+          (fun m : ℕ => seqUtilityCoord x.2.1
+            (fun j => (1 - 1 / (m + 2 : ℝ))
+              * seqPlanCoord plan' j))
+          Filter.atTop
+          (nhds (seqUtilityCoord x.2.1
+            (seqPlanCoord plan'))) := by
+        apply (hcontUtility.tendsto
+          (x.2.1, seqPlanCoord plan')).comp
+        apply tendsto_const_nhds.prodMk
+        rw [tendsto_pi_nhds]
+        intro j
+        have h1 : Filter.Tendsto
+            (fun m : ℕ => (1 : ℝ) - 1 / (m + 2 : ℝ))
+            Filter.atTop (nhds 1) := by
+          have h2 : Filter.Tendsto
+              (fun m : ℕ => (1 : ℝ) / (m + 2 : ℝ))
+              Filter.atTop (nhds 0) := by
+            apply tendsto_const_nhds.div_atTop
+            exact Filter.tendsto_atTop_add_const_right
+              Filter.atTop 2 tendsto_natCast_atTop_atTop
+          simpa using tendsto_const_nhds.sub h2
+        simpa using h1.mul tendsto_const_nhds
+      exact le_of_tendsto_of_tendsto' hlimL
+        tendsto_const_nhds hseq
+    have hleft : expUtility (planLeafWithDividends
+          (sectorOutMid zstar) (sectorOutLeaf zstar)
+          (seqBundle plan'))
+        = seqUtilityCoord x.2.1 (seqPlanCoord plan') :=
+      expUtility_coord x.2.1 plan'
+    have hright : expUtility (planLeafWithDividends
+          (sectorOutMid zstar) (sectorOutLeaf zstar)
+          (seqBundle (plansStar i)))
+        = seqUtilityCoord x.2.1 (w i) := by
+      rw [expUtility_coord, hcoordPlansStar i]
+    rw [hleft, hright]
+    exact hutil_le
+  -- Assemble the limit equilibrium.
+  have hequilibrium : seqEquilibrium expJointEconomy
+      Pstar zstar plansStar := by
+    refine ⟨fun k => ?_, fun i => ?_, fun i plan' hfeas' =>
+      hoptimal i plan' hfeas', fun g => ?_,
+      fun d g => ?_, fun d e g => ?_, fun k => ?_,
+      fun d k => ?_, fun d k => ?_, fun d => ?_,
+      fun k => ?_, fun d k => ?_⟩
+    · refine ⟨hzstar_mem, fun tuple htuple => ?_, ?_⟩
+      · rw [seqSectorProfit_coord, seqSectorProfit_coord,
+          hcoordPstar]
+        exact hprofit_max tuple htuple
+      · rw [seqSectorProfit_coord, hcoordPstar]
+        exact hprofit_nonneg
+    · have hfeasStar : seqFeasible expJointEconomy
+          Pstar zstar i (plansStar i) := by
+        refine ⟨fun g => ?_, fun d g => ?_,
+          fun d e g => ?_, fun k => ?_, fun d k => ?_,
+          fun d k => ?_, ?_, fun d => ?_⟩
+        · have hg : g = () := Subsingleton.elim g ()
+          subst hg
+          exact hw_nonneg i 0 (by decide) (by decide)
+        · have hg : g = () := Subsingleton.elim g ()
+          subst hg
+          cases d
+          · exact hw_nonneg i 1 (by decide) (by decide)
+          · exact hw_nonneg i 2 (by decide) (by decide)
+        · have hg : g = () := Subsingleton.elim g ()
+          subst hg
+          cases d <;> cases e
+          · exact hw_nonneg i 3 (by decide) (by decide)
+          · exact hw_nonneg i 4 (by decide) (by decide)
+          · exact hw_nonneg i 5 (by decide) (by decide)
+          · exact hw_nonneg i 6 (by decide) (by decide)
+        · have hk : k = () := Subsingleton.elim k ()
+          subst hk
+          exact hw_nonneg i 7 (by decide) (by decide)
+        · have hk : k = () := Subsingleton.elim k ()
+          subst hk
+          cases d
+          · exact hw_nonneg i 8 (by decide) (by decide)
+          · exact hw_nonneg i 9 (by decide) (by decide)
+        · have hk : k = () := Subsingleton.elim k ()
+          subst hk
+          cases d
+          · exact hw_nonneg i 10 (by decide) (by decide)
+          · exact hw_nonneg i 11 (by decide) (by decide)
+        · unfold seqRootBudget
+          rw [seqRootSpend_coord, seqRootResources_coord,
+            hcoordPstar, hcoordPlansStar i]
+          exact (hrootEq i).le
+        · unfold seqMidBudget
+          rw [seqMidSpend_coord, seqMidResources_coord,
+            hcoordPstar, hcoordPlansStar i]
+          exact (hmidEq i d).le
+      refine ⟨hfeasStar, ?_, fun d => ?_,
+        seqFeasible_solvent expJointEconomy Pstar zstar i
+          (plansStar i) hfeasStar⟩
+      · rw [seqRootSpend_coord, seqRootResources_coord,
+          hcoordPstar, hcoordPlansStar i]
+        exact hrootEq i
+      · rw [seqMidSpend_coord, seqMidResources_coord,
+          hcoordPstar, hcoordPlansStar i]
+        exact hmidEq i d
+    · have hg : g = () := Subsingleton.elim g ()
+      subst hg
+      simp only [Finset.univ_unique, Finset.sum_singleton]
+      rw [Fin.sum_univ_two]
+      have homega : (∑ i,
+          expJointEconomy.E.omegaRoot i ()) = 2 := by
+        simp [expJointEconomy, expTreeEconomy,
+          leafWitnessEconomy, witnessEconomy,
+          Fin.sum_univ_two]
+      rw [homega]
+      show (plansStar 0).xRoot () + (plansStar 1).xRoot ()
+          + x.2.1.2.2.1 () = 2
+      exact hclearRoot
+    · have hg : g = () := Subsingleton.elim g ()
+      subst hg
+      simp only [Finset.univ_unique, Finset.sum_singleton]
+      rw [Fin.sum_univ_two]
+      have homega : (∑ i,
+          expJointEconomy.E.omegaMid i d ()) = 2 := by
+        simp [expJointEconomy, expTreeEconomy,
+          leafWitnessEconomy, witnessEconomy,
+          Fin.sum_univ_two]
+      rw [homega]
+      cases d
+      · show (plansStar 0).xMid false ()
+            + (plansStar 1).xMid false ()
+            + x.2.1.2.2.2.1 false () = 2
+        exact hclearMid false
+      · show (plansStar 0).xMid true ()
+            + (plansStar 1).xMid true ()
+            + x.2.1.2.2.2.1 true () = 2
+        exact hclearMid true
+    · have hg : g = () := Subsingleton.elim g ()
+      subst hg
+      rw [Fin.sum_univ_two]
+      have hendow : (∑ i,
+          expJointEconomy.E.endowLeaf i d e ()) = 2 := by
+        simp [expJointEconomy, expTreeEconomy,
+          leafWitnessEconomy, witnessEconomy,
+          Fin.sum_univ_two]
+      rw [hendow]
+      cases d <;> cases e
+      · show (plansStar 0).xLeaf false false ()
+            + (plansStar 1).xLeaf false false () = 2
+        exact hclearLeaf false false
+      · show (plansStar 0).xLeaf false true ()
+            + (plansStar 1).xLeaf false true () = 2
+        exact hclearLeaf false true
+      · show (plansStar 0).xLeaf true false ()
+            + (plansStar 1).xLeaf true false () = 2
+        exact hclearLeaf true false
+      · show (plansStar 0).xLeaf true true ()
+            + (plansStar 1).xLeaf true true () = 2
+        exact hclearLeaf true true
+    · have hk : k = () := Subsingleton.elim k ()
+      subst hk
+      simp only [Finset.univ_unique, Finset.sum_singleton]
+      rw [Fin.sum_univ_two]
+      show (plansStar 0).a0 () + (plansStar 1).a0 () = 1
+      exact hclearHold 7 (Or.inl rfl)
+    · have hk : k = () := Subsingleton.elim k ()
+      subst hk
+      simp only [Finset.univ_unique, Finset.sum_singleton]
+      rw [Fin.sum_univ_two]
+      cases d
+      · show (plansStar 0).a1 false ()
+            + (plansStar 1).a1 false () = 1
+        exact hclearHold 8 (Or.inr (Or.inl rfl))
+      · show (plansStar 0).a1 true ()
+            + (plansStar 1).a1 true () = 1
+        exact hclearHold 9
+          (Or.inr (Or.inr (Or.inl rfl)))
+    · have hk : k = () := Subsingleton.elim k ()
+      subst hk
+      simp only [Finset.univ_unique, Finset.sum_singleton]
+      rw [Fin.sum_univ_two]
+      cases d
+      · show (plansStar 0).c1 false ()
+            + (plansStar 1).c1 false () = 1
+        exact hclearHold 10
+          (Or.inr (Or.inr (Or.inr (Or.inl rfl))))
+      · show (plansStar 0).c1 true ()
+            + (plansStar 1).c1 true () = 1
+        exact hclearHold 11
+          (Or.inr (Or.inr (Or.inr (Or.inr rfl))))
+    · rw [Fin.sum_univ_two]
+      cases d
+      · show (plansStar 0).b false
+            + (plansStar 1).b false = 0
+        exact hclearBond false
+      · show (plansStar 0).b true
+            + (plansStar 1).b true = 0
+        exact hclearBond true
+    · have hk : k = () := Subsingleton.elim k ()
+      subst hk
+      show Pstar.q0 ()
+          ≤ seqDivValueRoot Pstar (sectorOutMid zstar) ()
+      simp [seqDivValueRoot, sectorOutMid, Fintype.sum_bool,
+        hPstar_def, seqPricesOfCoord, hspot]
+      linarith [hq0_bound]
+    · have hk : k = () := Subsingleton.elim k ()
+      subst hk
+      show Pstar.r1 d ()
+          ≤ seqDivValueMid Pstar (sectorOutLeaf zstar) d ()
+      cases d <;>
+        simp [seqDivValueMid, sectorOutLeaf,
+          Fintype.sum_bool, hPstar_def, seqPricesOfCoord] <;>
+        linarith [hr1_bound false, hr1_bound true]
+  exact ⟨Pstar, zstar, plansStar, hequilibrium,
+    hcoordPstar.symm⟩
+
+/-- The fixed economy equilibrium price set is closed:
+every closure point is the price coordinate of an
+equilibrium, by the limit equilibrium theorem. -/
+theorem isClosed_expEqPriceSet :
+    IsClosed expEqPriceSet := by
+  apply isClosed_of_closure_subset
+  intro v hv
+  obtain ⟨u, hu, hlim⟩ :=
+    mem_closure_iff_seq_limit.mp hv
+  exact expEqPriceSet_limit_mem hu hlim
+
+/-- The fixed economy equilibrium price set is compact
+itself, not only its closure: closed inside the compact
+closure from R35. -/
+theorem isCompact_expEqPriceSet :
+    IsCompact expEqPriceSet :=
+  isCompact_closure_expEqPriceSet.of_isClosed_subset
+    isClosed_expEqPriceSet subset_closure
+
+/-- Sequential form in the set: every sequence of fixed
+economy equilibrium price coordinates has a subsequence
+converging to a point of the set itself. -/
+theorem expEqPriceSet_seq_tendsto_subseq_mem
+    (u : ℕ -> Fin 12 -> ℝ)
+    (hu : ∀ n, u n ∈ expEqPriceSet) :
+    ∃ (v : Fin 12 -> ℝ) (φ : ℕ -> ℕ),
+      StrictMono φ
+        ∧ Filter.Tendsto (u ∘ φ) Filter.atTop (nhds v)
+        ∧ v ∈ expEqPriceSet
+        ∧ v 0 = 1 ∧ v 1 = 1 ∧ v 2 = 1
+        ∧ ∀ i : Fin 12,
+            Real.exp (-5) / 4 ≤ v i
+              ∧ v i ≤ 24 * Real.exp 4 := by
+  obtain ⟨v, φ, hφ, hlim, -, h0, h1, h2, hbox⟩ :=
+    expEqPriceSet_seq_tendsto_subseq_closure u hu
+  have hmem : v ∈ expEqPriceSet :=
+    expEqPriceSet_limit_mem (fun n => hu (φ n)) hlim
+  exact ⟨v, φ, hφ, hlim, hmem, h0, h1, h2, hbox⟩
+
+/-- R36 NEGATIVE, dropping exactly the fixed weight: the
+weighted class equilibrium price set is not closed. At
+weight `1 / (n + 1)` every non-spot coordinate is
+squeezed to zero by the weighted upper bounds at the
+same equilibrium, so coordinates converge to spot
+coordinates one and every other coordinate zero, which
+is the coordinate of no sequential prices, since bond
+prices are strictly positive by definition. Fixed
+weight, equivalently a uniform price lower bound, is
+load bearing for closedness. -/
+theorem weightedEqPriceSet_not_isClosed_NEGATIVE :
+    ¬ IsClosed weightedEqPriceSet := by
+  intro hclosed
+  have ht : ∀ n : ℕ, (0 : ℝ) < 1 / (n + 1 : ℝ) := by
+    intro n
+    positivity
+  choose P z plans heq using fun n =>
+    jointLeaf_sequential_market_exists
+      (weightedJointEconomy (1 / (n + 1 : ℝ)) (ht n))
+      (weightedJoint_boxLarge _ (ht n))
+  have hmem : ∀ n, seqPriceCoord (P n)
+      ∈ weightedEqPriceSet :=
+    fun n => ⟨1 / (n + 1 : ℝ), ht n, P n, z n, plans n,
+      heq n, rfl⟩
+  have hsqueeze : ∀ (C : ℝ) (a : ℕ -> ℝ),
+      (∀ n, 0 ≤ a n) -> (∀ n, a n ≤ C / (n + 1 : ℝ)) ->
+      Filter.Tendsto a Filter.atTop (nhds 0) := by
+    intro C a ha0 haC
+    apply tendsto_of_tendsto_of_tendsto_of_le_of_le
+      tendsto_const_nhds _ ha0 haC
+    apply tendsto_const_nhds.div_atTop
+    exact Filter.tendsto_atTop_add_const_right
+      Filter.atTop 1 tendsto_natCast_atTop_atTop
+  have hlim : Filter.Tendsto
+      (fun n => seqPriceCoord (P n)) Filter.atTop
+      (nhds ![1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]) := by
+    rw [tendsto_pi_nhds]
+    intro i
+    fin_cases i <;> simp only [Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons,
+      Matrix.cons_val_fin_one]
+    · have h1 : ∀ n, (P n).piRoot () = 1 := by
+        intro n
+        have h := (P n).piRoot_sum
+        simpa using h
+      simp [seqPriceCoord, h1]
+    · have h1 : ∀ n, (P n).piMid false () = 1 := by
+        intro n
+        have h := (P n).piMid_sum false
+        simpa using h
+      simp [seqPriceCoord, h1]
+    · have h1 : ∀ n, (P n).piMid true () = 1 := by
+        intro n
+        have h := (P n).piMid_sum true
+        simpa using h
+      simp [seqPriceCoord, h1]
+    · apply hsqueeze (4 * Real.exp 4)
+      · intro n
+        simp [seqPriceCoord, ((P n).piLeaf_pos
+          false false ()).le]
+      · intro n
+        have h := weightedJoint_piLeaf_le_of_seqEquilibrium
+          (1 / (n + 1 : ℝ)) (ht n) (P n) (z n) (plans n)
+          (heq n) false false
+        simp [seqPriceCoord]
+        calc (P n).piLeaf false false ()
+            ≤ 4 * Real.exp 4 * (1 / (n + 1 : ℝ)) := h
+          _ = 4 * Real.exp 4 / (n + 1 : ℝ) := by ring
+    · apply hsqueeze (4 * Real.exp 4)
+      · intro n
+        simp [seqPriceCoord, ((P n).piLeaf_pos
+          false true ()).le]
+      · intro n
+        have h := weightedJoint_piLeaf_le_of_seqEquilibrium
+          (1 / (n + 1 : ℝ)) (ht n) (P n) (z n) (plans n)
+          (heq n) false true
+        simp [seqPriceCoord]
+        calc (P n).piLeaf false true ()
+            ≤ 4 * Real.exp 4 * (1 / (n + 1 : ℝ)) := h
+          _ = 4 * Real.exp 4 / (n + 1 : ℝ) := by ring
+    · apply hsqueeze (4 * Real.exp 4)
+      · intro n
+        simp [seqPriceCoord, ((P n).piLeaf_pos
+          true false ()).le]
+      · intro n
+        have h := weightedJoint_piLeaf_le_of_seqEquilibrium
+          (1 / (n + 1 : ℝ)) (ht n) (P n) (z n) (plans n)
+          (heq n) true false
+        simp [seqPriceCoord]
+        calc (P n).piLeaf true false ()
+            ≤ 4 * Real.exp 4 * (1 / (n + 1 : ℝ)) := h
+          _ = 4 * Real.exp 4 / (n + 1 : ℝ) := by ring
+    · apply hsqueeze (4 * Real.exp 4)
+      · intro n
+        simp [seqPriceCoord, ((P n).piLeaf_pos
+          true true ()).le]
+      · intro n
+        have h := weightedJoint_piLeaf_le_of_seqEquilibrium
+          (1 / (n + 1 : ℝ)) (ht n) (P n) (z n) (plans n)
+          (heq n) true true
+        simp [seqPriceCoord]
+        calc (P n).piLeaf true true ()
+            ≤ 4 * Real.exp 4 * (1 / (n + 1 : ℝ)) := h
+          _ = 4 * Real.exp 4 / (n + 1 : ℝ) := by ring
+    · apply hsqueeze (16 * Real.exp 2)
+      · intro n
+        simp [seqPriceCoord, (P n).q0_nonneg ()]
+      · intro n
+        have h := (weightedJoint_strip_bounds_of_seqEquilibrium
+          (1 / (n + 1 : ℝ)) (ht n) (P n) (z n) (plans n)
+          (heq n)).2.1
+        simp [seqPriceCoord]
+        calc (P n).q0 ()
+            ≤ 16 * Real.exp 2 * (1 / (n + 1 : ℝ)) := h
+          _ = 16 * Real.exp 2 / (n + 1 : ℝ) := by ring
+    · apply hsqueeze (24 * Real.exp 4)
+      · intro n
+        simp [seqPriceCoord, (P n).r1_nonneg false ()]
+      · intro n
+        have h := (weightedJoint_strip_bounds_of_seqEquilibrium
+          (1 / (n + 1 : ℝ)) (ht n) (P n) (z n) (plans n)
+          (heq n)).2.2 false |>.2
+        simp [seqPriceCoord]
+        calc (P n).r1 false ()
+            ≤ 24 * Real.exp 4 * (1 / (n + 1 : ℝ)) := h
+          _ = 24 * Real.exp 4 / (n + 1 : ℝ) := by ring
+    · apply hsqueeze (24 * Real.exp 4)
+      · intro n
+        simp [seqPriceCoord, (P n).r1_nonneg true ()]
+      · intro n
+        have h := (weightedJoint_strip_bounds_of_seqEquilibrium
+          (1 / (n + 1 : ℝ)) (ht n) (P n) (z n) (plans n)
+          (heq n)).2.2 true |>.2
+        simp [seqPriceCoord]
+        calc (P n).r1 true ()
+            ≤ 24 * Real.exp 4 * (1 / (n + 1 : ℝ)) := h
+          _ = 24 * Real.exp 4 / (n + 1 : ℝ) := by ring
+    · apply hsqueeze (4 * Real.exp 2)
+      · intro n
+        simp [seqPriceCoord, ((P n).rho_pos false).le]
+      · intro n
+        have h := weightedJoint_rho_le_of_seqEquilibrium
+          (1 / (n + 1 : ℝ)) (ht n) (P n) (z n) (plans n)
+          (heq n) false
+        simp [seqPriceCoord]
+        calc (P n).rho false
+            ≤ 4 * Real.exp 2 * (1 / (n + 1 : ℝ)) := h
+          _ = 4 * Real.exp 2 / (n + 1 : ℝ) := by ring
+    · apply hsqueeze (4 * Real.exp 2)
+      · intro n
+        simp [seqPriceCoord, ((P n).rho_pos true).le]
+      · intro n
+        have h := weightedJoint_rho_le_of_seqEquilibrium
+          (1 / (n + 1 : ℝ)) (ht n) (P n) (z n) (plans n)
+          (heq n) true
+        simp [seqPriceCoord]
+        calc (P n).rho true
+            ≤ 4 * Real.exp 2 * (1 / (n + 1 : ℝ)) := h
+          _ = 4 * Real.exp 2 / (n + 1 : ℝ) := by ring
+  have hlimit_mem : ![1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      ∈ weightedEqPriceSet :=
+    hclosed.mem_of_tendsto hlim
+      (Filter.Eventually.of_forall hmem)
+  obtain ⟨t, ht', P', z', plans', -, hcoord'⟩ := hlimit_mem
+  have hrho : (0 : ℝ) < P'.rho false := P'.rho_pos false
+  have hcoord10 : seqPriceCoord P' 10 = 0 := by
+    rw [← hcoord']
+    rfl
+  simp [seqPriceCoord] at hcoord10
+  linarith [hrho, hcoord10]
+
+/-- R36 headline: the R35 conjunctions by name, plus
+closedness and compactness of the price set itself,
+sequential limits landing in the set, and the weighted
+class not-closed NEGATIVE dropping exactly the fixed
+weight. -/
+theorem jointLeaf_fixed_price_set_closed_compact_exists :
+    (∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium expJointEconomy P z plans
+        ∧ seqPriceCoord P ∈ expEqPriceSet
+        ∧ (∀ i : Fin 12,
+            Real.exp (-5) / 4 ≤ seqPriceCoord P i
+              ∧ seqPriceCoord P i ≤ 24 * Real.exp 4)
+        ∧ seqPriceCoord P 0 = 1
+        ∧ seqPriceCoord P 1 = 1
+        ∧ seqPriceCoord P 2 = 1)
+      ∧ expEqPriceSet.Nonempty
+      ∧ IsCompact (closure expEqPriceSet)
+      ∧ IsClosed expEqPriceSet
+      ∧ IsCompact expEqPriceSet
+      ∧ (∀ u : ℕ -> Fin 12 -> ℝ,
+          (∀ n, u n ∈ expEqPriceSet) ->
+          ∃ (v : Fin 12 -> ℝ) (φ : ℕ -> ℕ),
+            StrictMono φ
+              ∧ Filter.Tendsto (u ∘ φ) Filter.atTop (nhds v)
+              ∧ v ∈ expEqPriceSet
+              ∧ v 0 = 1 ∧ v 1 = 1 ∧ v 2 = 1
+              ∧ ∀ i : Fin 12,
+                  Real.exp (-5) / 4 ≤ v i
+                    ∧ v i ≤ 24 * Real.exp 4)
+      ∧ (∀ {u : ℕ -> Fin 12 -> ℝ} {v : Fin 12 -> ℝ},
+          (∀ n, u n ∈ expEqPriceSet) ->
+          Filter.Tendsto u Filter.atTop (nhds v) ->
+          v ∈ expEqPriceSet)
+      ∧ ¬ IsClosed weightedEqPriceSet
+      ∧ (¬ ∃ R : ℝ, ∀ v ∈ weightedEqPriceSet, v 7 ≤ R)
+      ∧ ¬ IsCompact (closure weightedEqPriceSet) := by
+  obtain ⟨hexists, hnonempty, -, -, hcompactClosure, -,
+    -, -, hunbounded, hnotcompact⟩ :=
+    jointLeaf_fixed_price_set_closure_compact_exists
+  exact ⟨hexists, hnonempty, hcompactClosure,
+    isClosed_expEqPriceSet, isCompact_expEqPriceSet,
+    fun u hu => expEqPriceSet_seq_tendsto_subseq_mem u hu,
+    fun hu hlim => expEqPriceSet_limit_mem hu hlim,
+    weightedEqPriceSet_not_isClosed_NEGATIVE,
+    hunbounded, hnotcompact⟩
+
+/-- R36 witness, applying the headline by name with every
+conjunction retained, beside the constant sequence at
+the returned equilibrium price coordinate converging in
+the set itself. -/
+theorem jointLeaf_fixed_price_set_closed_compact_witness :
+    (∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium expJointEconomy P z plans
+        ∧ seqPriceCoord P ∈ expEqPriceSet
+        ∧ seqPriceCoord P 0 = 1
+        ∧ seqPriceCoord P 1 = 1
+        ∧ seqPriceCoord P 2 = 1
+        ∧ ∃ (v : Fin 12 -> ℝ) (φ : ℕ -> ℕ),
+            StrictMono φ
+              ∧ Filter.Tendsto
+                  ((fun _ : ℕ => seqPriceCoord P) ∘ φ)
+                  Filter.atTop (nhds v)
+              ∧ v ∈ expEqPriceSet)
+      ∧ expEqPriceSet.Nonempty
+      ∧ IsClosed expEqPriceSet
+      ∧ IsCompact expEqPriceSet
+      ∧ ¬ IsClosed weightedEqPriceSet := by
+  obtain ⟨⟨P, z, plans, heq, hmem, -, h0, h1, h2⟩,
+    hnonempty, -, hclosed, hcompact, hseq, -, hneg,
+    -, -⟩ :=
+    jointLeaf_fixed_price_set_closed_compact_exists
+  obtain ⟨v, φ, hφ, hlim, hvmem, -⟩ :=
+    hseq (fun _ => seqPriceCoord P) (fun _ => hmem)
+  exact ⟨⟨P, z, plans, heq, hmem, h0, h1, h2,
+      v, φ, hφ, hlim, hvmem⟩,
+    hnonempty, hclosed, hcompact, hneg⟩
+
+/-! R36 closing limits. Proved in this round: the
+equilibrium price coordinate set of the fixed
+exponential economy is closed and compact itself, every
+convergent sequence of equilibrium price coordinates
+converges to the coordinate of an equilibrium, and every
+sequence has a subsequence converging in the set, with
+sector tuple and plans converging in coordinates along
+the subsequence and optimality passed by scaled
+deviations using limit resource positivity at least one
+half. Dropping exactly the fixed weight, the weighted
+class price set is not closed, by escape through the
+zero boundary at small weight, beside the R35 escape to
+infinity at large weight. Not proved: uniqueness,
+sharpness of the box, price formation, continuity of
+the equilibrium correspondence in parameters, and no
+general economy claim is made; strict resource
+positivity and the uniform price box are load bearing
+and would be named hypotheses in a general statement.
+The gap cash and sector profit receiver, output buyer
+and investment supplier remain NOWHERE. -/
+
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -48597,3 +50400,32 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.not_isCompact_closure_weightedEqPriceSet_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_fixed_price_set_closure_compact_exists
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_fixed_price_set_closure_compact_witness
+#print axioms GeneralOwnershipTreeTrade.seqPlanCoord
+#print axioms GeneralOwnershipTreeTrade.seqPlanOfCoord
+#print axioms GeneralOwnershipTreeTrade.seqPlanCoord_ofCoord
+#print axioms GeneralOwnershipTreeTrade.seqPricesOfCoord
+#print axioms GeneralOwnershipTreeTrade.seqPriceCoord_ofCoord
+#print axioms GeneralOwnershipTreeTrade.seqRootSpendCoord
+#print axioms GeneralOwnershipTreeTrade.seqRootResourcesCoord
+#print axioms GeneralOwnershipTreeTrade.seqMidSpendCoord
+#print axioms GeneralOwnershipTreeTrade.seqNodeEndowmentCoord
+#print axioms GeneralOwnershipTreeTrade.seqMidResourcesCoord
+#print axioms GeneralOwnershipTreeTrade.seqProfitCoord
+#print axioms GeneralOwnershipTreeTrade.seqUtilityCoord
+#print axioms GeneralOwnershipTreeTrade.seqRootSpend_coord
+#print axioms GeneralOwnershipTreeTrade.seqRootResources_coord
+#print axioms GeneralOwnershipTreeTrade.seqMidSpend_coord
+#print axioms GeneralOwnershipTreeTrade.seqNodeEndowmentValue_coord
+#print axioms GeneralOwnershipTreeTrade.seqMidResources_coord
+#print axioms GeneralOwnershipTreeTrade.seqSectorProfit_coord
+#print axioms GeneralOwnershipTreeTrade.expUtility_coord
+#print axioms GeneralOwnershipTreeTrade.scaleSeqPlan
+#print axioms GeneralOwnershipTreeTrade.seqPlanCoord_scale
+#print axioms GeneralOwnershipTreeTrade.seqPlanCoord_abs_le_of_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.expEqPriceSet_limit_mem
+#print axioms GeneralOwnershipTreeTrade.isClosed_expEqPriceSet
+#print axioms GeneralOwnershipTreeTrade.isCompact_expEqPriceSet
+#print axioms GeneralOwnershipTreeTrade.expEqPriceSet_seq_tendsto_subseq_mem
+#print axioms GeneralOwnershipTreeTrade.weightedEqPriceSet_not_isClosed_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_fixed_price_set_closed_compact_exists
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_fixed_price_set_closed_compact_witness
