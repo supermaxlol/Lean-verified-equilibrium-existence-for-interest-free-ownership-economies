@@ -214,6 +214,51 @@ theorem core_lift_impossible_below_survival [Nonempty S]
   have hsurvive := core_lift_requires_capital_survival hopen hmarket
   exact (not_le_of_gt hfail) (hsurvive n₀)
 
+
+/-- A unit-price flagship witness yields the original complete-loop
+representation on the same shock tree. The proof uses the common allocation
+witness to recover the original vote equilibrium, then derives the node chain
+and settlement from the existing account-link theorem. This is conditional on
+unit claim value: without it, the two voting systems need not coincide. -/
+theorem unit_price_flagship_to_complete
+    {D : VData I κ J}
+    {e : S → Disturbance} {x0 : InstitutionalState} {f : LevyRule S}
+    {P : List S → S → ℝ} {u c lbar : ℝ} {k : ℕ}
+    (b : VoteBase D lbar)
+    (hu : 0 ≤ u)
+    (hx0 : InstitutionalViability x0)
+    (hP : ∀ h s, 0 < P h s)
+    (hP1 : ∀ h, ∑ s, P h s = 1)
+    (hlev : ∀ n : IHist S, (levyAt e x0 f (ihl n) : ℝ) * u ≤ lbar)
+    (hrow : ∀ n, row (itree S) (fun n => switchAt e x0 f (ihl n)) n ≤ k)
+    {z : Plan (IHist S)} {v : IHist S → ℝ}
+    {a : I → IHist S → ℝ}
+    (hEq : VoteEqF (onTree e x0 f P D u) c z v a)
+    (hopen : ∀ n, (onTree e x0 f P D u).kap n = 1)
+    (hprice : ∀ n, v n = z n 0)
+    {m0 M ch : ℝ}
+    (hm0 : 0 < m0)
+    (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M)
+    (hhyp : VHypT ((onTree e x0 f P D u).full c) lbar M ch (fun _ => m0)) :
+    Complete e x0 f P D u c z a := by
+  let W := onTree e x0 f P D u
+  have hWO : InfOK W lbar k := onTree_ok hu hP hP1 hlev hrow
+  have hEqUnit : VoteEqF W c z (fun n => z n 0) a := by
+    simpa [W, hprice] using hEq
+  have hcore := (core_is_one (W := W) (c := c) (z := z) (a := a) hopen).1 hEqUnit
+  have hkeep : CompleteLoopVoteNode.Kept (W.full c) z a :=
+    ⟨hEqUnit.toAllocF.limits, hEqUnit.toAllocF.pos, hEqUnit.toAllocF.clear,
+      hEqUnit.toAllocF.build, hEqUnit.toAllocF.split_mem, hEqUnit.toAllocF.share_mem⟩
+  obtain ⟨hK, hC, hf⟩ :=
+    CompleteLoopVoteNode.band_links hhyp hkeep
+      (fun n _ => hband n) (fun n => (hband n).2)
+  have hlinks : ∀ n, CompleteLoopVoteNode.NodeLinks (W.full c) z a n :=
+    fun n => CompleteLoopVoteNode.node_links b hWO.lam_nonneg hWO.lam_le
+      hkeep hK hC hf n
+  obtain ⟨hchain, hsplit⟩ :=
+    CompleteLoopVoteNode.node_chain (infinite_follows hP) hx0 hkeep hlinks
+  exact ⟨hcore.1, hchain, hsplit⟩
+
 end CoreCommonWitnessAccounting
 
 #print axioms CoreCommonWitnessAccounting.complete_stands_force_unit_price
