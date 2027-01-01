@@ -37674,6 +37674,501 @@ investment supplier as cash counterparties remain
 NOWHERE. -/
 
 
+/-! R25 global Lipschitz NEGATIVE with exponential utility.
+Status: PROVED as stated, PARTIAL as regularity. This closes
+the R24 open point in the negative for the general claim: no
+single Lipschitz constant over the whole unbounded solvent
+set exists in general under the current primitives. The
+counterexample utility is the separable sum of `-exp (-c)`
+over the seven consumption coordinates, continuous, concave
+on the whole consumption space and strictly monotone, so it
+satisfies every utility primitive. The solvent set bounds
+node resources below by zero and places no lower bound on
+root goods or root strip holdings, and root consumption is
+the root goods coordinate itself, so solvent states with
+root goods `-t` have value slope `exp t` in that coordinate
+and escape every bounded ball. Audit caveats, worst first.
+First, the counterexample states are solvent continuation
+states, not root feasible plans: root goods are negative,
+which the root leg feasibility conditions and root budget
+exclude, and no equilibrium plan has negative root goods.
+The NEGATIVE is about the state value on the solvent set as
+defined, exactly the set in the R24 bundle, not about
+equilibrium allocations. Second, the failure is driven by
+unbounded below consumption, not by large resources: at
+large bond positions this utility saturates and its slope
+decays, and Lipschitz regularity on the solvent set
+intersected with any bounded ball and local Lipschitz
+regularity on the whole solvent set from R24 both survive,
+since the counterexample states escape every ball. Third,
+the linear utility witness economy is untouched: whether
+its state value has a single global constant on the solvent
+set is not settled here, and a lower bound on state
+coordinates would kill this counterexample, but that is a
+change to the solvent set definition, not a consequence of
+the current primitives. Fourth, prices and dividends in the
+NEGATIVE are arbitrary given prices and dividend bundles,
+the bond position is chosen large enough for solvency at
+those prices, and no price formation, differentiability or
+Euler equality is claimed. Values are in utility units and
+credit no one; dividends are paid in kind once through the
+plan, investment is charged once and is not charged again,
+the attainer and zero leg have no clearing or counterparty,
+and sector profit receiver, output buyer and investment
+supplier as cash counterparties remain NOWHERE. -/
+
+/-- Exponential utility: separable sum of `-exp (-c)` over
+the seven consumption coordinates. Concave and strictly
+monotone on the whole consumption space, with slope
+`exp (-c)` exploding as consumption falls without bound. -/
+def expUtility (c : Node Bool Bool -> Unit -> ℝ) : ℝ :=
+  -(Real.exp (-(c (Sum.inl ()) ())) +
+        Real.exp (-(c (Sum.inr (Sum.inl false)) ())) +
+        Real.exp (-(c (Sum.inr (Sum.inl true)) ())) +
+        Real.exp (-(c (Sum.inr (Sum.inr (false, false))) ())) +
+        Real.exp (-(c (Sum.inr (Sum.inr (false, true))) ())) +
+        Real.exp (-(c (Sum.inr (Sum.inr (true, false))) ())) +
+        Real.exp (-(c (Sum.inr (Sum.inr (true, true))) ())))
+
+/-- One coordinate of the exponential utility is concave:
+negating the convex exponential composed with negation. -/
+theorem neg_exp_neg_concave_coord
+    (n : Node Bool Bool) :
+    ConcaveOn ℝ Set.univ
+      (fun c : Node Bool Bool -> Unit -> ℝ =>
+        -Real.exp (-(c n ()))) := by
+  refine ⟨convex_univ, fun c _ c' _ a b ha hb hab => ?_⟩
+  have h := Real.convexOn_exp.2
+    (Set.mem_univ (-(c n ()))) (Set.mem_univ (-(c' n ())))
+    ha hb hab
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  have hexp : -((a * c + b * c') n ())
+      = a * (-(c n ())) + b * (-(c' n ())) := by
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    ring
+  rw [hexp]
+  linarith [h]
+
+/-- The exponential utility is continuous. -/
+theorem expUtility_continuous : Continuous expUtility := by
+  unfold expUtility
+  continuity
+
+/-- The exponential utility is concave on the whole
+consumption space, as a sum of concave coordinates. -/
+theorem expUtility_concave :
+    ConcaveOn ℝ Set.univ expUtility := by
+  refine ⟨convex_univ, fun c _ c' _ a b ha hb hab => ?_⟩
+  have h0 := (neg_exp_neg_concave_coord (Sum.inl ())).2
+    (Set.mem_univ c) (Set.mem_univ c') ha hb hab
+  have h1 := (neg_exp_neg_concave_coord
+    (Sum.inr (Sum.inl false))).2
+    (Set.mem_univ c) (Set.mem_univ c') ha hb hab
+  have h2 := (neg_exp_neg_concave_coord
+    (Sum.inr (Sum.inl true))).2
+    (Set.mem_univ c) (Set.mem_univ c') ha hb hab
+  have h3 := (neg_exp_neg_concave_coord
+    (Sum.inr (Sum.inr (false, false)))).2
+    (Set.mem_univ c) (Set.mem_univ c') ha hb hab
+  have h4 := (neg_exp_neg_concave_coord
+    (Sum.inr (Sum.inr (false, true)))).2
+    (Set.mem_univ c) (Set.mem_univ c') ha hb hab
+  have h5 := (neg_exp_neg_concave_coord
+    (Sum.inr (Sum.inr (true, false)))).2
+    (Set.mem_univ c) (Set.mem_univ c') ha hb hab
+  have h6 := (neg_exp_neg_concave_coord
+    (Sum.inr (Sum.inr (true, true)))).2
+    (Set.mem_univ c) (Set.mem_univ c') ha hb hab
+  simp only [expUtility, Pi.add_apply, Pi.smul_apply,
+    smul_eq_mul] at h0 h1 h2 h3 h4 h5 h6 ⊢
+  linarith [h0, h1, h2, h3, h4, h5, h6]
+
+/-- The exponential utility is strictly monotone in the
+sense of the utility primitive: pointwise no less and
+strict somewhere gives strictly higher utility. -/
+theorem expUtility_mono
+    (c c' : Node Bool Bool -> Unit -> ℝ)
+    (hle : ∀ n g, c n g ≤ c' n g)
+    (hlt : ∃ n g, c n g < c' n g) :
+    expUtility c < expUtility c' := by
+  obtain ⟨n, g, hn⟩ := hlt
+    have hm0 : Real.exp (-(c' (Sum.inl ()) ())) ≤ Real.exp (-(c (Sum.inl ()) ()))
+        := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inl ()) ()))
+    have hm1 : Real.exp (-(c' (Sum.inr (Sum.inl false)) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inl false)) ()))
+        := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inl false)) ()))
+    have hm2 : Real.exp (-(c' (Sum.inr (Sum.inl true)) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inl true)) ()))
+        := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inl true)) ()))
+    have hm3 : Real.exp (-(c' (Sum.inr (Sum.inr (false, false))) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inr (false, false))) ()))
+        := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inr (false, false))) ()))
+    have hm4 : Real.exp (-(c' (Sum.inr (Sum.inr (false, true))) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inr (false, true))) ()))
+        := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inr (false, true))) ()))
+    have hm5 : Real.exp (-(c' (Sum.inr (Sum.inr (true, false))) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inr (true, false))) ()))
+        := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inr (true, false))) ()))
+    have hm6 : Real.exp (-(c' (Sum.inr (Sum.inr (true, true))) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inr (true, true))) ()))
+        := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inr (true, true))) ()))
+  have hstrict : c (Sum.inl ()) () < c' (Sum.inl ()) ()
+      ∨ c (Sum.inr (Sum.inl false)) ()
+          < c' (Sum.inr (Sum.inl false)) ()
+      ∨ c (Sum.inr (Sum.inl true)) ()
+          < c' (Sum.inr (Sum.inl true)) ()
+      ∨ c (Sum.inr (Sum.inr (false, false))) ()
+          < c' (Sum.inr (Sum.inr (false, false))) ()
+      ∨ c (Sum.inr (Sum.inr (false, true))) ()
+          < c' (Sum.inr (Sum.inr (false, true))) ()
+      ∨ c (Sum.inr (Sum.inr (true, false))) ()
+          < c' (Sum.inr (Sum.inr (true, false))) ()
+      ∨ c (Sum.inr (Sum.inr (true, true))) ()
+          < c' (Sum.inr (Sum.inr (true, true))) () := by
+    cases g
+    cases n with
+    | inl u =>
+        cases u
+        exact Or.inl hn
+    | inr n =>
+        cases n with
+        | inl d =>
+            cases d with
+            | false => exact Or.inr (Or.inl hn)
+            | true => exact Or.inr (Or.inr (Or.inl hn))
+        | inr de =>
+            obtain ⟨d, e⟩ := de
+            cases d with
+            | false =>
+                cases e with
+                | false =>
+                    exact Or.inr (Or.inr (Or.inr (Or.inl hn)))
+                | true =>
+                    exact Or.inr (Or.inr (Or.inr
+                      (Or.inr (Or.inl hn))))
+            | true =>
+                cases e with
+                | false =>
+                    exact Or.inr (Or.inr (Or.inr
+                      (Or.inr (Or.inr (Or.inl hn)))))
+                | true =>
+                    exact Or.inr (Or.inr (Or.inr
+                      (Or.inr (Or.inr (Or.inr hn)))))
+  unfold expUtility
+  rcases hstrict with hs | hs | hs | hs | hs | hs | hs <;>
+    have hlt' := Real.exp_lt_exp.mpr (neg_lt_neg hs) <;>
+    linarith [hm0, hm1, hm2, hm3, hm4, hm5, hm6, hlt']
+
+/-- Exponential utility tree economy: the leaf witness
+economy with exponential utility for both households, every
+endowment, holding and affordability field unchanged. -/
+def expTreeEconomy : TreeEconomy (Fin 2) Unit Bool Bool Unit :=
+  { leafWitnessEconomy with
+    U := fun _ => expUtility
+    U_cont := fun _ => expUtility_continuous
+    U_concave := fun _ => expUtility_concave
+    U_mono := fun _ => expUtility_mono }
+
+/-- Exponential utility joint economy: witness technology,
+box bound `10`, cap affordability and leaf endowment
+positivity inherited from the witness economy, since only
+utility changed. -/
+def expJointEconomy :
+    JointLeafEconomy (Fin 2) Unit Bool Bool Unit where
+  E := expTreeEconomy
+  S := jointWitnessTech
+  M := 10
+  M_pos := by norm_num
+  affordCap := jointLeafWitnessEconomy.affordCap
+  hendowLeaf_pos := leafWitness_endowLeaf_pos
+
+/-- The exponential economy satisfies the box largeness
+hypothesis of the equilibrium headlines, since aggregate
+endowments and the box bound are the witness ones. -/
+theorem expJoint_boxLarge : jointLeafBoxLarge expJointEconomy :=
+  jointLeafWitness_boxLarge
+
+/-- Counterexample state: root goods `-t`, zero root strip
+and contingent purchases, bond position `B` at both nodes.
+Solvency does not see the root goods coordinate. -/
+def expState (t B : ℝ) : hhState Bool Unit Unit :=
+  ((fun _ => -t), (fun _ => 0), (fun _ _ => 0),
+    (fun _ => B))
+
+/-- The counterexample state is solvent whenever the bond
+position covers node endowment value at both nodes, for
+every root goods level `t`. -/
+theorem expState_solvent
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (i : Fin 2) (t B : ℝ)
+    (hB : ∀ d, 0 ≤ seqNodeEndowmentValue expJointEconomy
+        P z i d + B) :
+    expState t B
+      ∈ hhSolventSet expJointEconomy P z i := by
+  intro d
+  unfold hhStateResources expState
+  simp only [mul_zero, Finset.sum_const_zero, add_zero]
+  exact hB d
+
+/-- Counterexample states one unit apart in root goods are
+distance one in the state norm. -/
+theorem expState_dist (t B : ℝ) :
+    dist (expState t B) (expState (t + 1) B) = 1 := by
+  apply le_antisymm
+  · rw [Prod.dist_eq]
+    refine max_le ?_ ?_
+    · rw [dist_pi_le_iff zero_le_one]
+      intro g
+      simp only [expState]
+      rw [Real.dist_eq]
+      have h : |(-t : ℝ) - (-(t + 1))| = 1 := by
+        rw [show (-t : ℝ) - (-(t + 1)) = 1 by ring]
+        norm_num
+      exact le_of_eq h
+    · rw [Prod.dist_eq]
+      refine max_le ?_ ?_
+      · rw [dist_pi_le_iff zero_le_one]
+        intro k
+        simp [expState]
+      · rw [Prod.dist_eq]
+        refine max_le ?_ ?_
+        · rw [dist_pi_le_iff zero_le_one]
+          intro d
+          rw [dist_pi_le_iff zero_le_one]
+          intro k
+          simp [expState]
+        · rw [dist_pi_le_iff zero_le_one]
+          intro d
+          simp [expState]
+  · have h := (hhState_coord_dist_le (expState t B)
+      (expState (t + 1) B)).1 ()
+    simp only [expState] at h
+    have h1 : |(-t : ℝ) - (-(t + 1))| = 1 := by
+      rw [show (-t : ℝ) - (-(t + 1)) = 1 by ring]
+      norm_num
+    rw [h1] at h
+    exact h
+
+/-- Exponential utility is at most its root term, since
+every other coordinate term is negative. -/
+theorem expUtility_le_neg_exp_root
+    (c : Node Bool Bool -> Unit -> ℝ) :
+    expUtility c ≤ -Real.exp (-(c (Sum.inl ()) ())) := by
+  unfold expUtility
+  have h1 := (Real.exp_pos
+    (-(c (Sum.inr (Sum.inl false)) ()))).le
+  have h2 := (Real.exp_pos
+    (-(c (Sum.inr (Sum.inl true)) ()))).le
+  have h3 := (Real.exp_pos
+    (-(c (Sum.inr (Sum.inr (false, false))) ()))).le
+  have h4 := (Real.exp_pos
+    (-(c (Sum.inr (Sum.inr (false, true))) ()))).le
+  have h5 := (Real.exp_pos
+    (-(c (Sum.inr (Sum.inr (true, false))) ()))).le
+  have h6 := (Real.exp_pos
+    (-(c (Sum.inr (Sum.inr (true, true))) ()))).le
+  linarith [h1, h2, h3, h4, h5, h6]
+
+/-- Lower value bound at a solvent counterexample state:
+the zero leg is feasible and its utility is `-exp t - 6`,
+root term `-exp t` and six non root terms `-1` each. -/
+theorem expStateValue_lower
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (dm : Unit -> Bool -> Unit -> ℝ)
+    (dl : Unit -> Bool -> Bool -> Unit -> ℝ)
+    (i : Fin 2) (t B : ℝ)
+    (hs : expState t B
+      ∈ hhSolventSet expJointEconomy P z i) :
+    -Real.exp t - 6
+      ≤ hhStateValue expJointEconomy P z dm dl i
+          (expState t B) := by
+  have hleg : hhLegFeasible expJointEconomy P z i
+      (expState t B) (0, 0, 0) := by
+    refine ⟨fun d g => le_refl 0, fun d e g => le_refl 0,
+      fun d k => le_refl 0, fun d k => zero_le_one,
+      fun d => ?_⟩
+    unfold seqMidSpend hhPlanOfStateLeg
+    simp only [Pi.zero_apply, mul_zero,
+      Finset.sum_const_zero, add_zero]
+    exact hs d
+  refine le_trans ?_
+    (hhUtility_leg_le_stateValue expJointEconomy P z dm dl
+      i (expState t B) (0, 0, 0) hleg)
+  have hutil : hhUtility expJointEconomy dm dl i
+        (hhPlanOfStateLeg (expState t B) (0, 0, 0))
+      = -Real.exp t - 6 := by
+    simp [hhUtility, expJointEconomy, expTreeEconomy,
+      expUtility, hhPlanOfStateLeg, expState,
+      planLeafWithDividends, seqBundle]
+    try ring
+  rw [hutil]
+
+/-- Upper value bound at a solvent counterexample state:
+an attainer has utility at most its root term `-exp t`,
+since every other exponential term is positive. No budget
+bound is used. -/
+theorem expStateValue_upper
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (dm : Unit -> Bool -> Unit -> ℝ)
+    (dl : Unit -> Bool -> Bool -> Unit -> ℝ)
+    (i : Fin 2) (t B : ℝ)
+    (hs : expState t B
+      ∈ hhSolventSet expJointEconomy P z i) :
+    hhStateValue expJointEconomy P z dm dl i
+        (expState t B)
+      ≤ -Real.exp t := by
+  obtain ⟨leg, _hleg, hval⟩ :=
+    hhStateValue_attained_leg expJointEconomy P z dm dl i hs
+  rw [← hval]
+  have h := expUtility_le_neg_exp_root
+    (planLeafWithDividends dm dl
+      (seqBundle (hhPlanOfStateLeg (expState t B) leg)))
+  have hroot : planLeafWithDividends dm dl
+        (seqBundle (hhPlanOfStateLeg (expState t B) leg))
+        (Sum.inl ()) () = -t := rfl
+  rw [hroot] at h
+  simp only [neg_neg] at h
+  exact h
+
+/-- NEGATIVE, dropping exactly boundedness of the solvent
+set: in the exponential utility economy, at arbitrary given
+prices, sector tuple and dividend bundles, no single
+Lipschitz constant holds for the state value on the whole
+unbounded solvent set. Counterexample states one unit
+apart in root goods have value difference at least
+`(exp 1 - 1) * exp t - 6`, unbounded in `t`. The radius
+dependence in the R24 bundle cannot be removed in
+general. -/
+theorem household_value_global_lipschitz_NEGATIVE
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (dm : Unit -> Bool -> Unit -> ℝ)
+    (dl : Unit -> Bool -> Bool -> Unit -> ℝ)
+    (i : Fin 2) :
+    ¬ ∃ C : NNReal, LipschitzOnWith C
+        (hhStateValue expJointEconomy P z dm dl i)
+        (hhSolventSet expJointEconomy P z i) := by
+  rintro ⟨C, hC⟩
+  set B := |seqNodeEndowmentValue expJointEconomy P z i false|
+    + |seqNodeEndowmentValue expJointEconomy P z i true|
+    with hBdef
+  set t := (C : ℝ) + 6 with htdef
+  have hB : ∀ d, 0 ≤ seqNodeEndowmentValue expJointEconomy
+      P z i d + B := by
+    intro d
+    cases d with
+    | false =>
+        have h := neg_abs_le
+          (seqNodeEndowmentValue expJointEconomy P z i false)
+        have h2 := abs_nonneg
+          (seqNodeEndowmentValue expJointEconomy P z i true)
+        simp only [hBdef]
+        linarith [h, h2]
+    | true =>
+        have h := neg_abs_le
+          (seqNodeEndowmentValue expJointEconomy P z i true)
+        have h2 := abs_nonneg
+          (seqNodeEndowmentValue expJointEconomy P z i false)
+        simp only [hBdef]
+        linarith [h, h2]
+  have hs1 := expState_solvent P z i t B hB
+  have hs2 := expState_solvent P z i (t + 1) B hB
+  have h := hC.dist_le_mul (expState t B) hs1
+    (expState (t + 1) B) hs2
+  rw [expState_dist t B, mul_one, Real.dist_eq] at h
+  have hlow := expStateValue_lower P z dm dl i t B hs1
+  have hup := expStateValue_upper P z dm dl i (t + 1) B hs2
+  have hdiff : Real.exp (t + 1) - Real.exp t - 6
+      ≤ |hhStateValue expJointEconomy P z dm dl i
+            (expState t B)
+          - hhStateValue expJointEconomy P z dm dl i
+            (expState (t + 1) B)| :=
+    le_trans (by linarith [hlow, hup]) (le_abs_self _)
+  have hexp1 : (2 : ℝ) ≤ Real.exp 1 := by
+    have h1 := Real.add_one_le_exp (1 : ℝ)
+    norm_num at h1
+    exact h1
+  have hexpt : t + 1 ≤ Real.exp t := Real.add_one_le_exp t
+  have hexppos : 0 < Real.exp t := Real.exp_pos t
+  have hsplit : Real.exp (t + 1) = Real.exp t * Real.exp 1 :=
+    Real.exp_add t 1
+  have hCnn : (0 : ℝ) ≤ (C : ℝ) := C.2
+  nlinarith [h, hdiff, hexp1, hexpt, hexppos, hsplit,
+    hCnn, htdef,
+    mul_nonneg (sub_nonneg.mpr hexpt)
+      (sub_nonneg.mpr hexp1)]
+
+/-- R25 headline, composing the R24 headline by name on the
+exponential utility economy under box largeness: sequential
+equilibrium with the Lipschitz regularity bundle at sector
+output dividends for every household, and no single
+Lipschitz constant for the state value on the whole
+unbounded solvent set at those equilibrium prices and
+dividends. Local and bounded ball regularity survive;
+global regularity fails in general. -/
+theorem jointLeaf_global_lipschitz_NEGATIVE_exists :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium expJointEconomy P z plans
+      ∧ (∀ i, hhStateLipschitzRegularity expJointEconomy P z
+            (sectorOutMid z) (sectorOutLeaf z) i)
+      ∧ ∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhSolventSet expJointEconomy P z i) := by
+  obtain ⟨P, z, plans, heq, _hcash, _hnode, _hreq, _hcond,
+    _hrec, _hreg, _hjoin, _hhh, _hreg2, _hb, hlip⟩ :=
+    jointLeaf_lipschitz_solvent_exists expJointEconomy
+      expJoint_boxLarge
+  exact ⟨P, z, plans, heq, hlip,
+    fun i => household_value_global_lipschitz_NEGATIVE P z
+      (sectorOutMid z) (sectorOutLeaf z) i⟩
+
+/-- R25 witness, applying the headline by name and retaining
+its conjunctions, with box bound `10`, box largeness, and
+no global Lipschitz constant at the returned equilibrium
+prices and sector output dividends. -/
+theorem jointLeaf_global_lipschitz_NEGATIVE_witness :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium expJointEconomy P z plans
+      ∧ (∀ i, hhStateLipschitzRegularity expJointEconomy P z
+            (sectorOutMid z) (sectorOutLeaf z) i)
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhSolventSet expJointEconomy P z i))
+      ∧ expJointEconomy.M = 10
+      ∧ jointLeafBoxLarge expJointEconomy := by
+  obtain ⟨P, z, plans, heq, hlip, hneg⟩ :=
+    jointLeaf_global_lipschitz_NEGATIVE_exists
+  exact ⟨P, z, plans, heq, hlip, hneg, rfl,
+    expJoint_boxLarge⟩
+
+/-! R25 closing limits. Proved in this round: exponential
+utility satisfying every utility primitive, its economy
+under box largeness, solvent counterexample states at every
+root goods level with distance one between consecutive
+levels, lower and upper value bounds `-exp t - 6` and
+`-exp t`, no single Lipschitz constant on the whole
+unbounded solvent set at arbitrary given prices and
+dividends, and the headline composing R24 by name with
+equilibrium, the local and bounded ball Lipschitz bundle,
+and the global NEGATIVE at equilibrium prices. PARTIAL and
+OPEN: counterexample states are solvent continuation states
+with negative root goods, not root feasible plans or
+equilibrium allocations; the linear witness economy global
+constant question is not settled here; a lower bound on
+state coordinates would kill the counterexample but changes
+the solvent set definition; differentiability, Euler
+equality and price formation are not claimed; attainers and
+the zero leg have no clearing or counterparty, and every
+bump is unpaid with counterparty NOWHERE inside the value
+function. Values credit no one, dividends are paid in kind
+once, investment is charged once, and sector profit
+receiver, output buyer and investment supplier as cash
+counterparties remain NOWHERE. -/
+
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -38440,3 +38935,20 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.hhWitnessState_mem_closedBall_four
 #print axioms GeneralOwnershipTreeTrade.household_value_lipschitz_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_lipschitz_solvent_witness
+#print axioms GeneralOwnershipTreeTrade.expUtility
+#print axioms GeneralOwnershipTreeTrade.neg_exp_neg_concave_coord
+#print axioms GeneralOwnershipTreeTrade.expUtility_continuous
+#print axioms GeneralOwnershipTreeTrade.expUtility_concave
+#print axioms GeneralOwnershipTreeTrade.expUtility_mono
+#print axioms GeneralOwnershipTreeTrade.expTreeEconomy
+#print axioms GeneralOwnershipTreeTrade.expJointEconomy
+#print axioms GeneralOwnershipTreeTrade.expJoint_boxLarge
+#print axioms GeneralOwnershipTreeTrade.expState
+#print axioms GeneralOwnershipTreeTrade.expState_solvent
+#print axioms GeneralOwnershipTreeTrade.expState_dist
+#print axioms GeneralOwnershipTreeTrade.expUtility_le_neg_exp_root
+#print axioms GeneralOwnershipTreeTrade.expStateValue_lower
+#print axioms GeneralOwnershipTreeTrade.expStateValue_upper
+#print axioms GeneralOwnershipTreeTrade.household_value_global_lipschitz_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_global_lipschitz_NEGATIVE_exists
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_global_lipschitz_NEGATIVE_witness
