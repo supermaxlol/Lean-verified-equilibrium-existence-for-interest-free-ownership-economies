@@ -55142,7 +55142,7 @@ theorem twoGroupStrictUtility_continuous (i : Fin 4) :
     Continuous (twoGroupStrictUtility i) := by
   unfold twoGroupStrictUtility
   by_cases hgroup : twoGroupGroup i = false
-  · simp only [hgroup, eq_self_iff_true, ite_true]
+  · simp only [hgroup, ite_true]
     continuity
   · have htrue : twoGroupGroup i = true :=
       Bool.eq_true_of_not_eq_false hgroup
