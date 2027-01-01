@@ -49264,16 +49264,16 @@ theorem expEqPriceSet_limit_mem
           apply tendsto_const_nhds.prodMk_nhds
           rw [tendsto_pi_nhds]
           intro j
-        have h1 : Filter.Tendsto
-            (fun m : ℕ => (1 : ℝ) - 1 / (m + 2 : ℝ))
-            Filter.atTop (nhds 1) := by
-          have h2 : Filter.Tendsto
-              (fun m : ℕ => (1 : ℝ) / (m + 2 : ℝ))
-              Filter.atTop (nhds 0) := by
-            apply tendsto_const_nhds.div_atTop
-            exact Filter.tendsto_atTop_add_const_right
-              Filter.atTop 2 tendsto_natCast_atTop_atTop
-          simpa using tendsto_const_nhds.sub h2
+          have h1 : Filter.Tendsto
+              (fun m : ℕ => (1 : ℝ) - 1 / (m + 2 : ℝ))
+              Filter.atTop (nhds 1) := by
+            have h2 : Filter.Tendsto
+                (fun m : ℕ => (1 : ℝ) / (m + 2 : ℝ))
+                Filter.atTop (nhds 0) := by
+              apply tendsto_const_nhds.div_atTop
+              exact Filter.tendsto_atTop_add_const_right
+                Filter.atTop 2 tendsto_natCast_atTop_atTop
+            simpa using tendsto_const_nhds.sub h2
           simpa using h1.mul tendsto_const_nhds
         exact (hcontUtility.tendsto
           (x.2.1, seqPlanCoord plan')).comp hpair
@@ -49448,9 +49448,9 @@ theorem expEqPriceSet_limit_mem
           ≤ seqDivValueRoot Pstar (sectorOutMid zstar) ()
       simp [seqDivValueRoot, sectorOutMid,
         hPstar_def, seqPricesOfCoord, hspot]
-      change v 7 ≤ v 10 * x.2.1.2.2.2.2.1 false ()
-        + v 11 * x.2.1.2.2.2.2.1 true ()
-      exact hq0_bound
+      change v 7 ≤ v 11 * x.2.1.2.2.2.2.1 true ()
+        + v 10 * x.2.1.2.2.2.2.1 false ()
+      linarith [hq0_bound]
     · have hk : k = () := Subsingleton.elim k ()
       subst hk
       show Pstar.r1 d ()
@@ -49458,16 +49458,18 @@ theorem expEqPriceSet_limit_mem
       cases d
       · simp [seqDivValueMid, sectorOutLeaf,
           hPstar_def, seqPricesOfCoord]
-        change v 8 ≤ v 3 * x.2.1.2.2.2.2.2 false false ()
-          + v 4 * x.2.1.2.2.2.2.2 false true ()
+        change v 8 ≤ v 4 * x.2.1.2.2.2.2.2 false true ()
+          + v 3 * x.2.1.2.2.2.2.2 false false ()
         have h := hr1_bound false
-        simpa using h
+        simp only [Bool.false_eq_true, ite_false] at h
+        linarith [h]
       · simp [seqDivValueMid, sectorOutLeaf,
           hPstar_def, seqPricesOfCoord]
-        change v 9 ≤ v 5 * x.2.1.2.2.2.2.2 true false ()
-          + v 6 * x.2.1.2.2.2.2.2 true true ()
+        change v 9 ≤ v 6 * x.2.1.2.2.2.2.2 true true ()
+          + v 5 * x.2.1.2.2.2.2.2 true false ()
         have h := hr1_bound true
-        simpa using h
+        simp only [ite_true] at h
+        linarith [h]
   exact ⟨Pstar, zstar, plansStar, hequilibrium,
     hcoordPstar.symm⟩
 
