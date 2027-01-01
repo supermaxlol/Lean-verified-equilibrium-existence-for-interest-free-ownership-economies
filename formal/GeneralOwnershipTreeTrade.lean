@@ -44056,7 +44056,7 @@ theorem weightedJoint_rho_le_of_seqEquilibrium
     rw [← Real.exp_add]
     norm_num
   refine le_of_mul_le_mul_right ?_
-    (mul_pos (Real.exp_pos _) hdelta_pos)
+    (mul_pos (Real.exp_pos (-2)) hdelta_pos)
   have h4 : (4 * Real.exp 2 * t) * (Real.exp (-2) * delta)
       = 4 * t * delta := by
     calc (4 * Real.exp 2 * t) * (Real.exp (-2) * delta)
@@ -44285,7 +44285,6 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
         have hxL' : xL
             = c (Sum.inr (Sum.inr (false, false))) () := rfl
         rw [← hxM', ← hxL', e1, e2] at hopt'
-        simp only [sub_zero] at hopt'
         linear_combination hopt'
       · have he' : e = true := by
           cases e with
@@ -44293,12 +44292,13 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
           | true => rfl
         subst he'
         simp only [ite_true, ite_false, and_true, true_and,
-          Bool.false_eq_true, Bool.true_eq_false] at hopt'
+          false_and, and_false, Bool.false_eq_true,
+          Bool.true_eq_false] at hopt'
         have hxM' : xM = c (Sum.inr (Sum.inl false)) () := rfl
         have hxL' : xL
             = c (Sum.inr (Sum.inr (false, true))) () := rfl
         rw [← hxM', ← hxL', e1, e2] at hopt'
-        simp only [sub_zero] at hopt'
+        simp only [add_zero, sub_zero] at hopt'
         linear_combination hopt'
     · have hd' : d = true := by
         cases d with
@@ -44308,12 +44308,12 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
       by_cases he : e = false
       · subst he
         simp only [ite_true, ite_false, and_true, true_and,
-          Bool.false_eq_true] at hopt'
+          false_and, and_false, Bool.false_eq_true] at hopt'
         have hxM' : xM = c (Sum.inr (Sum.inl true)) () := rfl
         have hxL' : xL
             = c (Sum.inr (Sum.inr (true, false))) () := rfl
         rw [← hxM', ← hxL', e1, e2] at hopt'
-        simp only [sub_zero] at hopt'
+        simp only [add_zero, sub_zero] at hopt'
         linear_combination hopt'
       · have he' : e = true := by
           cases e with
@@ -44321,12 +44321,12 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
           | true => rfl
         subst he'
         simp only [ite_true, ite_false, and_true, true_and,
-          Bool.false_eq_true, Bool.true_eq_false] at hopt'
+          false_and, and_false, Bool.false_eq_true] at hopt'
         have hxM' : xM = c (Sum.inr (Sum.inl true)) () := rfl
         have hxL' : xL
             = c (Sum.inr (Sum.inr (true, true))) () := rfl
         rw [← hxM', ← hxL', e1, e2] at hopt'
-        simp only [sub_zero] at hopt'
+        simp only [add_zero, sub_zero] at hopt'
         linear_combination hopt'
   have hlow : t * Real.exp (-4)
         * (P.piLeaf d e () * delta / 2)
@@ -44366,7 +44366,7 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
     rw [← Real.exp_add]
     norm_num
   refine le_of_mul_le_mul_right ?_
-    (mul_pos (Real.exp_pos _) (mul_pos ht hdelta_pos))
+    (mul_pos (Real.exp_pos (-4)) (mul_pos ht hdelta_pos))
   have h4 : (4 * Real.exp 4 * t) * (Real.exp (-4) * (t * delta))
       = 4 * t ^ 2 * delta := by
     calc (4 * Real.exp 4 * t) * (Real.exp (-4) * (t * delta))
