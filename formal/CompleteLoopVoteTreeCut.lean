@@ -563,8 +563,8 @@ positive probability. -/
 structure VInf.SupportAlloc (hp : SupportProb W) : Prop where
   limits : ∀ j, Limits (W.house c) j (a j)
   pos : ∀ j n, Supported W n → 0 < cN (W.house c) (W.r c z) (W.y c z) j (a j) n
-  best : ∀ j b, Limits (W.house c) j b → (∀ n, Supported W n →
-      0 < cN (W.house c) (W.r c z) (W.y c z) j b n) →
+  best : ∀ j b, Limits (W.house c) j b →
+    (∀ n, 0 < cN (W.house c) (W.r c z) (W.y c z) j b n) →
     ∀ ε > 0, ∀ᶠ N in atTop,
       valN (W.at c z (W.y c z)) 0 j b N ≤
         valN (W.at c z (W.y c z)) 0 j (a j) N + ε
@@ -580,7 +580,7 @@ theorem VInf.Alloc.toSupportAlloc (hp : SupportProb W)
     (h : W.Alloc c z a) : W.SupportAlloc c z a hp where
   limits := h.limits
   pos := fun j n hn => h.pos j n
-  best := fun j b hb hpos ε hε => h.best j b hb (fun n => hpos n (hp.pr_pos n)) ε hε
+  best := h.best
   clear := fun n hn => h.clear n
   build := fun n hn => h.build n
   split_mem := fun n hn => h.split_mem n
