@@ -46227,7 +46227,7 @@ theorem weightedJoint_rho_ge_of_seqEquilibrium
   set xM := c (Sum.inr (Sum.inl d)) () with hxM_def
   have hxR_nn : 0 ≤ xR := (hfeas i).1 ()
   have hxM_le : xM ≤ 4 := by
-    rw [hxM_def, hmid_c]
+    rw [hmid_c]
     have hprod : (plans i).a0 () * sectorOutMid z () d ()
         ≤ 2 := by
       calc (plans i).a0 () * sectorOutMid z () d ()
@@ -46489,11 +46489,11 @@ theorem weightedJoint_piLeaf_ge_of_seqEquilibrium
   set xM := c (Sum.inr (Sum.inl d)) () with hxM_def
   set xL := c (Sum.inr (Sum.inr (d, e))) () with hxL_def
   have hxM_nn : 0 ≤ xM := by
-    rw [hxM_def, hmid_c]
+    rw [hmid_c]
     exact add_nonneg ((hfeas i).2.1 d ())
       (mul_nonneg ((hfeas i).2.2.2.1 ()) (hoM d ()).1)
   have hxL_le : xL ≤ 5 := by
-    rw [hxL_def, hleaf_c]
+    rw [hleaf_c]
     have hprod : (plans i).c1 d ()
         * sectorOutLeaf z () d e () ≤ 3 := by
       calc (plans i).c1 d () * sectorOutLeaf z () d e ()
