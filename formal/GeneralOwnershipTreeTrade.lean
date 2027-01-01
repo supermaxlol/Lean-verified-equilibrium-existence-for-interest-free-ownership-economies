@@ -55913,6 +55913,569 @@ theorem twoGroup_strictConcave_NEGATIVE :
       twoGroupBondPlans, twoGroupBasePlan, twoGroupGroup,
       twoGroupStrictBaseConsumption] at hcoord
 
+/-! ### Nonvacuous averaging and the bond condition
+under strict concavity (R42)
+
+Statement first. R41 left two gaps on its concrete
+witness: averaging was vacuous, since the base plans
+are group common with zero bonds, and the bond
+condition under strict concavity was stated unsettled
+in both directions. This round closes both on the
+same calibrated strictly concave economy, and the
+second gap is closed in the negative: strict
+concavity does not derive the bond condition. The
+construction offsets contingent strip purchases
+against bond holdings. At the explicit prices the
+contingent strip price is `1` at both nodes, so root
+spending and node resources depend on each node only
+through `a1 + b`, and consumption depends on neither
+`a1` nor `b`. Raising `a1` and lowering `b` by the
+same amount at a node therefore preserves every
+budget, the consumption bundle, optimality and, when
+the offsets cancel in aggregate, clearing. Two
+offsets of size `1 / 16` are superposed: a within
+group offset at each household favoured node, positive
+for households `0` and `2` and negative for `1` and
+`3`, and a cross group offset at the false node,
+positive for the false group and negative for the
+true group. The resulting plans form a sequential
+equilibrium of the strictly concave economy, are not
+group common in either group, so averaging is
+nonvacuous in holdings, and the false group aggregate
+bond holding at the false node is `-1 / 8`, so the
+bond condition fails. Composing
+`seqEquilibrium_groupAvg_strictConcave` by name, the
+averaged plans form a sequential equilibrium, are
+group common, preserve group aggregate bond holdings
+with averaged bonds `-1 / 16` and `1 / 16` at the
+false node, retain both bond condition equivalences
+and within group consumption uniqueness, and do not
+form an incomplete span equilibrium.
+`incZeroBondEconomy` fails for the strictly concave
+economy. This corrects the R41 closing statement that
+the bond condition under strict concavity was
+unsettled in both directions: it can fail, at an
+equilibrium with genuine within group holdings
+dispersion. Whether it must hold under additional
+primitives is not claimed.
+
+Status: PROVED as stated, PARTIAL as a general
+incomplete asset span sequential market. The instance
+is calibrated: prices are explicit and not formed,
+the unit contingent strip price is load bearing for
+the offset, the economy is mirror symmetric, and
+consumption averaging remains vacuous, forced by
+strict concavity; only holdings dispersion survives
+strictness. Unconditional heterogeneous or two group
+incomplete span existence, deriving the bond
+condition from stronger primitives, firm equilibrium
+existence, sequential price formation, leaf spot
+markets, strip equality in general and deriving box
+largeness or cap conditions remain OPEN.
+
+Overlap audit, exact names reused. Equilibrium of
+the offset plans composes
+`twoGroupStrictBasePlans_seqEquilibrium` by name
+componentwise through the offset invariance lemma
+below. Averaging, group common plans, bond constancy,
+aggregate preservation, the clearing form, both
+equivalences and consumption uniqueness compose
+`seqEquilibrium_groupAvg_strictConcave` by name.
+Strict concavity is `twoGroupStrictUtility_strictConcave`
+by name and box largeness is `twoGroupStrict_boxLarge`
+by name. No definition is restated.
+
+Leak table, R42.
+* Contingent strip purchases and bond legs: PAID
+  once in the root spot budget at bond price times
+  node value, resale and bond repayment PAID once in
+  node resources, both legs CANCEL in aggregate under
+  clearing. The offset moves value between the two
+  legs inside one household budget; no counterparty
+  is created or dropped, and issuance proceeds of new
+  strips are NOWHERE.
+* Averaging counterparty: NOWHERE. Averaging is a
+  symmetrisation of plans, not a trade; the averaged
+  bond legs in the NEGATIVE are exactly the cross
+  group legs the incomplete span reading cannot carry.
+* Intermediate and leaf output: PAID in kind once to
+  strip holders through the consumption plan; output
+  buyer as a cash counterparty of the sector is
+  NOWHERE.
+* Investment: zero at the corner tuple, vacuous in
+  this instance; investment supplier as a cash
+  counterparty is NOWHERE.
+* Sector profit `2` at sequential prices: retained
+  cash, sector node budgets and profit receiver as a
+  cash payment are NOWHERE; output is already paid in
+  kind through the strips and profit is not added to
+  wealth, so nothing is paid twice.
+* Utility weights are representation parameters paid
+  by nobody. Gap cash between strip price and
+  dividend value and sequential price formation
+  dynamics are NOWHERE.
+
+Witness and NEGATIVE. The headline below is itself
+the NEGATIVE, dropping exactly the bond condition
+with strict concavity, identical ranking and
+resources within each group, ranking reversal,
+nonvacuous within group holdings dispersion and
+every other R41 hypothesis retained. The witness
+content is the offset equilibrium itself with every
+conjunct retained. -/
+
+/-- Offset plans of the strictly concave variant: the
+group base plan with contingent purchases raised and
+bond holdings lowered by the superposed within group
+and cross group offsets of size `1 / 16`, so `a1 + b`
+equals the base value at every node. -/
+def twoGroupStrictOffsetPlans (i : Fin 4) :
+    SeqPlan Bool Bool Unit Unit :=
+  { twoGroupStrictBasePlans i with
+    a1 := fun d _ =>
+      (twoGroupStrictBasePlans i).a1 d ()
+        + (if d = twoGroupGroup i then
+            (if i = 0 ∨ i = 2 then 1 / 16 else -1 / 16)
+          else 0)
+        + (if d = false then
+            (if twoGroupGroup i = false then 1 / 16
+            else -1 / 16)
+          else 0)
+    b := fun d =>
+      - ((if d = twoGroupGroup i then
+            (if i = 0 ∨ i = 2 then 1 / 16 else -1 / 16)
+          else 0)
+        + (if d = false then
+            (if twoGroupGroup i = false then 1 / 16
+            else -1 / 16)
+          else 0)) }
+
+/-- Offset invariance assembly, PROVED as stated. Any
+plans with the base goods, root strip and final
+holdings, the base financing sum `a1 + b` at every
+node, nonnegative contingent purchases and exact
+contingent purchase and bond clearing form a
+sequential equilibrium of the strictly concave
+variant, composing the base equilibrium by name
+componentwise. Consumption, budgets and optimality
+are inherited; only holdings move. -/
+theorem twoGroupStrict_seqEquilibrium_of_offset
+    (plans : Fin 4 -> SeqPlan Bool Bool Unit Unit)
+    (hfields : ∀ i,
+      (plans i).xRoot = (twoGroupStrictBasePlans i).xRoot
+      ∧ (plans i).xMid = (twoGroupStrictBasePlans i).xMid
+      ∧ (plans i).xLeaf = (twoGroupStrictBasePlans i).xLeaf
+      ∧ (plans i).a0 = (twoGroupStrictBasePlans i).a0
+      ∧ (plans i).c1 = (twoGroupStrictBasePlans i).c1)
+    (hfin : ∀ i d,
+      (∑ k, twoGroupPrices.r1 d k * (plans i).a1 d k)
+          + (plans i).b d
+        = (∑ k, twoGroupPrices.r1 d k
+            * (twoGroupStrictBasePlans i).a1 d k)
+          + (twoGroupStrictBasePlans i).b d)
+    (ha1nn : ∀ i d k, 0 ≤ (plans i).a1 d k)
+    (ha1clear : ∀ d k, (∑ i, (plans i).a1 d k) = 1)
+    (hbondclear : ∀ d, (∑ i, (plans i).b d) = 0) :
+    seqEquilibrium twoGroupStrictJointEconomy
+      twoGroupPrices cornerSector plans := by
+  have hbase := twoGroupStrictBasePlans_seqEquilibrium
+  have hbundle : ∀ i, seqBundle (plans i)
+      = seqBundle (twoGroupStrictBasePlans i) := by
+    intro i
+    funext s
+    cases s with
+    | inl g =>
+        exact congrFun (hfields i).1 g
+    | inr s =>
+        cases s with
+        | inl dg =>
+            obtain ⟨d, g⟩ := dg
+            exact congrFun (congrFun (hfields i).2.1 d) g
+        | inr s =>
+            cases s with
+            | inl deg =>
+                obtain ⟨⟨d, e⟩, g⟩ := deg
+                exact congrFun
+                  (congrFun (congrFun (hfields i).2.2.1 d) e) g
+            | inr s =>
+                cases s with
+                | inl k =>
+                    exact congrFun (hfields i).2.2.2.1 k
+                | inr dk =>
+                    obtain ⟨d, k⟩ := dk
+                    exact congrFun
+                      (congrFun (hfields i).2.2.2.2 d) k
+  have hrootSpend : ∀ i, seqRootSpend twoGroupPrices
+        (plans i)
+      = seqRootSpend twoGroupPrices
+          (twoGroupStrictBasePlans i) := by
+    intro i
+    unfold seqRootSpend
+    rw [(hfields i).1, (hfields i).2.2.2.1]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro d _
+    congr 1
+    have h := hfin i d
+    linarith
+  have hmidSpend : ∀ i d, seqMidSpend twoGroupPrices
+        (plans i) d
+      = seqMidSpend twoGroupPrices
+          (twoGroupStrictBasePlans i) d := by
+    intro i d
+    unfold seqMidSpend
+    rw [(hfields i).2.1, (hfields i).2.2.1,
+      (hfields i).2.2.2.2]
+  have hmidRes : ∀ i d,
+      seqMidResources twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector i (plans i) d
+        = seqMidResources twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector i
+            (twoGroupStrictBasePlans i) d := by
+    intro i d
+    unfold seqMidResources
+    have h := hfin i d
+    linarith
+  refine ⟨hbase.1, fun i => ?_, fun i plan' hfeas' => ?_,
+    fun g => ?_, fun d g => ?_, fun d e g => ?_,
+    fun k => ?_, ha1clear, fun d k => ?_, hbondclear,
+    hbase.2.2.2.2.2.2.2.2.2.2.1,
+    hbase.2.2.2.2.2.2.2.2.2.2.2⟩
+  · have hb := (hbase.2.1 i)
+    have hfeas : seqFeasible twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector i (plans i) := by
+      refine ⟨?_, ?_, ?_, ?_, ha1nn i, ?_, ?_, fun d => ?_⟩
+      · rw [(hfields i).1]
+        exact hb.1.1
+      · rw [(hfields i).2.1]
+        exact hb.1.2.1
+      · rw [(hfields i).2.2.1]
+        exact hb.1.2.2.1
+      · rw [(hfields i).2.2.2.1]
+        exact hb.1.2.2.2.1
+      · rw [(hfields i).2.2.2.2]
+        exact hb.1.2.2.2.2.1
+      · unfold seqRootBudget
+        rw [hrootSpend i]
+        exact le_of_eq hb.2.1
+      · unfold seqMidBudget
+        rw [hmidSpend i d, hmidRes i d]
+        exact le_of_eq (hb.2.2.1 d)
+    exact ⟨hfeas, by rw [hrootSpend i]; exact hb.2.1,
+      fun d => by rw [hmidSpend i d, hmidRes i d];
+        exact hb.2.2.1 d,
+      seqFeasible_solvent twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector i (plans i) hfeas⟩
+  · have hopt := hbase.2.2.1 i plan' hfeas'
+    rw [hbundle i] at hopt ⊢
+    exact hopt
+  · have h := hbase.2.2.2.1 g
+    simp only [hfields] at h ⊢
+    exact h
+  · have h := hbase.2.2.2.2.1 d g
+    simp only [hfields] at h ⊢
+    exact h
+  · have h := hbase.2.2.2.2.2.1 d e g
+    simp only [hfields] at h ⊢
+    exact h
+  · have h := hbase.2.2.2.2.2.2.1 k
+    simp only [hfields] at h ⊢
+    exact h
+  · have h := hbase.2.2.2.2.2.2.2.2.1 d k
+    simp only [hfields] at h ⊢
+    exact h
+
+/-- The offset plans form a sequential equilibrium of
+the strictly concave variant, PROVED as stated by the
+offset invariance assembly by name. -/
+theorem twoGroupStrictOffsetPlans_seqEquilibrium :
+    seqEquilibrium twoGroupStrictJointEconomy
+      twoGroupPrices cornerSector
+      twoGroupStrictOffsetPlans := by
+  apply twoGroupStrict_seqEquilibrium_of_offset
+  · intro i
+    exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+  · intro i d
+    fin_cases i <;> cases d <;>
+      norm_num [twoGroupStrictOffsetPlans,
+        twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup, twoGroupPrices,
+        Finset.univ_unique]
+  · intro i d k
+    fin_cases i <;> cases d <;> cases k <;>
+      norm_num [twoGroupStrictOffsetPlans,
+        twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup]
+  · intro d k
+    cases d <;> cases k <;>
+      norm_num [twoGroupStrictOffsetPlans,
+        twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup, Fin.sum_univ_four]
+  · intro d
+    cases d <;>
+      norm_num [twoGroupStrictOffsetPlans, twoGroupGroup,
+        Fin.sum_univ_four]
+
+/-- Group hypotheses of the strictly concave variant,
+PROVED as stated: nonempty fibres of card two,
+identical ranking, theta and resources within each
+group, ranking reversal across groups and
+intermediate endowment difference. -/
+theorem twoGroupStrict_group_hypotheses :
+    (∃ i : Fin 4, twoGroupGroup i = false)
+    ∧ (∃ i : Fin 4, twoGroupGroup i = true)
+    ∧ Fintype.card {i : Fin 4 // twoGroupGroup i = false}
+        = 2
+    ∧ Fintype.card {i : Fin 4 // twoGroupGroup i = true}
+        = 2
+    ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+        ∀ c c' : Node Bool Bool -> Unit -> ℝ,
+          twoGroupStrictJointEconomy.E.U i c
+              ≤ twoGroupStrictJointEconomy.E.U i c'
+            ↔ twoGroupStrictJointEconomy.E.U j c
+              ≤ twoGroupStrictJointEconomy.E.U j c')
+    ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+        ∀ k, twoGroupStrictJointEconomy.E.theta i k
+          = twoGroupStrictJointEconomy.E.theta j k)
+    ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+        ∀ g, twoGroupStrictJointEconomy.E.omegaRoot i g
+          = twoGroupStrictJointEconomy.E.omegaRoot j g)
+    ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+        ∀ d g, twoGroupStrictJointEconomy.E.omegaMid i d g
+          = twoGroupStrictJointEconomy.E.omegaMid j d g)
+    ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+        ∀ d e g, twoGroupStrictJointEconomy.E.endowLeaf i d e g
+          = twoGroupStrictJointEconomy.E.endowLeaf j d e g)
+    ∧ twoGroupStrictUtility 0
+          (fun n g => twoGroupStrictBaseConsumption 0 n g
+            + if n = Sum.inr (Sum.inl true) then 1 else 0)
+        < twoGroupStrictUtility 0
+            (fun n g => twoGroupStrictBaseConsumption 0 n g
+              + if n = Sum.inr (Sum.inl false) then 1 else 0)
+    ∧ twoGroupStrictUtility 2
+          (fun n g => twoGroupStrictBaseConsumption 2 n g
+            + if n = Sum.inr (Sum.inl false) then 1 else 0)
+        < twoGroupStrictUtility 2
+            (fun n g => twoGroupStrictBaseConsumption 2 n g
+              + if n = Sum.inr (Sum.inl true) then 1 else 0)
+    ∧ twoGroupStrictJointEconomy.E.omegaMid 0 false ()
+        ≠ twoGroupStrictJointEconomy.E.omegaMid 2 false () := by
+  have hRank : ∀ i j : Fin 4,
+      twoGroupGroup i = twoGroupGroup j ->
+      ∀ c c' : Node Bool Bool -> Unit -> ℝ,
+        twoGroupStrictJointEconomy.E.U i c
+            ≤ twoGroupStrictJointEconomy.E.U i c'
+          ↔ twoGroupStrictJointEconomy.E.U j c
+            ≤ twoGroupStrictJointEconomy.E.U j c' := by
+    intro i j hij c c'
+    have hU : twoGroupStrictUtility i
+        = twoGroupStrictUtility j := by
+      unfold twoGroupStrictUtility
+      rw [hij]
+    show twoGroupStrictUtility i c
+          ≤ twoGroupStrictUtility i c'
+        ↔ twoGroupStrictUtility j c
+          ≤ twoGroupStrictUtility j c'
+    rw [hU]
+  have hOmegaMid : ∀ i j : Fin 4,
+      twoGroupGroup i = twoGroupGroup j ->
+      ∀ d g, twoGroupStrictJointEconomy.E.omegaMid i d g
+        = twoGroupStrictJointEconomy.E.omegaMid j d g := by
+    intro i j hij d g
+    show (if twoGroupGroup i = d then (1 : ℝ) else 1 / 2)
+      = if twoGroupGroup j = d then 1 else 1 / 2
+    rw [hij]
+  obtain ⟨hrev0, hrev2⟩ := twoGroupStrict_ranking_reversal
+  exact ⟨⟨0, rfl⟩, ⟨2, rfl⟩, by decide, by decide, hRank,
+    fun i j _ k => rfl, fun i j _ g => rfl, hOmegaMid,
+    fun i j _ d e g => rfl, hrev0, hrev2, by
+      norm_num [twoGroupStrictJointEconomy,
+        twoGroupStrictTreeEconomy, twoGroupTreeEconomy,
+        twoGroupGroup]⟩
+
+/-- R42 headline NEGATIVE, PROVED as stated for this
+fixed strictly concave two group instance and PARTIAL
+as a general incomplete asset span sequential market.
+Dropping exactly the bond condition with strict
+concavity and every other R41 hypothesis retained:
+the offset plans form a sequential equilibrium, are
+not group common in either group, and the false group
+aggregate bond holding at the false node is `-1 / 8`.
+Composing `seqEquilibrium_groupAvg_strictConcave` by
+name, averaged plans form a sequential equilibrium,
+are group common, preserve group aggregates with
+averaged bonds `-1 / 16` and `1 / 16` at the false
+node, retain both equivalences and consumption
+uniqueness, and do not form an incomplete span
+equilibrium. Averaging is nonvacuous and
+`incZeroBondEconomy` fails. Strict concavity does
+not derive the bond condition. -/
+theorem twoGroup_strictConcave_bond_NEGATIVE :
+    ∃ plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
+      seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          twoGroupStrictOffsetPlans
+      ∧ (∀ i, StrictConcaveOn ℝ Set.univ
+          (twoGroupStrictJointEconomy.E.U i))
+      ∧ (∃ i : Fin 4, twoGroupGroup i = false)
+      ∧ (∃ i : Fin 4, twoGroupGroup i = true)
+      ∧ Fintype.card {i : Fin 4 // twoGroupGroup i = false}
+          = 2
+      ∧ Fintype.card {i : Fin 4 // twoGroupGroup i = true}
+          = 2
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ c c' : Node Bool Bool -> Unit -> ℝ,
+            twoGroupStrictJointEconomy.E.U i c
+                ≤ twoGroupStrictJointEconomy.E.U i c'
+              ↔ twoGroupStrictJointEconomy.E.U j c
+                ≤ twoGroupStrictJointEconomy.E.U j c')
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ k, twoGroupStrictJointEconomy.E.theta i k
+            = twoGroupStrictJointEconomy.E.theta j k)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ g, twoGroupStrictJointEconomy.E.omegaRoot i g
+            = twoGroupStrictJointEconomy.E.omegaRoot j g)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ d g, twoGroupStrictJointEconomy.E.omegaMid i d g
+            = twoGroupStrictJointEconomy.E.omegaMid j d g)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ d e g, twoGroupStrictJointEconomy.E.endowLeaf i d e g
+            = twoGroupStrictJointEconomy.E.endowLeaf j d e g)
+      ∧ twoGroupStrictUtility 0
+            (fun n g => twoGroupStrictBaseConsumption 0 n g
+              + if n = Sum.inr (Sum.inl true) then 1 else 0)
+          < twoGroupStrictUtility 0
+              (fun n g => twoGroupStrictBaseConsumption 0 n g
+                + if n = Sum.inr (Sum.inl false) then 1 else 0)
+      ∧ twoGroupStrictUtility 2
+            (fun n g => twoGroupStrictBaseConsumption 2 n g
+              + if n = Sum.inr (Sum.inl false) then 1 else 0)
+          < twoGroupStrictUtility 2
+              (fun n g => twoGroupStrictBaseConsumption 2 n g
+                + if n = Sum.inr (Sum.inl true) then 1 else 0)
+      ∧ twoGroupStrictJointEconomy.E.omegaMid 0 false ()
+          ≠ twoGroupStrictJointEconomy.E.omegaMid 2 false ()
+      ∧ twoGroupStrictOffsetPlans 0
+          ≠ twoGroupStrictOffsetPlans 1
+      ∧ twoGroupStrictOffsetPlans 2
+          ≠ twoGroupStrictOffsetPlans 3
+      ∧ (twoGroupStrictOffsetPlans 0).b false = -1 / 8
+      ∧ (∑ i : {i : Fin 4 // twoGroupGroup i = false},
+            (twoGroupStrictOffsetPlans i.1).b false
+          = -1 / 8)
+      ∧ ¬ (∀ d, ∑ i : {i : Fin 4 // twoGroupGroup i = false},
+            (twoGroupStrictOffsetPlans i.1).b d = 0)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector plans'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          plans' i = plans' j)
+      ∧ plans' 0 ≠ twoGroupStrictOffsetPlans 0
+      ∧ (∀ (b : Bool) (d : Bool) (i0 : Fin 4),
+          twoGroupGroup i0 = b ->
+          (Fintype.card {i : Fin 4 // twoGroupGroup i = b} : ℝ)
+              * (plans' i0).b d
+            = ∑ i : {i : Fin 4 // twoGroupGroup i = b},
+                (twoGroupStrictOffsetPlans i.1).b d)
+      ∧ (plans' 0).b false = -1 / 16
+      ∧ (plans' 2).b false = 1 / 16
+      ∧ ((∀ d, ∑ i : {i : Fin 4 // twoGroupGroup i = false},
+              (twoGroupStrictOffsetPlans i.1).b d = 0)
+            ↔ ∀ i d, (plans' i).b d = 0)
+      ∧ ((∀ i d, (plans' i).b d = 0)
+            ↔ incEquilibrium twoGroupStrictJointEconomy
+                twoGroupPrices cornerSector
+                (fun i => incPlanOfSeq (plans' i)))
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          planLeafWithDividends (sectorOutMid cornerSector)
+              (sectorOutLeaf cornerSector)
+              (seqBundle (twoGroupStrictOffsetPlans i))
+            = planLeafWithDividends
+                (sectorOutMid cornerSector)
+                (sectorOutLeaf cornerSector)
+                (seqBundle (twoGroupStrictOffsetPlans j)))
+      ∧ ¬ (∀ i d, (plans' i).b d = 0)
+      ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (fun i => incPlanOfSeq (plans' i))
+      ∧ ¬ incZeroBondEconomy twoGroupStrictJointEconomy
+      ∧ jointLeafBoxLarge twoGroupStrictJointEconomy := by
+  obtain ⟨hfalse, htrue, hcardF, hcardT, hRank, hTheta,
+    hOmegaRoot, hOmegaMid, hOmegaLeaf, hrev0, hrev2,
+    hmidNe⟩ := twoGroupStrict_group_hypotheses
+  have hStrict : ∀ i, StrictConcaveOn ℝ Set.univ
+      (twoGroupStrictJointEconomy.E.U i) :=
+    fun i => twoGroupStrictUtility_strictConcave i
+  obtain ⟨plans', hseq', hcommon, _hbondconst, hagg,
+    _hclearform, hiff1, hiff2, hcons⟩ :=
+    seqEquilibrium_groupAvg_strictConcave
+      twoGroupStrictJointEconomy twoGroupGroup
+      hfalse htrue hRank hTheta hOmegaRoot hOmegaMid
+      hOmegaLeaf hStrict twoGroupPrices cornerSector
+      twoGroupStrictOffsetPlans
+      twoGroupStrictOffsetPlans_seqEquilibrium
+  have haggF : (∑ i : {i : Fin 4 // twoGroupGroup i = false},
+        (twoGroupStrictOffsetPlans i.1).b false
+      = -1 / 8) := by
+    have huniv : (Finset.univ :
+          Finset {i : Fin 4 // twoGroupGroup i = false})
+        = {⟨0, rfl⟩, ⟨1, rfl⟩} := by decide
+    rw [huniv, Finset.sum_pair (by decide)]
+    norm_num [twoGroupStrictOffsetPlans, twoGroupGroup]
+  have haggT : (∑ i : {i : Fin 4 // twoGroupGroup i = true},
+        (twoGroupStrictOffsetPlans i.1).b false
+      = 1 / 8) := by
+    have huniv : (Finset.univ :
+          Finset {i : Fin 4 // twoGroupGroup i = true})
+        = {⟨2, rfl⟩, ⟨3, rfl⟩} := by decide
+    rw [huniv, Finset.sum_pair (by decide)]
+    norm_num [twoGroupStrictOffsetPlans, twoGroupGroup]
+  have hcondNot : ¬ (∀ d,
+      ∑ i : {i : Fin 4 // twoGroupGroup i = false},
+          (twoGroupStrictOffsetPlans i.1).b d = 0) := by
+    intro h
+    have hF := h false
+    rw [haggF] at hF
+    norm_num at hF
+  have hb0 : (plans' 0).b false = -1 / 16 := by
+    have hpres := hagg false false 0 rfl
+    rw [hcardF, haggF] at hpres
+    norm_num at hpres ⊢
+    linarith
+  have hb2 : (plans' 2).b false = 1 / 16 := by
+    have hpres := hagg true false 2 rfl
+    rw [hcardT, haggT] at hpres
+    norm_num at hpres ⊢
+    linarith
+  have hnotzero : ¬ (∀ i d, (plans' i).b d = 0) := by
+    intro hallzero
+    rw [hallzero 0 false] at hb0
+    norm_num at hb0
+  refine ⟨plans', twoGroupStrictOffsetPlans_seqEquilibrium,
+    hStrict, hfalse, htrue, hcardF, hcardT, hRank, hTheta,
+    hOmegaRoot, hOmegaMid, hOmegaLeaf, hrev0, hrev2,
+    hmidNe, ?_, ?_, ?_, haggF, hcondNot, hseq', hcommon,
+    ?_, hagg, hb0, hb2, hiff1, hiff2, hcons, hnotzero,
+    ?_, ?_, twoGroupStrict_boxLarge⟩
+  · intro h
+    have hb := congrArg (fun p => p.b false) h
+    norm_num [twoGroupStrictOffsetPlans, twoGroupGroup] at hb
+  · intro h
+    have hb := congrArg (fun p => p.b true) h
+    norm_num [twoGroupStrictOffsetPlans, twoGroupGroup] at hb
+  · norm_num [twoGroupStrictOffsetPlans, twoGroupGroup]
+  · intro h
+    have hb := congrArg (fun p => p.b false) h
+    rw [hb0] at hb
+    norm_num [twoGroupStrictOffsetPlans, twoGroupGroup] at hb
+  · intro hinc
+    exact hnotzero (hiff2.mpr hinc)
+  · intro hzero
+    have hb := hzero twoGroupPrices cornerSector
+      twoGroupStrictOffsetPlans
+      twoGroupStrictOffsetPlans_seqEquilibrium 0 false
+    norm_num [twoGroupStrictOffsetPlans, twoGroupGroup] at hb
+
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -56960,3 +57523,8 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrict_ranking_reversal
 #print axioms GeneralOwnershipTreeTrade.twoGroup_strictConcave_twoGroup_exists
 #print axioms GeneralOwnershipTreeTrade.twoGroup_strictConcave_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlans
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrict_seqEquilibrium_of_offset
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlans_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrict_group_hypotheses
+#print axioms GeneralOwnershipTreeTrade.twoGroup_strictConcave_bond_NEGATIVE
