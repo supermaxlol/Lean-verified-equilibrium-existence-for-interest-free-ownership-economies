@@ -55141,8 +55141,12 @@ theorem twoGroupStrictUtility_strictConcave (i : Fin 4) :
 theorem twoGroupStrictUtility_continuous (i : Fin 4) :
     Continuous (twoGroupStrictUtility i) := by
   unfold twoGroupStrictUtility
-  cases hgroup : twoGroupGroup i <;>
-    simp only [hgroup, ite_true, ite_false] <;>
+  by_cases hgroup : twoGroupGroup i = false
+  · simp only [hgroup, eq_self_iff_true, ite_true]
+    continuity
+  · have htrue : twoGroupGroup i = true :=
+      Bool.eq_true_of_not_eq_false hgroup
+    simp only [htrue, Bool.true_eq_false, ite_false]
     continuity
 
 /-- The calibrated utility is strictly monotone in the
