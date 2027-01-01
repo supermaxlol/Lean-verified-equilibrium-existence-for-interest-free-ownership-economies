@@ -41977,6 +41977,703 @@ received by nobody, and sector profit receiver, output
 buyer and investment supplier as cash counterparties
 remain NOWHERE. -/
 
+/-! R30: equilibrium resale price positivity, settled
+exactly. PROVED as stated, PARTIAL as a general claim.
+General positivity is FALSE: with zero output
+technology the resale price is zero at equilibrium
+(`seqEquilibrium_r1_zero_NEGATIVE`), so no universal
+positivity theorem over joint leaf economies exists
+(`seqEquilibrium_r1_pos_universal_NEGATIVE`). The exact
+general statement is the dichotomy
+`seqEquilibrium_r1_pos_iff`: at any sequential
+equilibrium the resale price at a node is positive if
+and only if some leaf output below that node is
+positive, and zero if and only if every leaf output
+below that node is zero. On the exponential economy,
+sector profit maximality against the concrete
+technology (root stock one, identity depreciation,
+output attainable up to stock and cap ten) forces
+every leaf output to be at least one
+(`expJoint_sectorOutLeaf_ge_one_of_seqEquilibrium`),
+hence every resale price is positive there
+(`expJoint_r1_pos_of_seqEquilibrium`). The headline
+`jointLeaf_r1_pos_exists` composes the R29 headline by
+name, retains every R29 conjunction verbatim, and adds
+leaf output at least one, resale price positivity, the
+falsity of the R29 zero price antecedent at the
+returned equilibrium (that branch is vacuous there;
+the conditional theorem at arbitrary prices remains
+true as stated in R29), and the unconditional unboxed
+leaf NEGATIVE discharged from the R29 conditional
+branch. Caveats, worst first: general positivity is
+false, dropping exactly productive output technology;
+there is no uniform lower bound epsilon on the resale
+price, since leaf prices are unnormalised; no strip
+equality, Euler equality, price formation or marginal
+value statement is proved; positivity comes from
+household optimality with strict monotonicity plus
+sector maximality plus the concrete technology, and
+`divLeaf_pos_somewhere` is the wrong object and is not
+cited; clearing of final holdings to one at a zero
+price is realised in the NEGATIVE, so clearing is not
+load-bearing for positivity; the bump and comparator
+counterfactuals are unpaid, counterparty NOWHERE; the
+resale leg is PAID household to household and CANCELS
+in aggregate, the leaf dividend is PAID in kind once,
+the gap cash is NOWHERE, and sector profit receiver,
+output buyer and investment supplier remain NOWHERE;
+root strip price `q0` positivity is not claimed. -/
+
+/-- R30 exact dichotomy, general economy: at a
+sequential equilibrium the resale price at node `d`
+for sector `k` is positive if and only if some leaf
+output below `d` is positive, and zero if and only if
+every leaf output below `d` is zero. Forward by
+contradiction: at a zero resale price a household can
+raise its final contingent holding at `(d, k)` by one
+for free, since sequential feasibility has no cap on
+that holding, root spending and resources are
+unchanged, and node spending rises by zero; leaf
+consumption then rises weakly everywhere and strictly
+where output is positive, contradicting optimality by
+strict monotonicity. Reverse from the equilibrium
+strip bound: the resale price is at most the leaf
+dividend value, which is zero when every leaf output
+below the node is zero, with price nonnegativity. -/
+theorem seqEquilibrium_r1_pos_iff
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans)
+    (d : D) (k : K) :
+    (0 < P.r1 d k
+      <-> ∃ e g, 0 < sectorOutLeaf z k d e g)
+    ∧ (P.r1 d k = 0
+      <-> ∀ e g, sectorOutLeaf z k d e g = 0) := by
+  have hnn : ∀ k' d' e g, 0 ≤ sectorOutLeaf z k' d' e g := by
+    intro k' d' e g
+    have hmem := (mem_treeTupleSet.mp (heq.1 k').1).1
+    exact J.S.Φ_nonneg k' ((z k').2.1 d' e) 0
+      ((z k').2.2.2.2.2 d' e) (hmem.2.2.2.2.2 d' e) g
+  by_cases hex : ∃ e g, 0 < sectorOutLeaf z k d e g
+  · obtain ⟨e0, g0, hpos⟩ := hex
+    have hr1 : 0 < P.r1 d k := by
+      by_contra hcon
+      push Not at hcon
+      have hr10 : P.r1 d k = 0 :=
+        le_antisymm hcon (P.r1_nonneg d k)
+      obtain ⟨i⟩ := ‹Nonempty I›
+      set plan' : SeqPlan D L G K :=
+        { plans i with
+          c1 := fun d' k' => (plans i).c1 d' k'
+            + (if d' = d ∧ k' = k then 1 else 0) }
+      have hc1' : ∀ d' k', (plans i).c1 d' k'
+          ≤ plan'.c1 d' k' := by
+        intro d' k'
+        show (plans i).c1 d' k' ≤ (plans i).c1 d' k'
+          + (if d' = d ∧ k' = k then (1 : ℝ) else 0)
+        split_ifs <;> linarith
+      have hspend : ∀ d', seqMidSpend P plan' d'
+          = seqMidSpend P (plans i) d' := by
+        intro d'
+        unfold seqMidSpend
+        refine congrArg _ (congrArg _ ?_)
+        refine Finset.sum_congr rfl fun k' _ => ?_
+        show P.r1 d' k' * ((plans i).c1 d' k'
+            + (if d' = d ∧ k' = k then (1 : ℝ) else 0))
+          = P.r1 d' k' * (plans i).c1 d' k'
+        by_cases hcase : d' = d ∧ k' = k
+        · rw [if_pos hcase, hcase.1, hcase.2, hr10]
+          ring
+        · rw [if_neg hcase]
+          ring
+      have hfeas0 := (heq.2.1 i).1
+      have hfeas' : seqFeasible J P z i plan' := by
+        refine ⟨hfeas0.1, hfeas0.2.1, hfeas0.2.2.1,
+          hfeas0.2.2.2.1, hfeas0.2.2.2.2.1, ?_, ?_, ?_⟩
+        · intro d' k'
+          exact le_trans (hfeas0.2.2.2.2.2.1 d' k')
+            (hc1' d' k')
+        · exact hfeas0.2.2.2.2.2.2.1
+        · intro d'
+          have h := hfeas0.2.2.2.2.2.2.2 d'
+          unfold seqMidBudget at h ⊢
+          rw [hspend d']
+          exact h
+      have hopt := heq.2.2.1 i plan' hfeas'
+      have hstrict : J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (seqBundle (plans i)))
+          < J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (seqBundle plan')) := by
+        apply J.E.U_mono i
+        · intro n g
+          cases n with
+          | inl _u => exact le_refl _
+          | inr n =>
+              cases n with
+              | inl d' => exact le_refl _
+              | inr de =>
+                  obtain ⟨d', e⟩ := de
+                  show (plans i).xLeaf d' e g
+                      + ∑ k', (plans i).c1 d' k'
+                          * sectorOutLeaf z k' d' e g
+                    ≤ plan'.xLeaf d' e g
+                      + ∑ k', plan'.c1 d' k'
+                          * sectorOutLeaf z k' d' e g
+                  refine add_le_add (le_refl _) ?_
+                  refine Finset.sum_le_sum fun k' _ => ?_
+                  exact mul_le_mul_of_nonneg_right
+                    (hc1' d' k') (hnn k' d' e g)
+        · refine ⟨Sum.inr (Sum.inr (d, e0)), g0, ?_⟩
+          show (plans i).xLeaf d e0 g0
+              + ∑ k', (plans i).c1 d k'
+                  * sectorOutLeaf z k' d e0 g0
+            < plan'.xLeaf d e0 g0
+              + ∑ k', plan'.c1 d k'
+                  * sectorOutLeaf z k' d e0 g0
+          refine add_lt_add_left ?_ _
+          refine Finset.sum_lt_sum
+            (fun k' _ => mul_le_mul_of_nonneg_right
+              (hc1' d k') (hnn k' d e0 g0))
+            ⟨k, Finset.mem_univ k, ?_⟩
+          show (plans i).c1 d k
+              * sectorOutLeaf z k d e0 g0
+            < plan'.c1 d k * sectorOutLeaf z k d e0 g0
+          have hc1k : plan'.c1 d k
+              = (plans i).c1 d k + 1 := by
+            show (plans i).c1 d k
+                + (if d = d ∧ k = k then (1 : ℝ) else 0)
+              = (plans i).c1 d k + 1
+            rw [if_pos ⟨rfl, rfl⟩]
+          rw [hc1k]
+          have h := mul_lt_mul_of_pos_right
+            (show (plans i).c1 d k
+              < (plans i).c1 d k + 1 by linarith) hpos
+          linarith [h]
+      linarith [hopt, hstrict]
+    refine ⟨⟨fun _ => hex, fun _ => hr1⟩, ⟨fun h => ?_,
+      fun h => ?_⟩⟩
+    · exact absurd h (ne_of_gt hr1)
+    · rw [h e0 g0] at hpos
+      exact absurd hpos (lt_irrefl 0)
+  · push Not at hex
+    have hall : ∀ e g, sectorOutLeaf z k d e g = 0 :=
+      fun e g => le_antisymm (hex e g) (hnn k d e g)
+    have hr10 : P.r1 d k = 0 := by
+      have hle := heq.2.2.2.2.2.2.2.2.2.2.2 d k
+      have hval : seqDivValueMid P (sectorOutLeaf z) d k
+          = 0 := by
+        unfold seqDivValueMid
+        refine Finset.sum_eq_zero fun e _ => ?_
+        refine Finset.sum_eq_zero fun g _ => ?_
+        rw [hall e g, mul_zero]
+      rw [hval] at hle
+      exact le_antisymm hle (P.r1_nonneg d k)
+    refine ⟨⟨fun h => ?_, fun h => absurd h (by
+      push Not; exact hex)⟩, ⟨fun _ => hall,
+      fun _ => hr10⟩⟩
+    rw [hr10] at h
+    exact absurd h (lt_irrefl 0)
+
+/-- R30 sector maximality on the exponential economy:
+every leaf output at a sequential equilibrium is at
+least one. Comparator tuple with the same investments,
+branch stocks raised to the maximum of the old stock
+and one, leaf outputs raised to the maximum of the old
+output and one, and intermediate output unchanged;
+feasible since output is at most stock and at most ten,
+root stock is one, depreciation is the identity, and
+caps are unchanged. If some leaf output were below
+one, present value profit would rise strictly, since
+bond and leaf prices are positive, contradicting
+sector maximality. The comparator counterfactual is
+unpaid, counterparty NOWHERE. -/
+theorem expJoint_sectorOutLeaf_ge_one_of_seqEquilibrium
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit)
+    (heq : seqEquilibrium expJointEconomy P z plans)
+    (d : Bool) (e : Bool) :
+    1 ≤ sectorOutLeaf z () d e () := by
+  by_contra hcon
+  push Not at hcon
+  set w := z ()
+  have hmem := (mem_treeTupleSet.mp (heq.1 ()).1)
+  obtain ⟨⟨hsM, hsL, hiR, hiM, hoM, hoL, hrecM, hrecL⟩,
+    hcapR, hcapM⟩ := hmem
+  have hoM' : ∀ d' g, 0 ≤ w.2.2.2.2.1 d' g
+      ∧ w.2.2.2.2.1 d' g ≤ w.1 d' g
+      ∧ w.2.2.2.2.1 d' g ≤ 10 := fun d' => hoM d'
+  have hoL' : ∀ d' e' g, 0 ≤ w.2.2.2.2.2 d' e' g
+      ∧ w.2.2.2.2.2 d' e' g ≤ w.2.1 d' e' g
+      ∧ w.2.2.2.2.2 d' e' g ≤ 10 :=
+    fun d' e' => hoL d' e'
+  have hrecM' : ∀ d' g, w.1 d' g ≤ 1 + w.2.2.1 g :=
+    hrecM
+  have hrecL' : ∀ d' e' g,
+      w.2.1 d' e' g ≤ w.1 d' g + w.2.2.2.1 d' g :=
+    hrecL
+  set tuple : TreeTuple Bool Bool Unit :=
+    ((fun d' g => max (w.1 d' g) 1),
+      (fun d' e' g => max (w.2.1 d' e' g) 1),
+      w.2.2.1, w.2.2.2.1, w.2.2.2.2.1,
+      (fun d' e' g => max (w.2.2.2.2.2 d' e' g) 1))
+  have htuple_mem : tuple
+      ∈ treeTupleSet expJointEconomy.S () := by
+    rw [mem_treeTupleSet]
+    refine ⟨⟨fun d' g => le_trans zero_le_one
+        (le_max_right _ _),
+      fun d' e' g => le_trans zero_le_one
+        (le_max_right _ _),
+      hiR, hiM, fun d' g => ?_, fun d' e' g => ?_,
+      fun d' g => ?_, fun d' e' g => ?_⟩,
+      hcapR, hcapM⟩
+    · exact ⟨(hoM' d' g).1,
+        le_trans (hoM' d' g).2.1 (le_max_left _ _),
+        (hoM' d' g).2.2⟩
+    · refine ⟨le_trans zero_le_one (le_max_right _ _),
+        max_le (le_trans (hoL' d' e' g).2.1
+          (le_max_left _ _)) (le_max_right _ _),
+        max_le (hoL' d' e' g).2.2 (by norm_num)⟩
+    · show max (w.1 d' g) 1 ≤ 1 + w.2.2.1 g
+      exact max_le (hrecM' d' g)
+        (by linarith [hiR g])
+    · show max (w.2.1 d' e' g) 1
+        ≤ max (w.1 d' g) 1 + w.2.2.2.1 d' g
+      refine max_le ?_ ?_
+      · linarith [hrecL' d' e' g, le_max_left (w.1 d' g) 1]
+      · linarith [le_max_right (w.1 d' g) 1, hiM d' g]
+  have hmax : seqSectorProfit P tuple
+      ≤ seqSectorProfit P w :=
+    (heq.1 ()).2.1 tuple htuple_mem
+  have hprofit : seqSectorProfit P w
+      < seqSectorProfit P tuple := by
+    unfold seqSectorProfit sectorProfit
+    have hmid : (∑ d', ∑ g, (P.rho d' * P.piMid d' g)
+          * w.2.2.2.2.1 d' g)
+        = ∑ d', ∑ g, (P.rho d' * P.piMid d' g)
+          * tuple.2.2.2.2.1 d' g := rfl
+    have hleaf : (∑ d', ∑ e', ∑ g,
+          (P.rho d' * P.piLeaf d' e' g)
+            * w.2.2.2.2.2 d' e' g)
+        < ∑ d', ∑ e', ∑ g,
+          (P.rho d' * P.piLeaf d' e' g)
+            * tuple.2.2.2.2.2 d' e' g := by
+      refine Finset.sum_lt_sum (fun d' _ => ?_)
+        ⟨d, Finset.mem_univ d, ?_⟩
+      · refine Finset.sum_le_sum fun e' _ => ?_
+        refine Finset.sum_le_sum fun g _ => ?_
+        refine mul_le_mul_of_nonneg_left ?_
+          (mul_nonneg (P.rho_pos d').le
+            (P.piLeaf_pos d' e' g).le)
+        exact le_max_left _ _
+      · refine Finset.sum_lt_sum (fun e' _ => ?_)
+          ⟨e, Finset.mem_univ e, ?_⟩
+        · refine Finset.sum_le_sum fun g _ => ?_
+          refine mul_le_mul_of_nonneg_left ?_
+            (mul_nonneg (P.rho_pos d).le
+              (P.piLeaf_pos d e' g).le)
+          exact le_max_left _ _
+        · refine Finset.sum_lt_sum (fun g _ => ?_)
+            ⟨(), Finset.mem_univ (), ?_⟩
+          · refine mul_le_mul_of_nonneg_left ?_
+              (mul_nonneg (P.rho_pos d).le
+                (P.piLeaf_pos d e g).le)
+            exact le_max_left _ _
+          · have hcoeff : 0 < P.rho d * P.piLeaf d e () :=
+              mul_pos (P.rho_pos d) (P.piLeaf_pos d e ())
+            have hout : w.2.2.2.2.2 d e ()
+                < max (w.2.2.2.2.2 d e ()) 1 := by
+              rw [max_eq_right hcon.le]
+              exact hcon
+            exact mul_lt_mul_of_pos_left hout hcoeff
+    have hinvR : (∑ g, P.piRoot g * tuple.2.2.1 g)
+        = ∑ g, P.piRoot g * w.2.2.1 g := rfl
+    have hinvM : (∑ d', ∑ g, (P.rho d' * P.piMid d' g)
+          * tuple.2.2.2.1 d' g)
+        = ∑ d', ∑ g, (P.rho d' * P.piMid d' g)
+          * w.2.2.2.1 d' g := rfl
+    linarith [hmid, hleaf, hinvR, hinvM]
+  linarith [hmax, hprofit]
+
+/-- R30 resale positivity on the exponential economy,
+composing the exact dichotomy and the leaf output
+bound by name. No uniform lower bound is claimed,
+since leaf prices are unnormalised. -/
+theorem expJoint_r1_pos_of_seqEquilibrium
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit)
+    (heq : seqEquilibrium expJointEconomy P z plans)
+    (d : Bool) :
+    0 < P.r1 d () :=
+  ((seqEquilibrium_r1_pos_iff expJointEconomy P z plans
+    heq d ()).1).mpr
+    ⟨false, (), by
+      have h := expJoint_sectorOutLeaf_ge_one_of_seqEquilibrium
+        P z plans heq d false
+      linarith⟩
+
+/-- R30 zero output technology: the witness technology
+with productive output dropped exactly, output set
+the singleton zero at every stock and investment,
+bound zero, every other field inherited. -/
+def zeroTech : SectorTech Unit Bool Bool Unit :=
+  { jointWitnessTech with
+    Φ := fun _ _ _ => {0}
+    Φ_nonneg := by
+      intro k s inv out hout g
+      have h : out = 0 := Set.mem_singleton_iff.mp hout
+      rw [h]
+      exact le_refl 0
+    Φ_zero := by
+      intro k s _hs
+      exact Set.mem_singleton 0
+    Φ_zero_stock := by
+      intro k inv out hout g
+      have h : out = 0 := Set.mem_singleton_iff.mp hout
+      rw [h]
+      rfl
+    Φ_graph_convex := by
+      intro k w hw w' hw' a b ha hb _hab
+      obtain ⟨hw1, hw2, hw3⟩ := hw
+      obtain ⟨hw1', hw2', hw3'⟩ := hw'
+      have h3 : w.2.2 = 0 := Set.mem_singleton_iff.mp hw3
+      have h3' : w'.2.2 = 0 := Set.mem_singleton_iff.mp hw3'
+      refine ⟨fun g => ?_, fun g => ?_, ?_⟩
+      · simp only [Prod.fst_add, Prod.smul_fst,
+          Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+        exact add_nonneg (mul_nonneg ha (hw1 g))
+          (mul_nonneg hb (hw1' g))
+      · simp only [Prod.snd_add, Prod.smul_snd,
+          Prod.fst_add, Prod.smul_fst, Pi.add_apply,
+          Pi.smul_apply, smul_eq_mul]
+        exact add_nonneg (mul_nonneg ha (hw2 g))
+          (mul_nonneg hb (hw2' g))
+      · show (a • w + b • w').2.2 ∈ ({0} : Set (Unit -> ℝ))
+        simp [h3, h3']
+    Φ_graph_closed := by
+      intro k
+      have hset : GeneralOwnership.productionGraph
+            (fun _ _ => ({0} : Set (Unit -> ℝ)))
+          = (⋂ g, {w : (Unit -> ℝ) × (Unit -> ℝ)
+                × (Unit -> ℝ) | 0 ≤ w.1 g})
+            ∩ ((⋂ g, {w : (Unit -> ℝ) × (Unit -> ℝ)
+                × (Unit -> ℝ) | 0 ≤ w.2.1 g})
+            ∩ {w : (Unit -> ℝ) × (Unit -> ℝ)
+                × (Unit -> ℝ) | w.2.2 = 0}) := by
+        ext w
+        simp [GeneralOwnership.productionGraph]
+      rw [hset]
+      refine IsClosed.inter (isClosed_iInter fun g => ?_)
+        (IsClosed.inter (isClosed_iInter fun g => ?_) ?_)
+      · exact isClosed_le continuous_const
+          ((continuous_apply g).comp continuous_fst)
+      · exact isClosed_le continuous_const
+          ((continuous_apply g).comp
+            (continuous_fst.comp continuous_snd))
+      · exact isClosed_eq
+          (continuous_snd.comp continuous_snd)
+          continuous_const
+    bound := fun _ _ => 0
+    Φ_bound := by
+      intro k s inv out hout g
+      have h : out = 0 := Set.mem_singleton_iff.mp hout
+      rw [h]
+      exact le_refl 0 }
+
+/-- R30 zero output joint economy: exponential utility
+households, zero output technology, box bound `10`,
+cap affordability and leaf endowment positivity
+inherited, since cap and household economy match the
+exponential economy. -/
+def zeroJointEconomy :
+    JointLeafEconomy (Fin 2) Unit Bool Bool Unit where
+  E := expTreeEconomy
+  S := zeroTech
+  M := 10
+  M_pos := by norm_num
+  affordCap := expJointEconomy.affordCap
+  hendowLeaf_pos := expJointEconomy.hendowLeaf_pos
+
+/-- R30 NEGATIVE, dropping exactly productive output
+technology: on the zero output economy, with the same
+household economy, box bound and box largeness as the
+exponential economy, a sequential equilibrium exists
+by `jointLeaf_sequential_market_exists` by name and
+every resale price there is zero, since leaf output
+is zero and the strip bound caps the price at the
+zero dividend value. Clearing of final holdings to
+one at this zero price is realised here, so clearing
+does not force positivity. -/
+theorem seqEquilibrium_r1_zero_NEGATIVE :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium zeroJointEconomy P z plans
+      ∧ (∀ d, P.r1 d () = 0)
+      ∧ zeroJointEconomy.E = expJointEconomy.E
+      ∧ zeroJointEconomy.M = 10
+      ∧ jointLeafBoxLarge zeroJointEconomy := by
+  have hbox : jointLeafBoxLarge zeroJointEconomy :=
+    expJoint_boxLarge
+  obtain ⟨P, z, plans, heq⟩ :=
+    jointLeaf_sequential_market_exists zeroJointEconomy hbox
+  refine ⟨P, z, plans, heq, fun d => ?_, rfl, rfl, hbox⟩
+  have hout : ∀ e g, sectorOutLeaf z () d e g = 0 := by
+    intro e g
+    have hmem := (mem_treeTupleSet.mp (heq.1 ()).1).1
+    have hΦ := hmem.2.2.2.2.2 d e
+    have h : (z ()).2.2.2.2.2 d e = 0 :=
+      Set.mem_singleton_iff.mp hΦ
+    show (z ()).2.2.2.2.2 d e g = 0
+    rw [h]
+    rfl
+  have hle := heq.2.2.2.2.2.2.2.2.2.2.2 d ()
+  have hval : seqDivValueMid P (sectorOutLeaf z) d ()
+      = 0 := by
+    unfold seqDivValueMid
+    refine Finset.sum_eq_zero fun e _ => ?_
+    refine Finset.sum_eq_zero fun g _ => ?_
+    rw [hout e g, mul_zero]
+  rw [hval] at hle
+  exact le_antisymm hle (P.r1_nonneg d ())
+
+/-- R30 NEGATIVE corollary: universal resale price
+positivity over joint leaf economies in these types,
+even under box largeness, is false, by the zero
+output NEGATIVE by name. -/
+theorem seqEquilibrium_r1_pos_universal_NEGATIVE :
+    ¬ ∀ (J : JointLeafEconomy (Fin 2) Unit Bool Bool Unit),
+      jointLeafBoxLarge J ->
+      ∀ (P : SeqPrices Bool Bool Unit Unit)
+        (z : Unit -> TreeTuple Bool Bool Unit)
+        (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+        seqEquilibrium J P z plans ->
+        ∀ d, 0 < P.r1 d () := by
+  intro huniv
+  obtain ⟨P, z, plans, heq, hr1, -, -, hbox⟩ :=
+    seqEquilibrium_r1_zero_NEGATIVE
+  have hpos := huniv zeroJointEconomy hbox P z plans heq false
+  rw [hr1 false] at hpos
+  exact absurd hpos (lt_irrefl 0)
+
+/-- R30 headline, composing the R29 headline by name
+on the exponential utility economy: every R29
+conjunction retained verbatim, plus every leaf output
+at least one, every resale price positive, the R29
+zero price antecedent false at the returned
+equilibrium so that branch is vacuous there (the
+conditional theorem at arbitrary prices remains true
+as stated in R29), and the unconditional unboxed leaf
+NEGATIVE discharged from the R29 conditional branch
+at the now proved positive resale prices. No uniform
+lower bound on the resale price, strip equality,
+Euler equality or price formation is claimed. -/
+theorem jointLeaf_r1_pos_exists :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium expJointEconomy P z plans
+      ∧ (∀ i, hhStateLipschitzRegularity expJointEconomy P z
+            (sectorOutMid z) (sectorOutLeaf z) i)
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhSolventSet expJointEconomy P z i))
+      ∧ (∀ i, LipschitzOnWith
+            (Real.toNNReal (7 * hhLipC0 P (sectorOutMid z)
+              (sectorOutLeaf z)))
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhNonnegRootSolventSet expJointEconomy P z i))
+      ∧ (∀ i, ((plans i).xRoot, (plans i).a0, (plans i).a1,
+            (plans i).b)
+          ∈ hhNonnegRootSolventSet expJointEconomy P z i)
+      ∧ (∀ i, (∀ R B : ℝ, 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointDomain P z i R B))
+          ∧ ∃ R B : ℝ, 0 ≤ R ∧ 0 ≤ B
+            ∧ (((plans i).xRoot, (plans i).a0, (plans i).a1,
+                  (plans i).b),
+                sectorOutMid z, sectorOutLeaf z)
+              ∈ hhNonnegRootJointDomain P z i R B
+            ∧ LipschitzOnWith
+                (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+                (hhJointDividendValue P z i)
+                (hhNonnegRootJointDomain P z i R B))
+      ∧ (∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * Real.exp (R * B)
+                * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointSignedMidDomain P z i R B))
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhJointDividendValue P z i)
+            {q : hhJointStateDividend
+              | q.1 ∈ hhNonnegRootSolventSet
+                  expJointEconomy P z i
+                ∧ (∀ k, q.1.2.1 k ≤ 1)
+                ∧ (∀ k d g, 0 ≤ q.2.1 k d g)
+                ∧ (∀ k d e g, 0 ≤ q.2.2 k d e g)
+                ∧ q.2.2 ∈ Metric.closedBall 0 1})
+      ∧ (∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * Real.exp B
+                * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointSignedLeafDomain P z i R B))
+      ∧ ((∀ d, P.r1 d () = 0) ->
+            ∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointUnboxedLeafDomain P z i R B))
+      ∧ ((∃ d, 0 < P.r1 d ()) ->
+            ∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointUnboxedLeafDomain P z i 1 1))
+      ∧ (∀ d e, 1 ≤ sectorOutLeaf z () d e ())
+      ∧ (∀ d, 0 < P.r1 d ())
+      ∧ ¬ (∀ d, P.r1 d () = 0)
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhJointDividendValue P z i)
+            (hhNonnegRootJointUnboxedLeafDomain P z i 1 1)) := by
+  obtain ⟨P, z, plans, heq, hlip, hneg, hglob, hmem,
+    hjoint, hsignedMid, hunboxedMid, hsignedLeaf,
+    hunboxedLeafZero, hunboxedLeafPos⟩ :=
+    jointLeaf_signedLeaf_boxNecessity_exists
+  have hout : ∀ d e, 1 ≤ sectorOutLeaf z () d e () :=
+    fun d e =>
+      expJoint_sectorOutLeaf_ge_one_of_seqEquilibrium
+        P z plans heq d e
+  have hr1 : ∀ d, 0 < P.r1 d () :=
+    fun d => expJoint_r1_pos_of_seqEquilibrium
+      P z plans heq d
+  exact ⟨P, z, plans, heq, hlip, hneg, hglob, hmem, hjoint,
+    hsignedMid, hunboxedMid, hsignedLeaf, hunboxedLeafZero,
+    hunboxedLeafPos, hout, hr1,
+    fun hall => by
+      have h := hr1 false
+      rw [hall false] at h
+      exact absurd h (lt_irrefl 0),
+    hunboxedLeafPos ⟨false, hr1 false⟩⟩
+
+/-- R30 witness, applying the headline by name and
+retaining its conjunctions, with box bound `10` and
+box largeness. -/
+theorem jointLeaf_r1_pos_witness :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium expJointEconomy P z plans
+      ∧ (∀ i, hhStateLipschitzRegularity expJointEconomy P z
+            (sectorOutMid z) (sectorOutLeaf z) i)
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhSolventSet expJointEconomy P z i))
+      ∧ (∀ i, LipschitzOnWith
+            (Real.toNNReal (7 * hhLipC0 P (sectorOutMid z)
+              (sectorOutLeaf z)))
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhNonnegRootSolventSet expJointEconomy P z i))
+      ∧ (∀ i, ((plans i).xRoot, (plans i).a0, (plans i).a1,
+            (plans i).b)
+          ∈ hhNonnegRootSolventSet expJointEconomy P z i)
+      ∧ (∀ i, (∀ R B : ℝ, 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointDomain P z i R B))
+          ∧ ∃ R B : ℝ, 0 ≤ R ∧ 0 ≤ B
+            ∧ (((plans i).xRoot, (plans i).a0, (plans i).a1,
+                  (plans i).b),
+                sectorOutMid z, sectorOutLeaf z)
+              ∈ hhNonnegRootJointDomain P z i R B
+            ∧ LipschitzOnWith
+                (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+                (hhJointDividendValue P z i)
+                (hhNonnegRootJointDomain P z i R B))
+      ∧ (∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * Real.exp (R * B)
+                * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointSignedMidDomain P z i R B))
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhJointDividendValue P z i)
+            {q : hhJointStateDividend
+              | q.1 ∈ hhNonnegRootSolventSet
+                  expJointEconomy P z i
+                ∧ (∀ k, q.1.2.1 k ≤ 1)
+                ∧ (∀ k d g, 0 ≤ q.2.1 k d g)
+                ∧ (∀ k d e g, 0 ≤ q.2.2 k d e g)
+                ∧ q.2.2 ∈ Metric.closedBall 0 1})
+      ∧ (∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * Real.exp B
+                * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointSignedLeafDomain P z i R B))
+      ∧ ((∀ d, P.r1 d () = 0) ->
+            ∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointUnboxedLeafDomain P z i R B))
+      ∧ ((∃ d, 0 < P.r1 d ()) ->
+            ∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointUnboxedLeafDomain P z i 1 1))
+      ∧ (∀ d e, 1 ≤ sectorOutLeaf z () d e ())
+      ∧ (∀ d, 0 < P.r1 d ())
+      ∧ ¬ (∀ d, P.r1 d () = 0)
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhJointDividendValue P z i)
+            (hhNonnegRootJointUnboxedLeafDomain P z i 1 1))
+      ∧ expJointEconomy.M = 10
+      ∧ jointLeafBoxLarge expJointEconomy := by
+  obtain ⟨P, z, plans, heq, hlip, hneg, hglob, hmem,
+    hjoint, hsignedMid, hunboxedMid, hsignedLeaf,
+    hunboxedLeafZero, hunboxedLeafPos, hout, hr1,
+    hnotzero, hunboxedNeg⟩ :=
+    jointLeaf_r1_pos_exists
+  exact ⟨P, z, plans, heq, hlip, hneg, hglob, hmem, hjoint,
+    hsignedMid, hunboxedMid, hsignedLeaf, hunboxedLeafZero,
+    hunboxedLeafPos, hout, hr1, hnotzero, hunboxedNeg,
+    rfl, expJoint_boxLarge⟩
+
+/-! R30 closing limits. Proved in this round: the
+exact general dichotomy for the resale price against
+leaf output positivity; leaf output at least one and
+resale price positivity on the exponential economy;
+the NEGATIVE dropping exactly productive output
+technology, with the same household economy, box bound
+and box largeness, where every resale price is zero;
+the falsity of universal positivity; and the headline
+composing R29 by name with the unconditional unboxed
+leaf NEGATIVE. Not proved: a uniform lower bound on
+the resale price, strip equality, Euler equality,
+price formation, marginal value, root strip price
+positivity, both dividends signed at once, a uniform
+Lipschitz constant over radii, regularity in prices or
+the sector tuple, a priori equilibrium radii, the
+general economy beyond exponential utility for the
+output bound, or differentiability. The bump and
+comparator counterfactuals are unpaid, counterparty
+NOWHERE. The resale leg is PAID household to household
+and CANCELS in aggregate, the leaf dividend is PAID
+in kind once, the gap cash is NOWHERE, and sector
+profit receiver, output buyer and investment supplier
+as cash counterparties remain NOWHERE. -/
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -42831,3 +43528,12 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.household_jointDividend_unboxedLeaf_lipschitz_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_signedLeaf_boxNecessity_exists
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_signedLeaf_boxNecessity_witness
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_r1_pos_iff
+#print axioms GeneralOwnershipTreeTrade.expJoint_sectorOutLeaf_ge_one_of_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.expJoint_r1_pos_of_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.zeroTech
+#print axioms GeneralOwnershipTreeTrade.zeroJointEconomy
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_r1_zero_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_r1_pos_universal_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_r1_pos_exists
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_r1_pos_witness
