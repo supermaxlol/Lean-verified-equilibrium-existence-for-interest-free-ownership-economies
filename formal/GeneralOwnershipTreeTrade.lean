@@ -56161,13 +56161,19 @@ theorem twoGroupStrict_seqEquilibrium_of_offset
       · unfold seqMidBudget
         rw [hmidSpend i d, hmidRes i d]
         exact le_of_eq (hb.2.2.1 d)
+    have hmidEq : ∀ d, seqMidSpend twoGroupPrices
+          (plans i) d
+        = seqMidResources twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector i (plans i) d := by
+      intro d
+      rw [hmidSpend i d, hmidRes i d]
+      exact hb.2.2.1 d
     exact ⟨hfeas, by rw [hrootSpend i]; exact hb.2.1,
-      fun d => by rw [hmidSpend i d, hmidRes i d];
-        exact hb.2.2.1 d,
+      hmidEq,
       seqFeasible_solvent twoGroupStrictJointEconomy
         twoGroupPrices cornerSector i (plans i) hfeas⟩
   · have hopt := hbase.2.2.1 i plan' hfeas'
-    rw [hbundle i] at hopt ⊢
+    rw [hbundle i]
     exact hopt
   · have h := hbase.2.2.2.1 g
     simp only [hfields] at h ⊢
