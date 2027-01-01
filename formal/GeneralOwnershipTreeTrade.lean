@@ -51740,10 +51740,16 @@ most dividend value, with equality only under the
 named interiority conditions of R10 and R12.
 
 Overlap audit, exact names reused. The group average
-is `finAvgSeqPlan` by name at the fibre subtype index,
-and budget and bundle linearity compose
-`seqRootSpend_finAvg`, `seqMidSpend_finAvg` and
-`seqBundle_finAvg` by name at the subtype. Optimality
+is `finAvgSeqPlan` by name at the fibre subtype index.
+Budget and bundle linearity at the subtype are
+reproved relativised from a fibre coordinate linearity
+lemma, pattern reuse from R38: the R38 linearity
+lemmas cannot be composed by name at the subtype,
+since `seqMidResources_finAvg` has its index tied to
+the household type of the economy and the other
+linearity lemmas carry a nonempty index instance that
+the fibre subtype does not supply by instance
+search. Optimality
 of the average composes
 `utilityLeafWithDividends_concave` by name through
 Jensen `ConcaveOn.le_map_sum` at equal weights over
@@ -51764,7 +51770,8 @@ and resource transfer are reproved relativised to a
 group pair; that is pattern reuse from R38, named as
 such, and no R38 headline is reproved. New
 declarations are only the group average plan, its
-group equality, the coordinate clearing sum, the
+group equality, fibre coordinate linearity, the
+coordinate clearing sum, the
 relativised resource and feasibility transfer lemmas,
 node resources at the group average, the general bond
 equivalence lemma, the two group headline, the
@@ -51867,6 +51874,36 @@ theorem groupAvgSeqPlan_eq_of_group_eq
   unfold groupAvgSeqPlan
   rw [hij]
 
+/-- A price weighted sum of a within group average is
+the within group average of the price weighted sums,
+the R38 coordinate linearity pattern relativised to
+the fibre subtype. -/
+theorem sum_mul_fibre_average {α : Type*} [Fintype α]
+    (group : I -> Bool) (i : I) (f : α -> ℝ)
+    (x : I -> α -> ℝ) :
+    (∑ g, f g * ((∑ j : {j // group j = group i},
+          x j.1 g)
+        / (Fintype.card {j // group j = group i} : ℝ)))
+      = (∑ j : {j // group j = group i},
+          ∑ g, f g * x j.1 g)
+        / (Fintype.card {j // group j = group i} : ℝ) := by
+  calc (∑ g, f g * ((∑ j : {j // group j = group i},
+            x j.1 g)
+          / (Fintype.card {j // group j = group i} : ℝ)))
+      = ∑ g, (∑ j : {j // group j = group i},
+            f g * x j.1 g)
+          / (Fintype.card {j // group j = group i} : ℝ) :=
+        Finset.sum_congr rfl fun g _ => by
+          rw [← mul_div_assoc, Finset.mul_sum]
+    _ = (∑ g, ∑ j : {j // group j = group i},
+            f g * x j.1 g)
+          / (Fintype.card {j // group j = group i} : ℝ) :=
+        by rw [← Finset.sum_div]
+    _ = (∑ j : {j // group j = group i},
+            ∑ g, f g * x j.1 g)
+          / (Fintype.card {j // group j = group i} : ℝ) := by
+        rw [Finset.sum_comm]
+
 /-- Coordinate clearing for group averaging: summing
 the within group average of any coordinate over all
 households returns the original aggregate, by
@@ -51885,13 +51922,13 @@ theorem sum_group_average_coord (group : I -> Bool)
     intro b
     cases b
     · obtain ⟨i, hi⟩ := hfalse
-      haveI : Nonempty {i // group i = false} :=
-        ⟨⟨i, hi⟩⟩
-      exact Nat.cast_ne_zero.mpr Fintype.card_pos.ne'
+      exact Nat.cast_ne_zero.mpr
+        (@Fintype.card_pos {i // group i = false} _
+          ⟨⟨i, hi⟩⟩).ne'
     · obtain ⟨i, hi⟩ := htrue
-      haveI : Nonempty {i // group i = true} :=
-        ⟨⟨i, hi⟩⟩
-      exact Nat.cast_ne_zero.mpr Fintype.card_pos.ne'
+      exact Nat.cast_ne_zero.mpr
+        (@Fintype.card_pos {i // group i = true} _
+          ⟨⟨i, hi⟩⟩).ne'
   have hfibre : ∀ b : Bool,
       (∑ i : {i // group i = b},
           (∑ j : {j // group j = group i.1}, f j.1)
@@ -51909,6 +51946,7 @@ theorem sum_group_average_coord (group : I -> Bool)
       rw [i.2]
     simp only [hterm, Finset.sum_const, Finset.card_univ,
       nsmul_eq_mul]
+    rw [← mul_div_assoc]
     exact mul_div_cancel_left₀ _ (hcard b)
   calc (∑ i, (∑ j : {j // group j = group i}, f j.1)
           / (Fintype.card {j // group j = group i} : ℝ))
@@ -52023,8 +52061,8 @@ theorem seqFeasible_of_group
 /-- Node spot resources at the group average plan,
 expanded: node endowment value plus the within group
 average of contingent resale proceeds and bond
-repayment, composing `seqMidResources_finAvg` by name
-at the fibre subtype. -/
+repayment, by fibre coordinate linearity at the
+subtype. -/
 theorem seqMidResources_groupAvg
     (J : JointLeafEconomy I K D L G) (group : I -> Bool)
     (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
@@ -52036,9 +52074,10 @@ theorem seqMidResources_groupAvg
             ((∑ k, P.r1 d k * (plans j.1).a1 d k)
               + (plans j.1).b d))
           / (Fintype.card {j // group j = group i}
-            : ℝ) :=
-  seqMidResources_finAvg J P z i
-    (fun j : {j // group j = group i} => plans j.1) d
+            : ℝ) := by
+  unfold seqMidResources groupAvgSeqPlan
+  simp only [finAvgSeqPlan, sum_mul_fibre_average]
+  rw [add_assoc, ← add_div, ← Finset.sum_add_distrib]
 
 /-- General bond equivalence at any sequential
 equilibrium: every bond holding zero exactly when the
@@ -52071,9 +52110,12 @@ theorem incEquilibrium_iff_bond_zero_of_seqEquilibrium
     have hspend :
         incMidSpend P (incPlanOfSeq (plans i)) d
           = seqMidSpend P (plans i) d := rfl
+    have hres :
+        incMidResources J P z i (incPlanOfSeq (plans i)) d
+          = seqNodeEndowmentValue J P z i d
+            + ∑ k, P.r1 d k * (plans i).a1 d k := rfl
+    rw [hres] at hincmid
     unfold seqMidResources at hseqmid
-    unfold incMidResources incNodeTransfer at hincmid
-    simp only [incPlanOfSeq] at hincmid
     linarith
 
 /-- R39 headline, PROVED as stated as a conditional
@@ -52152,19 +52194,19 @@ theorem seqEquilibrium_groupAvg_bond_condition
     intro b
     cases b
     · obtain ⟨i, hi⟩ := hfalse
-      haveI : Nonempty {i // group i = false} :=
-        ⟨⟨i, hi⟩⟩
-      exact Nat.cast_ne_zero.mpr Fintype.card_pos.ne'
+      exact Nat.cast_ne_zero.mpr
+        (@Fintype.card_pos {i // group i = false} _
+          ⟨⟨i, hi⟩⟩).ne'
     · obtain ⟨i, hi⟩ := htrue
-      haveI : Nonempty {i // group i = true} :=
-        ⟨⟨i, hi⟩⟩
-      exact Nat.cast_ne_zero.mpr Fintype.card_pos.ne'
+      exact Nat.cast_ne_zero.mpr
+        (@Fintype.card_pos {i // group i = true} _
+          ⟨⟨i, hi⟩⟩).ne'
   have hn : ∀ i,
       (Fintype.card {j // group j = group i} : ℝ) ≠ 0 := by
     intro i
-    haveI : Nonempty {j // group j = group i} :=
-      ⟨⟨i, rfl⟩⟩
-    exact Nat.cast_ne_zero.mpr Fintype.card_pos.ne'
+    exact Nat.cast_ne_zero.mpr
+      (@Fintype.card_pos {j // group j = group i} _
+        ⟨⟨i, rfl⟩⟩).ne'
   have hfeas_transfer : ∀ i j, group j = group i ->
       seqFeasible J P z i (plans j) :=
     fun i j hij => seqFeasible_of_group J group P z hij
@@ -52223,9 +52265,94 @@ theorem seqEquilibrium_groupAvg_bond_condition
           seqBundle (plans j.1))
         (fun j _ => by positivity) hsumw
         (fun j _ => Set.mem_univ _)
-    rw [← seqBundle_finAvg
-      (fun j : {j // group j = group i} =>
-        plans j.1)] at hconc
+    have hbundle :
+        seqBundle (groupAvgSeqPlan group plans i)
+          = ∑ j : {j // group j = group i},
+              (1 / (Fintype.card {j // group j = group i}
+                  : ℝ))
+                • seqBundle (plans j.1) := by
+      funext s
+      cases s with
+      | inl g =>
+          simp only [Finset.sum_apply, Pi.smul_apply,
+            smul_eq_mul]
+          show (∑ j : {j // group j = group i},
+                (plans j.1).xRoot g)
+              / (Fintype.card {j // group j = group i}
+                : ℝ)
+            = ∑ j : {j // group j = group i},
+                (1 / (Fintype.card {j // group j = group i}
+                    : ℝ))
+                  * (plans j.1).xRoot g
+          rw [Finset.sum_div]
+          exact Finset.sum_congr rfl fun j _ => by ring
+      | inr s =>
+          cases s with
+          | inl dg =>
+              obtain ⟨d, g⟩ := dg
+              simp only [Finset.sum_apply, Pi.smul_apply,
+                smul_eq_mul]
+              show (∑ j : {j // group j = group i},
+                    (plans j.1).xMid d g)
+                  / (Fintype.card {j // group j = group i}
+                    : ℝ)
+                = ∑ j : {j // group j = group i},
+                    (1 / (Fintype.card
+                        {j // group j = group i} : ℝ))
+                      * (plans j.1).xMid d g
+              rw [Finset.sum_div]
+              exact Finset.sum_congr rfl fun j _ => by ring
+          | inr s =>
+              cases s with
+              | inl deg =>
+                  obtain ⟨⟨d, e⟩, g⟩ := deg
+                  simp only [Finset.sum_apply,
+                    Pi.smul_apply, smul_eq_mul]
+                  show (∑ j : {j // group j = group i},
+                        (plans j.1).xLeaf d e g)
+                      / (Fintype.card
+                          {j // group j = group i} : ℝ)
+                    = ∑ j : {j // group j = group i},
+                        (1 / (Fintype.card
+                            {j // group j = group i} : ℝ))
+                          * (plans j.1).xLeaf d e g
+                  rw [Finset.sum_div]
+                  exact Finset.sum_congr rfl
+                    fun j _ => by ring
+              | inr s =>
+                  cases s with
+                  | inl k =>
+                      simp only [Finset.sum_apply,
+                        Pi.smul_apply, smul_eq_mul]
+                      show (∑ j : {j // group j = group i},
+                            (plans j.1).a0 k)
+                          / (Fintype.card
+                              {j // group j = group i} : ℝ)
+                        = ∑ j : {j // group j = group i},
+                            (1 / (Fintype.card
+                                {j // group j = group i}
+                                : ℝ))
+                              * (plans j.1).a0 k
+                      rw [Finset.sum_div]
+                      exact Finset.sum_congr rfl
+                        fun j _ => by ring
+                  | inr dk =>
+                      obtain ⟨d, k⟩ := dk
+                      simp only [Finset.sum_apply,
+                        Pi.smul_apply, smul_eq_mul]
+                      show (∑ j : {j // group j = group i},
+                            (plans j.1).c1 d k)
+                          / (Fintype.card
+                              {j // group j = group i} : ℝ)
+                        = ∑ j : {j // group j = group i},
+                            (1 / (Fintype.card
+                                {j // group j = group i}
+                                : ℝ))
+                              * (plans j.1).c1 d k
+                      rw [Finset.sum_div]
+                      exact Finset.sum_congr rfl
+                        fun j _ => by ring
+    rw [← hbundle] at hconc
     have hLHS :
         (∑ j : {j // group j = group i},
             (1 / (Fintype.card {j // group j = group i}
@@ -52262,12 +52389,55 @@ theorem seqEquilibrium_groupAvg_bond_condition
       seqRootSpend P (groupAvgSeqPlan group plans i)
         = seqRootResources J P z i := by
     intro i
-    show seqRootSpend P
-          (finAvgSeqPlan
-            (fun j : {j // group j = group i} =>
-              plans j.1))
-        = seqRootResources J P z i
-    rw [seqRootSpend_finAvg]
+    have hspend :
+        seqRootSpend P (groupAvgSeqPlan group plans i)
+          = (∑ j : {j // group j = group i},
+              seqRootSpend P (plans j.1))
+            / (Fintype.card {j // group j = group i}
+              : ℝ) := by
+      unfold seqRootSpend
+      simp only [groupAvgSeqPlan, finAvgSeqPlan,
+        sum_mul_fibre_average]
+      have hthird :
+          (∑ d, P.rho d
+              * ((∑ j : {j // group j = group i},
+                    ∑ k, P.r1 d k * (plans j.1).a1 d k)
+                  / (Fintype.card {j // group j = group i}
+                    : ℝ)
+                + (∑ j : {j // group j = group i},
+                    (plans j.1).b d)
+                  / (Fintype.card {j // group j = group i}
+                    : ℝ)))
+            = (∑ j : {j // group j = group i},
+                ∑ d, P.rho d
+                  * ((∑ k, P.r1 d k * (plans j.1).a1 d k)
+                    + (plans j.1).b d))
+              / (Fintype.card {j // group j = group i}
+                : ℝ) := by
+        have h1 : ∀ d,
+            (∑ j : {j // group j = group i},
+                  ∑ k, P.r1 d k * (plans j.1).a1 d k)
+                / (Fintype.card {j // group j = group i}
+                  : ℝ)
+              + (∑ j : {j // group j = group i},
+                  (plans j.1).b d)
+                / (Fintype.card {j // group j = group i}
+                  : ℝ)
+              = (∑ j : {j // group j = group i},
+                  ((∑ k, P.r1 d k * (plans j.1).a1 d k)
+                    + (plans j.1).b d))
+                / (Fintype.card {j // group j = group i}
+                  : ℝ) := by
+          intro d
+          rw [← add_div, ← Finset.sum_add_distrib]
+        simp only [h1]
+        exact sum_mul_fibre_average group i P.rho
+          (fun j d => (∑ k, P.r1 d k * (plans j).a1 d k)
+            + (plans j).b d)
+      rw [hthird, ← add_div, ← add_div,
+        ← Finset.sum_add_distrib,
+        ← Finset.sum_add_distrib]
+    rw [hspend]
     have hterm : ∀ j : {j // group j = group i},
         seqRootSpend P (plans j.1)
           = seqRootResources J P z i := by
@@ -52283,13 +52453,31 @@ theorem seqEquilibrium_groupAvg_bond_condition
         = seqMidResources J P z i
             (groupAvgSeqPlan group plans i) d := by
     intro i d
-    show seqMidSpend P
-          (finAvgSeqPlan
-            (fun j : {j // group j = group i} =>
-              plans j.1)) d
-        = seqMidResources J P z i
-            (groupAvgSeqPlan group plans i) d
-    rw [seqMidSpend_finAvg,
+    have hspend :
+        seqMidSpend P (groupAvgSeqPlan group plans i) d
+          = (∑ j : {j // group j = group i},
+              seqMidSpend P (plans j.1) d)
+            / (Fintype.card {j // group j = group i}
+              : ℝ) := by
+      unfold seqMidSpend
+      simp only [groupAvgSeqPlan, finAvgSeqPlan,
+        sum_mul_fibre_average]
+      have hleaf :
+          (∑ e, (∑ j : {j // group j = group i},
+                ∑ g, P.piLeaf d e g
+                  * (plans j.1).xLeaf d e g)
+              / (Fintype.card {j // group j = group i}
+                : ℝ))
+            = (∑ j : {j // group j = group i},
+                ∑ e, ∑ g, P.piLeaf d e g
+                  * (plans j.1).xLeaf d e g)
+              / (Fintype.card {j // group j = group i}
+                : ℝ) := by
+        rw [← Finset.sum_div, Finset.sum_comm]
+      rw [hleaf, ← add_div, ← add_div,
+        ← Finset.sum_add_distrib,
+        ← Finset.sum_add_distrib]
+    rw [hspend,
       seqMidResources_groupAvg J group P z i plans d]
     have hterm : ∀ j : {j // group j = group i},
         seqMidSpend P (plans j.1) d
@@ -52384,7 +52572,8 @@ theorem seqEquilibrium_groupAvg_bond_condition
               : ℝ))
           + ∑ k, (z k).2.2.1 g
         = ∑ i, J.E.omegaRoot i g
-      rw [sum_group_average_coord group hfalse htrue]
+      rw [sum_group_average_coord group hfalse htrue
+        (fun i => (plans i).xRoot g)]
       exact hclearR g
     · show (∑ i, (∑ j : {j // group j = group i},
               (plans j.1).xMid d g)
@@ -52392,38 +52581,44 @@ theorem seqEquilibrium_groupAvg_bond_condition
               : ℝ))
           + ∑ k, (z k).2.2.2.1 d g
         = ∑ i, J.E.omegaMid i d g
-      rw [sum_group_average_coord group hfalse htrue]
+      rw [sum_group_average_coord group hfalse htrue
+        (fun i => (plans i).xMid d g)]
       exact hclearM d g
     · show (∑ i, (∑ j : {j // group j = group i},
               (plans j.1).xLeaf d e g)
             / (Fintype.card {j // group j = group i}
               : ℝ))
         = ∑ i, J.E.endowLeaf i d e g
-      rw [sum_group_average_coord group hfalse htrue]
+      rw [sum_group_average_coord group hfalse htrue
+        (fun i => (plans i).xLeaf d e g)]
       exact hclearL d e g
     · show (∑ i, (∑ j : {j // group j = group i},
               (plans j.1).a0 k)
             / (Fintype.card {j // group j = group i}
               : ℝ)) = 1
-      rw [sum_group_average_coord group hfalse htrue]
+      rw [sum_group_average_coord group hfalse htrue
+        (fun i => (plans i).a0 k)]
       exact ha0clear k
     · show (∑ i, (∑ j : {j // group j = group i},
               (plans j.1).a1 d k)
             / (Fintype.card {j // group j = group i}
               : ℝ)) = 1
-      rw [sum_group_average_coord group hfalse htrue]
+      rw [sum_group_average_coord group hfalse htrue
+        (fun i => (plans i).a1 d k)]
       exact ha1clear d k
     · show (∑ i, (∑ j : {j // group j = group i},
               (plans j.1).c1 d k)
             / (Fintype.card {j // group j = group i}
               : ℝ)) = 1
-      rw [sum_group_average_coord group hfalse htrue]
+      rw [sum_group_average_coord group hfalse htrue
+        (fun i => (plans i).c1 d k)]
       exact hc1clear d k
     · show (∑ i, (∑ j : {j // group j = group i},
               (plans j.1).b d)
             / (Fintype.card {j // group j = group i}
               : ℝ)) = 0
-      rw [sum_group_average_coord group hfalse htrue]
+      rw [sum_group_average_coord group hfalse htrue
+        (fun i => (plans i).b d)]
       exact hbondclear d
   have hcommon : ∀ i j, group i = group j ->
       groupAvgSeqPlan group plans i
@@ -52445,7 +52640,7 @@ theorem seqEquilibrium_groupAvg_bond_condition
             (plans j.1).b d)
           / (Fintype.card {j // group j = group i0}
             : ℝ) := rfl
-    rw [hb, hi0]
+    rw [hb, hi0, ← mul_div_assoc]
     exact mul_div_cancel_left₀ _ (hcard b)
   have hagg_sum : ∀ (b : Bool) (d : D),
       (∑ i : {i // group i = b},
@@ -52653,7 +52848,7 @@ theorem affineExpJoint_two_group_bond_condition_exists :
       seqEquilibrium affineExpJointEconomy P z plans
       ∧ (∀ i j, decide (i = 1) = decide (j = 1) ->
           plans i = plans j)
-      ∧ (∀ d, ∑ i : {i // decide (i = 1) = false},
+      ∧ (∀ d, ∑ i : {i : Fin 2 // decide (i = 1) = false},
             (plans i.1).b d = 0)
       ∧ (∀ i d, (plans i).b d = 0)
       ∧ incEquilibrium affineExpJointEconomy P z
@@ -52691,13 +52886,13 @@ theorem affineExpJoint_two_group_bond_condition_exists :
       (fun i j _ d g => rfl) (fun i j _ d e g => rfl)
       P z plans0 heq0
   have hcond0 : ∀ d,
-      ∑ i : {i // decide (i = 1) = false},
+      ∑ i : {i : Fin 2 // decide (i = 1) = false},
           (plans0 i.1).b d = 0 :=
     fun d => Finset.sum_eq_zero fun i _ => hbond0 i.1 d
   have hallzero : ∀ i d, (plans i).b d = 0 :=
     hiff1.mp hcond0
   have hcond : ∀ d,
-      ∑ i : {i // decide (i = 1) = false},
+      ∑ i : {i : Fin 2 // decide (i = 1) = false},
           (plans i.1).b d = 0 :=
     fun d => Finset.sum_eq_zero fun i _ => hallzero i.1 d
   exact ⟨P, z, plans, hseq, hcommon, hcond, hallzero,
@@ -53826,6 +54021,7 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.incomplete_span_affine_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.groupAvgSeqPlan
 #print axioms GeneralOwnershipTreeTrade.groupAvgSeqPlan_eq_of_group_eq
+#print axioms GeneralOwnershipTreeTrade.sum_mul_fibre_average
 #print axioms GeneralOwnershipTreeTrade.sum_group_average_coord
 #print axioms GeneralOwnershipTreeTrade.seqRootResources_eq_of_group
 #print axioms GeneralOwnershipTreeTrade.seqNodeEndowmentValue_eq_of_group
