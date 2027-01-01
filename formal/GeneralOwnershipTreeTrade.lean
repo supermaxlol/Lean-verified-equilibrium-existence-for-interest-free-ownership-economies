@@ -53285,9 +53285,15 @@ def twoGroupTreeEconomy :
   U := twoGroupUtility
   U_cont := by
     intro i
-    cases h : twoGroupGroup i <;>
-      simp only [twoGroupUtility, h] <;>
-      continuity
+    have hc : ∀ n : Node Bool Bool, Continuous
+        fun c : Node Bool Bool -> Unit -> ℝ => c n () :=
+      fun n => (continuous_apply ()).comp (continuous_apply n)
+    unfold twoGroupUtility
+    exact (((continuous_const.mul (hc _)).add
+      (continuous_const.mul (hc _))).add
+      (continuous_const.mul (hc _))).add
+      (continuous_const.mul
+        ((((hc _).add (hc _)).add (hc _)).add (hc _)))
   U_concave := by
     intro i
     refine ⟨convex_univ, ?_⟩
@@ -53536,7 +53542,7 @@ theorem twoGroupUtility_support (i : Fin 4)
     simp [twoGroupJointEconomy, twoGroupTreeEconomy,
       twoGroupUtility, h, planLeafWithDividends,
       sectorOutMid, sectorOutLeaf, cornerSector, seqBundle,
-      seqBundleValue, twoGroupPrices, Fintype.sum_bool,
+      seqBundleValue, twoGroupPrices,
       Finset.univ_unique] <;>
     ring
 
@@ -53646,7 +53652,9 @@ theorem twoGroup_seqEquilibrium_of
         seqNodeEndowmentValue, twoGroupJointEconomy,
         twoGroupTreeEconomy, h, twoGroupPrices,
         cornerSector, Fintype.sum_bool, Finset.univ_unique,
-        Finset.sum_singleton] at hr hmF hmT ⊢ <;>
+        Finset.sum_singleton, if_true, if_false,
+        Bool.false_eq_true, Bool.true_eq_false]
+        at hr hmF hmT ⊢ <;>
       linarith
   refine ⟨fun k => ?_, fun i => ?_, fun i plan' hfeas' => ?_,
     hclearRoot, hclearMid, hclearLeaf, ha0clear, ha1clear,
@@ -53694,10 +53702,8 @@ theorem twoGroupPlans_seqEquilibrium :
   · intro i
     refine ⟨fun g => ?_, fun d g => ?_, fun d e g => ?_,
       fun k => ?_, fun d k => ?_, fun d k => ?_⟩ <;>
-      fin_cases i <;> try cases d <;> try cases e <;>
-      try cases g <;> try cases k <;>
-      norm_num [twoGroupPlans, twoGroupBasePlan,
-        twoGroupGroup]
+      dsimp only [twoGroupPlans, twoGroupBasePlan] <;>
+      try split <;> try split <;> norm_num
   · intro i
     fin_cases i <;>
       norm_num [seqRootSpend, seqRootResources,
@@ -53764,10 +53770,8 @@ theorem twoGroupBondPlans_seqEquilibrium :
   · intro i
     refine ⟨fun g => ?_, fun d g => ?_, fun d e g => ?_,
       fun k => ?_, fun d k => ?_, fun d k => ?_⟩ <;>
-      fin_cases i <;> try cases d <;> try cases e <;>
-      try cases g <;> try cases k <;>
-      norm_num [twoGroupBondPlans, twoGroupBasePlan,
-        twoGroupGroup]
+      dsimp only [twoGroupBondPlans, twoGroupBasePlan] <;>
+      try split <;> try split <;> norm_num
   · intro i
     fin_cases i <;>
       norm_num [seqRootSpend, seqRootResources,
@@ -53917,7 +53921,12 @@ theorem twoGroup_within_and_across :
   · norm_num [twoGroupJointEconomy, twoGroupTreeEconomy,
       twoGroupGroup]
   · intro h
-    have hle := (h 0 2 _ _).mp (by rw [hU0T, hU0F]; norm_num)
+    have hle := (h 0 2
+      (fun n _ => if n = Sum.inr (Sum.inl true)
+        then (1 : ℝ) else 0)
+      (fun n _ => if n = Sum.inr (Sum.inl false)
+        then (1 : ℝ) else 0)).mp
+      (by rw [hU0T, hU0F]; norm_num)
     rw [hU2T, hU2F] at hle
     norm_num at hle
   · intro h
@@ -54054,7 +54063,7 @@ theorem twoGroup_genuine_bond_condition_exists :
     have huniv : (Finset.univ :
           Finset {i : Fin 4 // twoGroupGroup i = false})
         = {⟨0, rfl⟩, ⟨1, rfl⟩} := by decide
-    rw [huniv]
+    rw [huniv, Finset.sum_pair (by decide)]
     cases d <;>
       norm_num [twoGroupPlans, twoGroupBasePlan,
         twoGroupGroup]
@@ -54203,7 +54212,7 @@ theorem twoGroup_bond_condition_NEGATIVE :
     have huniv : (Finset.univ :
           Finset {i : Fin 4 // twoGroupGroup i = false})
         = {⟨0, rfl⟩, ⟨1, rfl⟩} := by decide
-    rw [huniv]
+    rw [huniv, Finset.sum_pair (by decide)]
     norm_num [twoGroupBondPlans, twoGroupBasePlan,
       twoGroupGroup]
   have hcondNot : ¬ (∀ d,
