@@ -41563,7 +41563,7 @@ theorem expJointLeafValue_resource_ge
       have hc : (∑ k, P.r1 d k * leg.2.2 d k)
           = P.r1 d () * leg.2.2 d () := by simp
       rw [hc]
-      by_cases hr : P.r1 d () = 0 <;> simp [hlegdef, hr, mul_one_div]
+      by_cases hr : P.r1 d () = 0 <;> simp [hlegdef, hr, div_eq_mul_inv]
   refine le_trans ?_
     (hhUtility_leg_le_stateValue expJointEconomy P z
       0 (fun _ _ _ _ => t) i (expJointLeafState P z i t)
