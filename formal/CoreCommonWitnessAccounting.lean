@@ -161,6 +161,32 @@ theorem lift_core_price_one [Nonempty S]
   unfold CoreClaimsBand.price
   exact div_self ((hstands.m0_pos.trans_le (hstands.band n).1).ne')
 
+
+/-- A complete-loop equilibrium can be represented as a claims-market
+equilibrium on the same tree when its capital-survival and uniform
+claims-market certificates hold. No allocation, household plan, or ballot is
+changed by the lift. -/
+theorem complete_to_stands [Nonempty S]
+    {D : VData I κ J}
+    {e : S → Disturbance} {x0 : InstitutionalState} {f : LevyRule S}
+    {P : List S → S → ℝ} {u c lbar : ℝ} {k : ℕ}
+    {m0 M ch : ℝ}
+    {z : Plan (IHist S)} {a : I → IHist S → ℝ}
+    (hComplete : Complete e x0 f P D u c z a)
+    (hopen : ∀ n, (onTree e x0 f P D u).kap n = 1)
+    (hcapital : ∀ n,
+      (1 - (onTree e x0 f P D u).P.δ) *
+        kN ((onTree e x0 f P D u).full c) plain z n ≤ z n 0)
+    (hok : InfOK (onTree e x0 f P D u) lbar k)
+    (hm0 : 0 < m0)
+    (hc : 0 < c)
+    (hband : ∀ n, m0 ≤ z n 0 ∧ z n 0 ≤ M)
+    (hhyp : VHypT ((onTree e x0 f P D u).full c) lbar M ch (fun _ => m0))
+    (hbox : z ∈ ZBox ((onTree e x0 f P D u).full c) M ch) :
+    Stands (onTree e x0 f P D u) lbar k m0 M m0 M c ch z (fun n => z n 0) a := by
+  exact lift_core_to_stands (W := onTree e x0 f P D u)
+    hopen hComplete.votes hcapital hok hm0 hc hband hhyp hbox
+
 end CoreCommonWitnessAccounting
 
 #print axioms CoreCommonWitnessAccounting.complete_stands_force_unit_price
