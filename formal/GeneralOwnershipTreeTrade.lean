@@ -42084,9 +42084,9 @@ theorem seqEquilibrium_r1_pos_iff
               + (if d' = d ∧ k' = k then (1 : ℝ) else 0))
             = P.r1 d' k' * (plans i).c1 d' k'
           by_cases hcase : d' = d ∧ k' = k
-          · rw [if_pos hcase, hcase.1, hcase.2, hr10]
+          · rw [ite_eq_left hcase, hcase.1, hcase.2, hr10]
             ring
-          · rw [if_neg hcase]
+          · rw [ite_eq_right hcase]
             ring
         unfold seqMidSpend
         exact congrArg (fun s =>
@@ -42145,7 +42145,7 @@ theorem seqEquilibrium_r1_pos_iff
             < (plans i).xLeaf d e0 g0
               + ∑ k', plan'.c1 d k'
                   * sectorOutLeaf z k' d e0 g0
-          refine add_lt_add_left ?_ _
+          refine (add_lt_add_iff_left _).mpr ?_
           refine Finset.sum_lt_sum
             (fun k' _ => mul_le_mul_of_nonneg_right
               (hc1' d k') (hnn k' d e0 g0))
@@ -42158,7 +42158,7 @@ theorem seqEquilibrium_r1_pos_iff
             show (plans i).c1 d k
                 + (if d = d ∧ k = k then (1 : ℝ) else 0)
               = (plans i).c1 d k + 1
-            rw [if_pos ⟨rfl, rfl⟩]
+            rw [ite_eq_left ⟨rfl, rfl⟩]
           rw [hc1k]
           have h := mul_lt_mul_of_pos_right
             (show (plans i).c1 d k
