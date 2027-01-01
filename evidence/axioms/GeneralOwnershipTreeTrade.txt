@@ -1008,4 +1008,32 @@ Quot.sound]
 'GeneralOwnershipTreeTrade.jointLeaf_nonnegRoot_lipschitz_witness' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'GeneralOwnershipTreeTrade.hhJointStateDividend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhJointDividendValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhNonnegRootJointDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLipC0Bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLipC0Bound_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhDividendMid_coord_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhDividendLeaf_coord_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhLipC0_le_hhLipC0Bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.hhConsumption_dividend_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.expStateValue_dividend_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.expJointStateDividend_lipschitzOnWith_nonnegRoot_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.expJointState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.expJointState_resources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.expJointState_mem_nonnegRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.expJointValue_zero_dividend_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.expJointValue_small_dividend_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.household_jointDividend_uncapped_lipschitz_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.hhNonnegRootJointDomain_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_jointDividend_lipschitz_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_jointDividend_lipschitz_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 Build completed successfully (9063 jobs).
