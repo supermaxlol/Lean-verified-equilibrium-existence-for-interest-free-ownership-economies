@@ -54285,6 +54285,1595 @@ averaging counterparty, output buyer, investment
 supplier, profit receiver and gap cash are nowhere. -/
 
 
+
+/-! ### Strictly concave two group variant and within
+group consumption uniqueness (R41)
+
+Statement first. The R39 hypotheses are retained
+exactly: two groups with both fibres nonempty,
+identical ordinal ranking and identical theta, root,
+intermediate and leaf resources within each group.
+One hypothesis is added, per household: utility is
+strictly concave on the whole consumption space,
+`StrictConcaveOn ℝ Set.univ (J.E.U i)`. It is a
+hypothesis on the headline, not a new primitive field
+of `TreeEconomy`, and it is a restriction, not a
+derivation. The conclusion is the R39 conclusion by
+name, averaged plans forming a sequential equilibrium,
+group common, bond holdings constant within each
+group, group aggregate bond preservation, the clearing
+form and both bond condition equivalences, plus the
+one genuinely new conjunct strictness buys: at the
+original equilibrium, households in the same group
+have the same dividend augmented consumption bundle.
+The proof is pairwise: identical ranking and resources
+equalise utility values within a group as in R39, the
+midpoint plan of two group members is feasible for
+each by linearity of budgets, its consumption is the
+midpoint consumption, and strict concavity would make
+it strictly better than the common utility value if
+the two consumption bundles differed, against
+optimality.
+
+The concrete variant replaces the R40 linear utility
+by a calibrated separable exponential utility, strictly
+concave on the whole consumption space, with the same
+endowments, theta, technology, prices and sector tuple.
+Weights are chosen so marginal utility at the group
+base consumption bundle equals the R40 linear weights:
+root `2`, favoured node `1`, disfavoured node `1 / 2`,
+every leaf `1 / 2`. The tangent upper bound at the base
+bundle therefore composes with the R40 support identity
+`twoGroupUtility_support` and `seq_budgets_value_le` by
+name, and the group base plans, group common with zero
+bonds, form a sequential equilibrium at the explicit
+prices. Ranking reverses across groups on unit shifts
+of the base bundle at the two intermediate nodes, with
+gain `1 - exp (-1)` at the favoured node against half
+that at the disfavoured node. Composing the general
+headline by name, averaged plans form a sequential
+equilibrium and a full incomplete span equilibrium with
+every averaged bond holding zero, under
+`jointLeafBoxLarge`. Averaging is vacuous on this
+witness, since the base plans are already group common
+with zero bonds, and that is labelled: the witness
+exhibits a strictly concave equilibrium with the bond
+condition holding, not nonzero within group trade
+surviving strictness.
+
+Status: PROVED as stated, PARTIAL as a general
+incomplete asset span sequential market. Strict
+concavity does not derive the bond condition: it
+disciplines consumption inside each group and says
+nothing about the cross group aggregate bond equation,
+which remains a supplied outcome of the equilibrium,
+neither derived nor refuted under strict concavity in
+general. In the concrete variant the condition holds
+because bonds are zero at the constructed equilibrium.
+Unconditional heterogeneous or two group incomplete
+span existence, deriving the bond condition from
+primitives, firm equilibrium existence, sequential
+price formation, leaf spot markets, strip equality in
+general and deriving box largeness or cap conditions
+remain OPEN.
+
+Audit caveats, worst first. First, strictness lives at
+consumption level only: utility is evaluated at the
+dividend augmented bundle, holdings can offset goods in
+that bundle, and contingent purchases and bond holdings
+do not enter consumption, so no common plan, common
+holding or zero bond conclusion before averaging
+follows from strictness alone. Second, identical
+ranking and identical resources within each group
+remain fully load bearing; strict concavity substitutes
+for neither, and strictness is cardinal, so the
+hypothesis is per household. Third, the concrete
+witness is calibrated: weights are tuned to the base
+bundle and explicit prices, prices are not formed, the
+instance is mirror symmetric, theta, root and leaf
+endowments are identical across groups, and averaging
+is vacuous on it. Fourth, the sector tuple is the
+corner tuple with zero investment, strip price `3 / 4`
+is below root dividend value `1`, and strip equality
+in general is not claimed. Fifth, `jointLeafBoxLarge`
+is verified for this instance, not derived. Sixth,
+there is no sector cash budget at any node.
+
+Overlap audit, exact names reused. Averaging, group
+common plans, bond constancy, aggregate preservation,
+the clearing form and both equivalences compose
+`seqEquilibrium_groupAvg_bond_condition` by name.
+Feasibility transfer composes `seqFeasible_of_group` by
+name. Midpoint spending and resources compose
+`seqRootSpend_finAvg`, `seqMidSpend_finAvg` and
+`seqMidResources_finAvg` by name, and midpoint
+consumption composes `seqBundle_finAvg` and
+`planLeafWithDividends_affine` by name. Concrete
+optimality composes `twoGroupUtility_support` and
+`seq_budgets_value_le` by name through the tangent
+bound. No definition is restated.
+
+Leak table, R41.
+* Midpoint and averaging counterparty: NOWHERE. The
+  midpoint plan is a feasibility comparison inside one
+  household budget set; no counterparty pays for it,
+  and the strict utility gain it would give is welfare,
+  received by nobody as goods or cash.
+* Bond legs in the concrete witness: zero at every
+  node, so no bond leg is dropped unpaid in the
+  incomplete span reading. Cross group bond legs in
+  general remain exactly what that reading cannot
+  carry, strict concavity notwithstanding.
+* Root and contingent strips: PAID once in the root
+  spot budget, contingent resale PAID once at the node,
+  final holdings clear to one, both legs CANCEL in
+  aggregate. Issuance proceeds of new strips are
+  NOWHERE.
+* Intermediate and leaf output: PAID in kind once to
+  strip holders through the consumption plan; output
+  buyer as a cash counterparty of the sector is
+  NOWHERE.
+* Investment: zero at the corner tuple, vacuous in
+  this instance; investment supplier as a cash
+  counterparty is NOWHERE.
+* Sector profit `2` at sequential prices: retained
+  cash, sector node budgets and profit receiver as a
+  cash payment are NOWHERE; output is already paid in
+  kind through the strips and profit is not added to
+  wealth, so nothing is paid twice.
+* Utility weights are representation parameters paid by
+  nobody. Gap cash between strip price and dividend
+  value and sequential price formation dynamics are
+  NOWHERE.
+
+Witness and NEGATIVE. The witness is the calibrated
+strictly concave economy above with every headline
+conjunct retained. The NEGATIVE drops exactly strict
+concavity: the R40 linear utility is not strictly
+concave, its witness plans form a sequential
+equilibrium with consumption differing within each
+group, root goods `7 / 8` against `9 / 8`, so within
+group consumption uniqueness fails without strictness;
+and those same plans, and the R40 cross group bond
+plans, do not form a sequential equilibrium of the
+strictly concave variant at the same prices, since
+their consumption differs from the unique optimal base
+consumption. This does not prove the bond condition
+fails at some strictly concave equilibrium, nor that
+it holds at every one; that remains OPEN in both
+directions in general. -/
+
+/-- Midpoint of two sequential plans, as the finite
+average over `Bool`, so the R38 finite average spending
+and bundle lemmas apply by name. -/
+def seqPlanMidpoint (p q : SeqPlan D L G K) :
+    SeqPlan D L G K :=
+  finAvgSeqPlan (fun b : Bool => if b then q else p)
+
+/-- The midpoint of two plans feasible for the same
+household is feasible for that household: budgets are
+linear, by the finite average spending and resources
+lemmas by name. -/
+theorem seqFeasible_midpoint
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I)
+    (p q : SeqPlan D L G K)
+    (hp : seqFeasible J P z i p)
+    (hq : seqFeasible J P z i q) :
+    seqFeasible J P z i (seqPlanMidpoint p q) := by
+  have hcard : (Fintype.card Bool : ℝ) = 2 := by
+    norm_num
+  refine ⟨fun g => ?_, fun d g => ?_, fun d e g => ?_,
+    fun k => ?_, fun d k => ?_, fun d k => ?_, ?_,
+    fun d => ?_⟩
+  · show 0 ≤ (∑ b : Bool,
+        (if b then q else p).xRoot g)
+        / (Fintype.card Bool : ℝ)
+    rw [Fintype.sum_bool, hcard]
+    simp only [Bool.false_eq_true, if_false, if_true]
+    have h1 := hp.1 g
+    have h2 := hq.1 g
+    linarith
+  · show 0 ≤ (∑ b : Bool,
+        (if b then q else p).xMid d g)
+        / (Fintype.card Bool : ℝ)
+    rw [Fintype.sum_bool, hcard]
+    simp only [Bool.false_eq_true, if_false, if_true]
+    have h1 := hp.2.1 d g
+    have h2 := hq.2.1 d g
+    linarith
+  · show 0 ≤ (∑ b : Bool,
+        (if b then q else p).xLeaf d e g)
+        / (Fintype.card Bool : ℝ)
+    rw [Fintype.sum_bool, hcard]
+    simp only [Bool.false_eq_true, if_false, if_true]
+    have h1 := hp.2.2.1 d e g
+    have h2 := hq.2.2.1 d e g
+    linarith
+  · show 0 ≤ (∑ b : Bool,
+        (if b then q else p).a0 k)
+        / (Fintype.card Bool : ℝ)
+    rw [Fintype.sum_bool, hcard]
+    simp only [Bool.false_eq_true, if_false, if_true]
+    have h1 := hp.2.2.2.1 k
+    have h2 := hq.2.2.2.1 k
+    linarith
+  · show 0 ≤ (∑ b : Bool,
+        (if b then q else p).a1 d k)
+        / (Fintype.card Bool : ℝ)
+    rw [Fintype.sum_bool, hcard]
+    simp only [Bool.false_eq_true, if_false, if_true]
+    have h1 := hp.2.2.2.2.1 d k
+    have h2 := hq.2.2.2.1 d k
+    linarith
+  · show 0 ≤ (∑ b : Bool,
+        (if b then q else p).c1 d k)
+        / (Fintype.card Bool : ℝ)
+    rw [Fintype.sum_bool, hcard]
+    simp only [Bool.false_eq_true, if_false, if_true]
+    have h1 := hp.2.2.2.2.2.1 d k
+    have h2 := hq.2.2.2.2.2.1 d k
+    linarith
+  · unfold seqRootBudget
+    rw [seqPlanMidpoint, seqRootSpend_finAvg,
+      Fintype.sum_bool, hcard]
+    simp only [Bool.false_eq_true, if_false, if_true]
+    have h1 := hp.2.2.2.2.2.2.1
+    have h2 := hq.2.2.2.2.2.2.1
+    unfold seqRootBudget at h1 h2
+    linarith
+  · unfold seqMidBudget
+    rw [seqPlanMidpoint, seqMidSpend_finAvg,
+      seqMidResources_finAvg, Fintype.sum_bool, hcard]
+    simp only [Bool.false_eq_true, if_false, if_true]
+    have h1 := hp.2.2.2.2.2.2.2 d
+    have h2 := hq.2.2.2.2.2.2.2 d
+    unfold seqMidBudget seqMidResources at h1 h2
+    linarith
+
+/-- Consumption of the midpoint plan is the midpoint
+consumption, by `seqBundle_finAvg` and
+`planLeafWithDividends_affine` by name. -/
+theorem seqConsumption_midpoint
+    (z : K -> TreeTuple D L G)
+    (p q : SeqPlan D L G K) :
+    planLeafWithDividends (sectorOutMid z)
+        (sectorOutLeaf z) (seqBundle (seqPlanMidpoint p q))
+      = (1 / 2 : ℝ) • planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z) (seqBundle p)
+        + (1 / 2 : ℝ) • planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (seqBundle q) := by
+  have hcard : (Fintype.card Bool : ℝ) = 2 := by
+    norm_num
+  rw [seqPlanMidpoint, seqBundle_finAvg, Fintype.sum_bool,
+    hcard]
+  simp only [Bool.false_eq_true, if_false, if_true]
+  have h := planLeafWithDividends_affine (sectorOutMid z)
+    (sectorOutLeaf z) (seqBundle p) (seqBundle q)
+    (1 / 2 : ℝ) (1 / 2 : ℝ) (by norm_num)
+  exact h
+
+/-- Within group consumption uniqueness at a sequential
+equilibrium under strict concavity, PROVED as stated.
+Identical ranking and resources equalise utility values
+within a group; if two group members had different
+consumption bundles, the midpoint plan, feasible by
+linearity, would be strictly better by strict
+concavity, against optimality. Plans, holdings and
+bond holdings are not claimed common before averaging. -/
+theorem seqEquilibrium_consumption_eq_of_group_strict
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (hRank : ∀ i j, group i = group j ->
+      ∀ c c' : Node D L -> G -> ℝ,
+        J.E.U i c ≤ J.E.U i c'
+          ↔ J.E.U j c ≤ J.E.U j c')
+    (hTheta : ∀ i j, group i = group j ->
+      ∀ k, J.E.theta i k = J.E.theta j k)
+    (hOmegaRoot : ∀ i j, group i = group j ->
+      ∀ g, J.E.omegaRoot i g = J.E.omegaRoot j g)
+    (hOmegaMid : ∀ i j, group i = group j ->
+      ∀ d g, J.E.omegaMid i d g = J.E.omegaMid j d g)
+    (hOmegaLeaf : ∀ i j, group i = group j ->
+      ∀ d e g, J.E.endowLeaf i d e g
+        = J.E.endowLeaf j d e g)
+    (hStrict : ∀ i,
+      StrictConcaveOn ℝ Set.univ (J.E.U i))
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans)
+    (i j : I) (hij : group i = group j) :
+    planLeafWithDividends (sectorOutMid z)
+        (sectorOutLeaf z) (seqBundle (plans i))
+      = planLeafWithDividends (sectorOutMid z)
+          (sectorOutLeaf z) (seqBundle (plans j)) := by
+  by_contra hne
+  have hhouse := heq.2.1
+  have hopt := heq.2.2.1
+  have hfeas_j_i : seqFeasible J P z i (plans j) :=
+    seqFeasible_of_group J group P z hij.symm (plans j)
+      hTheta hOmegaRoot hOmegaMid hOmegaLeaf (hhouse j).1
+  have hfeas_i_j : seqFeasible J P z j (plans i) :=
+    seqFeasible_of_group J group P z hij (plans i)
+      hTheta hOmegaRoot hOmegaMid hOmegaLeaf (hhouse i).1
+  have hUeq : J.E.U i (planLeafWithDividends
+        (sectorOutMid z) (sectorOutLeaf z)
+        (seqBundle (plans j)))
+      = J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (seqBundle (plans i))) := by
+    apply le_antisymm
+    · exact hopt i (plans j) hfeas_j_i
+    · exact (hRank j i hij.symm _ _).mp
+        (hopt j (plans i) hfeas_i_j)
+  have hmid_feas : seqFeasible J P z i
+      (seqPlanMidpoint (plans i) (plans j)) :=
+    seqFeasible_midpoint J P z i (plans i) (plans j)
+      (hhouse i).1 hfeas_j_i
+  have hmid_opt := hopt i (seqPlanMidpoint (plans i)
+    (plans j)) hmid_feas
+  rw [seqConsumption_midpoint] at hmid_opt
+  have hstrict := (hStrict i).2 (Set.mem_univ _)
+    (Set.mem_univ _) hne (a := (1 / 2 : ℝ))
+    (b := (1 / 2 : ℝ)) (by norm_num) (by norm_num)
+    (by norm_num)
+  simp only [smul_eq_mul] at hstrict
+  linarith
+
+/-- R41 general headline, PROVED as stated as a
+conditional characterisation and symmetrisation for two
+groups with identical ordinal ranking, identical
+resources and strictly concave utility within each
+group, and PARTIAL as a general incomplete asset span
+sequential market. The R39 conclusion is retained by
+name and within group consumption uniqueness at the
+original equilibrium is added. The bond condition is
+not claimed to hold and is not derived from primitives;
+strict concavity does not settle it in either direction
+in general. -/
+theorem seqEquilibrium_groupAvg_strictConcave
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (hfalse : ∃ i, group i = false)
+    (htrue : ∃ i, group i = true)
+    (hRank : ∀ i j, group i = group j ->
+      ∀ c c' : Node D L -> G -> ℝ,
+        J.E.U i c ≤ J.E.U i c'
+          ↔ J.E.U j c ≤ J.E.U j c')
+    (hTheta : ∀ i j, group i = group j ->
+      ∀ k, J.E.theta i k = J.E.theta j k)
+    (hOmegaRoot : ∀ i j, group i = group j ->
+      ∀ g, J.E.omegaRoot i g = J.E.omegaRoot j g)
+    (hOmegaMid : ∀ i j, group i = group j ->
+      ∀ d g, J.E.omegaMid i d g = J.E.omegaMid j d g)
+    (hOmegaLeaf : ∀ i j, group i = group j ->
+      ∀ d e g, J.E.endowLeaf i d e g
+        = J.E.endowLeaf j d e g)
+    (hStrict : ∀ i,
+      StrictConcaveOn ℝ Set.univ (J.E.U i))
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) :
+    ∃ plans' : I -> SeqPlan D L G K,
+      seqEquilibrium J P z plans'
+      ∧ (∀ i j, group i = group j -> plans' i = plans' j)
+      ∧ (∀ i j d, group i = group j ->
+          (plans' i).b d = (plans' j).b d)
+      ∧ (∀ (b : Bool) (d : D) (i0 : I), group i0 = b ->
+          (Fintype.card {i // group i = b} : ℝ)
+              * (plans' i0).b d
+            = ∑ i : {i // group i = b}, (plans i.1).b d)
+      ∧ (∀ (d : D) (i0 i1 : I), group i0 = false ->
+          group i1 = true ->
+          (Fintype.card {i // group i = false} : ℝ)
+              * (plans' i0).b d
+            + (Fintype.card {i // group i = true} : ℝ)
+              * (plans' i1).b d = 0)
+      ∧ ((∀ d, ∑ i : {i // group i = false},
+            (plans i.1).b d = 0)
+          ↔ ∀ i d, (plans' i).b d = 0)
+      ∧ ((∀ i d, (plans' i).b d = 0)
+          ↔ incEquilibrium J P z
+              (fun i => incPlanOfSeq (plans' i)))
+      ∧ (∀ i j, group i = group j ->
+          planLeafWithDividends (sectorOutMid z)
+              (sectorOutLeaf z) (seqBundle (plans i))
+            = planLeafWithDividends (sectorOutMid z)
+                (sectorOutLeaf z) (seqBundle (plans j))) := by
+  obtain ⟨plans', hseq', hcommon, hbondconst, hagg,
+    hclearform, hiff1, hiff2⟩ :=
+    seqEquilibrium_groupAvg_bond_condition J group
+      hfalse htrue hRank hTheta hOmegaRoot hOmegaMid
+      hOmegaLeaf P z plans heq
+  exact ⟨plans', hseq', hcommon, hbondconst, hagg,
+    hclearform, hiff1, hiff2, fun i j hij =>
+    seqEquilibrium_consumption_eq_of_group_strict J group
+      hRank hTheta hOmegaRoot hOmegaMid hOmegaLeaf hStrict
+      P z plans heq i j hij⟩
+
+/-- Calibrated strictly concave utility for the two
+group variant: separable exponential with weights chosen
+so marginal utility at the group base consumption bundle
+equals the R40 linear weights, root `2`, favoured node
+`1`, disfavoured node `1 / 2`, every leaf `1 / 2`. -/
+def twoGroupStrictUtility (i : Fin 4)
+    (c : Node Bool Bool -> Unit -> ℝ) : ℝ :=
+  -((2 * Real.exp 1)
+      * Real.exp (-(c (Sum.inl ()) ())))
+    - ((if twoGroupGroup i = false then Real.exp (7 / 4)
+        else (1 / 2) * Real.exp (1 / 4))
+        * Real.exp (-(c (Sum.inr (Sum.inl false)) ())))
+    - ((if twoGroupGroup i = false
+        then (1 / 2) * Real.exp (1 / 4)
+        else Real.exp (7 / 4))
+        * Real.exp (-(c (Sum.inr (Sum.inl true)) ())))
+    - ((if twoGroupGroup i = false
+        then (1 / 2) * Real.exp (5 / 8)
+        else (1 / 2) * Real.exp (15 / 8))
+        * Real.exp
+            (-(c (Sum.inr (Sum.inr (false, false))) ())))
+    - ((if twoGroupGroup i = false
+        then (1 / 2) * Real.exp (5 / 8)
+        else (1 / 2) * Real.exp (15 / 8))
+        * Real.exp
+            (-(c (Sum.inr (Sum.inr (false, true))) ())))
+    - ((if twoGroupGroup i = false
+        then (1 / 2) * Real.exp (15 / 8)
+        else (1 / 2) * Real.exp (5 / 8))
+        * Real.exp
+            (-(c (Sum.inr (Sum.inr (true, false))) ())))
+    - ((if twoGroupGroup i = false
+        then (1 / 2) * Real.exp (15 / 8)
+        else (1 / 2) * Real.exp (5 / 8))
+        * Real.exp
+            (-(c (Sum.inr (Sum.inr (true, true))) ())))
+
+/-- Group base consumption bundle: root `1`, favoured
+node `7 / 4`, disfavoured node `1 / 4`, leaves below
+the favoured node `5 / 8`, leaves below the other node
+`15 / 8`. This is the dividend augmented bundle of the
+group base plan at the corner sector tuple. -/
+def twoGroupStrictBaseConsumption (i : Fin 4)
+    (n : Node Bool Bool) (_ : Unit) : ℝ :=
+  match n with
+  | Sum.inl _ => 1
+  | Sum.inr (Sum.inl d) =>
+      if d = twoGroupGroup i then 7 / 4 else 1 / 4
+  | Sum.inr (Sum.inr (d, _)) =>
+      if d = twoGroupGroup i then 5 / 8 else 15 / 8
+
+/-- One coordinate tangent upper bound for the calibrated
+exponential term, from `Real.add_one_le_exp` by name. -/
+theorem neg_mul_exp_neg_le_tangent
+    {w m x xstar : ℝ} (hw : 0 ≤ w)
+    (hm : m = w * Real.exp (-xstar)) :
+    -(w * Real.exp (-x))
+      ≤ -(w * Real.exp (-xstar)) + m * (x - xstar) := by
+  have h := Real.add_one_le_exp (-(x - xstar))
+  have hexp : Real.exp (-x)
+      = Real.exp (-xstar) * Real.exp (-(x - xstar)) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  have hmul := mul_le_mul_of_nonneg_left h
+    (mul_nonneg hw (Real.exp_pos (-xstar)).le)
+  rw [hexp]
+  have hring : (w * Real.exp (-xstar))
+        * (1 + -(x - xstar))
+      = w * Real.exp (-xstar) - m * (x - xstar) := by
+    rw [hm]
+    ring
+  have hring2 : (w * Real.exp (-xstar))
+        * Real.exp (-(x - xstar))
+      = w * (Real.exp (-xstar)
+          * Real.exp (-(x - xstar))) := by ring
+  linarith
+
+/-- Tangent upper bound for the calibrated utility at
+the base bundle, with the R40 linear utility as tangent:
+marginal weights at the base bundle are the linear
+weights by calibration. -/
+theorem twoGroupStrictUtility_tangent_le
+    (i : Fin 4) (c : Node Bool Bool -> Unit -> ℝ) :
+    twoGroupStrictUtility i c
+      ≤ twoGroupStrictUtility i
+          (twoGroupStrictBaseConsumption i)
+        + (twoGroupUtility i c
+            - twoGroupUtility i
+                (twoGroupStrictBaseConsumption i)) := by
+  have hexp1 : Real.exp 1 * Real.exp (-(1 : ℝ)) = 1 := by
+    rw [← Real.exp_add]
+    norm_num
+  have hexp74 : Real.exp (7 / 4)
+      * Real.exp (-(7 / 4 : ℝ)) = 1 := by
+    rw [← Real.exp_add]
+    norm_num
+  have hexp14 : Real.exp (1 / 4)
+      * Real.exp (-(1 / 4 : ℝ)) = 1 := by
+    rw [← Real.exp_add]
+    norm_num
+  have hexp58 : Real.exp (5 / 8)
+      * Real.exp (-(5 / 8 : ℝ)) = 1 := by
+    rw [← Real.exp_add]
+    norm_num
+  have hexp158 : Real.exp (15 / 8)
+      * Real.exp (-(15 / 8 : ℝ)) = 1 := by
+    rw [← Real.exp_add]
+    norm_num
+  have h0 := neg_mul_exp_neg_le_tangent
+    (w := 2 * Real.exp 1) (m := 2)
+    (x := c (Sum.inl ()) ()) (xstar := 1)
+    (by positivity) (by rw [mul_assoc, hexp1, mul_one])
+  cases hgroup : twoGroupGroup i <;>
+    simp only [twoGroupStrictUtility,
+      twoGroupStrictBaseConsumption, twoGroupUtility,
+      hgroup, Bool.false_eq_true, Bool.true_eq_false,
+      eq_self_iff_true, if_true, if_false] <;>
+    · have h1 := neg_mul_exp_neg_le_tangent
+        (w := Real.exp (7 / 4)) (m := 1)
+        (x := c (Sum.inr (Sum.inl false)) ())
+        (xstar := 7 / 4) (Real.exp_pos _).le
+        hexp74.symm
+      have h2 := neg_mul_exp_neg_le_tangent
+        (w := (1 / 2) * Real.exp (1 / 4)) (m := 1 / 2)
+        (x := c (Sum.inr (Sum.inl true)) ())
+        (xstar := 1 / 4) (by positivity)
+        (by rw [mul_assoc, hexp14, mul_one])
+      have h3 := neg_mul_exp_neg_le_tangent
+        (w := (1 / 2) * Real.exp (5 / 8)) (m := 1 / 2)
+        (x := c (Sum.inr (Sum.inr (false, false))) ())
+        (xstar := 5 / 8) (by positivity)
+        (by rw [mul_assoc, hexp58, mul_one])
+      have h4 := neg_mul_exp_neg_le_tangent
+        (w := (1 / 2) * Real.exp (5 / 8)) (m := 1 / 2)
+        (x := c (Sum.inr (Sum.inr (false, true))) ())
+        (xstar := 5 / 8) (by positivity)
+        (by rw [mul_assoc, hexp58, mul_one])
+      have h5 := neg_mul_exp_neg_le_tangent
+        (w := (1 / 2) * Real.exp (15 / 8)) (m := 1 / 2)
+        (x := c (Sum.inr (Sum.inr (true, false))) ())
+        (xstar := 15 / 8) (by positivity)
+        (by rw [mul_assoc, hexp158, mul_one])
+      have h6 := neg_mul_exp_neg_le_tangent
+        (w := (1 / 2) * Real.exp (15 / 8)) (m := 1 / 2)
+        (x := c (Sum.inr (Sum.inr (true, true))) ())
+        (xstar := 15 / 8) (by positivity)
+        (by rw [mul_assoc, hexp158, mul_one])
+      linarith
+    · have h1 := neg_mul_exp_neg_le_tangent
+        (w := (1 / 2) * Real.exp (1 / 4)) (m := 1 / 2)
+        (x := c (Sum.inr (Sum.inl false)) ())
+        (xstar := 1 / 4) (by positivity)
+        (by rw [mul_assoc, hexp14, mul_one])
+      have h2 := neg_mul_exp_neg_le_tangent
+        (w := Real.exp (7 / 4)) (m := 1)
+        (x := c (Sum.inr (Sum.inl true)) ())
+        (xstar := 7 / 4) (Real.exp_pos _).le
+        hexp74.symm
+      have h3 := neg_mul_exp_neg_le_tangent
+        (w := (1 / 2) * Real.exp (15 / 8)) (m := 1 / 2)
+        (x := c (Sum.inr (Sum.inr (false, false))) ())
+        (xstar := 15 / 8) (by positivity)
+        (by rw [mul_assoc, hexp158, mul_one])
+      have h4 := neg_mul_exp_neg_le_tangent
+        (w := (1 / 2) * Real.exp (15 / 8)) (m := 1 / 2)
+        (x := c (Sum.inr (Sum.inr (false, true))) ())
+        (xstar := 15 / 8) (by positivity)
+        (by rw [mul_assoc, hexp158, mul_one])
+      have h5 := neg_mul_exp_neg_le_tangent
+        (w := (1 / 2) * Real.exp (5 / 8)) (m := 1 / 2)
+        (x := c (Sum.inr (Sum.inr (true, false))) ())
+        (xstar := 5 / 8) (by positivity)
+        (by rw [mul_assoc, hexp58, mul_one])
+      have h6 := neg_mul_exp_neg_le_tangent
+        (w := (1 / 2) * Real.exp (5 / 8)) (m := 1 / 2)
+        (x := c (Sum.inr (Sum.inr (true, true))) ())
+        (xstar := 5 / 8) (by positivity)
+        (by rw [mul_assoc, hexp58, mul_one])
+      linarith
+
+
+/-- One coordinate segment bound for the calibrated
+exponential term, from `convexOn_exp` by name. -/
+theorem neg_mul_exp_neg_segment_le
+    {w a b x y : ℝ} (hw : 0 ≤ w)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
+    a * (-(w * Real.exp (-x)))
+        + b * (-(w * Real.exp (-y)))
+      ≤ -(w * Real.exp (-(a * x + b * y))) := by
+  have h := convexOn_exp.2 (Set.mem_univ (-x))
+    (Set.mem_univ (-y)) ha hb hab
+  simp only [smul_eq_mul] at h
+  have hexp : a * (-x) + b * (-y) = -(a * x + b * y) := by
+    ring
+  rw [hexp] at h
+  have hmul := mul_le_mul_of_nonneg_left h hw
+  linarith
+
+/-- One coordinate strict segment bound away from equal
+coordinates, from `strictConvexOn_exp` by name. -/
+theorem neg_mul_exp_neg_segment_lt
+    {w a b x y : ℝ} (hw : 0 < w)
+    (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1)
+    (hne : x ≠ y) :
+    a * (-(w * Real.exp (-x)))
+        + b * (-(w * Real.exp (-y)))
+      < -(w * Real.exp (-(a * x + b * y))) := by
+  have h := strictConvexOn_exp.2 (Set.mem_univ (-x))
+    (Set.mem_univ (-y))
+    (show (-x) ≠ (-y) by simpa using hne) ha hb hab
+  simp only [smul_eq_mul] at h
+  have hexp : a * (-x) + b * (-y) = -(a * x + b * y) := by
+    ring
+  rw [hexp] at h
+  have hmul := mul_lt_mul_of_pos_left h hw
+  linarith
+
+/-- The calibrated utility is strictly concave on the
+whole consumption space: every coordinate term is
+concave and the differing coordinate is strict. -/
+theorem twoGroupStrictUtility_strictConcave (i : Fin 4) :
+    StrictConcaveOn ℝ Set.univ
+      (twoGroupStrictUtility i) := by
+  refine ⟨convex_univ, fun c _ c' _ hne a b ha hb hab => ?_⟩
+  have hdiff : c (Sum.inl ()) () ≠ c' (Sum.inl ()) ()
+      ∨ c (Sum.inr (Sum.inl false)) ()
+          ≠ c' (Sum.inr (Sum.inl false)) ()
+      ∨ c (Sum.inr (Sum.inl true)) ()
+          ≠ c' (Sum.inr (Sum.inl true)) ()
+      ∨ c (Sum.inr (Sum.inr (false, false))) ()
+          ≠ c' (Sum.inr (Sum.inr (false, false))) ()
+      ∨ c (Sum.inr (Sum.inr (false, true))) ()
+          ≠ c' (Sum.inr (Sum.inr (false, true))) ()
+      ∨ c (Sum.inr (Sum.inr (true, false))) ()
+          ≠ c' (Sum.inr (Sum.inr (true, false))) ()
+      ∨ c (Sum.inr (Sum.inr (true, true))) ()
+          ≠ c' (Sum.inr (Sum.inr (true, true))) () := by
+    by_contra hnot
+    push_neg at hnot
+    apply hne
+    funext n g
+    cases g
+    cases n with
+    | inl u =>
+        cases u
+        exact hnot.1
+    | inr n =>
+        cases n with
+        | inl d =>
+            cases d
+            · exact hnot.2.1
+            · exact hnot.2.2.1
+        | inr de =>
+            obtain ⟨d, e⟩ := de
+            cases d <;> cases e
+            · exact hnot.2.2.2.1
+            · exact hnot.2.2.2.2.1
+            · exact hnot.2.2.2.2.2.1
+            · exact hnot.2.2.2.2.2.2
+  have h0le := neg_mul_exp_neg_segment_le
+    (w := 2 * Real.exp 1) (a := a) (b := b)
+    (x := c (Sum.inl ()) ()) (y := c' (Sum.inl ()) ())
+    (by positivity) ha.le hb.le hab
+  cases hgroup : twoGroupGroup i <;>
+    simp only [twoGroupStrictUtility, hgroup,
+      Bool.false_eq_true, Bool.true_eq_false,
+      eq_self_iff_true, if_true, if_false, Pi.add_apply,
+      Pi.smul_apply,
+      smul_eq_mul] <;>
+    · have h1 := neg_mul_exp_neg_segment_le
+        (w := Real.exp (7 / 4)) (a := a) (b := b)
+        (x := c (Sum.inr (Sum.inl false)) ())
+        (y := c' (Sum.inr (Sum.inl false)) ())
+        (Real.exp_pos _).le ha.le hb.le hab
+      have h2 := neg_mul_exp_neg_segment_le
+        (w := (1 / 2) * Real.exp (1 / 4)) (a := a) (b := b)
+        (x := c (Sum.inr (Sum.inl true)) ())
+        (y := c' (Sum.inr (Sum.inl true)) ())
+        (by positivity) ha.le hb.le hab
+      have h3 := neg_mul_exp_neg_segment_le
+        (w := (1 / 2) * Real.exp (5 / 8)) (a := a) (b := b)
+        (x := c (Sum.inr (Sum.inr (false, false))) ())
+        (y := c' (Sum.inr (Sum.inr (false, false))) ())
+        (by positivity) ha.le hb.le hab
+      have h4 := neg_mul_exp_neg_segment_le
+        (w := (1 / 2) * Real.exp (5 / 8)) (a := a) (b := b)
+        (x := c (Sum.inr (Sum.inr (false, true))) ())
+        (y := c' (Sum.inr (Sum.inr (false, true))) ())
+        (by positivity) ha.le hb.le hab
+      have h5 := neg_mul_exp_neg_segment_le
+        (w := (1 / 2) * Real.exp (15 / 8)) (a := a) (b := b)
+        (x := c (Sum.inr (Sum.inr (true, false))) ())
+        (y := c' (Sum.inr (Sum.inr (true, false))) ())
+        (by positivity) ha.le hb.le hab
+      have h6 := neg_mul_exp_neg_segment_le
+        (w := (1 / 2) * Real.exp (15 / 8)) (a := a) (b := b)
+        (x := c (Sum.inr (Sum.inr (true, true))) ())
+        (y := c' (Sum.inr (Sum.inr (true, true))) ())
+        (by positivity) ha.le hb.le hab
+      rcases hdiff with hd | hd | hd | hd | hd | hd | hd
+      · have hs := neg_mul_exp_neg_segment_lt
+          (w := 2 * Real.exp 1) (a := a) (b := b)
+          (x := c (Sum.inl ()) ())
+          (y := c' (Sum.inl ()) ())
+          (by positivity) ha hb hab hd
+        linarith
+      · have hs := neg_mul_exp_neg_segment_lt
+          (w := Real.exp (7 / 4)) (a := a) (b := b)
+          (x := c (Sum.inr (Sum.inl false)) ())
+          (y := c' (Sum.inr (Sum.inl false)) ())
+          (Real.exp_pos _) ha hb hab hd
+        linarith
+      · have hs := neg_mul_exp_neg_segment_lt
+          (w := (1 / 2) * Real.exp (1 / 4)) (a := a)
+          (b := b)
+          (x := c (Sum.inr (Sum.inl true)) ())
+          (y := c' (Sum.inr (Sum.inl true)) ())
+          (by positivity) ha hb hab hd
+        linarith
+      · have hs := neg_mul_exp_neg_segment_lt
+          (w := (1 / 2) * Real.exp (5 / 8)) (a := a)
+          (b := b)
+          (x := c (Sum.inr (Sum.inr (false, false))) ())
+          (y := c' (Sum.inr (Sum.inr (false, false))) ())
+          (by positivity) ha hb hab hd
+        linarith
+      · have hs := neg_mul_exp_neg_segment_lt
+          (w := (1 / 2) * Real.exp (5 / 8)) (a := a)
+          (b := b)
+          (x := c (Sum.inr (Sum.inr (false, true))) ())
+          (y := c' (Sum.inr (Sum.inr (false, true))) ())
+          (by positivity) ha hb hab hd
+        linarith
+      · have hs := neg_mul_exp_neg_segment_lt
+          (w := (1 / 2) * Real.exp (15 / 8)) (a := a)
+          (b := b)
+          (x := c (Sum.inr (Sum.inr (true, false))) ())
+          (y := c' (Sum.inr (Sum.inr (true, false))) ())
+          (by positivity) ha hb hab hd
+        linarith
+      · have hs := neg_mul_exp_neg_segment_lt
+          (w := (1 / 2) * Real.exp (15 / 8)) (a := a)
+          (b := b)
+          (x := c (Sum.inr (Sum.inr (true, true))) ())
+          (y := c' (Sum.inr (Sum.inr (true, true))) ())
+          (by positivity) ha hb hab hd
+        linarith
+    · have h1 := neg_mul_exp_neg_segment_le
+        (w := (1 / 2) * Real.exp (1 / 4)) (a := a) (b := b)
+        (x := c (Sum.inr (Sum.inl false)) ())
+        (y := c' (Sum.inr (Sum.inl false)) ())
+        (by positivity) ha.le hb.le hab
+      have h2 := neg_mul_exp_neg_segment_le
+        (w := Real.exp (7 / 4)) (a := a) (b := b)
+        (x := c (Sum.inr (Sum.inl true)) ())
+        (y := c' (Sum.inr (Sum.inl true)) ())
+        (Real.exp_pos _).le ha.le hb.le hab
+      have h3 := neg_mul_exp_neg_segment_le
+        (w := (1 / 2) * Real.exp (15 / 8)) (a := a) (b := b)
+        (x := c (Sum.inr (Sum.inr (false, false))) ())
+        (y := c' (Sum.inr (Sum.inr (false, false))) ())
+        (by positivity) ha.le hb.le hab
+      have h4 := neg_mul_exp_neg_segment_le
+        (w := (1 / 2) * Real.exp (15 / 8)) (a := a) (b := b)
+        (x := c (Sum.inr (Sum.inr (false, true))) ())
+        (y := c' (Sum.inr (Sum.inr (false, true))) ())
+        (by positivity) ha.le hb.le hab
+      have h5 := neg_mul_exp_neg_segment_le
+        (w := (1 / 2) * Real.exp (5 / 8)) (a := a) (b := b)
+        (x := c (Sum.inr (Sum.inr (true, false))) ())
+        (y := c' (Sum.inr (Sum.inr (true, false))) ())
+        (by positivity) ha.le hb.le hab
+      have h6 := neg_mul_exp_neg_segment_le
+        (w := (1 / 2) * Real.exp (5 / 8)) (a := a) (b := b)
+        (x := c (Sum.inr (Sum.inr (true, true))) ())
+        (y := c' (Sum.inr (Sum.inr (true, true))) ())
+        (by positivity) ha.le hb.le hab
+      rcases hdiff with hd | hd | hd | hd | hd | hd | hd
+      · have hs := neg_mul_exp_neg_segment_lt
+          (w := 2 * Real.exp 1) (a := a) (b := b)
+          (x := c (Sum.inl ()) ())
+          (y := c' (Sum.inl ()) ())
+          (by positivity) ha hb hab hd
+        linarith
+      · have hs := neg_mul_exp_neg_segment_lt
+          (w := (1 / 2) * Real.exp (1 / 4)) (a := a)
+          (b := b)
+          (x := c (Sum.inr (Sum.inl false)) ())
+          (y := c' (Sum.inr (Sum.inl false)) ())
+          (by positivity) ha hb hab hd
+        linarith
+      · have hs := neg_mul_exp_neg_segment_lt
+          (w := Real.exp (7 / 4)) (a := a) (b := b)
+          (x := c (Sum.inr (Sum.inl true)) ())
+          (y := c' (Sum.inr (Sum.inl true)) ())
+          (Real.exp_pos _) ha hb hab hd
+        linarith
+      · have hs := neg_mul_exp_neg_segment_lt
+          (w := (1 / 2) * Real.exp (15 / 8)) (a := a)
+          (b := b)
+          (x := c (Sum.inr (Sum.inr (false, false))) ())
+          (y := c' (Sum.inr (Sum.inr (false, false))) ())
+          (by positivity) ha hb hab hd
+        linarith
+      · have hs := neg_mul_exp_neg_segment_lt
+          (w := (1 / 2) * Real.exp (15 / 8)) (a := a)
+          (b := b)
+          (x := c (Sum.inr (Sum.inr (false, true))) ())
+          (y := c' (Sum.inr (Sum.inr (false, true))) ())
+          (by positivity) ha hb hab hd
+        linarith
+      · have hs := neg_mul_exp_neg_segment_lt
+          (w := (1 / 2) * Real.exp (5 / 8)) (a := a)
+          (b := b)
+          (x := c (Sum.inr (Sum.inr (true, false))) ())
+          (y := c' (Sum.inr (Sum.inr (true, false))) ())
+          (by positivity) ha hb hab hd
+        linarith
+      · have hs := neg_mul_exp_neg_segment_lt
+          (w := (1 / 2) * Real.exp (5 / 8)) (a := a)
+          (b := b)
+          (x := c (Sum.inr (Sum.inr (true, true))) ())
+          (y := c' (Sum.inr (Sum.inr (true, true))) ())
+          (by positivity) ha hb hab hd
+        linarith
+
+/-- The calibrated utility is continuous. -/
+theorem twoGroupStrictUtility_continuous (i : Fin 4) :
+    Continuous (twoGroupStrictUtility i) := by
+  unfold twoGroupStrictUtility
+  continuity
+
+/-- The calibrated utility is strictly monotone in the
+sense of the utility primitive. -/
+theorem twoGroupStrictUtility_mono (i : Fin 4)
+    (c c' : Node Bool Bool -> Unit -> ℝ)
+    (hle : ∀ n g, c n g ≤ c' n g)
+    (hlt : ∃ n g, c n g < c' n g) :
+    twoGroupStrictUtility i c
+      < twoGroupStrictUtility i c' := by
+  obtain ⟨n, g, hn⟩ := hlt
+  have hcoord : ∀ (w : ℝ) (m : Node Bool Bool),
+      0 < w ->
+      -(w * Real.exp (-(c m ())))
+        ≤ -(w * Real.exp (-(c' m ()))) := by
+    intro w m hw
+    have h := Real.exp_le_exp.mpr
+      (neg_le_neg (hle m ()))
+    have hmul := mul_le_mul_of_nonneg_left h hw.le
+    linarith
+  have hcoord_lt : ∀ (w : ℝ) (m : Node Bool Bool),
+      0 < w -> c m () < c' m () ->
+      -(w * Real.exp (-(c m ())))
+        < -(w * Real.exp (-(c' m ()))) := by
+    intro w m hw hm
+    have h := Real.exp_lt_exp.mpr (neg_lt_neg hm)
+    have hmul := mul_lt_mul_of_pos_left h hw
+    linarith
+  have hstrict : c (Sum.inl ()) () < c' (Sum.inl ()) ()
+      ∨ c (Sum.inr (Sum.inl false)) ()
+          < c' (Sum.inr (Sum.inl false)) ()
+      ∨ c (Sum.inr (Sum.inl true)) ()
+          < c' (Sum.inr (Sum.inl true)) ()
+      ∨ c (Sum.inr (Sum.inr (false, false))) ()
+          < c' (Sum.inr (Sum.inr (false, false))) ()
+      ∨ c (Sum.inr (Sum.inr (false, true))) ()
+          < c' (Sum.inr (Sum.inr (false, true))) ()
+      ∨ c (Sum.inr (Sum.inr (true, false))) ()
+          < c' (Sum.inr (Sum.inr (true, false))) ()
+      ∨ c (Sum.inr (Sum.inr (true, true))) ()
+          < c' (Sum.inr (Sum.inr (true, true))) () := by
+    cases g
+    cases n with
+    | inl u =>
+        cases u
+        exact Or.inl hn
+    | inr n =>
+        cases n with
+        | inl d =>
+            cases d
+            · exact Or.inr (Or.inl hn)
+            · exact Or.inr (Or.inr (Or.inl hn))
+        | inr de =>
+            obtain ⟨d, e⟩ := de
+            cases d <;> cases e
+            · exact Or.inr (Or.inr (Or.inr (Or.inl hn)))
+            · exact Or.inr (Or.inr (Or.inr
+                (Or.inr (Or.inl hn))))
+            · exact Or.inr (Or.inr (Or.inr
+                (Or.inr (Or.inr (Or.inl hn)))))
+            · exact Or.inr (Or.inr (Or.inr
+                (Or.inr (Or.inr (Or.inr hn)))))
+  cases hgroup : twoGroupGroup i <;>
+    simp only [twoGroupStrictUtility, hgroup,
+      Bool.false_eq_true, Bool.true_eq_false,
+      eq_self_iff_true, if_true, if_false] <;>
+    · have h0 := hcoord (2 * Real.exp 1) (Sum.inl ())
+        (by positivity)
+      have h1 := hcoord (Real.exp (7 / 4))
+        (Sum.inr (Sum.inl false)) (Real.exp_pos _)
+      have h2 := hcoord ((1 / 2) * Real.exp (1 / 4))
+        (Sum.inr (Sum.inl true)) (by positivity)
+      have h3 := hcoord ((1 / 2) * Real.exp (5 / 8))
+        (Sum.inr (Sum.inr (false, false))) (by positivity)
+      have h4 := hcoord ((1 / 2) * Real.exp (5 / 8))
+        (Sum.inr (Sum.inr (false, true))) (by positivity)
+      have h5 := hcoord ((1 / 2) * Real.exp (15 / 8))
+        (Sum.inr (Sum.inr (true, false))) (by positivity)
+      have h6 := hcoord ((1 / 2) * Real.exp (15 / 8))
+        (Sum.inr (Sum.inr (true, true))) (by positivity)
+      rcases hstrict with hs | hs | hs | hs | hs | hs | hs
+      · have hlt' := hcoord_lt (2 * Real.exp 1)
+          (Sum.inl ()) (by positivity) hs
+        linarith
+      · have hlt' := hcoord_lt (Real.exp (7 / 4))
+          (Sum.inr (Sum.inl false)) (Real.exp_pos _) hs
+        linarith
+      · have hlt' := hcoord_lt ((1 / 2) * Real.exp (1 / 4))
+          (Sum.inr (Sum.inl true)) (by positivity) hs
+        linarith
+      · have hlt' := hcoord_lt ((1 / 2) * Real.exp (5 / 8))
+          (Sum.inr (Sum.inr (false, false)))
+          (by positivity) hs
+        linarith
+      · have hlt' := hcoord_lt ((1 / 2) * Real.exp (5 / 8))
+          (Sum.inr (Sum.inr (false, true)))
+          (by positivity) hs
+        linarith
+      · have hlt' := hcoord_lt
+          ((1 / 2) * Real.exp (15 / 8))
+          (Sum.inr (Sum.inr (true, false)))
+          (by positivity) hs
+        linarith
+      · have hlt' := hcoord_lt
+          ((1 / 2) * Real.exp (15 / 8))
+          (Sum.inr (Sum.inr (true, true)))
+          (by positivity) hs
+        linarith
+    · have h0 := hcoord (2 * Real.exp 1) (Sum.inl ())
+        (by positivity)
+      have h1 := hcoord ((1 / 2) * Real.exp (1 / 4))
+        (Sum.inr (Sum.inl false)) (by positivity)
+      have h2 := hcoord (Real.exp (7 / 4))
+        (Sum.inr (Sum.inl true)) (Real.exp_pos _)
+      have h3 := hcoord ((1 / 2) * Real.exp (15 / 8))
+        (Sum.inr (Sum.inr (false, false))) (by positivity)
+      have h4 := hcoord ((1 / 2) * Real.exp (15 / 8))
+        (Sum.inr (Sum.inr (false, true))) (by positivity)
+      have h5 := hcoord ((1 / 2) * Real.exp (5 / 8))
+        (Sum.inr (Sum.inr (true, false))) (by positivity)
+      have h6 := hcoord ((1 / 2) * Real.exp (5 / 8))
+        (Sum.inr (Sum.inr (true, true))) (by positivity)
+      rcases hstrict with hs | hs | hs | hs | hs | hs | hs
+      · have hlt' := hcoord_lt (2 * Real.exp 1)
+          (Sum.inl ()) (by positivity) hs
+        linarith
+      · have hlt' := hcoord_lt ((1 / 2) * Real.exp (1 / 4))
+          (Sum.inr (Sum.inl false)) (by positivity) hs
+        linarith
+      · have hlt' := hcoord_lt (Real.exp (7 / 4))
+          (Sum.inr (Sum.inl true)) (Real.exp_pos _) hs
+        linarith
+      · have hlt' := hcoord_lt
+          ((1 / 2) * Real.exp (15 / 8))
+          (Sum.inr (Sum.inr (false, false)))
+          (by positivity) hs
+        linarith
+      · have hlt' := hcoord_lt
+          ((1 / 2) * Real.exp (15 / 8))
+          (Sum.inr (Sum.inr (false, true)))
+          (by positivity) hs
+        linarith
+      · have hlt' := hcoord_lt ((1 / 2) * Real.exp (5 / 8))
+          (Sum.inr (Sum.inr (true, false)))
+          (by positivity) hs
+        linarith
+      · have hlt' := hcoord_lt ((1 / 2) * Real.exp (5 / 8))
+          (Sum.inr (Sum.inr (true, true)))
+          (by positivity) hs
+        linarith
+
+/-- Strict tangent upper bound away from the base
+bundle, by the weak tangent bound at the midpoint and
+strict concavity. -/
+theorem twoGroupStrictUtility_tangent_lt_of_ne
+    (i : Fin 4) (c : Node Bool Bool -> Unit -> ℝ)
+    (hne : c ≠ twoGroupStrictBaseConsumption i) :
+    twoGroupStrictUtility i c
+      < twoGroupStrictUtility i
+          (twoGroupStrictBaseConsumption i)
+        + (twoGroupUtility i c
+            - twoGroupUtility i
+                (twoGroupStrictBaseConsumption i)) := by
+  by_contra hnot
+  push_neg at hnot
+  have heq : twoGroupStrictUtility i c
+      = twoGroupStrictUtility i
+          (twoGroupStrictBaseConsumption i)
+        + (twoGroupUtility i c
+            - twoGroupUtility i
+                (twoGroupStrictBaseConsumption i)) :=
+    le_antisymm (twoGroupStrictUtility_tangent_le i c) hnot
+  set mid : Node Bool Bool -> Unit -> ℝ :=
+    (1 / 2 : ℝ) • c
+      + (1 / 2 : ℝ) • twoGroupStrictBaseConsumption i
+    with hmid
+  have hmid_tangent := twoGroupStrictUtility_tangent_le i mid
+  have hlin_mid : twoGroupUtility i mid
+      = (1 / 2) * twoGroupUtility i c
+        + (1 / 2) * twoGroupUtility i
+            (twoGroupStrictBaseConsumption i) := by
+    simp only [hmid, twoGroupUtility, Pi.add_apply,
+      Pi.smul_apply, smul_eq_mul]
+    ring
+  have hstrict := (twoGroupStrictUtility_strictConcave i).2
+    (Set.mem_univ c) (Set.mem_univ _) hne
+    (a := (1 / 2 : ℝ)) (b := (1 / 2 : ℝ))
+    (by norm_num) (by norm_num) (by norm_num)
+  simp only [smul_eq_mul] at hstrict
+  rw [← hmid] at hstrict
+  linarith
+
+/-- Tree economy for the strictly concave two group
+variant: calibrated strictly concave utilities, every
+endowment, theta and affordability field unchanged from
+the R40 economy. -/
+def twoGroupStrictTreeEconomy :
+    TreeEconomy (Fin 4) Unit Bool Bool Unit :=
+  { twoGroupTreeEconomy with
+    U := twoGroupStrictUtility
+    U_cont := twoGroupStrictUtility_continuous
+    U_concave := fun i =>
+      (twoGroupStrictUtility_strictConcave i).concaveOn
+    U_mono := twoGroupStrictUtility_mono }
+
+/-- Joint leaf economy for the strictly concave variant:
+same technology, box bound and cap affordability as the
+R40 economy, since only utility changed. -/
+def twoGroupStrictJointEconomy :
+    JointLeafEconomy (Fin 4) Unit Bool Bool Unit where
+  E := twoGroupStrictTreeEconomy
+  S := cornerTech
+  M := 10
+  M_pos := by norm_num
+  affordCap := twoGroupJointEconomy.affordCap
+  hendowLeaf_pos := fun _ _ _ _ => one_pos
+
+/-- The strictly concave variant satisfies
+`jointLeafBoxLarge`, verified for this instance by the
+R40 numerical check, since endowments are unchanged. -/
+theorem twoGroupStrict_boxLarge :
+    jointLeafBoxLarge twoGroupStrictJointEconomy :=
+  twoGroupJoint_boxLarge
+
+/-- Base plans of the strictly concave variant: the
+group base plan of each household, group common with
+zero bonds. -/
+def twoGroupStrictBasePlans (i : Fin 4) :
+    SeqPlan Bool Bool Unit Unit :=
+  twoGroupBasePlan (twoGroupGroup i)
+
+/-- Consumption of the group base plan at the corner
+sector tuple is the base consumption bundle. -/
+theorem twoGroupStrict_base_consumption (i : Fin 4) :
+    planLeafWithDividends (sectorOutMid cornerSector)
+        (sectorOutLeaf cornerSector)
+        (seqBundle (twoGroupStrictBasePlans i))
+      = twoGroupStrictBaseConsumption i := by
+  funext n g
+  cases g
+  cases hgroup : twoGroupGroup i <;>
+    cases n with
+    | inl u =>
+        cases u
+        norm_num [twoGroupStrictBasePlans, twoGroupBasePlan,
+          planLeafWithDividends, seqBundle,
+          twoGroupStrictBaseConsumption, hgroup]
+    | inr n =>
+        cases n with
+        | inl d =>
+            cases d <;>
+              norm_num [twoGroupStrictBasePlans,
+                twoGroupBasePlan, planLeafWithDividends,
+                seqBundle, sectorOutMid, cornerSector,
+                twoGroupStrictBaseConsumption, hgroup,
+                Finset.univ_unique]
+        | inr de =>
+            obtain ⟨d, e⟩ := de
+            cases d <;> cases e <;>
+              norm_num [twoGroupStrictBasePlans,
+                twoGroupBasePlan, planLeafWithDividends,
+                seqBundle, sectorOutLeaf, cornerSector,
+                twoGroupStrictBaseConsumption, hgroup,
+                Finset.univ_unique]
+
+/-- Linear utility of the base consumption bundle is
+`51 / 8` for every household. -/
+theorem twoGroupUtility_baseConsumption (i : Fin 4) :
+    twoGroupUtility i (twoGroupStrictBaseConsumption i)
+      = 51 / 8 := by
+  cases hgroup : twoGroupGroup i <;>
+    norm_num [twoGroupUtility,
+      twoGroupStrictBaseConsumption, hgroup]
+
+/-- The group base plans form a sequential equilibrium
+of the strictly concave variant at the explicit prices
+and corner sector tuple. Optimality is the tangent
+bound composing `twoGroupUtility_support` and
+`seq_budgets_value_le` by name at wealth `51 / 16`.
+Averaging on this witness is vacuous, since plans are
+already group common with zero bonds, labelled in the
+section header. -/
+theorem twoGroupStrictBasePlans_seqEquilibrium :
+    seqEquilibrium twoGroupStrictJointEconomy
+      twoGroupPrices cornerSector twoGroupStrictBasePlans := by
+  have hlinear := twoGroupPlans_seqEquilibrium
+  have hwealth : ∀ i, seqWealth twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector i = 51 / 16 := by
+    intro i
+    fin_cases i <;>
+      norm_num [seqWealth, seqRootResources,
+        seqNodeEndowmentValue, twoGroupStrictJointEconomy,
+        twoGroupStrictTreeEconomy, twoGroupTreeEconomy,
+        twoGroupGroup, twoGroupPrices, cornerSector,
+        Fintype.sum_bool, Finset.univ_unique]
+  refine ⟨hlinear.1, fun i => ?_, fun i plan' hfeas' => ?_,
+    fun g => ?_, fun d g => ?_, fun d e g => ?_,
+    fun k => ?_, fun d k => ?_, fun d k => ?_,
+    fun d => ?_, hlinear.2.2.2.2.2.2.2.2.2.2.1,
+    hlinear.2.2.2.2.2.2.2.2.2.2.2⟩
+  · have hnonneg : (∀ g, 0 ≤ (twoGroupStrictBasePlans i).xRoot g)
+        ∧ (∀ d g, 0 ≤ (twoGroupStrictBasePlans i).xMid d g)
+        ∧ (∀ d e g,
+            0 ≤ (twoGroupStrictBasePlans i).xLeaf d e g)
+        ∧ (∀ k, 0 ≤ (twoGroupStrictBasePlans i).a0 k)
+        ∧ (∀ d k, 0 ≤ (twoGroupStrictBasePlans i).a1 d k)
+        ∧ (∀ d k, 0 ≤ (twoGroupStrictBasePlans i).c1 d k) := by
+      refine ⟨fun g => ?_, fun d g => ?_, fun d e g => ?_,
+        fun k => ?_, fun d k => ?_, fun d k => ?_⟩ <;>
+        dsimp only [twoGroupStrictBasePlans,
+          twoGroupBasePlan] <;>
+        (try split) <;> norm_num
+    have hroot : seqRootSpend twoGroupPrices
+          (twoGroupStrictBasePlans i)
+        = seqRootResources twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector i := by
+      fin_cases i <;>
+        norm_num [seqRootSpend, seqRootResources,
+          twoGroupStrictBasePlans, twoGroupBasePlan,
+          twoGroupGroup, twoGroupStrictJointEconomy,
+          twoGroupStrictTreeEconomy, twoGroupTreeEconomy,
+          twoGroupPrices, cornerSector, Fintype.sum_bool,
+          Finset.univ_unique]
+    have hmid : ∀ d, seqMidSpend twoGroupPrices
+          (twoGroupStrictBasePlans i) d
+        = seqMidResources twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector i
+            (twoGroupStrictBasePlans i) d := by
+      intro d
+      fin_cases i <;> cases d <;>
+        norm_num [seqMidSpend, seqMidResources,
+          seqNodeEndowmentValue, twoGroupStrictBasePlans,
+          twoGroupBasePlan, twoGroupGroup,
+          twoGroupStrictJointEconomy,
+          twoGroupStrictTreeEconomy, twoGroupTreeEconomy,
+          twoGroupPrices, cornerSector, Fintype.sum_bool,
+          Finset.univ_unique]
+    have hfeas : seqFeasible twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector i
+        (twoGroupStrictBasePlans i) :=
+      ⟨hnonneg.1, hnonneg.2.1, hnonneg.2.2.1,
+        hnonneg.2.2.2.1, hnonneg.2.2.2.2.1,
+        hnonneg.2.2.2.2.2, le_of_eq hroot,
+        fun d => le_of_eq (hmid d)⟩
+    exact ⟨hfeas, hroot, hmid,
+      seqFeasible_solvent twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector i
+        (twoGroupStrictBasePlans i) hfeas⟩
+  · have hval' : seqBundleValue twoGroupPrices plan'
+        ≤ seqWealth twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector i :=
+      seq_budgets_value_le twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector i plan'
+        hfeas'.2.2.2.2.2.2.1 hfeas'.2.2.2.2.2.2.2
+    rw [hwealth i] at hval'
+    have htangent := twoGroupStrictUtility_tangent_le i
+      (planLeafWithDividends (sectorOutMid cornerSector)
+        (sectorOutLeaf cornerSector) (seqBundle plan'))
+    rw [twoGroupUtility_support i plan',
+      twoGroupUtility_baseConsumption i] at htangent
+    have hdis' : 0 ≤ plan'.xMid (!twoGroupGroup i) () :=
+      hfeas'.2.1 (!twoGroupGroup i) ()
+    show twoGroupStrictJointEconomy.E.U i
+          (planLeafWithDividends (sectorOutMid cornerSector)
+            (sectorOutLeaf cornerSector) (seqBundle plan'))
+        ≤ twoGroupStrictJointEconomy.E.U i
+          (planLeafWithDividends (sectorOutMid cornerSector)
+            (sectorOutLeaf cornerSector)
+            (seqBundle (twoGroupStrictBasePlans i)))
+    rw [twoGroupStrict_base_consumption i]
+    show twoGroupStrictUtility i
+          (planLeafWithDividends (sectorOutMid cornerSector)
+            (sectorOutLeaf cornerSector) (seqBundle plan'))
+        ≤ twoGroupStrictUtility i
+            (twoGroupStrictBaseConsumption i)
+    linarith
+  · cases g
+    norm_num [twoGroupStrictBasePlans, twoGroupBasePlan,
+      twoGroupGroup, twoGroupStrictJointEconomy,
+      twoGroupStrictTreeEconomy, twoGroupTreeEconomy,
+      cornerSector, Fin.sum_univ_four, Finset.univ_unique]
+  · cases d <;> cases g <;>
+      norm_num [twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup, twoGroupStrictJointEconomy,
+        twoGroupStrictTreeEconomy, twoGroupTreeEconomy,
+        cornerSector, Fin.sum_univ_four, Finset.univ_unique]
+  · cases d <;> cases e <;> cases g <;>
+      norm_num [twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup, twoGroupStrictJointEconomy,
+        twoGroupStrictTreeEconomy, twoGroupTreeEconomy,
+        cornerSector, Fin.sum_univ_four]
+  · cases k
+    norm_num [twoGroupStrictBasePlans, twoGroupBasePlan,
+      twoGroupGroup, Fin.sum_univ_four]
+  · cases d <;> cases k <;>
+      norm_num [twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup, Fin.sum_univ_four]
+  · cases d <;> cases k <;>
+      norm_num [twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup, Fin.sum_univ_four]
+  · cases d <;>
+      norm_num [twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup, Fin.sum_univ_four]
+
+/-- Unique optimal consumption in the strictly concave
+variant: a feasible plan at least as good as the base
+plan has exactly the base consumption bundle, by the
+strict tangent bound composing the support identity and
+the present value budget by name. Holdings and bond
+positions are not claimed unique. -/
+theorem twoGroupStrict_optimal_consumption_eq
+    (i : Fin 4) (plan' : SeqPlan Bool Bool Unit Unit)
+    (hfeas' : seqFeasible twoGroupStrictJointEconomy
+      twoGroupPrices cornerSector i plan')
+    (hgood : twoGroupStrictUtility i
+        (twoGroupStrictBaseConsumption i)
+      ≤ twoGroupStrictUtility i
+          (planLeafWithDividends (sectorOutMid cornerSector)
+            (sectorOutLeaf cornerSector)
+            (seqBundle plan'))) :
+    planLeafWithDividends (sectorOutMid cornerSector)
+        (sectorOutLeaf cornerSector) (seqBundle plan')
+      = twoGroupStrictBaseConsumption i := by
+  by_contra hne
+  have hwealth : seqWealth twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector i = 51 / 16 := by
+    fin_cases i <;>
+      norm_num [seqWealth, seqRootResources,
+        seqNodeEndowmentValue, twoGroupStrictJointEconomy,
+        twoGroupStrictTreeEconomy, twoGroupTreeEconomy,
+        twoGroupGroup, twoGroupPrices, cornerSector,
+        Fintype.sum_bool, Finset.univ_unique]
+  have hval' : seqBundleValue twoGroupPrices plan'
+      ≤ seqWealth twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector i :=
+    seq_budgets_value_le twoGroupStrictJointEconomy
+      twoGroupPrices cornerSector i plan'
+      hfeas'.2.2.2.2.2.2.1 hfeas'.2.2.2.2.2.2.2
+  rw [hwealth] at hval'
+  have htangent := twoGroupStrictUtility_tangent_lt_of_ne i
+    (planLeafWithDividends (sectorOutMid cornerSector)
+      (sectorOutLeaf cornerSector) (seqBundle plan')) hne
+  rw [twoGroupUtility_support i plan',
+    twoGroupUtility_baseConsumption i] at htangent
+  have hdis' : 0 ≤ plan'.xMid (!twoGroupGroup i) () :=
+    hfeas'.2.1 (!twoGroupGroup i) ()
+  linarith
+
+/-- Ranking reversal in the strictly concave variant on
+unit shifts of the base bundle: household `0` gains
+`1 - exp (-1)` from a unit at the false node against
+half that at the true node, and household `2` mirrors. -/
+theorem twoGroupStrict_ranking_reversal :
+    twoGroupStrictUtility 0
+        (fun n g => twoGroupStrictBaseConsumption 0 n g
+          + if n = Sum.inr (Sum.inl true) then 1 else 0)
+      < twoGroupStrictUtility 0
+          (fun n g => twoGroupStrictBaseConsumption 0 n g
+            + if n = Sum.inr (Sum.inl false) then 1 else 0)
+    ∧ twoGroupStrictUtility 2
+        (fun n g => twoGroupStrictBaseConsumption 2 n g
+          + if n = Sum.inr (Sum.inl false) then 1 else 0)
+      < twoGroupStrictUtility 2
+          (fun n g => twoGroupStrictBaseConsumption 2 n g
+            + if n = Sum.inr (Sum.inl true) then 1 else 0) := by
+  have hexp74 : Real.exp (7 / 4)
+      * Real.exp (-(11 / 4 : ℝ)) = Real.exp (-1) := by
+    rw [← Real.exp_add]
+    norm_num
+  have hexp14 : (1 / 2 : ℝ) * Real.exp (1 / 4)
+      * Real.exp (-(5 / 4 : ℝ))
+      = (1 / 2) * Real.exp (-1) := by
+    rw [mul_assoc, ← Real.exp_add]
+    norm_num
+  have hbase74 : Real.exp (7 / 4)
+      * Real.exp (-(7 / 4 : ℝ)) = 1 := by
+    rw [← Real.exp_add]
+    norm_num
+  have hbase14 : (1 / 2 : ℝ) * Real.exp (1 / 4)
+      * Real.exp (-(1 / 4 : ℝ)) = 1 / 2 := by
+    rw [mul_assoc, ← Real.exp_add]
+    norm_num
+  have hexp_lt : Real.exp (-1) < 1 := by
+    have h := Real.exp_lt_exp.mpr
+      (show (-1 : ℝ) < 0 by norm_num)
+    simpa using h
+  constructor <;>
+    norm_num [twoGroupStrictUtility,
+      twoGroupStrictBaseConsumption, twoGroupGroup] <;>
+    linarith [hexp74, hexp14, hbase74, hbase14,
+      Real.exp_pos (-1), hexp_lt]
+
+/-- R41 concrete headline witness, PROVED as stated for
+this fixed strictly concave two group instance and
+PARTIAL as a general incomplete asset span sequential
+market. The base plans form a sequential equilibrium,
+utility is strictly concave for every household, fibres
+have card two, ranking and resources are identical
+within each group, ranking reverses across groups on
+unit shifts of the base bundle, intermediate endowments
+differ across groups, consumption is common within each
+group at the original equilibrium, and composing
+`seqEquilibrium_groupAvg_strictConcave` by name the
+averaged plans form a sequential equilibrium, are group
+common, preserve group aggregate bond holdings, satisfy
+the clearing form and both R39 equivalences, have every
+averaged bond holding zero and form a full incomplete
+span equilibrium, under `jointLeafBoxLarge`. Averaging
+is vacuous on this witness and the bond condition holds
+because base bonds are zero; deriving the condition and
+unconditional heterogeneous existence remain OPEN. -/
+theorem twoGroup_strictConcave_twoGroup_exists :
+    ∃ plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
+      seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          twoGroupStrictBasePlans
+      ∧ (∀ i, StrictConcaveOn ℝ Set.univ
+          (twoGroupStrictJointEconomy.E.U i))
+      ∧ (∃ i : Fin 4, twoGroupGroup i = false)
+      ∧ (∃ i : Fin 4, twoGroupGroup i = true)
+      ∧ Fintype.card {i : Fin 4 // twoGroupGroup i = false}
+          = 2
+      ∧ Fintype.card {i : Fin 4 // twoGroupGroup i = true}
+          = 2
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ c c' : Node Bool Bool -> Unit -> ℝ,
+            twoGroupStrictJointEconomy.E.U i c
+                ≤ twoGroupStrictJointEconomy.E.U i c'
+              ↔ twoGroupStrictJointEconomy.E.U j c
+                ≤ twoGroupStrictJointEconomy.E.U j c')
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ k, twoGroupStrictJointEconomy.E.theta i k
+            = twoGroupStrictJointEconomy.E.theta j k)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ g, twoGroupStrictJointEconomy.E.omegaRoot i g
+            = twoGroupStrictJointEconomy.E.omegaRoot j g)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ d g, twoGroupStrictJointEconomy.E.omegaMid i d g
+            = twoGroupStrictJointEconomy.E.omegaMid j d g)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ d e g, twoGroupStrictJointEconomy.E.endowLeaf i d e g
+            = twoGroupStrictJointEconomy.E.endowLeaf j d e g)
+      ∧ twoGroupStrictUtility 0
+            (fun n g => twoGroupStrictBaseConsumption 0 n g
+              + if n = Sum.inr (Sum.inl true) then 1 else 0)
+          < twoGroupStrictUtility 0
+              (fun n g => twoGroupStrictBaseConsumption 0 n g
+                + if n = Sum.inr (Sum.inl false) then 1 else 0)
+      ∧ twoGroupStrictUtility 2
+            (fun n g => twoGroupStrictBaseConsumption 2 n g
+              + if n = Sum.inr (Sum.inl false) then 1 else 0)
+          < twoGroupStrictUtility 2
+              (fun n g => twoGroupStrictBaseConsumption 2 n g
+                + if n = Sum.inr (Sum.inl true) then 1 else 0)
+      ∧ twoGroupStrictJointEconomy.E.omegaMid 0 false ()
+          ≠ twoGroupStrictJointEconomy.E.omegaMid 2 false ()
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          planLeafWithDividends (sectorOutMid cornerSector)
+              (sectorOutLeaf cornerSector)
+              (seqBundle (twoGroupStrictBasePlans i))
+            = planLeafWithDividends
+                (sectorOutMid cornerSector)
+                (sectorOutLeaf cornerSector)
+                (seqBundle (twoGroupStrictBasePlans j)))
+      ∧ (∀ d, ∑ i : {i : Fin 4 // twoGroupGroup i = false},
+            (twoGroupStrictBasePlans i.1).b d = 0)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector plans'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          plans' i = plans' j)
+      ∧ (∀ i j : Fin 4, ∀ d,
+          twoGroupGroup i = twoGroupGroup j ->
+          (plans' i).b d = (plans' j).b d)
+      ∧ (∀ (b : Bool) (d : Bool) (i0 : Fin 4),
+          twoGroupGroup i0 = b ->
+          (Fintype.card {i : Fin 4 // twoGroupGroup i = b} : ℝ)
+              * (plans' i0).b d
+            = ∑ i : {i : Fin 4 // twoGroupGroup i = b},
+                (twoGroupStrictBasePlans i.1).b d)
+      ∧ (∀ (d : Bool) (i0 i1 : Fin 4),
+          twoGroupGroup i0 = false ->
+          twoGroupGroup i1 = true ->
+          (2 : ℝ) * (plans' i0).b d
+            + 2 * (plans' i1).b d = 0)
+      ∧ ((∀ d, ∑ i : {i : Fin 4 // twoGroupGroup i = false},
+              (twoGroupStrictBasePlans i.1).b d = 0)
+            ↔ ∀ i d, (plans' i).b d = 0)
+      ∧ ((∀ i d, (plans' i).b d = 0)
+            ↔ incEquilibrium twoGroupStrictJointEconomy
+                twoGroupPrices cornerSector
+                (fun i => incPlanOfSeq (plans' i)))
+      ∧ (∀ i d, (plans' i).b d = 0)
+      ∧ incEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (fun i => incPlanOfSeq (plans' i))
+      ∧ jointLeafBoxLarge twoGroupStrictJointEconomy := by
+  have hRank : ∀ i j : Fin 4,
+      twoGroupGroup i = twoGroupGroup j ->
+      ∀ c c' : Node Bool Bool -> Unit -> ℝ,
+        twoGroupStrictJointEconomy.E.U i c
+            ≤ twoGroupStrictJointEconomy.E.U i c'
+          ↔ twoGroupStrictJointEconomy.E.U j c
+            ≤ twoGroupStrictJointEconomy.E.U j c' := by
+    intro i j hij c c'
+    have hU : twoGroupStrictUtility i
+        = twoGroupStrictUtility j := by
+      unfold twoGroupStrictUtility
+      rw [hij]
+    show twoGroupStrictUtility i c
+          ≤ twoGroupStrictUtility i c'
+        ↔ twoGroupStrictUtility j c
+          ≤ twoGroupStrictUtility j c'
+    rw [hU]
+  have hTheta : ∀ i j : Fin 4,
+      twoGroupGroup i = twoGroupGroup j ->
+      ∀ k, twoGroupStrictJointEconomy.E.theta i k
+        = twoGroupStrictJointEconomy.E.theta j k :=
+    fun i j _ k => rfl
+  have hOmegaRoot : ∀ i j : Fin 4,
+      twoGroupGroup i = twoGroupGroup j ->
+      ∀ g, twoGroupStrictJointEconomy.E.omegaRoot i g
+        = twoGroupStrictJointEconomy.E.omegaRoot j g :=
+    fun i j _ g => rfl
+  have hOmegaMid : ∀ i j : Fin 4,
+      twoGroupGroup i = twoGroupGroup j ->
+      ∀ d g, twoGroupStrictJointEconomy.E.omegaMid i d g
+        = twoGroupStrictJointEconomy.E.omegaMid j d g := by
+    intro i j hij d g
+    show (if twoGroupGroup i = d then (1 : ℝ) else 1 / 2)
+      = if twoGroupGroup j = d then 1 else 1 / 2
+    rw [hij]
+  have hOmegaLeaf : ∀ i j : Fin 4,
+      twoGroupGroup i = twoGroupGroup j ->
+      ∀ d e g, twoGroupStrictJointEconomy.E.endowLeaf i d e g
+        = twoGroupStrictJointEconomy.E.endowLeaf j d e g :=
+    fun i j _ d e g => rfl
+  have hStrict : ∀ i, StrictConcaveOn ℝ Set.univ
+      (twoGroupStrictJointEconomy.E.U i) :=
+    fun i => twoGroupStrictUtility_strictConcave i
+  obtain ⟨plans', hseq', hcommon, hbondconst, hagg,
+    hclearform, hiff1, hiff2, hcons⟩ :=
+    seqEquilibrium_groupAvg_strictConcave
+      twoGroupStrictJointEconomy twoGroupGroup
+      ⟨0, rfl⟩ ⟨2, rfl⟩ hRank hTheta hOmegaRoot hOmegaMid
+      hOmegaLeaf hStrict twoGroupPrices cornerSector
+      twoGroupStrictBasePlans
+      twoGroupStrictBasePlans_seqEquilibrium
+  have hcond : ∀ d,
+      ∑ i : {i : Fin 4 // twoGroupGroup i = false},
+          (twoGroupStrictBasePlans i.1).b d = 0 := by
+    intro d
+    have huniv : (Finset.univ :
+          Finset {i : Fin 4 // twoGroupGroup i = false})
+        = {⟨0, rfl⟩, ⟨1, rfl⟩} := by decide
+    rw [huniv, Finset.sum_pair (by decide)]
+    cases d <;>
+      norm_num [twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup]
+  have hallzero : ∀ i d, (plans' i).b d = 0 :=
+    hiff1.mp hcond
+  obtain ⟨hrev0, hrev2⟩ := twoGroupStrict_ranking_reversal
+  refine ⟨plans', twoGroupStrictBasePlans_seqEquilibrium,
+    hStrict, ⟨0, rfl⟩, ⟨2, rfl⟩, by decide, by decide,
+    hRank, hTheta, hOmegaRoot, hOmegaMid, hOmegaLeaf,
+    hrev0, hrev2, ?_, hcons, hcond, hseq', hcommon,
+    hbondconst, hagg, ?_, hiff1, hiff2, hallzero,
+    hiff2.mp hallzero, twoGroupStrict_boxLarge⟩
+  · norm_num [twoGroupStrictJointEconomy,
+      twoGroupStrictTreeEconomy, twoGroupTreeEconomy,
+      twoGroupGroup]
+  · intro d i0 i1 hi0 hi1
+    have h := hclearform d i0 i1 hi0 hi1
+    norm_num at h ⊢
+    linarith
+
+/-- NEGATIVE dropping exactly strict concavity. The R40
+linear utility is not strictly concave, its witness
+plans form a sequential equilibrium with consumption
+differing within the false group, so within group
+consumption uniqueness fails without strictness; and
+the R40 witness plans and cross group bond plans do not
+form a sequential equilibrium of the strictly concave
+variant at the same prices, since their consumption
+differs from the unique optimal base consumption. This
+does not settle the bond condition under strict
+concavity in general, in either direction. -/
+theorem twoGroup_strictConcave_NEGATIVE :
+    ¬ StrictConcaveOn ℝ Set.univ (twoGroupUtility 0)
+    ∧ seqEquilibrium twoGroupJointEconomy twoGroupPrices
+        cornerSector twoGroupPlans
+    ∧ planLeafWithDividends (sectorOutMid cornerSector)
+          (sectorOutLeaf cornerSector)
+          (seqBundle (twoGroupPlans 0))
+        ≠ planLeafWithDividends (sectorOutMid cornerSector)
+            (sectorOutLeaf cornerSector)
+            (seqBundle (twoGroupPlans 1))
+    ∧ ¬ seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector twoGroupPlans
+    ∧ ¬ seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector twoGroupBondPlans := by
+  have hnotstrict : ¬ StrictConcaveOn ℝ Set.univ
+      (twoGroupUtility 0) := by
+    intro h
+    have hmid := h.2 (Set.mem_univ
+        (fun _ _ => (0 : ℝ)))
+      (Set.mem_univ (fun n _ =>
+        if n = Sum.inl () then (1 : ℝ) else 0))
+      (by
+        intro heq
+        have hcoord := congrFun (congrFun heq (Sum.inl ())) ()
+        norm_num at hcoord)
+      (a := (1 / 2 : ℝ)) (b := (1 / 2 : ℝ))
+      (by norm_num) (by norm_num) (by norm_num)
+    norm_num [twoGroupUtility, twoGroupGroup,
+      Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hmid
+  have hcons_ne : planLeafWithDividends
+        (sectorOutMid cornerSector)
+        (sectorOutLeaf cornerSector)
+        (seqBundle (twoGroupPlans 0))
+      ≠ planLeafWithDividends (sectorOutMid cornerSector)
+          (sectorOutLeaf cornerSector)
+          (seqBundle (twoGroupPlans 1)) := by
+    intro heq
+    have hcoord := congrFun (congrFun heq (Sum.inl ())) ()
+    norm_num [planLeafWithDividends, seqBundle,
+      twoGroupPlans, twoGroupBasePlan, twoGroupGroup]
+      at hcoord
+  refine ⟨hnotstrict, twoGroupPlans_seqEquilibrium,
+    hcons_ne, ?_, ?_⟩
+  · intro heq
+    have hopt := heq.2.2.1 0 (twoGroupStrictBasePlans 0)
+      (twoGroupStrictBasePlans_seqEquilibrium.2.1 0).1
+    rw [twoGroupStrict_base_consumption 0] at hopt
+    have hcons := twoGroupStrict_optimal_consumption_eq 0
+      (twoGroupPlans 0) (heq.2.1 0).1 hopt
+    have hcoord := congrFun (congrFun hcons (Sum.inl ())) ()
+    norm_num [planLeafWithDividends, seqBundle,
+      twoGroupPlans, twoGroupBasePlan, twoGroupGroup,
+      twoGroupStrictBaseConsumption] at hcoord
+  · intro heq
+    have hopt := heq.2.2.1 0 (twoGroupStrictBasePlans 0)
+      (twoGroupStrictBasePlans_seqEquilibrium.2.1 0).1
+    rw [twoGroupStrict_base_consumption 0] at hopt
+    have hcons := twoGroupStrict_optimal_consumption_eq 0
+      (twoGroupBondPlans 0) (heq.2.1 0).1 hopt
+    have hcoord := congrFun (congrFun hcons (Sum.inl ())) ()
+    norm_num [planLeafWithDividends, seqBundle,
+      twoGroupBondPlans, twoGroupBasePlan, twoGroupGroup,
+      twoGroupStrictBaseConsumption] at hcoord
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -55306,3 +56895,29 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.twoGroup_within_and_across
 #print axioms GeneralOwnershipTreeTrade.twoGroup_genuine_bond_condition_exists
 #print axioms GeneralOwnershipTreeTrade.twoGroup_bond_condition_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.seqPlanMidpoint
+#print axioms GeneralOwnershipTreeTrade.seqFeasible_midpoint
+#print axioms GeneralOwnershipTreeTrade.seqConsumption_midpoint
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_consumption_eq_of_group_strict
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_groupAvg_strictConcave
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictUtility
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictBaseConsumption
+#print axioms GeneralOwnershipTreeTrade.neg_mul_exp_neg_le_tangent
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictUtility_tangent_le
+#print axioms GeneralOwnershipTreeTrade.neg_mul_exp_neg_segment_le
+#print axioms GeneralOwnershipTreeTrade.neg_mul_exp_neg_segment_lt
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictUtility_strictConcave
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictUtility_continuous
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictUtility_mono
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictUtility_tangent_lt_of_ne
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictTreeEconomy
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictJointEconomy
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrict_boxLarge
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictBasePlans
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrict_base_consumption
+#print axioms GeneralOwnershipTreeTrade.twoGroupUtility_baseConsumption
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictBasePlans_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrict_optimal_consumption_eq
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrict_ranking_reversal
+#print axioms GeneralOwnershipTreeTrade.twoGroup_strictConcave_twoGroup_exists
+#print axioms GeneralOwnershipTreeTrade.twoGroup_strictConcave_NEGATIVE
