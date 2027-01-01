@@ -57027,7 +57027,7 @@ theorem twoGroupStrictOffsetPlansAt_groupAvg (s t : ℝ) :
       rw [h2, Finset.sum_pair (by decide), hc2] <;>
       norm_num [twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
-        twoGroupGroup] <;> ring
+        twoGroupGroup]; ring
   have hcommon := (twoGroupStrictOffsetPlansAt_group_common_iff
     0 t).mpr rfl
   funext i
