@@ -53064,6 +53064,1217 @@ investment supplier and profit cash receiver are
 nowhere. -/
 
 
+/-! ### Genuine two group instance with the bond
+condition holding (R40)
+
+Statement first. Four households split by
+`twoGroupGroup i = decide (2 ≤ i.val)` into two fibres
+of two households each, `{0, 1}` false and `{2, 3}`
+true. Sectors, leaf states and goods are `Unit`,
+intermediate nodes are `Bool`. Utilities are linear:
+the false group weights root goods `2`, false node
+goods `1`, true node goods `1 / 2` and every leaf
+`1 / 2`; the true group mirrors the node weights.
+Ranking reverses across groups on the two node basis
+bundles. Every household has theta `1 / 4`, root
+endowment `1`, leaf endowment `1` at every leaf, and
+intermediate endowment `1` at its favoured node and
+`1 / 2` at the other node, so intermediate endowments
+differ across groups. The sector is `cornerTech` with
+the `cornerSector` tuple, unit output and zero
+investment at every node, box bound `10`, and
+`jointLeafBoxLarge` holds with aggregate endowments
+root `4`, intermediate `3` at each node and leaf `4`
+at each leaf. Prices are explicit: root and
+intermediate spot prices `1`, leaf forward price
+`1 / 2`, root strip price `3 / 4`, contingent strip
+price `1` and bond price `1 / 2` at both nodes.
+
+The witness plans are a genuine sequential equilibrium
+at those prices and sector tuple, proved by an
+assembly lemma whose hypotheses are only
+nonnegativity, root and node budget equalities, exact
+clearing including bond clearing, and zero
+disfavoured node goods; the assembly lemma does not
+assume the bond condition, zero bonds, group common
+plans or any incomplete span property, and sector
+maximality is proved inside it from `cornerTech`
+output at most one. Optimality is the support
+identity: utility of the dividend augmented bundle
+equals twice `seqBundleValue` less one half of
+disfavoured node goods, composed with
+`seq_budgets_value_le` by name at wealth `51 / 16`,
+candidate utility `51 / 8` and disfavoured goods
+zero. Within each group ranking and resources are
+identical in the exact R39 shapes and both fibres are
+nonempty with card two. Across groups ranking
+reverses and intermediate endowments differ, so
+identical ranking for all pairs and identical
+intermediate endowments for all pairs both fail.
+Plans differ within each group, `0 ≠ 1` and `2 ≠ 3`,
+and the averaged plan of household `0` differs from
+its original plan, so averaging is not vacuous. Bond
+holdings are `1 / 4` and `-1 / 4` at the favoured node
+within each group and zero elsewhere, so the false
+group aggregate bond holding is zero at every node:
+the bond condition itself holds, with household `0`
+bond holding `1 / 4` at the false node retained.
+Composing `seqEquilibrium_groupAvg_bond_condition` by
+name, the within group averaged plans form a
+sequential equilibrium at the same prices and sector
+tuple, are group common, have bond holdings constant
+within each group, preserve each group aggregate bond
+holding, satisfy exact clearing in the form two times
+a false group bond holding plus two times a true
+group bond holding equals zero, and both R39
+equivalences are retained: false group aggregate zero
+exactly when every averaged bond holding is zero,
+exactly when the averaged plans read by
+`incPlanOfSeq` form a full `incEquilibrium`. Every
+averaged bond holding is zero and the full incomplete
+span equilibrium holds. This witness is not proved
+from `jointLeaf_two_group_bond_condition_exists`,
+which gives the equivalence only and does not claim
+the condition, nor from the R37 identical ranking or
+R38 affine headlines; that hollow route is not used.
+The equilibrium is constructed explicitly and the
+condition is verified on it.
+
+Status: PROVED as stated for this fixed genuine two
+group instance, PARTIAL as a general incomplete asset
+span sequential market. Deriving the bond condition
+from primitives, unconditional heterogeneous existence,
+general theta, root and leaf heterogeneity, firm
+equilibrium existence, sequential price formation,
+leaf spot markets, strip equality in general and
+deriving box largeness or cap conditions remain OPEN.
+
+Audit caveats, worst first. First, this is one fixed
+instance with explicit prices: the bond condition is
+verified on the constructed equilibrium, not derived
+from primitives, and unconditional heterogeneous or
+two group incomplete span existence remains OPEN.
+Second, linear utility gives indifference along the
+supporting hyperplane, which is exactly what permits
+nonzero within group bond trade at unchanged utility;
+strictly concave utilities may force different bond
+holdings and the condition may then fail. Third, the
+instance is mirror symmetric across groups, theta,
+root and leaf endowments are identical across groups,
+and only ranking and intermediate endowments differ
+across groups; general heterogeneity is not exhibited.
+Fourth, prices are explicit and not formed by a price
+formation argument, the sector tuple is the corner
+tuple with zero investment, and strip prices here
+satisfy `q0 = 3 / 4` below root dividend value `1`
+while contingent prices equal leaf dividend value, so
+strip equality in general is not claimed. Fifth,
+`jointLeafBoxLarge` is verified numerically for this
+instance, not derived, and cap slack is not derived
+in general. Sixth, rho is a valuation weight in the
+price structure, the sector maximises present value
+profit, and there is no sector cash budget at any
+node.
+
+Overlap audit, exact names reused. Sector technology
+and tuple are `cornerTech` and `cornerSector` by
+name. Optimality composes `seq_budgets_value_le` by
+name through the support identity. Solvency composes
+`seqFeasible_solvent` by name. Averaging, group common
+plans, bond constancy, aggregate preservation, the
+clearing form and both equivalences compose
+`seqEquilibrium_groupAvg_bond_condition` by name,
+which itself composes `groupAvgSeqPlan`,
+`incEquilibrium_of_seqEquilibrium` and Jensen through
+`utilityLeafWithDividends_concave`. No definition is
+restated and no R37, R38 or R39 existence headline is
+used to obtain the witness equilibrium.
+
+Leak table, R40.
+* Within group bond leg: PAID household to household
+  inside each group, lender `1 / 4` against issuer
+  `-1 / 4` at the favoured node, root spot payment at
+  bond price `1 / 2` and node repayment in node spot
+  resources; it CANCELS within each group, which is
+  exactly why the bond condition holds, and no bond
+  leg is dropped unpaid in the averaged plans, where
+  every averaged bond holding is zero.
+* Cross group bond leg in the NEGATIVE: PAID
+  household to household across groups, false group
+  aggregate `1 / 2` at the false node against true
+  group aggregate `-1 / 2`, and CANCELS in aggregate
+  under exact bond clearing; it is precisely the leg
+  the incomplete span reading cannot carry.
+* Root and contingent strips: PAID once in the root
+  spot budget, contingent resale PAID once at the node
+  in the node spot budget, final holdings clear to
+  one, and both legs CANCEL in aggregate. Net strip
+  proceeds are PAID to initial owners through theta
+  wealth; issuance proceeds of new strips are NOWHERE.
+* Intermediate and leaf output: PAID in kind once to
+  strip holders through the consumption plan; output
+  buyer as a cash counterparty of the sector is
+  NOWHERE.
+* Investment: zero at the corner tuple, so the
+  investment deduction is vacuous in this instance and
+  labelled as such; investment supplier as a cash
+  counterparty is NOWHERE.
+* Sector profit `2` at sequential prices: retained
+  cash, sector node budgets and profit receiver as a
+  cash payment are NOWHERE; output is already paid in
+  kind through the strips and profit is not added to
+  wealth, so nothing is paid twice.
+* Averaging counterparty, gap cash between strip
+  price and dividend value, leaf spot price formation
+  and sequential price formation dynamics are NOWHERE.
+  Linear indifference, mirror symmetry and explicit
+  prices are labelled in the caveats above.
+
+Witness and NEGATIVE. The witness is the explicit
+equilibrium above with every headline conjunct
+retained. The NEGATIVE is a second sequential
+equilibrium of the same economy at the same prices
+and sector tuple, group common by construction, in
+which the false group holds bond `1 / 4` at the false
+node with root goods `7 / 8` and final contingent
+holding `3 / 8` at both nodes, and the true group
+holds bond `-1 / 4` at the false node with root goods
+`9 / 8` and final contingent holding `1 / 8` at both
+nodes, all else at the base plan. It drops exactly
+the bond condition and retains everything else: the
+false group aggregate bond holding at the false node
+is `1 / 2`, averaged bond holdings are not all zero
+by aggregate preservation from the R39 headline, the
+averaged plans do not form an incomplete span
+equilibrium, and `incZeroBondEconomy` fails for this
+economy. This is equilibrium level, not allocation
+level. It does not prove that no incomplete span
+equilibrium exists at other prices or plans. -/
+
+/-- Two group assignment for four households: households
+`0` and `1` are the false group, households `2` and `3`
+are the true group. -/
+def twoGroupGroup (i : Fin 4) : Bool :=
+  decide (2 ≤ i.val)
+
+/-- Linear utility depending only on the group: root
+weight `2`, favoured intermediate node weight `1`,
+disfavoured node weight `1 / 2`, every leaf weight
+`1 / 2`. Linear indifference along the supporting
+hyperplane is labelled in the section header. -/
+def twoGroupUtility (i : Fin 4)
+    (c : Node Bool Bool -> Unit -> ℝ) : ℝ :=
+  2 * c (Sum.inl ()) ()
+    + (if twoGroupGroup i = false then 1 else 1 / 2)
+        * c (Sum.inr (Sum.inl false)) ()
+    + (if twoGroupGroup i = false then 1 / 2 else 1)
+        * c (Sum.inr (Sum.inl true)) ()
+    + (1 / 2) * (c (Sum.inr (Sum.inr (false, false))) ()
+        + c (Sum.inr (Sum.inr (false, true))) ()
+        + c (Sum.inr (Sum.inr (true, false))) ()
+        + c (Sum.inr (Sum.inr (true, true))) ())
+
+/-- Tree economy for the genuine two group instance:
+linear group utilities, theta `1 / 4`, root and leaf
+endowments `1`, intermediate endowment `1` at the
+favoured node and `1 / 2` at the other node, identity
+depreciation, unit stocks and unit definitional
+dividends as in the corner economy. -/
+def twoGroupTreeEconomy :
+    TreeEconomy (Fin 4) Unit Bool Bool Unit where
+  U := twoGroupUtility
+  U_cont := by
+    intro i
+    unfold twoGroupUtility
+    continuity
+  U_concave := by
+    intro i
+    refine ⟨convex_univ, ?_⟩
+    intro c _ c' _ a b _ _ _
+    simp only [twoGroupUtility, Pi.add_apply,
+      Pi.smul_apply, smul_eq_mul]
+    apply le_of_eq
+    ring
+  U_mono := by
+    intro i c c' hle hlt
+    have hroot := hle (Sum.inl ()) ()
+    have hmidF := hle (Sum.inr (Sum.inl false)) ()
+    have hmidT := hle (Sum.inr (Sum.inl true)) ()
+    have hleafFF := hle (Sum.inr (Sum.inr (false, false))) ()
+    have hleafFT := hle (Sum.inr (Sum.inr (false, true))) ()
+    have hleafTF := hle (Sum.inr (Sum.inr (true, false))) ()
+    have hleafTT := hle (Sum.inr (Sum.inr (true, true))) ()
+    have hstrict : c (Sum.inl ()) () < c' (Sum.inl ()) ()
+        ∨ c (Sum.inr (Sum.inl false)) ()
+            < c' (Sum.inr (Sum.inl false)) ()
+        ∨ c (Sum.inr (Sum.inl true)) ()
+            < c' (Sum.inr (Sum.inl true)) ()
+        ∨ c (Sum.inr (Sum.inr (false, false))) ()
+            < c' (Sum.inr (Sum.inr (false, false))) ()
+        ∨ c (Sum.inr (Sum.inr (false, true))) ()
+            < c' (Sum.inr (Sum.inr (false, true))) ()
+        ∨ c (Sum.inr (Sum.inr (true, false))) ()
+            < c' (Sum.inr (Sum.inr (true, false))) ()
+        ∨ c (Sum.inr (Sum.inr (true, true))) ()
+            < c' (Sum.inr (Sum.inr (true, true))) () := by
+      obtain ⟨n, g, hn⟩ := hlt
+      cases g
+      cases n with
+      | inl u =>
+          cases u
+          exact Or.inl hn
+      | inr n =>
+          cases n with
+          | inl d =>
+              cases d with
+              | false => exact Or.inr (Or.inl hn)
+              | true => exact Or.inr (Or.inr (Or.inl hn))
+          | inr de =>
+              obtain ⟨d, e⟩ := de
+              cases d with
+              | false =>
+                  cases e with
+                  | false =>
+                      exact Or.inr (Or.inr (Or.inr
+                        (Or.inl hn)))
+                  | true =>
+                      exact Or.inr (Or.inr (Or.inr
+                        (Or.inr (Or.inl hn))))
+              | true =>
+                  cases e with
+                  | false =>
+                      exact Or.inr (Or.inr (Or.inr
+                        (Or.inr (Or.inr (Or.inl hn)))))
+                  | true =>
+                      exact Or.inr (Or.inr (Or.inr
+                        (Or.inr (Or.inr (Or.inr hn)))))
+    show twoGroupUtility i c < twoGroupUtility i c'
+    cases h : twoGroupGroup i <;>
+      simp [twoGroupUtility, h] <;>
+      rcases hstrict with hs | hs | hs | hs | hs | hs | hs <;>
+      linarith
+  omegaRoot := fun _ _ => 1
+  omegaRoot_pos := fun _ _ => one_pos
+  omegaMid := fun i d _ =>
+    if twoGroupGroup i = d then 1 else 1 / 2
+  omegaMid_pos := by
+    intro i d g
+    split <;> norm_num
+  endowLeaf := fun _ _ _ _ => 1
+  endowLeaf_nonneg := fun _ _ _ _ => zero_le_one
+  theta := fun _ _ => 1 / 4
+  theta_pos := fun _ _ => by norm_num
+  theta_sum := by
+    intro k
+    norm_num [Fin.sum_univ_four]
+  Δ := fun _ s => s
+  stockRoot := fun _ _ => 1
+  stockRoot_nonneg := fun _ _ => zero_le_one
+  stockMid := fun _ _ _ => 1
+  stockMid_nonneg := fun _ _ _ => zero_le_one
+  stockLeaf := fun _ _ _ _ => 1
+  stockLeaf_nonneg := fun _ _ _ => zero_le_one
+  F := fun _ _ _ => 1
+  F_nonneg := fun _ _ _ _ => zero_le_one
+  divMid_pos_somewhere := fun _ => ⟨false, (), one_pos⟩
+  divLeaf_pos_somewhere := fun _ _ => ⟨false, (), one_pos⟩
+  affordRoot := by
+    intro i g
+    have hreq : reqRoot
+        ((fun _ s => s) : Unit -> (Unit -> ℝ) -> Unit -> ℝ)
+        ((fun _ _ => 1) : Unit -> Unit -> ℝ)
+        ((fun _ _ _ => 1) : Unit -> Bool -> Unit -> ℝ) () g = 0 := by
+      simp [reqRoot]
+    simp [hreq]
+  affordMid := by
+    intro i d g
+    have hreq : reqMid
+        ((fun _ s => s) : Unit -> (Unit -> ℝ) -> Unit -> ℝ)
+        ((fun _ _ _ => 1) : Unit -> Bool -> Unit -> ℝ)
+        ((fun _ _ _ _ => 1) :
+          Unit -> Bool -> Bool -> Unit -> ℝ) () d g = 0 := by
+      simp [reqMid]
+    simp only [hreq, Finset.univ_unique, Finset.sum_singleton,
+      mul_zero]
+    split <;> norm_num
+
+/-- Joint leaf economy for the genuine two group
+instance: `cornerTech` by name, box bound `10`, cap
+affordability since theta times cap is `1 / 4` below
+every root and intermediate endowment, and leaf
+endowment positivity. -/
+def twoGroupJointEconomy :
+    JointLeafEconomy (Fin 4) Unit Bool Bool Unit where
+  E := twoGroupTreeEconomy
+  S := cornerTech
+  M := 10
+  M_pos := by norm_num
+  affordCap := by
+    constructor
+    · intro i g
+      norm_num [twoGroupTreeEconomy, cornerTech,
+        Finset.univ_unique]
+    · intro i d g
+      simp only [twoGroupTreeEconomy, cornerTech,
+        Finset.univ_unique, Finset.sum_singleton]
+      split <;> norm_num
+  hendowLeaf_pos := fun _ _ _ _ => one_pos
+
+/-- The two group economy satisfies `jointLeafBoxLarge`
+numerically: aggregate root endowment `4`, aggregate
+intermediate endowment `3` at each node and aggregate
+leaf endowment `4` at each leaf, all below box bound
+`10`. Box largeness is verified for this instance, not
+derived in general. -/
+theorem twoGroupJoint_boxLarge :
+    jointLeafBoxLarge twoGroupJointEconomy := by
+  refine ⟨fun g => ?_, fun d g => ?_, fun d e g => ?_,
+    by norm_num [twoGroupJointEconomy]⟩
+  · cases g
+    norm_num [twoGroupJointEconomy, twoGroupTreeEconomy,
+      Fin.sum_univ_four]
+  · cases d <;> cases g <;>
+      norm_num [twoGroupJointEconomy, twoGroupTreeEconomy,
+        twoGroupGroup, Fin.sum_univ_four]
+  · cases d <;> cases e <;> cases g <;>
+      norm_num [twoGroupJointEconomy, twoGroupTreeEconomy,
+        Fin.sum_univ_four]
+
+/-- Explicit sequential prices for the two group
+instance: root and intermediate spot prices `1`, leaf
+forward price `1 / 2`, root strip price `3 / 4`,
+contingent strip price `1` and bond price `1 / 2` at
+both nodes. Prices are explicit, not formed. -/
+def twoGroupPrices : SeqPrices Bool Bool Unit Unit where
+  piRoot := fun _ => 1
+  piMid := fun _ _ => 1
+  piLeaf := fun _ _ _ => 1 / 2
+  q0 := fun _ => 3 / 4
+  r1 := fun _ _ => 1
+  rho := fun _ => 1 / 2
+  piRoot_pos := fun _ => one_pos
+  piMid_pos := fun _ _ => one_pos
+  piLeaf_pos := fun _ _ _ => by norm_num
+  q0_nonneg := fun _ => by norm_num
+  r1_nonneg := fun _ _ => zero_le_one
+  rho_pos := fun _ => by norm_num
+  piRoot_sum := by norm_num [Finset.univ_unique]
+  piMid_sum := fun _ => by norm_num [Finset.univ_unique]
+
+/-- Base plan of a group: root goods `1`, intermediate
+goods `3 / 2` at the favoured node and `0` at the
+disfavoured node, leaf goods `1 / 2` below the favoured
+node and `3 / 2` below the other node, root strip
+`1 / 4`, contingent purchases and final holdings
+`1 / 8` at the favoured node and `3 / 8` at the other
+node, zero bonds. -/
+def twoGroupBasePlan (grp : Bool) :
+    SeqPlan Bool Bool Unit Unit where
+  xRoot := fun _ => 1
+  xMid := fun d _ => if d = grp then 3 / 2 else 0
+  xLeaf := fun d _ _ => if d = grp then 1 / 2 else 3 / 2
+  a0 := fun _ => 1 / 4
+  a1 := fun d _ => if d = grp then 1 / 8 else 3 / 8
+  c1 := fun d _ => if d = grp then 1 / 8 else 3 / 8
+  b := fun _ => 0
+
+/-- Witness plans: the base plan of each group with a
+within group bond trade at the favoured node.
+Households `0` and `2` lend `1 / 4`, hold root goods
+`7 / 8` and favoured node goods `7 / 4`; households
+`1` and `3` issue `1 / 4`, hold root goods `9 / 8` and
+favoured node goods `5 / 4`; all else is the base
+plan. -/
+def twoGroupPlans (i : Fin 4) :
+    SeqPlan Bool Bool Unit Unit :=
+  { twoGroupBasePlan (twoGroupGroup i) with
+    xRoot := fun _ => if i = 0 ∨ i = 2 then 7 / 8 else 9 / 8
+    xMid := fun d _ =>
+      if d = twoGroupGroup i then
+        (if i = 0 ∨ i = 2 then 7 / 4 else 5 / 4)
+      else 0
+    b := fun d =>
+      if d = twoGroupGroup i then
+        (if i = 0 ∨ i = 2 then 1 / 4 else -1 / 4)
+      else 0 }
+
+/-- NEGATIVE plans: the base plan of each group with a
+cross group bond trade at the false node. The false
+group holds bond `1 / 4` at the false node, root goods
+`7 / 8` and final contingent holding `3 / 8` at both
+nodes; the true group holds bond `-1 / 4` at the false
+node, root goods `9 / 8` and final contingent holding
+`1 / 8` at both nodes; all else is the base plan.
+These plans are group common by construction. -/
+def twoGroupBondPlans (i : Fin 4) :
+    SeqPlan Bool Bool Unit Unit :=
+  { twoGroupBasePlan (twoGroupGroup i) with
+    xRoot := fun _ =>
+      if twoGroupGroup i = false then 7 / 8 else 9 / 8
+    c1 := fun _ _ =>
+      if twoGroupGroup i = false then 3 / 8 else 1 / 8
+    b := fun d =>
+      if d = false then
+        (if twoGroupGroup i = false then 1 / 4 else -1 / 4)
+      else 0 }
+
+/-- Support identity: utility of the dividend augmented
+bundle of any plan at the corner sector tuple equals
+twice its `seqBundleValue` at the explicit prices less
+one half of disfavoured node goods. This is the linear
+supporting hyperplane calculation; indifference along
+it is labelled in the section header. -/
+theorem twoGroupUtility_support (i : Fin 4)
+    (plan : SeqPlan Bool Bool Unit Unit) :
+    twoGroupJointEconomy.E.U i
+        (planLeafWithDividends (sectorOutMid cornerSector)
+          (sectorOutLeaf cornerSector) (seqBundle plan))
+      = 2 * seqBundleValue twoGroupPrices plan
+        - (1 / 2) * plan.xMid (!twoGroupGroup i) () := by
+  cases h : twoGroupGroup i <;>
+    simp [twoGroupJointEconomy, twoGroupTreeEconomy,
+      twoGroupUtility, h, planLeafWithDividends,
+      sectorOutMid, sectorOutLeaf, cornerSector, seqBundle,
+      seqBundleValue, twoGroupPrices, Fintype.sum_bool,
+      Finset.univ_unique] <;>
+    ring
+
+/-- Assembly lemma for the two group instance, PROVED
+as stated. Hypotheses are only nonnegativity, root and
+node budget equalities, exact clearing including bond
+clearing, and zero disfavoured node goods. The bond
+condition, zero bonds, group common plans and every
+incomplete span property are not assumed. Sector
+maximality is proved inside from `cornerTech` output
+at most one, with sector profit `2` maximal, and
+optimality composes `seq_budgets_value_le` by name
+through the support identity at wealth `51 / 16`. -/
+theorem twoGroup_seqEquilibrium_of
+    (plans : Fin 4 -> SeqPlan Bool Bool Unit Unit)
+    (hnonneg : ∀ i, (∀ g, 0 ≤ (plans i).xRoot g)
+      ∧ (∀ d g, 0 ≤ (plans i).xMid d g)
+      ∧ (∀ d e g, 0 ≤ (plans i).xLeaf d e g)
+      ∧ (∀ k, 0 ≤ (plans i).a0 k)
+      ∧ (∀ d k, 0 ≤ (plans i).a1 d k)
+      ∧ (∀ d k, 0 ≤ (plans i).c1 d k))
+    (hroot : ∀ i, seqRootSpend twoGroupPrices (plans i)
+      = seqRootResources twoGroupJointEconomy
+          twoGroupPrices cornerSector i)
+    (hmid : ∀ i d, seqMidSpend twoGroupPrices (plans i) d
+      = seqMidResources twoGroupJointEconomy
+          twoGroupPrices cornerSector i (plans i) d)
+    (hclearRoot : ∀ g, (∑ i, (plans i).xRoot g)
+      + ∑ k, (cornerSector k).2.2.1 g
+      = ∑ i, twoGroupJointEconomy.E.omegaRoot i g)
+    (hclearMid : ∀ d g, (∑ i, (plans i).xMid d g)
+      + ∑ k, (cornerSector k).2.2.2.1 d g
+      = ∑ i, twoGroupJointEconomy.E.omegaMid i d g)
+    (hclearLeaf : ∀ d e g, (∑ i, (plans i).xLeaf d e g)
+      = ∑ i, twoGroupJointEconomy.E.endowLeaf i d e g)
+    (ha0clear : ∀ k, (∑ i, (plans i).a0 k) = 1)
+    (ha1clear : ∀ d k, (∑ i, (plans i).a1 d k) = 1)
+    (hc1clear : ∀ d k, (∑ i, (plans i).c1 d k) = 1)
+    (hbondclear : ∀ d, (∑ i, (plans i).b d) = 0)
+    (hdisfav : ∀ i g,
+      (plans i).xMid (!twoGroupGroup i) g = 0) :
+    seqEquilibrium twoGroupJointEconomy twoGroupPrices
+      cornerSector plans := by
+  have hz_mem : cornerSector () ∈
+      treeTupleSet cornerTech () := by
+    rw [mem_treeTupleSet]
+    refine ⟨⟨fun d g => by norm_num [cornerSector],
+      fun d e g => by norm_num [cornerSector],
+      fun g => by norm_num [cornerSector],
+      fun d g => by norm_num [cornerSector],
+      fun d g => ?_, fun d e g => ?_,
+      fun d g => by norm_num [cornerSector, cornerTech],
+      fun d e g => by norm_num [cornerSector, cornerTech]⟩,
+      fun g => by norm_num [cornerSector, cornerTech],
+      fun d g => by norm_num [cornerSector, cornerTech]⟩
+    · exact ⟨by norm_num [cornerSector],
+        by norm_num [cornerSector], by norm_num [cornerSector]⟩
+    · exact ⟨by norm_num [cornerSector],
+        by norm_num [cornerSector], by norm_num [cornerSector]⟩
+  have hprofit : seqSectorProfit twoGroupPrices
+        (cornerSector ()) = 2 := by
+    norm_num [seqSectorProfit, sectorProfit, twoGroupPrices,
+      cornerSector, Fintype.sum_bool, Finset.univ_unique]
+  have hprofit_max : ∀ tuple : TreeTuple Bool Bool Unit,
+      tuple ∈ treeTupleSet cornerTech () ->
+      seqSectorProfit twoGroupPrices tuple
+        ≤ seqSectorProfit twoGroupPrices (cornerSector ()) := by
+    intro tuple htuple
+    rw [hprofit]
+    have hfeas := (mem_treeTupleSet.mp htuple).1
+    have hmid_out : ∀ d, tuple.2.2.2.2.1 d () ≤ 1 :=
+      fun d => (hfeas.2.2.2.2.1 d ()).2.2
+    have hleaf_out : ∀ d e, tuple.2.2.2.2.2 d e () ≤ 1 :=
+      fun d e => (hfeas.2.2.2.2.2.1 d e ()).2.2
+    have hinvR : 0 ≤ tuple.2.2.1 () := hfeas.2.2.1 ()
+    have hinvM : ∀ d, 0 ≤ tuple.2.2.2.1 d () :=
+      fun d => hfeas.2.2.2.1 d ()
+    unfold seqSectorProfit sectorProfit twoGroupPrices
+    simp only [Fintype.sum_bool, Finset.univ_unique,
+      Finset.sum_singleton]
+    have hmF := hmid_out false
+    have hmT := hmid_out true
+    have hlFF := hleaf_out false false
+    have hlFT := hleaf_out false true
+    have hlTF := hleaf_out true false
+    have hlTT := hleaf_out true true
+    have hiF := hinvM false
+    have hiT := hinvM true
+    linarith
+  have hwealth : ∀ i, seqWealth twoGroupJointEconomy
+        twoGroupPrices cornerSector i = 51 / 16 := by
+    intro i
+    fin_cases i <;>
+      norm_num [seqWealth, seqRootResources,
+        seqNodeEndowmentValue, twoGroupJointEconomy,
+        twoGroupTreeEconomy, twoGroupGroup, twoGroupPrices,
+        cornerSector, Fintype.sum_bool, Finset.univ_unique]
+  have hvalue : ∀ i, seqBundleValue twoGroupPrices
+        (plans i) = 51 / 16 := by
+    intro i
+    have hr := hroot i
+    have hmF := hmid i false
+    have hmT := hmid i true
+    cases h : twoGroupGroup i <;>
+      simp only [seqBundleValue, seqRootSpend,
+        seqRootResources, seqMidSpend, seqMidResources,
+        seqNodeEndowmentValue, twoGroupJointEconomy,
+        twoGroupTreeEconomy, h, twoGroupPrices,
+        cornerSector, Fintype.sum_bool, Finset.univ_unique,
+        Finset.sum_singleton] at hr hmF hmT ⊢ <;>
+      linarith
+  refine ⟨fun k => ?_, fun i => ?_, fun i plan' hfeas' => ?_,
+    hclearRoot, hclearMid, hclearLeaf, ha0clear, ha1clear,
+    hc1clear, hbondclear, fun k => ?_, fun d k => ?_⟩
+  · cases k
+    exact ⟨hz_mem, hprofit_max, by rw [hprofit]; norm_num⟩
+  · have hfeas : seqFeasible twoGroupJointEconomy
+        twoGroupPrices cornerSector i (plans i) :=
+      ⟨(hnonneg i).1, (hnonneg i).2.1, (hnonneg i).2.2.1,
+        (hnonneg i).2.2.2.1, (hnonneg i).2.2.2.2.1,
+        (hnonneg i).2.2.2.2.2, le_of_eq (hroot i),
+        fun d => le_of_eq (hmid i d)⟩
+    exact ⟨hfeas, hroot i, hmid i,
+      seqFeasible_solvent twoGroupJointEconomy
+        twoGroupPrices cornerSector i (plans i) hfeas⟩
+  · have hval' : seqBundleValue twoGroupPrices plan'
+        ≤ seqWealth twoGroupJointEconomy twoGroupPrices
+            cornerSector i :=
+      seq_budgets_value_le twoGroupJointEconomy
+        twoGroupPrices cornerSector i plan'
+        hfeas'.2.2.2.2.2.2.1 hfeas'.2.2.2.2.2.2.2
+    rw [hwealth i] at hval'
+    rw [twoGroupUtility_support i plan',
+      twoGroupUtility_support i (plans i), hvalue i,
+      hdisfav i ()]
+    have hdis' : 0 ≤ plan'.xMid (!twoGroupGroup i) () :=
+      hfeas'.2.1 (!twoGroupGroup i) ()
+    linarith
+  · cases k
+    norm_num [twoGroupPrices, seqDivValueRoot, sectorOutMid,
+      cornerSector, Fintype.sum_bool, Finset.univ_unique]
+  · cases k
+    cases d <;>
+      norm_num [twoGroupPrices, seqDivValueMid, sectorOutLeaf,
+        cornerSector, Fintype.sum_bool, Finset.univ_unique]
+
+/-- The witness plans form a sequential equilibrium of
+the two group economy at the explicit prices and corner
+sector tuple, by the assembly lemma. -/
+theorem twoGroupPlans_seqEquilibrium :
+    seqEquilibrium twoGroupJointEconomy twoGroupPrices
+      cornerSector twoGroupPlans := by
+  refine twoGroup_seqEquilibrium_of twoGroupPlans ?_ ?_ ?_
+    ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · intro i
+    refine ⟨fun g => ?_, fun d g => ?_, fun d e g => ?_,
+      fun k => ?_, fun d k => ?_, fun d k => ?_⟩ <;>
+      fin_cases i <;> try cases d <;> try cases e <;>
+      try cases g <;> try cases k <;>
+      norm_num [twoGroupPlans, twoGroupBasePlan,
+        twoGroupGroup]
+  · intro i
+    fin_cases i <;>
+      norm_num [seqRootSpend, seqRootResources,
+        twoGroupPlans, twoGroupBasePlan, twoGroupGroup,
+        twoGroupJointEconomy, twoGroupTreeEconomy,
+        twoGroupPrices, cornerSector, Fintype.sum_bool,
+        Finset.univ_unique]
+  · intro i d
+    fin_cases i <;> cases d <;>
+      norm_num [seqMidSpend, seqMidResources,
+        seqNodeEndowmentValue, twoGroupPlans,
+        twoGroupBasePlan, twoGroupGroup,
+        twoGroupJointEconomy, twoGroupTreeEconomy,
+        twoGroupPrices, cornerSector, Fintype.sum_bool,
+        Finset.univ_unique]
+  · intro g
+    cases g
+    norm_num [twoGroupPlans, twoGroupBasePlan,
+      twoGroupGroup, twoGroupJointEconomy,
+      twoGroupTreeEconomy, cornerSector, Fin.sum_univ_four,
+      Finset.univ_unique]
+  · intro d g
+    cases d <;> cases g <;>
+      norm_num [twoGroupPlans, twoGroupBasePlan,
+        twoGroupGroup, twoGroupJointEconomy,
+        twoGroupTreeEconomy, cornerSector, Fin.sum_univ_four,
+        Finset.univ_unique]
+  · intro d e g
+    cases d <;> cases e <;> cases g <;>
+      norm_num [twoGroupPlans, twoGroupBasePlan,
+        twoGroupGroup, twoGroupJointEconomy,
+        twoGroupTreeEconomy, Fin.sum_univ_four]
+  · intro k
+    cases k
+    norm_num [twoGroupPlans, twoGroupBasePlan,
+      twoGroupGroup, Fin.sum_univ_four]
+  · intro d k
+    cases d <;> cases k <;>
+      norm_num [twoGroupPlans, twoGroupBasePlan,
+        twoGroupGroup, Fin.sum_univ_four]
+  · intro d k
+    cases d <;> cases k <;>
+      norm_num [twoGroupPlans, twoGroupBasePlan,
+        twoGroupGroup, Fin.sum_univ_four]
+  · intro d
+    cases d <;>
+      norm_num [twoGroupPlans, twoGroupBasePlan,
+        twoGroupGroup, Fin.sum_univ_four]
+  · intro i g
+    cases g
+    fin_cases i <;>
+      norm_num [twoGroupPlans, twoGroupBasePlan,
+        twoGroupGroup]
+
+/-- The NEGATIVE plans form a sequential equilibrium of
+the same economy at the same prices and sector tuple,
+by the same assembly lemma, which does not assume the
+bond condition. -/
+theorem twoGroupBondPlans_seqEquilibrium :
+    seqEquilibrium twoGroupJointEconomy twoGroupPrices
+      cornerSector twoGroupBondPlans := by
+  refine twoGroup_seqEquilibrium_of twoGroupBondPlans ?_ ?_
+    ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · intro i
+    refine ⟨fun g => ?_, fun d g => ?_, fun d e g => ?_,
+      fun k => ?_, fun d k => ?_, fun d k => ?_⟩ <;>
+      fin_cases i <;> try cases d <;> try cases e <;>
+      try cases g <;> try cases k <;>
+      norm_num [twoGroupBondPlans, twoGroupBasePlan,
+        twoGroupGroup]
+  · intro i
+    fin_cases i <;>
+      norm_num [seqRootSpend, seqRootResources,
+        twoGroupBondPlans, twoGroupBasePlan, twoGroupGroup,
+        twoGroupJointEconomy, twoGroupTreeEconomy,
+        twoGroupPrices, cornerSector, Fintype.sum_bool,
+        Finset.univ_unique]
+  · intro i d
+    fin_cases i <;> cases d <;>
+      norm_num [seqMidSpend, seqMidResources,
+        seqNodeEndowmentValue, twoGroupBondPlans,
+        twoGroupBasePlan, twoGroupGroup,
+        twoGroupJointEconomy, twoGroupTreeEconomy,
+        twoGroupPrices, cornerSector, Fintype.sum_bool,
+        Finset.univ_unique]
+  · intro g
+    cases g
+    norm_num [twoGroupBondPlans, twoGroupBasePlan,
+      twoGroupGroup, twoGroupJointEconomy,
+      twoGroupTreeEconomy, cornerSector, Fin.sum_univ_four,
+      Finset.univ_unique]
+  · intro d g
+    cases d <;> cases g <;>
+      norm_num [twoGroupBondPlans, twoGroupBasePlan,
+        twoGroupGroup, twoGroupJointEconomy,
+        twoGroupTreeEconomy, cornerSector, Fin.sum_univ_four,
+        Finset.univ_unique]
+  · intro d e g
+    cases d <;> cases e <;> cases g <;>
+      norm_num [twoGroupBondPlans, twoGroupBasePlan,
+        twoGroupGroup, twoGroupJointEconomy,
+        twoGroupTreeEconomy, Fin.sum_univ_four]
+  · intro k
+    cases k
+    norm_num [twoGroupBondPlans, twoGroupBasePlan,
+      twoGroupGroup, Fin.sum_univ_four]
+  · intro d k
+    cases d <;> cases k <;>
+      norm_num [twoGroupBondPlans, twoGroupBasePlan,
+        twoGroupGroup, Fin.sum_univ_four]
+  · intro d k
+    cases d <;> cases k <;>
+      norm_num [twoGroupBondPlans, twoGroupBasePlan,
+        twoGroupGroup, Fin.sum_univ_four]
+  · intro d
+    cases d <;>
+      norm_num [twoGroupBondPlans, twoGroupBasePlan,
+        twoGroupGroup, Fin.sum_univ_four]
+  · intro i g
+    cases g
+    fin_cases i <;>
+      norm_num [twoGroupBondPlans, twoGroupBasePlan,
+        twoGroupGroup]
+
+/-- Within group identity and across group difference for
+the two group instance: both fibres nonempty with card
+two, identical ranking and identical theta, root,
+intermediate and leaf resources within each group in the
+exact R39 shapes, ranking reversal across groups on the
+node basis bundles, intermediate endowment inequality
+across groups, and failure of identical ranking and of
+identical intermediate endowments for all pairs. -/
+theorem twoGroup_within_and_across :
+    (∃ i : Fin 4, twoGroupGroup i = false)
+    ∧ (∃ i : Fin 4, twoGroupGroup i = true)
+    ∧ Fintype.card {i : Fin 4 // twoGroupGroup i = false} = 2
+    ∧ Fintype.card {i : Fin 4 // twoGroupGroup i = true} = 2
+    ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+        ∀ c c' : Node Bool Bool -> Unit -> ℝ,
+          twoGroupJointEconomy.E.U i c
+              ≤ twoGroupJointEconomy.E.U i c'
+            ↔ twoGroupJointEconomy.E.U j c
+              ≤ twoGroupJointEconomy.E.U j c')
+    ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+        ∀ k, twoGroupJointEconomy.E.theta i k
+          = twoGroupJointEconomy.E.theta j k)
+    ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+        ∀ g, twoGroupJointEconomy.E.omegaRoot i g
+          = twoGroupJointEconomy.E.omegaRoot j g)
+    ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+        ∀ d g, twoGroupJointEconomy.E.omegaMid i d g
+          = twoGroupJointEconomy.E.omegaMid j d g)
+    ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+        ∀ d e g, twoGroupJointEconomy.E.endowLeaf i d e g
+          = twoGroupJointEconomy.E.endowLeaf j d e g)
+    ∧ twoGroupJointEconomy.E.U 0
+          (fun n _ => if n = Sum.inr (Sum.inl true)
+            then 1 else 0)
+        < twoGroupJointEconomy.E.U 0
+          (fun n _ => if n = Sum.inr (Sum.inl false)
+            then 1 else 0)
+    ∧ twoGroupJointEconomy.E.U 2
+          (fun n _ => if n = Sum.inr (Sum.inl false)
+            then 1 else 0)
+        < twoGroupJointEconomy.E.U 2
+          (fun n _ => if n = Sum.inr (Sum.inl true)
+            then 1 else 0)
+    ∧ twoGroupJointEconomy.E.omegaMid 0 false ()
+        ≠ twoGroupJointEconomy.E.omegaMid 2 false ()
+    ∧ ¬ (∀ i j : Fin 4,
+          ∀ c c' : Node Bool Bool -> Unit -> ℝ,
+            twoGroupJointEconomy.E.U i c
+                ≤ twoGroupJointEconomy.E.U i c'
+              ↔ twoGroupJointEconomy.E.U j c
+                ≤ twoGroupJointEconomy.E.U j c')
+    ∧ ¬ (∀ i j : Fin 4, ∀ d g,
+          twoGroupJointEconomy.E.omegaMid i d g
+            = twoGroupJointEconomy.E.omegaMid j d g) := by
+  have hU0F : twoGroupJointEconomy.E.U 0
+        (fun n _ => if n = Sum.inr (Sum.inl false)
+          then (1 : ℝ) else 0) = 1 := by
+    norm_num [twoGroupJointEconomy, twoGroupTreeEconomy,
+      twoGroupUtility, twoGroupGroup]
+  have hU0T : twoGroupJointEconomy.E.U 0
+        (fun n _ => if n = Sum.inr (Sum.inl true)
+          then (1 : ℝ) else 0) = 1 / 2 := by
+    norm_num [twoGroupJointEconomy, twoGroupTreeEconomy,
+      twoGroupUtility, twoGroupGroup]
+  have hU2F : twoGroupJointEconomy.E.U 2
+        (fun n _ => if n = Sum.inr (Sum.inl false)
+          then (1 : ℝ) else 0) = 1 / 2 := by
+    norm_num [twoGroupJointEconomy, twoGroupTreeEconomy,
+      twoGroupUtility, twoGroupGroup]
+  have hU2T : twoGroupJointEconomy.E.U 2
+        (fun n _ => if n = Sum.inr (Sum.inl true)
+          then (1 : ℝ) else 0) = 1 := by
+    norm_num [twoGroupJointEconomy, twoGroupTreeEconomy,
+      twoGroupUtility, twoGroupGroup]
+  refine ⟨⟨0, rfl⟩, ⟨2, rfl⟩, by decide, by decide, ?_,
+    fun i j _ k => rfl, fun i j _ g => rfl, ?_,
+    fun i j _ d e g => rfl, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i j hij c c'
+    have hU : twoGroupUtility i = twoGroupUtility j := by
+      unfold twoGroupUtility
+      rw [hij]
+    show twoGroupUtility i c ≤ twoGroupUtility i c'
+      ↔ twoGroupUtility j c ≤ twoGroupUtility j c'
+    rw [hU]
+  · intro i j hij d g
+    show (if twoGroupGroup i = d then (1 : ℝ) else 1 / 2)
+      = if twoGroupGroup j = d then 1 else 1 / 2
+    rw [hij]
+  · rw [hU0T, hU0F]
+    norm_num
+  · rw [hU2F, hU2T]
+    norm_num
+  · norm_num [twoGroupJointEconomy, twoGroupTreeEconomy,
+      twoGroupGroup]
+  · intro h
+    have hle := (h 0 2 _ _).mp (by rw [hU0T, hU0F]; norm_num)
+    rw [hU2T, hU2F] at hle
+    norm_num at hle
+  · intro h
+    have hmid := h 0 2 false ()
+    norm_num [twoGroupJointEconomy, twoGroupTreeEconomy,
+      twoGroupGroup] at hmid
+
+/-- R40 headline witness, PROVED as stated for this fixed
+genuine two group instance and PARTIAL as a general
+incomplete asset span sequential market. The explicit
+witness plans form a sequential equilibrium, both fibres
+have card two and are nonempty, ranking and resources
+are identical within each group in the exact R39 shapes,
+ranking reverses across groups, intermediate endowments
+differ across groups, identical ranking and identical
+intermediate endowments for all pairs both fail, plans
+differ within each group and averaging changes household
+`0`, the false group aggregate bond holding is zero at
+every node with household `0` bond holding `1 / 4` at the
+false node retained, and composing
+`seqEquilibrium_groupAvg_bond_condition` by name the
+averaged plans form a sequential equilibrium, are group
+common with bond holdings constant within each group,
+preserve each group aggregate bond holding, satisfy
+clearing as two times a false group bond holding plus
+two times a true group bond holding equals zero, retain
+both R39 equivalences, have every averaged bond holding
+zero and form a full incomplete span equilibrium, under
+`jointLeafBoxLarge`. This is not proved from
+`jointLeaf_two_group_bond_condition_exists`, which gives
+the equivalence only and does not claim the condition,
+nor from the R37 identical ranking or R38 affine
+headlines. Deriving the condition and unconditional
+heterogeneous existence remain OPEN. -/
+theorem twoGroup_genuine_bond_condition_exists :
+    ∃ plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
+      seqEquilibrium twoGroupJointEconomy twoGroupPrices
+          cornerSector twoGroupPlans
+      ∧ (∃ i : Fin 4, twoGroupGroup i = false)
+      ∧ (∃ i : Fin 4, twoGroupGroup i = true)
+      ∧ Fintype.card {i : Fin 4 // twoGroupGroup i = false}
+          = 2
+      ∧ Fintype.card {i : Fin 4 // twoGroupGroup i = true}
+          = 2
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ c c' : Node Bool Bool -> Unit -> ℝ,
+            twoGroupJointEconomy.E.U i c
+                ≤ twoGroupJointEconomy.E.U i c'
+              ↔ twoGroupJointEconomy.E.U j c
+                ≤ twoGroupJointEconomy.E.U j c')
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ k, twoGroupJointEconomy.E.theta i k
+            = twoGroupJointEconomy.E.theta j k)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ g, twoGroupJointEconomy.E.omegaRoot i g
+            = twoGroupJointEconomy.E.omegaRoot j g)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ d g, twoGroupJointEconomy.E.omegaMid i d g
+            = twoGroupJointEconomy.E.omegaMid j d g)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ d e g, twoGroupJointEconomy.E.endowLeaf i d e g
+            = twoGroupJointEconomy.E.endowLeaf j d e g)
+      ∧ twoGroupJointEconomy.E.U 0
+            (fun n _ => if n = Sum.inr (Sum.inl true)
+              then 1 else 0)
+          < twoGroupJointEconomy.E.U 0
+            (fun n _ => if n = Sum.inr (Sum.inl false)
+              then 1 else 0)
+      ∧ twoGroupJointEconomy.E.U 2
+            (fun n _ => if n = Sum.inr (Sum.inl false)
+              then 1 else 0)
+          < twoGroupJointEconomy.E.U 2
+            (fun n _ => if n = Sum.inr (Sum.inl true)
+              then 1 else 0)
+      ∧ twoGroupJointEconomy.E.omegaMid 0 false ()
+          ≠ twoGroupJointEconomy.E.omegaMid 2 false ()
+      ∧ ¬ (∀ i j : Fin 4,
+            ∀ c c' : Node Bool Bool -> Unit -> ℝ,
+              twoGroupJointEconomy.E.U i c
+                  ≤ twoGroupJointEconomy.E.U i c'
+                ↔ twoGroupJointEconomy.E.U j c
+                  ≤ twoGroupJointEconomy.E.U j c')
+      ∧ ¬ (∀ i j : Fin 4, ∀ d g,
+            twoGroupJointEconomy.E.omegaMid i d g
+              = twoGroupJointEconomy.E.omegaMid j d g)
+      ∧ twoGroupPlans 0 ≠ twoGroupPlans 1
+      ∧ twoGroupPlans 2 ≠ twoGroupPlans 3
+      ∧ plans' 0 ≠ twoGroupPlans 0
+      ∧ (∀ d, ∑ i : {i : Fin 4 // twoGroupGroup i = false},
+            (twoGroupPlans i.1).b d = 0)
+      ∧ (twoGroupPlans 0).b false = 1 / 4
+      ∧ seqEquilibrium twoGroupJointEconomy twoGroupPrices
+          cornerSector plans'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          plans' i = plans' j)
+      ∧ (∀ i j : Fin 4, ∀ d,
+          twoGroupGroup i = twoGroupGroup j ->
+          (plans' i).b d = (plans' j).b d)
+      ∧ (∀ (b : Bool) (d : Bool) (i0 : Fin 4),
+          twoGroupGroup i0 = b ->
+          (Fintype.card {i : Fin 4 // twoGroupGroup i = b} : ℝ)
+              * (plans' i0).b d
+            = ∑ i : {i : Fin 4 // twoGroupGroup i = b},
+                (twoGroupPlans i.1).b d)
+      ∧ (∀ (d : Bool) (i0 i1 : Fin 4),
+          twoGroupGroup i0 = false ->
+          twoGroupGroup i1 = true ->
+          (2 : ℝ) * (plans' i0).b d
+            + 2 * (plans' i1).b d = 0)
+      ∧ ((∀ d, ∑ i : {i : Fin 4 // twoGroupGroup i = false},
+              (twoGroupPlans i.1).b d = 0)
+            ↔ ∀ i d, (plans' i).b d = 0)
+      ∧ ((∀ i d, (plans' i).b d = 0)
+            ↔ incEquilibrium twoGroupJointEconomy
+                twoGroupPrices cornerSector
+                (fun i => incPlanOfSeq (plans' i)))
+      ∧ (∀ i d, (plans' i).b d = 0)
+      ∧ incEquilibrium twoGroupJointEconomy twoGroupPrices
+          cornerSector (fun i => incPlanOfSeq (plans' i))
+      ∧ jointLeafBoxLarge twoGroupJointEconomy := by
+  obtain ⟨hfalse, htrue, hcardF, hcardT, hRank, hTheta,
+    hOmegaRoot, hOmegaMid, hOmegaLeaf, hrev0, hrev2,
+    hmidNe, hRankNot, hMidNot⟩ := twoGroup_within_and_across
+  obtain ⟨plans', hseq', hcommon, hbondconst, hagg,
+    hclearform, hiff1, hiff2⟩ :=
+    seqEquilibrium_groupAvg_bond_condition
+      twoGroupJointEconomy twoGroupGroup hfalse htrue hRank
+      hTheta hOmegaRoot hOmegaMid hOmegaLeaf twoGroupPrices
+      cornerSector twoGroupPlans twoGroupPlans_seqEquilibrium
+  have hcond : ∀ d,
+      ∑ i : {i : Fin 4 // twoGroupGroup i = false},
+          (twoGroupPlans i.1).b d = 0 := by
+    intro d
+    have huniv : (Finset.univ :
+          Finset {i : Fin 4 // twoGroupGroup i = false})
+        = {⟨0, rfl⟩, ⟨1, rfl⟩} := by decide
+    rw [huniv]
+    cases d <;>
+      norm_num [twoGroupPlans, twoGroupBasePlan,
+        twoGroupGroup]
+  have hallzero : ∀ i d, (plans' i).b d = 0 :=
+    hiff1.mp hcond
+  refine ⟨plans', twoGroupPlans_seqEquilibrium,
+    hfalse, htrue, hcardF, hcardT, hRank, hTheta,
+    hOmegaRoot, hOmegaMid, hOmegaLeaf, hrev0, hrev2,
+    hmidNe, hRankNot, hMidNot, ?_, ?_, ?_, hcond, ?_,
+    hseq', hcommon, hbondconst, hagg, ?_, hiff1, hiff2,
+    hallzero, hiff2.mp hallzero, twoGroupJoint_boxLarge⟩
+  · intro h
+    have hb := congrArg (fun p => p.b false) h
+    norm_num [twoGroupPlans, twoGroupBasePlan,
+      twoGroupGroup] at hb
+  · intro h
+    have hb := congrArg (fun p => p.b true) h
+    norm_num [twoGroupPlans, twoGroupBasePlan,
+      twoGroupGroup] at hb
+  · intro h
+    have hb := congrArg (fun p => p.b false) h
+    rw [hallzero 0 false] at hb
+    norm_num [twoGroupPlans, twoGroupBasePlan,
+      twoGroupGroup] at hb
+  · norm_num [twoGroupPlans, twoGroupBasePlan,
+      twoGroupGroup]
+  · intro d i0 i1 hi0 hi1
+    have h := hclearform d i0 i1 hi0 hi1
+    rw [hcardF, hcardT] at h
+    norm_num at h ⊢
+    linarith
+
+/-- NEGATIVE, equilibrium level, dropping exactly the
+bond condition with everything else retained. The
+NEGATIVE plans form a second sequential equilibrium of
+the same economy at the same prices and sector tuple and
+are group common; fibres are nonempty with card two,
+ranking and resources are identical within each group,
+ranking reverses across groups and intermediate
+endowments differ across groups. Composing
+`seqEquilibrium_groupAvg_bond_condition` by name, the
+averaged plans form a sequential equilibrium, are group
+common with bond holdings constant within each group,
+preserve each group aggregate bond holding, satisfy the
+clearing form with counts two and two and retain both
+R39 equivalences. But the false group aggregate bond
+holding at the false node is `1 / 2`, so the bond
+condition fails, averaged bond holdings are not all
+zero by aggregate preservation, the averaged plans do
+not form an incomplete span equilibrium, and
+`incZeroBondEconomy` fails for this economy. This does
+not prove that no incomplete span equilibrium exists at
+other prices or plans; deriving the condition and
+unconditional heterogeneous existence remain OPEN. -/
+theorem twoGroup_bond_condition_NEGATIVE :
+    ∃ plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
+      seqEquilibrium twoGroupJointEconomy twoGroupPrices
+          cornerSector twoGroupBondPlans
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          twoGroupBondPlans i = twoGroupBondPlans j)
+      ∧ (∃ i : Fin 4, twoGroupGroup i = false)
+      ∧ (∃ i : Fin 4, twoGroupGroup i = true)
+      ∧ Fintype.card {i : Fin 4 // twoGroupGroup i = false}
+          = 2
+      ∧ Fintype.card {i : Fin 4 // twoGroupGroup i = true}
+          = 2
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ c c' : Node Bool Bool -> Unit -> ℝ,
+            twoGroupJointEconomy.E.U i c
+                ≤ twoGroupJointEconomy.E.U i c'
+              ↔ twoGroupJointEconomy.E.U j c
+                ≤ twoGroupJointEconomy.E.U j c')
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ k, twoGroupJointEconomy.E.theta i k
+            = twoGroupJointEconomy.E.theta j k)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ g, twoGroupJointEconomy.E.omegaRoot i g
+            = twoGroupJointEconomy.E.omegaRoot j g)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ d g, twoGroupJointEconomy.E.omegaMid i d g
+            = twoGroupJointEconomy.E.omegaMid j d g)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          ∀ d e g, twoGroupJointEconomy.E.endowLeaf i d e g
+            = twoGroupJointEconomy.E.endowLeaf j d e g)
+      ∧ twoGroupJointEconomy.E.U 0
+            (fun n _ => if n = Sum.inr (Sum.inl true)
+              then 1 else 0)
+          < twoGroupJointEconomy.E.U 0
+            (fun n _ => if n = Sum.inr (Sum.inl false)
+              then 1 else 0)
+      ∧ twoGroupJointEconomy.E.U 2
+            (fun n _ => if n = Sum.inr (Sum.inl false)
+              then 1 else 0)
+          < twoGroupJointEconomy.E.U 2
+            (fun n _ => if n = Sum.inr (Sum.inl true)
+              then 1 else 0)
+      ∧ twoGroupJointEconomy.E.omegaMid 0 false ()
+          ≠ twoGroupJointEconomy.E.omegaMid 2 false ()
+      ∧ seqEquilibrium twoGroupJointEconomy twoGroupPrices
+          cornerSector plans'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j ->
+          plans' i = plans' j)
+      ∧ (∀ i j : Fin 4, ∀ d,
+          twoGroupGroup i = twoGroupGroup j ->
+          (plans' i).b d = (plans' j).b d)
+      ∧ (∀ (b : Bool) (d : Bool) (i0 : Fin 4),
+          twoGroupGroup i0 = b ->
+          (Fintype.card {i : Fin 4 // twoGroupGroup i = b} : ℝ)
+              * (plans' i0).b d
+            = ∑ i : {i : Fin 4 // twoGroupGroup i = b},
+                (twoGroupBondPlans i.1).b d)
+      ∧ (∀ (d : Bool) (i0 i1 : Fin 4),
+          twoGroupGroup i0 = false ->
+          twoGroupGroup i1 = true ->
+          (2 : ℝ) * (plans' i0).b d
+            + 2 * (plans' i1).b d = 0)
+      ∧ ((∀ d, ∑ i : {i : Fin 4 // twoGroupGroup i = false},
+              (twoGroupBondPlans i.1).b d = 0)
+            ↔ ∀ i d, (plans' i).b d = 0)
+      ∧ ((∀ i d, (plans' i).b d = 0)
+            ↔ incEquilibrium twoGroupJointEconomy
+                twoGroupPrices cornerSector
+                (fun i => incPlanOfSeq (plans' i)))
+      ∧ (∑ i : {i : Fin 4 // twoGroupGroup i = false},
+            (twoGroupBondPlans i.1).b false = 1 / 2)
+      ∧ ¬ (∀ d, ∑ i : {i : Fin 4 // twoGroupGroup i = false},
+            (twoGroupBondPlans i.1).b d = 0)
+      ∧ ¬ (∀ i d, (plans' i).b d = 0)
+      ∧ ¬ incEquilibrium twoGroupJointEconomy twoGroupPrices
+          cornerSector (fun i => incPlanOfSeq (plans' i))
+      ∧ ¬ incZeroBondEconomy twoGroupJointEconomy
+      ∧ jointLeafBoxLarge twoGroupJointEconomy := by
+  obtain ⟨hfalse, htrue, hcardF, hcardT, hRank, hTheta,
+    hOmegaRoot, hOmegaMid, hOmegaLeaf, hrev0, hrev2,
+    hmidNe, _hRankNot, _hMidNot⟩ :=
+    twoGroup_within_and_across
+  obtain ⟨plans', hseq', hcommon, hbondconst, hagg,
+    hclearform, hiff1, hiff2⟩ :=
+    seqEquilibrium_groupAvg_bond_condition
+      twoGroupJointEconomy twoGroupGroup hfalse htrue hRank
+      hTheta hOmegaRoot hOmegaMid hOmegaLeaf twoGroupPrices
+      cornerSector twoGroupBondPlans
+      twoGroupBondPlans_seqEquilibrium
+  have haggF : (∑ i : {i : Fin 4 // twoGroupGroup i = false},
+        (twoGroupBondPlans i.1).b false = 1 / 2) := by
+    have huniv : (Finset.univ :
+          Finset {i : Fin 4 // twoGroupGroup i = false})
+        = {⟨0, rfl⟩, ⟨1, rfl⟩} := by decide
+    rw [huniv]
+    norm_num [twoGroupBondPlans, twoGroupBasePlan,
+      twoGroupGroup]
+  have hcondNot : ¬ (∀ d,
+      ∑ i : {i : Fin 4 // twoGroupGroup i = false},
+          (twoGroupBondPlans i.1).b d = 0) := by
+    intro h
+    have hF := h false
+    rw [haggF] at hF
+    norm_num at hF
+  have hnotzero : ¬ (∀ i d, (plans' i).b d = 0) := by
+    intro hallzero
+    have hpres := hagg false false 0 rfl
+    rw [hcardF, hallzero 0 false] at hpres
+    rw [haggF] at hpres
+    norm_num at hpres
+  refine ⟨plans', twoGroupBondPlans_seqEquilibrium,
+    ?_, hfalse, htrue, hcardF, hcardT, hRank, hTheta,
+    hOmegaRoot, hOmegaMid, hOmegaLeaf, hrev0, hrev2,
+    hmidNe, hseq', hcommon, hbondconst, hagg, ?_, hiff1,
+    hiff2, haggF, hcondNot, hnotzero, ?_, ?_,
+    twoGroupJoint_boxLarge⟩
+  · intro i j hij
+    unfold twoGroupBondPlans
+    rw [hij]
+  · intro d i0 i1 hi0 hi1
+    have h := hclearform d i0 i1 hi0 hi1
+    rw [hcardF, hcardT] at h
+    norm_num at h ⊢
+    linarith
+  · intro hinc
+    exact hnotzero (hiff2.mpr hinc)
+  · intro hzero
+    have hb := hzero twoGroupPrices cornerSector
+      twoGroupBondPlans twoGroupBondPlans_seqEquilibrium
+      0 false
+    norm_num [twoGroupBondPlans, twoGroupBasePlan,
+      twoGroupGroup] at hb
+
+/-! R40 closing limits. Proved in this round: a genuine
+two group instance with two households per group,
+identical ranking and resources within each group,
+ranking reversal and intermediate endowment difference
+across groups, an explicit sequential equilibrium with
+nonzero within group bond trade satisfying the bond
+condition, averaged plans forming a sequential
+equilibrium and a full incomplete span equilibrium with
+every averaged bond holding zero through the R39
+headline by name, and an equilibrium level NEGATIVE of
+the same economy at the same prices dropping exactly
+the bond condition, with false group aggregate bond
+holding `1 / 2` at the false node, averaged bond
+holdings not all zero, no incomplete span equilibrium
+for the averaged plans and failure of
+`incZeroBondEconomy`. PARTIAL and OPEN: deriving the
+bond condition from primitives, unconditional
+heterogeneous and two group incomplete span existence,
+general theta, root and leaf heterogeneity, strictly
+concave utilities, firm equilibrium existence,
+sequential price formation, leaf spot markets, strip
+equality in general, sector node cash budgets and
+deriving box largeness or cap conditions. No quantity
+is paid twice: within group bond trade is paid household
+to household and cancels within each group, cross group
+bond trade in the NEGATIVE is paid household to
+household and cancels in aggregate, strips and resale
+are paid once and cancel in aggregate, output is paid
+in kind once, investment is zero and vacuous in this
+instance, sector profit is not added to wealth, and the
+averaging counterparty, output buyer, investment
+supplier, profit receiver and gap cash are nowhere. -/
+
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -54069,3 +55280,19 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_two_group_bond_condition_exists
 #print axioms GeneralOwnershipTreeTrade.affineExpJoint_two_group_bond_condition_exists
 #print axioms GeneralOwnershipTreeTrade.two_group_bond_condition_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.twoGroupGroup
+#print axioms GeneralOwnershipTreeTrade.twoGroupUtility
+#print axioms GeneralOwnershipTreeTrade.twoGroupTreeEconomy
+#print axioms GeneralOwnershipTreeTrade.twoGroupJointEconomy
+#print axioms GeneralOwnershipTreeTrade.twoGroupJoint_boxLarge
+#print axioms GeneralOwnershipTreeTrade.twoGroupPrices
+#print axioms GeneralOwnershipTreeTrade.twoGroupBasePlan
+#print axioms GeneralOwnershipTreeTrade.twoGroupPlans
+#print axioms GeneralOwnershipTreeTrade.twoGroupBondPlans
+#print axioms GeneralOwnershipTreeTrade.twoGroupUtility_support
+#print axioms GeneralOwnershipTreeTrade.twoGroup_seqEquilibrium_of
+#print axioms GeneralOwnershipTreeTrade.twoGroupPlans_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.twoGroupBondPlans_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.twoGroup_within_and_across
+#print axioms GeneralOwnershipTreeTrade.twoGroup_genuine_bond_condition_exists
+#print axioms GeneralOwnershipTreeTrade.twoGroup_bond_condition_NEGATIVE
