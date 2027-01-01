@@ -39383,7 +39383,8 @@ theorem expJointStateDividend_lipschitzOnWith_nonnegRoot_bounded
       (mul_nonneg (by norm_num) (add_nonneg hBound hmax))
   rw [hK]
   unfold hhJointDividendValue
-  refine le_trans (dist_triangle _ _ _) ?_
+  refine le_trans (dist_triangle _
+    (hhStateValue expJointEconomy P z q.2.1 q.2.2 i q'.1) _) ?_
   have hsum : 7 * hhLipC0Bound P B * dist q q'
         + 7 * max R 1 * dist q q'
       = 7 * (hhLipC0Bound P B + max R 1) * dist q q' := by ring
@@ -39523,7 +39524,7 @@ theorem expJointValue_small_dividend_ge
         (Sum.inr (Sum.inr (d, e))) () = 0 := by
     intro d e
     rw [happ.2.2 d e]
-    simp [expJointState]
+    simp
   unfold expUtility
   rw [hroot, hmid false, hmid true, hleaf false false,
     hleaf false true, hleaf true false, hleaf true true]
@@ -39603,8 +39604,10 @@ theorem household_jointDividend_uncapped_lipschitz_NEGATIVE
       hball_small,
       fun k d e g => le_refl 0,
       by simp [Metric.mem_closedBall]⟩
-  have hdist : dist (expJointState P z i t, 0, 0)
-        (expJointState P z i t, (fun _ _ _ => 1 / t), 0)
+  have hdist : dist
+        ((expJointState P z i t, 0, 0) : hhJointStateDividend)
+        ((expJointState P z i t, (fun _ _ _ => 1 / t), 0)
+          : hhJointStateDividend)
       ≤ 1 / t := by
     rw [Prod.dist_eq]
     refine max_le ?_ ?_
