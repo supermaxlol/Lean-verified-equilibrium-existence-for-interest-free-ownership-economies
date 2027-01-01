@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 2120,
-  "audited_endpoints": 24313,
+  "audited_endpoints": 24330,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -47727,11 +47727,11 @@
     },
     "GeneralOwnershipTreeTrade": {
       "stage": "CORE",
-      "title": "Depth-two dated-commodity strip trade, sector best response, joint excess-demand assembly, box-nonbinding upgrade, cap-large round, leaf goods market and Kakutani leaf join, strip equality under interiority and resale rebalancing, sharp dichotomy, intermediate node accounting and profit incidence, sequential node spot budget disaggregation, genuine sequential market primitives and existence, incomplete asset span conditional existence, sector node cash budgets and sequential firm choice, genuine firm balance sheet and conditional firm equilibrium, value function recursion, value regularity and Bellman decomposition, depth indexed finite tree recursion, household continuation value regularity, boundary continuity, Lipschitz regularity on the solvent set, global Lipschitz exp utility NEGATIVE",
+      "title": "Depth-two dated-commodity strip trade, sector best response, joint excess-demand assembly, box-nonbinding upgrade, cap-large round, leaf goods market and Kakutani leaf join, strip equality under interiority and resale rebalancing, sharp dichotomy, intermediate node accounting and profit incidence, sequential node spot budget disaggregation, genuine sequential market primitives and existence, incomplete asset span conditional existence, sector node cash budgets and sequential firm choice, genuine firm balance sheet and conditional firm equilibrium, value function recursion, value regularity and Bellman decomposition, depth indexed finite tree recursion, household continuation value regularity, boundary continuity, Lipschitz regularity on the solvent set, global Lipschitz exp utility NEGATIVE, nonnegative root global Lipschitz",
       "source": "formal/GeneralOwnershipTreeTrade.lean",
-      "source_sha256": "00fe323bc4eac4307d0b9f6aa5e1a011e2aee4874e0b73057eae5c3f07c8e3bc",
+      "source_sha256": "fd5393209fc060d0ad4e73065eefa5e926c5247f2514c480fe3bf6fb863c7ecc",
       "audit_log": "evidence/axioms/GeneralOwnershipTreeTrade.txt",
-      "audit_log_sha256": "6228276473fdca7188a3c9f85be1dc1828c69b4c40f7075be97b8424d79b81d0",
+      "audit_log_sha256": "276b51a85a4e80483bdc2cde8bc09cbfd8370111cb5b77e7f8aa0462c18d79e4",
       "audited_declarations": [
         "GeneralOwnershipTreeTrade.reqRoot_nonneg",
         "GeneralOwnershipTreeTrade.reqMid_nonneg",
@@ -48513,9 +48513,26 @@
         "GeneralOwnershipTreeTrade.expStateValue_upper",
         "GeneralOwnershipTreeTrade.household_value_global_lipschitz_NEGATIVE",
         "GeneralOwnershipTreeTrade.jointLeaf_global_lipschitz_NEGATIVE_exists",
-        "GeneralOwnershipTreeTrade.jointLeaf_global_lipschitz_NEGATIVE_witness"
+        "GeneralOwnershipTreeTrade.jointLeaf_global_lipschitz_NEGATIVE_witness",
+        "GeneralOwnershipTreeTrade.hhNonnegRootSolventSet",
+        "GeneralOwnershipTreeTrade.neg_exp_neg_abs_sub_le_of_nonneg",
+        "GeneralOwnershipTreeTrade.expUtility_abs_sub_le_of_nonneg",
+        "GeneralOwnershipTreeTrade.hhConsumption_nonneg_of_nonneg_root",
+        "GeneralOwnershipTreeTrade.hhRootLegFeasible_mem_nonnegRootSolventSet",
+        "GeneralOwnershipTreeTrade.expStateValue_lipschitzOnWith_nonnegRoot",
+        "GeneralOwnershipTreeTrade.expStripState",
+        "GeneralOwnershipTreeTrade.hhStateResources_expStripState",
+        "GeneralOwnershipTreeTrade.expStripState_solvent",
+        "GeneralOwnershipTreeTrade.expStripState_dist",
+        "GeneralOwnershipTreeTrade.expUtility_le_neg_exp_mid",
+        "GeneralOwnershipTreeTrade.expStripStateValue_lower",
+        "GeneralOwnershipTreeTrade.expStripStateValue_upper",
+        "GeneralOwnershipTreeTrade.household_value_nonnegRootGoods_lipschitz_NEGATIVE",
+        "GeneralOwnershipTreeTrade.seqEquilibrium_planState_mem_nonnegRootSolventSet",
+        "GeneralOwnershipTreeTrade.jointLeaf_nonnegRoot_lipschitz_exists",
+        "GeneralOwnershipTreeTrade.jointLeaf_nonnegRoot_lipschitz_witness"
       ],
-      "compiled": "CI draft-check run 53063582225; module built, 0 errors, 0 formal warnings, standard axioms only"
+      "compiled": "CI draft-check run 53066041386; module built, 0 errors, 0 formal warnings, standard axioms only"
     }
   },
   "controls": {
