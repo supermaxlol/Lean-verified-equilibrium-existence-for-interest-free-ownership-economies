@@ -48485,31 +48485,64 @@ theorem expEqPriceSet_limit_mem
                       continuous_snd)))).comp
                 continuous_fst)))
     unfold seqUtilityCoord
-    apply Continuous.neg
-    exact (((((Real.continuous_exp.comp
-        ((hcW'' 0).neg)).add
-        (Real.continuous_exp.comp
-          (((hcW'' 1).add
-            ((hcW'' 7).mul (hcOutMid false))).neg))).add
-        (Real.continuous_exp.comp
-          (((hcW'' 2).add
-            ((hcW'' 7).mul (hcOutMid true))).neg))).add
-        (Real.continuous_exp.comp
-          (((hcW'' 3).add
-            ((hcW'' 10).mul
-              (hcOutLeaf false false))).neg))).add
-        (Real.continuous_exp.comp
-          (((hcW'' 4).add
-            ((hcW'' 10).mul
-              (hcOutLeaf false true))).neg))).add
-        (Real.continuous_exp.comp
-          (((hcW'' 5).add
-            ((hcW'' 11).mul
-              (hcOutLeaf true false))).neg))) |>.add
-        (Real.continuous_exp.comp
-          (((hcW'' 6).add
-            ((hcW'' 11).mul
-              (hcOutLeaf true true))).neg))
+    have he0 : Continuous
+        fun p : TreeTuple Bool Bool Unit
+            × (Fin 14 -> ℝ) => Real.exp (-p.2 0) :=
+      Real.continuous_exp.comp (hcW'' 0).neg
+    have he1 : Continuous
+        fun p : TreeTuple Bool Bool Unit
+            × (Fin 14 -> ℝ) =>
+          Real.exp (-(p.2 1
+            + p.2 7 * p.1.2.2.2.2.1 false ())) :=
+      Real.continuous_exp.comp
+        ((hcW'' 1).add
+          ((hcW'' 7).mul (hcOutMid false))).neg
+    have he2 : Continuous
+        fun p : TreeTuple Bool Bool Unit
+            × (Fin 14 -> ℝ) =>
+          Real.exp (-(p.2 2
+            + p.2 7 * p.1.2.2.2.2.1 true ())) :=
+      Real.continuous_exp.comp
+        ((hcW'' 2).add
+          ((hcW'' 7).mul (hcOutMid true))).neg
+    have he3 : Continuous
+        fun p : TreeTuple Bool Bool Unit
+            × (Fin 14 -> ℝ) =>
+          Real.exp (-(p.2 3
+            + p.2 10 * p.1.2.2.2.2.2 false false ())) :=
+      Real.continuous_exp.comp
+        ((hcW'' 3).add
+          ((hcW'' 10).mul
+            (hcOutLeaf false false))).neg
+    have he4 : Continuous
+        fun p : TreeTuple Bool Bool Unit
+            × (Fin 14 -> ℝ) =>
+          Real.exp (-(p.2 4
+            + p.2 10 * p.1.2.2.2.2.2 false true ())) :=
+      Real.continuous_exp.comp
+        ((hcW'' 4).add
+          ((hcW'' 10).mul
+            (hcOutLeaf false true))).neg
+    have he5 : Continuous
+        fun p : TreeTuple Bool Bool Unit
+            × (Fin 14 -> ℝ) =>
+          Real.exp (-(p.2 5
+            + p.2 11 * p.1.2.2.2.2.2 true false ())) :=
+      Real.continuous_exp.comp
+        ((hcW'' 5).add
+          ((hcW'' 11).mul
+            (hcOutLeaf true false))).neg
+    have he6 : Continuous
+        fun p : TreeTuple Bool Bool Unit
+            × (Fin 14 -> ℝ) =>
+          Real.exp (-(p.2 6
+            + p.2 11 * p.1.2.2.2.2.2 true true ())) :=
+      Real.continuous_exp.comp
+        ((hcW'' 6).add
+          ((hcW'' 11).mul
+            (hcOutLeaf true true))).neg
+    exact (((((he0.add he1).add he2).add he3).add
+      he4).add he5).add he6 |>.neg
   -- Budget equalities in the limit, in coordinates.
   have hrootEq : ∀ i : Fin 2,
       seqRootSpendCoord v (w i)
