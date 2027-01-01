@@ -2,7 +2,7 @@
 
 As of 29 December 2026. Release v2.37 (stages up to 2040 and the complete core) has
 2,024 Lean modules and 21,811 audited declarations. Main has gone on since: the retained
-manifest holds 2,120 modules and 24,459 audited declarations. Historical capstones (including Stages 1656 and 1665)
+manifest holds 2,120 modules and 24,488 audited declarations. Historical capstones (including Stages 1656 and 1665)
 retain their original PARTIAL labels, while `CoreJointTuple`, `CoreMargins` and `CoreStartsThatLast` settle
 their derived saving, dividend income, scarcity compute price and initial-state viability legs beside them
 (and `CoreJointTuple.unit_cost_pin_NEGATIVE` refutes Stage 1656's fixed unit-cost price pin when compute is scarce). Every audited declaration uses only the
