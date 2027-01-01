@@ -47538,7 +47538,8 @@ theorem not_isCompact_closure_weightedEqPriceSet_NEGATIVE :
       ⟨1, one_pos, P, z, plans,
         seqEquilibrium_weighted_one_of_expJoint
           P z plans heq, rfl⟩
-    exact ⟨seqPriceCoord P 7, subset_closure hmemW, rfl⟩
+    exact ⟨seqPriceCoord P 7, seqPriceCoord P,
+      subset_closure hmemW, rfl⟩
   obtain ⟨m, hm, hmax⟩ :=
     himage.exists_isMaxOn hnonempty continuousOn_id
   refine weightedEqPriceSet_q0_unbounded_NEGATIVE ⟨m, ?_⟩
