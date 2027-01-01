@@ -25,7 +25,7 @@ CoreUnifiedFlagship.flagship_price_one_impossible_NEGATIVE.
 open CompleteLoopVoteTreeJoin CoreClaimsPrice CoreClaimsBand CoreUnifiedFlagship
 open CoreGrowth CoreOneEconomy
 open CoreSectors (Net NetReg lam sα sω)
-open CompleteLoopTreeVoteTree (VData Plan)
+open CompleteLoopVoteTree (VData Plan)
 open CompleteLoopVoteTreeRange (VoteBase)
 open CompleteLoopTreeInf
 open CompleteLoopVoteTreeCut
