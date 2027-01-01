@@ -57416,7 +57416,7 @@ theorem seqEquilibrium_offset
     have hfeas : seqFeasible J P z i
         (seqOffsetPlans base delta P i) := by
       refine ⟨hb.1.1, hb.1.2.1, hb.1.2.2.1,
-        hb.1.2.2.2.1, ha1nn i, hb.1.2.2.2.2.1, ?_,
+        hb.1.2.2.2.1, ha1nn i, hb.1.2.2.2.2.2.1, ?_,
         fun d => ?_⟩
       · unfold seqRootBudget
         rw [hrootSpend i]
@@ -57480,7 +57480,8 @@ theorem seqEquilibrium_offset_iff
     seqEquilibrium J P z (seqOffsetPlans base delta P)
       ↔ (∀ d k, ∑ i, delta i d k = 0)
         ∧ ∀ i d k, 0 ≤ (base i).a1 d k + delta i d k := by
-  obtain ⟨-, -, -, -, -, -, -, ha1clear, -, -, -, -⟩ := heq
+  have heq0 := heq
+  obtain ⟨-, -, -, -, -, -, -, ha1clear, -, -, -, -⟩ := heq0
   constructor
   · intro hoff
     obtain ⟨-, hhouse, -, -, -, -, -, ha1clearOff,
@@ -57598,6 +57599,7 @@ theorem seqOffsetPlans_twoGroupStrict (s t : ℝ) :
       twoGroupStrictOffsetPlansAt,
       twoGroupStrictBasePlans, twoGroupBasePlan,
       twoGroupPrices, Finset.univ_unique]
+    rw [Finset.sum_singleton]
     ring
 
 /-- The R43 delta clears at every node, PROVED as
@@ -57607,7 +57609,8 @@ theorem twoGroupStrictOffsetDelta_sum_zero (s t : ℝ)
     ∑ i, twoGroupStrictOffsetDelta s t i d k = 0 := by
   cases d <;> cases k <;>
     norm_num [twoGroupStrictOffsetDelta, twoGroupGroup,
-      Fin.sum_univ_four] <;> ring
+      Fin.sum_univ_four]
+  ring
 
 /-- The R43 offset equilibrium recovered through the
 general offset headline, PROVED as stated by
@@ -57724,7 +57727,8 @@ theorem seqPairOffsetDelta_weighted [DecidableEq I]
     intro k
     by_cases hm : m = i <;> by_cases hj : m = j <;>
       by_cases hd : d = d0 <;> by_cases hk : k = k0 <;>
-      simp [seqPairOffsetDelta, hm, hj, hd, hk] <;> ring
+      simp [seqPairOffsetDelta, hm, hj, hd, hk] <;>
+        (try split_ifs) <;> ring
   rw [Finset.sum_congr rfl (fun k _ => hterm k),
     Finset.sum_add_distrib]
   have hsum : ∀ (c : ℝ) (m' : I),
@@ -57894,7 +57898,8 @@ theorem seqPairOffset_not_incEquilibrium
 /-- Subtype indicator sum, PROVED as stated: summing
 a coordinate indicator over a group fibre gives the
 indicator of the household lying in that fibre. -/
-theorem subtype_indicator_sum (group : I -> Bool)
+theorem subtype_indicator_sum [DecidableEq I]
+    (group : I -> Bool)
     (b : Bool) (i : I) (d d0 : D) (c : ℝ) :
     (∑ m : {m // group m = b},
         if m.1 = i then if d = d0 then c else 0 else 0)
@@ -57902,8 +57907,10 @@ theorem subtype_indicator_sum (group : I -> Bool)
         else 0 := by
   by_cases hgroup : group i = b
   · by_cases hd : d = d0
-    · rw [if_pos hgroup, if_pos hd]
-      refine Finset.sum_eq_single ⟨i, hgroup⟩ ?_ ?_
+    · rw [ite_eq_left hgroup, ite_eq_left hd,
+        Finset.sum_eq_single
+          (⟨i, hgroup⟩ : {m // group m = b})]
+      · simp [hd]
       · intro m _ hm
         have hmi : m.1 ≠ i := by
           intro hc
@@ -57911,11 +57918,11 @@ theorem subtype_indicator_sum (group : I -> Bool)
         simp [hmi]
       · intro hmem
         exact absurd (Finset.mem_univ _) hmem
-    · rw [if_pos hgroup, if_neg hd]
+    · rw [ite_eq_left hgroup, ite_eq_right hd]
       apply Finset.sum_eq_zero
       intro m _
       simp [hd]
-  · rw [if_neg hgroup]
+  · rw [ite_eq_right hgroup]
     apply Finset.sum_eq_zero
     intro m _
     have hmi : m.1 ≠ i := by
@@ -57957,11 +57964,20 @@ theorem seqPairOffset_aggregate [DecidableEq I]
         - ∑ k, P.r1 d k
           * seqPairOffsetDelta i j d0 k0 eps m.1 d k = _
     rw [seqPairOffsetDelta_weighted]
-  rw [Finset.sum_congr rfl (fun m _ => hpoint m),
-    Finset.sum_sub_distrib, Finset.sum_add_distrib,
-    subtype_indicator_sum, subtype_indicator_sum]
-  congr 1
-  split_ifs <;> simp <;> ring
+  have hsum : (∑ m : {m // group m = b},
+        (seqOffsetPlans base
+          (seqPairOffsetDelta i j d0 k0 eps) P m.1).b d)
+      = (∑ m : {m // group m = b}, (base m.1).b d)
+        - ((if group i = b then if d = d0
+              then P.r1 d0 k0 * eps else 0 else 0)
+            + (if group j = b then if d = d0
+              then -(P.r1 d0 k0 * eps) else 0
+              else 0)) := by
+    rw [Finset.sum_congr rfl (fun m _ => hpoint m),
+      Finset.sum_sub_distrib, Finset.sum_add_distrib,
+      subtype_indicator_sum, subtype_indicator_sum]
+  rw [hsum]
+  split_ifs <;> ring
 
 /-- Averaging dichotomy for pair offsets, PROVED as
 stated under the R39 group hypotheses by composing
@@ -58108,13 +58124,13 @@ theorem seqPairOffset_groupAvg_dichotomy
         linarith
       · have h := hagg false d0
         rw [hcond d0] at h
-        simp only [if_true] at h
+        simp only [ite_true] at h
         linarith
     · rintro ⟨hoff, hd0⟩ d
       rw [hagg false d]
       by_cases hd : d = d0
       · subst hd
-        simp only [if_true]
+        simp only [ite_true]
         linarith
       · have hbase0 := hoff d hd
         simp [hd, hbase0]
@@ -58133,8 +58149,8 @@ theorem seqPairOffset_groupAvg_dichotomy
   · intro hi hj d
     rw [hagg false d]
     simp only [hi, hj, Bool.true_eq_false,
-      Bool.false_eq_true, if_false, if_true]
-    split_ifs <;> simp <;> ring
+      ite_false, ite_true]
+    split_ifs <;> simp
 
 /-- Pair offset witnesses in the two group economy,
 PROVED as stated composing the averaging dichotomy
