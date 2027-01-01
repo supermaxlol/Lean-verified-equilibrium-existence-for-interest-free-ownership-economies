@@ -44918,8 +44918,6 @@ theorem weightedJoint_q0_ge_of_seqEquilibrium
     rw [homega] at h
     simpa using h
   have ha0clear := heq.2.2.2.2.2.2.1 ()
-  have hrootclear := hrootclear ()
-  have ha0clear := ha0clear ()
   simp only [Finset.univ_unique, Finset.sum_singleton]
     at hrootclear ha0clear
   have homegaRoot : (∑ i,
@@ -48006,6 +48004,8 @@ theorem seqPlanCoord_abs_le_of_seqEquilibrium
     intro d e
     simp [expJointEconomy, expTreeEconomy,
       leafWitnessEconomy, witnessEconomy]
+  have hrootclear := hrootclear ()
+  have ha0clear := ha0clear ()
   simp only [Finset.univ_unique, Finset.sum_singleton]
     at hrootclear ha0clear
   have hxRoot_le : ∀ i, (plans i).xRoot () ≤ 2 := by
@@ -48229,7 +48229,7 @@ theorem expEqPriceSet_limit_mem
       Filter.atTop (nhds v) :=
     hlim.comp hφ.tendsto_atTop
   have hx1 : x.1 = v := by
-    apply tendsto_nhds_unique
+    apply tendsto_nhds_unique (l := Filter.atTop)
       (f := fun n => u (φ n))
     · exact (continuous_fst.tendsto x).comp hxlim
     · exact hvlim
@@ -48322,7 +48322,7 @@ theorem expEqPriceSet_limit_mem
         seqMidSpendCoord p.1 p.2 d := by
     intro d
     cases d <;> unfold seqMidSpendCoord <;>
-      simp only [Bool.false_eq_true, if_false, if_true]
+      simp only [Bool.false_eq_true, ite_false, ite_true]
     · exact (((hcV 1).mul (hcW 1)).add
         ((hcV 3).mul (hcW 3))).add
         ((hcV 4).mul (hcW 4)) |>.add
@@ -48337,7 +48337,7 @@ theorem expEqPriceSet_limit_mem
         seqNodeEndowmentCoord p.1 p.2 d := by
     intro d
     cases d <;> unfold seqNodeEndowmentCoord <;>
-      simp only [Bool.false_eq_true, if_false, if_true]
+      simp only [Bool.false_eq_true, ite_false, ite_true]
     · exact (((hcVZ 1).mul
         (continuous_const.sub
           ((hcInvMid false).div_const 2))).add
@@ -48370,7 +48370,7 @@ theorem expEqPriceSet_limit_mem
       fun j => (continuous_apply j).comp
         (continuous_snd.comp continuous_snd)
     cases d <;> unfold seqMidResourcesCoord <;>
-      simp only [Bool.false_eq_true, if_false, if_true]
+      simp only [Bool.false_eq_true, ite_false, ite_true]
     · exact h1.add (((hcV' 8).mul (hcW' 8)).add
         (hcW' 12))
     · exact h1.add (((hcV' 9).mul (hcW' 9)).add
@@ -48409,23 +48409,44 @@ theorem expEqPriceSet_limit_mem
                       continuous_snd)))).comp
                 continuous_snd)))
     unfold seqProfitCoord
-    exact (((((hcVZ 10).mul (hcVZ 1)).mul
+    have hA : Continuous
+        fun p : (Fin 12 -> ℝ)
+            × TreeTuple Bool Bool Unit =>
+          p.1 10 * p.1 1 * p.2.2.2.2.2.1 false ()
+            + p.1 11 * p.1 2 * p.2.2.2.2.2.1 true () :=
+      (((hcVZ 10).mul (hcVZ 1)).mul
         (hcOutMid false)).add
         (((hcVZ 11).mul (hcVZ 2)).mul
-          (hcOutMid true))).add
-        (((((hcVZ 10).mul (hcVZ 3)).mul
-            (hcOutLeaf false false)).add
-            (((hcVZ 10).mul (hcVZ 4)).mul
-              (hcOutLeaf false true))).add
-            (((hcVZ 11).mul (hcVZ 5)).mul
-              (hcOutLeaf true false))).add
-            (((hcVZ 11).mul (hcVZ 6)).mul
-              (hcOutLeaf true true)))).sub
-        ((hcVZ 0).mul hcInvRoot)).sub
-        ((((hcVZ 10).mul (hcVZ 1)).mul
-            (hcInvMid false)).add
-          (((hcVZ 11).mul (hcVZ 2)).mul
-            (hcInvMid true)))
+          (hcOutMid true))
+    have hB : Continuous
+        fun p : (Fin 12 -> ℝ)
+            × TreeTuple Bool Bool Unit =>
+          p.1 10 * p.1 3 * p.2.2.2.2.2.2 false false ()
+            + p.1 10 * p.1 4
+              * p.2.2.2.2.2.2 false true ()
+            + p.1 11 * p.1 5
+              * p.2.2.2.2.2.2 true false ()
+            + p.1 11 * p.1 6
+              * p.2.2.2.2.2.2 true true () :=
+      (((((hcVZ 10).mul (hcVZ 3)).mul
+          (hcOutLeaf false false)).add
+          (((hcVZ 10).mul (hcVZ 4)).mul
+            (hcOutLeaf false true))).add
+          (((hcVZ 11).mul (hcVZ 5)).mul
+            (hcOutLeaf true false))).add
+          (((hcVZ 11).mul (hcVZ 6)).mul
+            (hcOutLeaf true true))
+    have hC : Continuous
+        fun p : (Fin 12 -> ℝ)
+            × TreeTuple Bool Bool Unit =>
+          p.1 10 * p.1 1 * p.2.2.2.2.1 false ()
+            + p.1 11 * p.1 2 * p.2.2.2.2.1 true () :=
+      (((hcVZ 10).mul (hcVZ 1)).mul
+        (hcInvMid false)).add
+        (((hcVZ 11).mul (hcVZ 2)).mul
+          (hcInvMid true))
+    exact ((hA.add hB).sub
+      ((hcVZ 0).mul hcInvRoot)).sub hC
   have hcontUtility : Continuous
       fun p : TreeTuple Bool Bool Unit
           × (Fin 14 -> ℝ) =>
@@ -48494,7 +48515,7 @@ theorem expEqPriceSet_limit_mem
       seqRootSpendCoord v (w i)
         = seqRootResourcesCoord v x.2.1 := by
     intro i
-    apply tendsto_nhds_unique
+    apply tendsto_nhds_unique (l := Filter.atTop)
       (f := fun n => seqRootSpendCoord (u (φ n))
         (seqPlanCoord (plans (φ n) i)))
     · exact (hcontRootSpend.tendsto (v, w i)).comp
@@ -48517,7 +48538,7 @@ theorem expEqPriceSet_limit_mem
       seqMidSpendCoord v (w i) d
         = seqMidResourcesCoord v x.2.1 (w i) d := by
     intro i d
-    apply tendsto_nhds_unique
+    apply tendsto_nhds_unique (l := Filter.atTop)
       (f := fun n => seqMidSpendCoord (u (φ n))
         (seqPlanCoord (plans (φ n) i)) d)
     · exact ((hcontMidSpend d).tendsto (v, w i)).comp
@@ -48573,7 +48594,7 @@ theorem expEqPriceSet_limit_mem
         Filter.atTop (nhds (f x.2.1)) :=
     fun f hf => (hf.tendsto x.2.1).comp hzlim
   have hclearRoot : w 0 0 + w 1 0 + x.2.1.2.2.1 () = 2 := by
-    apply tendsto_nhds_unique
+    apply tendsto_nhds_unique (l := Filter.atTop)
       (f := fun n => seqPlanCoord (plans (φ n) 0) 0
         + seqPlanCoord (plans (φ n) 1) 0
         + (z (φ n) ()).2.2.1 ())
@@ -48605,7 +48626,7 @@ theorem expEqPriceSet_limit_mem
         + w 1 (if d then 2 else 1)
         + x.2.1.2.2.2.1 d () = 2 := by
     intro d
-    apply tendsto_nhds_unique
+    apply tendsto_nhds_unique (l := Filter.atTop)
       (f := fun n =>
         seqPlanCoord (plans (φ n) 0) (if d then 2 else 1)
           + seqPlanCoord (plans (φ n) 1)
@@ -48641,7 +48662,7 @@ theorem expEqPriceSet_limit_mem
         + w 1 (if d then (if e then 6 else 5)
             else (if e then 4 else 3)) = 2 := by
     intro d e
-    apply tendsto_nhds_unique
+    apply tendsto_nhds_unique (l := Filter.atTop)
       (f := fun n =>
         seqPlanCoord (plans (φ n) 0)
             (if d then (if e then 6 else 5)
@@ -48675,7 +48696,7 @@ theorem expEqPriceSet_limit_mem
       j = 7 ∨ j = 8 ∨ j = 9 ∨ j = 10 ∨ j = 11 ->
       w 0 j + w 1 j = 1 := by
     intro j hj
-    apply tendsto_nhds_unique
+    apply tendsto_nhds_unique (l := Filter.atTop)
       (f := fun n => seqPlanCoord (plans (φ n) 0) j
         + seqPlanCoord (plans (φ n) 1) j)
     · exact (hcoord_tendsto 0 j).add (hcoord_tendsto 1 j)
@@ -48721,7 +48742,7 @@ theorem expEqPriceSet_limit_mem
       w 0 (if d then 13 else 12)
         + w 1 (if d then 13 else 12) = 0 := by
     intro d
-    apply tendsto_nhds_unique
+    apply tendsto_nhds_unique (l := Filter.atTop)
       (f := fun n =>
         seqPlanCoord (plans (φ n) 0) (if d then 13 else 12)
           + seqPlanCoord (plans (φ n) 1)
@@ -48876,7 +48897,7 @@ theorem expEqPriceSet_limit_mem
     intro d
     cases d <;>
       unfold seqNodeEndowmentCoord <;>
-      simp only [Bool.false_eq_true, if_false, if_true]
+      simp only [Bool.false_eq_true, ite_false, ite_true]
     · have hcap : x.2.1.2.2.2.1 false () ≤ 1 :=
         hzcapM false ()
       have hv3 : 0 ≤ v 3 :=
