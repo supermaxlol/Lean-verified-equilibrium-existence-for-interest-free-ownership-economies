@@ -56498,7 +56498,7 @@ offsets, so the financing sum at every node is the base
 value. The admissible region is exactly the polygon cut
 out by nonnegative contingent purchases: the favoured
 node base purchase is `1 / 8`, the disfavoured node
-base purchase is `3 / 8`, and the four binding
+base purchase is `3 / 8`, and the five binding
 inequalities are `-1 / 8 ≤ s`, `s ≤ 1 / 8`,
 `-1 / 8 - s ≤ t`, `s - 1 / 8 ≤ t` and `t ≤ 3 / 8`.
 Every admissible pair gives a sequential equilibrium
@@ -56627,7 +56627,9 @@ theorem twoGroupStrictOffsetPlansAt_b_false (s t : ℝ) :
     ∧ (twoGroupStrictOffsetPlansAt s t 1).b false = s - t
     ∧ (twoGroupStrictOffsetPlansAt s t 2).b false = t
     ∧ (twoGroupStrictOffsetPlansAt s t 3).b false = t := by
-  norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup] <;>
+    ring
 
 /-- Every admissible offset pair gives a sequential
 equilibrium of the strictly concave variant, PROVED
@@ -56647,7 +56649,7 @@ theorem twoGroupStrictOffsetPlansAt_seqEquilibrium
       norm_num [twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
         twoGroupGroup, twoGroupPrices,
-        Finset.univ_unique] <;> linarith
+        Finset.univ_unique]
   · intro i d k
     fin_cases i <;> cases d <;> cases k <;>
       norm_num [twoGroupStrictOffsetPlansAt,
@@ -56657,7 +56659,7 @@ theorem twoGroupStrictOffsetPlansAt_seqEquilibrium
     cases d <;> cases k <;>
       norm_num [twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
-        twoGroupGroup, Fin.sum_univ_four] <;> linarith
+        twoGroupGroup, Fin.sum_univ_four]
   · intro d
     cases d <;>
       norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup,
@@ -56742,10 +56744,11 @@ theorem twoGroupStrictOffsetPlansAt_group_common_iff
       at hb
     linarith
   · intro hs i j hij
+    subst hs
     fin_cases i <;> fin_cases j <;>
-      norm_num [twoGroupStrictOffsetPlansAt,
+      simp_all [twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
-        twoGroupGroup, hs] at hij ⊢
+        twoGroupGroup]
 
 /-- The explicit averaged selection, PROVED as stated:
 at `s = 0` the offset plans are group common, form a
@@ -56797,7 +56800,11 @@ theorem twoGroupStrictOffsetPlansAt_averaged_selection
 of the offset continuum, PROVED as stated. -/
 theorem twoGroupStrictOffsetPlansAt_one_sixteenth :
     twoGroupStrictOffsetPlansAt (1 / 16) (1 / 16)
-      = twoGroupStrictOffsetPlans := rfl
+      = twoGroupStrictOffsetPlans := by
+  funext i
+  fin_cases i <;> ext d k <;>
+    norm_num [twoGroupStrictOffsetPlansAt,
+      twoGroupStrictOffsetPlans, twoGroupGroup]
 
 /-- NEGATIVE dropping exactly the contingent purchase
 bound, PROVED as stated: at `s = 1 / 4`, `t = 0`
@@ -56882,11 +56889,95 @@ theorem twoGroup_offset_continuum_selection :
     fun s t =>
       twoGroupStrictOffsetPlansAt_group_common_iff s t,
     fun t h =>
-      (twoGroupStrictOffsetPlansAt_averaged_selection h).2.2.2.2,
+      (twoGroupStrictOffsetPlansAt_averaged_selection (t := t) h).2.2.2.2,
     twoGroupStrictOffsetPlansAt_one_sixteenth,
     twoGroupStrictOffsetPlans_seqEquilibrium,
     twoGroupStrictOffsetPlansAt_bound_NEGATIVE.1,
     twoGroupStrictOffsetPlansAt_bound_NEGATIVE.2⟩
+
+
+/-- Admissibility is exactly nonnegative contingent
+purchases in the offset family, PROVED as stated by
+the eight coordinate values. -/
+theorem twoGroupStrictOffsetAdmissible_iff_a1nn
+    (s t : ℝ) :
+    twoGroupStrictOffsetAdmissible s t
+      ↔ ∀ i d k,
+        0 ≤ (twoGroupStrictOffsetPlansAt s t i).a1 d k := by
+  constructor
+  · intro h i d k
+    obtain ⟨hs1, hs2, ht1, ht2, ht3⟩ := h
+    fin_cases i <;> cases d <;> cases k <;>
+      norm_num [twoGroupStrictOffsetPlansAt,
+        twoGroupStrictBasePlans, twoGroupBasePlan,
+        twoGroupGroup] <;> linarith
+  · intro h
+    have h0 := h 0 false ()
+    have h1 := h 1 false ()
+    have h2 := h 2 false ()
+    have h2t := h 2 true ()
+    have h3t := h 3 true ()
+    norm_num [twoGroupStrictOffsetPlansAt,
+      twoGroupStrictBasePlans, twoGroupBasePlan,
+      twoGroupGroup] at h0 h1 h2 h2t h3t
+    unfold twoGroupStrictOffsetAdmissible
+    constructor <;> [linarith; constructor <;>
+      [linarith; constructor <;> [linarith;
+        constructor <;> linarith]]]
+
+/-- Equilibrium exactly on the admissible polygon,
+within the offset family, PROVED as stated: forward
+from feasibility contingent purchase nonnegativity,
+reverse composing the offset equilibrium theorem by
+name. This classifies this family only, not every
+equilibrium of the economy. -/
+theorem twoGroupStrictOffsetPlansAt_seqEquilibrium_iff
+    (s t : ℝ) :
+    seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector
+        (twoGroupStrictOffsetPlansAt s t)
+      ↔ twoGroupStrictOffsetAdmissible s t := by
+  constructor
+  · intro heq
+    rw [twoGroupStrictOffsetAdmissible_iff_a1nn]
+    intro i d k
+    exact (heq.2.1 i).1.2.2.2.2.1 d k
+  · intro h
+    exact twoGroupStrictOffsetPlansAt_seqEquilibrium h
+
+/-- The open square around the origin is admissible,
+PROVED as stated, so the continuum contains a genuine
+two parameter neighbourhood of the base equilibrium. -/
+theorem twoGroupStrictOffsetAdmissible_of_mem_square
+    {s t : ℝ} (hs : |s| < 1 / 16) (ht : |t| < 1 / 16) :
+    twoGroupStrictOffsetAdmissible s t := by
+  rw [abs_lt] at hs ht
+  unfold twoGroupStrictOffsetAdmissible
+  constructor <;> [linarith; constructor <;>
+    [linarith; constructor <;> [linarith;
+      constructor <;> linarith]]]
+
+/-- Averaging the offset family kills exactly the
+within group parameter, PROVED as stated: the group
+average of the member at `(s, t)` is the member at
+`(0, t)`, for every `s` and `t`. -/
+theorem twoGroupStrictOffsetPlansAt_groupAvg (s t : ℝ) :
+    groupAvgSeqPlan twoGroupGroup
+        (twoGroupStrictOffsetPlansAt s t)
+      = twoGroupStrictOffsetPlansAt 0 t := by
+  funext i
+  fin_cases i <;> ext d k <;>
+    norm_num [groupAvgSeqPlan, finAvgSeqPlan,
+      twoGroupStrictOffsetPlansAt, twoGroupStrictBasePlans,
+      twoGroupBasePlan, twoGroupGroup] <;> ring
+
+/-- The origin of the offset continuum is the base
+plans, PROVED as stated. -/
+theorem twoGroupStrictOffsetPlansAt_zero_zero :
+    twoGroupStrictOffsetPlansAt 0 0
+      = twoGroupStrictBasePlans := by
+  funext i
+  ext d k <;> simp [twoGroupStrictOffsetPlansAt]
 
 
 end GeneralOwnershipTreeTrade
@@ -57953,3 +58044,8 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_one_sixteenth
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_bound_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.twoGroup_offset_continuum_selection
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetAdmissible_iff_a1nn
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_seqEquilibrium_iff
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetAdmissible_of_mem_square
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_groupAvg
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictOffsetPlansAt_zero_zero
