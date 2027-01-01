@@ -301,6 +301,9 @@ original history space, so economic objects remain indexed by their
 original histories without changing their values. -/
 abbrev SupportHist (W : VInf S I κ J) := {n : IHist S // Supported W n}
 
+/-- Classical decidability is used only to split histories by positive mass. -/
+local instance (p : Prop) : Decidable p := Classical.propDecidable p
+
 /-- The parent of a supported non-root history is itself supported. -/
 theorem SupportProb.parent_supported [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) {n p : IHist S} (hn : ipar n = some p)
@@ -321,16 +324,20 @@ def SupportProb.tree [Fintype S] {W : VInf S I κ J}
   rank_par := by
     intro n p hp
     cases hpar : ipar n.1 with
-    | none => simp [hpar] at hp
+    | none =>
+      change none = some p at hp
+      cases hp
     | some q =>
-      simp [hpar] at hp
+      change some (⟨q, h.parent_supported hpar n.2⟩ : SupportHist W) = some p at hp
       cases hp
       exact (CompleteLoopTreeInf.itree S).rank_par n.1 q hpar
   rank_root := by
     intro n hn
     cases hpar : ipar n.1 with
     | none => exact (CompleteLoopTreeInf.itree S).rank_root n.1 hpar
-    | some p => simp [hpar] at hn
+    | some p =>
+      change some (⟨p, h.parent_supported hpar n.2⟩ : SupportHist W) = none at hn
+      cases hn
 
 /-- A canonical supported root history. -/
 def SupportProb.rootHist [Fintype S] {W : VInf S I κ J}
@@ -344,7 +351,7 @@ theorem SupportProb.tree_rank [Fintype S] {W : VInf S I κ J}
 
 /-- Conditional probability of a child, defined on a supported parent.
 The denominator is positive by membership in SupportHist. -/
-def SupportProb.transition [Fintype S] {W : VInf S I κ J}
+noncomputable def SupportProb.transition [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) (n : SupportHist W) (s : S) : ℝ :=
   W.pr (ich n.1 s) / W.pr n.1
 
@@ -355,7 +362,7 @@ theorem SupportProb.transition_mul_parent_eq_child [Fintype S]
     (n : SupportHist W) (s : S) :
     W.pr n.1 * h.transition n s = W.pr (ich n.1 s) := by
   unfold SupportProb.transition
-  field_simp
+  field_simp [ne_of_gt n.2]
 
 /-- Conditional transition probabilities are nonnegative. -/
 theorem SupportProb.transition_nonneg [Fintype S] {W : VInf S I κ J}
@@ -418,7 +425,10 @@ theorem SupportProb.parent_child [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) (n : SupportHist W) (s : S)
     (hs : Supported W (ich n.1 s)) :
     (h.tree).par (h.child n s hs) = some n := by
-  simp [SupportProb.tree, SupportProb.child, ipar_ich]
+  change some (⟨n.1, h.parent_supported (ipar_ich n.1 s) hs⟩ : SupportHist W) = some n
+  congr 1
+  apply Subtype.ext
+  rfl
 
 omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
 /-- Closures in a row on the cut tree are those on the infinite tree. -/
@@ -661,6 +671,11 @@ structure VInf.VoteEq : Prop extends VInf.Alloc W c z a where
 
 end NoLastDate
 
+section SupportVote
+
+variable [Fintype S] (W : VInf S I κ J) (c : ℝ)
+variable (z : Plan (IHist S)) (a : I → IHist S → ℝ)
+
 /-- A support-relative voting equilibrium. Node laws and no-deviation
 conditions are imposed only at histories with positive probability.
 Household gain comparisons retain the original infinite-tree definition,
@@ -681,6 +696,8 @@ theorem VInf.VoteEq.toSupportVoteEq (hp : SupportProb W)
   toSupportAlloc := h.toSupportAlloc hp
   split_unbeaten := fun n hn τ hτ => h.split_unbeaten n τ hτ
   invest_unbeaten := fun n hn θ hθ => h.invest_unbeaten n θ hθ
+
+end SupportVote
 
 /-! ## Each finite vote equilibrium is a finite-date equilibrium of one family -/
 
