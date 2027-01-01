@@ -44286,6 +44286,8 @@ theorem weightedJoint_piLeaf_le_of_seqEquilibrium
         have hxL' : xL
             = c (Sum.inr (Sum.inr (false, false))) () := rfl
         rw [← hxM', ← hxL', e1, e2] at hopt'
+        simp only [add_zero, sub_zero, false_and,
+          ite_false] at hopt'
         linear_combination hopt'
       · have he' : e = true := by
           cases e with
