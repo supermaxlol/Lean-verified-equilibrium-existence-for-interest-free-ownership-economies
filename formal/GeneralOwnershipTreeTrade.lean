@@ -48172,7 +48172,7 @@ theorem seqPlanCoord_abs_le_of_seqEquilibrium
   · simpa [seqPlanCoord] using hb_le i true
 
 
-set_option maxHeartbeats 8000000 in
+set_option maxHeartbeats 16000000 in
 /-- Limit equilibrium: a convergent sequence of
 equilibrium price coordinates of the fixed economy
 converges to the price coordinate of an equilibrium.
@@ -48873,22 +48873,30 @@ theorem expEqPriceSet_limit_mem
             * (z (φ n) ()).2.2.2.2.1 true ())
         Filter.atTop
         (nhds (v 10 * v 1 * x.2.1.2.2.2.2.1 false ()
-          + v 11 * v 2 * x.2.1.2.2.2.2.1 true ())) := by
-      apply Filter.Tendsto.add <;>
-        apply Filter.Tendsto.mul <;>
-        apply Filter.Tendsto.mul
-      · exact (tendsto_pi_nhds.mp hvlim) 10
-      · exact (tendsto_pi_nhds.mp hvlim) 1
-      · exact hzOutMid_tendsto false
-      · exact (tendsto_pi_nhds.mp hvlim) 11
-      · exact (tendsto_pi_nhds.mp hvlim) 2
-      · exact hzOutMid_tendsto true
+          + v 11 * v 2 * x.2.1.2.2.2.2.1 true ())) :=
+      (((tendsto_pi_nhds.mp hvlim) 10).mul
+        ((tendsto_pi_nhds.mp hvlim) 1)).mul
+        (hzOutMid_tendsto false) |>.add
+        ((((tendsto_pi_nhds.mp hvlim) 11).mul
+          ((tendsto_pi_nhds.mp hvlim) 2)).mul
+          (hzOutMid_tendsto true))
     have hle := le_of_tendsto_of_tendsto' hlim1 hlim2
       (fun n => by
         have h := (heq (φ n)).2.2.2.2.2.2.2.2.2.2.1 ()
-        simp [seqDivValueRoot, sectorOutMid,
-          Fintype.sum_bool, ← hcoord (φ n),
-          seqPriceCoord] at h
+        simp [seqDivValueRoot, sectorOutMid] at h
+        have e7 : u (φ n) 7 = (P (φ n)).q0 () := by
+          simp [hcoord (φ n), seqPriceCoord]
+        have e10 : u (φ n) 10 = (P (φ n)).rho false := by
+          simp [hcoord (φ n), seqPriceCoord]
+        have e11 : u (φ n) 11 = (P (φ n)).rho true := by
+          simp [hcoord (φ n), seqPriceCoord]
+        have e1 : u (φ n) 1
+            = (P (φ n)).piMid false () := by
+          simp [hcoord (φ n), seqPriceCoord]
+        have e2 : u (φ n) 2
+            = (P (φ n)).piMid true () := by
+          simp [hcoord (φ n), seqPriceCoord]
+        rw [e7, e10, e11, e1, e2, mul_assoc, mul_assoc]
         linarith [h])
     rw [hspot.2.1, hspot.2.2] at hle
     linarith [hle]
@@ -48921,9 +48929,17 @@ theorem expEqPriceSet_limit_mem
         (fun n => by
           have h := (heq (φ n)).2.2.2.2.2.2.2.2.2.2.2
             false ()
-          simp [seqDivValueMid, sectorOutLeaf,
-            Fintype.sum_bool, ← hcoord (φ n),
-            seqPriceCoord] at h
+          simp [seqDivValueMid, sectorOutLeaf] at h
+          have e8 : u (φ n) 8
+              = (P (φ n)).r1 false () := by
+            simp [hcoord (φ n), seqPriceCoord]
+          have e3 : u (φ n) 3
+              = (P (φ n)).piLeaf false false () := by
+            simp [hcoord (φ n), seqPriceCoord]
+          have e4 : u (φ n) 4
+              = (P (φ n)).piLeaf false true () := by
+            simp [hcoord (φ n), seqPriceCoord]
+          rw [e8, e3, e4]
           linarith [h])
     · have hlim1 : Filter.Tendsto (fun n => u (φ n) 9)
           Filter.atTop (nhds (v 9)) :=
@@ -48946,9 +48962,17 @@ theorem expEqPriceSet_limit_mem
         (fun n => by
           have h := (heq (φ n)).2.2.2.2.2.2.2.2.2.2.2
             true ()
-          simp [seqDivValueMid, sectorOutLeaf,
-            Fintype.sum_bool, ← hcoord (φ n),
-            seqPriceCoord] at h
+          simp [seqDivValueMid, sectorOutLeaf] at h
+          have e9 : u (φ n) 9
+              = (P (φ n)).r1 true () := by
+            simp [hcoord (φ n), seqPriceCoord]
+          have e5 : u (φ n) 5
+              = (P (φ n)).piLeaf true false () := by
+            simp [hcoord (φ n), seqPriceCoord]
+          have e6 : u (φ n) 6
+              = (P (φ n)).piLeaf true true () := by
+            simp [hcoord (φ n), seqPriceCoord]
+          rw [e9, e5, e6]
           linarith [h])
   -- Resource positivity at the limit, for scaling.
   have hrootRes_ge : (1 : ℝ) / 2
@@ -49085,8 +49109,8 @@ theorem expEqPriceSet_limit_mem
                   (seqPlanCoord plan') d := by
           intro v'
           cases d <;> unfold seqMidSpendCoord <;>
-            simp only [Bool.false_eq_true, if_false,
-              if_true] <;> ring
+            simp only [Bool.false_eq_true, ite_false,
+              ite_true] <;> ring
         have hres_eq : ∀ (v' : Fin 12 -> ℝ)
             (z' : TreeTuple Bool Bool Unit),
             seqMidResourcesCoord v' z'
@@ -49099,8 +49123,8 @@ theorem expEqPriceSet_limit_mem
           cases d <;>
             unfold seqMidResourcesCoord
               seqNodeEndowmentCoord <;>
-            simp only [Bool.false_eq_true, if_false,
-              if_true] <;> ring
+            simp only [Bool.false_eq_true, ite_false,
+              ite_true] <;> ring
         have hlimL : Filter.Tendsto
             (fun n => seqMidSpendCoord (u (φ n))
               (fun j => t * seqPlanCoord plan' j) d)
