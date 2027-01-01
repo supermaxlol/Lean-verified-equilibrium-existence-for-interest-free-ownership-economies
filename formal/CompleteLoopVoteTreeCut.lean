@@ -199,6 +199,22 @@ theorem SupportProb.child_le_parent [Fintype S] {W : VInf S I κ J}
   rw [← h.pr_sum n]
   exact Finset.single_le_sum (fun r hr => h.pr_nonneg (ich n r)) (Finset.mem_univ s)
 
+/-- Probability mass is conserved when the sum is taken only over
+supported children. Zero-probability children contribute no mass. -/
+theorem SupportProb.supported_children_sum [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) (n : IHist S) :
+    ∑ s, if Supported W (ich n s) then W.pr (ich n s) else 0 = W.pr n := by
+  classical
+  rw [← h.pr_sum n]
+  apply Finset.sum_congr rfl
+  intro s hs
+  by_cases hp : 0 < W.pr (ich n s)
+  · simp [hp]
+  · have hle : W.pr (ich n s) ≤ 0 := le_of_not_gt hp
+    have hz : W.pr (ich n s) = 0 :=
+      le_antisymm hle (h.pr_nonneg (ich n s))
+    simp [hp, hz]
+
 /-- The probability support is prefix-closed: a supported child has a
 supported parent. -/
 theorem SupportProb.child_supported_parent [Fintype S] {W : VInf S I κ J}
@@ -2299,3 +2315,5 @@ end CompleteLoopVoteTreeCut
 
 #print axioms CompleteLoopVoteTreeCut.SupportProb.child
 #print axioms CompleteLoopVoteTreeCut.SupportProb.parent_child
+
+#print axioms CompleteLoopVoteTreeCut.SupportProb.supported_children_sum
