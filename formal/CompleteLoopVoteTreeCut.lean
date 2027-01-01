@@ -213,6 +213,46 @@ theorem SupportProb.root_supported [Fintype S] {W : VInf S I κ J}
   rw [h.pr_root r]
   exact one_pos
 
+/-- Histories in the probability support.  This is a subtype of the
+original history space, so economic objects remain indexed by their
+original histories without changing their values. -/
+abbrev SupportHist (W : VInf S I κ J) := {n : IHist S // Supported W n}
+
+/-- The parent of a supported non-root history is itself supported. -/
+theorem SupportProb.parent_supported [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) {n p : IHist S} (hn : ipar n = some p)
+    (hs : Supported W n) : Supported W p := by
+  obtain ⟨s, rfl⟩ := ich_of_par hn
+  exact h.child_supported_parent p s hs
+
+/-- The tree induced by positive-probability histories.  Zero-probability
+branches are absent, while every retained node keeps its original date. -/
+def SupportProb.tree [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) : CompleteLoopTree.Tree (SupportHist W) where
+  par n := (ipar n.1).map fun p =>
+    ⟨p, h.parent_supported (n := n.1) (p := p) rfl n.2⟩
+  rank n := n.1.1
+  rank_par := by
+    intro n p hp
+    simp only [Option.map_eq_some_iff] at hp
+    obtain ⟨q, hq, rfl⟩ := hp
+    exact (CompleteLoopTreeInf.itree S).rank_par n.1 q hq
+  rank_root := by
+    intro n hn
+    have hnone : ipar n.1 = none := by
+      simpa using hn
+    exact (CompleteLoopTreeInf.itree S).rank_root n.1 hnone
+
+/-- Every supported root history is a root of the induced tree. -/
+theorem SupportProb.root_mem_support [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) (r : Fin 0 → S) :
+    SupportHist W := ⟨⟨0, r⟩, h.root_supported r⟩
+
+/-- The support tree has the same date as its underlying history. -/
+theorem SupportProb.tree_rank [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) (n : SupportHist W) :
+    (h.tree).rank n = n.1.1 := rfl
+
 omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
 /-- Closures in a row on the cut tree are those on the infinite tree. -/
 theorem row_emb (kap : IHist S → ℝ) (T : ℕ) (n : Hist S T) :
@@ -2231,3 +2271,7 @@ end CompleteLoopVoteTreeCut
 #print axioms CompleteLoopVoteTreeCut.SupportProb.child_le_parent
 #print axioms CompleteLoopVoteTreeCut.SupportProb.child_supported_parent
 #print axioms CompleteLoopVoteTreeCut.SupportProb.root_supported
+
+#print axioms CompleteLoopVoteTreeCut.SupportProb.parent_supported
+#print axioms CompleteLoopVoteTreeCut.SupportProb.tree
+#print axioms CompleteLoopVoteTreeCut.SupportProb.tree_rank
