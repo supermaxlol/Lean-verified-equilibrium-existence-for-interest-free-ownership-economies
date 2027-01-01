@@ -49255,11 +49255,15 @@ theorem expEqPriceSet_limit_mem
           Filter.atTop
           (nhds (seqUtilityCoord x.2.1
             (seqPlanCoord plan'))) := by
-        apply (hcontUtility.tendsto
-          (x.2.1, seqPlanCoord plan')).comp
-        apply tendsto_const_nhds.prodMk_nhds
-        rw [tendsto_pi_nhds]
-        intro j
+        have hpair : Filter.Tendsto
+            (fun m : ℕ => (x.2.1,
+              fun j => (1 - 1 / (m + 2 : ℝ))
+                * seqPlanCoord plan' j))
+            Filter.atTop
+            (nhds (x.2.1, seqPlanCoord plan')) := by
+          apply tendsto_const_nhds.prodMk_nhds
+          rw [tendsto_pi_nhds]
+          intro j
         have h1 : Filter.Tendsto
             (fun m : ℕ => (1 : ℝ) - 1 / (m + 2 : ℝ))
             Filter.atTop (nhds 1) := by
@@ -49270,7 +49274,9 @@ theorem expEqPriceSet_limit_mem
             exact Filter.tendsto_atTop_add_const_right
               Filter.atTop 2 tendsto_natCast_atTop_atTop
           simpa using tendsto_const_nhds.sub h2
-        simpa using h1.mul tendsto_const_nhds
+          simpa using h1.mul tendsto_const_nhds
+        exact (hcontUtility.tendsto
+          (x.2.1, seqPlanCoord plan')).comp hpair
       exact le_of_tendsto_of_tendsto' hlimL
         tendsto_const_nhds hseq
     have hleft : expUtility (planLeafWithDividends
@@ -49356,8 +49362,7 @@ theorem expEqPriceSet_limit_mem
       have homega : (∑ i,
           expJointEconomy.E.omegaRoot i ()) = 2 := by
         simp [expJointEconomy, expTreeEconomy,
-          leafWitnessEconomy, witnessEconomy,
-          Fin.sum_univ_two]
+          leafWitnessEconomy, witnessEconomy]
       rw [homega]
       show (plansStar 0).xRoot () + (plansStar 1).xRoot ()
           + x.2.1.2.2.1 () = 2
@@ -49369,8 +49374,7 @@ theorem expEqPriceSet_limit_mem
       have homega : (∑ i,
           expJointEconomy.E.omegaMid i d ()) = 2 := by
         simp [expJointEconomy, expTreeEconomy,
-          leafWitnessEconomy, witnessEconomy,
-          Fin.sum_univ_two]
+          leafWitnessEconomy, witnessEconomy]
       rw [homega]
       cases d
       · show (plansStar 0).xMid false ()
@@ -49387,8 +49391,7 @@ theorem expEqPriceSet_limit_mem
       have hendow : (∑ i,
           expJointEconomy.E.endowLeaf i d e ()) = 2 := by
         simp [expJointEconomy, expTreeEconomy,
-          leafWitnessEconomy, witnessEconomy,
-          Fin.sum_univ_two]
+          leafWitnessEconomy, witnessEconomy]
       rw [hendow]
       cases d <;> cases e
       · show (plansStar 0).xLeaf false false ()
@@ -49405,13 +49408,11 @@ theorem expEqPriceSet_limit_mem
         exact hclearLeaf true true
     · have hk : k = () := Subsingleton.elim k ()
       subst hk
-      simp only [Finset.univ_unique, Finset.sum_singleton]
       rw [Fin.sum_univ_two]
       show (plansStar 0).a0 () + (plansStar 1).a0 () = 1
       exact hclearHold 7 (Or.inl rfl)
     · have hk : k = () := Subsingleton.elim k ()
       subst hk
-      simp only [Finset.univ_unique, Finset.sum_singleton]
       rw [Fin.sum_univ_two]
       cases d
       · show (plansStar 0).a1 false ()
@@ -49423,7 +49424,6 @@ theorem expEqPriceSet_limit_mem
           (Or.inr (Or.inr (Or.inl rfl)))
     · have hk : k = () := Subsingleton.elim k ()
       subst hk
-      simp only [Finset.univ_unique, Finset.sum_singleton]
       rw [Fin.sum_univ_two]
       cases d
       · show (plansStar 0).c1 false ()
@@ -49446,17 +49446,28 @@ theorem expEqPriceSet_limit_mem
       subst hk
       show Pstar.q0 ()
           ≤ seqDivValueRoot Pstar (sectorOutMid zstar) ()
-      simp [seqDivValueRoot, sectorOutMid, Fintype.sum_bool,
+      simp [seqDivValueRoot, sectorOutMid,
         hPstar_def, seqPricesOfCoord, hspot]
-      linarith [hq0_bound]
+      change v 7 ≤ v 10 * x.2.1.2.2.2.2.1 false ()
+        + v 11 * x.2.1.2.2.2.2.1 true ()
+      exact hq0_bound
     · have hk : k = () := Subsingleton.elim k ()
       subst hk
       show Pstar.r1 d ()
           ≤ seqDivValueMid Pstar (sectorOutLeaf zstar) d ()
-      cases d <;>
-        simp [seqDivValueMid, sectorOutLeaf,
-          Fintype.sum_bool, hPstar_def, seqPricesOfCoord] <;>
-        linarith [hr1_bound false, hr1_bound true]
+      cases d
+      · simp [seqDivValueMid, sectorOutLeaf,
+          hPstar_def, seqPricesOfCoord]
+        change v 8 ≤ v 3 * x.2.1.2.2.2.2.2 false false ()
+          + v 4 * x.2.1.2.2.2.2.2 false true ()
+        have h := hr1_bound false
+        simpa using h
+      · simp [seqDivValueMid, sectorOutLeaf,
+          hPstar_def, seqPricesOfCoord]
+        change v 9 ≤ v 5 * x.2.1.2.2.2.2.2 true false ()
+          + v 6 * x.2.1.2.2.2.2.2 true true ()
+        have h := hr1_bound true
+        simpa using h
   exact ⟨Pstar, zstar, plansStar, hequilibrium,
     hcoordPstar.symm⟩
 
