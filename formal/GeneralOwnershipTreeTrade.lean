@@ -54528,11 +54528,11 @@ theorem seqFeasible_midpoint
       Fintype.sum_bool, hcard]
     simp only [Bool.false_eq_true, ite_false, ite_true]
     have hres : seqMidResources J P z i
-          (seqPlanMidpoint p q) d
+          (finAvgSeqPlan fun b => if b then q else p) d
         = seqNodeEndowmentValue J P z i d
           + ((∑ k, P.r1 d k * p.a1 d k) + p.b d
               + ((∑ k, P.r1 d k * q.a1 d k) + q.b d)) / 2 := by
-      unfold seqMidResources seqPlanMidpoint finAvgSeqPlan
+      unfold seqMidResources finAvgSeqPlan
       simp only [Fintype.sum_bool, Bool.false_eq_true,
         ite_false, ite_true, hcard]
       have hsum : (∑ k, P.r1 d k
@@ -54827,8 +54827,9 @@ theorem twoGroupStrictUtility_tangent_le
   cases hgroup : twoGroupGroup i <;>
     simp only [twoGroupStrictUtility,
       twoGroupStrictBaseConsumption, twoGroupUtility,
-      hgroup, Bool.true_eq_false, ite_true, ite_false]
-    · have h1 := neg_mul_exp_neg_le_tangent
+      hgroup, Bool.false_eq_true, Bool.true_eq_false,
+      ite_true, ite_false]
+  · have h1 := neg_mul_exp_neg_le_tangent
         (w := Real.exp (7 / 4)) (m := 1)
         (x := c (Sum.inr (Sum.inl false)) ())
         (xstar := 7 / 4) (Real.exp_pos _).le
@@ -54859,7 +54860,7 @@ theorem twoGroupStrictUtility_tangent_le
         (xstar := 15 / 8) (by positivity)
         (by rw [mul_assoc, hexp158, mul_one])
       linarith
-    · have h1 := neg_mul_exp_neg_le_tangent
+  · have h1 := neg_mul_exp_neg_le_tangent
         (w := (1 / 2) * Real.exp (1 / 4)) (m := 1 / 2)
         (x := c (Sum.inr (Sum.inl false)) ())
         (xstar := 1 / 4) (by positivity)
@@ -54979,7 +54980,7 @@ theorem twoGroupStrictUtility_strictConcave (i : Fin 4) :
       Bool.true_eq_false, ite_true, ite_false, Pi.add_apply,
       Pi.smul_apply,
       smul_eq_mul]
-    · have h1 := neg_mul_exp_neg_segment_le
+  · have h1 := neg_mul_exp_neg_segment_le
         (w := Real.exp (7 / 4)) (a := a) (b := b)
         (x := c (Sum.inr (Sum.inl false)) ())
         (y := c' (Sum.inr (Sum.inl false)) ())
@@ -55057,7 +55058,7 @@ theorem twoGroupStrictUtility_strictConcave (i : Fin 4) :
           (y := c' (Sum.inr (Sum.inr (true, true))) ())
           (by positivity) ha hb hab hd
         linarith
-    · have h1 := neg_mul_exp_neg_segment_le
+  · have h1 := neg_mul_exp_neg_segment_le
         (w := (1 / 2) * Real.exp (1 / 4)) (a := a) (b := b)
         (x := c (Sum.inr (Sum.inl false)) ())
         (y := c' (Sum.inr (Sum.inl false)) ())
@@ -55139,8 +55140,10 @@ theorem twoGroupStrictUtility_strictConcave (i : Fin 4) :
 /-- The calibrated utility is continuous. -/
 theorem twoGroupStrictUtility_continuous (i : Fin 4) :
     Continuous (twoGroupStrictUtility i) := by
-  unfold twoGroupStrictUtility
-  continuity
+  cases hgroup : twoGroupGroup i <;>
+    simp only [twoGroupStrictUtility, hgroup,
+      Bool.true_eq_false, ite_true, ite_false] <;>
+    continuity
 
 /-- The calibrated utility is strictly monotone in the
 sense of the utility primitive. -/
@@ -55205,7 +55208,7 @@ theorem twoGroupStrictUtility_mono (i : Fin 4)
   cases hgroup : twoGroupGroup i <;>
     simp only [twoGroupStrictUtility, hgroup,
       Bool.true_eq_false, ite_true, ite_false]
-    · have h0 := hcoord (2 * Real.exp 1) (Sum.inl ())
+  · have h0 := hcoord (2 * Real.exp 1) (Sum.inl ())
         (by positivity)
       have h1 := hcoord (Real.exp (7 / 4))
         (Sum.inr (Sum.inl false)) (Real.exp_pos _)
@@ -55247,7 +55250,7 @@ theorem twoGroupStrictUtility_mono (i : Fin 4)
           (Sum.inr (Sum.inr (true, true)))
           (by positivity) hs
         linarith
-    · have h0 := hcoord (2 * Real.exp 1) (Sum.inl ())
+  · have h0 := hcoord (2 * Real.exp 1) (Sum.inl ())
         (by positivity)
       have h1 := hcoord ((1 / 2) * Real.exp (1 / 4))
         (Sum.inr (Sum.inl false)) (by positivity)
@@ -55587,8 +55590,13 @@ theorem twoGroupStrict_optimal_consumption_eq
   have htangent := twoGroupStrictUtility_tangent_lt_of_ne i
     (planLeafWithDividends (sectorOutMid cornerSector)
       (sectorOutLeaf cornerSector) (seqBundle plan')) hne
-  rw [twoGroupUtility_support i plan',
-    twoGroupUtility_baseConsumption i] at htangent
+  have hsup : twoGroupUtility i
+        (planLeafWithDividends (sectorOutMid cornerSector)
+          (sectorOutLeaf cornerSector) (seqBundle plan'))
+      = 2 * seqBundleValue twoGroupPrices plan'
+        - (1 / 2) * plan'.xMid (!twoGroupGroup i) () :=
+    twoGroupUtility_support i plan'
+  rw [hsup, twoGroupUtility_baseConsumption i] at htangent
   have hdis' : 0 ≤ plan'.xMid (!twoGroupGroup i) () :=
     hfeas'.2.1 (!twoGroupGroup i) ()
   linarith
