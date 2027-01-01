@@ -39032,11 +39032,11 @@ R24 constant `hhLipC0` with every dividend coordinate
 replaced by `B`. -/
 def hhLipC0Bound (P : SeqPrices Bool Bool Unit Unit)
     (B : ℝ) : ℝ :=
-  1 + (∑ k : Unit, ∑ d : Bool, ∑ g : Unit, B)
+  1 + (∑ _k : Unit, ∑ _d : Bool, ∑ _g : Unit, B)
     + hhLipA P * ((∑ d : Bool, ∑ g : Unit, 1 / P.piMid d g)
       + (∑ d : Bool, ∑ e : Bool, ∑ g : Unit,
           1 / P.piLeaf d e g)
-      + ∑ d : Bool, ∑ e : Bool, ∑ g : Unit, ∑ k : Unit,
+      + ∑ d : Bool, ∑ _e : Bool, ∑ _g : Unit, ∑ k : Unit,
           if P.r1 d k = 0 then 0 else B / P.r1 d k)
 
 /-- The trimming constant bound is nonnegative at a
@@ -39177,7 +39177,7 @@ theorem hhConsumption_dividend_dist_le
           have hsum : (∑ k, s.2.1 k * dm k d g)
                 - ∑ k, s.2.1 k * dm' k d g
               = s.2.1 () * (dm () d g - dm' () d g) := by
-            simp [Fintype.sum_unit]
+            simp
             ring
           have hdiff : (leg.1 d g + ∑ k, s.2.1 k * dm k d g)
                 - (leg.1 d g + ∑ k, s.2.1 k * dm' k d g)
@@ -39207,7 +39207,7 @@ theorem hhConsumption_dividend_dist_le
           have hsum : (∑ k, leg.2.2 d k * dl k d e g)
                 - ∑ k, leg.2.2 d k * dl' k d e g
               = leg.2.2 d () * (dl () d e g - dl' () d e g) := by
-            simp [Fintype.sum_unit]
+            simp
             ring
           have hdiff : (leg.2.1 d e g
                 + ∑ k, leg.2.2 d k * dl k d e g)
@@ -39339,7 +39339,7 @@ theorem expJointStateDividend_lipschitzOnWith_nonnegRoot_bounded
         (hhStateValue expJointEconomy P z q.2.1 q.2.2 i q'.1)
       ≤ 7 * hhLipC0Bound P B * dist q q' := by
     have h := (expStateValue_lipschitzOnWith_nonnegRoot P z
-      q.2.1 q.2.2 i hqdm hqdl).dist_le_mul hqstate hq'state
+      q.2.1 q.2.2 i hqdm hqdl).dist_le_mul q.1 hqstate q'.1 hq'state
     have hC0 : 0 ≤ hhLipC0 P q.2.1 q.2.2 :=
       hhLipC0_nonneg P q.2.1 q.2.2
     have hK : ((Real.toNNReal (7 * hhLipC0 P q.2.1 q.2.2) : NNReal)
@@ -39488,7 +39488,7 @@ theorem expJointValue_small_dividend_ge
       ∈ hhSolventSet expJointEconomy P z i :=
     fun d => by rw [expJointState_resources]
   have hleg : hhLegFeasible expJointEconomy P z i
-      (expJointState P z i t) (0, 0, 0) := by
+      (expJointState P z i t) ((0, 0, 0) : hhLeg Bool Bool Unit Unit) := by
     refine ⟨fun d g => le_refl 0, fun d e g => le_refl 0,
       fun d k => le_refl 0, fun d k => zero_le_one,
       fun d => ?_⟩
@@ -39499,28 +39499,27 @@ theorem expJointValue_small_dividend_ge
   refine le_trans ?_
     (hhUtility_leg_le_stateValue expJointEconomy P z
       (fun _ _ _ => 1 / t) 0 i (expJointState P z i t)
-      (0, 0, 0) hleg)
+      ((0, 0, 0) : hhLeg Bool Bool Unit Unit) hleg)
   rw [hhUtility_eq_consumption]
   have hU : expJointEconomy.E.U i
         (hhConsumption (fun _ _ _ => 1 / t) 0
-          (expJointState P z i t) (0, 0, 0))
+          (expJointState P z i t) ((0, 0, 0) : hhLeg Bool Bool Unit Unit))
       = expUtility (hhConsumption (fun _ _ _ => 1 / t) 0
-          (expJointState P z i t) (0, 0, 0)) := rfl
+          (expJointState P z i t) ((0, 0, 0) : hhLeg Bool Bool Unit Unit)) := rfl
   rw [hU]
   have happ := hhConsumption_apply (fun _ _ _ => 1 / t) 0
-    (expJointState P z i t) (0, 0, 0) ()
+    (expJointState P z i t) ((0, 0, 0) : hhLeg Bool Bool Unit Unit) ()
   have hroot : hhConsumption (fun _ _ _ => 1 / t) 0
-        (expJointState P z i t) (0, 0, 0) (Sum.inl ()) ()
+        (expJointState P z i t) ((0, 0, 0) : hhLeg Bool Bool Unit Unit) (Sum.inl ()) ()
       = 0 := happ.1
   have hmid : ∀ d, hhConsumption (fun _ _ _ => 1 / t) 0
-        (expJointState P z i t) (0, 0, 0)
+        (expJointState P z i t) ((0, 0, 0) : hhLeg Bool Bool Unit Unit)
         (Sum.inr (Sum.inl d)) () = 1 := by
     intro d
     rw [happ.2.1 d]
-    simp [expJointState, Fintype.sum_unit,
-      mul_one_div_cancel ht.ne']
+    simp [expJointState, ht.ne']
   have hleaf : ∀ d e, hhConsumption (fun _ _ _ => 1 / t) 0
-        (expJointState P z i t) (0, 0, 0)
+        (expJointState P z i t) ((0, 0, 0) : hhLeg Bool Bool Unit Unit)
         (Sum.inr (Sum.inr (d, e))) () = 0 := by
     intro d e
     rw [happ.2.2 d e]
@@ -39578,7 +39577,9 @@ theorem household_jointDividend_uncapped_lipschitz_NEGATIVE
     intro d
     rw [dist_pi_le_iff (by positivity : (0 : ℝ) ≤ 1 / t)]
     intro g
-    simp [Real.dist_eq, abs_of_pos (by positivity : (0 : ℝ) < 1 / t)]
+    show dist (1 / t) 0 ≤ 1 / t
+    rw [Real.dist_eq, sub_zero,
+      abs_of_pos (by positivity : (0 : ℝ) < 1 / t)]
   have hq : (expJointState P z i t, 0, 0)
       ∈ {q : hhJointStateDividend
           | q.1 ∈ hhNonnegRootSolventSet expJointEconomy P z i
@@ -39617,11 +39618,12 @@ theorem household_jointDividend_uncapped_lipschitz_NEGATIVE
         intro d
         rw [dist_pi_le_iff (by positivity : (0 : ℝ) ≤ 1 / t)]
         intro g
-        simp [Real.dist_eq,
+        show dist 0 (1 / t) ≤ 1 / t
+        rw [Real.dist_eq, zero_sub, abs_neg,
           abs_of_pos (by positivity : (0 : ℝ) < 1 / t)]
       · simp only [dist_self]
         positivity
-  have hLip := hC.dist_le_mul hq hq'
+  have hLip := hC.dist_le_mul _ hq _ hq'
   have hupper := expJointValue_zero_dividend_le P z i t
   have hlower := expJointValue_small_dividend_ge P z i htpos
   have hexp : Real.exp (-1) < 1 / 2 := by
@@ -39677,9 +39679,9 @@ theorem hhNonnegRootJointDomain_nonempty
   · refine ⟨expState_solvent P z i 0 Bnd (fun d => ?_),
       fun g => by simp [expState], fun k => by simp [expState]⟩
     cases d <;> simp only [hBnd] <;>
-      linarith [le_abs_self
+      linarith [neg_le_abs
         (seqNodeEndowmentValue expJointEconomy P z i false),
-        le_abs_self
+        neg_le_abs
           (seqNodeEndowmentValue expJointEconomy P z i true),
         abs_nonneg
           (seqNodeEndowmentValue expJointEconomy P z i false),
