@@ -56687,7 +56687,6 @@ theorem twoGroupStrictOffsetPlansAt_seqEquilibrium
       ring
     · norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup,
         Fin.sum_univ_four]
-      ring
 
 /-- Consumption and utility do not move along the
 offset continuum, PROVED as stated: every member has
@@ -57015,28 +57014,28 @@ theorem twoGroupStrictOffsetPlansAt_groupAvg (s t : ℝ) :
       rw [h0] <;>
       norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
-        twoGroupGroup] <;> ring
+        twoGroupGroup] <;> ring_nf <;> norm_num
   · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
       intros <;>
       simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
       rw [h1] <;>
       norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
-        twoGroupGroup] <;> ring
+        twoGroupGroup] <;> ring_nf <;> norm_num
   · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
       intros <;>
       simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
       rw [h2] <;>
       norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
-        twoGroupGroup] <;> ring
+        twoGroupGroup] <;> ring_nf <;> norm_num
   · refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
       intros <;>
       simp only [groupAvgSeqPlan, finAvgSeqPlan] <;>
       rw [h3] <;>
       norm_num [Finset.sum_pair, twoGroupStrictOffsetPlansAt,
         twoGroupStrictBasePlans, twoGroupBasePlan,
-        twoGroupGroup] <;> ring
+        twoGroupGroup] <;> ring_nf <;> norm_num
 
 /-- The origin of the offset continuum is the base
 plans, PROVED as stated. -/
@@ -57127,19 +57126,32 @@ theorem twoGroupStrictOffsetPlansAt_infinite :
       ∃ s t : ℝ, twoGroupStrictOffsetAdmissible s t
         ∧ plans = twoGroupStrictOffsetPlansAt s t} := by
   have hinj : Set.InjOn
-      (fun s : ℝ => twoGroupStrictOffsetPlansAt s 0)
-      (Set.Icc (-1 / 8) (1 / 8)) := by
-    intro a _ b _ hab
-    have h := twoGroupStrictOffsetPlansAt_injective
-      (p := (a, 0)) (q := (b, 0)) hab
-    exact congrArg Prod.fst h
-  have hinf := (Set.infinite_Icc.mpr
-    (by norm_num : (-1 / 8 : ℝ) < 1 / 8)).image hinj
+      (fun n : ℕ =>
+        twoGroupStrictOffsetPlansAt (1 / (n + 16)) 0)
+      Set.univ := by
+    intro m _ n _ h
+    have hpair := twoGroupStrictOffsetPlansAt_injective h
+    have hval : (1 : ℝ) / (m + 16) = 1 / (n + 16) :=
+      congrArg Prod.fst hpair
+    have hm : (0 : ℝ) < m + 16 := by positivity
+    have hn : (0 : ℝ) < n + 16 := by positivity
+    field_simp at hval
+    have hcast : (m : ℝ) = n := by linarith
+    exact_mod_cast hcast
+  have hinf := Set.infinite_univ.image hinj
   apply hinf.mono
-  rintro plans ⟨s, hs, rfl⟩
-  exact ⟨s, 0, ⟨hs.1, hs.2, by linarith, by linarith,
-    by norm_num⟩, rfl⟩
-
+  rintro plans ⟨n, -, rfl⟩
+  refine ⟨1 / (n + 16), 0, ?_, rfl⟩
+  have hpos : (0 : ℝ) < 1 / (n + 16) := by positivity
+  have hle : (1 : ℝ) / (n + 16) ≤ 1 / 16 := by
+    apply one_div_le_one_div_of_le (by norm_num)
+    have : (16 : ℝ) ≤ n + 16 := by
+      have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+      linarith
+    exact this
+  unfold twoGroupStrictOffsetAdmissible
+  constructor <;> [linarith; constructor <;> [linarith;
+    constructor <;> [linarith; constructor <;> linarith]]]
 
 end GeneralOwnershipTreeTrade
 
