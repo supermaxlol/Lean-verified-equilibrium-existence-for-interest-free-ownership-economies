@@ -1143,7 +1143,7 @@ theorem tree_trade_equilibrium_exists :
         ≤ E.U i (E.plan i (xRoot i) (xMid i)
             (alpha0 i) (alpha1 i)) := by
     intro i xRoot' xMid' alpha0' alpha1' hxR hxM ha0 ha1 hbud
-    have hmem : (fun s => match s with
+  have hmem : (fun s => match s with
           | Sum.inl g => xRoot' g
           | Sum.inr (Sum.inl (d, g)) => xMid' d g
           | Sum.inr (Sum.inr (Sum.inl k)) => alpha0' k
@@ -1615,8 +1615,8 @@ def witnessEconomy : TreeEconomy (Fin 2) Unit Bool Bool Unit where
     intro i c c' hle hlt
     obtain ⟨n, g, hn⟩ := hlt
     have hroot := hle (Sum.inl ()) ()
-    have hmidF := hle (Sum.inr (Sum.inl false)) ()
-    have hmidT := hle (Sum.inr (Sum.inl true)) ()
+  have hmidF := hle (Sum.inr (Sum.inl false)) ()
+  have hmidT := hle (Sum.inr (Sum.inl true)) ()
     have hleafFF := hle (Sum.inr (Sum.inr (false, false))) ()
     have hleafFT := hle (Sum.inr (Sum.inr (false, true))) ()
     have hleafTF := hle (Sum.inr (Sum.inr (true, false))) ()
@@ -1906,7 +1906,7 @@ theorem witness_tree_trade :
       (by simp [ha10 1 true ()])
       (by field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne']; linarith only [ha])
     norm_num at hchange
-    have hmul := mul_le_mul_of_nonneg_right hchange hpR'.le
+  have hmul := mul_le_mul_of_nonneg_right hchange hpR'.le
     field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] at hmul
     nlinarith only [hmul, ha, hpR', hq0']
   have hq0_ge_of_xRoot0_pos : 0 < xRoot 0 () ->
@@ -1924,7 +1924,7 @@ theorem witness_tree_trade :
       (by simp [ha10 0 true ()])
       (by field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne']; linarith only [hx])
     norm_num at hchange
-    have hmul := mul_le_mul_of_nonneg_right hchange hq0'.le
+  have hmul := mul_le_mul_of_nonneg_right hchange hq0'.le
     field_simp [hpRne, hq0ne, hq1F.ne', hq1T.ne'] at hmul
     nlinarith only [hmul, hx, hpR', hq0']
   have hq1_le_of_alpha10_pos : ∀ d, 0 < alpha1 0 d () ->
@@ -4046,15 +4046,15 @@ theorem joint_match_NEGATIVE :
       simp only [sectorProfit, Finset.univ_unique,
         Finset.sum_singleton, Fintype.sum_bool, one_mul]
       ring
-    have hmF : pMid false () * z.2.2.2.2.1 false ()
+  have hmF : pMid false () * z.2.2.2.2.1 false ()
         ≤ pMid false () * (1 + z.2.2.1 ()) :=
       mul_le_mul_of_nonneg_left (houtM false) (hpMid false ()).le
-    have hmT : pMid true () * z.2.2.2.2.1 true ()
+  have hmT : pMid true () * z.2.2.2.2.1 true ()
         ≤ pMid true () * (1 + z.2.2.1 ()) :=
       mul_le_mul_of_nonneg_left (houtM true) (hpMid true ()).le
     have hroot_nonneg : 0 ≤ pRoot () * z.2.2.1 () :=
       mul_nonneg (hpRoot ()).le (hiR ())
-    have hmid_nonneg : 0 ≤ pMid false () * z.2.2.2.1 false ()
+  have hmid_nonneg : 0 ≤ pMid false () * z.2.2.2.1 false ()
         + pMid true () * z.2.2.2.1 true () :=
       add_nonneg
         (mul_nonneg (hpMid false ()).le (hiM false ()))
@@ -4784,7 +4784,7 @@ theorem budgetWithDividends_lhc (M : ℝ)
         Filter.atTop (nhds (MaximumTheorem.val p.1.1 y)) :=
       ((MaximumTheorem.val_continuous y).tendsto p.1.1).comp
         hprice_tendsto
-    have hmax_eq : max (MaximumTheorem.val p.1.1 y) p.1.2.2.2
+  have hmax_eq : max (MaximumTheorem.val p.1.1 y) p.1.2.2.2
         = p.1.2.2.2 :=
       max_eq_right hy.2
     have hscale_tendsto : Filter.Tendsto
@@ -5618,7 +5618,7 @@ theorem jointCorrespondence_closedGraph
           rootPrices w.1.1.1 :=
       continuous_pi fun g =>
         (continuous_apply (Sum.inl g)).comp hp
-    have hmid : Continuous
+  have hmid : Continuous
         fun w : jointDomain J
             × ((Commodity G D K -> ℝ)
               × (K -> TreeTuple D L G)
@@ -5936,7 +5936,7 @@ theorem joint_excess_demand_equilibrium_exists
       0 ≤ sectorProfit (rootPrices w.1.1) (midPrices w.1.1)
           J.pLeaf (w.1.2.1 k) := by
     intro k
-    have hmem := (mem_sectorBestResponseSet J.S k J.pLeaf
+  have hmem := (mem_sectorBestResponseSet J.S k J.pLeaf
       (rootPrices w.1.1, midPrices w.1.1) (w.1.2.1 k)).mp
       (hw.2.1 k (Set.mem_univ k))
     refine ⟨hmem.1, hmem.2, ?_⟩
@@ -5964,7 +5964,7 @@ theorem joint_excess_demand_equilibrium_exists
               (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1)
               (w.1.2.2 i)) := by
     intro i
-    have hmem := (mem_demandWithDividends J.E i J.M
+  have hmem := (mem_demandWithDividends J.E i J.M
       (jointDemandParam J w i) (w.1.2.2 i)).mp
       (hw.2.2 i (Set.mem_univ i))
     exact ⟨jointWealth_pos J w.2.1
@@ -7204,7 +7204,7 @@ theorem joint_upgrade_of_boxLarge
         refine Finset.Nonempty.image ?_ _
         exact ⟨Classical.arbitrary (Commodity G D K),
           Finset.mem_univ _⟩) with hm_def
-    have hm_pos : 0 < m := by
+  have hm_pos : 0 < m := by
       have hmem := Finset.min'_mem
         (Finset.univ.image fun s => J.M - x i s)
         (by
@@ -7216,7 +7216,7 @@ theorem joint_upgrade_of_boxLarge
       rw [← hms]
       have h := hx_lt i s
       linarith
-    have hm_le : ∀ s, m ≤ J.M - x i s := by
+  have hm_le : ∀ s, m ≤ J.M - x i s := by
       intro s
       refine Finset.min'_le _ _ ?_
       exact Finset.mem_image_of_mem _ (Finset.mem_univ s)
@@ -9549,7 +9549,7 @@ theorem leaf_market_equilibrium_exists [DecidableEq L]
             (alpha0 i) (alpha1 i)) := by
     intro i xRoot' xMid' xLeaf' alpha0' alpha1'
       hxR hxM hxL ha0 ha1 hbud
-    have hmem : (fun s => match s with
+  have hmem : (fun s => match s with
           | Sum.inl g => xRoot' g
           | Sum.inr (Sum.inl (d, g)) => xMid' d g
           | Sum.inr (Sum.inr (Sum.inl ((d, e), g))) =>
@@ -9592,7 +9592,7 @@ theorem leaf_market_equilibrium_exists [DecidableEq L]
     refine lt_of_le_of_ne (hP.1 s) ?_
     intro hzero
     obtain ⟨i⟩ := ‹Nonempty I›
-    have hmem : ((z i + fun t => if t = s then (1 : ℝ) else 0) :
+  have hmem : ((z i + fun t => if t = s then (1 : ℝ) else 0) :
           CommodityLeaf G D L K -> ℝ)
         ∈ ArrowDebreu.budgetU P
           (MaximumTheorem.val P
@@ -10869,7 +10869,7 @@ theorem budgetLeafBox_lhc (M : ℝ)
         Filter.atTop (nhds (MaximumTheorem.val p.1.1 y)) :=
       ((MaximumTheorem.val_continuous y).tendsto p.1.1).comp
         hprice_tendsto
-    have hmax_eq : max (MaximumTheorem.val p.1.1 y) p.1.2.2.2
+  have hmax_eq : max (MaximumTheorem.val p.1.1 y) p.1.2.2.2
         = p.1.2.2.2 :=
       max_eq_right hy.2
     have hscale_tendsto : Filter.Tendsto
@@ -11874,7 +11874,7 @@ theorem jointLeafCorrespondence_closedGraph
           rootPricesLeaf w.1.1.1 :=
       continuous_pi fun g =>
         (continuous_apply (Sum.inl g)).comp hp
-    have hmid : Continuous
+  have hmid : Continuous
         fun w : jointLeafDomain J
             × ((CommodityLeaf G D L K -> ℝ)
               × (K -> TreeTuple D L G)
@@ -12199,7 +12199,7 @@ theorem jointLeaf_excess_demand_equilibrium_exists
           (midPricesLeaf w.1.1) (leafPrices w.1.1)
           (w.1.2.1 k) := by
     intro k
-    have hmem := (mem_sectorBestResponseSetLeaf J.S k
+  have hmem := (mem_sectorBestResponseSetLeaf J.S k
       (rootPricesLeaf w.1.1, midPricesLeaf w.1.1,
         leafPrices w.1.1) (w.1.2.1 k)).mp
       (hw.2.1 k (Set.mem_univ k))
@@ -12228,7 +12228,7 @@ theorem jointLeaf_excess_demand_equilibrium_exists
               (sectorOutMid w.1.2.1) (sectorOutLeaf w.1.2.1)
               (w.1.2.2 i)) := by
     intro i
-    have hmem := (mem_demandLeafWithDividends J.E i J.M
+  have hmem := (mem_demandLeafWithDividends J.E i J.M
       (jointLeafDemandParam J w i) (w.1.2.2 i)).mp
       (hw.2.2 i (Set.mem_univ i))
     exact ⟨jointLeafWealth_pos J w.2.1
@@ -12537,7 +12537,7 @@ theorem strip0_price_le_dividend_value
       · intro g _ hg
         simp [hg]
       · simp
-    have hmid : (∑ d, ∑ g, midPricesLeaf p d g
+  have hmid : (∑ d, ∑ g, midPricesLeaf p d g
           * (ε * dm k0 d g)) = ε * divval := by
       rw [hdivval_def, Finset.mul_sum]
       refine Finset.sum_congr rfl fun d _ => ?_
@@ -13362,7 +13362,7 @@ theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
         refine Finset.Nonempty.image ?_ _
         exact ⟨Classical.arbitrary (CommodityLeaf G D L K),
           Finset.mem_univ _⟩) with hm_def
-    have hm_pos : 0 < m := by
+  have hm_pos : 0 < m := by
       have hmem := Finset.min'_mem
         (Finset.univ.image fun s => J.M - x i s)
         (by
@@ -13374,7 +13374,7 @@ theorem jointLeaf_upgrade_of_boxLarge [DecidableEq L]
       rw [← hms]
       have h := hx_lt i s
       linarith
-    have hm_le : ∀ s, m ≤ J.M - x i s := by
+  have hm_le : ∀ s, m ≤ J.M - x i s := by
       intro s
       refine Finset.min'_le _ _ ?_
       exact Finset.mem_image_of_mem _ (Finset.mem_univ s)
@@ -16436,7 +16436,7 @@ theorem strip0_partial_replication_le_price
       · intro g _ hg
         simp [hg]
       · simp
-    have hmid : (∑ d, ∑ g, midPricesLeaf p d g
+  have hmid : (∑ d, ∑ g, midPricesLeaf p d g
           * (if (d, g) ∈ A then -(ε * dm k0 d g) else 0))
         = -ε * partialVal := by
       have hprod : (∑ dg : D × G, midPricesLeaf p dg.1 dg.2
@@ -17342,8 +17342,8 @@ def cornerEconomy : TreeEconomy (Fin 2) Unit Bool Bool Unit where
     intro i c c' hle hlt
     obtain ⟨n, g, hn⟩ := hlt
     have hroot := hle (Sum.inl ()) ()
-    have hmidF := hle (Sum.inr (Sum.inl false)) ()
-    have hmidT := hle (Sum.inr (Sum.inl true)) ()
+  have hmidF := hle (Sum.inr (Sum.inl false)) ()
+  have hmidT := hle (Sum.inr (Sum.inl true)) ()
     have hleafFF := hle (Sum.inr (Sum.inr (false, false))) ()
     have hleafFT := hle (Sum.inr (Sum.inr (false, true))) ()
     have hleafTF := hle (Sum.inr (Sum.inr (true, false))) ()
@@ -17825,7 +17825,7 @@ theorem strict_strip_gap_equilibrium_NEGATIVE :
     intro z' hz'
     rw [hprofit]
     have hfeas := (mem_treeTupleSet.mp hz').1
-    have hmid_out : ∀ d, z'.2.2.2.2.1 d () ≤ 1 :=
+  have hmid_out : ∀ d, z'.2.2.2.2.1 d () ≤ 1 :=
       fun d => (hfeas.2.2.2.2.1 d ()).2.2
     have hleaf_out : ∀ d e, z'.2.2.2.2.2 d e () ≤ 1 :=
       fun d e => (hfeas.2.2.2.2.2.1 d e ()).2.2
@@ -17836,8 +17836,8 @@ theorem strict_strip_gap_equilibrium_NEGATIVE :
       cornerPrices
     simp only [Fintype.sum_bool, Finset.univ_unique,
       Finset.sum_singleton]
-    have hmF := hmid_out false
-    have hmT := hmid_out true
+  have hmF := hmid_out false
+  have hmT := hmid_out true
     have hlFF := hleaf_out false false
     have hlFT := hleaf_out false true
     have hlTF := hleaf_out true false
@@ -21689,7 +21689,7 @@ theorem jointLeaf_sequential_market_exists
         at h
       unfold rootSpotBudget rootSpotSpend rootSpotResources
       exact h
-    have hmid' : ∀ d, midSpotBudget J p z i d
+  have hmid' : ∀ d, midSpotBudget J p z i d
         (seqBundle plan') plan'.a1 plan'.b := by
       intro d
       have h := hplan'.2.2.2.2.2.2.2 d
@@ -22506,8 +22506,8 @@ def incWitnessEconomy : TreeEconomy (Fin 1) Unit Bool Bool Unit where
     intro i c c' hle hlt
     obtain ⟨n, g, hn⟩ := hlt
     have hroot := hle (Sum.inl ()) ()
-    have hmidF := hle (Sum.inr (Sum.inl false)) ()
-    have hmidT := hle (Sum.inr (Sum.inl true)) ()
+  have hmidF := hle (Sum.inr (Sum.inl false)) ()
+  have hmidT := hle (Sum.inr (Sum.inl true)) ()
     have hleafFF := hle (Sum.inr (Sum.inr (false, false))) ()
     have hleafFT := hle (Sum.inr (Sum.inr (false, true))) ()
     have hleafTF := hle (Sum.inr (Sum.inr (true, false))) ()
@@ -23378,7 +23378,7 @@ theorem sector_req_of_seqEquilibrium
     have hlt : reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
           (fun _ => (z k).1) k g < (z k).2.2.1 g :=
       lt_of_le_of_ne (hreqR_le g) (Ne.symm hne)
-    have hmem : (((z k).1, (z k).2.1,
+  have hmem : (((z k).1, (z k).2.1,
           fun g' => reqRoot J.S.Δ (fun _ => J.S.stockRoot k)
             (fun _ => (z k).1) k g',
           (z k).2.2.2.1, (z k).2.2.2.2.1,
@@ -23424,7 +23424,7 @@ theorem sector_req_of_seqEquilibrium
     have hlt : reqMid J.S.Δ (fun _ => (z k).1)
           (fun _ => (z k).2.1) k d g < (z k).2.2.2.1 d g :=
       lt_of_le_of_ne (hreqM_le d g) (Ne.symm hne)
-    have hmem : (((z k).1, (z k).2.1, (z k).2.2.1,
+  have hmem : (((z k).1, (z k).2.1, (z k).2.2.1,
           fun d' g' => reqMid J.S.Δ (fun _ => (z k).1)
             (fun _ => (z k).2.1) k d' g',
           (z k).2.2.2.2.1, (z k).2.2.2.2.2) : TreeTuple D L G)
@@ -24404,12 +24404,12 @@ theorem firmEquilibrium_of_seqEquilibrium_of_strip_eq
     rfl
   have houtM : ∀ k d g, 0 ≤ sectorOutMid z k d g := by
     intro k d g
-    have hmem := (hsector k).1
+  have hmem := (hsector k).1
     rw [mem_treeTupleSet] at hmem
     exact J.S.Φ_nonneg k _ _ _ (hmem.1.2.2.2.2.1 d) g
   have houtL : ∀ k d e g, 0 ≤ sectorOutLeaf z k d e g := by
     intro k d e g
-    have hmem := (hsector k).1
+  have hmem := (hsector k).1
     rw [mem_treeTupleSet] at hmem
     exact J.S.Φ_nonneg k _ _ _ (hmem.1.2.2.2.2.2.1 d e) g
   have hsectorFirm : ∀ k,
@@ -24435,7 +24435,7 @@ theorem firmEquilibrium_of_seqEquilibrium_of_strip_eq
     rw [firmEquityValueAt_eq_seqSectorProfit_add_cash J.S P k
         tuple' pol' hfeas',
       firmEquityValueAt_fullPayout J.S P z k (hsector k).1]
-    have hmax := (hsector k).2.1 tuple' hfeas'.1
+  have hmax := (hsector k).2.1 tuple' hfeas'.1
     have hcash : 0 ≤ pol'.cashRoot k := hfeas'.2.2.2.1
     have hterm : ((∑ d, P.rho d) - 1) * pol'.cashRoot k
         ≤ 0 :=
@@ -24463,7 +24463,7 @@ theorem firmEquilibrium_of_seqEquilibrium_of_strip_eq
                 * firmInvRootValue P (z k) := rfl
       rw [hspend, firmRootResources_eq_seq_add_theta_inv,
         (hhouse i).2.1]
-    have hmidEq : ∀ d,
+  have hmidEq : ∀ d,
         firmMidSpend P (firmPlanOfSeqPlan z (plans i)) d
           = firmMidResources J P (firmFullPayoutPolicy P z)
               i (firmPlanOfSeqPlan z (plans i)) d := by
@@ -24533,7 +24533,7 @@ theorem firmEquilibrium_of_seqEquilibrium_of_strip_eq
       have h1 := hdev.2.2.2.2.2.2.1
       rw [firmRootResources_eq_seq_add_theta_inv] at h1
       linarith
-    have hmidFeas : ∀ d, seqMidBudget J P z i devSeq d := by
+  have hmidFeas : ∀ d, seqMidBudget J P z i devSeq d := by
       intro d
       have hspend : seqMidSpend P devSeq d
           = firmMidSpend P dev d
@@ -27175,7 +27175,7 @@ theorem sectorOutputValue_mono
       a * sectorOutputValue S k q s
         ≤ sectorOutputValue S k q s' := by
     intro a ha0 ha1
-    have hmem : a • out ∈ S.Φ k s' 0 :=
+  have hmem : a • out ∈ S.Φ k s' 0 :=
       sectorPhi_scale_mem S k hs hs' hout ha0 ha1
         fun g => le_trans
           (by
@@ -27678,7 +27678,7 @@ theorem sectorValueMid_eq_bellman
       hcap⟩ := hcont
     have hi : cont.2.1 ∈ sectorInvBox S k :=
       ⟨hinv, hcap⟩
-    have hmid_le : (∑ g, P.piMid d g * cont.2.2.1 g)
+  have hmid_le : (∑ g, P.piMid d g * cont.2.2.1 g)
         ≤ sectorOutputValue S k (P.piMid d) s :=
       sectorOutputValue_le_of_mem S k
         (fun g => (P.piMid_pos d g).le) houtMid
@@ -27874,7 +27874,7 @@ theorem sectorValueMid_concave
       ≤ sectorNodeLegValue S P k d (a • s + b • s')
           (a • i + b • i') := by
     unfold sectorNodeLegValue
-    have hmid := (sectorOutputValue_concave S k
+  have hmid := (sectorOutputValue_concave S k
       (fun g => (P.piMid_pos d g).le)).2 hs hs' ha hb hab
     simp only [smul_eq_mul] at hmid
     have hleaf : ∀ e,
@@ -28982,7 +28982,7 @@ theorem sectorOutputValue_witness {t : ℝ} (ht : 0 ≤ t) :
   have hlower : min t 10
       ≤ sectorOutputValue sectorWitnessTech ()
           (fun _ => 1) (fun _ => t) := by
-    have hmem : (fun _ => min t 10)
+  have hmem : (fun _ => min t 10)
         ∈ sectorWitnessTech.Φ () (fun _ => t) 0 :=
       fun _ => ⟨le_min ht (by norm_num), min_le_left _ _,
         min_le_right _ _⟩
@@ -29039,7 +29039,7 @@ theorem sectorValueMid_witness_formula (d : Bool)
         = min x 10 + (2 * min (x / 2 + t) 10 - t) := by
     intro t _ht0 _ht1
     unfold sectorNodeLegValue
-    have hmid : sectorOutputValue sectorWitnessTech ()
+  have hmid : sectorOutputValue sectorWitnessTech ()
           (sectorValueWitnessPrices.piMid d) (fun _ => x)
         = min x 10 := sectorOutputValue_witness hx
     have hleaf : ∀ e : Bool,
@@ -29084,7 +29084,7 @@ theorem sectorValueMid_witness_formula (d : Bool)
       have h4 : min (x / 2 + t) 10 ≤ 10 :=
         min_le_right _ _
       linarith
-    have hmin : 2 * min (x / 2 + t) 10 - t
+  have hmin : 2 * min (x / 2 + t) 10 - t
         ≤ min (x + 1) (min (x / 2 + 10) 20) :=
       le_min h1 (le_min h2 h3)
     linarith
@@ -29227,7 +29227,7 @@ theorem sectorValueRootAt_witness_values :
         = 2 * x + 3 * t + 2 := by
     intro x t hx0 hx2 ht0 ht1
     unfold sectorRootLegValue
-    have hmid : ∀ d : Bool,
+  have hmid : ∀ d : Bool,
         sectorValueMid sectorWitnessTech
             sectorValueWitnessPrices () d
             (sectorWitnessTech.Δ () (fun _ => x)
@@ -29636,7 +29636,7 @@ theorem sector_euler_strict_witness :
       (sectorValueMid_witness_values false).2.2.2.2.2.2.2.2.2.1
     rw [hv]
     unfold sectorNodeLegValue
-    have hmid : sectorOutputValue sectorWitnessTech ()
+  have hmid : sectorOutputValue sectorWitnessTech ()
           (sectorValueWitnessPrices.piMid false)
           (fun _ => 19)
         = 10 := by
@@ -32808,7 +32808,7 @@ theorem hhSolventSet_interior
           Function.update s.2.2.2 d (s.2.2.2 d - t)))
         ⁻¹' interior (hhSolventSet J P z i)) :=
       hopen.preimage hcurve
-    have hmem : (0 : ℝ) ∈ (fun t : ℝ =>
+  have hmem : (0 : ℝ) ∈ (fun t : ℝ =>
         (s.1, s.2.1, s.2.2.1,
           Function.update s.2.2.2 d (s.2.2.2 d - t)))
         ⁻¹' interior (hhSolventSet J P z i) := by
@@ -37738,7 +37738,7 @@ theorem neg_exp_neg_concave_coord
       (fun c : Node Bool Bool -> Unit -> ℝ =>
         -Real.exp (-(c n ()))) := by
   refine ⟨convex_univ, fun c _ c' _ a b ha hb hab => ?_⟩
-  have h := Real.convexOn_exp.2
+  have h := convexOn_exp.2
     (Set.mem_univ (-(c n ()))) (Set.mem_univ (-(c' n ())))
     ha hb hab
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
@@ -37792,20 +37792,20 @@ theorem expUtility_mono
     (hlt : ∃ n g, c n g < c' n g) :
     expUtility c < expUtility c' := by
   obtain ⟨n, g, hn⟩ := hlt
-    have hm0 : Real.exp (-(c' (Sum.inl ()) ())) ≤ Real.exp (-(c (Sum.inl ()) ()))
-        := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inl ()) ()))
-    have hm1 : Real.exp (-(c' (Sum.inr (Sum.inl false)) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inl false)) ()))
-        := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inl false)) ()))
-    have hm2 : Real.exp (-(c' (Sum.inr (Sum.inl true)) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inl true)) ()))
-        := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inl true)) ()))
-    have hm3 : Real.exp (-(c' (Sum.inr (Sum.inr (false, false))) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inr (false, false))) ()))
-        := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inr (false, false))) ()))
-    have hm4 : Real.exp (-(c' (Sum.inr (Sum.inr (false, true))) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inr (false, true))) ()))
-        := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inr (false, true))) ()))
-    have hm5 : Real.exp (-(c' (Sum.inr (Sum.inr (true, false))) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inr (true, false))) ()))
-        := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inr (true, false))) ()))
-    have hm6 : Real.exp (-(c' (Sum.inr (Sum.inr (true, true))) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inr (true, true))) ()))
-        := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inr (true, true))) ()))
+  have hm0 : Real.exp (-(c' (Sum.inl ()) ())) ≤ Real.exp (-(c (Sum.inl ()) ()))
+      := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inl ()) ()))
+  have hm1 : Real.exp (-(c' (Sum.inr (Sum.inl false)) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inl false)) ()))
+      := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inl false)) ()))
+  have hm2 : Real.exp (-(c' (Sum.inr (Sum.inl true)) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inl true)) ()))
+      := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inl true)) ()))
+  have hm3 : Real.exp (-(c' (Sum.inr (Sum.inr (false, false))) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inr (false, false))) ()))
+      := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inr (false, false))) ()))
+  have hm4 : Real.exp (-(c' (Sum.inr (Sum.inr (false, true))) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inr (false, true))) ()))
+      := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inr (false, true))) ()))
+  have hm5 : Real.exp (-(c' (Sum.inr (Sum.inr (true, false))) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inr (true, false))) ()))
+      := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inr (true, false))) ()))
+  have hm6 : Real.exp (-(c' (Sum.inr (Sum.inr (true, true))) ())) ≤ Real.exp (-(c (Sum.inr (Sum.inr (true, true))) ()))
+      := Real.exp_le_exp.mpr (neg_le_neg (hle (Sum.inr (Sum.inr (true, true))) ()))
   have hstrict : c (Sum.inl ()) () < c' (Sum.inl ()) ()
       ∨ c (Sum.inr (Sum.inl false)) ()
           < c' (Sum.inr (Sum.inl false)) ()
@@ -38105,7 +38105,7 @@ dividends. Local and bounded ball regularity survive;
 global regularity fails in general. -/
 theorem jointLeaf_global_lipschitz_NEGATIVE_exists :
     ∃ (P : SeqPrices Bool Bool Unit Unit)
-      (z : Unit -> TreeTuple Bool Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
       (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
       seqEquilibrium expJointEconomy P z plans
       ∧ (∀ i, hhStateLipschitzRegularity expJointEconomy P z
@@ -38128,7 +38128,7 @@ no global Lipschitz constant at the returned equilibrium
 prices and sector output dividends. -/
 theorem jointLeaf_global_lipschitz_NEGATIVE_witness :
     ∃ (P : SeqPrices Bool Bool Unit Unit)
-      (z : Unit -> TreeTuple Bool Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
       (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
       seqEquilibrium expJointEconomy P z plans
       ∧ (∀ i, hhStateLipschitzRegularity expJointEconomy P z
