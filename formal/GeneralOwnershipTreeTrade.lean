@@ -52076,8 +52076,10 @@ theorem seqMidResources_groupAvg
           / (Fintype.card {j // group j = group i}
             : ℝ) := by
   unfold seqMidResources groupAvgSeqPlan
-  simp only [finAvgSeqPlan, sum_mul_fibre_average]
-  rw [add_assoc, ← add_div, ← Finset.sum_add_distrib]
+  simp only [finAvgSeqPlan]
+  rw [sum_mul_fibre_average group i (P.r1 d)
+      (fun j k => (plans j).a1 d k),
+    add_assoc, ← add_div, ← Finset.sum_add_distrib]
 
 /-- General bond equivalence at any sequential
 equilibrium: every bond holding zero exactly when the
@@ -52396,8 +52398,24 @@ theorem seqEquilibrium_groupAvg_bond_condition
             / (Fintype.card {j // group j = group i}
               : ℝ) := by
       unfold seqRootSpend
-      simp only [groupAvgSeqPlan, finAvgSeqPlan,
-        sum_mul_fibre_average]
+      simp only [groupAvgSeqPlan, finAvgSeqPlan]
+      have hinner : ∀ d,
+          (∑ k, P.r1 d k
+              * ((∑ j : {j // group j = group i},
+                    (plans j.1).a1 d k)
+                / (Fintype.card {j // group j = group i}
+                  : ℝ)))
+            = (∑ j : {j // group j = group i},
+                ∑ k, P.r1 d k * (plans j.1).a1 d k)
+              / (Fintype.card {j // group j = group i}
+                : ℝ) :=
+        fun d => sum_mul_fibre_average group i (P.r1 d)
+          (fun j k => (plans j).a1 d k)
+      rw [sum_mul_fibre_average group i P.piRoot
+          (fun j g => (plans j).xRoot g),
+        sum_mul_fibre_average group i P.q0
+          (fun j k => (plans j).a0 k)]
+      simp only [hinner]
       have hthird :
           (∑ d, P.rho d
               * ((∑ j : {j // group j = group i},
@@ -52460,8 +52478,26 @@ theorem seqEquilibrium_groupAvg_bond_condition
             / (Fintype.card {j // group j = group i}
               : ℝ) := by
       unfold seqMidSpend
-      simp only [groupAvgSeqPlan, finAvgSeqPlan,
-        sum_mul_fibre_average]
+      simp only [groupAvgSeqPlan, finAvgSeqPlan]
+      have hinner : ∀ e,
+          (∑ g, P.piLeaf d e g
+              * ((∑ j : {j // group j = group i},
+                    (plans j.1).xLeaf d e g)
+                / (Fintype.card {j // group j = group i}
+                  : ℝ)))
+            = (∑ j : {j // group j = group i},
+                ∑ g, P.piLeaf d e g
+                  * (plans j.1).xLeaf d e g)
+              / (Fintype.card {j // group j = group i}
+                : ℝ) :=
+        fun e => sum_mul_fibre_average group i
+          (P.piLeaf d e)
+          (fun j g => (plans j).xLeaf d e g)
+      rw [sum_mul_fibre_average group i (P.piMid d)
+          (fun j g => (plans j).xMid d g),
+        sum_mul_fibre_average group i (P.r1 d)
+          (fun j k => (plans j).c1 d k)]
+      simp only [hinner]
       have hleaf :
           (∑ e, (∑ j : {j // group j = group i},
                 ∑ g, P.piLeaf d e g
