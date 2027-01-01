@@ -50219,16 +50219,18 @@ theorem seqFeasible_avgSeqPlan_identical
       show 0 ≤ (p.c1 d k + q.c1 d k) / 2
       linarith [hp.2.2.2.2.2.1 d k, hq.2.2.2.2.2.1 d k],
     ?_, fun d => ?_⟩
-  · unfold seqRootBudget at hp hq ⊢
+  · have hpRoot := hp.2.2.2.2.2.2.1
+    have hqRoot := hq.2.2.2.2.2.2.1
+    unfold seqRootBudget at hpRoot hqRoot ⊢
     rw [seqRootSpend_avgSeqPlan, hroot_i]
-    linarith [hp.2.2.2.2.2.2.1, hq.2.2.2.2.2.2.1, hroot]
+    linarith [hpRoot, hqRoot, hroot]
   · have hnode := seqNodeEndowmentValue_identical J P z d
       hTheta hOmegaMid hOmegaLeaf
-    unfold seqMidBudget at hp hq ⊢
-    rw [seqMidSpend_avgSeqPlan,
-      seqMidResources_avgSeqPlan J P z i p q d, hnode_i d]
     have hp' := hp.2.2.2.2.2.2.2 d
     have hq' := hq.2.2.2.2.2.2.2 d
+    unfold seqMidBudget at hp' hq' ⊢
+    rw [seqMidSpend_avgSeqPlan,
+      seqMidResources_avgSeqPlan J P z i p q d, hnode_i d]
     unfold seqMidResources at hp' hq'
     linarith [hp', hq', hnode]
 
@@ -50325,13 +50327,20 @@ theorem jointLeaf_incomplete_span_identical_two_exists
           (seqBundle (plans 1))) := by
       rw [hU]
     linarith
-  have havgU : ∀ i, J.E.U i (planLeafWithDividends
-        (sectorOutMid z) (sectorOutLeaf z)
-        (seqBundle (plans i)))
-      ≤ J.E.U i (planLeafWithDividends
-        (sectorOutMid z) (sectorOutLeaf z)
-        (seqBundle avg)) := by
-    intro i
+  have havgU_gen : ∀ (i j : Fin 2),
+      J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (seqBundle (plans 0)))
+        = J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (seqBundle (plans 1))) ->
+      J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (seqBundle (plans j)))
+        ≤ J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (seqBundle avg)) := by
+    intro i j heqU
     have hconc := (utilityLeafWithDividends_concave J.E i
       (sectorOutMid z) (sectorOutLeaf z)).2
       (Set.mem_univ (seqBundle (plans 0)))
@@ -50341,25 +50350,45 @@ theorem jointLeaf_incomplete_span_identical_two_exists
       (by norm_num : (1 / 2 : ℝ) + 1 / 2 = 1)
     rw [← seqBundle_avgSeqPlan, ← havg] at hconc
     simp only [smul_eq_mul] at hconc
+    have hj : J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (seqBundle (plans j)))
+        = J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (seqBundle (plans 0))) := by
+      fin_cases j
+      · rfl
+      · exact heqU.symm
+    linarith
+  have havgU : ∀ i, J.E.U i (planLeafWithDividends
+        (sectorOutMid z) (sectorOutLeaf z)
+        (seqBundle (plans i)))
+      ≤ J.E.U i (planLeafWithDividends
+        (sectorOutMid z) (sectorOutLeaf z)
+        (seqBundle avg)) := by
+    intro i
+    refine havgU_gen i i ?_
     fin_cases i
-    · have h3 : J.E.U 0 (planLeafWithDividends
-            (sectorOutMid z) (sectorOutLeaf z)
-            (seqBundle (plans 1)))
-          = J.E.U 0 (planLeafWithDividends
-            (sectorOutMid z) (sectorOutLeaf z)
-            (seqBundle (plans 0))) := by
-        rw [hU]
-        exact hUeq.symm
-      linarith
-    · have h3 : J.E.U 1 (planLeafWithDividends
+    · calc J.E.U 0 (planLeafWithDividends
             (sectorOutMid z) (sectorOutLeaf z)
             (seqBundle (plans 0)))
           = J.E.U 1 (planLeafWithDividends
             (sectorOutMid z) (sectorOutLeaf z)
-            (seqBundle (plans 1))) := by
-        rw [← hU]
-        exact hUeq
-      linarith
+            (seqBundle (plans 1))) := hUeq
+        _ = J.E.U 0 (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (seqBundle (plans 1))) :=
+          (congrFun hU _).symm
+    · calc J.E.U 1 (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (seqBundle (plans 0)))
+          = J.E.U 0 (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (seqBundle (plans 0))) :=
+          (congrFun hU _).symm
+        _ = J.E.U 1 (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (seqBundle (plans 1))) := hUeq
   have hhouse_avg : ∀ i, seqFeasible J P z i avg
       ∧ seqRootSpend P avg = seqRootResources J P z i
       ∧ (∀ d, seqMidSpend P avg d
@@ -50407,13 +50436,10 @@ theorem jointLeaf_incomplete_span_identical_two_exists
     · have h := hclearR g
       rw [Fin.sum_univ_two] at h
       simp only [Fin.sum_univ_two]
-      show avg.xRoot g + avg.xRoot g
-          + ∑ k, (z k).2.2.1 g
-        = ∑ i, J.E.omegaRoot i g
       show ((plans 0).xRoot g + (plans 1).xRoot g) / 2
           + ((plans 0).xRoot g + (plans 1).xRoot g) / 2
           + ∑ k, (z k).2.2.1 g
-        = ∑ i, J.E.omegaRoot i g
+        = J.E.omegaRoot 0 g + J.E.omegaRoot 1 g
       linarith
     · have h := hclearM d g
       rw [Fin.sum_univ_two] at h
@@ -50421,7 +50447,7 @@ theorem jointLeaf_incomplete_span_identical_two_exists
       show ((plans 0).xMid d g + (plans 1).xMid d g) / 2
           + ((plans 0).xMid d g + (plans 1).xMid d g) / 2
           + ∑ k, (z k).2.2.2.1 d g
-        = ∑ i, J.E.omegaMid i d g
+        = J.E.omegaMid 0 d g + J.E.omegaMid 1 d g
       linarith
     · have h := hclearL d e g
       rw [Fin.sum_univ_two] at h
@@ -50430,7 +50456,7 @@ theorem jointLeaf_incomplete_span_identical_two_exists
             + (plans 1).xLeaf d e g) / 2
           + ((plans 0).xLeaf d e g
             + (plans 1).xLeaf d e g) / 2
-        = ∑ i, J.E.endowLeaf i d e g
+        = J.E.endowLeaf 0 d e g + J.E.endowLeaf 1 d e g
       linarith
     · have h := ha0clear k
       rw [Fin.sum_univ_two] at h
