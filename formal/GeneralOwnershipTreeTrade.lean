@@ -42711,9 +42711,10 @@ name, retains every R30 conjunction verbatim, and adds
 intermediate output at least one and root strip price
 positivity. Caveats, worst first: general positivity
 is false, dropping exactly productive output
-technology; there is no uniform lower bound epsilon on
-the root strip price, since node prices are
-unnormalised; no strip equality, Euler equality, price
+technology; no uniform lower bound epsilon on the
+root strip price is proved or claimed, since the bond
+prices are unnormalised; no strip equality, Euler
+equality, price
 formation or marginal value statement is proved;
 positivity comes from household optimality with strict
 monotonicity plus sector maximality plus the concrete
