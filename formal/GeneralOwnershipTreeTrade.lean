@@ -45947,6 +45947,1308 @@ PAID in kind once, the gap cash is NOWHERE, and sector
 profit receiver, output buyer and investment supplier
 remain NOWHERE. -/
 
+
+/-! R34: bond and leaf price bounds at every
+equilibrium of the fixed exponential economy, and
+uniformly over the weighted class with weight bounded
+below. PROVED as stated, PARTIAL as a general claim.
+R32 proved upper bounds on the bond price `rho d` and
+every leaf price `piLeaf d e ()` scaling with the
+weight, and R33 proved strip price lower bounds at
+fixed weight, leaving the bond and leaf lower bounds
+open. This round settles them by the reverse finite
+bumps of the R32 bumps: buying `delta` more node bond
+and intermediate goods at node `d` financed by
+`rho d * delta` less root goods, and `delta` more leaf
+goods at `(d, e)` financed by `piLeaf d e () * delta`
+less intermediate goods at `d`, with `delta` chosen
+from the price so no a priori price bound is needed.
+Household optimality for the weighted exponential
+utility and consumption upper bounds from clearing,
+caps and output upper bounds give
+`t * exp (-4) / 4 <= rho d` and
+`t * exp (-5) / 4 <= piLeaf d e ()` at every
+equilibrium of every weighted member. With the R32
+upper bounds by name, both prices lie in a fixed
+positive interval at every equilibrium of the fixed
+exponential economy, the weight one member, and one
+epsilon bounds both below over every class with weight
+at least a positive bound. With R33 by name, every
+price field then lies in a fixed positive interval at
+every fixed economy equilibrium, the spot prices being
+one by normalisation over unit goods. The constants
+are crude and sharpness is not claimed; the exact
+infimum over equilibria of the fixed economy remains
+OPEN. Caveats, worst first: bond and leaf price
+positivity itself is definitional, a field of
+`SeqPrices`, so only the uniform lower bound is new
+content; uncapped bond and leaf holdings in sequential
+feasibility are load bearing, since the bumps raise
+holdings above equilibrium levels; consumption upper
+bounds from clearing and caps are load bearing, so no
+general economy claim is made, and productive output
+is not load bearing here, since the gain is direct
+goods and not dividend; Euler equality, price
+formation and marginal value are not proved, and the
+lower bounds do not pay the dividend gap to anyone;
+the bump counterfactuals are unpaid, the extra bond
+lending, intermediate goods and leaf goods received
+from NOWHERE, no issuer, no seller and no clearing;
+at equilibrium the bond leg is PAID lender to issuer
+and CANCELS in aggregate, leaf forward purchases are
+PAID in node budgets against leaf endowment value,
+dividends are PAID in kind once, the gap cash is
+NOWHERE, and sector profit receiver, output buyer and
+investment supplier remain NOWHERE. -/
+
+/-- Reverse root bond bump plan: root goods lowered by
+`rho * delta`, intermediate goods and the bond position
+at node `d` raised by `delta`, every other component
+unchanged. Root spending is unchanged and node `d`
+spending and resources both rise by `delta`, at
+normalised spot prices. The counterfactual is unpaid,
+counterparty NOWHERE. -/
+def reverseRhoBumpPlan (plan : SeqPlan Bool Bool Unit Unit)
+    (d : Bool) (rho delta : ℝ) :
+    SeqPlan Bool Bool Unit Unit where
+  xRoot := fun g => plan.xRoot g - rho * delta
+  xMid := fun d' g => plan.xMid d' g
+    + (if d' = d then delta else 0)
+  xLeaf := plan.xLeaf
+  a0 := plan.a0
+  a1 := plan.a1
+  c1 := plan.c1
+  b := fun d' => plan.b d' + (if d' = d then delta else 0)
+
+/-- Reverse leaf forward bump plan: intermediate goods
+at node `d` lowered by `piLeaf * delta`, leaf goods at
+`(d, e)` raised by `delta`, every other component
+unchanged. Node `d` spending is unchanged at normalised
+intermediate spot prices. The counterfactual is unpaid,
+counterparty NOWHERE. -/
+def reverseLeafBumpPlan (plan : SeqPlan Bool Bool Unit Unit)
+    (d e : Bool) (piLeaf delta : ℝ) :
+    SeqPlan Bool Bool Unit Unit where
+  xRoot := plan.xRoot
+  xMid := fun d' g => plan.xMid d' g
+    - (if d' = d then piLeaf * delta else 0)
+  xLeaf := fun d' e' g => plan.xLeaf d' e' g
+    + (if d' = d ∧ e' = e then delta else 0)
+  a0 := plan.a0
+  a1 := plan.a1
+  c1 := plan.c1
+  b := plan.b
+
+/-- R34 bond price lower bound at every equilibrium of
+a weighted member: the reverse finite root bond bump at
+a household with root goods at least one half, whose
+existence clearing gives since aggregate root goods are
+at least one, and household optimality for the weighted
+exponential utility give `t * exp (-4) / 4 <= rho d`.
+Intermediate consumption is at most four by clearing,
+the strip clearing bound and the output bound. No
+interiority, Euler equality, strip equality or output
+lower bound is assumed. The bump counterfactual is
+unpaid, counterparty NOWHERE. -/
+theorem weightedJoint_rho_ge_of_seqEquilibrium
+    (t : ℝ) (ht : 0 < t)
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit)
+    (heq : seqEquilibrium (weightedJointEconomy t ht)
+      P z plans) (d : Bool) :
+    t * Real.exp (-4) / 4 ≤ P.rho d := by
+  have hfeas : ∀ i, seqFeasible (weightedJointEconomy t ht)
+      P z i (plans i) := fun i => (heq.2.1 i).1
+  have hmem := (mem_treeTupleSet.mp (heq.1 ()).1)
+  obtain ⟨⟨hsM, hsL, hiR, hiM, hoM, hoL, hrecM, hrecL⟩,
+    hcapR, hcapM⟩ := hmem
+  have hpiRoot : P.piRoot () = 1 := by
+    have h := P.piRoot_sum
+    simpa using h
+  have hpiMid : ∀ d', P.piMid d' () = 1 := by
+    intro d'
+    have h := P.piMid_sum d'
+    simpa using h
+  have hrootclear := heq.2.2.2.1 ()
+  have hmidclear : (∑ i, (plans i).xMid d ())
+      + (z ()).2.2.2.1 d () = 2 := by
+    have h := heq.2.2.2.2.1 d ()
+    have homega : (∑ i,
+        (weightedJointEconomy t ht).E.omegaMid i d ()) = 2 := by
+      simp [weightedJointEconomy, weightedTreeEconomy,
+        expTreeEconomy, leafWitnessEconomy, witnessEconomy]
+    rw [homega] at h
+    simpa using h
+  have ha0clear := heq.2.2.2.2.2.2.1 ()
+  simp only [Finset.univ_unique, Finset.sum_singleton]
+    at hrootclear ha0clear
+  have homegaRoot : (∑ i,
+      (weightedJointEconomy t ht).E.omegaRoot i ()) = 2 := by
+    simp [weightedJointEconomy, weightedTreeEconomy,
+      expTreeEconomy, leafWitnessEconomy, witnessEconomy]
+  rw [homegaRoot] at hrootclear
+  have hinvRoot_le : (z ()).2.2.1 () ≤ 1 := hcapR ()
+  have hxMid_le : ∀ i, (plans i).xMid d () ≤ 2 := by
+    intro i
+    have hsingle := Finset.single_le_sum
+      (fun j _ => (hfeas j).2.1 d ()) (Finset.mem_univ i)
+    have hinv_nn : 0 ≤ (z ()).2.2.2.1 d () := hiM d ()
+    linarith [hmidclear, hsingle, hinv_nn]
+  have ha0_le : ∀ i, (plans i).a0 () ≤ 1 := by
+    intro i
+    have hsingle := Finset.single_le_sum
+      (fun j _ => (hfeas j).2.2.2.1 ()) (Finset.mem_univ i)
+    linarith [ha0clear, hsingle]
+  have houtMid_nn : 0 ≤ sectorOutMid z () d () :=
+    (hoM d ()).1
+  have houtMid_le : sectorOutMid z () d () ≤ 2 := by
+    have h1 : sectorOutMid z () d () ≤ (z ()).1 d () :=
+      (hoM d ()).2.1
+    have h2 : (z ()).1 d () ≤ 1 + (z ()).2.2.1 () :=
+      hrecM d ()
+    linarith [h1, h2, hinvRoot_le]
+  obtain ⟨i, hi_ge⟩ : ∃ i, 1 / 2 ≤ (plans i).xRoot () := by
+    by_contra hcon
+    push Not at hcon
+    have hsum : (∑ j, (plans j).xRoot ()) < 1 := by
+      rw [Fin.sum_univ_two]
+      linarith [hcon 0, hcon 1]
+    linarith [hrootclear, hinvRoot_le, hsum]
+  set rho := P.rho d with hrho_def
+  have hrho_pos : 0 < rho := P.rho_pos d
+  set delta := min 1 (1 / (2 * (1 + rho))) with hdelta_def
+  have hdelta_pos : 0 < delta := by
+    rw [hdelta_def]
+    refine lt_min one_pos ?_
+    positivity
+  have hdelta_le_one : delta ≤ 1 := min_le_left _ _
+  have hdelta_le_inv : delta ≤ 1 / (2 * (1 + rho)) :=
+    min_le_right _ _
+  have hrho_delta_le : rho * delta ≤ 1 / 2 := by
+    have h := mul_le_mul_of_nonneg_left hdelta_le_inv
+      hrho_pos.le
+    refine le_trans h ?_
+    rw [mul_one_div,
+      div_le_iff₀ (by positivity : (0:ℝ) < 2 * (1 + rho))]
+    nlinarith [hrho_pos.le]
+  set plan' := reverseRhoBumpPlan (plans i) d rho delta
+    with hplan'_def
+  have hfeas' : seqFeasible (weightedJointEconomy t ht)
+      P z i plan' := by
+    refine ⟨fun g => ?_, fun d' g => ?_, (hfeas i).2.2.1,
+      (hfeas i).2.2.2.1, (hfeas i).2.2.2.2.1,
+      (hfeas i).2.2.2.2.2.1, ?_, fun d' => ?_⟩
+    · show 0 ≤ (plans i).xRoot g - rho * delta
+      have hg : g = () := Subsingleton.elim g ()
+      subst hg
+      linarith [hi_ge, hrho_delta_le]
+    · show 0 ≤ (plans i).xMid d' g
+        + (if d' = d then delta else 0)
+      by_cases hd : d' = d
+      · rw [ite_eq_left hd]
+        exact add_nonneg ((hfeas i).2.1 d' g) hdelta_pos.le
+      · rw [ite_eq_right hd, add_zero]
+        exact (hfeas i).2.1 d' g
+    · have hspend : seqRootSpend P plan'
+          = seqRootSpend P (plans i) := by
+        rw [hplan'_def]
+        unfold seqRootSpend reverseRhoBumpPlan
+        simp only [Finset.univ_unique, Finset.sum_singleton,
+          hpiRoot]
+        have hsum : (∑ d', P.rho d'
+              * ((P.r1 d' () * (plans i).a1 d' ())
+                + ((plans i).b d'
+                  + (if d' = d then delta else 0))))
+            = (∑ d', P.rho d'
+              * ((P.r1 d' () * (plans i).a1 d' ())
+                + (plans i).b d')) + rho * delta := by
+          have hterm : ∀ d', P.rho d'
+                * ((P.r1 d' () * (plans i).a1 d' ())
+                  + ((plans i).b d'
+                    + (if d' = d then delta else 0)))
+              = P.rho d' * ((P.r1 d' () * (plans i).a1 d' ())
+                  + (plans i).b d')
+                + P.rho d' * (if d' = d then delta else 0) :=
+            fun d' => by ring
+          rw [Finset.sum_congr rfl fun d' _ => hterm d',
+            Finset.sum_add_distrib]
+          congr 1
+          have hite : (∑ d', P.rho d'
+                * (if d' = d then delta else 0))
+              = ∑ d', (if d' = d then P.rho d' * delta
+                  else 0) :=
+            Finset.sum_congr rfl fun d' _ => by
+              by_cases hd : d' = d <;> simp [hd]
+          rw [hite]
+          simp [hrho_def]
+        rw [hsum]
+        ring
+      unfold seqRootBudget
+      rw [hspend]
+      exact (hfeas i).2.2.2.2.2.2.1
+    · have h := (hfeas i).2.2.2.2.2.2.2 d'
+      unfold seqMidBudget seqMidSpend seqMidResources at h
+      rw [hplan'_def]
+      unfold seqMidBudget seqMidSpend seqMidResources
+        reverseRhoBumpPlan
+      simp only [Finset.univ_unique, Finset.sum_singleton,
+        hpiMid d'] at h ⊢
+      by_cases hd : d' = d <;> simp [hd] at h ⊢ <;>
+        linarith [h]
+  have hopt := heq.2.2.1 i plan' hfeas'
+  set c := planLeafWithDividends (sectorOutMid z)
+    (sectorOutLeaf z) (seqBundle (plans i)) with hc_def
+  set c' := planLeafWithDividends (sectorOutMid z)
+    (sectorOutLeaf z) (seqBundle plan') with hc'_def
+  have hopt' : weightedExpUtility t c'
+      ≤ weightedExpUtility t c := hopt
+  have hroot_c : c (Sum.inl ()) () = (plans i).xRoot () := rfl
+  have hroot_c' : c' (Sum.inl ()) ()
+      = (plans i).xRoot () - rho * delta := rfl
+  have hmid_c : c (Sum.inr (Sum.inl d)) ()
+      = (plans i).xMid d ()
+        + (plans i).a0 () * sectorOutMid z () d () := by
+    simp [hc_def, planLeafWithDividends, seqBundle]
+  have hmid_c' : ∀ d', c' (Sum.inr (Sum.inl d')) ()
+      = c (Sum.inr (Sum.inl d')) ()
+        + (if d' = d then delta else 0) := by
+    intro d'
+    simp [hc'_def, hc_def, hplan'_def, planLeafWithDividends,
+      seqBundle, reverseRhoBumpPlan]
+    by_cases hd : d' = d <;> simp [hd]; ring
+  have hleaf_c' : ∀ d' e',
+      c' (Sum.inr (Sum.inr (d', e'))) ()
+        = c (Sum.inr (Sum.inr (d', e'))) () := by
+    intro d' e'
+    simp [hc'_def, hc_def, hplan'_def, planLeafWithDividends,
+      seqBundle, reverseRhoBumpPlan]
+  set xR := (plans i).xRoot () with hxR_def
+  set xM := c (Sum.inr (Sum.inl d)) () with hxM_def
+  have hxR_nn : 0 ≤ xR := (hfeas i).1 ()
+  have hxM_le : xM ≤ 4 := by
+    rw [hxM_def, hmid_c]
+    have hprod : (plans i).a0 () * sectorOutMid z () d ()
+        ≤ 2 := by
+      calc (plans i).a0 () * sectorOutMid z () d ()
+          ≤ 1 * 2 :=
+            mul_le_mul (ha0_le i) houtMid_le houtMid_nn
+              zero_le_one
+        _ = 2 := by norm_num
+    linarith [hxMid_le i, hprod]
+  have hineq : t * Real.exp (-xM) * (1 - Real.exp (-delta))
+      ≤ Real.exp (-xR) * (Real.exp (rho * delta) - 1) := by
+    unfold weightedExpUtility at hopt'
+    rw [hroot_c, hroot_c', hmid_c' false, hmid_c' true,
+      hleaf_c' false false, hleaf_c' false true,
+      hleaf_c' true false, hleaf_c' true true] at hopt'
+    have e1 : Real.exp (-(xR - rho * delta))
+        = Real.exp (-xR) * Real.exp (rho * delta) := by
+      rw [show -(xR - rho * delta) = -xR + rho * delta
+        by ring, Real.exp_add]
+    have e2 : Real.exp (-(xM + delta))
+        = Real.exp (-xM) * Real.exp (-delta) := by
+      rw [show -(xM + delta) = -xM + -delta by ring,
+        Real.exp_add]
+    by_cases hd : d = false
+    · subst hd
+      rw [ite_eq_left rfl,
+        ite_eq_right (by decide : ¬ (true = false))] at hopt'
+      rw [e1] at hopt'
+      have hxM' : xM = c (Sum.inr (Sum.inl false)) () := rfl
+      rw [← hxM'] at hopt'
+      rw [e2] at hopt'
+      simp only [add_zero] at hopt'
+      linear_combination hopt'
+    · have hd' : d = true := by
+        cases d with
+        | false => exact absurd rfl hd
+        | true => rfl
+      subst hd'
+      rw [ite_eq_right (by decide : ¬ (false = true)),
+        ite_eq_left rfl] at hopt'
+      rw [e1] at hopt'
+      have hxM' : xM = c (Sum.inr (Sum.inl true)) () := rfl
+      rw [← hxM'] at hopt'
+      rw [e2] at hopt'
+      simp only [add_zero] at hopt'
+      linear_combination hopt'
+  have hgain : t * Real.exp (-4) * (delta / 2)
+      ≤ t * Real.exp (-xM) * (1 - Real.exp (-delta)) := by
+    have hexp : Real.exp (-4) ≤ Real.exp (-xM) :=
+      Real.exp_le_exp.mpr (by linarith [hxM_le])
+    have hhalf := half_le_one_sub_exp_neg hdelta_pos.le
+      hdelta_le_one
+    exact mul_le_mul (mul_le_mul_of_nonneg_left hexp ht.le)
+      hhalf (by positivity)
+      (mul_nonneg ht.le (Real.exp_pos _).le)
+  have hloss : Real.exp (-xR) * (Real.exp (rho * delta) - 1)
+      ≤ 2 * rho * delta := by
+    have hexp : Real.exp (-xR) ≤ 1 := by
+      have h := Real.exp_le_exp.mpr
+        (show -xR ≤ (0 : ℝ) by linarith)
+      simpa using h
+    have hfrac : Real.exp (rho * delta) - 1
+        ≤ 2 * (rho * delta) :=
+      exp_sub_one_le_two_mul
+        (mul_nonneg hrho_pos.le hdelta_pos.le)
+        (by linarith [hrho_delta_le])
+    have hnn : (0 : ℝ) ≤ Real.exp (rho * delta) - 1 := by
+      have h := Real.add_one_le_exp (rho * delta)
+      linarith
+    calc Real.exp (-xR) * (Real.exp (rho * delta) - 1)
+        ≤ 1 * (2 * (rho * delta)) :=
+          mul_le_mul hexp hfrac hnn zero_le_one
+      _ = 2 * rho * delta := by ring
+  have hkey : t * Real.exp (-4) * (delta / 2)
+      ≤ 2 * rho * delta :=
+    le_trans hgain (le_trans hineq hloss)
+  have h : t * Real.exp (-4) / 2 ≤ 2 * rho :=
+    le_of_mul_le_mul_right
+      (by linarith [hkey] :
+        (t * Real.exp (-4) / 2) * delta
+          ≤ (2 * rho) * delta)
+      hdelta_pos
+  rw [hrho_def] at h ⊢
+  linarith [h]
+
+/-- R34 leaf price lower bound at every equilibrium of
+a weighted member: the reverse finite leaf forward bump
+at a household with intermediate goods at node `d` at
+least one half, whose existence clearing gives since
+aggregate intermediate goods at `d` are at least one,
+and household optimality for the weighted exponential
+utility give `t * exp (-5) / 4 <= piLeaf d e ()`. Leaf
+consumption is at most five by leaf clearing, the final
+holding clearing bound and the leaf output bound. No
+interiority, Euler equality, strip equality or output
+lower bound is assumed. The bump counterfactual is
+unpaid, counterparty NOWHERE. -/
+theorem weightedJoint_piLeaf_ge_of_seqEquilibrium
+    (t : ℝ) (ht : 0 < t)
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit)
+    (heq : seqEquilibrium (weightedJointEconomy t ht)
+      P z plans) (d e : Bool) :
+    t * Real.exp (-5) / 4 ≤ P.piLeaf d e () := by
+  have hfeas : ∀ i, seqFeasible (weightedJointEconomy t ht)
+      P z i (plans i) := fun i => (heq.2.1 i).1
+  have hmem := (mem_treeTupleSet.mp (heq.1 ()).1)
+  obtain ⟨⟨hsM, hsL, hiR, hiM, hoM, hoL, hrecM, hrecL⟩,
+    hcapR, hcapM⟩ := hmem
+  have hpiMid : ∀ d', P.piMid d' () = 1 := by
+    intro d'
+    have h := P.piMid_sum d'
+    simpa using h
+  have hmidclear : (∑ i, (plans i).xMid d ())
+      + (z ()).2.2.2.1 d () = 2 := by
+    have h := heq.2.2.2.2.1 d ()
+    have homega : (∑ i,
+        (weightedJointEconomy t ht).E.omegaMid i d ()) = 2 := by
+      simp [weightedJointEconomy, weightedTreeEconomy,
+        expTreeEconomy, leafWitnessEconomy, witnessEconomy]
+    rw [homega] at h
+    simpa using h
+  have hleafclear : (∑ i, (plans i).xLeaf d e ()) = 2 := by
+    have h := heq.2.2.2.2.2.1 d e ()
+    have hendow : (∑ i,
+        (weightedJointEconomy t ht).E.endowLeaf i d e ())
+        = 2 := by
+      simp [weightedJointEconomy, weightedTreeEconomy,
+        expTreeEconomy, leafWitnessEconomy, witnessEconomy]
+    rw [hendow] at h
+    exact h
+  have hc1clear := heq.2.2.2.2.2.2.2.2.1 d ()
+  have hinvRoot_le : (z ()).2.2.1 () ≤ 1 := hcapR ()
+  have hinvMid_le : (z ()).2.2.2.1 d () ≤ 1 := hcapM d ()
+  have hxLeaf_le : ∀ i, (plans i).xLeaf d e () ≤ 2 := by
+    intro i
+    have hsingle := Finset.single_le_sum
+      (fun j _ => (hfeas j).2.2.1 d e ()) (Finset.mem_univ i)
+    linarith [hleafclear, hsingle]
+  have hc1_le : ∀ i, (plans i).c1 d () ≤ 1 := by
+    intro i
+    have hsingle := Finset.single_le_sum
+      (fun j _ => (hfeas j).2.2.2.2.2.1 d ())
+      (Finset.mem_univ i)
+    linarith [hc1clear, hsingle]
+  have houtLeaf_nn : 0 ≤ sectorOutLeaf z () d e () :=
+    (hoL d e ()).1
+  have houtLeaf_le : sectorOutLeaf z () d e () ≤ 3 := by
+    have h1 : sectorOutLeaf z () d e () ≤ (z ()).2.1 d e () :=
+      (hoL d e ()).2.1
+    have h2 : (z ()).2.1 d e ()
+        ≤ (z ()).1 d () + (z ()).2.2.2.1 d () :=
+      hrecL d e ()
+    have h3 : (z ()).1 d () ≤ 1 + (z ()).2.2.1 () :=
+      hrecM d ()
+    linarith [h1, h2, h3, hinvRoot_le, hinvMid_le]
+  obtain ⟨i, hi_ge⟩ : ∃ i, 1 / 2 ≤ (plans i).xMid d () := by
+    by_contra hcon
+    push Not at hcon
+    have hsum : (∑ j, (plans j).xMid d ()) < 1 := by
+      rw [Fin.sum_univ_two]
+      linarith [hcon 0, hcon 1]
+    linarith [hmidclear, hinvMid_le, hsum]
+  set pi := P.piLeaf d e () with hpi_def
+  have hpi_pos : 0 < pi := P.piLeaf_pos d e ()
+  set delta := min 1 (1 / (2 * (1 + pi))) with hdelta_def
+  have hdelta_pos : 0 < delta := by
+    rw [hdelta_def]
+    refine lt_min one_pos ?_
+    positivity
+  have hdelta_le_one : delta ≤ 1 := min_le_left _ _
+  have hdelta_le_inv : delta ≤ 1 / (2 * (1 + pi)) :=
+    min_le_right _ _
+  have hpi_delta_le : pi * delta ≤ 1 / 2 := by
+    have h := mul_le_mul_of_nonneg_left hdelta_le_inv
+      hpi_pos.le
+    refine le_trans h ?_
+    rw [mul_one_div,
+      div_le_iff₀ (by positivity : (0:ℝ) < 2 * (1 + pi))]
+    nlinarith [hpi_pos.le]
+  set plan' := reverseLeafBumpPlan (plans i) d e pi delta
+    with hplan'_def
+  have hfeas' : seqFeasible (weightedJointEconomy t ht)
+      P z i plan' := by
+    refine ⟨(hfeas i).1, fun d' g => ?_, fun d' e' g => ?_,
+      (hfeas i).2.2.2.1, (hfeas i).2.2.2.2.1,
+      (hfeas i).2.2.2.2.2.1, (hfeas i).2.2.2.2.2.2.1,
+      fun d' => ?_⟩
+    · show 0 ≤ (plans i).xMid d' g
+        - (if d' = d then pi * delta else 0)
+      by_cases hd : d' = d
+      · rw [ite_eq_left hd, hd]
+        have hg : g = () := Subsingleton.elim g ()
+        subst hg
+        linarith [hi_ge, hpi_delta_le]
+      · rw [ite_eq_right hd, sub_zero]
+        exact (hfeas i).2.1 d' g
+    · show 0 ≤ (plans i).xLeaf d' e' g
+        + (if d' = d ∧ e' = e then delta else 0)
+      by_cases hd : d' = d ∧ e' = e
+      · rw [ite_eq_left hd]
+        exact add_nonneg ((hfeas i).2.2.1 d' e' g)
+          hdelta_pos.le
+      · rw [ite_eq_right hd, add_zero]
+        exact (hfeas i).2.2.1 d' e' g
+    · have h := (hfeas i).2.2.2.2.2.2.2 d'
+      unfold seqMidBudget seqMidSpend seqMidResources at h
+      rw [hplan'_def]
+      unfold seqMidBudget seqMidSpend seqMidResources
+        reverseLeafBumpPlan
+      simp only [Finset.univ_unique, Finset.sum_singleton,
+        hpiMid d'] at h ⊢
+      by_cases hd : d' = d
+      · subst hd
+        by_cases he : e = false
+        · subst he
+          simp [hpi_def] at h ⊢
+          linarith [h]
+        · have he' : e = true := by
+            cases e with
+            | false => exact absurd rfl he
+            | true => rfl
+          subst he'
+          simp [hpi_def] at h ⊢
+          linarith [h]
+      · simp [hd] at h ⊢
+        linarith [h]
+  have hopt := heq.2.2.1 i plan' hfeas'
+  set c := planLeafWithDividends (sectorOutMid z)
+    (sectorOutLeaf z) (seqBundle (plans i)) with hc_def
+  set c' := planLeafWithDividends (sectorOutMid z)
+    (sectorOutLeaf z) (seqBundle plan') with hc'_def
+  have hopt' : weightedExpUtility t c'
+      ≤ weightedExpUtility t c := hopt
+  have hroot_c' : c' (Sum.inl ()) () = c (Sum.inl ()) () := rfl
+  have hmid_c : c (Sum.inr (Sum.inl d)) ()
+      = (plans i).xMid d ()
+        + (plans i).a0 () * sectorOutMid z () d () := by
+    simp [hc_def, planLeafWithDividends, seqBundle]
+  have hmid_c' : ∀ d', c' (Sum.inr (Sum.inl d')) ()
+      = c (Sum.inr (Sum.inl d')) ()
+        - (if d' = d then pi * delta else 0) := by
+    intro d'
+    simp [hc'_def, hc_def, hplan'_def, planLeafWithDividends,
+      seqBundle, reverseLeafBumpPlan]
+    by_cases hd : d' = d <;> simp [hd]; ring
+  have hleaf_c : c (Sum.inr (Sum.inr (d, e))) ()
+      = (plans i).xLeaf d e ()
+        + (plans i).c1 d () * sectorOutLeaf z () d e () := by
+    simp [hc_def, planLeafWithDividends, seqBundle]
+  have hleaf_c' : ∀ d' e',
+      c' (Sum.inr (Sum.inr (d', e'))) ()
+        = c (Sum.inr (Sum.inr (d', e'))) ()
+          + (if d' = d ∧ e' = e then delta else 0) := by
+    intro d' e'
+    simp [hc'_def, hc_def, hplan'_def, planLeafWithDividends,
+      seqBundle, reverseLeafBumpPlan]
+    by_cases hd : d' = d ∧ e' = e <;> simp [hd]; ring
+  set xM := c (Sum.inr (Sum.inl d)) () with hxM_def
+  set xL := c (Sum.inr (Sum.inr (d, e))) () with hxL_def
+  have hxM_nn : 0 ≤ xM := by
+    rw [hxM_def, hmid_c]
+    exact add_nonneg ((hfeas i).2.1 d ())
+      (mul_nonneg ((hfeas i).2.2.2.1 ()) (hoM d ()).1)
+  have hxL_le : xL ≤ 5 := by
+    rw [hxL_def, hleaf_c]
+    have hprod : (plans i).c1 d ()
+        * sectorOutLeaf z () d e () ≤ 3 := by
+      calc (plans i).c1 d () * sectorOutLeaf z () d e ()
+          ≤ 1 * 3 :=
+            mul_le_mul (hc1_le i) houtLeaf_le houtLeaf_nn
+              zero_le_one
+        _ = 3 := by norm_num
+    linarith [hxLeaf_le i, hprod]
+  have hineq : t ^ 2 * Real.exp (-xL)
+        * (1 - Real.exp (-delta))
+      ≤ t * Real.exp (-xM) * (Real.exp (pi * delta) - 1) := by
+    unfold weightedExpUtility at hopt'
+    rw [hroot_c', hmid_c' false, hmid_c' true,
+      hleaf_c' false false, hleaf_c' false true,
+      hleaf_c' true false, hleaf_c' true true] at hopt'
+    have eM : Real.exp (-(xM - pi * delta))
+        = Real.exp (-xM) * Real.exp (pi * delta) := by
+      rw [show -(xM - pi * delta) = -xM + pi * delta
+        by ring, Real.exp_add]
+    have eL : Real.exp (-(xL + delta))
+        = Real.exp (-xL) * Real.exp (-delta) := by
+      rw [show -(xL + delta) = -xL + -delta by ring,
+        Real.exp_add]
+    by_cases hd : d = false
+    · subst hd
+      by_cases he : e = false
+      · subst he
+        simp only [ite_true, ite_false, and_true, true_and,
+          Bool.true_eq_false] at hopt'
+        have hxM' : xM = c (Sum.inr (Sum.inl false)) () := rfl
+        have hxL' : xL
+            = c (Sum.inr (Sum.inr (false, false))) () := rfl
+        rw [← hxM', ← hxL', eM, eL] at hopt'
+        simp only [sub_zero, add_zero, false_and,
+          ite_false] at hopt'
+        linear_combination hopt'
+      · have he' : e = true := by
+          cases e with
+          | false => exact absurd rfl he
+          | true => rfl
+        subst he'
+        simp only [ite_true, ite_false, and_true,
+          and_false, Bool.false_eq_true,
+          Bool.true_eq_false] at hopt'
+        have hxM' : xM = c (Sum.inr (Sum.inl false)) () := rfl
+        have hxL' : xL
+            = c (Sum.inr (Sum.inr (false, true))) () := rfl
+        rw [← hxM', ← hxL', eM, eL] at hopt'
+        simp only [sub_zero, add_zero] at hopt'
+        linear_combination hopt'
+    · have hd' : d = true := by
+        cases d with
+        | false => exact absurd rfl hd
+        | true => rfl
+      subst hd'
+      by_cases he : e = false
+      · subst he
+        simp only [ite_true, ite_false, and_true, true_and,
+          false_and, Bool.false_eq_true,
+          Bool.true_eq_false] at hopt'
+        have hxM' : xM = c (Sum.inr (Sum.inl true)) () := rfl
+        have hxL' : xL
+            = c (Sum.inr (Sum.inr (true, false))) () := rfl
+        rw [← hxM', ← hxL', eM, eL] at hopt'
+        simp only [sub_zero, add_zero] at hopt'
+        linear_combination hopt'
+      · have he' : e = true := by
+          cases e with
+          | false => exact absurd rfl he
+          | true => rfl
+        subst he'
+        simp only [ite_true, ite_false, and_true,
+          and_false, Bool.false_eq_true] at hopt'
+        have hxM' : xM = c (Sum.inr (Sum.inl true)) () := rfl
+        have hxL' : xL
+            = c (Sum.inr (Sum.inr (true, true))) () := rfl
+        rw [← hxM', ← hxL', eM, eL] at hopt'
+        simp only [sub_zero, add_zero] at hopt'
+        linear_combination hopt'
+  have hgain : t ^ 2 * Real.exp (-5) * (delta / 2)
+      ≤ t ^ 2 * Real.exp (-xL) * (1 - Real.exp (-delta)) := by
+    have hexp : Real.exp (-5) ≤ Real.exp (-xL) :=
+      Real.exp_le_exp.mpr (by linarith [hxL_le])
+    have hhalf := half_le_one_sub_exp_neg hdelta_pos.le
+      hdelta_le_one
+    exact mul_le_mul
+      (mul_le_mul_of_nonneg_left hexp (sq_nonneg t))
+      hhalf (by positivity)
+      (mul_nonneg (sq_nonneg t) (Real.exp_pos _).le)
+  have hloss : t * Real.exp (-xM)
+        * (Real.exp (pi * delta) - 1)
+      ≤ t * (2 * pi * delta) := by
+    have hexp : Real.exp (-xM) ≤ 1 := by
+      have h := Real.exp_le_exp.mpr
+        (show -xM ≤ (0 : ℝ) by linarith)
+      simpa using h
+    have hfrac : Real.exp (pi * delta) - 1
+        ≤ 2 * (pi * delta) :=
+      exp_sub_one_le_two_mul
+        (mul_nonneg hpi_pos.le hdelta_pos.le)
+        (by linarith [hpi_delta_le])
+    have hnn : (0 : ℝ) ≤ Real.exp (pi * delta) - 1 := by
+      have h := Real.add_one_le_exp (pi * delta)
+      linarith
+    have hprod : Real.exp (-xM) * (Real.exp (pi * delta) - 1)
+        ≤ 2 * pi * delta := by
+      calc Real.exp (-xM) * (Real.exp (pi * delta) - 1)
+          ≤ 1 * (2 * (pi * delta)) :=
+            mul_le_mul hexp hfrac hnn zero_le_one
+        _ = 2 * pi * delta := by ring
+    calc t * Real.exp (-xM) * (Real.exp (pi * delta) - 1)
+        = t * (Real.exp (-xM)
+            * (Real.exp (pi * delta) - 1)) := by ring
+      _ ≤ t * (2 * pi * delta) :=
+          mul_le_mul_of_nonneg_left hprod ht.le
+  have hkey : t ^ 2 * Real.exp (-5) * (delta / 2)
+      ≤ t * (2 * pi * delta) :=
+    le_trans hgain (le_trans hineq hloss)
+  have hcancel : t * Real.exp (-5) / 2 ≤ 2 * pi := by
+    have hpos : (0 : ℝ) < t * delta := mul_pos ht hdelta_pos
+    refine le_of_mul_le_mul_right ?_ hpos
+    have h1 : (t * Real.exp (-5) / 2) * (t * delta)
+        = t ^ 2 * Real.exp (-5) * (delta / 2) := by ring
+    have h2 : (2 * pi) * (t * delta)
+        = t * (2 * pi * delta) := by ring
+    rw [h1, h2]
+    exact hkey
+  rw [hpi_def] at hcancel ⊢
+  linarith [hcancel]
+
+/-- R34 bond and leaf price bounds at every equilibrium
+of a weighted member, lower bounds by the reverse bumps
+by name and upper bounds by the R32 bond and leaf bounds
+by name: both prices lie in a positive interval scaled
+by the weight. -/
+theorem weightedJoint_bond_leaf_bounds_of_seqEquilibrium
+    (t : ℝ) (ht : 0 < t)
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit)
+    (heq : seqEquilibrium (weightedJointEconomy t ht)
+      P z plans) :
+    (∀ d, t * Real.exp (-4) / 4 ≤ P.rho d
+        ∧ P.rho d ≤ 4 * Real.exp 2 * t)
+      ∧ ∀ d e, t * Real.exp (-5) / 4 ≤ P.piLeaf d e ()
+        ∧ P.piLeaf d e () ≤ 4 * Real.exp 4 * t :=
+  ⟨fun d => ⟨weightedJoint_rho_ge_of_seqEquilibrium
+        t ht P z plans heq d,
+      weightedJoint_rho_le_of_seqEquilibrium
+        t ht P z plans heq d⟩,
+    fun d e => ⟨weightedJoint_piLeaf_ge_of_seqEquilibrium
+        t ht P z plans heq d e,
+      weightedJoint_piLeaf_le_of_seqEquilibrium
+        t ht P z plans heq d e⟩⟩
+
+/-- R34 uniform lower bound over the weighted class
+with weight bounded below: one epsilon, the bound
+times `exp (-5) / 4`, bounds the bond price and every
+leaf price below at every equilibrium of every member
+with weight at least the bound. This is the exact
+complement of the scaling NEGATIVE below, where the
+weight is not bounded below. -/
+theorem weightedJoint_bond_leaf_uniform_lower_bound_of_weight_ge
+    (t0 : ℝ) (ht0 : 0 < t0) :
+    ∃ epsilon : ℝ, 0 < epsilon ∧
+      ∀ (t : ℝ) (ht : 0 < t), t0 ≤ t ->
+        ∀ (P : SeqPrices Bool Bool Unit Unit)
+          (z : Unit -> TreeTuple Bool Bool Unit)
+          (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+          seqEquilibrium (weightedJointEconomy t ht)
+            P z plans ->
+          (∀ d, epsilon ≤ P.rho d)
+            ∧ ∀ d e, epsilon ≤ P.piLeaf d e () := by
+  refine ⟨t0 * Real.exp (-5) / 4, by positivity,
+    fun t ht ht0t P z plans heq => ?_⟩
+  obtain ⟨hrho, hpi⟩ :=
+    weightedJoint_bond_leaf_bounds_of_seqEquilibrium
+      t ht P z plans heq
+  have hexp : Real.exp (-5) ≤ Real.exp (-4) :=
+    Real.exp_le_exp.mpr (by norm_num)
+  constructor
+  · intro d
+    refine le_trans ?_ (hrho d).1
+    have h1 : t0 * Real.exp (-5) ≤ t * Real.exp (-4) :=
+      mul_le_mul ht0t hexp (Real.exp_pos _).le ht.le
+    linarith
+  · intro d e
+    refine le_trans ?_ (hpi d e).1
+    have h1 : t0 * Real.exp (-5) ≤ t * Real.exp (-5) :=
+      mul_le_mul_of_nonneg_right ht0t (Real.exp_pos _).le
+    linarith
+
+/-- R34 bond and leaf price bounds at every equilibrium
+of the fixed exponential economy, by the weighted bounds
+by name at weight one through the equilibrium transfer
+by name: the bond price lies between `exp (-4) / 4` and
+`4 * exp 2`, every leaf price between `exp (-5) / 4`
+and `4 * exp 4`. No sequence of equilibria of the fixed
+economy has bond or leaf prices falling to zero. The
+constants are crude and sharpness is not claimed. -/
+theorem expJoint_bond_leaf_bounds_of_seqEquilibrium
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit)
+    (heq : seqEquilibrium expJointEconomy P z plans) :
+    (∀ d, Real.exp (-4) / 4 ≤ P.rho d
+        ∧ P.rho d ≤ 4 * Real.exp 2)
+      ∧ ∀ d e, Real.exp (-5) / 4 ≤ P.piLeaf d e ()
+        ∧ P.piLeaf d e () ≤ 4 * Real.exp 4 := by
+  obtain ⟨hrho, hpi⟩ :=
+    weightedJoint_bond_leaf_bounds_of_seqEquilibrium
+      1 one_pos P z plans
+      (seqEquilibrium_weighted_one_of_expJoint P z plans heq)
+  exact ⟨fun d => ⟨by simpa using (hrho d).1,
+      by simpa using (hrho d).2⟩,
+    fun d e => ⟨by simpa using (hpi d e).1,
+      by simpa using (hpi d e).2⟩⟩
+
+/-- R34 uniform lower bound over equilibria of the
+fixed exponential economy in epsilon form: one positive
+epsilon bounds the bond price and every leaf price below
+at every equilibrium. -/
+theorem expJoint_bond_leaf_uniform_lower_bound_exists :
+    ∃ epsilon : ℝ, 0 < epsilon ∧
+      ∀ (P : SeqPrices Bool Bool Unit Unit)
+        (z : Unit -> TreeTuple Bool Bool Unit)
+        (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+        seqEquilibrium expJointEconomy P z plans ->
+        (∀ d, epsilon ≤ P.rho d)
+          ∧ ∀ d e, epsilon ≤ P.piLeaf d e () := by
+  refine ⟨Real.exp (-5) / 4, by positivity,
+    fun P z plans heq => ?_⟩
+  obtain ⟨hrho, hpi⟩ :=
+    expJoint_bond_leaf_bounds_of_seqEquilibrium
+      P z plans heq
+  have hexp : Real.exp (-5) ≤ Real.exp (-4) :=
+    Real.exp_le_exp.mpr (by norm_num)
+  exact ⟨fun d => by linarith [(hrho d).1],
+    fun d e => (hpi d e).1⟩
+
+/-- R34 all price bounds at every equilibrium of the
+fixed exponential economy, composing the R33 strip
+bounds by name with the bond and leaf bounds by name:
+every price field lies in a fixed positive interval,
+the spot prices being one by normalisation over unit
+goods, so one epsilon bounds every price below. The
+unit goods normalisation is not a general spot price
+lower bound, and sharpness is not claimed. -/
+theorem expJoint_all_prices_bounds_of_seqEquilibrium
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit)
+    (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit)
+    (heq : seqEquilibrium expJointEconomy P z plans) :
+    P.piRoot () = 1
+      ∧ (∀ d, P.piMid d () = 1)
+      ∧ Real.exp (-4) / 2 ≤ P.q0 ()
+      ∧ P.q0 () ≤ 16 * Real.exp 2
+      ∧ (∀ d, Real.exp (-5) / 2 ≤ P.r1 d ()
+          ∧ P.r1 d () ≤ 24 * Real.exp 4)
+      ∧ (∀ d, Real.exp (-4) / 4 ≤ P.rho d
+          ∧ P.rho d ≤ 4 * Real.exp 2)
+      ∧ ∀ d e, Real.exp (-5) / 4 ≤ P.piLeaf d e ()
+          ∧ P.piLeaf d e () ≤ 4 * Real.exp 4 := by
+  obtain ⟨hq0_ge, hq0_le, hr1⟩ :=
+    expJoint_strip_bounds_of_seqEquilibrium P z plans heq
+  obtain ⟨hrho, hpi⟩ :=
+    expJoint_bond_leaf_bounds_of_seqEquilibrium
+      P z plans heq
+  have hpiRoot : P.piRoot () = 1 := by
+    have h := P.piRoot_sum
+    simpa using h
+  have hpiMid : ∀ d, P.piMid d () = 1 := by
+    intro d
+    have h := P.piMid_sum d
+    simpa using h
+  exact ⟨hpiRoot, hpiMid, hq0_ge, hq0_le, hr1, hrho, hpi⟩
+
+/-- R34 scaling family statement, the exact productive
+scaling claim for the bond and leaf prices: for every
+epsilon positive there is a weight `t > 0` and a
+sequential equilibrium of the weighted member with
+intermediate and leaf output at least one everywhere
+and the bond price and every leaf price positive and
+below epsilon at the same equilibrium. Existence is
+`jointLeaf_sequential_market_exists` by name under box
+largeness, output at least one is the comparator lemma
+by name, positivity is the `SeqPrices` field, and
+smallness is the R32 upper bounds by name at
+`t = epsilon / (8 * exp 4)`. -/
+theorem weightedJoint_bond_leaf_small_exists :
+    ∀ epsilon : ℝ, 0 < epsilon ->
+      ∃ (t : ℝ) (ht : 0 < t)
+        (P : SeqPrices Bool Bool Unit Unit)
+        (z : Unit -> TreeTuple Bool Bool Unit)
+        (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+        seqEquilibrium (weightedJointEconomy t ht) P z plans
+        ∧ (∀ d, 1 ≤ sectorOutMid z () d ())
+        ∧ (∀ d e, 1 ≤ sectorOutLeaf z () d e ())
+        ∧ (∀ d, 0 < P.rho d ∧ P.rho d < epsilon)
+        ∧ ∀ d e, 0 < P.piLeaf d e ()
+            ∧ P.piLeaf d e () < epsilon := by
+  intro epsilon hepsilon
+  set t := epsilon / (8 * Real.exp 4) with ht_def
+  have ht : 0 < t := by
+    rw [ht_def]
+    positivity
+  obtain ⟨P, z, plans, heq⟩ :=
+    jointLeaf_sequential_market_exists
+      (weightedJointEconomy t ht) (weightedJoint_boxLarge t ht)
+  obtain ⟨houtMid, houtLeaf⟩ :=
+    weightedJoint_output_ge_one_of_seqEquilibrium
+      t ht P z plans heq
+  obtain ⟨hrho, hpi⟩ :=
+    weightedJoint_bond_leaf_bounds_of_seqEquilibrium
+      t ht P z plans heq
+  have hexp24 : Real.exp 2 ≤ Real.exp 4 :=
+    Real.exp_le_exp.mpr (by norm_num)
+  have hrho_lt : ∀ d, P.rho d < epsilon := by
+    intro d
+    refine lt_of_le_of_lt (hrho d).2 ?_
+    rw [ht_def]
+    have hpos : (0 : ℝ) < Real.exp 4 := Real.exp_pos 4
+    field_simp
+    nlinarith [hepsilon, hexp24, Real.exp_pos 2, hpos,
+      mul_pos hepsilon (Real.exp_pos 2)]
+  have hpi_lt : ∀ d e, P.piLeaf d e () < epsilon := by
+    intro d e
+    refine lt_of_le_of_lt (hpi d e).2 ?_
+    rw [ht_def]
+    have hpos : (0 : ℝ) < Real.exp 4 := Real.exp_pos 4
+    field_simp
+    nlinarith [hepsilon, hpos]
+  exact ⟨t, ht, P, z, plans, heq, houtMid, houtLeaf,
+    fun d => ⟨P.rho_pos d, hrho_lt d⟩,
+    fun d e => ⟨P.piLeaf_pos d e (), hpi_lt d e⟩⟩
+
+/-- R34 NEGATIVE, dropping exactly the weight bound: no
+uniform lower bound epsilon holds for the bond and leaf
+prices over the productive weighted class, even
+restricting to equilibria with intermediate and leaf
+output at least one everywhere. Derived from the family
+statement by name, not the other way round. Fixed or
+bounded below weight is load bearing; productive output
+is not, since the reverse bumps gain direct goods. -/
+theorem weightedJoint_bond_leaf_no_uniform_lower_bound_NEGATIVE :
+    ¬ ∃ epsilon : ℝ, 0 < epsilon ∧
+      ∀ (t : ℝ) (ht : 0 < t)
+        (P : SeqPrices Bool Bool Unit Unit)
+        (z : Unit -> TreeTuple Bool Bool Unit)
+        (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+        seqEquilibrium (weightedJointEconomy t ht) P z plans ->
+        (∀ d, 1 ≤ sectorOutMid z () d ()) ->
+        (∀ d e, 1 ≤ sectorOutLeaf z () d e ()) ->
+        (∀ d, epsilon ≤ P.rho d)
+          ∧ ∀ d e, epsilon ≤ P.piLeaf d e () := by
+  rintro ⟨epsilon, hepsilon, hunif⟩
+  obtain ⟨t, ht, P, z, plans, heq, houtMid, houtLeaf,
+    hrho, -⟩ :=
+    weightedJoint_bond_leaf_small_exists epsilon hepsilon
+  have h := hunif t ht P z plans heq houtMid houtLeaf
+  linarith [(h.1 false), (hrho false).2]
+
+/-- R34 headline, composing the R33 headline by name
+with every conjunction retained verbatim, and outside
+its existential the fixed economy bond and leaf price
+bounds at every equilibrium, the all price bounds, the
+uniform lower bound in epsilon form, the uniform lower
+bound over every weighted class with weight bounded
+below, the productive scaling family statement and the
+falsity of a uniform lower bound over that class. The
+bound is exactly at fixed or bounded below weight. -/
+theorem jointLeaf_fixed_bond_leaf_bounds_exists :
+    (∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium expJointEconomy P z plans
+      ∧ (∀ i, hhStateLipschitzRegularity expJointEconomy P z
+            (sectorOutMid z) (sectorOutLeaf z) i)
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhSolventSet expJointEconomy P z i))
+      ∧ (∀ i, LipschitzOnWith
+            (Real.toNNReal (7 * hhLipC0 P (sectorOutMid z)
+              (sectorOutLeaf z)))
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhNonnegRootSolventSet expJointEconomy P z i))
+      ∧ (∀ i, ((plans i).xRoot, (plans i).a0, (plans i).a1,
+            (plans i).b)
+          ∈ hhNonnegRootSolventSet expJointEconomy P z i)
+      ∧ (∀ i, (∀ R B : ℝ, 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointDomain P z i R B))
+          ∧ ∃ R B : ℝ, 0 ≤ R ∧ 0 ≤ B
+            ∧ (((plans i).xRoot, (plans i).a0, (plans i).a1,
+                  (plans i).b),
+                sectorOutMid z, sectorOutLeaf z)
+              ∈ hhNonnegRootJointDomain P z i R B
+            ∧ LipschitzOnWith
+                (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+                (hhJointDividendValue P z i)
+                (hhNonnegRootJointDomain P z i R B))
+      ∧ (∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * Real.exp (R * B)
+                * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointSignedMidDomain P z i R B))
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhJointDividendValue P z i)
+            {q : hhJointStateDividend
+              | q.1 ∈ hhNonnegRootSolventSet
+                  expJointEconomy P z i
+                ∧ (∀ k, q.1.2.1 k ≤ 1)
+                ∧ (∀ k d g, 0 ≤ q.2.1 k d g)
+                ∧ (∀ k d e g, 0 ≤ q.2.2 k d e g)
+                ∧ q.2.2 ∈ Metric.closedBall 0 1})
+      ∧ (∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * Real.exp B
+                * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointSignedLeafDomain P z i R B))
+      ∧ ((∀ d, P.r1 d () = 0) ->
+            ∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointUnboxedLeafDomain P z i R B))
+      ∧ ((∃ d, 0 < P.r1 d ()) ->
+            ∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointUnboxedLeafDomain P z i 1 1))
+      ∧ (∀ d e, 1 ≤ sectorOutLeaf z () d e ())
+      ∧ (∀ d, 0 < P.r1 d ())
+      ∧ ¬ (∀ d, P.r1 d () = 0)
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhJointDividendValue P z i)
+            (hhNonnegRootJointUnboxedLeafDomain P z i 1 1))
+      ∧ (∀ d, 1 ≤ sectorOutMid z () d ())
+      ∧ 0 < P.q0 ())
+      ∧ (∀ epsilon : ℝ, 0 < epsilon ->
+        ∃ (t : ℝ) (ht : 0 < t)
+          (P : SeqPrices Bool Bool Unit Unit)
+          (z : Unit -> TreeTuple Bool Bool Unit)
+          (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+          seqEquilibrium (weightedJointEconomy t ht) P z plans
+          ∧ (∀ d, 1 ≤ sectorOutMid z () d ())
+          ∧ (∀ d e, 1 ≤ sectorOutLeaf z () d e ())
+          ∧ 0 < P.q0 () ∧ P.q0 () < epsilon
+          ∧ (∀ d, 0 < P.r1 d ())
+          ∧ ∀ d, P.r1 d () < epsilon)
+      ∧ (¬ ∃ epsilon : ℝ, 0 < epsilon ∧
+        ∀ (t : ℝ) (ht : 0 < t)
+          (P : SeqPrices Bool Bool Unit Unit)
+          (z : Unit -> TreeTuple Bool Bool Unit)
+          (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+          seqEquilibrium (weightedJointEconomy t ht) P z plans ->
+          (∀ d, 1 ≤ sectorOutMid z () d ()) ->
+          (∀ d e, 1 ≤ sectorOutLeaf z () d e ()) ->
+          epsilon ≤ P.q0 () ∧ ∀ d, epsilon ≤ P.r1 d ())
+      ∧ (∀ (P : SeqPrices Bool Bool Unit Unit)
+          (z : Unit -> TreeTuple Bool Bool Unit)
+          (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+          seqEquilibrium expJointEconomy P z plans ->
+          Real.exp (-4) / 2 ≤ P.q0 ()
+            ∧ P.q0 () ≤ 16 * Real.exp 2
+            ∧ ∀ d, Real.exp (-5) / 2 ≤ P.r1 d ()
+              ∧ P.r1 d () ≤ 24 * Real.exp 4)
+      ∧ (∃ epsilon : ℝ, 0 < epsilon ∧
+          ∀ (P : SeqPrices Bool Bool Unit Unit)
+            (z : Unit -> TreeTuple Bool Bool Unit)
+            (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+            seqEquilibrium expJointEconomy P z plans ->
+            epsilon ≤ P.q0 ()
+              ∧ ∀ d, epsilon ≤ P.r1 d ())
+      ∧ (∀ (t0 : ℝ), 0 < t0 ->
+          ∃ epsilon : ℝ, 0 < epsilon ∧
+            ∀ (t : ℝ) (ht : 0 < t), t0 ≤ t ->
+              ∀ (P : SeqPrices Bool Bool Unit Unit)
+                (z : Unit -> TreeTuple Bool Bool Unit)
+                (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+                seqEquilibrium (weightedJointEconomy t ht)
+                  P z plans ->
+                epsilon ≤ P.q0 ()
+                  ∧ ∀ d, epsilon ≤ P.r1 d ())
+      ∧ (∀ (P : SeqPrices Bool Bool Unit Unit)
+          (z : Unit -> TreeTuple Bool Bool Unit)
+          (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+          seqEquilibrium expJointEconomy P z plans ->
+          (∀ d, Real.exp (-4) / 4 ≤ P.rho d
+              ∧ P.rho d ≤ 4 * Real.exp 2)
+            ∧ ∀ d e, Real.exp (-5) / 4 ≤ P.piLeaf d e ()
+              ∧ P.piLeaf d e () ≤ 4 * Real.exp 4)
+      ∧ (∀ (P : SeqPrices Bool Bool Unit Unit)
+          (z : Unit -> TreeTuple Bool Bool Unit)
+          (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+          seqEquilibrium expJointEconomy P z plans ->
+          P.piRoot () = 1
+            ∧ (∀ d, P.piMid d () = 1)
+            ∧ Real.exp (-4) / 2 ≤ P.q0 ()
+            ∧ P.q0 () ≤ 16 * Real.exp 2
+            ∧ (∀ d, Real.exp (-5) / 2 ≤ P.r1 d ()
+                ∧ P.r1 d () ≤ 24 * Real.exp 4)
+            ∧ (∀ d, Real.exp (-4) / 4 ≤ P.rho d
+                ∧ P.rho d ≤ 4 * Real.exp 2)
+            ∧ ∀ d e, Real.exp (-5) / 4 ≤ P.piLeaf d e ()
+                ∧ P.piLeaf d e () ≤ 4 * Real.exp 4)
+      ∧ (∃ epsilon : ℝ, 0 < epsilon ∧
+          ∀ (P : SeqPrices Bool Bool Unit Unit)
+            (z : Unit -> TreeTuple Bool Bool Unit)
+            (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+            seqEquilibrium expJointEconomy P z plans ->
+            (∀ d, epsilon ≤ P.rho d)
+              ∧ ∀ d e, epsilon ≤ P.piLeaf d e ())
+      ∧ (∀ (t0 : ℝ), 0 < t0 ->
+          ∃ epsilon : ℝ, 0 < epsilon ∧
+            ∀ (t : ℝ) (ht : 0 < t), t0 ≤ t ->
+              ∀ (P : SeqPrices Bool Bool Unit Unit)
+                (z : Unit -> TreeTuple Bool Bool Unit)
+                (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+                seqEquilibrium (weightedJointEconomy t ht)
+                  P z plans ->
+                (∀ d, epsilon ≤ P.rho d)
+                  ∧ ∀ d e, epsilon ≤ P.piLeaf d e ())
+      ∧ (∀ epsilon : ℝ, 0 < epsilon ->
+          ∃ (t : ℝ) (ht : 0 < t)
+            (P : SeqPrices Bool Bool Unit Unit)
+            (z : Unit -> TreeTuple Bool Bool Unit)
+            (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+            seqEquilibrium (weightedJointEconomy t ht)
+              P z plans
+            ∧ (∀ d, 1 ≤ sectorOutMid z () d ())
+            ∧ (∀ d e, 1 ≤ sectorOutLeaf z () d e ())
+            ∧ (∀ d, 0 < P.rho d ∧ P.rho d < epsilon)
+            ∧ ∀ d e, 0 < P.piLeaf d e ()
+                ∧ P.piLeaf d e () < epsilon)
+      ∧ ¬ ∃ epsilon : ℝ, 0 < epsilon ∧
+          ∀ (t : ℝ) (ht : 0 < t)
+            (P : SeqPrices Bool Bool Unit Unit)
+            (z : Unit -> TreeTuple Bool Bool Unit)
+            (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+            seqEquilibrium (weightedJointEconomy t ht)
+              P z plans ->
+            (∀ d, 1 ≤ sectorOutMid z () d ()) ->
+            (∀ d e, 1 ≤ sectorOutLeaf z () d e ()) ->
+            (∀ d, epsilon ≤ P.rho d)
+              ∧ ∀ d e, epsilon ≤ P.piLeaf d e () := by
+  obtain ⟨a, b, c, d, e, f⟩ :=
+    jointLeaf_fixed_strip_bounds_exists
+  exact ⟨a, b, c, d, e, f,
+    fun P z plans heq =>
+      expJoint_bond_leaf_bounds_of_seqEquilibrium
+        P z plans heq,
+    fun P z plans heq =>
+      expJoint_all_prices_bounds_of_seqEquilibrium
+        P z plans heq,
+    expJoint_bond_leaf_uniform_lower_bound_exists,
+    fun t0 ht0 =>
+      weightedJoint_bond_leaf_uniform_lower_bound_of_weight_ge
+        t0 ht0,
+    weightedJoint_bond_leaf_small_exists,
+    weightedJoint_bond_leaf_no_uniform_lower_bound_NEGATIVE⟩
+
+/-- R34 witness, applying the R33 witness by name with
+every conjunction retained verbatim, beside the bond
+and leaf price bounds and the all price bounds at that
+same returned equilibrium of the fixed economy and a
+concrete productive family member at epsilon one with
+output at least one and bond and leaf prices positive
+and below one. -/
+theorem jointLeaf_fixed_bond_leaf_bounds_witness :
+    (∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium expJointEconomy P z plans
+      ∧ (∀ i, hhStateLipschitzRegularity expJointEconomy P z
+            (sectorOutMid z) (sectorOutLeaf z) i)
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhSolventSet expJointEconomy P z i))
+      ∧ (∀ i, LipschitzOnWith
+            (Real.toNNReal (7 * hhLipC0 P (sectorOutMid z)
+              (sectorOutLeaf z)))
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhNonnegRootSolventSet expJointEconomy P z i))
+      ∧ (∀ i, ((plans i).xRoot, (plans i).a0, (plans i).a1,
+            (plans i).b)
+          ∈ hhNonnegRootSolventSet expJointEconomy P z i)
+      ∧ (∀ i, (∀ R B : ℝ, 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointDomain P z i R B))
+          ∧ ∃ R B : ℝ, 0 ≤ R ∧ 0 ≤ B
+            ∧ (((plans i).xRoot, (plans i).a0, (plans i).a1,
+                  (plans i).b),
+                sectorOutMid z, sectorOutLeaf z)
+              ∈ hhNonnegRootJointDomain P z i R B
+            ∧ LipschitzOnWith
+                (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+                (hhJointDividendValue P z i)
+                (hhNonnegRootJointDomain P z i R B))
+      ∧ (∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * Real.exp (R * B)
+                * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointSignedMidDomain P z i R B))
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhJointDividendValue P z i)
+            {q : hhJointStateDividend
+              | q.1 ∈ hhNonnegRootSolventSet
+                  expJointEconomy P z i
+                ∧ (∀ k, q.1.2.1 k ≤ 1)
+                ∧ (∀ k d g, 0 ≤ q.2.1 k d g)
+                ∧ (∀ k d e g, 0 ≤ q.2.2 k d e g)
+                ∧ q.2.2 ∈ Metric.closedBall 0 1})
+      ∧ (∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * Real.exp B
+                * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointSignedLeafDomain P z i R B))
+      ∧ ((∀ d, P.r1 d () = 0) ->
+            ∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointUnboxedLeafDomain P z i R B))
+      ∧ ((∃ d, 0 < P.r1 d ()) ->
+            ∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointUnboxedLeafDomain P z i 1 1))
+      ∧ (∀ d e, 1 ≤ sectorOutLeaf z () d e ())
+      ∧ (∀ d, 0 < P.r1 d ())
+      ∧ ¬ (∀ d, P.r1 d () = 0)
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhJointDividendValue P z i)
+            (hhNonnegRootJointUnboxedLeafDomain P z i 1 1))
+      ∧ expJointEconomy.M = 10
+      ∧ jointLeafBoxLarge expJointEconomy
+      ∧ (∀ d, 1 ≤ sectorOutMid z () d ())
+      ∧ 0 < P.q0 ())
+      ∧ (∃ (t : ℝ) (ht : 0 < t)
+          (P : SeqPrices Bool Bool Unit Unit)
+          (z : Unit -> TreeTuple Bool Bool Unit)
+          (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+          seqEquilibrium (weightedJointEconomy t ht) P z plans
+          ∧ (∀ d, 1 ≤ sectorOutMid z () d ())
+          ∧ (∀ d e, 1 ≤ sectorOutLeaf z () d e ())
+          ∧ 0 < P.q0 () ∧ P.q0 () < 1
+          ∧ (∀ d, 0 < P.r1 d ())
+          ∧ ∀ d, P.r1 d () < 1)
+      ∧ (∃ (P : SeqPrices Bool Bool Unit Unit)
+          (z : Unit -> TreeTuple Bool Bool Unit)
+          (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+          seqEquilibrium expJointEconomy P z plans
+          ∧ Real.exp (-4) / 2 ≤ P.q0 ()
+          ∧ P.q0 () ≤ 16 * Real.exp 2
+          ∧ ∀ d, Real.exp (-5) / 2 ≤ P.r1 d ()
+            ∧ P.r1 d () ≤ 24 * Real.exp 4)
+      ∧ (∃ (P : SeqPrices Bool Bool Unit Unit)
+          (z : Unit -> TreeTuple Bool Bool Unit)
+          (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+          seqEquilibrium zeroJointEconomy P z plans
+          ∧ P.q0 () = 0
+          ∧ (∀ d, P.r1 d () = 0)
+          ∧ zeroJointEconomy.E = expJointEconomy.E
+          ∧ zeroJointEconomy.M = 10
+          ∧ jointLeafBoxLarge zeroJointEconomy
+          ∧ ¬ ∃ epsilon : ℝ, 0 < epsilon ∧
+              epsilon ≤ P.q0 ()
+                ∧ ∀ d, epsilon ≤ P.r1 d ())
+      ∧ (∃ (P : SeqPrices Bool Bool Unit Unit)
+          (z : Unit -> TreeTuple Bool Bool Unit)
+          (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+          seqEquilibrium expJointEconomy P z plans
+          ∧ (∀ d, Real.exp (-4) / 4 ≤ P.rho d
+              ∧ P.rho d ≤ 4 * Real.exp 2)
+          ∧ ∀ d e, Real.exp (-5) / 4 ≤ P.piLeaf d e ()
+              ∧ P.piLeaf d e () ≤ 4 * Real.exp 4)
+      ∧ (∃ (P : SeqPrices Bool Bool Unit Unit)
+          (z : Unit -> TreeTuple Bool Bool Unit)
+          (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+          seqEquilibrium expJointEconomy P z plans
+          ∧ P.piRoot () = 1
+          ∧ (∀ d, P.piMid d () = 1)
+          ∧ Real.exp (-4) / 2 ≤ P.q0 ()
+          ∧ P.q0 () ≤ 16 * Real.exp 2
+          ∧ (∀ d, Real.exp (-5) / 2 ≤ P.r1 d ()
+              ∧ P.r1 d () ≤ 24 * Real.exp 4)
+          ∧ (∀ d, Real.exp (-4) / 4 ≤ P.rho d
+              ∧ P.rho d ≤ 4 * Real.exp 2)
+          ∧ ∀ d e, Real.exp (-5) / 4 ≤ P.piLeaf d e ()
+              ∧ P.piLeaf d e () ≤ 4 * Real.exp 4)
+      ∧ ∃ (t : ℝ) (ht : 0 < t)
+          (P : SeqPrices Bool Bool Unit Unit)
+          (z : Unit -> TreeTuple Bool Bool Unit)
+          (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+          seqEquilibrium (weightedJointEconomy t ht) P z plans
+          ∧ (∀ d, 1 ≤ sectorOutMid z () d ())
+          ∧ (∀ d e, 1 ≤ sectorOutLeaf z () d e ())
+          ∧ (∀ d, 0 < P.rho d ∧ P.rho d < 1)
+          ∧ ∀ d e, 0 < P.piLeaf d e ()
+              ∧ P.piLeaf d e () < 1 := by
+  obtain ⟨a, b, c, d⟩ :=
+    jointLeaf_fixed_strip_bounds_witness
+  have ha := a
+  obtain ⟨P, z, plans, heq, -⟩ := ha
+  obtain ⟨hrho, hpi⟩ :=
+    expJoint_bond_leaf_bounds_of_seqEquilibrium
+      P z plans heq
+  exact ⟨a, b, c, d,
+    ⟨P, z, plans, heq, hrho, hpi⟩,
+    ⟨P, z, plans, heq,
+      expJoint_all_prices_bounds_of_seqEquilibrium
+        P z plans heq⟩,
+    weightedJoint_bond_leaf_small_exists 1 one_pos⟩
+
+/-! R34 closing limits. Proved in this round: reverse
+finite bump lower bounds `t * exp (-4) / 4 <= rho d`
+and `t * exp (-5) / 4 <= piLeaf d e ()` at every
+equilibrium of every weighted member; bond and leaf
+price bounds in a positive weight scaled interval with
+the R32 upper bounds by name; one epsilon bounding both
+below over every class with weight bounded below; fixed
+economy bounds `exp (-4) / 4 <= rho d <= 4 * exp 2` and
+`exp (-5) / 4 <= piLeaf d e () <= 4 * exp 4` at every
+equilibrium, so no sequence of fixed economy equilibria
+has bond or leaf prices falling to zero; all price
+bounds at the fixed economy with the R33 strip bounds
+by name; the scaling family and no uniform lower bound
+NEGATIVE dropping exactly the weight bound; and the
+headline and witness composing R33 by name. Not proved:
+sharpness of the constants or the exact infimum over
+fixed economy equilibria, Euler equality, price
+formation, marginal value, regularity in prices or the
+sector tuple, or differentiability. Bond and leaf price
+positivity is definitional, only the uniform lower
+bound is new. Uncapped bond and leaf holdings and
+consumption upper bounds from clearing and caps are
+load bearing; productive output is not. The bump
+counterfactuals are unpaid, counterparty NOWHERE. At
+equilibrium the bond leg is PAID and CANCELS in
+aggregate, leaf forward purchases are PAID in node
+budgets, dividends are PAID in kind once, the gap cash
+is NOWHERE, and sector profit receiver, output buyer
+and investment supplier remain NOWHERE. -/
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -46849,3 +48151,16 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.seqEquilibrium_strip_zero_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_fixed_strip_bounds_exists
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_fixed_strip_bounds_witness
+#print axioms GeneralOwnershipTreeTrade.reverseRhoBumpPlan
+#print axioms GeneralOwnershipTreeTrade.reverseLeafBumpPlan
+#print axioms GeneralOwnershipTreeTrade.weightedJoint_rho_ge_of_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.weightedJoint_piLeaf_ge_of_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.weightedJoint_bond_leaf_bounds_of_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.weightedJoint_bond_leaf_uniform_lower_bound_of_weight_ge
+#print axioms GeneralOwnershipTreeTrade.expJoint_bond_leaf_bounds_of_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.expJoint_bond_leaf_uniform_lower_bound_exists
+#print axioms GeneralOwnershipTreeTrade.expJoint_all_prices_bounds_of_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.weightedJoint_bond_leaf_small_exists
+#print axioms GeneralOwnershipTreeTrade.weightedJoint_bond_leaf_no_uniform_lower_bound_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_fixed_bond_leaf_bounds_exists
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_fixed_bond_leaf_bounds_witness
