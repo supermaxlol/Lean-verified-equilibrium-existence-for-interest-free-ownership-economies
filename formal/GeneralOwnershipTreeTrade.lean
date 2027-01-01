@@ -47357,18 +47357,14 @@ theorem expEqPriceSet_subset_box :
   have h51 : Real.exp (-5) ≤ 1 := by
     have h := Real.exp_le_exp.mpr
       (show (-5 : ℝ) ≤ 0 by norm_num)
-    simpa using h
+    rwa [Real.exp_zero] at h
   have h24 : Real.exp 2 ≤ Real.exp 4 :=
     Real.exp_le_exp.mpr (by norm_num)
   have h14 : (1 : ℝ) ≤ Real.exp 4 := by
     have h := Real.exp_le_exp.mpr
       (show (0 : ℝ) ≤ 4 by norm_num)
-    simpa using h
-  fin_cases i <;>
-    simp only [seqPriceCoord, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons,
-      Matrix.cons_val_succ, Matrix.tail_cons] <;>
-    constructor <;> linarith [hroot, hmid false, hmid true,
+    rwa [Real.exp_zero] at h
+  fin_cases i <;> simp [seqPriceCoord] <;> constructor <;> linarith [hroot, hmid false, hmid true,
       hq0_ge, hq0_le, (hr1 false).1, (hr1 false).2,
       (hr1 true).1, (hr1 true).2, (hrho false).1,
       (hrho false).2, (hrho true).1, (hrho true).2,
@@ -47389,13 +47385,7 @@ theorem expEqPriceSet_spot_eq_one :
   obtain ⟨hroot, hmid, -⟩ :=
     expJoint_all_prices_bounds_of_seqEquilibrium
       P z plans heq
-  refine ⟨?_, ?_, ?_⟩ <;>
-    simp only [seqPriceCoord, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons,
-      Matrix.cons_val_succ, Matrix.tail_cons]
-  · exact hroot
-  · exact hmid false
-  · exact hmid true
+  exact ⟨hroot, hmid false, hmid true⟩
 
 /-- The closure of the fixed economy equilibrium price
 set is contained in the same positive box, by closure
@@ -47414,7 +47404,7 @@ theorem closure_expEqPriceSet_subset_box :
       (Set.pi Set.univ
         (fun _ : Fin 12 =>
           Set.Icc (Real.exp (-5) / 4) (24 * Real.exp 4))) :=
-    isClosed_univ_pi fun _ => isClosed_Icc
+    (isCompact_univ_pi fun _ => isCompact_Icc).isClosed
   intro v hv i
   exact closure_minimal hsub hclosed hv i (Set.mem_univ i)
 
@@ -47544,10 +47534,11 @@ theorem not_isCompact_closure_weightedEqPriceSet_NEGATIVE :
         closure weightedEqPriceSet).Nonempty := by
     obtain ⟨v, hv⟩ := expEqPriceSet_nonempty
     obtain ⟨P, z, plans, heq, rfl⟩ := hv
-    exact ⟨seqPriceCoord P 7,
-      subset_closure ⟨1, one_pos, P, z, plans,
+    have hmemW : seqPriceCoord P ∈ weightedEqPriceSet :=
+      ⟨1, one_pos, P, z, plans,
         seqEquilibrium_weighted_one_of_expJoint
-          P z plans heq, rfl⟩, rfl⟩
+          P z plans heq, rfl⟩
+    exact ⟨seqPriceCoord P 7, subset_closure hmemW, rfl⟩
   obtain ⟨m, hm, hmax⟩ :=
     himage.exists_isMaxOn hnonempty continuousOn_id
   refine weightedEqPriceSet_q0_unbounded_NEGATIVE ⟨m, ?_⟩
