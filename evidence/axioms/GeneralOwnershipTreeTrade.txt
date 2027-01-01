@@ -1127,4 +1127,15 @@ Quot.sound]
  Quot.sound]
 'GeneralOwnershipTreeTrade.jointLeaf_r1_pos_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GeneralOwnershipTreeTrade.jointLeaf_r1_pos_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqEquilibrium_q0_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.expJoint_sectorOutMid_ge_one_of_seqEquilibrium' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.expJoint_q0_pos_of_seqEquilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqEquilibrium_q0_zero_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqEquilibrium_q0_pos_universal_NEGATIVE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_q0_pos_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.jointLeaf_q0_pos_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (9063 jobs).

@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 2120,
-  "audited_endpoints": 24393,
+  "audited_endpoints": 24400,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -47727,11 +47727,11 @@
     },
     "GeneralOwnershipTreeTrade": {
       "stage": "CORE",
-      "title": "Depth-two dated-commodity strip trade, sector best response, joint excess-demand assembly, box-nonbinding upgrade, cap-large round, leaf goods market and Kakutani leaf join, strip equality under interiority and resale rebalancing, sharp dichotomy, intermediate node accounting and profit incidence, sequential node spot budget disaggregation, genuine sequential market primitives and existence, incomplete asset span conditional existence, sector node cash budgets and sequential firm choice, genuine firm balance sheet and conditional firm equilibrium, value function recursion, value regularity and Bellman decomposition, depth indexed finite tree recursion, household continuation value regularity, boundary continuity, Lipschitz regularity on the solvent set, global Lipschitz exp utility NEGATIVE, nonnegative root global Lipschitz, joint state dividend Lipschitz nonnegative root, signed mid dividend and box necessity, signed leaf dividend and box dichotomy, resale price positivity dichotomy",
+      "title": "Depth-two dated-commodity strip trade, sector best response, joint excess-demand assembly, box-nonbinding upgrade, cap-large round, leaf goods market and Kakutani leaf join, strip equality under interiority and resale rebalancing, sharp dichotomy, intermediate node accounting and profit incidence, sequential node spot budget disaggregation, genuine sequential market primitives and existence, incomplete asset span conditional existence, sector node cash budgets and sequential firm choice, genuine firm balance sheet and conditional firm equilibrium, value function recursion, value regularity and Bellman decomposition, depth indexed finite tree recursion, household continuation value regularity, boundary continuity, Lipschitz regularity on the solvent set, global Lipschitz exp utility NEGATIVE, nonnegative root global Lipschitz, joint state dividend Lipschitz nonnegative root, signed mid dividend and box necessity, signed leaf dividend and box dichotomy, resale price positivity dichotomy, root strip price positivity dichotomy",
       "source": "formal/GeneralOwnershipTreeTrade.lean",
-      "source_sha256": "5f8747c84e2bfc78156990abbb13ad43f90fa0f0fe02b70a624acf2256f8a110",
+      "source_sha256": "cf8c8ea687a1ec897b306a354e137d2c7542ba0fc47a783de4eaa82dda7ece1e",
       "audit_log": "evidence/axioms/GeneralOwnershipTreeTrade.txt",
-      "audit_log_sha256": "819928dede188e487562ec0bb168de87b80b406e4d71b4d4d071daae687ac990",
+      "audit_log_sha256": "837d86ee8c805bc1d79036b4ff0f94b67a064fef99f9b8cf2221754d7a4fb70b",
       "audited_declarations": [
         "GeneralOwnershipTreeTrade.reqRoot_nonneg",
         "GeneralOwnershipTreeTrade.reqMid_nonneg",
@@ -48593,7 +48593,14 @@
         "GeneralOwnershipTreeTrade.seqEquilibrium_r1_zero_NEGATIVE",
         "GeneralOwnershipTreeTrade.seqEquilibrium_r1_pos_universal_NEGATIVE",
         "GeneralOwnershipTreeTrade.jointLeaf_r1_pos_exists",
-        "GeneralOwnershipTreeTrade.jointLeaf_r1_pos_witness"
+        "GeneralOwnershipTreeTrade.jointLeaf_r1_pos_witness",
+        "GeneralOwnershipTreeTrade.seqEquilibrium_q0_pos_iff",
+        "GeneralOwnershipTreeTrade.expJoint_sectorOutMid_ge_one_of_seqEquilibrium",
+        "GeneralOwnershipTreeTrade.expJoint_q0_pos_of_seqEquilibrium",
+        "GeneralOwnershipTreeTrade.seqEquilibrium_q0_zero_NEGATIVE",
+        "GeneralOwnershipTreeTrade.seqEquilibrium_q0_pos_universal_NEGATIVE",
+        "GeneralOwnershipTreeTrade.jointLeaf_q0_pos_exists",
+        "GeneralOwnershipTreeTrade.jointLeaf_q0_pos_witness"
       ],
       "compiled": "CI draft-check run 53081152071; module built, 0 errors, 0 formal warnings, standard axioms only"
     }
