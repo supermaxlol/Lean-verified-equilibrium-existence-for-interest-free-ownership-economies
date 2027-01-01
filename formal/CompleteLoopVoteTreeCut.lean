@@ -300,6 +300,14 @@ theorem SupportProb.transition_sum_one [Fintype S] {W : VInf S I κ J}
   rw [h.pr_sum n.1]
   exact div_self (ne_of_gt n.2)
 
+/-- A child has positive conditional probability exactly when it
+belongs to the probability support. -/
+theorem SupportProb.transition_pos_iff [Fintype S] {W : VInf S I κ J}
+    (h : SupportProb W) (n : SupportHist W) (s : S) :
+    0 < h.transition n s ↔ Supported W (ich n.1 s) := by
+  unfold SupportProb.transition Supported
+  exact div_pos_iff_of_pos_right n.2
+
 /-- Conditional probability mass is unchanged when the sum is
 restricted to supported children. Unsupported children have zero
 conditional probability and therefore contribute no mass. -/
@@ -322,14 +330,6 @@ theorem SupportProb.supported_transition_sum_one [Fintype S]
                   (h.transition_nonneg n s)
               simp [hp, hz]
     _ = 1 := h.transition_sum_one n
-
-/-- A child has positive conditional probability exactly when it
-belongs to the probability support. -/
-theorem SupportProb.transition_pos_iff [Fintype S] {W : VInf S I κ J}
-    (h : SupportProb W) (n : SupportHist W) (s : S) :
-    0 < h.transition n s ↔ Supported W (ich n.1 s) := by
-  unfold SupportProb.transition Supported
-  exact div_pos_iff_of_pos_right n.2
 
 /-- Form a supported child without changing its underlying history. -/
 def SupportProb.child [Fintype S] {W : VInf S I κ J}
