@@ -55142,8 +55142,7 @@ theorem twoGroupStrictUtility_continuous (i : Fin 4) :
     Continuous (twoGroupStrictUtility i) := by
   unfold twoGroupStrictUtility
   cases hgroup : twoGroupGroup i <;>
-    simp only [hgroup, Bool.true_eq_false,
-      ite_true, ite_false] <;>
+    simp only [hgroup, ite_true, ite_false] <;>
     continuity
 
 /-- The calibrated utility is strictly monotone in the
