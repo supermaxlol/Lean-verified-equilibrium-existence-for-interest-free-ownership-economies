@@ -40788,6 +40788,1202 @@ nobody, and sector profit receiver, output buyer and
 investment supplier as cash counterparties remain
 NOWHERE. -/
 
+/-! R29 leaf dividend nonnegativity and leaf dividend
+box necessity, settled with a price dichotomy.
+Status: PROVED as stated, PARTIAL as regularity. R28
+settled the mid dividend and left leaf dividend
+nonnegativity necessity open. This round settles the
+leaf dividend in both directions. First, leaf dividend
+nonnegativity is not necessary inside the box:
+dropping exactly that one condition, keeping the root
+strip cap, mid dividend nonnegativity, the mid box
+and the leaf box, joint Lipschitz regularity still
+holds with constant the R27 constant multiplied by
+`exp B`. The reason is consumption is bounded below
+by `-B` at every node, since root and mid consumption
+are nonnegative and leaf consumption is a nonnegative
+leg plus a final holding in `[0, 1]` times a leaf
+dividend in `[-B, B]`, and the exponential slope on
+consumption above `-B` is at most `exp B` per
+coordinate. Second, the leaf dividend box is
+necessary exactly when some resale price is positive.
+Dropping exactly the leaf box, keeping the unit root
+strip cap, mid dividend nonnegativity, the unit mid
+box and leaf dividend nonnegativity, if
+`0 < P.r1 d ()` at some node `d` then no single joint
+Lipschitz constant holds: with leaf dividend constant
+`t`, moving node resources from zero to at most
+`max (P.r1 false ()) (P.r1 true ()) / t` buys final
+holdings giving leaf consumption at least one at
+every leaf node, joint distance at most that resource
+move, while at zero resources final holdings at node
+`d` are forced to zero and the value gap exceeds
+`2 - 4 * exp (-1)`, which is positive. Conversely, if
+every resale price is zero, the leaf box is not
+necessary: joint Lipschitz regularity holds on the
+unboxed leaf domain with the R27 constant, since
+final holdings are then free up to the unit cap, the
+trimming constant carries no leaf dividend term, and
+consumption is nonnegative. Audit caveats, worst
+first. First, the signed leaf domain is an analytic
+extension by definition: negative leaf dividends are
+supplied parameters, not sector output, which is
+nonnegative at equilibrium, and the goods a holder
+receives or surrenders under a signed dividend change
+are paid by NOWHERE inside the value function, with no
+issuer, clearing or counterparty; only the headline
+equilibrium point has dividends equal to sector
+output. Second, the signed constant grows
+exponentially in `B`, so there is no uniform constant
+over radii and no a priori bound on equilibrium
+dividends; the box NEGATIVE is exactly that failure
+when a resale price is positive, and at zero resale
+prices the unboxed constant still depends on the mid
+box radius through the trimming bound. Third, prices
+and the sector tuple are fixed, not varied, so no
+Lipschitz regularity in prices or the sector tuple, no
+differentiability, Euler equality, marginal value
+equals price or price formation is claimed, and the
+dichotomy is at given prices: whether equilibrium
+resale prices are positive is not settled here.
+Fourth, this is the concrete exponential utility
+economy only; the general economy is OPEN because
+Lipschitz utility on bounded below consumption is not
+a current primitive, and solvent states in the domain
+need not satisfy the root budget. Values are in
+utility units and credit no one; dividends are paid
+in kind once through the plan, investment is charged
+once and is not charged again, trimmed away goods and
+holdings are received by nobody, the attainer and zero
+leg have no clearing or counterparty, and sector
+profit receiver, output buyer and investment supplier
+as cash counterparties remain NOWHERE. -/
+
+/-- Signed leaf joint domain: the R27 joint domain
+with exactly leaf dividend nonnegativity dropped.
+The root strip cap, mid dividend nonnegativity, mid
+dividend box and leaf dividend box are kept. -/
+def hhNonnegRootJointSignedLeafDomain
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    (R B : ℝ) : Set hhJointStateDividend :=
+  {q | q.1 ∈ hhNonnegRootSolventSet expJointEconomy P z i
+    ∧ (∀ k, q.1.2.1 k ≤ R)
+    ∧ (∀ k d g, 0 ≤ q.2.1 k d g)
+    ∧ q.2.1 ∈ Metric.closedBall 0 B
+    ∧ q.2.2 ∈ Metric.closedBall 0 B}
+
+/-- Unboxed leaf joint domain: the R27 joint domain
+with exactly the leaf dividend box dropped. The root
+strip cap, mid dividend nonnegativity, mid dividend
+box and leaf dividend nonnegativity are kept. -/
+def hhNonnegRootJointUnboxedLeafDomain
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    (R B : ℝ) : Set hhJointStateDividend :=
+  {q | q.1 ∈ hhNonnegRootSolventSet expJointEconomy P z i
+    ∧ (∀ k, q.1.2.1 k ≤ R)
+    ∧ (∀ k d g, 0 ≤ q.2.1 k d g)
+    ∧ q.2.1 ∈ Metric.closedBall 0 B
+    ∧ ∀ k d e g, 0 ≤ q.2.2 k d e g}
+
+/-- Consumption at a nonnegative root solvent state
+and a feasible leg is bounded below by `-B` at every
+node when mid dividends are nonnegative and the leaf
+dividend bundle lies in the closed ball of radius
+`B`, with no leaf nonnegativity. -/
+theorem hhConsumption_lower_of_signedLeaf
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    {B : ℝ} (hB : 0 ≤ B)
+    (s : hhState Bool Unit Unit)
+    (hs : s ∈ hhNonnegRootSolventSet expJointEconomy P z i)
+    (dm : Unit -> Bool -> Unit -> ℝ)
+    (dl : Unit -> Bool -> Bool -> Unit -> ℝ)
+    (hdm : ∀ k d g, 0 ≤ dm k d g)
+    (hdl : dl ∈ Metric.closedBall 0 B)
+    (leg : hhLeg Bool Bool Unit Unit)
+    (hleg : hhLegFeasible expJointEconomy P z i s leg) :
+    ∀ n, -B ≤ hhConsumption dm dl s leg n () := by
+  intro n
+  have happ := hhConsumption_apply dm dl s leg ()
+  cases n with
+  | inl u =>
+      cases u
+      rw [happ.1]
+      linarith [hs.2.1 ()]
+  | inr n =>
+      cases n with
+      | inl d =>
+          rw [happ.2.1 d]
+          have hsum : (∑ k, s.2.1 k * dm k d ())
+              = s.2.1 () * dm () d () := by simp
+          rw [hsum]
+          have hnonneg : 0 ≤ leg.1 d ()
+              + s.2.1 () * dm () d () :=
+            add_nonneg (hleg.1 d ())
+              (mul_nonneg (hs.2.2 ()) (hdm () d ()))
+          linarith
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          rw [happ.2.2 d e]
+          have hsum : (∑ k, leg.2.2 d k * dl k d e ())
+              = leg.2.2 d () * dl () d e () := by simp
+          rw [hsum]
+          have hcoord := hhDividendLeaf_coord_abs_le hdl () d e ()
+          obtain ⟨hlo, -⟩ := abs_le.mp hcoord
+          have hc0 : 0 ≤ leg.2.2 d () := hleg.2.2.1 d ()
+          have hc1 : leg.2.2 d () ≤ 1 := hleg.2.2.2.1 d ()
+          have h1 : leg.2.2 d () * (-B)
+              ≤ leg.2.2 d () * dl () d e () :=
+            mul_le_mul_of_nonneg_left hlo hc0
+          have h2 : leg.2.2 d () * B ≤ B := by
+            nlinarith [hc0, hc1, hB]
+          linarith [hleg.2.1 d e ()]
+
+/-- State variation of the exponential state value at
+fixed dividends whose consumption is bounded below by
+`-M` at every capped nonnegative root solvent state
+and feasible leg: the R26 trimming argument with the
+exponential slope bound `exp M` in place of one. -/
+theorem expStateValue_state_dist_le_of_lower
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    {R M : ℝ}
+    (dm : Unit -> Bool -> Unit -> ℝ)
+    (dl : Unit -> Bool -> Bool -> Unit -> ℝ)
+    (hlower : ∀ (s : hhState Bool Unit Unit),
+      s ∈ hhNonnegRootSolventSet expJointEconomy P z i ->
+      (∀ k, s.2.1 k ≤ R) ->
+      ∀ leg, hhLegFeasible expJointEconomy P z i s leg ->
+      ∀ n, -M ≤ hhConsumption dm dl s leg n ())
+    (s t : hhState Bool Unit Unit)
+    (hs : s ∈ hhNonnegRootSolventSet expJointEconomy P z i)
+    (ht : t ∈ hhNonnegRootSolventSet expJointEconomy P z i)
+    (hscap : ∀ k, s.2.1 k ≤ R)
+    (htcap : ∀ k, t.2.1 k ≤ R) :
+    |hhStateValue expJointEconomy P z dm dl i s
+        - hhStateValue expJointEconomy P z dm dl i t|
+      ≤ 7 * Real.exp M * hhLipC0 P dm dl * dist s t := by
+  have hsub : ∀ (a b : hhState Bool Unit Unit),
+      a ∈ hhNonnegRootSolventSet expJointEconomy P z i ->
+      b ∈ hhNonnegRootSolventSet expJointEconomy P z i ->
+      (∀ k, a.2.1 k ≤ R) -> (∀ k, b.2.1 k ≤ R) ->
+      hhStateValue expJointEconomy P z dm dl i a
+          - hhStateValue expJointEconomy P z dm dl i b
+        ≤ 7 * Real.exp M * hhLipC0 P dm dl * dist a b := by
+    intro a b ha hb hacap hbcap
+    obtain ⟨leg, hleg, hval⟩ :=
+      hhStateValue_attained_leg expJointEconomy P z dm dl i
+        ha.1
+    have htrimfeas := hhLegFeasible_trim expJointEconomy P z
+      i a b hleg hb.1
+    have htle : hhUtility expJointEconomy dm dl i
+          (hhPlanOfStateLeg b
+            (hhTrimLeg expJointEconomy P z i a b leg))
+        ≤ hhStateValue expJointEconomy P z dm dl i b :=
+      hhUtility_leg_le_stateValue expJointEconomy P z dm dl
+        i b _ htrimfeas
+    rw [hhUtility_eq_consumption] at hval htle
+    have hUs : expJointEconomy.E.U i
+          (hhConsumption dm dl a leg)
+        = expUtility (hhConsumption dm dl a leg) := rfl
+    have hUt : expJointEconomy.E.U i
+          (hhConsumption dm dl b
+            (hhTrimLeg expJointEconomy P z i a b leg))
+        = expUtility (hhConsumption dm dl b
+            (hhTrimLeg expJointEconomy P z i a b leg)) := rfl
+    rw [hUs] at hval
+    rw [hUt] at htle
+    have hcons_a := hlower a ha hacap leg hleg
+    have hcons_b := hlower b hb hbcap _ htrimfeas
+    have hUdist : |expUtility (hhConsumption dm dl a leg)
+          - expUtility (hhConsumption dm dl b
+              (hhTrimLeg expJointEconomy P z i a b leg))|
+        ≤ 7 * Real.exp M * hhLipC0 P dm dl * dist a b := by
+      refine le_trans (expUtility_abs_sub_le_of_lower _ _
+        hcons_a hcons_b) ?_
+      have hcdist := hhConsumption_trim_dist_le
+        expJointEconomy P z dm dl i a b hleg hb.1
+      have hK : 0 ≤ 7 * Real.exp M :=
+        mul_nonneg (by norm_num) (Real.exp_pos _).le
+      calc 7 * Real.exp M
+            * dist (hhConsumption dm dl a leg)
+              (hhConsumption dm dl b
+                (hhTrimLeg expJointEconomy P z i a b leg))
+          ≤ 7 * Real.exp M
+              * (hhLipC0 P dm dl * dist a b) :=
+            mul_le_mul_of_nonneg_left hcdist hK
+        _ = 7 * Real.exp M * hhLipC0 P dm dl * dist a b := by
+            ring
+    have hdiff : hhStateValue expJointEconomy P z dm dl i a
+          - hhStateValue expJointEconomy P z dm dl i b
+        ≤ expUtility (hhConsumption dm dl a leg)
+          - expUtility (hhConsumption dm dl b
+              (hhTrimLeg expJointEconomy P z i a b leg)) := by
+      linarith [hval, htle]
+    exact le_trans hdiff (le_trans (le_abs_self _) hUdist)
+  have h1 := hsub s t hs ht hscap htcap
+  have h2 := hsub t s ht hs htcap hscap
+  rw [dist_comm t s] at h2
+  exact abs_le.mpr ⟨by linarith, h1⟩
+
+/-- Dividend variation of the exponential state value
+at a fixed capped nonnegative root solvent state, for
+dividend bundles whose consumption is bounded below
+by `-M` at every capped nonnegative root solvent
+state and feasible leg. -/
+theorem expStateValue_dividend_dist_le_of_lower
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    (s : hhState Bool Unit Unit) {R M : ℝ} (hR : 0 ≤ R)
+    (hs : s ∈ hhNonnegRootSolventSet expJointEconomy P z i)
+    (hcap : ∀ k, s.2.1 k ≤ R)
+    (dm dm' : Unit -> Bool -> Unit -> ℝ)
+    (dl dl' : Unit -> Bool -> Bool -> Unit -> ℝ)
+    (hlower : ∀ (a : Unit -> Bool -> Unit -> ℝ)
+        (b : Unit -> Bool -> Bool -> Unit -> ℝ),
+      (a = dm ∧ b = dl) ∨ (a = dm' ∧ b = dl') ->
+      ∀ (u : hhState Bool Unit Unit),
+        u ∈ hhNonnegRootSolventSet expJointEconomy P z i ->
+        (∀ k, u.2.1 k ≤ R) ->
+        ∀ leg, hhLegFeasible expJointEconomy P z i u leg ->
+        ∀ n, -M ≤ hhConsumption a b u leg n ()) :
+    |hhStateValue expJointEconomy P z dm dl i s
+        - hhStateValue expJointEconomy P z dm' dl' i s|
+      ≤ 7 * Real.exp M * max R 1
+        * max (dist dm dm') (dist dl dl') := by
+  have hsub : ∀ (a a' : Unit -> Bool -> Unit -> ℝ)
+        (b b' : Unit -> Bool -> Bool -> Unit -> ℝ),
+      ((a = dm ∧ b = dl) ∨ (a = dm' ∧ b = dl')) ->
+      ((a' = dm ∧ b' = dl) ∨ (a' = dm' ∧ b' = dl')) ->
+      hhStateValue expJointEconomy P z a b i s
+          - hhStateValue expJointEconomy P z a' b' i s
+        ≤ 7 * Real.exp M * max R 1
+          * max (dist a a') (dist b b') := by
+    intro a a' b b' hab ha'b'
+    obtain ⟨leg, hleg, hval⟩ :=
+      hhStateValue_attained_leg expJointEconomy P z a b i hs.1
+    have htle : hhUtility expJointEconomy a' b' i
+          (hhPlanOfStateLeg s leg)
+        ≤ hhStateValue expJointEconomy P z a' b' i s :=
+      hhUtility_leg_le_stateValue expJointEconomy P z a' b'
+        i s leg hleg
+    rw [hhUtility_eq_consumption] at hval htle
+    have hUs : expJointEconomy.E.U i
+          (hhConsumption a b s leg)
+        = expUtility (hhConsumption a b s leg) := rfl
+    have hUt : expJointEconomy.E.U i
+          (hhConsumption a' b' s leg)
+        = expUtility (hhConsumption a' b' s leg) := rfl
+    rw [hUs] at hval
+    rw [hUt] at htle
+    have hcons := hlower a b hab s hs hcap leg hleg
+    have hcons' := hlower a' b' ha'b' s hs hcap leg hleg
+    have hUdist : |expUtility (hhConsumption a b s leg)
+          - expUtility (hhConsumption a' b' s leg)|
+        ≤ 7 * Real.exp M * max R 1
+          * max (dist a a') (dist b b') := by
+      refine le_trans (expUtility_abs_sub_le_of_lower _ _
+        hcons hcons') ?_
+      have hcdist := hhConsumption_dividend_dist_le
+        expJointEconomy P z i s hR hs.2.2 hcap leg hleg
+        a a' b b'
+      have hK : 0 ≤ 7 * Real.exp M :=
+        mul_nonneg (by norm_num) (Real.exp_pos _).le
+      calc 7 * Real.exp M
+            * dist (hhConsumption a b s leg)
+              (hhConsumption a' b' s leg)
+          ≤ 7 * Real.exp M
+              * (max R 1 * max (dist a a') (dist b b')) :=
+            mul_le_mul_of_nonneg_left hcdist hK
+        _ = 7 * Real.exp M * max R 1
+              * max (dist a a') (dist b b') := by ring
+    have hdiff : hhStateValue expJointEconomy P z a b i s
+          - hhStateValue expJointEconomy P z a' b' i s
+        ≤ expUtility (hhConsumption a b s leg)
+          - expUtility (hhConsumption a' b' s leg) := by
+      linarith [hval, htle]
+    exact le_trans hdiff (le_trans (le_abs_self _) hUdist)
+  have h1 := hsub dm dm' dl dl' (Or.inl ⟨rfl, rfl⟩)
+    (Or.inr ⟨rfl, rfl⟩)
+  have h2 := hsub dm' dm dl' dl (Or.inr ⟨rfl, rfl⟩)
+    (Or.inl ⟨rfl, rfl⟩)
+  rw [dist_comm dm' dm, dist_comm dl' dl] at h2
+  exact abs_le.mpr ⟨by linarith, h1⟩
+
+/-- Joint state and dividend Lipschitz regularity on
+any joint domain whose points have capped nonnegative
+root solvent states, trimming constant at most the
+radius bound, and consumption bounded below by `-M`
+at every capped nonnegative root solvent state and
+feasible leg for the point dividends. -/
+theorem expJointStateDividend_lipschitzOnWith_of_lower
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    (R B M : ℝ) (hR : 0 ≤ R) (hB : 0 ≤ B)
+    (D : Set hhJointStateDividend)
+    (hD : ∀ q ∈ D,
+      q.1 ∈ hhNonnegRootSolventSet expJointEconomy P z i
+      ∧ (∀ k, q.1.2.1 k ≤ R)
+      ∧ hhLipC0 P q.2.1 q.2.2 ≤ hhLipC0Bound P B
+      ∧ ∀ (s : hhState Bool Unit Unit),
+        s ∈ hhNonnegRootSolventSet expJointEconomy P z i ->
+        (∀ k, s.2.1 k ≤ R) ->
+        ∀ leg, hhLegFeasible expJointEconomy P z i s leg ->
+        ∀ n, -M ≤ hhConsumption q.2.1 q.2.2 s leg n ()) :
+    LipschitzOnWith
+      (Real.toNNReal (7 * Real.exp M
+        * (hhLipC0Bound P B + max R 1)))
+      (hhJointDividendValue P z i) D := by
+  have hBound := hhLipC0Bound_nonneg P hB
+  have hmax : 0 ≤ max R 1 := le_trans zero_le_one (le_max_right R 1)
+  have hexp : 0 ≤ Real.exp M := (Real.exp_pos _).le
+  refine LipschitzOnWith.of_dist_le_mul fun q hq q' hq' => ?_
+  obtain ⟨hqstate, hqcap, hqC0, hqlower⟩ := hD q hq
+  obtain ⟨hq'state, hq'cap, hq'C0, hq'lower⟩ := hD q' hq'
+  have hdist_state : dist q.1 q'.1 ≤ dist q q' := by
+    rw [Prod.dist_eq]
+    exact le_max_left _ _
+  have hdist_div : max (dist q.2.1 q'.2.1) (dist q.2.2 q'.2.2)
+      ≤ dist q q' := by
+    have h2 : dist q.2 q'.2 ≤ dist q q' := by
+      rw [Prod.dist_eq]
+      exact le_max_right _ _
+    rwa [Prod.dist_eq] at h2
+  have hstate : dist
+        (hhStateValue expJointEconomy P z q.2.1 q.2.2 i q.1)
+        (hhStateValue expJointEconomy P z q.2.1 q.2.2 i q'.1)
+      ≤ 7 * Real.exp M * hhLipC0Bound P B * dist q q' := by
+    rw [Real.dist_eq]
+    refine le_trans (expStateValue_state_dist_le_of_lower
+      P z i q.2.1 q.2.2 hqlower q.1 q'.1
+      hqstate hq'state hqcap hq'cap) ?_
+    have hK : 0 ≤ 7 * Real.exp M :=
+      mul_nonneg (by norm_num) hexp
+    calc 7 * Real.exp M * hhLipC0 P q.2.1 q.2.2
+          * dist q.1 q'.1
+        ≤ 7 * Real.exp M * hhLipC0Bound P B
+            * dist q.1 q'.1 := by
+          apply mul_le_mul_of_nonneg_right _ dist_nonneg
+          exact mul_le_mul_of_nonneg_left hqC0 hK
+      _ ≤ 7 * Real.exp M * hhLipC0Bound P B * dist q q' :=
+          mul_le_mul_of_nonneg_left hdist_state
+            (mul_nonneg hK hBound)
+  have hdiv : dist
+        (hhStateValue expJointEconomy P z q.2.1 q.2.2 i q'.1)
+        (hhStateValue expJointEconomy P z q'.2.1 q'.2.2 i q'.1)
+      ≤ 7 * Real.exp M * max R 1 * dist q q' := by
+    rw [Real.dist_eq]
+    have hlower : ∀ (a : Unit -> Bool -> Unit -> ℝ)
+          (b : Unit -> Bool -> Bool -> Unit -> ℝ),
+        (a = q.2.1 ∧ b = q.2.2) ∨ (a = q'.2.1 ∧ b = q'.2.2) ->
+        ∀ (u : hhState Bool Unit Unit),
+          u ∈ hhNonnegRootSolventSet expJointEconomy P z i ->
+          (∀ k, u.2.1 k ≤ R) ->
+          ∀ leg, hhLegFeasible expJointEconomy P z i u leg ->
+          ∀ n, -M ≤ hhConsumption a b u leg n () := by
+      intro a b hab
+      rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · exact hqlower
+      · exact hq'lower
+    refine le_trans (expStateValue_dividend_dist_le_of_lower
+      P z i q'.1 hR hq'state hq'cap q.2.1 q'.2.1
+      q.2.2 q'.2.2 hlower) ?_
+    have hK : 0 ≤ 7 * Real.exp M * max R 1 :=
+      mul_nonneg (mul_nonneg (by norm_num) hexp) hmax
+    exact mul_le_mul_of_nonneg_left hdist_div hK
+  have hK : ((Real.toNNReal (7 * Real.exp M
+        * (hhLipC0Bound P B + max R 1)) : NNReal) : ℝ)
+      = 7 * Real.exp M * (hhLipC0Bound P B + max R 1) :=
+    Real.coe_toNNReal _
+      (mul_nonneg (mul_nonneg (by norm_num) hexp)
+        (add_nonneg hBound hmax))
+  rw [hK]
+  unfold hhJointDividendValue
+  refine le_trans (dist_triangle _
+    (hhStateValue expJointEconomy P z q.2.1 q.2.2 i q'.1) _) ?_
+  have hsum : 7 * Real.exp M * hhLipC0Bound P B * dist q q'
+      + 7 * Real.exp M * max R 1 * dist q q'
+      = 7 * Real.exp M * (hhLipC0Bound P B + max R 1)
+        * dist q q' := by ring
+  linarith [hstate, hdiv, hsum]
+
+/-- Joint state and dividend Lipschitz regularity on
+the signed leaf domain, with the R27 constant
+multiplied by `exp B`. Leaf dividend nonnegativity
+is not necessary inside the dividend box. -/
+theorem expJointStateDividend_signedLeaf_lipschitzOnWith
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    (R B : ℝ) (hR : 0 ≤ R) (hB : 0 ≤ B) :
+    LipschitzOnWith
+      (Real.toNNReal (7 * Real.exp B
+        * (hhLipC0Bound P B + max R 1)))
+      (hhJointDividendValue P z i)
+      (hhNonnegRootJointSignedLeafDomain P z i R B) := by
+  refine expJointStateDividend_lipschitzOnWith_of_lower
+    P z i R B B hR hB _ fun q hq => ?_
+  obtain ⟨hqstate, hqcap, hqdm, hqdmb, hqdlb⟩ := hq
+  refine ⟨hqstate, hqcap,
+    hhLipC0_le_hhLipC0Bound P hqdmb hqdlb,
+    fun s hs _ leg hleg => ?_⟩
+  exact hhConsumption_lower_of_signedLeaf P z i hB s hs
+    q.2.1 q.2.2 hqdm hqdlb leg hleg
+
+/-- The trimming constant at a mid dividend bundle in
+the closed ball of radius `B` is at most the radius
+bound when every resale price is zero, with no leaf
+dividend box: the leaf term of the trimming constant
+is defined to be zero at zero resale price. -/
+theorem hhLipC0_le_hhLipC0Bound_of_r1_zero
+    (P : SeqPrices Bool Bool Unit Unit)
+    (hr1 : ∀ d, P.r1 d () = 0)
+    {dm : Unit -> Bool -> Unit -> ℝ}
+    (dl : Unit -> Bool -> Bool -> Unit -> ℝ) {B : ℝ}
+    (hdm : dm ∈ Metric.closedBall 0 B) :
+    hhLipC0 P dm dl ≤ hhLipC0Bound P B := by
+  unfold hhLipC0 hhLipC0Bound
+  have hdm' : (∑ k, ∑ d, ∑ g, |dm k d g|)
+      ≤ ∑ k : Unit, ∑ d : Bool, ∑ g : Unit, B :=
+    Finset.sum_le_sum fun k _ => Finset.sum_le_sum fun d _ =>
+      Finset.sum_le_sum fun g _ =>
+        hhDividendMid_coord_abs_le hdm k d g
+  have hleaf0 : (∑ d, ∑ e, ∑ g, ∑ k,
+        if P.r1 d k = 0 then 0 else |dl k d e g| / P.r1 d k)
+      = 0 := by
+    apply Finset.sum_eq_zero
+    intro d _
+    apply Finset.sum_eq_zero
+    intro e _
+    apply Finset.sum_eq_zero
+    intro g _
+    apply Finset.sum_eq_zero
+    intro k _
+    cases k
+    simp [hr1 d]
+  have hleafnn : 0 ≤ ∑ d : Bool, ∑ e : Bool, ∑ g : Unit,
+      ∑ k : Unit, if P.r1 d k = 0 then 0
+        else B / P.r1 d k := by
+    apply Finset.sum_nonneg
+    intro d _
+    apply Finset.sum_nonneg
+    intro e _
+    apply Finset.sum_nonneg
+    intro g _
+    apply Finset.sum_nonneg
+    intro k _
+    by_cases hr : P.r1 d k = 0
+    · simp [hr]
+    · simp only [hr, ↓reduceIte]
+      exact div_nonneg
+        (le_trans (abs_nonneg _) (by
+          have h := hhDividendMid_coord_abs_le hdm () d ()
+          exact le_trans (le_abs_self _) h))
+        (P.r1_nonneg d k)
+  have hA := hhLipA_nonneg P
+  have hinner : (∑ d, ∑ g, 1 / P.piMid d g)
+        + (∑ d, ∑ e, ∑ g, 1 / P.piLeaf d e g)
+        + (∑ d, ∑ e, ∑ g, ∑ k,
+            if P.r1 d k = 0 then 0
+              else |dl k d e g| / P.r1 d k)
+      ≤ (∑ d : Bool, ∑ g : Unit, 1 / P.piMid d g)
+        + (∑ d : Bool, ∑ e : Bool, ∑ g : Unit,
+            1 / P.piLeaf d e g)
+        + ∑ d : Bool, ∑ e : Bool, ∑ g : Unit, ∑ k : Unit,
+            if P.r1 d k = 0 then 0 else B / P.r1 d k := by
+    rw [hleaf0]
+    linarith [hleafnn]
+  have hprod := mul_le_mul_of_nonneg_left hinner hA
+  linarith [hdm', hprod]
+
+/-- Joint state and dividend Lipschitz regularity on
+the unboxed leaf domain when every resale price is
+zero, with the R27 constant. The leaf dividend box
+is not necessary at zero resale prices. -/
+theorem expJointStateDividend_unboxedLeaf_lipschitzOnWith_of_r1_zero
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    (R B : ℝ) (hR : 0 ≤ R) (hB : 0 ≤ B)
+    (hr1 : ∀ d, P.r1 d () = 0) :
+    LipschitzOnWith
+      (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+      (hhJointDividendValue P z i)
+      (hhNonnegRootJointUnboxedLeafDomain P z i R B) := by
+  have h := expJointStateDividend_lipschitzOnWith_of_lower
+    P z i R B 0 hR hB
+    (hhNonnegRootJointUnboxedLeafDomain P z i R B)
+    (fun q hq => by
+      obtain ⟨hqstate, hqcap, hqdm, hqdmb, hqdl⟩ := hq
+      refine ⟨hqstate, hqcap,
+        hhLipC0_le_hhLipC0Bound_of_r1_zero P hr1 q.2.2 hqdmb,
+        fun s hs _ leg hleg n => ?_⟩
+      have hnonneg := hhConsumption_nonneg_of_nonneg_root
+        expJointEconomy P z i q.2.1 q.2.2 hqdm hqdl s hs
+        leg hleg n ()
+      simpa using hnonneg)
+  simpa using h
+
+/-- The signed leaf domain is nonempty at nonnegative
+cap and radius, since the R27 domain point lies in
+it, so the signed theorem is not vacuous. -/
+theorem hhNonnegRootJointSignedLeafDomain_nonempty
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    {R B : ℝ} (hR : 0 ≤ R) (hB : 0 ≤ B) :
+    (hhNonnegRootJointSignedLeafDomain P z i R B).Nonempty := by
+  obtain ⟨q, hq⟩ := hhNonnegRootJointDomain_nonempty P z i hR hB
+  exact ⟨q, hq.1, hq.2.1, hq.2.2.1, hq.2.2.2.1,
+    hq.2.2.2.2.2⟩
+
+/-- Genuinely signed point of the signed leaf domain
+at nonnegative cap and radius: holding exactly `R`,
+zero mid dividends, leaf dividend constant `-B`, so
+the extension is not vacuous where `B` is positive.
+The consumption lower bound `-B` is not attained at
+this point by the zero leg, whose final holdings are
+zero. -/
+theorem hhNonnegRootJointSignedLeafDomain_signed_mem
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    {R B : ℝ} (hR : 0 ≤ R) (hB : 0 ≤ B) :
+    (expJointState P z i R, 0, (fun _ _ _ _ => -B))
+      ∈ hhNonnegRootJointSignedLeafDomain P z i R B := by
+  refine ⟨expJointState_mem_nonnegRoot P z i hR,
+    fun k => by simp [expJointState],
+    fun k d g => le_refl 0,
+    by simp [Metric.mem_closedBall, hB], ?_⟩
+  rw [Metric.mem_closedBall]
+  rw [dist_pi_le_iff hB]
+  intro k
+  rw [dist_pi_le_iff hB]
+  intro d
+  rw [dist_pi_le_iff hB]
+  intro e
+  rw [dist_pi_le_iff hB]
+  intro g
+  show dist (-B) 0 ≤ B
+  rw [Real.dist_eq, sub_zero, abs_neg, abs_of_nonneg hB]
+
+/-- Genuinely unboxed point of the unboxed leaf
+domain at nonnegative cap and radius: holding
+exactly `R`, zero mid dividends, leaf dividend
+constant `B + 1`, outside every leaf box of radius
+`B`, so the unboxed extension is not vacuous. -/
+theorem hhNonnegRootJointUnboxedLeafDomain_large_mem
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    {R B : ℝ} (hR : 0 ≤ R) (hB : 0 ≤ B) :
+    (expJointState P z i R, 0, (fun _ _ _ _ => B + 1))
+      ∈ hhNonnegRootJointUnboxedLeafDomain P z i R B := by
+  refine ⟨expJointState_mem_nonnegRoot P z i hR,
+    fun k => by simp [expJointState],
+    fun k d g => le_refl 0,
+    by simp [Metric.mem_closedBall, hB],
+    fun k d e g => by linarith⟩
+
+/-- Counterexample state for the unboxed leaf claim:
+zero root goods, zero root strip holding, zero
+contingent purchases, and the bond position making
+node resources exactly the cost of final holdings
+`1 / t` at nodes with positive resale price and zero
+at nodes with zero resale price. -/
+def expJointLeafState (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    (t : ℝ) : hhState Bool Unit Unit :=
+  ((fun _ => 0), (fun _ => 0), (fun _ _ => 0),
+    fun d => (if P.r1 d () = 0 then 0 else P.r1 d () / t)
+      - seqNodeEndowmentValue expJointEconomy P z i d)
+
+/-- Node resources at the leaf counterexample state
+are exactly the final holding cost above. -/
+theorem expJointLeafState_resources
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    (t : ℝ) (d : Bool) :
+    hhStateResources expJointEconomy P z i
+        (expJointLeafState P z i t) d
+      = if P.r1 d () = 0 then 0 else P.r1 d () / t := by
+  unfold hhStateResources expJointLeafState
+  simp
+
+/-- The leaf counterexample state is in the
+nonnegative root solvent set at positive `t`. -/
+theorem expJointLeafState_mem_nonnegRoot
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    {t : ℝ} (ht : 0 < t) :
+    expJointLeafState P z i t
+      ∈ hhNonnegRootSolventSet expJointEconomy P z i := by
+  refine ⟨fun d => ?_, fun g => le_refl 0, fun k => le_refl 0⟩
+  rw [expJointLeafState_resources]
+  by_cases hr : P.r1 d () = 0
+  · simp [hr]
+  · simp only [hr, ↓reduceIte]
+    exact div_nonneg (P.r1_nonneg d ()) ht.le
+
+/-- Upper value bound at zero node resources, zero
+mid dividends and leaf dividend constant `t`, when
+the resale price at node `d0` is positive: zero
+resources force zero leg goods and zero final
+holdings at `d0`, so root, mid and `d0` leaf
+consumption are zero and the value is at most `-5`. -/
+theorem expJointLeafValue_zero_resources_le
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    {d0 : Bool} (hr1 : 0 < P.r1 d0 ()) (t : ℝ) :
+    hhStateValue expJointEconomy P z 0
+        (fun _ _ _ _ => t) i (expJointState P z i 0)
+      ≤ -5 := by
+  have hs : expJointState P z i 0
+      ∈ hhSolventSet expJointEconomy P z i :=
+    fun d => by rw [expJointState_resources]
+  obtain ⟨leg, hleg, hval⟩ :=
+    hhStateValue_attained_leg expJointEconomy P z 0
+      (fun _ _ _ _ => t) i hs
+  rw [hhUtility_eq_consumption] at hval
+  have hU : expJointEconomy.E.U i
+        (hhConsumption 0 (fun _ _ _ _ => t)
+          (expJointState P z i 0) leg)
+      = expUtility (hhConsumption 0 (fun _ _ _ _ => t)
+          (expJointState P z i 0) leg) := rfl
+  rw [hU] at hval
+  have happ := hhConsumption_apply 0 (fun _ _ _ _ => t)
+    (expJointState P z i 0) leg ()
+  have hroot : hhConsumption 0 (fun _ _ _ _ => t)
+        (expJointState P z i 0) leg (Sum.inl ()) () = 0 :=
+    happ.1
+  have hmid : ∀ d, hhConsumption 0 (fun _ _ _ _ => t)
+        (expJointState P z i 0) leg
+        (Sum.inr (Sum.inl d)) () = 0 := by
+    intro d
+    rw [happ.2.1 d]
+    have hx := hhLegFeasible_xMid_le expJointEconomy
+      P z i (expJointState P z i 0) leg hleg d ()
+    rw [expJointState_resources, zero_div] at hx
+    simp [le_antisymm hx (hleg.1 d ()), expJointState]
+  have hc1 : leg.2.2 d0 () = 0 := by
+    have hspend := hleg.2.2.2.2 d0
+    rw [expJointState_resources] at hspend
+    have hterm : P.r1 d0 () * leg.2.2 d0 ()
+        ≤ seqMidSpend P
+          (hhPlanOfStateLeg (expJointState P z i 0) leg) d0 := by
+      unfold seqMidSpend hhPlanOfStateLeg
+      have ha : 0 ≤ ∑ g, P.piMid d0 g * leg.1 d0 g :=
+        Finset.sum_nonneg fun g _ =>
+          mul_nonneg (P.piMid_pos d0 g).le (hleg.1 d0 g)
+      have hb : 0 ≤ ∑ e, ∑ g,
+          P.piLeaf d0 e g * leg.2.1 d0 e g :=
+        Finset.sum_nonneg fun e _ => Finset.sum_nonneg fun g _ =>
+          mul_nonneg (P.piLeaf_pos d0 e g).le
+            (hleg.2.1 d0 e g)
+      have hc : (∑ k, P.r1 d0 k * leg.2.2 d0 k)
+          = P.r1 d0 () * leg.2.2 d0 () := by simp
+      linarith
+    have hprod : P.r1 d0 () * leg.2.2 d0 () ≤ 0 :=
+      le_trans hterm hspend
+    have hc0 : 0 ≤ leg.2.2 d0 () := hleg.2.2.1 d0 ()
+    rcases eq_or_lt_of_le hc0 with h | h
+    · exact h.symm
+    · nlinarith [hprod, mul_pos hr1 h]
+  have hleaf : ∀ e, hhConsumption 0 (fun _ _ _ _ => t)
+        (expJointState P z i 0) leg
+        (Sum.inr (Sum.inr (d0, e))) () = 0 := by
+    intro e
+    rw [happ.2.2 d0 e]
+    have hx := hhLegFeasible_xLeaf_le expJointEconomy
+      P z i (expJointState P z i 0) leg hleg d0 e ()
+    rw [expJointState_resources, zero_div] at hx
+    have hsum : (∑ k, leg.2.2 d0 k * (fun _ _ _ _ => t) k d0 e ())
+        = leg.2.2 d0 () * t := by simp
+    rw [hsum, hc1]
+    simp [le_antisymm hx (hleg.2.1 d0 e ())]
+  rw [← hval]
+  unfold expUtility
+  rw [hroot, hmid false, hmid true]
+  cases d0 with
+  | false =>
+      rw [hleaf false, hleaf true]
+      norm_num
+      have h1 := Real.exp_pos
+        (-(hhConsumption 0 (fun _ _ _ _ => t)
+          (expJointState P z i 0) leg
+          (Sum.inr (Sum.inr (true, false))) ()))
+      have h2 := Real.exp_pos
+        (-(hhConsumption 0 (fun _ _ _ _ => t)
+          (expJointState P z i 0) leg
+          (Sum.inr (Sum.inr (true, true))) ()))
+      linarith
+  | true =>
+      rw [hleaf false, hleaf true]
+      norm_num
+      have h1 := Real.exp_pos
+        (-(hhConsumption 0 (fun _ _ _ _ => t)
+          (expJointState P z i 0) leg
+          (Sum.inr (Sum.inr (false, false))) ()))
+      have h2 := Real.exp_pos
+        (-(hhConsumption 0 (fun _ _ _ _ => t)
+          (expJointState P z i 0) leg
+          (Sum.inr (Sum.inr (false, true))) ()))
+      linarith
+
+/-- Lower value bound at the leaf counterexample
+state, zero mid dividends and leaf dividend constant
+`t` at least one: final holdings one at zero resale
+price nodes and `1 / t` at positive resale price
+nodes are feasible and give leaf consumption at
+least one at every leaf node, utility at least
+`-3 - 4 * exp (-1)`. -/
+theorem expJointLeafValue_resource_ge
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    {t : ℝ} (ht : 1 ≤ t) :
+    -3 - 4 * Real.exp (-1)
+      ≤ hhStateValue expJointEconomy P z 0
+          (fun _ _ _ _ => t) i (expJointLeafState P z i t) := by
+  have htpos : 0 < t := by linarith
+  have hs : expJointLeafState P z i t
+      ∈ hhSolventSet expJointEconomy P z i :=
+    fun d => (expJointLeafState_mem_nonnegRoot P z i htpos).1 d
+  set leg : hhLeg Bool Bool Unit Unit :=
+    (0, 0, fun d _ => if P.r1 d () = 0 then 1 else 1 / t)
+    with hlegdef
+  have hleg : hhLegFeasible expJointEconomy P z i
+      (expJointLeafState P z i t) leg := by
+    refine ⟨fun d g => le_refl 0, fun d e g => le_refl 0,
+      fun d k => ?_, fun d k => ?_, fun d => ?_⟩
+    · by_cases hr : P.r1 d () = 0 <;> simp [hlegdef, hr, htpos.le]
+    · by_cases hr : P.r1 d () = 0
+      · simp [hlegdef, hr]
+      · simp only [hlegdef, hr, ↓reduceIte]
+        rw [div_le_one htpos]
+        exact ht
+    · unfold seqMidSpend hhPlanOfStateLeg
+      rw [expJointLeafState_resources]
+      simp only [Pi.zero_apply, mul_zero,
+        Finset.sum_const_zero, add_zero]
+      have hc : (∑ k, P.r1 d k * leg.2.2 d k)
+          = P.r1 d () * leg.2.2 d () := by simp
+      rw [hc]
+      by_cases hr : P.r1 d () = 0
+      · simp [hlegdef, hr]
+      · simp only [hlegdef, hr, ↓reduceIte]
+        rw [mul_one_div, div_eq_iff htpos.ne']
+        ring
+  refine le_trans ?_
+    (hhUtility_leg_le_stateValue expJointEconomy P z
+      0 (fun _ _ _ _ => t) i (expJointLeafState P z i t)
+      leg hleg)
+  rw [hhUtility_eq_consumption]
+  have hU : expJointEconomy.E.U i
+        (hhConsumption 0 (fun _ _ _ _ => t)
+          (expJointLeafState P z i t) leg)
+      = expUtility (hhConsumption 0 (fun _ _ _ _ => t)
+          (expJointLeafState P z i t) leg) := rfl
+  rw [hU]
+  have happ := hhConsumption_apply 0 (fun _ _ _ _ => t)
+    (expJointLeafState P z i t) leg ()
+  have hroot : hhConsumption 0 (fun _ _ _ _ => t)
+        (expJointLeafState P z i t) leg (Sum.inl ()) () = 0 :=
+    happ.1
+  have hmid : ∀ d, hhConsumption 0 (fun _ _ _ _ => t)
+        (expJointLeafState P z i t) leg
+        (Sum.inr (Sum.inl d)) () = 0 := by
+    intro d
+    rw [happ.2.1 d]
+    simp [hlegdef, expJointLeafState]
+  have hleaf : ∀ d e, 1 ≤ hhConsumption 0 (fun _ _ _ _ => t)
+        (expJointLeafState P z i t) leg
+        (Sum.inr (Sum.inr (d, e))) () := by
+    intro d e
+    rw [happ.2.2 d e]
+    have hsum : (∑ k, leg.2.2 d k * (fun _ _ _ _ => t) k d e ())
+        = leg.2.2 d () * t := by simp
+    rw [hsum]
+    by_cases hr : P.r1 d () = 0
+    · simp [hlegdef, hr, ht]
+    · simp only [hlegdef, hr, ↓reduceIte, Pi.zero_apply,
+        zero_add]
+      rw [one_div_mul_cancel htpos.ne']
+  have hexple : ∀ d e,
+      Real.exp (-(hhConsumption 0 (fun _ _ _ _ => t)
+        (expJointLeafState P z i t) leg
+        (Sum.inr (Sum.inr (d, e))) ()))
+        ≤ Real.exp (-1) :=
+    fun d e => Real.exp_le_exp.mpr (by
+      have h := hleaf d e
+      linarith)
+  unfold expUtility
+  rw [hroot, hmid false, hmid true]
+  norm_num
+  have h1 := hexple false false
+  have h2 := hexple false true
+  have h3 := hexple true false
+  have h4 := hexple true true
+  linarith
+
+/-- NEGATIVE, dropping exactly the leaf dividend box
+and keeping nonnegative root solvency, a nonnegative
+root strip cap `R`, mid dividend nonnegativity, the
+mid dividend box of radius `B` and leaf dividend
+nonnegativity, when some resale price is positive:
+no single joint Lipschitz constant holds for the
+joint state and dividend value. Counterexample
+points with leaf dividend constant `t`, zero mid
+dividends and node resources zero and the final
+holding cost are joint distance at most
+`max (P.r1 false ()) (P.r1 true ()) / t`, with value
+gap at least `2 - 4 * exp (-1)`, which is positive.
+The leaf dividend box is load bearing at positive
+resale prices, and by the unboxed regularity theorem
+above it is not load bearing at zero resale prices. -/
+theorem household_jointDividend_unboxedLeaf_lipschitz_NEGATIVE
+    (P : SeqPrices Bool Bool Unit Unit)
+    (z : Unit -> TreeTuple Bool Bool Unit) (i : Fin 2)
+    {R B : ℝ} (hR : 0 ≤ R) (hB : 0 ≤ B)
+    (hr1 : ∃ d, 0 < P.r1 d ()) :
+    ¬ ∃ C : NNReal, LipschitzOnWith C
+        (hhJointDividendValue P z i)
+        (hhNonnegRootJointUnboxedLeafDomain P z i R B) := by
+  rintro ⟨C, hC⟩
+  obtain ⟨d0, hd0⟩ := hr1
+  set A : ℝ := max (P.r1 false ()) (P.r1 true ()) with hAdef
+  have hApos : 0 < A := by
+    rw [hAdef]
+    cases d0 with
+    | false => exact lt_of_lt_of_le hd0 (le_max_left _ _)
+    | true => exact lt_of_lt_of_le hd0 (le_max_right _ _)
+  have hexp : Real.exp (-1) < 1 / 2 := by
+    have hprod : Real.exp 1 * Real.exp (-1) = 1 := by
+      rw [← Real.exp_add]
+      norm_num
+    nlinarith [hprod, Real.exp_one_gt_d9, Real.exp_pos (-1),
+      mul_pos (Real.exp_pos 1) (Real.exp_pos (-1))]
+  set g : ℝ := 2 - 4 * Real.exp (-1) with hgdef
+  have hgpos : 0 < g := by rw [hgdef]; linarith
+  set t : ℝ := max ((C : ℝ) * A / g) 1 + 1 with htdef
+  have ht1 : 1 < t := by
+    rw [htdef]
+    have h := le_max_right ((C : ℝ) * A / g) 1
+    linarith
+  have htpos : 0 < t := by linarith
+  have htC : (C : ℝ) * A / g < t := by
+    rw [htdef]
+    have h := le_max_left ((C : ℝ) * A / g) 1
+    linarith
+  have hq : (expJointState P z i 0, 0, (fun _ _ _ _ => t))
+      ∈ hhNonnegRootJointUnboxedLeafDomain P z i R B :=
+    ⟨expJointState_mem_nonnegRoot P z i le_rfl,
+      fun k => by simp [expJointState, hR],
+      fun k d g => le_refl 0,
+      by simp [Metric.mem_closedBall, hB],
+      fun k d e g => htpos.le⟩
+  have hq' : (expJointLeafState P z i t, 0,
+        (fun _ _ _ _ => t))
+      ∈ hhNonnegRootJointUnboxedLeafDomain P z i R B :=
+    ⟨expJointLeafState_mem_nonnegRoot P z i htpos,
+      fun k => by simp [expJointLeafState, hR],
+      fun k d g => le_refl 0,
+      by simp [Metric.mem_closedBall, hB],
+      fun k d e g => htpos.le⟩
+  have hdist : dist
+        ((expJointState P z i 0, 0, (fun _ _ _ _ => t))
+          : hhJointStateDividend)
+        ((expJointLeafState P z i t, 0, (fun _ _ _ _ => t))
+          : hhJointStateDividend)
+      ≤ A / t := by
+    have hAt : 0 ≤ A / t := div_nonneg hApos.le htpos.le
+    rw [Prod.dist_eq]
+    refine max_le ?_ ?_
+    · rw [Prod.dist_eq]
+      refine max_le ?_ ?_
+      · rw [dist_pi_le_iff hAt]
+        intro g
+        simp [expJointState, expJointLeafState, hAt]
+      · rw [Prod.dist_eq]
+        refine max_le ?_ ?_
+        · rw [dist_pi_le_iff hAt]
+          intro k
+          simp [expJointState, expJointLeafState, hAt]
+        · rw [Prod.dist_eq]
+          refine max_le ?_ ?_
+          · rw [dist_pi_le_iff hAt]
+            intro d
+            rw [dist_pi_le_iff hAt]
+            intro k
+            simp [expJointState, expJointLeafState, hAt]
+          · rw [dist_pi_le_iff hAt]
+            intro d
+            show dist
+              (-seqNodeEndowmentValue expJointEconomy P z i d)
+              ((if P.r1 d () = 0 then 0 else P.r1 d () / t)
+                - seqNodeEndowmentValue expJointEconomy P z i d)
+              ≤ A / t
+            rw [Real.dist_eq]
+            have hdiff : -seqNodeEndowmentValue
+                  expJointEconomy P z i d
+                - ((if P.r1 d () = 0 then 0
+                    else P.r1 d () / t)
+                  - seqNodeEndowmentValue
+                    expJointEconomy P z i d)
+                = -(if P.r1 d () = 0 then 0
+                    else P.r1 d () / t) := by ring
+            rw [hdiff, abs_neg]
+            by_cases hr : P.r1 d () = 0
+            · simp [hr, hAt]
+            · simp only [hr, ↓reduceIte]
+              rw [abs_of_nonneg
+                (div_nonneg (P.r1_nonneg d ()) htpos.le)]
+              apply div_le_div_of_nonneg_right _ htpos.le
+              rw [hAdef]
+              cases d with
+              | false => exact le_max_left _ _
+              | true => exact le_max_right _ _
+    · rw [Prod.dist_eq]
+      refine max_le ?_ ?_ <;>
+        simp only [dist_self] <;> exact hAt
+  have hLip := hC.dist_le_mul _ hq _ hq'
+  have hupper := expJointLeafValue_zero_resources_le P z i hd0 t
+  have hlower := expJointLeafValue_resource_ge P z i ht1.le
+  have hgap : g
+      < hhJointDividendValue P z i
+          (expJointLeafState P z i t, 0, (fun _ _ _ _ => t))
+        - hhJointDividendValue P z i
+          (expJointState P z i 0, 0, (fun _ _ _ _ => t)) := by
+    show g
+      < hhStateValue expJointEconomy P z 0
+            (fun _ _ _ _ => t) i (expJointLeafState P z i t)
+        - hhStateValue expJointEconomy P z 0
+            (fun _ _ _ _ => t) i (expJointState P z i 0)
+    rw [hgdef]
+    linarith [hupper, hlower]
+  have hdistval : g
+      < dist (hhJointDividendValue P z i
+          (expJointState P z i 0, 0, (fun _ _ _ _ => t)))
+        (hhJointDividendValue P z i
+          (expJointLeafState P z i t, 0, (fun _ _ _ _ => t))) := by
+    rw [Real.dist_eq]
+    have h := le_abs_self
+      (hhJointDividendValue P z i
+          (expJointLeafState P z i t, 0, (fun _ _ _ _ => t))
+        - hhJointDividendValue P z i
+          (expJointState P z i 0, 0, (fun _ _ _ _ => t)))
+    rw [abs_sub_comm] at h
+    linarith [hgap, h]
+  have hCt : (C : ℝ) * (A / t) < g := by
+    have h1 : (C : ℝ) * A / g < t := htC
+    rw [div_lt_iff₀ hgpos] at h1
+    have h2 : (C : ℝ) * A < g * t := h1
+    rw [mul_div_assoc, div_lt_iff₀ htpos]
+    linarith [h2]
+  have hCnn : (0 : ℝ) ≤ C := C.coe_nonneg
+  nlinarith [hLip, hdist, hdistval, hCt, hCnn,
+    mul_le_mul_of_nonneg_left hdist hCnn]
+
+/-- R29 headline, composing the R28 headline by name
+on the exponential utility economy: every R28
+conjunction retained verbatim, plus signed leaf joint
+Lipschitz regularity at every cap and radius, so leaf
+dividend nonnegativity is not necessary inside the
+box, plus the leaf box dichotomy at the returned
+prices: unboxed leaf regularity at every cap and
+radius if every resale price is zero, and the unboxed
+leaf NEGATIVE at unit cap and radius if some resale
+price is positive. Whether the returned equilibrium
+resale prices are positive is not settled here. -/
+theorem jointLeaf_signedLeaf_boxNecessity_exists :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium expJointEconomy P z plans
+      ∧ (∀ i, hhStateLipschitzRegularity expJointEconomy P z
+            (sectorOutMid z) (sectorOutLeaf z) i)
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhSolventSet expJointEconomy P z i))
+      ∧ (∀ i, LipschitzOnWith
+            (Real.toNNReal (7 * hhLipC0 P (sectorOutMid z)
+              (sectorOutLeaf z)))
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhNonnegRootSolventSet expJointEconomy P z i))
+      ∧ (∀ i, ((plans i).xRoot, (plans i).a0, (plans i).a1,
+            (plans i).b)
+          ∈ hhNonnegRootSolventSet expJointEconomy P z i)
+      ∧ (∀ i, (∀ R B : ℝ, 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointDomain P z i R B))
+          ∧ ∃ R B : ℝ, 0 ≤ R ∧ 0 ≤ B
+            ∧ (((plans i).xRoot, (plans i).a0, (plans i).a1,
+                  (plans i).b),
+                sectorOutMid z, sectorOutLeaf z)
+              ∈ hhNonnegRootJointDomain P z i R B
+            ∧ LipschitzOnWith
+                (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+                (hhJointDividendValue P z i)
+                (hhNonnegRootJointDomain P z i R B))
+      ∧ (∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * Real.exp (R * B)
+                * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointSignedMidDomain P z i R B))
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhJointDividendValue P z i)
+            {q : hhJointStateDividend
+              | q.1 ∈ hhNonnegRootSolventSet
+                  expJointEconomy P z i
+                ∧ (∀ k, q.1.2.1 k ≤ 1)
+                ∧ (∀ k d g, 0 ≤ q.2.1 k d g)
+                ∧ (∀ k d e g, 0 ≤ q.2.2 k d e g)
+                ∧ q.2.2 ∈ Metric.closedBall 0 1})
+      ∧ (∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * Real.exp B
+                * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointSignedLeafDomain P z i R B))
+      ∧ ((∀ d, P.r1 d () = 0) ->
+            ∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointUnboxedLeafDomain P z i R B))
+      ∧ (∃ d, 0 < P.r1 d ()) ->
+            ∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointUnboxedLeafDomain P z i 1 1) := by
+  obtain ⟨P, z, plans, heq, hlip, hneg, hglob, hmem,
+    hjoint, hsignedMid, hunboxedMid⟩ :=
+    jointLeaf_signedMid_boxNecessity_exists
+  exact ⟨P, z, plans, heq, hlip, hneg, hglob, hmem, hjoint,
+    hsignedMid, hunboxedMid,
+    fun i R B hR hB =>
+      expJointStateDividend_signedLeaf_lipschitzOnWith
+        P z i R B hR hB,
+    fun hr1 i R B hR hB =>
+      expJointStateDividend_unboxedLeaf_lipschitzOnWith_of_r1_zero
+        P z i R B hR hB hr1,
+    fun hr1 i =>
+      household_jointDividend_unboxedLeaf_lipschitz_NEGATIVE
+        P z i le_rfl le_rfl hr1⟩
+
+/-- R29 witness, applying the headline by name and
+retaining its conjunctions, with box bound `10` and
+box largeness from the R27 witness. -/
+theorem jointLeaf_signedLeaf_boxNecessity_witness :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium expJointEconomy P z plans
+      ∧ (∀ i, hhStateLipschitzRegularity expJointEconomy P z
+            (sectorOutMid z) (sectorOutLeaf z) i)
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhSolventSet expJointEconomy P z i))
+      ∧ (∀ i, LipschitzOnWith
+            (Real.toNNReal (7 * hhLipC0 P (sectorOutMid z)
+              (sectorOutLeaf z)))
+            (hhStateValue expJointEconomy P z
+              (sectorOutMid z) (sectorOutLeaf z) i)
+            (hhNonnegRootSolventSet expJointEconomy P z i))
+      ∧ (∀ i, ((plans i).xRoot, (plans i).a0, (plans i).a1,
+            (plans i).b)
+          ∈ hhNonnegRootSolventSet expJointEconomy P z i)
+      ∧ (∀ i, (∀ R B : ℝ, 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointDomain P z i R B))
+          ∧ ∃ R B : ℝ, 0 ≤ R ∧ 0 ≤ B
+            ∧ (((plans i).xRoot, (plans i).a0, (plans i).a1,
+                  (plans i).b),
+                sectorOutMid z, sectorOutLeaf z)
+              ∈ hhNonnegRootJointDomain P z i R B
+            ∧ LipschitzOnWith
+                (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+                (hhJointDividendValue P z i)
+                (hhNonnegRootJointDomain P z i R B))
+      ∧ (∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * Real.exp (R * B)
+                * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointSignedMidDomain P z i R B))
+      ∧ (∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+            (hhJointDividendValue P z i)
+            {q : hhJointStateDividend
+              | q.1 ∈ hhNonnegRootSolventSet
+                  expJointEconomy P z i
+                ∧ (∀ k, q.1.2.1 k ≤ 1)
+                ∧ (∀ k d g, 0 ≤ q.2.1 k d g)
+                ∧ (∀ k d e g, 0 ≤ q.2.2 k d e g)
+                ∧ q.2.2 ∈ Metric.closedBall 0 1})
+      ∧ (∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * Real.exp B
+                * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointSignedLeafDomain P z i R B))
+      ∧ ((∀ d, P.r1 d () = 0) ->
+            ∀ (i : Fin 2) (R B : ℝ), 0 ≤ R -> 0 ≤ B ->
+            LipschitzOnWith
+              (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointUnboxedLeafDomain P z i R B))
+      ∧ ((∃ d, 0 < P.r1 d ()) ->
+            ∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
+              (hhJointDividendValue P z i)
+              (hhNonnegRootJointUnboxedLeafDomain P z i 1 1))
+      ∧ expJointEconomy.M = 10
+      ∧ jointLeafBoxLarge expJointEconomy := by
+  obtain ⟨P, z, plans, heq, hlip, hneg, hglob, hmem,
+    hjoint, hsignedMid, hunboxedMid, hsignedLeaf,
+    hunboxedLeafZero, hunboxedLeafPos⟩ :=
+    jointLeaf_signedLeaf_boxNecessity_exists
+  obtain ⟨P', z', plans', -, -, -, -, -, -, hM, hbox⟩ :=
+    jointLeaf_jointDividend_lipschitz_witness
+  exact ⟨P, z, plans, heq, hlip, hneg, hglob, hmem, hjoint,
+    hsignedMid, hunboxedMid, hsignedLeaf, hunboxedLeafZero,
+    hunboxedLeafPos, hM, hbox⟩
+
+/-! R29 closing limits. Proved in this round: the
+signed leaf joint domain dropping exactly leaf
+dividend nonnegativity; consumption bounded below by
+`-B` at nonnegative root solvent states with
+nonnegative mid dividends and leaf dividends in the
+box; generic state, dividend and joint Lipschitz
+regularity from a consumption lower bound; joint
+Lipschitz regularity on the signed leaf domain with
+constant the R27 constant times `exp B`, so leaf
+dividend nonnegativity is not necessary inside the
+box; domain nonemptiness and genuinely signed and
+genuinely unboxed points; unboxed leaf regularity at
+zero resale prices, so the leaf box is not necessary
+there; the zero resource and resource value bounds;
+the NEGATIVE dropping exactly the leaf dividend box
+when some resale price is positive, so the box is
+necessary exactly at positive resale prices; and the
+headline composing R28 by name with both settlements
+retained. Not proved: whether equilibrium resale
+prices are positive, both dividends signed at once, a
+uniform constant over radii, Lipschitz regularity in
+prices or the sector tuple, a priori equilibrium
+radii, the general economy beyond exponential
+utility, differentiability, Euler equality or price
+formation. Signed dividend variation away from sector
+output is supplied and unpaid, with counterparty
+NOWHERE inside the value function. Values credit no
+one, dividends are paid in kind once, investment is
+charged once, trimmed away goods and holdings are
+received by nobody, and sector profit receiver, output
+buyer and investment supplier as cash counterparties
+remain NOWHERE. -/
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -41622,3 +42818,23 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.household_jointDividend_unboxed_lipschitz_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_signedMid_boxNecessity_exists
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_signedMid_boxNecessity_witness
+#print axioms GeneralOwnershipTreeTrade.hhNonnegRootJointSignedLeafDomain
+#print axioms GeneralOwnershipTreeTrade.hhNonnegRootJointUnboxedLeafDomain
+#print axioms GeneralOwnershipTreeTrade.hhConsumption_lower_of_signedLeaf
+#print axioms GeneralOwnershipTreeTrade.expStateValue_state_dist_le_of_lower
+#print axioms GeneralOwnershipTreeTrade.expStateValue_dividend_dist_le_of_lower
+#print axioms GeneralOwnershipTreeTrade.expJointStateDividend_lipschitzOnWith_of_lower
+#print axioms GeneralOwnershipTreeTrade.expJointStateDividend_signedLeaf_lipschitzOnWith
+#print axioms GeneralOwnershipTreeTrade.hhLipC0_le_hhLipC0Bound_of_r1_zero
+#print axioms GeneralOwnershipTreeTrade.expJointStateDividend_unboxedLeaf_lipschitzOnWith_of_r1_zero
+#print axioms GeneralOwnershipTreeTrade.hhNonnegRootJointSignedLeafDomain_nonempty
+#print axioms GeneralOwnershipTreeTrade.hhNonnegRootJointSignedLeafDomain_signed_mem
+#print axioms GeneralOwnershipTreeTrade.hhNonnegRootJointUnboxedLeafDomain_large_mem
+#print axioms GeneralOwnershipTreeTrade.expJointLeafState
+#print axioms GeneralOwnershipTreeTrade.expJointLeafState_resources
+#print axioms GeneralOwnershipTreeTrade.expJointLeafState_mem_nonnegRoot
+#print axioms GeneralOwnershipTreeTrade.expJointLeafValue_zero_resources_le
+#print axioms GeneralOwnershipTreeTrade.expJointLeafValue_resource_ge
+#print axioms GeneralOwnershipTreeTrade.household_jointDividend_unboxedLeaf_lipschitz_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_signedLeaf_boxNecessity_exists
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_signedLeaf_boxNecessity_witness
