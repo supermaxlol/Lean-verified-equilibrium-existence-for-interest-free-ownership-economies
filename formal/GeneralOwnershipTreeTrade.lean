@@ -50597,6 +50597,1038 @@ counterparty, output buyer, investment supplier and
 profit cash receiver are nowhere. -/
 
 
+
+/-! ### Incomplete span existence for finitely many
+households with identical ranking and identical
+resources (R38)
+
+Statement first. For a joint leaf economy with an
+arbitrary finite nonempty household set, identical
+resources across households as primitives, namely
+initial holdings theta, root endowments, intermediate
+endowments and leaf endowments all equal for every
+pair of households, and identical ordinal ranking,
+namely for every pair of households and every pair of
+consumption bundles one household weakly prefers the
+first bundle to the second exactly when the other
+household does, under `jointLeafBoxLarge`, there exist
+sequential prices, sector tuples and household plans
+forming a sequential equilibrium in which every
+household holds the same common plan, every bond
+holding is zero, and the same prices, tuples and plans
+read in the incomplete span primitives form an
+incomplete span equilibrium. No `incZeroBondEconomy`
+hypothesis is supplied: zero bond holdings are derived
+from bond clearing. Distinct utility representations
+are allowed and are the only heterogeneity proved
+here: as a corollary, utilities that are positive
+affine transforms of one common utility, with
+household specific positive weights and offsets, have
+the same ranking and therefore the same existence
+conclusion. Heterogeneous tastes, meaning different
+ordinal rankings, and heterogeneous resources,
+endowments or theta remain OPEN. The proof takes the
+R13 sequential equilibrium, averages all household
+plans componentwise with equal weights one over the
+household count, and uses identical resources,
+linearity of every budget and clearing leg, identical
+ranking to show every original plan has the same
+utility for a given household as that household's own
+plan, and concavity of utility with dividends through
+Jensen at equal weights to show the common averaged
+plan is at least as good. Bond clearing in R13 makes
+the averaged bond holding zero at every node, and
+clearing is preserved because the household count
+times the average is the original aggregate. The
+incomplete span equilibrium is then
+`incEquilibrium_of_seqEquilibrium` by name.
+
+Direct Kakutani assessment. A direct bond free
+Kakutani fixed point is not proved and would be an
+overclaim from the present base: the bond price rho
+has no clearing equation once the bond is removed,
+the sequential price domain and its normalisation are
+tied to the bond leg in the root budget, household
+demand over the two tier root and node budgets is not
+a single budget correspondence in the present
+primitives, and unbounded positions need the box
+argument that the R13 route already packages. The
+strongest honest statement this round is therefore
+the finite household identical ranking and identical
+resources generalisation of R37, with the affine
+corollary, not a general heterogeneous existence
+theorem.
+
+Status: PROVED as stated for identical ranking and
+identical resources over an arbitrary finite nonempty
+household set, PARTIAL as a general incomplete asset
+span sequential market. Heterogeneous tastes,
+heterogeneous resources, endowments and theta,
+unconditional multi household incomplete span
+existence, firm equilibrium existence and sequential
+price formation remain OPEN.
+
+Audit caveats, worst first. First, identical ranking
+and identical resources is a strong restriction:
+households may carry different utility functions only
+as different representations of one ranking, and with
+genuinely different tastes averaging need not be
+optimal for any household and bond holdings need not
+average to zero, as the corner NEGATIVE shows at
+allocation level with identical resources retained
+and ranking reversed. Second, the R14 hypothesis
+`incZeroBondEconomy`, that every sequential
+equilibrium has zero bond holdings, is not proved in
+general; this round derives zero bond holdings at one
+constructed equilibrium only, and other sequential
+equilibria of the same economy may carry nonzero bond
+holdings. Third, the sector remains root timed and
+maximises present value profit at the rho weights;
+with no traded bond in the incomplete span reading
+those weights are a valuation in the price structure,
+not a price discovered by bond trade, and there is no
+sector cash budget at any node. Fourth, households
+choose contingent plans under one optimality
+quantifier, not a dynamic programming recursion, and
+there is no sequential price formation. Fifth, strip
+prices are at most dividend value, with equality only
+under the named interiority conditions of R10 and
+R12. Sixth, `jointLeafBoxLarge`, cap affordability
+inside `JointLeafEconomy` and sector cap slack at
+equilibrium prices are not derived. Seventh, the
+weighted exponential witness is a fixed two household
+economy; no price coordinate box is transferred to it
+and none is claimed.
+
+Overlap audit, exact names reused. Existence composes
+`jointLeaf_sequential_market_exists` by name.
+Optimality of the average composes
+`utilityLeafWithDividends_concave` by name through
+Jensen `ConcaveOn.le_map_sum` at equal weights.
+Solvency composes `seqFeasible_solvent` by name. The
+incomplete span reading composes
+`incEquilibrium_of_seqEquilibrium` by name. The
+witness composes `expUtility`, `expUtility_continuous`,
+`expUtility_concave`, `expUtility_mono`,
+`expTreeEconomy`, `jointWitnessTech`,
+`jointLeafWitnessEconomy` afford cap,
+`leafWitness_endowLeaf_pos` and `expJoint_boxLarge`
+by name or by definition. The NEGATIVE composes
+`incomplete_span_identical_NEGATIVE` by name. The R37
+two household lemmas are a pattern only and are not
+reused as proof steps, since the household set is now
+arbitrary finite. New declarations are only the finite
+average plan, its budget and bundle linearity,
+identical resource and feasibility transfer lemmas,
+the identical ranking headline, the affine corollary,
+the weighted exponential witness economy and theorem,
+and the corner NEGATIVE. No earlier result is
+reproved and no definition is restated.
+
+Leak table, R38.
+* Root goods, root strip and contingent strip
+  purchases at the root: PAID by buyers to selling
+  households through the root spot budget at piRoot,
+  q0 and rho d * r1 d; aggregate net purchases
+  CANCELS under exact clearing with initial holdings
+  summing to one. Averaging moves no quantity between
+  households in aggregate: the household count times
+  the averaged plan is the original aggregate plan, so
+  every aggregate leg is unchanged.
+* Node bond principal and repayment in the incomplete
+  span reading: NOWHERE, by construction; there is no
+  bond field, no issuer and no lender, and at the
+  constructed equilibrium the sequential bond holdings
+  being averaged sum to zero, so no bond leg is
+  dropped unpaid. The averaging counterparty is
+  NOWHERE: no agent intermediates the symmetrisation,
+  which is a construction on plans, not a trade.
+* Affine weights and offsets in the corollary and
+  witness: NOWHERE as payments; they are utility
+  representation parameters, paid by nobody and
+  received by nobody, and no goods or cash leg is
+  created by rescaling a utility representation.
+* Contingent strip resale at node d: PAID by the
+  final holder to the root purchaser in the node spot
+  budget at r1 d; aggregate root purchases and final
+  holdings each clear to one, so the resale leg
+  CANCELS in aggregate.
+* Intermediate and leaf output: PAID in kind once to
+  strip holders through the consumption plan; output
+  buyer as a cash counterparty of the sector is
+  NOWHERE.
+* Investment: PAID once as the theta deduction from
+  initial owner endowments in spot resources and used
+  once in goods clearing; investment supplier as a
+  cash counterparty is NOWHERE.
+* Sector profit: net strip proceeds PAID to initial
+  owners in proportion to theta through wealth in the
+  R12 accounting composed through R13; sector retained
+  cash, sector node budgets and profit receiver as a
+  cash payment are NOWHERE.
+* Issuance proceeds of new strips, a traded bond
+  price in the incomplete span reading, leaf spot
+  price formation and sequential price formation
+  dynamics: NOWHERE, and none is claimed.
+
+Witness and NEGATIVE. The witness is
+`weightedExpJoint_incomplete_span_exists`, applying
+the affine corollary by name to a two household
+economy with identical resources and genuinely
+different utility functions, household zero with
+utility `expUtility` and household one with utility
+twice `expUtility` plus one, retaining the sequential
+equilibrium, zero bond holdings, the common plan and
+the full incomplete span equilibrium predicate, beside
+the two distinct utility values at zero consumption.
+No conjunct is dropped and no price box is claimed.
+It is not evidence for heterogeneous tastes or
+resources. The NEGATIVE is the corner economy, where
+identical resources are retained and exactly the
+identical ranking hypothesis fails: the two linear
+utilities rank the false node and true node basis
+bundles in opposite orders, so they are also not
+positive affine transforms of one common utility, and
+composing `incomplete_span_identical_NEGATIVE` by
+name, constructed bond holdings at the false node are
+1 and -1 and the incomplete span node budget of
+household zero fails for every nonnegative contingent
+purchase profile with aggregate purchase one. That
+NEGATIVE is allocation level only: it does not prove
+that no incomplete span equilibrium exists in the
+corner economy at other prices. Heterogeneous
+existence remains OPEN. -/
+
+/-- Componentwise equal weight average of the plans of
+an arbitrary finite household set. -/
+def finAvgSeqPlan (plans : I -> SeqPlan D L G K) :
+    SeqPlan D L G K where
+  xRoot := fun g => (∑ i, (plans i).xRoot g)
+    / (Fintype.card I : ℝ)
+  xMid := fun d g => (∑ i, (plans i).xMid d g)
+    / (Fintype.card I : ℝ)
+  xLeaf := fun d e g => (∑ i, (plans i).xLeaf d e g)
+    / (Fintype.card I : ℝ)
+  a0 := fun k => (∑ i, (plans i).a0 k)
+    / (Fintype.card I : ℝ)
+  a1 := fun d k => (∑ i, (plans i).a1 d k)
+    / (Fintype.card I : ℝ)
+  c1 := fun d k => (∑ i, (plans i).c1 d k)
+    / (Fintype.card I : ℝ)
+  b := fun d => (∑ i, (plans i).b d)
+    / (Fintype.card I : ℝ)
+
+/-- A price weighted sum of a finite average is the
+average of the price weighted sums. -/
+theorem sum_mul_finAvg {α : Type*} [Fintype α]
+    (f : α -> ℝ) (x : I -> α -> ℝ) :
+    (∑ g, f g * ((∑ i, x i g) / (Fintype.card I : ℝ)))
+      = (∑ i, ∑ g, f g * x i g)
+        / (Fintype.card I : ℝ) := by
+  calc (∑ g, f g * ((∑ i, x i g) / (Fintype.card I : ℝ)))
+      = ∑ g, (∑ i, f g * x i g) / (Fintype.card I : ℝ) :=
+        Finset.sum_congr rfl fun g _ => by
+          rw [mul_div_assoc, Finset.mul_sum]
+    _ = (∑ g, ∑ i, f g * x i g) / (Fintype.card I : ℝ) :=
+        (Finset.sum_div).symm
+    _ = (∑ i, ∑ g, f g * x i g) / (Fintype.card I : ℝ) := by
+        rw [Finset.sum_comm]
+
+/-- The household count times a constant average is the
+constant, for a nonempty finite household set. -/
+theorem sum_const_div_card (a : ℝ) :
+    (∑ _i : I, a / (Fintype.card I : ℝ)) = a := by
+  have hn : (Fintype.card I : ℝ) ≠ 0 :=
+    Nat.cast_ne_zero.mpr Fintype.card_pos.ne'
+  rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
+    mul_div_assoc]
+  exact mul_div_cancel_left₀ a hn
+
+/-- Root spot spending is linear in the plan, so
+spending at the finite average plan is the average of
+spending. -/
+theorem seqRootSpend_finAvg
+    (P : SeqPrices D L G K)
+    (plans : I -> SeqPlan D L G K) :
+    seqRootSpend P (finAvgSeqPlan plans)
+      = (∑ i, seqRootSpend P (plans i))
+        / (Fintype.card I : ℝ) := by
+  unfold seqRootSpend
+  simp only [finAvgSeqPlan, sum_mul_finAvg]
+  have hthird :
+      (∑ d, P.rho d
+          * ((∑ i, ∑ k, P.r1 d k * (plans i).a1 d k)
+              / (Fintype.card I : ℝ)
+            + (∑ i, (plans i).b d)
+              / (Fintype.card I : ℝ)))
+        = (∑ i, ∑ d, P.rho d
+              * ((∑ k, P.r1 d k * (plans i).a1 d k)
+                + (plans i).b d))
+            / (Fintype.card I : ℝ) := by
+    have h1 : ∀ d,
+        (∑ i, ∑ k, P.r1 d k * (plans i).a1 d k)
+            / (Fintype.card I : ℝ)
+          + (∑ i, (plans i).b d) / (Fintype.card I : ℝ)
+          = (∑ i, ((∑ k, P.r1 d k * (plans i).a1 d k)
+              + (plans i).b d)) / (Fintype.card I : ℝ) := by
+      intro d
+      rw [← add_div, ← Finset.sum_add_distrib]
+    simp only [h1]
+    exact sum_mul_finAvg P.rho
+      (fun i d => (∑ k, P.r1 d k * (plans i).a1 d k)
+        + (plans i).b d)
+  rw [hthird, ← add_div, ← add_div,
+    ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+
+/-- Node spot spending is linear in the plan, so
+spending at the finite average plan is the average of
+spending. -/
+theorem seqMidSpend_finAvg
+    (P : SeqPrices D L G K)
+    (plans : I -> SeqPlan D L G K) (d : D) :
+    seqMidSpend P (finAvgSeqPlan plans) d
+      = (∑ i, seqMidSpend P (plans i) d)
+        / (Fintype.card I : ℝ) := by
+  unfold seqMidSpend
+  simp only [finAvgSeqPlan, sum_mul_finAvg]
+  have hleaf :
+      (∑ e, (∑ i, ∑ g, P.piLeaf d e g
+            * (plans i).xLeaf d e g)
+          / (Fintype.card I : ℝ))
+        = (∑ i, ∑ e, ∑ g, P.piLeaf d e g
+            * (plans i).xLeaf d e g)
+            / (Fintype.card I : ℝ) := by
+    rw [← Finset.sum_div, Finset.sum_comm]
+  rw [hleaf, ← add_div, ← add_div,
+    ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+
+/-- The consumption bundle of the finite average plan
+is the equal weight average of the consumption
+bundles. -/
+theorem seqBundle_finAvg
+    (plans : I -> SeqPlan D L G K) :
+    seqBundle (finAvgSeqPlan plans)
+      = ∑ i, (1 / (Fintype.card I : ℝ))
+          • seqBundle (plans i) := by
+  funext s
+  cases s with
+  | inl g =>
+      simp only [Finset.sum_apply, Pi.smul_apply,
+        smul_eq_mul]
+      show (∑ i, (plans i).xRoot g) / (Fintype.card I : ℝ)
+          = ∑ i, (1 / (Fintype.card I : ℝ))
+              * (plans i).xRoot g
+      rw [Finset.sum_div]
+      exact Finset.sum_congr rfl fun i _ => by ring
+  | inr s =>
+      cases s with
+      | inl dg =>
+          obtain ⟨d, g⟩ := dg
+          simp only [Finset.sum_apply, Pi.smul_apply,
+            smul_eq_mul]
+          show (∑ i, (plans i).xMid d g)
+                / (Fintype.card I : ℝ)
+              = ∑ i, (1 / (Fintype.card I : ℝ))
+                  * (plans i).xMid d g
+          rw [Finset.sum_div]
+          exact Finset.sum_congr rfl fun i _ => by ring
+      | inr s =>
+          cases s with
+          | inl deg =>
+              obtain ⟨⟨d, e⟩, g⟩ := deg
+              simp only [Finset.sum_apply, Pi.smul_apply,
+                smul_eq_mul]
+              show (∑ i, (plans i).xLeaf d e g)
+                    / (Fintype.card I : ℝ)
+                  = ∑ i, (1 / (Fintype.card I : ℝ))
+                      * (plans i).xLeaf d e g
+              rw [Finset.sum_div]
+              exact Finset.sum_congr rfl fun i _ => by ring
+          | inr s =>
+              cases s with
+              | inl k =>
+                  simp only [Finset.sum_apply,
+                    Pi.smul_apply, smul_eq_mul]
+                  show (∑ i, (plans i).a0 k)
+                        / (Fintype.card I : ℝ)
+                      = ∑ i, (1 / (Fintype.card I : ℝ))
+                          * (plans i).a0 k
+                  rw [Finset.sum_div]
+                  exact Finset.sum_congr rfl
+                    fun i _ => by ring
+              | inr dk =>
+                  obtain ⟨d, k⟩ := dk
+                  simp only [Finset.sum_apply,
+                    Pi.smul_apply, smul_eq_mul]
+                  show (∑ i, (plans i).c1 d k)
+                        / (Fintype.card I : ℝ)
+                      = ∑ i, (1 / (Fintype.card I : ℝ))
+                          * (plans i).c1 d k
+                  rw [Finset.sum_div]
+                  exact Finset.sum_congr rfl
+                    fun i _ => by ring
+
+/-- Identical resources give identical root spot
+resources for every pair of households at every price
+and sector tuple, reading `seqRootResources` under the
+identical hypotheses. -/
+theorem seqRootResources_eq_of_identical
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i j : I)
+    (hTheta : ∀ i j k, J.E.theta i k = J.E.theta j k)
+    (hOmegaRoot : ∀ i j g, J.E.omegaRoot i g
+      = J.E.omegaRoot j g) :
+    seqRootResources J P z i
+      = seqRootResources J P z j := by
+  unfold seqRootResources
+  simp only [hTheta i j, hOmegaRoot i j]
+
+/-- Identical resources give identical node endowment
+value for every pair of households at every price and
+sector tuple, reading `seqNodeEndowmentValue` under
+the identical hypotheses. -/
+theorem seqNodeEndowmentValue_eq_of_identical
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i j : I) (d : D)
+    (hTheta : ∀ i j k, J.E.theta i k = J.E.theta j k)
+    (hOmegaMid : ∀ i j d g, J.E.omegaMid i d g
+      = J.E.omegaMid j d g)
+    (hOmegaLeaf : ∀ i j d e g, J.E.endowLeaf i d e g
+      = J.E.endowLeaf j d e g) :
+    seqNodeEndowmentValue J P z i d
+      = seqNodeEndowmentValue J P z j d := by
+  unfold seqNodeEndowmentValue
+  simp only [hTheta i j, hOmegaMid i j, hOmegaLeaf i j]
+
+/-- Node spot resources of a plan depend on the
+household only through node endowment value, so
+identical resources give identical node resources for
+the same plan. -/
+theorem seqMidResources_eq_of_identical
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i j : I) (plan : SeqPlan D L G K) (d : D)
+    (hTheta : ∀ i j k, J.E.theta i k = J.E.theta j k)
+    (hOmegaMid : ∀ i j d g, J.E.omegaMid i d g
+      = J.E.omegaMid j d g)
+    (hOmegaLeaf : ∀ i j d e g, J.E.endowLeaf i d e g
+      = J.E.endowLeaf j d e g) :
+    seqMidResources J P z i plan d
+      = seqMidResources J P z j plan d := by
+  unfold seqMidResources
+  rw [seqNodeEndowmentValue_eq_of_identical J P z i j d
+    hTheta hOmegaMid hOmegaLeaf]
+
+/-- Sequential feasibility transfers between households
+with identical resources: a plan feasible for one
+household is feasible for every household, because
+every budget leg faces identical resources. -/
+theorem seqFeasible_of_identical
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i j : I) (plan : SeqPlan D L G K)
+    (hTheta : ∀ i j k, J.E.theta i k = J.E.theta j k)
+    (hOmegaRoot : ∀ i j g, J.E.omegaRoot i g
+      = J.E.omegaRoot j g)
+    (hOmegaMid : ∀ i j d g, J.E.omegaMid i d g
+      = J.E.omegaMid j d g)
+    (hOmegaLeaf : ∀ i j d e g, J.E.endowLeaf i d e g
+      = J.E.endowLeaf j d e g)
+    (h : seqFeasible J P z i plan) :
+    seqFeasible J P z j plan := by
+  refine ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1,
+    h.2.2.2.2.2.1, ?_, fun d => ?_⟩
+  · unfold seqRootBudget at h ⊢
+    rw [← seqRootResources_eq_of_identical J P z i j
+      hTheta hOmegaRoot]
+    exact h.2.2.2.2.2.2.1
+  · unfold seqMidBudget at h ⊢
+    rw [← seqMidResources_eq_of_identical J P z i j plan d
+      hTheta hOmegaMid hOmegaLeaf]
+    exact h.2.2.2.2.2.2.2 d
+
+/-- Node spot resources at the finite average plan,
+expanded: node endowment value plus the average of
+contingent resale proceeds and bond repayment. -/
+theorem seqMidResources_finAvg
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (i : I) (plans : I -> SeqPlan D L G K) (d : D) :
+    seqMidResources J P z i (finAvgSeqPlan plans) d
+      = seqNodeEndowmentValue J P z i d
+        + (∑ j, ((∑ k, P.r1 d k * (plans j).a1 d k)
+            + (plans j).b d)) / (Fintype.card I : ℝ) := by
+  unfold seqMidResources
+  simp only [finAvgSeqPlan, sum_mul_finAvg]
+  rw [add_assoc, ← add_div, ← Finset.sum_add_distrib]
+
+/-- R38 headline, PROVED as stated for an arbitrary
+finite nonempty household set with identical ordinal
+ranking and identical resources, and PARTIAL as a
+general incomplete asset span sequential market.
+Under `jointLeafBoxLarge`, identical theta and
+endowments as primitives and identical ranking, there
+exist sequential prices, sector tuples and household
+plans forming a sequential equilibrium with every
+household on the same common plan and every bond
+holding zero, and the same tuple is an incomplete
+span equilibrium in the primitives of `incEquilibrium`,
+with no bond field and no negative node transfer
+available. Zero bond holdings are derived from bond
+clearing by finite averaging of the R13 equilibrium,
+not supplied through `incZeroBondEconomy`.
+Heterogeneous tastes, heterogeneous resources,
+endowments and theta, unconditional multi household
+incomplete span existence, firm equilibrium existence,
+sequential price formation, dynamic programming
+recursion, sector node cash budgets, leaf spot
+markets, strip equality without interiority, and
+deriving box largeness or cap slack remain OPEN as
+stated in the section header. -/
+theorem jointLeaf_incomplete_span_identical_ranking_exists
+    [DecidableEq L]
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J)
+    (hRank : ∀ i j (c c' : Node D L -> G -> ℝ),
+      J.E.U i c ≤ J.E.U i c'
+        ↔ J.E.U j c ≤ J.E.U j c')
+    (hTheta : ∀ i j k, J.E.theta i k = J.E.theta j k)
+    (hOmegaRoot : ∀ i j g, J.E.omegaRoot i g
+      = J.E.omegaRoot j g)
+    (hOmegaMid : ∀ i j d g, J.E.omegaMid i d g
+      = J.E.omegaMid j d g)
+    (hOmegaLeaf : ∀ i j d e g, J.E.endowLeaf i d e g
+      = J.E.endowLeaf j d e g) :
+    ∃ (P : SeqPrices D L G K)
+      (z : K -> TreeTuple D L G)
+      (plans : I -> SeqPlan D L G K),
+      seqEquilibrium J P z plans
+      ∧ (∀ i d, (plans i).b d = 0)
+      ∧ (∀ i j, plans i = plans j)
+      ∧ incEquilibrium J P z
+          (fun i => incPlanOfSeq (plans i)) := by
+  obtain ⟨P, z, plans, heq⟩ :=
+    jointLeaf_sequential_market_exists J hM
+  obtain ⟨hsector, hhouse, hopt, hclearR, hclearM,
+    hclearL, ha0clear, ha1clear, hc1clear, hbondclear,
+    hq0le, hr1le⟩ := heq
+  set avg : SeqPlan D L G K := finAvgSeqPlan plans
+    with havg
+  have hn : (Fintype.card I : ℝ) ≠ 0 :=
+    Nat.cast_ne_zero.mpr Fintype.card_pos.ne'
+  have hfeas_transfer : ∀ i j,
+      seqFeasible J P z i (plans j) :=
+    fun i j => seqFeasible_of_identical J P z j i
+      (plans j) hTheta hOmegaRoot hOmegaMid hOmegaLeaf
+      (hhouse j).1
+  have hbond_avg : ∀ d, avg.b d = 0 := by
+    intro d
+    show (∑ j, (plans j).b d) / (Fintype.card I : ℝ) = 0
+    rw [hbondclear d, zero_div]
+  have hUeq : ∀ i j,
+      J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (seqBundle (plans j)))
+        = J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (seqBundle (plans i))) := by
+    intro i j
+    apply le_antisymm
+    · exact hopt i (plans j) (hfeas_transfer i j)
+    · have h := hopt j (plans i) (hfeas_transfer j i)
+      exact (hRank j i _ _).mp h
+  have hopt_avg : ∀ i (plan' : SeqPlan D L G K),
+      seqFeasible J P z i plan' ->
+      J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (seqBundle plan'))
+        ≤ J.E.U i (planLeafWithDividends
+          (sectorOutMid z) (sectorOutLeaf z)
+          (seqBundle avg)) := by
+    intro i plan' hplan'
+    refine le_trans (hopt i plan' hplan') ?_
+    have hsumw :
+        (∑ _j : I, 1 / (Fintype.card I : ℝ)) = 1 := by
+      rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
+        mul_one_div, div_self hn]
+    have hconc :
+        (∑ j, (1 / (Fintype.card I : ℝ))
+            • J.E.U i (planLeafWithDividends
+                (sectorOutMid z) (sectorOutLeaf z)
+                (seqBundle (plans j))))
+          ≤ J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z)
+              (∑ j, (1 / (Fintype.card I : ℝ))
+                • seqBundle (plans j))) :=
+      (utilityLeafWithDividends_concave J.E i
+        (sectorOutMid z) (sectorOutLeaf z)).le_map_sum
+        (t := Finset.univ)
+        (w := fun _ => 1 / (Fintype.card I : ℝ))
+        (p := fun j => seqBundle (plans j))
+        (fun j _ => by positivity) hsumw
+        (fun j _ => Set.mem_univ _)
+    rw [← seqBundle_finAvg plans, ← havg] at hconc
+    have hLHS :
+        (∑ j, (1 / (Fintype.card I : ℝ))
+            • J.E.U i (planLeafWithDividends
+                (sectorOutMid z) (sectorOutLeaf z)
+                (seqBundle (plans j))))
+          = J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z)
+              (seqBundle (plans i))) := by
+      calc (∑ j, (1 / (Fintype.card I : ℝ))
+              • J.E.U i (planLeafWithDividends
+                  (sectorOutMid z) (sectorOutLeaf z)
+                  (seqBundle (plans j))))
+          = ∑ _j : I, (1 / (Fintype.card I : ℝ))
+              * J.E.U i (planLeafWithDividends
+                  (sectorOutMid z) (sectorOutLeaf z)
+                  (seqBundle (plans i))) :=
+            Finset.sum_congr rfl fun j _ => by
+              rw [smul_eq_mul, hUeq i j]
+        _ = J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z)
+              (seqBundle (plans i))) := by
+            rw [Finset.sum_const, Finset.card_univ,
+              nsmul_eq_mul, ← mul_assoc, mul_one_div,
+              div_self hn, one_mul]
+    rw [hLHS] at hconc
+    exact hconc
+  have hrootEq : ∀ i,
+      seqRootSpend P avg = seqRootResources J P z i := by
+    intro i
+    rw [havg, seqRootSpend_finAvg]
+    have hterm : ∀ j, seqRootSpend P (plans j)
+        = seqRootResources J P z i := by
+      intro j
+      rw [(hhouse j).2.1]
+      exact seqRootResources_eq_of_identical J P z j i
+        hTheta hOmegaRoot
+    simp only [hterm, Finset.sum_const, Finset.card_univ,
+      nsmul_eq_mul]
+    exact mul_div_cancel_left₀ _ hn
+  have hmidEq : ∀ i d,
+      seqMidSpend P avg d
+        = seqMidResources J P z i avg d := by
+    intro i d
+    rw [havg, seqMidSpend_finAvg, seqMidResources_finAvg]
+    have hterm : ∀ j, seqMidSpend P (plans j) d
+        = seqNodeEndowmentValue J P z i d
+          + ((∑ k, P.r1 d k * (plans j).a1 d k)
+            + (plans j).b d) := by
+      intro j
+      rw [(hhouse j).2.2.1 d]
+      unfold seqMidResources
+      rw [seqNodeEndowmentValue_eq_of_identical J P z j i d
+        hTheta hOmegaMid hOmegaLeaf]
+    simp only [hterm, Finset.sum_add_distrib,
+      Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    rw [add_div, mul_div_cancel_left₀ _ hn]
+  have hfeas_avg : ∀ i, seqFeasible J P z i avg := by
+    intro i
+    refine ⟨fun g => ?_, fun d g => ?_, fun d e g => ?_,
+      fun k => ?_, fun d k => ?_, fun d k => ?_, ?_,
+      fun d => ?_⟩
+    · show 0 ≤ (∑ j, (plans j).xRoot g)
+          / (Fintype.card I : ℝ)
+      exact div_nonneg
+        (Finset.sum_nonneg fun j _ => (hhouse j).1.1 g)
+        (Nat.cast_nonneg _)
+    · show 0 ≤ (∑ j, (plans j).xMid d g)
+          / (Fintype.card I : ℝ)
+      exact div_nonneg
+        (Finset.sum_nonneg fun j _ => (hhouse j).1.2.1 d g)
+        (Nat.cast_nonneg _)
+    · show 0 ≤ (∑ j, (plans j).xLeaf d e g)
+          / (Fintype.card I : ℝ)
+      exact div_nonneg
+        (Finset.sum_nonneg
+          fun j _ => (hhouse j).1.2.2.1 d e g)
+        (Nat.cast_nonneg _)
+    · show 0 ≤ (∑ j, (plans j).a0 k)
+          / (Fintype.card I : ℝ)
+      exact div_nonneg
+        (Finset.sum_nonneg
+          fun j _ => (hhouse j).1.2.2.2.1 k)
+        (Nat.cast_nonneg _)
+    · show 0 ≤ (∑ j, (plans j).a1 d k)
+          / (Fintype.card I : ℝ)
+      exact div_nonneg
+        (Finset.sum_nonneg
+          fun j _ => (hhouse j).1.2.2.2.2.1 d k)
+        (Nat.cast_nonneg _)
+    · show 0 ≤ (∑ j, (plans j).c1 d k)
+          / (Fintype.card I : ℝ)
+      exact div_nonneg
+        (Finset.sum_nonneg
+          fun j _ => (hhouse j).1.2.2.2.2.2.1 d k)
+        (Nat.cast_nonneg _)
+    · unfold seqRootBudget
+      exact le_of_eq (hrootEq i)
+    · unfold seqMidBudget
+      exact le_of_eq (hmidEq i d)
+  have hhouse_avg : ∀ i, seqFeasible J P z i avg
+      ∧ seqRootSpend P avg = seqRootResources J P z i
+      ∧ (∀ d, seqMidSpend P avg d
+          = seqMidResources J P z i avg d)
+      ∧ seqSolvent J P z i avg :=
+    fun i => ⟨hfeas_avg i, hrootEq i, hmidEq i,
+      seqFeasible_solvent J P z i avg (hfeas_avg i)⟩
+  have hseq : seqEquilibrium J P z (fun _ => avg) := by
+    refine ⟨hsector, hhouse_avg, hopt_avg, fun g => ?_,
+      fun d g => ?_, fun d e g => ?_, fun k => ?_,
+      fun d k => ?_, fun d k => ?_, fun d => ?_,
+      hq0le, hr1le⟩
+    · show (∑ _i : I, (∑ j, (plans j).xRoot g)
+            / (Fintype.card I : ℝ))
+          + ∑ k, (z k).2.2.1 g
+        = ∑ i, J.E.omegaRoot i g
+      rw [sum_const_div_card]
+      exact hclearR g
+    · show (∑ _i : I, (∑ j, (plans j).xMid d g)
+            / (Fintype.card I : ℝ))
+          + ∑ k, (z k).2.2.2.1 d g
+        = ∑ i, J.E.omegaMid i d g
+      rw [sum_const_div_card]
+      exact hclearM d g
+    · show (∑ _i : I, (∑ j, (plans j).xLeaf d e g)
+            / (Fintype.card I : ℝ))
+        = ∑ i, J.E.endowLeaf i d e g
+      rw [sum_const_div_card]
+      exact hclearL d e g
+    · show (∑ _i : I, (∑ j, (plans j).a0 k)
+            / (Fintype.card I : ℝ)) = 1
+      rw [sum_const_div_card]
+      exact ha0clear k
+    · show (∑ _i : I, (∑ j, (plans j).a1 d k)
+            / (Fintype.card I : ℝ)) = 1
+      rw [sum_const_div_card]
+      exact ha1clear d k
+    · show (∑ _i : I, (∑ j, (plans j).c1 d k)
+            / (Fintype.card I : ℝ)) = 1
+      rw [sum_const_div_card]
+      exact hc1clear d k
+    · simp only [hbond_avg, Finset.sum_const_zero]
+  exact ⟨P, z, fun _ => avg, hseq,
+    fun _ d => hbond_avg d, fun _ _ => rfl,
+    incEquilibrium_of_seqEquilibrium J P z (fun _ => avg)
+      hseq (fun _ d => hbond_avg d)⟩
+
+/-- R38 affine corollary, PROVED as stated and PARTIAL
+as a general incomplete asset span sequential market.
+Utilities that are positive affine transforms of one
+common utility, with household specific positive
+weights and offsets, have identical ordinal ranking,
+so under `jointLeafBoxLarge` and identical resources
+the identical ranking headline by name gives a
+sequential equilibrium with a common plan, every bond
+holding zero derived from clearing, and the same tuple
+as an incomplete span equilibrium, with no
+`incZeroBondEconomy` supplied. The weights and offsets
+are representation parameters paid by nobody and
+received by nobody. Heterogeneous tastes beyond
+representation, heterogeneous resources, endowments
+and theta, firm equilibrium existence and price
+formation remain OPEN. -/
+theorem jointLeaf_incomplete_span_affine_exists
+    [DecidableEq L]
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J)
+    (U0 : (Node D L -> G -> ℝ) -> ℝ)
+    (w c : I -> ℝ)
+    (hw : ∀ i, 0 < w i)
+    (hU : ∀ i, J.E.U i = fun x => w i * U0 x + c i)
+    (hTheta : ∀ i j k, J.E.theta i k = J.E.theta j k)
+    (hOmegaRoot : ∀ i j g, J.E.omegaRoot i g
+      = J.E.omegaRoot j g)
+    (hOmegaMid : ∀ i j d g, J.E.omegaMid i d g
+      = J.E.omegaMid j d g)
+    (hOmegaLeaf : ∀ i j d e g, J.E.endowLeaf i d e g
+      = J.E.endowLeaf j d e g) :
+    ∃ (P : SeqPrices D L G K)
+      (z : K -> TreeTuple D L G)
+      (plans : I -> SeqPlan D L G K),
+      seqEquilibrium J P z plans
+      ∧ (∀ i d, (plans i).b d = 0)
+      ∧ (∀ i j, plans i = plans j)
+      ∧ incEquilibrium J P z
+          (fun i => incPlanOfSeq (plans i)) := by
+  refine jointLeaf_incomplete_span_identical_ranking_exists
+    J hM ?_ hTheta hOmegaRoot hOmegaMid hOmegaLeaf
+  intro i j x y
+  have hi : ∀ x, J.E.U i x = w i * U0 x + c i :=
+    fun x => congrFun (hU i) x
+  have hj : ∀ x, J.E.U j x = w j * U0 x + c j :=
+    fun x => congrFun (hU j) x
+  rw [hi x, hi y, hj x, hj y, add_le_add_iff_right,
+    add_le_add_iff_right, mul_le_mul_left (hw i),
+    mul_le_mul_left (hw j)]
+
+/-- Household specific positive affine transforms of
+the exponential utility: household zero has weight one
+and offset zero, household one has weight two and
+offset one, so the utility functions are genuinely
+different representations of one ranking. -/
+def weightedExpUtility (i : Fin 2)
+    (c : Node Bool Bool -> Unit -> ℝ) : ℝ :=
+  ((i.val : ℝ) + 1) * expUtility c + (i.val : ℝ)
+
+/-- Exponential utility tree economy with household
+specific affine utility representations and every
+endowment, holding and affordability field unchanged
+from `expTreeEconomy`, so resources are identical
+across households by definition. -/
+def weightedExpTreeEconomy :
+    TreeEconomy (Fin 2) Unit Bool Bool Unit :=
+  { expTreeEconomy with
+    U := weightedExpUtility
+    U_cont := by
+      intro i
+      unfold weightedExpUtility
+      exact (continuous_const.mul
+        expUtility_continuous).add continuous_const
+    U_concave := by
+      intro i
+      refine ⟨convex_univ, ?_⟩
+      intro c _ c' _ a b ha hb hab
+      have h := expUtility_concave.2 (Set.mem_univ c)
+        (Set.mem_univ c') ha hb hab
+      have hw : (0 : ℝ) ≤ (i.val : ℝ) + 1 := by
+        positivity
+      have h2 := mul_le_mul_of_nonneg_left h hw
+      have ht : a * (i.val : ℝ) + b * (i.val : ℝ)
+          = (i.val : ℝ) := by
+        rw [← add_mul, hab, one_mul]
+      simp only [weightedExpUtility, Pi.add_apply,
+        Pi.smul_apply, smul_eq_mul] at h ⊢
+      linarith
+    U_mono := by
+      intro i c c' hle hlt
+      have h := expUtility_mono c c' hle hlt
+      have hw : (0 : ℝ) < (i.val : ℝ) + 1 := by
+        positivity
+      unfold weightedExpUtility
+      linarith [mul_lt_mul_of_pos_left h hw] }
+
+/-- Weighted exponential joint economy: witness
+technology, box bound `10`, cap affordability and leaf
+endowment positivity inherited from the witness
+economy, since only utility representations changed. -/
+def weightedExpJointEconomy :
+    JointLeafEconomy (Fin 2) Unit Bool Bool Unit where
+  E := weightedExpTreeEconomy
+  S := jointWitnessTech
+  M := 10
+  M_pos := by norm_num
+  affordCap := jointLeafWitnessEconomy.affordCap
+  hendowLeaf_pos := leafWitness_endowLeaf_pos
+
+/-- The weighted exponential economy satisfies the box
+largeness hypothesis, since aggregate endowments and
+the box bound are the exponential witness ones and
+only utility representations changed, composing
+`expJoint_boxLarge` by name. -/
+theorem weightedExpJoint_boxLarge :
+    jointLeafBoxLarge weightedExpJointEconomy :=
+  expJoint_boxLarge
+
+/-- R38 witness, applying the affine corollary by name
+to the weighted exponential economy, whose households
+have identical resources by definition and genuinely
+different utility functions, under
+`weightedExpJoint_boxLarge` by name. The sequential
+equilibrium, zero bond holdings, common plan and full
+incomplete span equilibrium predicate are retained,
+beside the distinct utility functions and their values
+at zero consumption. No price coordinate box is
+transferred or claimed. This is unconditional
+incomplete span existence for this fixed economy with
+distinct utility representations only, PARTIAL as a
+general incomplete span claim, with heterogeneous
+tastes, heterogeneous resources and firm existence
+OPEN. -/
+theorem weightedExpJoint_incomplete_span_exists :
+    ∃ (P : SeqPrices Bool Bool Unit Unit)
+      (z : Unit -> TreeTuple Bool Bool Unit)
+      (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium weightedExpJointEconomy P z plans
+      ∧ (∀ i d, (plans i).b d = 0)
+      ∧ (∀ i j, plans i = plans j)
+      ∧ incEquilibrium weightedExpJointEconomy P z
+          (fun i => incPlanOfSeq (plans i))
+      ∧ weightedExpJointEconomy.E.U 0
+          ≠ weightedExpJointEconomy.E.U 1
+      ∧ weightedExpJointEconomy.E.U 0 (fun _ _ => 0) = -7
+      ∧ weightedExpJointEconomy.E.U 1 (fun _ _ => 0)
+          = -13 := by
+  obtain ⟨P, z, plans, heq, hbond, hcommon, hinc⟩ :=
+    jointLeaf_incomplete_span_affine_exists
+      weightedExpJointEconomy weightedExpJoint_boxLarge
+      expUtility (fun i => (i.val : ℝ) + 1)
+      (fun i => (i.val : ℝ)) (fun i => by positivity)
+      (fun _ => rfl) (fun _ _ _ => rfl)
+      (fun _ _ _ => rfl) (fun _ _ _ _ => rfl)
+      (fun _ _ _ _ _ => rfl)
+  have hval0 :
+      weightedExpJointEconomy.E.U 0 (fun _ _ => 0)
+        = -7 := by
+    norm_num [weightedExpJointEconomy,
+      weightedExpTreeEconomy, weightedExpUtility,
+      expUtility]
+  have hval1 :
+      weightedExpJointEconomy.E.U 1 (fun _ _ => 0)
+        = -13 := by
+    norm_num [weightedExpJointEconomy,
+      weightedExpTreeEconomy, weightedExpUtility,
+      expUtility]
+  have hne : weightedExpJointEconomy.E.U 0
+      ≠ weightedExpJointEconomy.E.U 1 := by
+    intro h
+    have hcon := congrFun h (fun _ _ => 0)
+    rw [hval0, hval1] at hcon
+    norm_num at hcon
+  exact ⟨P, z, plans, heq, hbond, hcommon, hinc, hne,
+    hval0, hval1⟩
+
+/-- NEGATIVE, dropping exactly the identical ranking
+hypothesis breaks symmetrisation at allocation level
+with identical resources retained. In the corner
+economy theta and every endowment agree across
+households by definition, but the two utilities rank
+the false node basis bundle and the true node basis
+bundle in opposite orders, so identical ranking fails
+and the utilities are not positive affine transforms
+of one common utility. Composing
+`incomplete_span_identical_NEGATIVE` by name:
+constructed bond holdings at the false node are 1 for
+household zero and -1 for household one and clear to
+zero, and the incomplete span false node budget of
+household zero fails for every nonnegative contingent
+strip purchase profile with aggregate purchase one.
+This is allocation level only and does not prove that
+no incomplete span equilibrium exists in the corner
+economy at other prices; heterogeneous tastes and
+resources existence remains OPEN. -/
+theorem incomplete_span_affine_NEGATIVE :
+    (∀ i j k, cornerJointEconomy.E.theta i k
+      = cornerJointEconomy.E.theta j k)
+    ∧ (∀ i j g, cornerJointEconomy.E.omegaRoot i g
+      = cornerJointEconomy.E.omegaRoot j g)
+    ∧ (∀ i j d g, cornerJointEconomy.E.omegaMid i d g
+      = cornerJointEconomy.E.omegaMid j d g)
+    ∧ (∀ i j d e g, cornerJointEconomy.E.endowLeaf i d e g
+      = cornerJointEconomy.E.endowLeaf j d e g)
+    ∧ ¬ (∀ i j (c c' : Node Bool Bool -> Unit -> ℝ),
+        cornerJointEconomy.E.U i c
+            ≤ cornerJointEconomy.E.U i c'
+          ↔ cornerJointEconomy.E.U j c
+            ≤ cornerJointEconomy.E.U j c')
+    ∧ ¬ ∃ (U0 : (Node Bool Bool -> Unit -> ℝ) -> ℝ)
+        (w c : Fin 2 -> ℝ), (∀ i, 0 < w i)
+          ∧ ∀ i, cornerJointEconomy.E.U i
+              = fun x => w i * U0 x + c i
+    ∧ nodeSpotTransfer cornerJointEconomy cornerPrices
+        cornerSector (cornerAlloc 0) 0 false = 1
+    ∧ nodeSpotTransfer cornerJointEconomy cornerPrices
+        cornerSector (cornerAlloc 1) 1 false = -1
+    ∧ (nodeSpotTransfer cornerJointEconomy cornerPrices
+          cornerSector (cornerAlloc 0) 0 false
+        + nodeSpotTransfer cornerJointEconomy cornerPrices
+            cornerSector (cornerAlloc 1) 1 false = 0)
+    ∧ ∀ a1 : Fin 2 -> Bool -> Unit -> ℝ,
+        (∀ i d k, 0 ≤ a1 i d k) ->
+        (∑ i, a1 i false ()) = 1 ->
+        ¬ incMidBudget cornerJointEconomy
+            (seqPricesOfArrow cornerPrices
+              (by norm_num [cornerPrices])
+              (by norm_num [cornerPrices])
+              (by norm_num [cornerPrices])
+              (by norm_num [cornerPrices])
+              (by norm_num [cornerPrices]))
+            cornerSector 0
+            (incPlanOfSeq (seqPlanOfBundle (cornerAlloc 0)
+              (a1 0) (fun _ => 0))) false := by
+  obtain ⟨_hUne, ht0, ht1, htsum, hfail⟩ :=
+    incomplete_span_identical_NEGATIVE
+  have hRankNeg :
+      ¬ (∀ i j (c c' : Node Bool Bool -> Unit -> ℝ),
+          cornerJointEconomy.E.U i c
+              ≤ cornerJointEconomy.E.U i c'
+            ↔ cornerJointEconomy.E.U j c
+              ≤ cornerJointEconomy.E.U j c') := by
+    intro hRank
+    have hle :
+        cornerJointEconomy.E.U 1
+            (fun n _ => if n = Sum.inr (Sum.inl false)
+              then 1 else 0)
+          ≤ cornerJointEconomy.E.U 1
+            (fun n _ => if n = Sum.inr (Sum.inl true)
+              then 1 else 0) := by
+      norm_num [cornerJointEconomy, cornerEconomy]
+    have hle0 := (hRank 0 1 _ _).mpr hle
+    norm_num [cornerJointEconomy, cornerEconomy] at hle0
+  have hAffineNeg :
+      ¬ ∃ (U0 : (Node Bool Bool -> Unit -> ℝ) -> ℝ)
+          (w c : Fin 2 -> ℝ), (∀ i, 0 < w i)
+            ∧ ∀ i, cornerJointEconomy.E.U i
+                = fun x => w i * U0 x + c i := by
+    rintro ⟨U0, w, c, hw, hU⟩
+    apply hRankNeg
+    intro i j x y
+    have hi : ∀ x, cornerJointEconomy.E.U i x
+        = w i * U0 x + c i :=
+      fun x => congrFun (hU i) x
+    have hj : ∀ x, cornerJointEconomy.E.U j x
+        = w j * U0 x + c j :=
+      fun x => congrFun (hU j) x
+    rw [hi x, hi y, hj x, hj y, add_le_add_iff_right,
+      add_le_add_iff_right, mul_le_mul_left (hw i),
+      mul_le_mul_left (hw j)]
+  exact ⟨fun _ _ _ => rfl, fun _ _ _ => rfl,
+    fun _ _ _ _ => rfl, fun _ _ _ _ _ => rfl,
+    hRankNeg, hAffineNeg, ht0, ht1, htsum, hfail⟩
+
+/-! R38 closing limits. Proved in this round:
+unconditional incomplete span existence for an
+arbitrary finite nonempty household set with identical
+ordinal ranking and identical resources under box
+largeness, by finite averaging of the R13 sequential
+equilibrium, with a common plan, zero bond holdings
+derived from bond clearing, and the incomplete span
+equilibrium read off by name; the positive affine
+transform corollary with household specific weights
+and offsets; the weighted exponential witness with
+genuinely different utility functions, identical
+resources and every headline conjunct retained, with
+no price box transferred; and the corner NEGATIVE
+dropping exactly identical ranking with identical
+resources retained, at allocation level. PARTIAL and
+OPEN: heterogeneous tastes, heterogeneous resources,
+endowments and theta, unconditional multi household
+incomplete span existence, firm equilibrium
+existence, deriving `incZeroBondEconomy` in general,
+a direct bond free Kakutani fixed point, strip
+equality and the bond price sum bound at a returned
+sequential equilibrium, sequential price formation,
+dynamic programming recursion, sector node cash
+budgets, leaf spot markets, and deriving box largeness
+or cap slack. No quantity is paid twice: goods and
+strips are paid once through spot budgets and cancel
+in aggregate under exact clearing, contingent resale
+is paid once at the node and cancels in aggregate,
+bond principal and repayment are nowhere in the
+incomplete span reading with no unpaid bond leg at the
+constructed equilibrium, output is paid in kind once,
+investment is deducted once in spot resources and
+used once in goods clearing, net strip proceeds are
+paid once to initial owners through wealth, and the
+averaging counterparty, affine weights and offsets,
+output buyer, investment supplier and profit cash
+receiver are nowhere. -/
+
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -51569,3 +52601,22 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_incomplete_span_identical_two_exists
 #print axioms GeneralOwnershipTreeTrade.expJoint_incomplete_span_exists
 #print axioms GeneralOwnershipTreeTrade.incomplete_span_identical_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.finAvgSeqPlan
+#print axioms GeneralOwnershipTreeTrade.sum_mul_finAvg
+#print axioms GeneralOwnershipTreeTrade.sum_const_div_card
+#print axioms GeneralOwnershipTreeTrade.seqRootSpend_finAvg
+#print axioms GeneralOwnershipTreeTrade.seqMidSpend_finAvg
+#print axioms GeneralOwnershipTreeTrade.seqBundle_finAvg
+#print axioms GeneralOwnershipTreeTrade.seqRootResources_eq_of_identical
+#print axioms GeneralOwnershipTreeTrade.seqNodeEndowmentValue_eq_of_identical
+#print axioms GeneralOwnershipTreeTrade.seqMidResources_eq_of_identical
+#print axioms GeneralOwnershipTreeTrade.seqFeasible_of_identical
+#print axioms GeneralOwnershipTreeTrade.seqMidResources_finAvg
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_incomplete_span_identical_ranking_exists
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_incomplete_span_affine_exists
+#print axioms GeneralOwnershipTreeTrade.weightedExpUtility
+#print axioms GeneralOwnershipTreeTrade.weightedExpTreeEconomy
+#print axioms GeneralOwnershipTreeTrade.weightedExpJointEconomy
+#print axioms GeneralOwnershipTreeTrade.weightedExpJoint_boxLarge
+#print axioms GeneralOwnershipTreeTrade.weightedExpJoint_incomplete_span_exists
+#print axioms GeneralOwnershipTreeTrade.incomplete_span_affine_NEGATIVE
