@@ -48630,7 +48630,8 @@ theorem expEqPriceSet_limit_mem
   have hzInvRoot_tendsto : Filter.Tendsto
       (fun n => (z (φ n) ()).2.2.1 ()) Filter.atTop
       (nhds (x.2.1.2.2.1 ())) :=
-    hzcomp_tendsto _ ((continuous_apply ()).comp
+    hzcomp_tendsto (fun t : TreeTuple Bool Bool Unit =>
+        t.2.2.1 ()) ((continuous_apply ()).comp
       (continuous_fst.comp
         (continuous_snd.comp continuous_snd)))
   have hzInvMid_tendsto : ∀ d : Bool, Filter.Tendsto
@@ -48638,7 +48639,9 @@ theorem expEqPriceSet_limit_mem
       (nhds (x.2.1.2.2.2.1 d ())) := by
     intro d
     cases d <;>
-      exact hzcomp_tendsto _ ((continuous_apply ()).comp
+      exact hzcomp_tendsto
+        (fun t : TreeTuple Bool Bool Unit =>
+          t.2.2.2.1 _ ()) ((continuous_apply ()).comp
         ((continuous_apply _).comp
           (continuous_fst.comp
             (continuous_snd.comp
@@ -48648,7 +48651,9 @@ theorem expEqPriceSet_limit_mem
       (nhds (x.2.1.2.2.2.2.1 d ())) := by
     intro d
     cases d <;>
-      exact hzcomp_tendsto _ ((continuous_apply ()).comp
+      exact hzcomp_tendsto
+        (fun t : TreeTuple Bool Bool Unit =>
+          t.2.2.2.2.1 _ ()) ((continuous_apply ()).comp
         ((continuous_apply _).comp
           (continuous_fst.comp
             (continuous_snd.comp
@@ -48660,7 +48665,9 @@ theorem expEqPriceSet_limit_mem
       (nhds (x.2.1.2.2.2.2.2 d e ())) := by
     intro d e
     cases d <;> cases e <;>
-      exact hzcomp_tendsto _ ((continuous_apply ()).comp
+      exact hzcomp_tendsto
+        (fun t : TreeTuple Bool Bool Unit =>
+          t.2.2.2.2.2 _ _ ()) ((continuous_apply ()).comp
         ((continuous_apply _).comp
           ((continuous_apply _).comp
             (continuous_snd.comp
@@ -48826,22 +48833,30 @@ theorem expEqPriceSet_limit_mem
       tuple ∈ treeTupleSet expJointEconomy.S () ->
       seqProfitCoord v tuple ≤ seqProfitCoord v x.2.1 := by
     intro tuple htuple
-    apply le_of_tendsto_of_tendsto'
-      (f := fun n => seqProfitCoord (u (φ n)) tuple)
-      (g := fun n => seqProfitCoord (u (φ n)) (z (φ n) ()))
-    · exact (hcontProfit.tendsto (v, tuple)).comp
+    have hlim1 : Filter.Tendsto
+        (fun n => seqProfitCoord (u (φ n)) tuple)
+        Filter.atTop (nhds (seqProfitCoord v tuple)) :=
+      (hcontProfit.tendsto (v, tuple)).comp
         (hvlim.prodMk_nhds tendsto_const_nhds)
-    · exact (hcontProfit.tendsto (v, x.2.1)).comp
+    have hlim2 : Filter.Tendsto
+        (fun n => seqProfitCoord (u (φ n)) (z (φ n) ()))
+        Filter.atTop (nhds (seqProfitCoord v x.2.1)) :=
+      (hcontProfit.tendsto (v, x.2.1)).comp
         (hvlim.prodMk_nhds hzlim)
-    · intro n
-      have h := ((heq (φ n)).1 ()).2.1 tuple htuple
-      rw [seqSectorProfit_coord, seqSectorProfit_coord,
-        ← hcoord (φ n)] at h
-      exact h
+    refine le_of_tendsto_of_tendsto' hlim1 hlim2 ?_
+    intro n
+    have h := ((heq (φ n)).1 ()).2.1 tuple htuple
+    rw [seqSectorProfit_coord, seqSectorProfit_coord,
+      ← hcoord (φ n)] at h
+    exact h
   have hprofit_nonneg : 0 ≤ seqProfitCoord v x.2.1 := by
-    apply le_of_tendsto_of_tendsto' tendsto_const_nhds
-      ((hcontProfit.tendsto (v, x.2.1)).comp
-        (hvlim.prodMk_nhds hzlim))
+    have hlim2 : Filter.Tendsto
+        (fun n => seqProfitCoord (u (φ n)) (z (φ n) ()))
+        Filter.atTop (nhds (seqProfitCoord v x.2.1)) :=
+      (hcontProfit.tendsto (v, x.2.1)).comp
+        (hvlim.prodMk_nhds hzlim)
+    refine le_of_tendsto_of_tendsto' tendsto_const_nhds
+      hlim2 ?_
     intro n
     have h := ((heq (φ n)).1 ()).2.2
     rw [seqSectorProfit_coord, ← hcoord (φ n)] at h
