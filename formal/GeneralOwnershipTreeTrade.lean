@@ -41279,7 +41279,7 @@ theorem hhLipC0_le_hhLipC0Bound_of_r1_zero
       exact div_nonneg
         (le_trans (abs_nonneg _) (by
           have h := hhDividendMid_coord_abs_le hdm () d ()
-          exact le_trans (le_abs_self _) h))
+          exact le_trans (le_abs_self (dm () d ())) h))
         (P.r1_nonneg d k)
   have hA := hhLipA_nonneg P
   have hinner : (∑ d, ∑ g, 1 / P.piMid d g)
@@ -41560,16 +41560,10 @@ theorem expJointLeafValue_resource_ge
         exact ht
     · unfold seqMidSpend hhPlanOfStateLeg
       rw [expJointLeafState_resources]
-      simp only [Pi.zero_apply, mul_zero,
-        Finset.sum_const_zero, add_zero]
       have hc : (∑ k, P.r1 d k * leg.2.2 d k)
           = P.r1 d () * leg.2.2 d () := by simp
       rw [hc]
-      by_cases hr : P.r1 d () = 0
-      · simp [hlegdef, hr]
-      · simp only [hlegdef, hr, ↓reduceIte]
-        rw [mul_one_div, div_eq_iff htpos.ne']
-        ring
+      by_cases hr : P.r1 d () = 0 <;> simp [hlegdef, hr]
   refine le_trans ?_
     (hhUtility_leg_le_stateValue expJointEconomy P z
       0 (fun _ _ _ _ => t) i (expJointLeafState P z i t)
@@ -41746,19 +41740,19 @@ theorem household_jointDividend_unboxedLeaf_lipschitz_NEGATIVE
   have hupper := expJointLeafValue_zero_resources_le P z i hd0 t
   have hlower := expJointLeafValue_resource_ge P z i ht1.le
   have hgap : g
-      < hhJointDividendValue P z i
+      ≤ hhJointDividendValue P z i
           (expJointLeafState P z i t, 0, (fun _ _ _ _ => t))
         - hhJointDividendValue P z i
           (expJointState P z i 0, 0, (fun _ _ _ _ => t)) := by
     show g
-      < hhStateValue expJointEconomy P z 0
+      ≤ hhStateValue expJointEconomy P z 0
             (fun _ _ _ _ => t) i (expJointLeafState P z i t)
         - hhStateValue expJointEconomy P z 0
             (fun _ _ _ _ => t) i (expJointState P z i 0)
     rw [hgdef]
     linarith [hupper, hlower]
   have hdistval : g
-      < dist (hhJointDividendValue P z i
+      ≤ dist (hhJointDividendValue P z i
           (expJointState P z i 0, 0, (fun _ _ _ _ => t)))
         (hhJointDividendValue P z i
           (expJointLeafState P z i t, 0, (fun _ _ _ _ => t))) := by
@@ -41773,9 +41767,8 @@ theorem household_jointDividend_unboxedLeaf_lipschitz_NEGATIVE
   have hCt : (C : ℝ) * (A / t) < g := by
     have h1 : (C : ℝ) * A / g < t := htC
     rw [div_lt_iff₀ hgpos] at h1
-    have h2 : (C : ℝ) * A < g * t := h1
-    rw [mul_div_assoc, div_lt_iff₀ htpos]
-    linarith [h2]
+    rw [← mul_div_assoc, div_lt_iff₀ htpos]
+    nlinarith [h1]
   have hCnn : (0 : ℝ) ≤ C := C.coe_nonneg
   nlinarith [hLip, hdist, hdistval, hCt, hCnn,
     mul_le_mul_of_nonneg_left hdist hCnn]
@@ -41852,10 +41845,10 @@ theorem jointLeaf_signedLeaf_boxNecessity_exists :
               (Real.toNNReal (7 * (hhLipC0Bound P B + max R 1)))
               (hhJointDividendValue P z i)
               (hhNonnegRootJointUnboxedLeafDomain P z i R B))
-      ∧ (∃ d, 0 < P.r1 d ()) ->
+      ∧ ((∃ d, 0 < P.r1 d ()) ->
             ∀ i, ¬ ∃ C : NNReal, LipschitzOnWith C
               (hhJointDividendValue P z i)
-              (hhNonnegRootJointUnboxedLeafDomain P z i 1 1) := by
+              (hhNonnegRootJointUnboxedLeafDomain P z i 1 1)) := by
   obtain ⟨P, z, plans, heq, hlip, hneg, hglob, hmem,
     hjoint, hsignedMid, hunboxedMid⟩ :=
     jointLeaf_signedMid_boxNecessity_exists
