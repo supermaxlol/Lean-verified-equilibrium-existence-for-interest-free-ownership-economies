@@ -263,3 +263,10 @@ end CoreCommonWitnessAccounting
 
 #print axioms CoreCommonWitnessAccounting.complete_stands_force_unit_price
 #print axioms CoreCommonWitnessAccounting.complete_stands_incompatible_NEGATIVE
+
+#print axioms CoreCommonWitnessAccounting.lift_core_to_stands
+#print axioms CoreCommonWitnessAccounting.lift_core_price_one
+#print axioms CoreCommonWitnessAccounting.complete_to_stands
+#print axioms CoreCommonWitnessAccounting.core_lift_requires_capital_survival
+#print axioms CoreCommonWitnessAccounting.core_lift_impossible_below_survival
+#print axioms CoreCommonWitnessAccounting.unit_price_flagship_to_complete
