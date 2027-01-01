@@ -106,7 +106,7 @@ theorem complete_stands_incompatible_NEGATIVE [Nonempty G] [Fintype S] [Nonempty
 financing remains open, carried capital survives, and the uniform certificates
 required by Stands are available. The allocation and household plans are
 unchanged, and the constructed claims value is the carried-capital coordinate. -/
-theorem lift_core_to_stands
+theorem lift_core_to_stands [Nonempty S]
     {W : VInf S I κ J}
     {lbar c : ℝ} {k : ℕ} {m0 M ch : ℝ}
     {z : Plan (IHist S)} {a : I → IHist S → ℝ}
