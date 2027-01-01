@@ -53285,8 +53285,9 @@ def twoGroupTreeEconomy :
   U := twoGroupUtility
   U_cont := by
     intro i
-    unfold twoGroupUtility
-    continuity
+    cases h : twoGroupGroup i <;>
+      simp only [twoGroupUtility, h] <;>
+      continuity
   U_concave := by
     intro i
     refine ⟨convex_univ, ?_⟩
@@ -53373,7 +53374,7 @@ def twoGroupTreeEconomy :
   stockMid := fun _ _ _ => 1
   stockMid_nonneg := fun _ _ _ => zero_le_one
   stockLeaf := fun _ _ _ _ => 1
-  stockLeaf_nonneg := fun _ _ _ => zero_le_one
+  stockLeaf_nonneg := fun _ _ _ _ => zero_le_one
   F := fun _ _ _ => 1
   F_nonneg := fun _ _ _ _ => zero_le_one
   divMid_pos_somewhere := fun _ => ⟨false, (), one_pos⟩
