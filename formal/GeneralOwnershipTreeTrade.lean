@@ -53743,11 +53743,11 @@ theorem twoGroupPlans_seqEquilibrium :
   · intro d k
     cases d <;> cases k <;>
       norm_num [twoGroupPlans, twoGroupBasePlan,
-        twoGroupGroup, Fin.sum_univ_four] <;> ring
+        twoGroupGroup, Fin.sum_univ_four]
   · intro d k
     cases d <;> cases k <;>
       norm_num [twoGroupPlans, twoGroupBasePlan,
-        twoGroupGroup, Fin.sum_univ_four] <;> ring
+        twoGroupGroup, Fin.sum_univ_four]
   · intro d
     cases d <;>
       norm_num [twoGroupPlans, twoGroupBasePlan,
@@ -53811,11 +53811,11 @@ theorem twoGroupBondPlans_seqEquilibrium :
   · intro d k
     cases d <;> cases k <;>
       norm_num [twoGroupBondPlans, twoGroupBasePlan,
-        twoGroupGroup, Fin.sum_univ_four] <;> ring
+        twoGroupGroup, Fin.sum_univ_four]
   · intro d k
     cases d <;> cases k <;>
       norm_num [twoGroupBondPlans, twoGroupBasePlan,
-        twoGroupGroup, Fin.sum_univ_four] <;> ring
+        twoGroupGroup, Fin.sum_univ_four]
   · intro d
     cases d <;>
       norm_num [twoGroupBondPlans, twoGroupBasePlan,
@@ -56216,7 +56216,7 @@ theorem twoGroupStrictOffsetPlans_seqEquilibrium :
     cases d <;> cases k <;>
       norm_num [twoGroupStrictOffsetPlans,
         twoGroupStrictBasePlans, twoGroupBasePlan,
-        twoGroupGroup, Fin.sum_univ_four] <;> ring
+        twoGroupGroup, Fin.sum_univ_four]
   · intro d
     cases d <;>
       norm_num [twoGroupStrictOffsetPlans, twoGroupGroup,
@@ -56683,7 +56683,8 @@ theorem twoGroupStrictOffsetPlansAt_seqEquilibrium
   · intro d
     cases d <;>
       norm_num [twoGroupStrictOffsetPlansAt, twoGroupGroup,
-        Fin.sum_univ_four] <;> linarith
+        Fin.sum_univ_four]
+      all_goals linarith
 
 /-- Consumption and utility do not move along the
 offset continuum, PROVED as stated: every member has
@@ -56991,7 +56992,8 @@ theorem twoGroupStrictOffsetPlansAt_groupAvg (s t : ℝ) :
   fin_cases i <;>
     refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
     intros <;>
-    norm_num [groupAvgSeqPlan, finAvgSeqPlan,
+    simp [groupAvgSeqPlan, finAvgSeqPlan,
+      Finset.sum_subtype_eq_sum_filter, Fin.sum_univ_four,
       twoGroupStrictOffsetPlansAt, twoGroupStrictBasePlans,
       twoGroupBasePlan, twoGroupGroup] <;> ring
 
@@ -57002,7 +57004,8 @@ theorem twoGroupStrictOffsetPlansAt_zero_zero :
       = twoGroupStrictBasePlans := by
   funext i
   refine seqPlan_eq_of_fields ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
-    intros <;> simp [twoGroupStrictOffsetPlansAt]
+    intros <;> simp [twoGroupStrictOffsetPlansAt,
+      twoGroupStrictBasePlans, twoGroupBasePlan]
 
 
 end GeneralOwnershipTreeTrade
