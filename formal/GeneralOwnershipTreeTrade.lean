@@ -50772,7 +50772,7 @@ Leak table, R38.
   dynamics: NOWHERE, and none is claimed.
 
 Witness and NEGATIVE. The witness is
-`weightedExpJoint_incomplete_span_exists`, applying
+`affineExpJoint_incomplete_span_exists`, applying
 the affine corollary by name to a two household
 economy with identical resources and genuinely
 different utility functions, household zero with
@@ -50828,9 +50828,9 @@ theorem sum_mul_finAvg {α : Type*} [Fintype α]
   calc (∑ g, f g * ((∑ i, x i g) / (Fintype.card I : ℝ)))
       = ∑ g, (∑ i, f g * x i g) / (Fintype.card I : ℝ) :=
         Finset.sum_congr rfl fun g _ => by
-          rw [mul_div_assoc, Finset.mul_sum]
+          rw [← mul_div_assoc, Finset.mul_sum]
     _ = (∑ g, ∑ i, f g * x i g) / (Fintype.card I : ℝ) :=
-        (Finset.sum_div).symm
+        by rw [← Finset.sum_div]
     _ = (∑ i, ∑ g, f g * x i g) / (Fintype.card I : ℝ) := by
         rw [Finset.sum_comm]
 
@@ -50841,7 +50841,7 @@ theorem sum_const_div_card (a : ℝ) :
   have hn : (Fintype.card I : ℝ) ≠ 0 :=
     Nat.cast_ne_zero.mpr Fintype.card_pos.ne'
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
-    mul_div_assoc]
+    ← mul_div_assoc]
   exact mul_div_cancel_left₀ a hn
 
 /-- Root spot spending is linear in the plan, so
@@ -51040,14 +51040,16 @@ theorem seqFeasible_of_identical
     seqFeasible J P z j plan := by
   refine ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1,
     h.2.2.2.2.2.1, ?_, fun d => ?_⟩
-  · unfold seqRootBudget at h ⊢
+  · have hroot := h.2.2.2.2.2.2.1
+    unfold seqRootBudget at hroot ⊢
     rw [← seqRootResources_eq_of_identical J P z i j
       hTheta hOmegaRoot]
-    exact h.2.2.2.2.2.2.1
-  · unfold seqMidBudget at h ⊢
+    exact hroot
+  · have hmid := h.2.2.2.2.2.2.2 d
+    unfold seqMidBudget at hmid ⊢
     rw [← seqMidResources_eq_of_identical J P z i j plan d
       hTheta hOmegaMid hOmegaLeaf]
-    exact h.2.2.2.2.2.2.2 d
+    exact hmid
 
 /-- Node spot resources at the finite average plan,
 expanded: node endowment value plus the average of
@@ -51223,6 +51225,7 @@ theorem jointLeaf_incomplete_span_identical_ranking_exists
       unfold seqMidResources
       rw [seqNodeEndowmentValue_eq_of_identical J P z j i d
         hTheta hOmegaMid hOmegaLeaf]
+      exact add_assoc _ _ _
     simp only [hterm, Finset.sum_add_distrib,
       Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
     rw [add_div, mul_div_cancel_left₀ _ hn]
@@ -51363,15 +51366,15 @@ theorem jointLeaf_incomplete_span_affine_exists
   have hj : ∀ x, J.E.U j x = w j * U0 x + c j :=
     fun x => congrFun (hU j) x
   rw [hi x, hi y, hj x, hj y, add_le_add_iff_right,
-    add_le_add_iff_right, mul_le_mul_left (hw i),
-    mul_le_mul_left (hw j)]
+    add_le_add_iff_right, mul_le_mul_iff_of_pos_left (hw i),
+    mul_le_mul_iff_of_pos_left (hw j)]
 
 /-- Household specific positive affine transforms of
 the exponential utility: household zero has weight one
 and offset zero, household one has weight two and
 offset one, so the utility functions are genuinely
 different representations of one ranking. -/
-def weightedExpUtility (i : Fin 2)
+def affineExpUtility (i : Fin 2)
     (c : Node Bool Bool -> Unit -> ℝ) : ℝ :=
   ((i.val : ℝ) + 1) * expUtility c + (i.val : ℝ)
 
@@ -51380,13 +51383,13 @@ specific affine utility representations and every
 endowment, holding and affordability field unchanged
 from `expTreeEconomy`, so resources are identical
 across households by definition. -/
-def weightedExpTreeEconomy :
+def affineExpTreeEconomy :
     TreeEconomy (Fin 2) Unit Bool Bool Unit :=
   { expTreeEconomy with
-    U := weightedExpUtility
+    U := affineExpUtility
     U_cont := by
       intro i
-      unfold weightedExpUtility
+      unfold affineExpUtility
       exact (continuous_const.mul
         expUtility_continuous).add continuous_const
     U_concave := by
@@ -51401,24 +51404,24 @@ def weightedExpTreeEconomy :
       have ht : a * (i.val : ℝ) + b * (i.val : ℝ)
           = (i.val : ℝ) := by
         rw [← add_mul, hab, one_mul]
-      simp only [weightedExpUtility, Pi.add_apply,
-        Pi.smul_apply, smul_eq_mul] at h ⊢
+      simp only [affineExpUtility, smul_eq_mul]
+        at h h2 ⊢
       linarith
     U_mono := by
       intro i c c' hle hlt
       have h := expUtility_mono c c' hle hlt
       have hw : (0 : ℝ) < (i.val : ℝ) + 1 := by
         positivity
-      unfold weightedExpUtility
+      unfold affineExpUtility
       linarith [mul_lt_mul_of_pos_left h hw] }
 
 /-- Weighted exponential joint economy: witness
 technology, box bound `10`, cap affordability and leaf
 endowment positivity inherited from the witness
 economy, since only utility representations changed. -/
-def weightedExpJointEconomy :
+def affineExpJointEconomy :
     JointLeafEconomy (Fin 2) Unit Bool Bool Unit where
-  E := weightedExpTreeEconomy
+  E := affineExpTreeEconomy
   S := jointWitnessTech
   M := 10
   M_pos := by norm_num
@@ -51430,15 +51433,15 @@ largeness hypothesis, since aggregate endowments and
 the box bound are the exponential witness ones and
 only utility representations changed, composing
 `expJoint_boxLarge` by name. -/
-theorem weightedExpJoint_boxLarge :
-    jointLeafBoxLarge weightedExpJointEconomy :=
+theorem affineExpJoint_boxLarge :
+    jointLeafBoxLarge affineExpJointEconomy :=
   expJoint_boxLarge
 
 /-- R38 witness, applying the affine corollary by name
 to the weighted exponential economy, whose households
 have identical resources by definition and genuinely
 different utility functions, under
-`weightedExpJoint_boxLarge` by name. The sequential
+`affineExpJoint_boxLarge` by name. The sequential
 equilibrium, zero bond holdings, common plan and full
 incomplete span equilibrium predicate are retained,
 beside the distinct utility functions and their values
@@ -51449,42 +51452,42 @@ distinct utility representations only, PARTIAL as a
 general incomplete span claim, with heterogeneous
 tastes, heterogeneous resources and firm existence
 OPEN. -/
-theorem weightedExpJoint_incomplete_span_exists :
+theorem affineExpJoint_incomplete_span_exists :
     ∃ (P : SeqPrices Bool Bool Unit Unit)
       (z : Unit -> TreeTuple Bool Bool Unit)
       (plans : Fin 2 -> SeqPlan Bool Bool Unit Unit),
-      seqEquilibrium weightedExpJointEconomy P z plans
+      seqEquilibrium affineExpJointEconomy P z plans
       ∧ (∀ i d, (plans i).b d = 0)
       ∧ (∀ i j, plans i = plans j)
-      ∧ incEquilibrium weightedExpJointEconomy P z
+      ∧ incEquilibrium affineExpJointEconomy P z
           (fun i => incPlanOfSeq (plans i))
-      ∧ weightedExpJointEconomy.E.U 0
-          ≠ weightedExpJointEconomy.E.U 1
-      ∧ weightedExpJointEconomy.E.U 0 (fun _ _ => 0) = -7
-      ∧ weightedExpJointEconomy.E.U 1 (fun _ _ => 0)
+      ∧ affineExpJointEconomy.E.U 0
+          ≠ affineExpJointEconomy.E.U 1
+      ∧ affineExpJointEconomy.E.U 0 (fun _ _ => 0) = -7
+      ∧ affineExpJointEconomy.E.U 1 (fun _ _ => 0)
           = -13 := by
   obtain ⟨P, z, plans, heq, hbond, hcommon, hinc⟩ :=
     jointLeaf_incomplete_span_affine_exists
-      weightedExpJointEconomy weightedExpJoint_boxLarge
+      affineExpJointEconomy affineExpJoint_boxLarge
       expUtility (fun i => (i.val : ℝ) + 1)
       (fun i => (i.val : ℝ)) (fun i => by positivity)
-      (fun _ => rfl) (fun _ _ _ => rfl)
+      (fun i => funext fun _ => rfl) (fun _ _ _ => rfl)
       (fun _ _ _ => rfl) (fun _ _ _ _ => rfl)
       (fun _ _ _ _ _ => rfl)
   have hval0 :
-      weightedExpJointEconomy.E.U 0 (fun _ _ => 0)
+      affineExpJointEconomy.E.U 0 (fun _ _ => 0)
         = -7 := by
-    norm_num [weightedExpJointEconomy,
-      weightedExpTreeEconomy, weightedExpUtility,
+    norm_num [affineExpJointEconomy,
+      affineExpTreeEconomy, affineExpUtility,
       expUtility]
   have hval1 :
-      weightedExpJointEconomy.E.U 1 (fun _ _ => 0)
+      affineExpJointEconomy.E.U 1 (fun _ _ => 0)
         = -13 := by
-    norm_num [weightedExpJointEconomy,
-      weightedExpTreeEconomy, weightedExpUtility,
+    norm_num [affineExpJointEconomy,
+      affineExpTreeEconomy, affineExpUtility,
       expUtility]
-  have hne : weightedExpJointEconomy.E.U 0
-      ≠ weightedExpJointEconomy.E.U 1 := by
+  have hne : affineExpJointEconomy.E.U 0
+      ≠ affineExpJointEconomy.E.U 1 := by
     intro h
     have hcon := congrFun h (fun _ _ => 0)
     rw [hval0, hval1] at hcon
@@ -51527,8 +51530,8 @@ theorem incomplete_span_affine_NEGATIVE :
             ≤ cornerJointEconomy.E.U j c')
     ∧ ¬ ∃ (U0 : (Node Bool Bool -> Unit -> ℝ) -> ℝ)
         (w c : Fin 2 -> ℝ), (∀ i, 0 < w i)
-          ∧ ∀ i, cornerJointEconomy.E.U i
-              = fun x => w i * U0 x + c i
+          ∧ (∀ i, cornerJointEconomy.E.U i
+              = fun x => w i * U0 x + c i)
     ∧ nodeSpotTransfer cornerJointEconomy cornerPrices
         cornerSector (cornerAlloc 0) 0 false = 1
     ∧ nodeSpotTransfer cornerJointEconomy cornerPrices
@@ -51584,8 +51587,8 @@ theorem incomplete_span_affine_NEGATIVE :
         = w j * U0 x + c j :=
       fun x => congrFun (hU j) x
     rw [hi x, hi y, hj x, hj y, add_le_add_iff_right,
-      add_le_add_iff_right, mul_le_mul_left (hw i),
-      mul_le_mul_left (hw j)]
+      add_le_add_iff_right, mul_le_mul_iff_of_pos_left (hw i),
+      mul_le_mul_iff_of_pos_left (hw j)]
   exact ⟨fun _ _ _ => rfl, fun _ _ _ => rfl,
     fun _ _ _ _ => rfl, fun _ _ _ _ _ => rfl,
     hRankNeg, hAffineNeg, ht0, ht1, htsum, hfail⟩
@@ -52499,10 +52502,10 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.seqEquilibrium_q0_pos_universal_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_q0_pos_exists
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_q0_pos_witness
-#print axioms GeneralOwnershipTreeTrade.weightedExpUtility
-#print axioms GeneralOwnershipTreeTrade.weightedExpUtility_continuous
-#print axioms GeneralOwnershipTreeTrade.weightedExpUtility_concave
-#print axioms GeneralOwnershipTreeTrade.weightedExpUtility_mono
+#print axioms GeneralOwnershipTreeTrade.affineExpUtility
+#print axioms GeneralOwnershipTreeTrade.affineExpUtility_continuous
+#print axioms GeneralOwnershipTreeTrade.affineExpUtility_concave
+#print axioms GeneralOwnershipTreeTrade.affineExpUtility_mono
 #print axioms GeneralOwnershipTreeTrade.weightedTreeEconomy
 #print axioms GeneralOwnershipTreeTrade.weightedJointEconomy
 #print axioms GeneralOwnershipTreeTrade.weightedJoint_boxLarge
@@ -52516,7 +52519,7 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.weightedJoint_strip_le_of_seqEquilibrium
 #print axioms GeneralOwnershipTreeTrade.weightedJoint_strip_small_exists
 #print axioms GeneralOwnershipTreeTrade.weightedJoint_strip_no_uniform_lower_bound
-#print axioms GeneralOwnershipTreeTrade.weightedExpUtility_zero_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.affineExpUtility_zero_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_strip_no_uniform_lower_bound_exists
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_strip_no_uniform_lower_bound_witness
 #print axioms GeneralOwnershipTreeTrade.rootStripBumpPlan
@@ -52614,9 +52617,9 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.seqMidResources_finAvg
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_incomplete_span_identical_ranking_exists
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_incomplete_span_affine_exists
-#print axioms GeneralOwnershipTreeTrade.weightedExpUtility
-#print axioms GeneralOwnershipTreeTrade.weightedExpTreeEconomy
-#print axioms GeneralOwnershipTreeTrade.weightedExpJointEconomy
-#print axioms GeneralOwnershipTreeTrade.weightedExpJoint_boxLarge
-#print axioms GeneralOwnershipTreeTrade.weightedExpJoint_incomplete_span_exists
+#print axioms GeneralOwnershipTreeTrade.affineExpUtility
+#print axioms GeneralOwnershipTreeTrade.affineExpTreeEconomy
+#print axioms GeneralOwnershipTreeTrade.affineExpJointEconomy
+#print axioms GeneralOwnershipTreeTrade.affineExpJoint_boxLarge
+#print axioms GeneralOwnershipTreeTrade.affineExpJoint_incomplete_span_exists
 #print axioms GeneralOwnershipTreeTrade.incomplete_span_affine_NEGATIVE
