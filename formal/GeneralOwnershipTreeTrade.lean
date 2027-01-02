@@ -76389,7 +76389,6 @@ theorem seqReconstructedIncPlan_transfer
       apply Finset.sum_congr rfl
       intro k _
       simp only [seqReconstructedIncPlan, hS, ↓reduceIte]
-      ring
     rw [hcalc]
     unfold seqStripPriceSum at hS ⊢
     field_simp
@@ -76414,6 +76413,7 @@ theorem seqEquilibrium_inc_reconstruction_iff_financing
             = seqBundle (plans i))
       ↔ ∀ i d,
           0 ≤ seqHouseholdFinancing P (plans i) d := by
+  have heq0 := heq
   obtain ⟨hsector, hhouse, hopt, hclearR, hclearM,
     hclearL, ha0clear, ha1clear, hc1clear, hbondclear,
     hq0le, hr1le⟩ := heq
@@ -76441,7 +76441,7 @@ theorem seqEquilibrium_inc_reconstruction_iff_financing
     have hmid' := (hinc.2.1 i).2.2.1 d
     have hfin_eq :=
       seqHouseholdFinancing_eq_spend_sub_endowment
-        J P z plans heq i d
+        J P z plans heq0 i d
     rw [hfin_eq, ← hspend, hmid']
     unfold incMidResources incNodeTransfer
     have hnn : 0 ≤ ∑ k, P.r1 d k * (plans' i).a1 d k :=
@@ -76456,13 +76456,12 @@ theorem seqEquilibrium_inc_reconstruction_iff_financing
               * (seqReconstructedIncPlan P plans i).a1 d k)
             = seqHouseholdFinancing P (plans i) d :=
         fun i d => seqReconstructedIncPlan_transfer
-          J P z plans heq hfin i d
+          J P z plans heq0 hfin i d
       have hrootSpend : ∀ i,
           incRootSpend P (seqReconstructedIncPlan P plans i)
             = seqRootSpend P (plans i) := by
         intro i
         unfold incRootSpend seqRootSpend
-          seqReconstructedIncPlan seqHouseholdFinancing
         congr 1
         apply Finset.sum_congr rfl
         intro d _
@@ -76479,7 +76478,7 @@ theorem seqEquilibrium_inc_reconstruction_iff_financing
             = seqMidResources J P z i (plans i) d := by
         intro i d
         unfold incMidResources incNodeTransfer
-          seqMidResources seqHouseholdFinancing
+          seqMidResources
         rw [htransfer i d]
         unfold seqHouseholdFinancing
         ring
@@ -76502,10 +76501,10 @@ theorem seqEquilibrium_inc_reconstruction_iff_financing
                 (seqStripPriceSum_nonneg P d)
           · unfold incRootBudget
             rw [hrootSpend i]
-            exact hb.1.2.2.2.2.2.1
+            exact hb.1.2.2.2.2.2.2.1
           · unfold incMidBudget
             rw [hmidSpend i d, hmidRes i d]
-            exact hb.1.2.2.2.2.2.2 d
+            exact hb.1.2.2.2.2.2.2.2 d
         exact ⟨hfeas, by rw [hrootSpend i]; exact hb.2.1,
           fun d => by
             rw [hmidSpend i d, hmidRes i d]
@@ -76515,16 +76514,12 @@ theorem seqEquilibrium_inc_reconstruction_iff_financing
             (incPlanToSeq plan') :=
           (incFeasible_iff_seqFeasible J P z i plan').mp hfeas'
         have h := hopt i (incPlanToSeq plan') hseqfeas
-        have hbundle : incBundle
-            (seqReconstructedIncPlan P plans i)
-            = seqBundle (plans i) := rfl
-        rwa [hbundle] at h ⊢
         exact h
       · by_cases hS : seqStripPriceSum P d = 0
         · simp only [seqReconstructedIncPlan, hS, ↓reduceIte]
           exact ha1clear d k
         · have hsum := seqHouseholdFinancing_sum
-            J P z plans heq d
+            J P z plans heq0 d
           have hcalc :
               (∑ i, (seqReconstructedIncPlan P plans i).a1 d k)
                 = (∑ i, seqHouseholdFinancing P (plans i) d)
@@ -76827,10 +76822,12 @@ theorem twoGroup_financing_NEGATIVE :
   refine ⟨heq, hneg, ?_, ?_⟩
   · intro i d hne
     fin_cases i <;> cases d <;>
-      norm_num [seqHouseholdFinancing,
-        twoGroupOneNegativeFinancingPlans, twoGroupPlans,
-        twoGroupBasePlan, twoGroupGroup, twoGroupPrices,
-        Finset.univ_unique] at hne ⊢
+      first
+        | exact absurd rfl hne
+        | norm_num [seqHouseholdFinancing,
+            twoGroupOneNegativeFinancingPlans, twoGroupPlans,
+            twoGroupBasePlan, twoGroupGroup, twoGroupPrices,
+            Finset.univ_unique]
   · intro hrec
     have hfin :=
       (seqEquilibrium_inc_reconstruction_iff_financing
