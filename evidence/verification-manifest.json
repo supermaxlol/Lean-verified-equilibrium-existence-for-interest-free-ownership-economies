@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 2120,
-  "audited_endpoints": 24666,
+  "audited_endpoints": 24689,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -47727,11 +47727,11 @@
     },
     "GeneralOwnershipTreeTrade": {
       "stage": "CORE",
-      "title": "Depth-two dated-commodity strip trade, sector best response, joint excess-demand assembly, box-nonbinding upgrade, cap-large round, leaf goods market and Kakutani leaf join, strip equality under interiority and resale rebalancing, sharp dichotomy, intermediate node accounting and profit incidence, sequential node spot budget disaggregation, genuine sequential market primitives and existence, incomplete asset span conditional existence, sector node cash budgets and sequential firm choice, genuine firm balance sheet and conditional firm equilibrium, value function recursion, value regularity and Bellman decomposition, depth indexed finite tree recursion, household continuation value regularity, boundary continuity, Lipschitz regularity on the solvent set, global Lipschitz exp utility NEGATIVE, nonnegative root global Lipschitz, joint state dividend Lipschitz nonnegative root, signed mid dividend and box necessity, signed leaf dividend and box dichotomy, resale price positivity dichotomy, root strip price positivity dichotomy, no uniform lower bound on strip prices over the productive weighted class, strip price bounds at every equilibrium of the fixed exponential economy, bond and leaf price bounds at every equilibrium of the fixed exponential economy, equilibrium price set closure compactness at the fixed exponential economy, equilibrium price set closedness and limit equilibrium at the fixed exponential economy, identical household incomplete span existence by symmetrisation, identical ranking and resources incomplete span existence, two group averaging and exact bond condition, genuine two group bond condition instance, strictly concave two group variant and within group consumption uniqueness, nonvacuous averaging and bond condition failure under strict concavity, offset continuum equilibrium selection in the strictly concave two group economy, general offset invariance and pair offset continuum of sequential equilibrium, same bundle offset classification of sequential equilibrium, same bundle group aggregate bond condition, same bundle group average exact partition, all four same bundle partition cases in one economy, exact reverse cross offset threshold, maximal donor reverse cross offset threshold, two sided maximal four case reverse cross classification",
+      "title": "Depth-two dated-commodity strip trade, sector best response, joint excess-demand assembly, box-nonbinding upgrade, cap-large round, leaf goods market and Kakutani leaf join, strip equality under interiority and resale rebalancing, sharp dichotomy, intermediate node accounting and profit incidence, sequential node spot budget disaggregation, genuine sequential market primitives and existence, incomplete asset span conditional existence, sector node cash budgets and sequential firm choice, genuine firm balance sheet and conditional firm equilibrium, value function recursion, value regularity and Bellman decomposition, depth indexed finite tree recursion, household continuation value regularity, boundary continuity, Lipschitz regularity on the solvent set, global Lipschitz exp utility NEGATIVE, nonnegative root global Lipschitz, joint state dividend Lipschitz nonnegative root, signed mid dividend and box necessity, signed leaf dividend and box dichotomy, resale price positivity dichotomy, root strip price positivity dichotomy, no uniform lower bound on strip prices over the productive weighted class, strip price bounds at every equilibrium of the fixed exponential economy, bond and leaf price bounds at every equilibrium of the fixed exponential economy, equilibrium price set closure compactness at the fixed exponential economy, equilibrium price set closedness and limit equilibrium at the fixed exponential economy, identical household incomplete span existence by symmetrisation, identical ranking and resources incomplete span existence, two group averaging and exact bond condition, genuine two group bond condition instance, strictly concave two group variant and within group consumption uniqueness, nonvacuous averaging and bond condition failure under strict concavity, offset continuum equilibrium selection in the strictly concave two group economy, general offset invariance and pair offset continuum of sequential equilibrium, same bundle offset classification of sequential equilibrium, same bundle group aggregate bond condition, same bundle group average exact partition, all four same bundle partition cases in one economy, exact reverse cross offset threshold, maximal donor reverse cross offset threshold, two sided maximal four case reverse cross classification, exact same bundle repair boundary",
       "source": "formal/GeneralOwnershipTreeTrade.lean",
-      "source_sha256": "abfdf3fb65db6142877458078d35f476a8654229597d835d12247511792aabdb",
+      "source_sha256": "3afa70be1e09664aa4801a8047129e0b90dceb27e7755e1ab4eaef2c336cb336",
       "audit_log": "evidence/axioms/GeneralOwnershipTreeTrade.txt",
-      "audit_log_sha256": "598d59d3be9d7164d76224d1ead572843477b583946a9a62af3ab0ec491a6a4f",
+      "audit_log_sha256": "a99795dc96be3a51f1f5ed4fda6f96addb6c93061980d4673f99de45e4488686",
       "audited_declarations": [
         "GeneralOwnershipTreeTrade.reqRoot_nonneg",
         "GeneralOwnershipTreeTrade.reqMid_nonneg",
@@ -48866,9 +48866,32 @@
         "GeneralOwnershipTreeTrade.twoGroupStrict_reverseCrossOffset_twoSided_maximal_threshold",
         "GeneralOwnershipTreeTrade.twoGroupStrict_reverseCrossOffset_twoSided_maximal_witness",
         "GeneralOwnershipTreeTrade.twoGroupStrict_reverseCrossOffset_twoSided_maximal_NEGATIVE",
-        "GeneralOwnershipTreeTrade.seqReverseCrossOffset_twoSided_maximal_headline"
+        "GeneralOwnershipTreeTrade.seqReverseCrossOffset_twoSided_maximal_headline",
+        "GeneralOwnershipTreeTrade.seqFalseFinancing",
+        "GeneralOwnershipTreeTrade.seqStripPriceSum",
+        "GeneralOwnershipTreeTrade.seqRepairInterval",
+        "GeneralOwnershipTreeTrade.seqRepairShare",
+        "GeneralOwnershipTreeTrade.seqRepairDelta",
+        "GeneralOwnershipTreeTrade.seqTwoGroupHypotheses",
+        "GeneralOwnershipTreeTrade.seqStripPriceSum_nonneg",
+        "GeneralOwnershipTreeTrade.seqRepairShare_mul",
+        "GeneralOwnershipTreeTrade.seqRepairShare_mem",
+        "GeneralOwnershipTreeTrade.seqFalseFinancing_eq",
+        "GeneralOwnershipTreeTrade.seqFalseFinancing_offset",
+        "GeneralOwnershipTreeTrade.seqSameBundle_repair_construction",
+        "GeneralOwnershipTreeTrade.seqSameBundle_bond_condition_interval_necessity",
+        "GeneralOwnershipTreeTrade.seqSameBundle_bond_condition_exists_iff",
+        "GeneralOwnershipTreeTrade.seqSameBundle_repair_groupAvg",
+        "GeneralOwnershipTreeTrade.seqSameBundle_interval_failure_groupAvg_obstruction",
+        "GeneralOwnershipTreeTrade.jointLeaf_sameBundle_repair_inc_exists",
+        "GeneralOwnershipTreeTrade.incZeroBondEconomy_interval",
+        "GeneralOwnershipTreeTrade.twoGroupStrictPairCrossPlans",
+        "GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_repair_boundary_witness",
+        "GeneralOwnershipTreeTrade.twoGroupUpperBondPlans",
+        "GeneralOwnershipTreeTrade.twoGroupUpperBond_NEGATIVE",
+        "GeneralOwnershipTreeTrade.seqSameBundle_repair_boundary_headline"
       ],
-      "compiled": "CI draft-check run 53273588856; module built, 0 errors, 0 formal warnings, standard axioms only"
+      "compiled": "CI draft-check run 53283850579; module built, 0 errors, 0 formal warnings, standard axioms only"
     }
   },
   "controls": {
