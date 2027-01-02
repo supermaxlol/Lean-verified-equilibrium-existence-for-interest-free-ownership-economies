@@ -73453,7 +73453,7 @@ theorem seqReverseCrossOffset_twoSided_maximal_headline :
     have hAS := hSel.2.2.1.1 false
     rw [hAf, hSf] at hAS
     have ht'eps : t' = eps := by linarith
-    obtain ⟨d, hd⟩ := hSel.2.2.1.2
+    obtain ⟨d, hd⟩ := hSel.2.2.1.2.1
     cases d
     · rw [hSf, ht'eps, heps] at hd
       simp at hd
