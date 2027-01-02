@@ -75390,10 +75390,9 @@ theorem seqGroupFinancing_false_add_true
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro k _
-    rw [Finset.mul_sum, ha1clear d k, mul_one]
+    rw [← Finset.mul_sum, ha1clear d k, mul_one]
   unfold seqGroupFinancing
-  rw [hpart]
-  exact htotal
+  exact hpart.trans htotal
 
 /-- The strip price total less the false aggregate
 financing sum is exactly true group aggregate
