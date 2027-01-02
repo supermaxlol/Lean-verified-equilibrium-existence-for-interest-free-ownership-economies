@@ -74681,7 +74681,7 @@ theorem twoGroupUpperBond_NEGATIVE :
           fun d k => ?_⟩ <;>
         dsimp only [twoGroupUpperBondPlans,
           twoGroupBondPlans, twoGroupBasePlan,
-          twoGroupGroup] <;> split_ifs <;> norm_num
+          twoGroupGroup] <;> (try split_ifs) <;> norm_num
     · intro i
       fin_cases i <;>
         norm_num [seqRootSpend, seqRootResources,
