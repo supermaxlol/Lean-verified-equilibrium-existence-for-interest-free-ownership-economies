@@ -1481,4 +1481,7 @@ Quot.sound]
 'GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_repair_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_repair_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GeneralOwnershipTreeTrade.seqSameBundle_groupAvg_partition_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_fourCases_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_repair_direction_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqSameBundle_fourCases_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (9063 jobs).
