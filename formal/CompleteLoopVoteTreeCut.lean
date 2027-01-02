@@ -426,7 +426,7 @@ theorem SupportProb.parent_child [Fintype S] {W : VInf S I κ J}
     (h.tree).par (h.child n s hs) = some n := by
   change (match ipar (ich n.1 s) with
     | none => none
-    | some p => some ⟨p, h.parent_supported rfl hs⟩) = some n
+    | some p => some ⟨p, h.parent_supported (ipar_ich n.1 s) hs⟩) = some n
   rw [ipar_ich]
 
 omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
