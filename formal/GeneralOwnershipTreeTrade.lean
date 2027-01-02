@@ -65342,7 +65342,7 @@ theorem twoGroupStrict_reverseCrossOffset_threshold :
     cases d
     · simp [twoGroupGroup, twoGroupPrices]
       ring
-    · simp [twoGroupGroup, twoGroupPrices]
+    · simp [twoGroupGroup]
   have hSecondAgg : ∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
     (twoGroupStrictReverseCrossOffsetPlans eps t m.1).b d)
       = if d = false then t - eps else 0 :=
