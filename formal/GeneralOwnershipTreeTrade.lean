@@ -70471,9 +70471,9 @@ theorem twoGroupStrict_reverseCrossOffset_twoSided_maximal_threshold :
       ∧ twoGroupStrictReverseCrossOffsetPlans eps t = seqOffsetPlans
         (twoGroupStrictCrossOffsetPlans eps) (seqPairOffsetDelta 2 0 false
         () t) twoGroupPrices
-      ∧ seqPairOffsetDelta 0 2 false () eps = seqPairOffsetDelta 2 0 false
+      ∧ seqPairOffsetDelta (0 : Fin 4) 2 false () eps = seqPairOffsetDelta 2 0 false
         () (-eps)
-      ∧ seqPairOffsetDelta 2 0 false () t = seqPairOffsetDelta 0 2 false
+      ∧ seqPairOffsetDelta (2 : Fin 4) 0 false () t = seqPairOffsetDelta 0 2 false
         () (-t)
       ∧ (twoGroupStrictCrossOffsetPlans eps = twoGroupStrictBasePlans ↔
         eps = 0)
@@ -72469,9 +72469,9 @@ theorem seqReverseCrossOffset_twoSided_maximal_headline :
       ∧ twoGroupStrictReverseCrossOffsetPlans eps t = seqOffsetPlans
         (twoGroupStrictCrossOffsetPlans eps) (seqPairOffsetDelta 2 0 false
         () t) twoGroupPrices
-      ∧ seqPairOffsetDelta 0 2 false () eps = seqPairOffsetDelta 2 0 false
+      ∧ seqPairOffsetDelta (0 : Fin 4) 2 false () eps = seqPairOffsetDelta 2 0 false
         () (-eps)
-      ∧ seqPairOffsetDelta 2 0 false () t = seqPairOffsetDelta 0 2 false
+      ∧ seqPairOffsetDelta (2 : Fin 4) 0 false () t = seqPairOffsetDelta 0 2 false
         () (-t)
       ∧ (twoGroupStrictCrossOffsetPlans eps = twoGroupStrictBasePlans ↔
         eps = 0)
@@ -73439,13 +73439,13 @@ theorem seqReverseCrossOffset_twoSided_maximal_headline :
       hSelR.mpr ⟨heps, rfl⟩⟩, ?_⟩
     intro t' ht'
     obtain ⟨ht'lo, ht'le, avg2, avg2', hSel⟩ := ht'
-    obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hSelR2, -, -, -, -, -, -⟩ :=
+    obtain ⟨avg3, avg3', -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hSelR2, -, -, -, -, -, -⟩ :=
       twoGroupStrict_reverseCrossOffset_twoSided_maximal_threshold
         eps t' hepslo hepsle ht'lo ht'le
     exact (hSelR2.mp hSel).2
   · intro heps t' ht'lo ht'le hcontra
     obtain ⟨avg, avg', hSel⟩ := hcontra
-    obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hSelR, -, -, -, -, -, -⟩ :=
+    obtain ⟨avg4, avg4', -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hSelR, -, -, -, -, -, -⟩ :=
       twoGroupStrict_reverseCrossOffset_twoSided_maximal_threshold
         eps t' hepslo hepsle ht'lo ht'le
     exact (hSelR.mp hSel).1 heps
