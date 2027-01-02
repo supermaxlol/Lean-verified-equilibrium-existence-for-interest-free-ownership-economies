@@ -76928,8 +76928,6 @@ theorem seqFinancing_reconstruction_headline :
     twoGroup_financing_NEGATIVE⟩
 
 
-end GeneralOwnershipTreeTrade
-
 /-! ### Stage B: boxed incomplete span demand at
 bounded prices, fixed point ingredient
 
@@ -77836,6 +77834,8 @@ theorem incPriceBounded_escape_NEGATIVE
   have hmax : B ≤ max B 0 := le_max_left B 0
   linarith
 
+
+end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
 #print axioms GeneralOwnershipTreeTrade.reqMid_nonneg
