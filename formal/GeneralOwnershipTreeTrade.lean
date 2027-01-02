@@ -62625,7 +62625,8 @@ theorem twoGroupStrict_sameBundle_fourCases_witness :
     twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
     incPlanOfSeq (avgD i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
     twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i))) :=
-    ⟨hbaseAgg, ⟨false, by rw [hSfalseD]; norm_num⟩, hIncD, hNotIncD'⟩
+    ⟨hbaseAgg, ⟨false, (by rw [hSfalseD]; norm_num)⟩,
+    hIncD, hNotIncD'⟩
   have hSelD : ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
     (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∀ d, (∑ k,
     twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
@@ -62835,8 +62836,9 @@ theorem twoGroupStrict_sameBundle_fourCases_witness :
     twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
     incPlanOfSeq (avgN i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
     twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgN' i))) :=
-    ⟨⟨false, by rw [hcrossAggFalse]; norm_num⟩, ⟨false, by rw
-    [hcrossAggFalse, hSfalseN]; norm_num⟩, hNotIncN, hNotIncN'⟩
+    ⟨⟨false, (by rw [hcrossAggFalse]; norm_num)⟩,
+    ⟨false, (by rw [hcrossAggFalse, hSfalseN]; norm_num)⟩,
+    hNotIncN, hNotIncN'⟩
   have hSelN : ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
     ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
     () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∀ d, (∑ k,
@@ -63569,7 +63571,8 @@ theorem twoGroupStrict_sameBundle_repair_direction_NEGATIVE :
     twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
     incPlanOfSeq (avgD i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
     twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i))) :=
-    ⟨hbaseAgg, ⟨false, by rw [hSfalseD]; norm_num⟩, hIncD, hNotIncD'⟩
+    ⟨hbaseAgg, ⟨false, (by rw [hSfalseD]; norm_num)⟩,
+    hIncD, hNotIncD'⟩
   have hSelD : ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
     (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∀ d, (∑ k,
     twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
@@ -63671,8 +63674,9 @@ theorem twoGroupStrict_sameBundle_repair_direction_NEGATIVE :
     twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
     incPlanOfSeq (avgN i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
     twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgN' i))) :=
-    ⟨⟨false, by rw [hcrossAggFalse]; norm_num⟩, ⟨false, by rw
-    [hcrossAggFalse, hSfalseN]; norm_num⟩, hNotIncN, hNotIncN'⟩
+    ⟨⟨false, (by rw [hcrossAggFalse]; norm_num)⟩,
+    ⟨false, (by rw [hcrossAggFalse, hSfalseN]; norm_num)⟩,
+    hNotIncN, hNotIncN'⟩
   have hSelN : ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
     ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
     () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∀ d, (∑ k,
