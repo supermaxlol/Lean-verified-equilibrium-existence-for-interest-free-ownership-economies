@@ -73439,16 +73439,26 @@ theorem seqReverseCrossOffset_twoSided_maximal_headline :
       hSelR.mpr ⟨heps, rfl⟩⟩, ?_⟩
     intro t' ht'
     obtain ⟨ht'lo, ht'le, avg2, avg2', hSel⟩ := ht'
-    obtain ⟨avg3, avg3', -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hSelR2, -, -, -, -, -, -⟩ :=
+    obtain ⟨_avg3, _avg3', -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hAf, hSf, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -⟩ :=
       twoGroupStrict_reverseCrossOffset_twoSided_maximal_threshold
         eps t' hepslo hepsle ht'lo ht'le
-    exact (hSelR2.mp hSel).2
+    have hAS := hSel.2.2.1.1 false
+    rw [hAf, hSf] at hAS
+    linarith
   · intro heps t' ht'lo ht'le hcontra
     obtain ⟨avg, avg', hSel⟩ := hcontra
-    obtain ⟨avg4, avg4', -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hSelR, -, -, -, -, -, -⟩ :=
+    obtain ⟨_avg4, _avg4', -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hAf, hSf, -, -, hSt, -, -, -, -, -, -, -, -, -, -, -, -, -, -⟩ :=
       twoGroupStrict_reverseCrossOffset_twoSided_maximal_threshold
         eps t' hepslo hepsle ht'lo ht'le
-    exact (hSelR.mp hSel).1 heps
+    have hAS := hSel.2.2.1.1 false
+    rw [hAf, hSf] at hAS
+    have ht'eps : t' = eps := by linarith
+    obtain ⟨d, hd⟩ := hSel.2.2.1.2
+    cases d
+    · rw [hSf, ht'eps, heps] at hd
+      simp at hd
+    · rw [hSt] at hd
+      exact hd rfl
 
 end GeneralOwnershipTreeTrade
 
