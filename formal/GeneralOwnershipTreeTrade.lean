@@ -60781,7 +60781,7 @@ theorem seqEquilibrium_sameBundle_groupAvg_partition
           exact hd (hS0 d)
         · obtain ⟨⟨d, hd⟩, -, -, -⟩ := h
           exact hd (hA0 d)
-      · push_neg at hS0
+      · push Not at hS0
         have hnotInc' : ¬ incEquilibrium J P z
             (fun i => incPlanOfSeq (avg' i)) := by
           intro hinc'
@@ -60800,7 +60800,7 @@ theorem seqEquilibrium_sameBundle_groupAvg_partition
         · exact hnotInc' h.2.2.2
         · obtain ⟨⟨d, hd⟩, -, -, -⟩ := h
           exact hd (hA0 d)
-    · push_neg at hA0
+    · push Not at hA0
       have hnotInc : ¬ incEquilibrium J P z
           (fun i => incPlanOfSeq (avg i)) := by
         intro hinc
@@ -60828,7 +60828,7 @@ theorem seqEquilibrium_sameBundle_groupAvg_partition
         · exact hnotInc h.2.2.1
         · obtain ⟨-, ⟨d, hd⟩, -, -⟩ := h
           exact hd (hAS d)
-      · push_neg at hAS
+      · push Not at hAS
         have hnotInc' : ¬ incEquilibrium J P z
             (fun i => incPlanOfSeq (avg' i)) := by
           intro hinc'
