@@ -76225,6 +76225,712 @@ theorem seqRepairInterval_financing_headline :
       hall plans' heq' hbundle
     exact ⟨hbne, avg, heqavg, hnotInc⟩
 
+/-! ### Stage A: per-household financing
+characterisation and reconstruction
+
+Statement first. Fix a sequential equilibrium `plans`
+at prices `P` and sector tuples `z`, with arbitrary
+heterogeneous households: no group assignment, no
+identical ranking, no identical resources and no
+averaging. Household financing at node `d` is bond
+holding plus strip value of contingent purchases.
+This round proves same price, same sector, same
+bundle incomplete span reconstruction exists if and
+only if every household financing sum is nonnegative.
+The reconstruction keeps every bundle field and sets
+contingent purchases proportional to financing when
+the total contingent strip price is positive, and
+keeps the original purchases when that total is
+zero. Aggregate financing equals the total strip
+price is derived from clearing, not supplied.
+
+Label: PROVED as stated, PARTIAL as heterogeneous
+incomplete span existence. Deriving nonnegative
+financing at an equilibrium obtained from primitives
+and deriving box largeness remain OPEN. The witness
+is genuinely different across the two groups and has
+nonzero bonds, but households are identical within
+each group, so the witness does not by itself
+discharge full heterogeneity; the theorem quantifiers
+do. The NEGATIVE drops exactly one financing
+inequality.
+
+Leak table, Stage A. Contingent strip purchases are
+PAID by buyers and CANCEL in aggregate under
+clearing. Resale proceeds are PAID by final holders
+to root purchasers. Bond principal and repayment in
+the sequential reading are PAID lender to issuer and
+issuer to lender and CANCEL under bond clearing. In
+the reconstruction there is no bond issuer or lender,
+the bond price weight is not a traded bond price, and
+changing contingent purchases is a holdings
+reallocation at fixed prices with counterparty
+NOWHERE. Sector profit cash receiver, output buyer,
+investment supplier and strip issuance proceeds
+remain NOWHERE. Dividends are paid in kind once and
+investment is deducted once through theta resources.
+-/
+
+/-- Per-household financing sum at a node: bond
+holding plus strip value of contingent purchases.
+This is exactly the root to node transfer in the
+sequential reading. -/
+def seqHouseholdFinancing (P : SeqPrices D L G K)
+    (plan : SeqPlan D L G K) (d : D) : ℝ :=
+  plan.b d + ∑ k, P.r1 d k * plan.a1 d k
+
+/-- Named conditional economy property: every
+sequential equilibrium has nonnegative per-household
+financing at every node. This is weaker than zero
+bond holdings and is not derived from primitives in
+general. -/
+def seqFinancingNonnegEconomy
+    (J : JointLeafEconomy I K D L G) : Prop :=
+  ∀ (P : SeqPrices D L G K) (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K),
+    seqEquilibrium J P z plans ->
+    ∀ i d, 0 ≤ seqHouseholdFinancing P (plans i) d
+
+/-- Explicit reconstructed incomplete span plan: every
+bundle field is kept, contingent purchases are
+financing divided by total strip price at nodes with
+positive total, and original purchases are kept at
+zero total nodes. -/
+def seqReconstructedIncPlan (P : SeqPrices D L G K)
+    (plans : I -> SeqPlan D L G K) (i : I) :
+    IncPlan D L G K where
+  xRoot := (plans i).xRoot
+  xMid := (plans i).xMid
+  xLeaf := (plans i).xLeaf
+  a0 := (plans i).a0
+  a1 := fun d k =>
+    if seqStripPriceSum P d = 0 then (plans i).a1 d k
+    else seqHouseholdFinancing P (plans i) d
+      / seqStripPriceSum P d
+  c1 := (plans i).c1
+
+/-- Financing identity, PROVED as stated: at a
+sequential equilibrium household financing equals
+node spending less node endowment value, household
+by household, from node budget equality. -/
+theorem seqHouseholdFinancing_eq_spend_sub_endowment
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) (i : I) (d : D) :
+    seqHouseholdFinancing P (plans i) d
+      = seqMidSpend P (plans i) d
+        - seqNodeEndowmentValue J P z i d := by
+  have hmid := (heq.2.1 i).2.2.1 d
+  unfold seqHouseholdFinancing seqMidResources at *
+  linarith
+
+/-- Aggregate financing identity, PROVED as stated:
+sum of household financing at a node equals total
+contingent strip price, derived from bond clearing
+and contingent purchase clearing. -/
+theorem seqHouseholdFinancing_sum
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) (d : D) :
+    (∑ i, seqHouseholdFinancing P (plans i) d)
+      = seqStripPriceSum P d := by
+  obtain ⟨-, -, -, -, -, -, -, ha1clear, -, hbondclear,
+    -, -⟩ := heq
+  unfold seqHouseholdFinancing seqStripPriceSum
+  rw [Finset.sum_add_distrib, hbondclear d, zero_add,
+    Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [← Finset.mul_sum, ha1clear d k, mul_one]
+
+/-- Reconstructed transfer identity, PROVED as stated:
+strip value of reconstructed contingent purchases
+equals household financing, including the zero total
+strip price case where aggregate financing and
+nonnegativity force financing zero. -/
+theorem seqReconstructedIncPlan_transfer
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans)
+    (hfin : ∀ i d,
+      0 ≤ seqHouseholdFinancing P (plans i) d)
+    (i : I) (d : D) :
+    (∑ k, P.r1 d k
+        * (seqReconstructedIncPlan P plans i).a1 d k)
+      = seqHouseholdFinancing P (plans i) d := by
+  by_cases hS : seqStripPriceSum P d = 0
+  · have hsum := seqHouseholdFinancing_sum J P z plans heq d
+    rw [hS] at hsum
+    have hFi : seqHouseholdFinancing P (plans i) d = 0 := by
+      have h := (Finset.sum_eq_zero_iff_of_nonneg
+        (fun j _ => hfin j d)).mp hsum i (Finset.mem_univ i)
+      exact h
+    have hr1 : ∀ k, P.r1 d k = 0 := by
+      have h := (Finset.sum_eq_zero_iff_of_nonneg
+        (fun k _ => P.r1_nonneg d k)).mp hS
+      exact fun k => h k (Finset.mem_univ k)
+    rw [hFi]
+    apply Finset.sum_eq_zero
+    intro k _
+    simp [seqReconstructedIncPlan, hS, hr1 k]
+  · have hcalc :
+        (∑ k, P.r1 d k
+            * (seqReconstructedIncPlan P plans i).a1 d k)
+          = (∑ k, P.r1 d k)
+            * (seqHouseholdFinancing P (plans i) d
+              / seqStripPriceSum P d) := by
+      rw [Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro k _
+      simp only [seqReconstructedIncPlan, hS, ↓reduceIte]
+      ring
+    rw [hcalc]
+    unfold seqStripPriceSum at hS ⊢
+    field_simp
+
+/-- Stage A characterisation, PROVED as stated and
+PARTIAL as heterogeneous incomplete span existence:
+for arbitrary heterogeneous households, same price,
+same sector, same bundle incomplete span
+reconstruction of a sequential equilibrium exists if
+and only if every per-household financing sum is
+nonnegative. No group, identical ranking, identical
+resources or averaging hypothesis appears. -/
+theorem seqEquilibrium_inc_reconstruction_iff_financing
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) :
+    (∃ plans' : I -> IncPlan D L G K,
+        incEquilibrium J P z plans'
+        ∧ ∀ i, incBundle (plans' i)
+            = seqBundle (plans i))
+      ↔ ∀ i d,
+          0 ≤ seqHouseholdFinancing P (plans i) d := by
+  obtain ⟨hsector, hhouse, hopt, hclearR, hclearM,
+    hclearL, ha0clear, ha1clear, hc1clear, hbondclear,
+    hq0le, hr1le⟩ := heq
+  constructor
+  · rintro ⟨plans', hinc, hbundle⟩ i d
+    have hspend : incMidSpend P (plans' i) d
+        = seqMidSpend P (plans i) d := by
+      unfold incMidSpend seqMidSpend
+      have h1 : (plans' i).xMid = (plans i).xMid := by
+        funext d' g
+        have h := congrFun (hbundle i)
+          (Sum.inr (Sum.inl (d', g)))
+        simpa [incBundle, incPlanToSeq, seqBundle] using h
+      have h2 : (plans' i).xLeaf = (plans i).xLeaf := by
+        funext d' e g
+        have h := congrFun (hbundle i)
+          (Sum.inr (Sum.inr (Sum.inl ((d', e), g))))
+        simpa [incBundle, incPlanToSeq, seqBundle] using h
+      have h3 : (plans' i).c1 = (plans i).c1 := by
+        funext d' k
+        have h := congrFun (hbundle i)
+          (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d', k)))))
+        simpa [incBundle, incPlanToSeq, seqBundle] using h
+      rw [h1, h2, h3]
+    have hmid' := (hinc.2.1 i).2.2.1 d
+    have hfin_eq :=
+      seqHouseholdFinancing_eq_spend_sub_endowment
+        J P z plans heq i d
+    rw [hfin_eq, ← hspend, hmid']
+    unfold incMidResources incNodeTransfer
+    have hnn : 0 ≤ ∑ k, P.r1 d k * (plans' i).a1 d k :=
+      Finset.sum_nonneg fun k _ =>
+        mul_nonneg (P.r1_nonneg d k)
+          ((hinc.2.1 i).1.2.2.2.2.1 d k)
+    linarith
+  · intro hfin
+    refine ⟨seqReconstructedIncPlan P plans, ?_, fun i => ?_⟩
+    · have htransfer : ∀ i d,
+          (∑ k, P.r1 d k
+              * (seqReconstructedIncPlan P plans i).a1 d k)
+            = seqHouseholdFinancing P (plans i) d :=
+        fun i d => seqReconstructedIncPlan_transfer
+          J P z plans heq hfin i d
+      have hrootSpend : ∀ i,
+          incRootSpend P (seqReconstructedIncPlan P plans i)
+            = seqRootSpend P (plans i) := by
+        intro i
+        unfold incRootSpend seqRootSpend
+          seqReconstructedIncPlan seqHouseholdFinancing
+        congr 1
+        apply Finset.sum_congr rfl
+        intro d _
+        rw [htransfer i d]
+        unfold seqHouseholdFinancing
+        ring
+      have hmidSpend : ∀ i d,
+          incMidSpend P (seqReconstructedIncPlan P plans i) d
+            = seqMidSpend P (plans i) d :=
+        fun i d => rfl
+      have hmidRes : ∀ i d,
+          incMidResources J P z i
+              (seqReconstructedIncPlan P plans i) d
+            = seqMidResources J P z i (plans i) d := by
+        intro i d
+        unfold incMidResources incNodeTransfer
+          seqMidResources seqHouseholdFinancing
+        rw [htransfer i d]
+        unfold seqHouseholdFinancing
+        ring
+      refine ⟨hsector, fun i => ?_, fun i plan' hfeas' => ?_,
+        hclearR, hclearM, hclearL, ha0clear, fun d k => ?_,
+        hc1clear, hq0le, hr1le⟩
+      · have hb := hhouse i
+        have hfeas : incFeasible J P z i
+            (seqReconstructedIncPlan P plans i) := by
+          refine ⟨hb.1.1, hb.1.2.1, hb.1.2.2.1,
+            hb.1.2.2.2.1, fun d k => ?_,
+            hb.1.2.2.2.2.2.1, ?_, fun d => ?_⟩
+          · by_cases hS : seqStripPriceSum P d = 0
+            · simp only [seqReconstructedIncPlan, hS,
+                ↓reduceIte]
+              exact hb.1.2.2.2.2.1 d k
+            · simp only [seqReconstructedIncPlan, hS,
+                ↓reduceIte]
+              exact div_nonneg (hfin i d)
+                (seqStripPriceSum_nonneg P d)
+          · unfold incRootBudget
+            rw [hrootSpend i]
+            exact hb.1.2.2.2.2.2.1
+          · unfold incMidBudget
+            rw [hmidSpend i d, hmidRes i d]
+            exact hb.1.2.2.2.2.2.2 d
+        exact ⟨hfeas, by rw [hrootSpend i]; exact hb.2.1,
+          fun d => by
+            rw [hmidSpend i d, hmidRes i d]
+            exact hb.2.2.1 d,
+          incFeasible_solvent J P z i _ hfeas⟩
+      · have hseqfeas : seqFeasible J P z i
+            (incPlanToSeq plan') :=
+          (incFeasible_iff_seqFeasible J P z i plan').mp hfeas'
+        have h := hopt i (incPlanToSeq plan') hseqfeas
+        have hbundle : incBundle
+            (seqReconstructedIncPlan P plans i)
+            = seqBundle (plans i) := rfl
+        rwa [hbundle] at h ⊢
+        exact h
+      · by_cases hS : seqStripPriceSum P d = 0
+        · simp only [seqReconstructedIncPlan, hS, ↓reduceIte]
+          exact ha1clear d k
+        · have hsum := seqHouseholdFinancing_sum
+            J P z plans heq d
+          have hcalc :
+              (∑ i, (seqReconstructedIncPlan P plans i).a1 d k)
+                = (∑ i, seqHouseholdFinancing P (plans i) d)
+                  / seqStripPriceSum P d := by
+            rw [Finset.sum_div]
+            apply Finset.sum_congr rfl
+            intro i _
+            simp only [seqReconstructedIncPlan, hS,
+              ↓reduceIte]
+          rw [hcalc, hsum]
+          exact div_self hS
+    · rfl
+
+/-- Zero bond holdings imply nonnegative financing,
+PROVED as stated, composing feasibility contingent
+purchase nonnegativity. The converse is false in the
+witness below, where bonds are nonzero. -/
+theorem seqFinancingNonnegEconomy_of_incZeroBondEconomy
+    (J : JointLeafEconomy I K D L G)
+    (hzero : incZeroBondEconomy J) :
+    seqFinancingNonnegEconomy J := by
+  intro P z plans heq i d
+  unfold seqHouseholdFinancing
+  rw [hzero P z plans heq i d, zero_add]
+  exact Finset.sum_nonneg fun k _ =>
+    mul_nonneg (P.r1_nonneg d k)
+      ((heq.2.1 i).1.2.2.2.2.1 d k)
+
+/-- Conditional heterogeneous incomplete span
+existence, PROVED as stated and PARTIAL: box
+largeness plus the named nonnegative financing
+economy property gives an incomplete span
+equilibrium, composing sequential existence and the
+Stage A characterisation by name. Deriving the
+financing property from primitives remains OPEN. -/
+theorem jointLeaf_incomplete_span_financing_exists
+    [DecidableEq L]
+    (J : JointLeafEconomy I K D L G)
+    (hM : jointLeafBoxLarge J)
+    (hfin : seqFinancingNonnegEconomy J) :
+    ∃ (P : SeqPrices D L G K)
+      (z : K -> TreeTuple D L G)
+      (plans' : I -> IncPlan D L G K),
+      incEquilibrium J P z plans' := by
+  obtain ⟨P, z, plans, heq⟩ :=
+    jointLeaf_sequential_market_exists J hM
+  obtain ⟨plans', hinc, -⟩ :=
+    (seqEquilibrium_inc_reconstruction_iff_financing
+      J P z plans heq).mpr (hfin P z plans heq)
+  exact ⟨P, z, plans', hinc⟩
+
+/-- Witness offset: contingent purchases move by
+`1 / 16` inside each group at the favoured node, so
+bond holdings become nonzero while financing and
+bundle do not move. -/
+def twoGroupFinancingDelta (i : Fin 4) (d : Bool)
+    (_k : Unit) : ℝ :=
+  if d = twoGroupGroup i then
+    (if i = 0 ∨ i = 2 then -1 / 16 else 1 / 16)
+  else 0
+
+/-- Witness plans: group base plans offset by
+`twoGroupFinancingDelta` at explicit prices. -/
+def twoGroupFinancingPlans :
+    Fin 4 -> SeqPlan Bool Bool Unit Unit :=
+  seqOffsetPlans
+    (fun i => twoGroupBasePlan (twoGroupGroup i))
+    twoGroupFinancingDelta twoGroupPrices
+
+/-- Base group plans form a sequential equilibrium,
+PROVED as stated by the two group assembly lemma. -/
+theorem twoGroupBasePlans_seqEquilibrium :
+    seqEquilibrium twoGroupJointEconomy twoGroupPrices
+      cornerSector
+      (fun i => twoGroupBasePlan (twoGroupGroup i)) := by
+  refine twoGroup_seqEquilibrium_of _ ?_ ?_ ?_ ?_ ?_ ?_
+    ?_ ?_ ?_ ?_ ?_
+  · intro i
+    refine ⟨fun g => ?_, fun d g => ?_, fun d e g => ?_,
+      fun k => ?_, fun d k => ?_, fun d k => ?_⟩ <;>
+      dsimp only [twoGroupBasePlan] <;>
+      (try split) <;> norm_num
+  · intro i
+    fin_cases i <;>
+      norm_num [seqRootSpend, seqRootResources,
+        twoGroupBasePlan, twoGroupGroup,
+        twoGroupJointEconomy, twoGroupTreeEconomy,
+        twoGroupPrices, cornerSector, Fintype.sum_bool,
+        Finset.univ_unique]
+  · intro i d
+    fin_cases i <;> cases d <;>
+      norm_num [seqMidSpend, seqMidResources,
+        seqNodeEndowmentValue, twoGroupBasePlan,
+        twoGroupGroup, twoGroupJointEconomy,
+        twoGroupTreeEconomy, twoGroupPrices, cornerSector,
+        Fintype.sum_bool, Finset.univ_unique]
+  · intro g
+    cases g
+    norm_num [twoGroupBasePlan, twoGroupGroup,
+      twoGroupJointEconomy, twoGroupTreeEconomy,
+      cornerSector, Fin.sum_univ_four]
+  · intro d g
+    cases d <;> cases g <;>
+      norm_num [twoGroupBasePlan, twoGroupGroup,
+        twoGroupJointEconomy, twoGroupTreeEconomy,
+        cornerSector, Fin.sum_univ_four]
+  · intro d e g
+    cases d <;> cases e <;> cases g <;>
+      norm_num [twoGroupBasePlan, twoGroupGroup,
+        twoGroupJointEconomy, twoGroupTreeEconomy,
+        Fin.sum_univ_four]
+  · intro k
+    cases k
+    norm_num [twoGroupBasePlan, Fin.sum_univ_four]
+  · intro d k
+    cases d <;> cases k <;>
+      norm_num [twoGroupBasePlan, twoGroupGroup,
+        Fin.sum_univ_four]
+  · intro d k
+    cases d <;> cases k <;>
+      norm_num [twoGroupBasePlan, twoGroupGroup,
+        Fin.sum_univ_four]
+  · intro d
+    cases d <;>
+      norm_num [twoGroupBasePlan, Fin.sum_univ_four]
+  · intro i g
+    cases g
+    fin_cases i <;>
+      norm_num [twoGroupBasePlan, twoGroupGroup]
+
+/-- Stage A witness, PROVED as stated: sequential
+equilibrium with nonzero bonds, every financing sum
+nonnegative, reconstructed contingent purchases
+different from original purchases somewhere, and
+full incomplete span equilibrium with same bundle,
+composing offset invariance and the characterisation
+by name. Households differ across groups and are
+identical within each group, labelled in the header. -/
+theorem twoGroup_financing_reconstruction_witness :
+    seqEquilibrium twoGroupJointEconomy twoGroupPrices
+        cornerSector twoGroupFinancingPlans
+      ∧ (∃ i d, (twoGroupFinancingPlans i).b d ≠ 0)
+      ∧ (∀ i d, 0 ≤ seqHouseholdFinancing twoGroupPrices
+            (twoGroupFinancingPlans i) d)
+      ∧ (∃ i d k,
+          (seqReconstructedIncPlan twoGroupPrices
+              twoGroupFinancingPlans i).a1 d k
+            ≠ (twoGroupFinancingPlans i).a1 d k)
+      ∧ ∃ plans' : Fin 4 -> IncPlan Bool Bool Unit Unit,
+          incEquilibrium twoGroupJointEconomy
+              twoGroupPrices cornerSector plans'
+          ∧ ∀ i, incBundle (plans' i)
+              = seqBundle (twoGroupFinancingPlans i) := by
+  have heq : seqEquilibrium twoGroupJointEconomy
+      twoGroupPrices cornerSector twoGroupFinancingPlans := by
+    refine seqEquilibrium_offset _ _ _ _ _
+      twoGroupBasePlans_seqEquilibrium ?_ ?_
+    · intro d k
+      cases d <;> cases k <;>
+        norm_num [twoGroupFinancingDelta, twoGroupGroup,
+          Fin.sum_univ_four]
+    · intro i d k
+      fin_cases i <;> cases d <;> cases k <;>
+        norm_num [seqOffsetPlans, twoGroupFinancingDelta,
+          twoGroupBasePlan, twoGroupGroup]
+  have hfin : ∀ i d,
+      0 ≤ seqHouseholdFinancing twoGroupPrices
+        (twoGroupFinancingPlans i) d := by
+    intro i d
+    fin_cases i <;> cases d <;>
+      norm_num [seqHouseholdFinancing,
+        twoGroupFinancingPlans, seqOffsetPlans,
+        twoGroupFinancingDelta, twoGroupBasePlan,
+        twoGroupGroup, twoGroupPrices,
+        Finset.univ_unique]
+  refine ⟨heq, ⟨0, false, by
+    norm_num [twoGroupFinancingPlans, seqOffsetPlans,
+      twoGroupFinancingDelta, twoGroupBasePlan,
+      twoGroupGroup, twoGroupPrices,
+      Finset.univ_unique]⟩, hfin, ⟨0, false, (), by
+    norm_num [seqReconstructedIncPlan,
+      seqHouseholdFinancing, seqStripPriceSum,
+      twoGroupFinancingPlans, seqOffsetPlans,
+      twoGroupFinancingDelta, twoGroupBasePlan,
+      twoGroupGroup, twoGroupPrices,
+      Finset.univ_unique]⟩, ?_⟩
+  exact (seqEquilibrium_inc_reconstruction_iff_financing
+    twoGroupJointEconomy twoGroupPrices cornerSector
+    twoGroupFinancingPlans heq).mpr hfin
+
+/-- NEGATIVE plans: one within group bond trade in
+the false group only, true group at base plans, so
+exactly one financing sum is negative. -/
+def twoGroupOneNegativeFinancingPlans (i : Fin 4) :
+    SeqPlan Bool Bool Unit Unit :=
+  if i = 0 ∨ i = 1 then twoGroupPlans i
+  else twoGroupBasePlan (twoGroupGroup i)
+
+/-- Stage A NEGATIVE, PROVED as stated: sequential
+equilibrium dropping exactly one financing
+inequality, household `1` at the false node with
+financing `-1 / 8`, every other financing sum
+nonnegative, and no same price, same sector, same
+bundle incomplete reconstruction exists, composing
+the characterisation by name. Different prices,
+sector tuples or bundles are not ruled out. -/
+theorem twoGroup_financing_NEGATIVE :
+    seqEquilibrium twoGroupJointEconomy twoGroupPrices
+        cornerSector twoGroupOneNegativeFinancingPlans
+      ∧ seqHouseholdFinancing twoGroupPrices
+          (twoGroupOneNegativeFinancingPlans 1) false
+        = -1 / 8
+      ∧ (∀ i d, (i, d) ≠ (1, false) ->
+          0 ≤ seqHouseholdFinancing twoGroupPrices
+            (twoGroupOneNegativeFinancingPlans i) d)
+      ∧ ¬ ∃ plans' : Fin 4 -> IncPlan Bool Bool Unit Unit,
+          incEquilibrium twoGroupJointEconomy
+              twoGroupPrices cornerSector plans'
+          ∧ ∀ i, incBundle (plans' i)
+              = seqBundle
+                  (twoGroupOneNegativeFinancingPlans i) := by
+  have heq : seqEquilibrium twoGroupJointEconomy
+      twoGroupPrices cornerSector
+      twoGroupOneNegativeFinancingPlans := by
+    refine twoGroup_seqEquilibrium_of _ ?_ ?_ ?_ ?_ ?_ ?_
+      ?_ ?_ ?_ ?_ ?_
+    · intro i
+      fin_cases i <;>
+        refine ⟨fun g => ?_, fun d g => ?_, fun d e g => ?_,
+          fun k => ?_, fun d k => ?_, fun d k => ?_⟩ <;>
+        norm_num [twoGroupOneNegativeFinancingPlans,
+          twoGroupPlans, twoGroupBasePlan, twoGroupGroup] <;>
+        (try split) <;> norm_num
+    · intro i
+      fin_cases i <;>
+        norm_num [seqRootSpend, seqRootResources,
+          twoGroupOneNegativeFinancingPlans, twoGroupPlans,
+          twoGroupBasePlan, twoGroupGroup,
+          twoGroupJointEconomy, twoGroupTreeEconomy,
+          twoGroupPrices, cornerSector, Fintype.sum_bool,
+          Finset.univ_unique]
+    · intro i d
+      fin_cases i <;> cases d <;>
+        norm_num [seqMidSpend, seqMidResources,
+          seqNodeEndowmentValue,
+          twoGroupOneNegativeFinancingPlans, twoGroupPlans,
+          twoGroupBasePlan, twoGroupGroup,
+          twoGroupJointEconomy, twoGroupTreeEconomy,
+          twoGroupPrices, cornerSector, Fintype.sum_bool,
+          Finset.univ_unique]
+    · intro g
+      cases g
+      norm_num [twoGroupOneNegativeFinancingPlans,
+        twoGroupPlans, twoGroupBasePlan, twoGroupGroup,
+        twoGroupJointEconomy, twoGroupTreeEconomy,
+        cornerSector, Fin.sum_univ_four]
+    · intro d g
+      cases d <;> cases g <;>
+        norm_num [twoGroupOneNegativeFinancingPlans,
+          twoGroupPlans, twoGroupBasePlan, twoGroupGroup,
+          twoGroupJointEconomy, twoGroupTreeEconomy,
+          cornerSector, Fin.sum_univ_four]
+    · intro d e g
+      cases d <;> cases e <;> cases g <;>
+        norm_num [twoGroupOneNegativeFinancingPlans,
+          twoGroupPlans, twoGroupBasePlan, twoGroupGroup,
+          twoGroupJointEconomy, twoGroupTreeEconomy,
+          Fin.sum_univ_four]
+    · intro k
+      cases k
+      norm_num [twoGroupOneNegativeFinancingPlans,
+        twoGroupPlans, twoGroupBasePlan, Fin.sum_univ_four]
+    · intro d k
+      cases d <;> cases k <;>
+        norm_num [twoGroupOneNegativeFinancingPlans,
+          twoGroupPlans, twoGroupBasePlan, twoGroupGroup,
+          Fin.sum_univ_four]
+    · intro d k
+      cases d <;> cases k <;>
+        norm_num [twoGroupOneNegativeFinancingPlans,
+          twoGroupPlans, twoGroupBasePlan, twoGroupGroup,
+          Fin.sum_univ_four]
+    · intro d
+      cases d <;>
+        norm_num [twoGroupOneNegativeFinancingPlans,
+          twoGroupPlans, twoGroupBasePlan, twoGroupGroup,
+          Fin.sum_univ_four]
+    · intro i g
+      cases g
+      fin_cases i <;>
+        norm_num [twoGroupOneNegativeFinancingPlans,
+          twoGroupPlans, twoGroupBasePlan, twoGroupGroup]
+  have hneg : seqHouseholdFinancing twoGroupPrices
+      (twoGroupOneNegativeFinancingPlans 1) false
+      = -1 / 8 := by
+    norm_num [seqHouseholdFinancing,
+      twoGroupOneNegativeFinancingPlans, twoGroupPlans,
+      twoGroupBasePlan, twoGroupGroup, twoGroupPrices,
+      Finset.univ_unique]
+  refine ⟨heq, hneg, ?_, ?_⟩
+  · intro i d hne
+    fin_cases i <;> cases d <;>
+      norm_num [seqHouseholdFinancing,
+        twoGroupOneNegativeFinancingPlans, twoGroupPlans,
+        twoGroupBasePlan, twoGroupGroup, twoGroupPrices,
+        Finset.univ_unique] at hne ⊢
+  · intro hrec
+    have hfin :=
+      (seqEquilibrium_inc_reconstruction_iff_financing
+        twoGroupJointEconomy twoGroupPrices cornerSector
+        twoGroupOneNegativeFinancingPlans heq).mp hrec
+    have h := hfin 1 false
+    rw [hneg] at h
+    norm_num at h
+
+/-- Stage A headline, PROVED as stated and PARTIAL as
+heterogeneous incomplete span existence: exact
+per-household financing characterisation, financing
+identity, aggregate identity, conditional existence
+under the named financing economy property, witness
+with nonzero bonds and NEGATIVE dropping exactly
+one financing inequality are retained. Deriving
+nonnegative financing from primitives, unconditional
+heterogeneous existence, price formation and
+selection remain OPEN. -/
+theorem seqFinancing_reconstruction_headline :
+    (∀ (J : JointLeafEconomy I K D L G)
+        (P : SeqPrices D L G K)
+        (z : K -> TreeTuple D L G)
+        (plans : I -> SeqPlan D L G K),
+        seqEquilibrium J P z plans ->
+        ((∃ plans' : I -> IncPlan D L G K,
+            incEquilibrium J P z plans'
+            ∧ ∀ i, incBundle (plans' i)
+                = seqBundle (plans i))
+          ↔ ∀ i d,
+              0 ≤ seqHouseholdFinancing P (plans i) d))
+    ∧ (∀ (J : JointLeafEconomy I K D L G)
+        (P : SeqPrices D L G K)
+        (z : K -> TreeTuple D L G)
+        (plans : I -> SeqPlan D L G K),
+        seqEquilibrium J P z plans -> ∀ i d,
+          seqHouseholdFinancing P (plans i) d
+            = seqMidSpend P (plans i) d
+              - seqNodeEndowmentValue J P z i d)
+    ∧ (∀ (J : JointLeafEconomy I K D L G)
+        (P : SeqPrices D L G K)
+        (z : K -> TreeTuple D L G)
+        (plans : I -> SeqPlan D L G K),
+        seqEquilibrium J P z plans -> ∀ d,
+          (∑ i, seqHouseholdFinancing P (plans i) d)
+            = seqStripPriceSum P d)
+    ∧ (∀ [DecidableEq L]
+        (J : JointLeafEconomy I K D L G),
+        jointLeafBoxLarge J ->
+        seqFinancingNonnegEconomy J ->
+        ∃ (P : SeqPrices D L G K)
+          (z : K -> TreeTuple D L G)
+          (plans' : I -> IncPlan D L G K),
+          incEquilibrium J P z plans')
+    ∧ (seqEquilibrium twoGroupJointEconomy
+          twoGroupPrices cornerSector
+          twoGroupFinancingPlans
+        ∧ (∃ i d, (twoGroupFinancingPlans i).b d ≠ 0)
+        ∧ (∀ i d,
+            0 ≤ seqHouseholdFinancing twoGroupPrices
+              (twoGroupFinancingPlans i) d)
+        ∧ (∃ i d k,
+            (seqReconstructedIncPlan twoGroupPrices
+                twoGroupFinancingPlans i).a1 d k
+              ≠ (twoGroupFinancingPlans i).a1 d k)
+        ∧ ∃ plans' : Fin 4 -> IncPlan Bool Bool Unit Unit,
+            incEquilibrium twoGroupJointEconomy
+                twoGroupPrices cornerSector plans'
+            ∧ ∀ i, incBundle (plans' i)
+                = seqBundle (twoGroupFinancingPlans i))
+    ∧ (seqEquilibrium twoGroupJointEconomy
+          twoGroupPrices cornerSector
+          twoGroupOneNegativeFinancingPlans
+        ∧ seqHouseholdFinancing twoGroupPrices
+            (twoGroupOneNegativeFinancingPlans 1) false
+          = -1 / 8
+        ∧ (∀ i d, (i, d) ≠ (1, false) ->
+            0 ≤ seqHouseholdFinancing twoGroupPrices
+              (twoGroupOneNegativeFinancingPlans i) d)
+        ∧ ¬ ∃ plans' :
+            Fin 4 -> IncPlan Bool Bool Unit Unit,
+            incEquilibrium twoGroupJointEconomy
+                twoGroupPrices cornerSector plans'
+            ∧ ∀ i, incBundle (plans' i)
+                = seqBundle
+                    (twoGroupOneNegativeFinancingPlans i)) := by
+  refine ⟨fun J P z plans heq =>
+      seqEquilibrium_inc_reconstruction_iff_financing
+        J P z plans heq,
+    fun J P z plans heq i d =>
+      seqHouseholdFinancing_eq_spend_sub_endowment
+        J P z plans heq i d,
+    fun J P z plans heq d =>
+      seqHouseholdFinancing_sum J P z plans heq d,
+    fun J hM hfin =>
+      jointLeaf_incomplete_span_financing_exists J hM hfin,
+    twoGroup_financing_reconstruction_witness,
+    twoGroup_financing_NEGATIVE⟩
+
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -77400,3 +78106,19 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.twoGroupLowerBond_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.twoGroupLowerBond_financing_witness
 #print axioms GeneralOwnershipTreeTrade.seqRepairInterval_financing_headline
+#print axioms GeneralOwnershipTreeTrade.seqHouseholdFinancing
+#print axioms GeneralOwnershipTreeTrade.seqFinancingNonnegEconomy
+#print axioms GeneralOwnershipTreeTrade.seqReconstructedIncPlan
+#print axioms GeneralOwnershipTreeTrade.seqHouseholdFinancing_eq_spend_sub_endowment
+#print axioms GeneralOwnershipTreeTrade.seqHouseholdFinancing_sum
+#print axioms GeneralOwnershipTreeTrade.seqReconstructedIncPlan_transfer
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_inc_reconstruction_iff_financing
+#print axioms GeneralOwnershipTreeTrade.seqFinancingNonnegEconomy_of_incZeroBondEconomy
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_incomplete_span_financing_exists
+#print axioms GeneralOwnershipTreeTrade.twoGroupFinancingDelta
+#print axioms GeneralOwnershipTreeTrade.twoGroupFinancingPlans
+#print axioms GeneralOwnershipTreeTrade.twoGroupBasePlans_seqEquilibrium
+#print axioms GeneralOwnershipTreeTrade.twoGroup_financing_reconstruction_witness
+#print axioms GeneralOwnershipTreeTrade.twoGroupOneNegativeFinancingPlans
+#print axioms GeneralOwnershipTreeTrade.twoGroup_financing_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.seqFinancing_reconstruction_headline
