@@ -47729,7 +47729,7 @@
       "stage": "CORE",
       "title": "Depth-two dated-commodity strip trade, sector best response, joint excess-demand assembly, box-nonbinding upgrade, cap-large round, leaf goods market and Kakutani leaf join, strip equality under interiority and resale rebalancing, sharp dichotomy, intermediate node accounting and profit incidence, sequential node spot budget disaggregation, genuine sequential market primitives and existence, incomplete asset span conditional existence, sector node cash budgets and sequential firm choice, genuine firm balance sheet and conditional firm equilibrium, value function recursion, value regularity and Bellman decomposition, depth indexed finite tree recursion, household continuation value regularity, boundary continuity, Lipschitz regularity on the solvent set, global Lipschitz exp utility NEGATIVE, nonnegative root global Lipschitz, joint state dividend Lipschitz nonnegative root, signed mid dividend and box necessity, signed leaf dividend and box dichotomy, resale price positivity dichotomy, root strip price positivity dichotomy, no uniform lower bound on strip prices over the productive weighted class, strip price bounds at every equilibrium of the fixed exponential economy, bond and leaf price bounds at every equilibrium of the fixed exponential economy, equilibrium price set closure compactness at the fixed exponential economy, equilibrium price set closedness and limit equilibrium at the fixed exponential economy, identical household incomplete span existence by symmetrisation, identical ranking and resources incomplete span existence, two group averaging and exact bond condition, genuine two group bond condition instance, strictly concave two group variant and within group consumption uniqueness, nonvacuous averaging and bond condition failure under strict concavity, offset continuum equilibrium selection in the strictly concave two group economy, general offset invariance and pair offset continuum of sequential equilibrium, same bundle offset classification of sequential equilibrium, same bundle group aggregate bond condition, same bundle group average exact partition",
       "source": "formal/GeneralOwnershipTreeTrade.lean",
-      "source_sha256": "e8a611127bad83ce7285c428e302217d2565a8a47ed6cc0401c0b803a7013ed8",
+      "source_sha256": "cd85e029da86c4a7256a01bb37d74eca778066f15af29ac7bc7c128aee7f03c8",
       "audit_log": "evidence/axioms/GeneralOwnershipTreeTrade.txt",
       "audit_log_sha256": "a7cd953e82c13b9804c7ea31e6903757f25c9fb408b4a8ebb9273f8b8dab3841",
       "audited_declarations": [
@@ -48851,7 +48851,7 @@
         "GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_repair_NEGATIVE",
         "GeneralOwnershipTreeTrade.seqSameBundle_groupAvg_partition_headline"
       ],
-      "compiled": "CI draft-check run 53230733811; module built, 0 errors, 0 formal warnings, standard axioms only"
+      "compiled": "CI draft-check run 53232845006; module built, 0 errors, 0 formal warnings, standard axioms only"
     }
   },
   "controls": {
