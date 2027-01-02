@@ -323,23 +323,17 @@ def SupportProb.tree [Fintype S] {W : VInf S I κ J}
   rank n := n.1.1
   rank_par := by
     intro n p hp
-    change (match ipar n.1 with
-      | none => none
-      | some q => some ⟨q, h.parent_supported (show ipar n.1 = some q from rfl) n.2⟩) = some p at hp
-    cases hpar : ipar n.1 with
-    | none => simp [hpar] at hp
-    | some q =>
-      simp only [hpar, Option.some.injEq] at hp
-      cases hp
-      exact (CompleteLoopTreeInf.itree S).rank_par n.1 q hpar
+    have hpar : ipar n.1 = some p.1 := by
+      simpa [SupportProb.tree] using
+        congrArg (Option.map Subtype.val) hp
+    have hr := (CompleteLoopTreeInf.itree S).rank_par n.1 p.1 hpar
+    simpa [SupportProb.tree] using hr
   rank_root := by
     intro n hn
-    change (match ipar n.1 with
-      | none => none
-      | some p => some ⟨p, h.parent_supported (show ipar n.1 = some p from rfl) n.2⟩) = none at hn
-    cases hpar : ipar n.1 with
-    | none => exact (CompleteLoopTreeInf.itree S).rank_root n.1 hpar
-    | some p => simp [hpar] at hn
+    have hroot : ipar n.1 = none := by
+      simpa [SupportProb.tree] using
+        congrArg (Option.map Subtype.val) hn
+    exact (CompleteLoopTreeInf.itree S).rank_root n.1 hroot
 
 /-- A canonical supported root history. -/
 def SupportProb.rootHist [Fintype S] {W : VInf S I κ J}
