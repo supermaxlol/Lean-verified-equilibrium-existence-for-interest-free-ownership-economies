@@ -43271,7 +43271,7 @@
       "stage": "LOOP",
       "title": "COMPLETE_LOOP_VOTE_TREE_CUT",
       "source": "formal/CompleteLoopVoteTreeCut.lean",
-      "source_sha256": "c043f8234db6186bab2ef425e04b8ea6947f14a3980480de7621579e268b8cc2",
+      "source_sha256": "a7c5687e480a42a957fce29044668b33c05ff6f946de93d3bd7c634fcb2c1113",
       "audit_log": "evidence/axioms/CompleteLoopVoteTreeCut.txt",
       "audit_log_sha256": "3c4d914fe2c65c79f0795d8720d291574841c63b11ad66e9cbdc58027a21ca75",
       "audited_declarations": [
