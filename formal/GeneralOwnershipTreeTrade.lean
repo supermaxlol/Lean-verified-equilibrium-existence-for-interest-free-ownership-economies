@@ -77292,6 +77292,8 @@ theorem incBoxedFeasible_mix
           + b * incMidSpend P plan' d := by
       unfold incMidSpend incPlanMix
       simp only [incSum_mix]
+      rw [Finset.sum_add_distrib, Finset.mul_sum,
+        Finset.mul_sum]
       ring
     have hres : incMidResources J P z i
           (incPlanMix a b plan plan') d
@@ -77427,10 +77429,9 @@ theorem incBoxedCoordSet_compact
         refine IsClosed.inter ?_ (IsClosed.inter ?_
           (IsClosed.inter ?_ (IsClosed.inter ?_
             (IsClosed.inter ?_ ?_)))) <;>
-          · simp only [Set.ofPred_forall]
-            refine isClosed_iInter fun x => ?_
-            exact isClosed_le continuous_const
-              (continuous_apply _)
+          · exact isClosed_iInter fun x =>
+              isClosed_le continuous_const
+                (continuous_apply _)
       have hset : {w : CommodityLeaf G D L K ⊕ (D × K)
             -> ℝ | incFeasible J P z i (incPlanOfCoord w)}
           = {w | (∀ g, 0 ≤ (incPlanOfCoord w).xRoot g)
@@ -77607,11 +77608,11 @@ theorem incBoxedDemand_nonempty
                         | inr dk =>
                             obtain ⟨d, k⟩ := dk
                             show 0 ≤ plan'.c1 d k
-                            exact hplan'.1.2.2.2.2.1 d k
+                            exact hplan'.1.2.2.2.2.2.1 d k
         | inr dk =>
             obtain ⟨d, k⟩ := dk
             show 0 ≤ plan'.a1 d k
-            exact hplan'.1.2.2.2.1 d k
+            exact hplan'.1.2.2.2.2.1 d k
       · rw [incPlanOfCoord_coord]
         exact hplan'.1
     simpa [incPlanOfCoord_coord] using hmax hcoord
