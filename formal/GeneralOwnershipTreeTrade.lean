@@ -65204,6 +65204,7 @@ theorem twoGroupStrict_reverseCrossOffset_threshold :
     norm_num [twoGroupStrictCrossOffsetPlans, seqOffsetPlans,
       seqPairOffsetDelta, twoGroupStrictBasePlans, twoGroupBasePlan,
       twoGroupGroup]
+    ring
   have hEqSecond : seqEquilibrium twoGroupStrictJointEconomy
     twoGroupPrices cornerSector (twoGroupStrictReverseCrossOffsetPlans
     eps t) :=
@@ -65219,6 +65220,7 @@ theorem twoGroupStrict_reverseCrossOffset_threshold :
       twoGroupStrictCrossOffsetPlans, seqOffsetPlans,
       seqPairOffsetDelta, twoGroupStrictBasePlans, twoGroupBasePlan,
       twoGroupGroup]
+    ring
   have hSecondA1_2 :
       (twoGroupStrictReverseCrossOffsetPlans eps t 2).a1 false () = 3 /
         8 - eps + t := by
@@ -65226,6 +65228,7 @@ theorem twoGroupStrict_reverseCrossOffset_threshold :
       twoGroupStrictCrossOffsetPlans, seqOffsetPlans,
       seqPairOffsetDelta, twoGroupStrictBasePlans, twoGroupBasePlan,
       twoGroupGroup]
+    ring
   have hBundleFirst : (∀ i, seqBundle (twoGroupStrictCrossOffsetPlans
     eps i) = seqBundle (twoGroupStrictBasePlans i)) :=
     fun i => seqOffsetPlans_bundle _ _ _ i
@@ -65271,7 +65274,7 @@ theorem twoGroupStrict_reverseCrossOffset_threshold :
     · intro ht
       subst ht
       have hdelta0 :
-          seqPairOffsetDelta 2 0 false () (0 : ℝ) = 0 := by
+          seqPairOffsetDelta 2 0 false () 0 = 0 := by
         funext m d k
         simp [seqPairOffsetDelta]
       show seqOffsetPlans (twoGroupStrictCrossOffsetPlans eps)
@@ -65362,9 +65365,9 @@ theorem twoGroupStrict_reverseCrossOffset_threshold :
     have h := hMinus d
     rw [hSecondAgg d, hA d] at h
     cases d
-    · simp only [eq_self_iff_true, if_true] at h ⊢
+    · simp only [ite_true] at h ⊢
       linarith
-    · simp only [Bool.true_eq_false, if_false] at h ⊢
+    · simp only [Bool.true_eq_false, ite_false] at h ⊢
       linarith
   have hAfalse : (∑ m : {m : Fin 4 // twoGroupGroup m = false},
     (twoGroupStrictCrossOffsetPlans eps m.1).b false) = -eps := by
@@ -65563,7 +65566,7 @@ theorem twoGroupStrict_reverseCrossOffset_threshold :
     · intro ht
       refine ⟨hNotP, hNotD, hCaseRIff.mpr ht, ?_⟩
       intro hSelN
-      exact (hCaseNIff.mp hSelN.2.2.2) ht
+      exact (hCaseNIff.mp hSelN) ht
   have hSelectedNIff :
       ((¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
         (twoGroupStrictCrossOffsetPlans eps m.1).b d) = 0) ∧ (∀ d, (∑ k,
@@ -65758,7 +65761,7 @@ theorem twoGroupStrict_reverseCrossOffset_threshold :
         ↔ t' = eps) := by
     intro t' _ _
     rw [hSecondAggGen t' false]
-    simp only [eq_self_iff_true, if_true]
+    simp only [ite_true]
     constructor
     · intro hzero; linarith
     · intro ht; rw [ht]; simp
@@ -66490,8 +66493,7 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
         false () (1 / 16)) twoGroupPrices m.1).b d)
         = if d = false then -(1 / 16 : ℝ) else 0
       rw [h, hBaseAgg d]
-      cases d <;> simp [twoGroupGroup, twoGroupPrices] <;>
-        norm_num
+      cases d <;> simp [twoGroupGroup, twoGroupPrices]
     have hAggWithin : ∀ d,
         (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
           (twoGroupStrictCrossOffsetPlans (1 / 16)) (seqPairOffsetDelta 0
@@ -67795,7 +67797,7 @@ theorem seqReverseCrossOffset_threshold_headline :
         eps t' heps0 hepsle ht'0 ht'le
     have hAS := hSelR.2.2.1.1 false
     rw [hA false, hS false] at hAS
-    simp only [eq_self_iff_true, if_true] at hAS
+    simp only [ite_true] at hAS
     linarith
 
 end GeneralOwnershipTreeTrade
