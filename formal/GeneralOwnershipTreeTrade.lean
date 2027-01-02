@@ -62969,10 +62969,10 @@ theorem twoGroupStrict_sameBundle_fourCases_witness :
     heqC, heqCW, rfl, by decide, hbW, hbC, hbCW, huW, huC, huCW, hhyp.1,
     hhyp.2.1, hhyp.2.2.2.2.1, hhyp.2.2.2.2.2.1, hhyp.2.2.2.2.2.2.1,
     hhyp.2.2.2.2.2.2.2.1, hhyp.2.2.2.2.2.2.2.2.1, hEqP, hComP, hEqP',
-    hComP', hbaseAgg, hS0P, hSelP, hEqD, hComD, hEqD', hComD', hbaseAgg,
-    hSfalseD, hSelD, hEqR, hComR, hEqR', hComR', hcrossAggFalse, hSfalseR,
-    hSelR, hEqN, hComN, hEqN', hComN', hcrossAggFalse, hSfalseN,
-    hCWaggFalse, hSelN, hNoPres, hNoDest, hNoRepair, hNoNeither⟩
+    hComP', hbaseAgg, hS0P, hSelP.1, hSelP.2.1, hSelP.2.2.1, hSelP.2.2.2, hEqD, hComD, hEqD', hComD', hbaseAgg,
+    hSfalseD, hSelD.1, hSelD.2.1, hSelD.2.2.1, hSelD.2.2.2, hEqR, hComR, hEqR', hComR', hcrossAggFalse, hSfalseR,
+    hSelR.1, hSelR.2.1, hSelR.2.2.1, hSelR.2.2.2, hEqN, hComN, hEqN', hComN', hcrossAggFalse, hSfalseN,
+    hCWaggFalse, hSelN.1, hSelN.2.1, hSelN.2.2.1, hSelN.2.2.2, hNoPres, hNoDest, hNoRepair, hNoNeither⟩
 
 /-- NEGATIVE: repair is directional and a within
 group second offset does not repair, PROVED as stated
@@ -63815,10 +63815,10 @@ theorem twoGroupStrict_sameBundle_repair_direction_NEGATIVE :
     exact hfalse.symm
   exact ⟨avgD, avgD', avgR, avgR', avgN, avgN', heqB, heqC, heqCW, rfl,
     by decide, hbC, hbCW_C, huC, huCW_C, hEqR, hComR, hEqR', hComR', hASR,
-    hSfalseR, hNotIncR, hIncR', hSelR, hEqD, hComD, hEqD', hComD',
-    hbaseAgg, hSfalseD, hNotRev, hIncD, hNotIncD', hSelD, hEqN, hComN,
+    hSfalseR, hNotIncR, hIncR', hSelR.1, hSelR.2.1, hSelR.2.2.1, hSelR.2.2.2, hEqD, hComD, hEqD', hComD',
+    hbaseAgg, hSfalseD, hNotRev, hIncD, hNotIncD', hSelD.1, hSelD.2.1, hSelD.2.2.1, hSelD.2.2.2, hEqN, hComN,
     hEqN', hComN', hcrossAggFalse, hSfalseN, hCWaggFalse,
-    hNotWithinRepair, hNotIncN, hNotIncN', hSelN, hDir, hSneWithin,
+    hNotWithinRepair, hNotIncN, hNotIncN', hSelN.1, hSelN.2.1, hSelN.2.2.1, hSelN.2.2.2, hDir, hSneWithin,
     hSneRev, hExact⟩
 
 /-- R48 headline, PROVED as stated for this fixed
