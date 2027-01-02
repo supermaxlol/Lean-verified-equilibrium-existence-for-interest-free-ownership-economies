@@ -59310,11 +59310,24 @@ theorem seqEquilibrium_sameBundle_groupAggregate
                   ((plans' m.1).a1 d k
                     - (plans m.1).a1 d k) := by
     intro b d
-    rw [hplans]
-    exact seqOffsetPlans_groupAggregate group b d
-      plans _ P
+    have h := seqOffsetPlans_groupAggregate group b d
+      plans (fun i d k =>
+        (plans' i).a1 d k - (plans i).a1 d k) P
+    rw [← hplans] at h
+    exact h
+  have hdiff : ∀ d, (∑ m : {m // group m = false},
+        (plans' m.1).b d)
+      - (∑ m : {m // group m = false},
+          (plans m.1).b d)
+      = - ∑ k, P.r1 d k
+          * ∑ m : {m // group m = false},
+              ((plans' m.1).a1 d k
+                - (plans m.1).a1 d k) := by
+    intro d
+    rw [hagg false d]
+    ring
   exact ⟨hplans, hclear, ha1nn, fun d => hagg false d,
-    fun d => by rw [hagg false d]; ring, hagg⟩
+    hdiff, hagg⟩
 
 /-- Same bundle averaged bond condition, PROVED as
 stated under the R39 group hypotheses by composing
@@ -59612,6 +59625,16 @@ theorem twoGroupStrict_sameBundle_crossGroup_witness :
       = (twoGroupStrictBasePlans 0).a1 false ()
         + 1 / 16 := by
     norm_num [seqOffsetPlans, seqPairOffsetDelta]
+  have hshift : (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false},
+        (seqOffsetPlans twoGroupStrictBasePlans
+          (seqPairOffsetDelta 0 2 false () (1 / 16))
+          twoGroupPrices m.1).b false)
+      - (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          (twoGroupStrictBasePlans m.1).b false)
+      = -1 / 16 := by
+    rw [hOffAgg, hbaseAgg false]
+    norm_num
   refine ⟨avg, avg',
     twoGroupStrictBasePlans_seqEquilibrium, heqOff,
     fun h => ?_, by decide,
@@ -59621,8 +59644,7 @@ theorem twoGroupStrict_sameBundle_crossGroup_witness :
       twoGroupStrictBasePlans
       (seqPairOffsetDelta 0 2 false () (1 / 16))
       twoGroupPrices i).2,
-    hbaseAgg, hOffAgg, by rw [hOffAgg, hbaseAgg false];
-      norm_num,
+    hbaseAgg, hOffAgg, hshift,
     hAvgEq, hAvgCommon,
     hAvgIff2.mp (hAvgIff1.mp hbaseAgg),
     hAvg'Eq, hAvg'Common, fun hinc => ?_, hAgg⟩
@@ -59812,9 +59834,9 @@ theorem seqSameBundle_groupAggregate_headline :
         (P : SeqPrices D L G K)
         (z : K -> TreeTuple D L G)
         (plans plans' : I -> SeqPlan D L G K)
-        (heq : seqEquilibrium J P z plans)
-        (heq' : seqEquilibrium J P z plans')
-        (hbundle : ∀ i,
+        (_heq : seqEquilibrium J P z plans)
+        (_heq' : seqEquilibrium J P z plans')
+        (_hbundle : ∀ i,
           seqBundle (plans' i) = seqBundle (plans i)),
       plans' = seqOffsetPlans plans
               (fun i d k =>
@@ -59848,27 +59870,27 @@ theorem seqSameBundle_groupAggregate_headline :
                             ((plans' m.1).a1 d k
                               - (plans m.1).a1 d k))
     ∧ (∀ (J : JointLeafEconomy I K D L G) (group : I -> Bool)
-        (hfalse : ∃ i, group i = false)
-        (htrue : ∃ i, group i = true)
-        (hRank : ∀ i j, group i = group j ->
+        (_hfalse : ∃ i, group i = false)
+        (_htrue : ∃ i, group i = true)
+        (_hRank : ∀ i j, group i = group j ->
           ∀ c c' : Node D L -> G -> ℝ,
             J.E.U i c ≤ J.E.U i c'
               ↔ J.E.U j c ≤ J.E.U j c')
-        (hTheta : ∀ i j, group i = group j ->
+        (_hTheta : ∀ i j, group i = group j ->
           ∀ k, J.E.theta i k = J.E.theta j k)
-        (hOmegaRoot : ∀ i j, group i = group j ->
+        (_hOmegaRoot : ∀ i j, group i = group j ->
           ∀ g, J.E.omegaRoot i g = J.E.omegaRoot j g)
-        (hOmegaMid : ∀ i j, group i = group j ->
+        (_hOmegaMid : ∀ i j, group i = group j ->
           ∀ d g, J.E.omegaMid i d g = J.E.omegaMid j d g)
-        (hOmegaLeaf : ∀ i j, group i = group j ->
+        (_hOmegaLeaf : ∀ i j, group i = group j ->
           ∀ d e g, J.E.endowLeaf i d e g
             = J.E.endowLeaf j d e g)
         (P : SeqPrices D L G K)
         (z : K -> TreeTuple D L G)
         (plans plans' : I -> SeqPlan D L G K)
-        (heq : seqEquilibrium J P z plans)
-        (heq' : seqEquilibrium J P z plans')
-        (hbundle : ∀ i,
+        (_heq : seqEquilibrium J P z plans)
+        (_heq' : seqEquilibrium J P z plans')
+        (_hbundle : ∀ i,
           seqBundle (plans' i) = seqBundle (plans i)),
       ∃ avg avg' : I -> SeqPlan D L G K,
             seqEquilibrium J P z avg
