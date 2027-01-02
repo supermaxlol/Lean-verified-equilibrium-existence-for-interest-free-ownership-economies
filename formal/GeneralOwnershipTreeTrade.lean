@@ -73626,8 +73626,8 @@ NEGATIVE drops exactly the upper bound: explicit
 linear two group plans, equal to `twoGroupBondPlans`
 except false group bond `1 / 2` and true group bond
 `-1 / 2` at the false node, root goods `3 / 4` and
-`5 / 4`, and leaf goods `1` below the false node for
-both groups, form a sequential equilibrium by
+`5 / 4`, and leaf goods `1` at the false leaf below the
+false node for both groups, form a sequential equilibrium by
 `twoGroup_seqEquilibrium_of` composed by name, satisfy
 the group hypotheses and the lower bound, but have
 false aggregate financing sum `5 / 4` at the false node
@@ -73883,7 +73883,7 @@ theorem seqSameBundle_repair_construction
         by_cases h0 : i = i0
         · subst h0
           simp [hi01]
-        · by_cases h1 : i = i1 <;> simp [h0, h1, hi01, Ne.symm hi01]
+        · by_cases h1 : i = i1 <;> simp [h0, h1, Ne.symm hi01]
       rw [Finset.sum_congr rfl (fun i _ => hsplit i),
         Finset.sum_add_distrib]
       simp
@@ -74578,14 +74578,15 @@ the upper bound: equal to `twoGroupBondPlans` except
 false group bond `1 / 2` and true group bond `-1 / 2`
 at the false node, root goods `3 / 4` for the false
 group and `5 / 4` for the true group, and leaf goods
-`1` below the false node for both groups. -/
+`1` at the false leaf below the false node for both
+groups. -/
 def twoGroupUpperBondPlans (i : Fin 4) :
     SeqPlan Bool Bool Unit Unit :=
   { twoGroupBondPlans i with
     xRoot := fun _ =>
       if twoGroupGroup i = false then 3 / 4 else 5 / 4
     xLeaf := fun d e g =>
-      if d = false then 1
+      if d = false ∧ e = false then 1
       else (twoGroupBondPlans i).xLeaf d e g
     b := fun d =>
       if d = false then
@@ -74680,7 +74681,7 @@ theorem twoGroupUpperBond_NEGATIVE :
           fun d k => ?_⟩ <;>
         dsimp only [twoGroupUpperBondPlans,
           twoGroupBondPlans, twoGroupBasePlan,
-          twoGroupGroup] <;> norm_num
+          twoGroupGroup] <;> split_ifs <;> norm_num
     · intro i
       fin_cases i <;>
         norm_num [seqRootSpend, seqRootResources,
