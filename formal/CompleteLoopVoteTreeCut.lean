@@ -192,7 +192,7 @@ structure SupportProb [Fintype S] (W : VInf S I κ J) : Prop where
 unconditional history probability is positive. -/
 def Supported (W : VInf S I κ J) (n : IHist S) : Prop := 0 < W.pr n
 
-/-- Classical decidability is introduced locally in proofs that split the support. -/
+-- Classical decidability is introduced locally in proofs that split the support.
 
 /-- Probability-weighted node data are determined entirely by
 their values on the probability support. At an unsupported history the
@@ -271,7 +271,8 @@ theorem SupportProb.child_le_parent [Fintype S] {W : VInf S I κ J}
 /-- Probability mass is conserved when the sum is taken only over
 supported children. Zero-probability children contribute no mass. -/
 theorem SupportProb.supported_children_sum [Fintype S] {W : VInf S I κ J}
-    (h : SupportProb W) (n : IHist S) :
+    (h : SupportProb W) (n : IHist S)
+    [DecidablePred (fun s : S => Supported W (ich n s))] :
     ∑ s, (if Supported W (ich n s) then W.pr (ich n s) else 0) = W.pr n := by
   classical
   rw [← h.pr_sum n]
@@ -323,16 +324,14 @@ def SupportProb.tree [Fintype S] {W : VInf S I κ J}
   rank n := n.1.1
   rank_par := by
     intro n p hp
-    have hpar : ipar n.1 = some p.1 := by
-      simpa [SupportProb.tree] using
-        congrArg (Option.map Subtype.val) hp
+    have hpar := congrArg (Option.map Subtype.val) hp
+    change ipar n.1 = some p.1 at hpar
     have hr := (CompleteLoopTreeInf.itree S).rank_par n.1 p.1 hpar
     simpa [SupportProb.tree] using hr
   rank_root := by
     intro n hn
-    have hroot : ipar n.1 = none := by
-      simpa [SupportProb.tree] using
-        congrArg (Option.map Subtype.val) hn
+    have hroot := congrArg (Option.map Subtype.val) hn
+    change ipar n.1 = none at hroot
     exact (CompleteLoopTreeInf.itree S).rank_root n.1 hroot
 
 /-- A canonical supported root history. -/
@@ -394,7 +393,8 @@ restricted to supported children. Unsupported children have zero
 conditional probability and therefore contribute no mass. -/
 theorem SupportProb.supported_transition_sum_one [Fintype S]
     {W : VInf S I κ J}
-    (h : SupportProb W) (n : SupportHist W) :
+    (h : SupportProb W) (n : SupportHist W)
+    [DecidablePred (fun s : S => Supported W (ich n.1 s))] :
     ∑ s, (if Supported W (ich n.1 s) then h.transition n s else 0) = 1 := by
   classical
   calc
@@ -424,7 +424,10 @@ theorem SupportProb.parent_child [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) (n : SupportHist W) (s : S)
     (hs : Supported W (ich n.1 s)) :
     (h.tree).par (h.child n s hs) = some n := by
-  simp [SupportProb.tree, SupportProb.child, ipar_ich]
+  change (match ipar (ich n.1 s) with
+    | none => none
+    | some p => some ⟨p, h.parent_supported rfl hs⟩) = some n
+  rw [ipar_ich]
 
 omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
 /-- Closures in a row on the cut tree are those on the infinite tree. -/
