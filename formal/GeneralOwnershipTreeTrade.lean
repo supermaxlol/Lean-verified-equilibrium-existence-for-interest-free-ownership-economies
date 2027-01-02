@@ -60138,6 +60138,1766 @@ theorem seqSameBundle_groupAggregate_headline :
     twoGroupStrict_sameBundle_crossGroup_witness,
     twoGroupStrict_sameBundle_withinGroup_NEGATIVE⟩
 
+/-! ### Same bundle group average exact partition
+(R47)
+
+Statement first. R46 gave, for two same bundle
+sequential equilibria under the R39 group hypotheses,
+the averaged plans for both families with every
+averaged conjunct retained, and the false group
+aggregate formula. Write `A d` for the false group
+aggregate bond holding of `plans` at node `d`, write
+`S d` for the strip value of the false group aggregate
+contingent purchase difference from `plans` to
+`plans'` at node `d`, and write the false group
+aggregate bond holding of `plans'` as `A d - S d`.
+This round proves that exactly one of four cases
+holds. Preservation: `A d = 0` at every node and
+`S d = 0` at every node, and the averaged plans and
+the averaged second plans both form incomplete span
+equilibria. Destruction: `A d = 0` at every node and
+`S d` is nonzero at some node, the averaged plans
+form an incomplete span equilibrium and the averaged
+second plans do not. Exact repair: `A d = S d` at
+every node and `S d` is nonzero at some node, the
+averaged plans do not form an incomplete span
+equilibrium and the averaged second plans do.
+Neither: `A d` is nonzero at some node and
+`A d ≠ S d` at some node, not necessarily the same
+node, and neither averaged family forms an incomplete
+span equilibrium. The four cases are exhaustive and
+pairwise disjoint, proved in the exactly one
+disjunction: each case is stated together with the
+negations of the other three. The repair witness
+takes `plans` to be the cross group pair offset
+between households `0` and `2` at `1 / 16` from the
+base plans and `plans'` to be the base plans, with
+identical bundles and identical utility, `A = S` at
+every node, `S` at the false node equal to `-1 / 16`
+and hence nonzero, the false group aggregate shift
+at the false node equal to `1 / 16`, averaged `plans`
+not an incomplete span equilibrium and averaged
+`plans'` an incomplete span equilibrium. The
+NEGATIVE takes the same bond failing cross group
+offset as `plans` and then the within group pair
+offset between households `0` and `1` at `1 / 16` as
+`plans'`: every group aggregate is invariant, the
+repair equation `A d = S d` fails at the false node,
+and the averaged second plans do not form an
+incomplete span equilibrium.
+
+Status: PROVED as stated, as a conditional general
+theorem at given prices and sector tuples under the
+R39 group hypotheses, composing the R46 averaged
+bond condition by name with every averaged conjunct
+for both families retained. PARTIAL as equilibrium
+selection and as an incomplete asset span sequential
+market: which of the four cases a market selects,
+price formation and selection dynamics remain OPEN.
+The partition classifies same bundle equilibrium
+pairs; it does not derive that the preservation or
+exact repair case occurs, and unconditional
+heterogeneous incomplete span existence remains OPEN.
+No new primitive is introduced.
+
+Overlap audit, exact names reused.
+`seqEquilibrium_sameBundle_groupAvg_bond_condition`
+for the averaged conjuncts of both families, the
+offset classification, the group aggregate formula
+and the exact equivalence chain, composed by name and
+not rederived. `twoGroupStrict_pairOffset_witnesses`
+and `twoGroupStrictBasePlans_seqEquilibrium` for the
+two group equilibria, `seqEquilibrium_pairOffset` for
+the within group offset of the cross group offset in
+the NEGATIVE, `seqPairOffset_aggregate` for aggregate
+invariance in the NEGATIVE, `seqOffsetPlans_bundle`
+and `seqOffsetPlans_bundle_utility` for identical
+bundles and utility, and
+`twoGroupStrict_group_hypotheses` for the witness
+group hypotheses.
+
+Leak table, R47.
+* Consumption bundle and utility: PAID unchanged,
+  household by household, in the witness and the
+  NEGATIVE, and by the same bundle hypothesis in the
+  general theorem. The partition moves no consumption.
+* Contingent strip leg and bond leg: CANCEL in each
+  household financing sum, and CANCEL in aggregate
+  under clearing of the purchase difference. The strip
+  purchase is paid at the root and credited as resale
+  proceeds at the node; the bond holding is the
+  offsetting financing position. `S d` records exactly
+  the part that does not cancel inside the false
+  group, and `A d - S d` is the resulting false group
+  aggregate bond holding. No new cash is created.
+* Cash receivers, sector profit receiver, output
+  buyer, investment supplier, strip issuance
+  counterparty and averaging counterparty: NOWHERE,
+  as before. Averaging is a symmetrisation of plans,
+  not a trade with a counterparty inside the model.
+* Prices and sector tuples: given. Price formation,
+  market case selection and selection dynamics:
+  NOWHERE.
+
+Witness and NEGATIVE. The witness is the cross group
+pair offset `0` and `2` at `1 / 16` repaired by the
+base plans. The NEGATIVE is the same cross group
+offset followed by the within group pair offset `0`
+and `1` at `1 / 16`, dropping exactly cross group
+incidence in the second offset, so the repair
+equation fails and no repair occurs. -/
+
+/-- Same bundle group average exact partition, PROVED
+as stated under the R39 group hypotheses by composing
+`seqEquilibrium_sameBundle_groupAvg_bond_condition`
+by name. Every averaged conjunct for both families
+is retained, the false group aggregate of the second
+family is `A d - S d` at every node, and exactly one
+of preservation, destruction, exact repair and
+neither holds, with the averaged incomplete span
+conclusions stated in each case. -/
+theorem seqEquilibrium_sameBundle_groupAvg_partition
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (hfalse : ∃ i, group i = false)
+    (htrue : ∃ i, group i = true)
+    (hRank : ∀ i j, group i = group j ->
+      ∀ c c' : Node D L -> G -> ℝ,
+        J.E.U i c ≤ J.E.U i c'
+          ↔ J.E.U j c ≤ J.E.U j c')
+    (hTheta : ∀ i j, group i = group j ->
+      ∀ k, J.E.theta i k = J.E.theta j k)
+    (hOmegaRoot : ∀ i j, group i = group j ->
+      ∀ g, J.E.omegaRoot i g = J.E.omegaRoot j g)
+    (hOmegaMid : ∀ i j, group i = group j ->
+      ∀ d g, J.E.omegaMid i d g = J.E.omegaMid j d g)
+    (hOmegaLeaf : ∀ i j, group i = group j ->
+      ∀ d e g, J.E.endowLeaf i d e g
+        = J.E.endowLeaf j d e g)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans plans' : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans)
+    (heq' : seqEquilibrium J P z plans')
+    (hbundle : ∀ i,
+      seqBundle (plans' i) = seqBundle (plans i)) :
+    ∃ avg avg' : I -> SeqPlan D L G K,
+      seqEquilibrium J P z avg
+      ∧ (∀ i j, group i = group j -> avg i = avg j)
+      ∧ (∀ i j d, group i = group j ->
+          (avg i).b d = (avg j).b d)
+      ∧ (∀ (b : Bool) (d : D) (i0 : I), group i0 = b ->
+          (Fintype.card {i // group i = b} : ℝ)
+              * (avg i0).b d
+            = ∑ m : {m // group m = b}, (plans m.1).b d)
+      ∧ (∀ (d : D) (i0 i1 : I), group i0 = false ->
+          group i1 = true ->
+          (Fintype.card {i // group i = false} : ℝ)
+              * (avg i0).b d
+            + (Fintype.card {i // group i = true} : ℝ)
+              * (avg i1).b d = 0)
+      ∧ ((∀ d, ∑ m : {m // group m = false},
+            (plans m.1).b d = 0)
+          ↔ ∀ i d, (avg i).b d = 0)
+      ∧ ((∀ i d, (avg i).b d = 0)
+          ↔ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i)))
+      ∧ seqEquilibrium J P z avg'
+      ∧ (∀ i j, group i = group j -> avg' i = avg' j)
+      ∧ (∀ i j d, group i = group j ->
+          (avg' i).b d = (avg' j).b d)
+      ∧ (∀ (b : Bool) (d : D) (i0 : I), group i0 = b ->
+          (Fintype.card {i // group i = b} : ℝ)
+              * (avg' i0).b d
+            = ∑ m : {m // group m = b},
+              (plans' m.1).b d)
+      ∧ (∀ (d : D) (i0 i1 : I), group i0 = false ->
+          group i1 = true ->
+          (Fintype.card {i // group i = false} : ℝ)
+              * (avg' i0).b d
+            + (Fintype.card {i // group i = true} : ℝ)
+              * (avg' i1).b d = 0)
+      ∧ ((∀ d, ∑ m : {m // group m = false},
+            (plans' m.1).b d = 0)
+          ↔ ∀ i d, (avg' i).b d = 0)
+      ∧ ((∀ i d, (avg' i).b d = 0)
+          ↔ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+      ∧ plans' = seqOffsetPlans plans
+          (fun i d k =>
+            (plans' i).a1 d k - (plans i).a1 d k) P
+      ∧ (∀ d k, ∑ i,
+          ((plans' i).a1 d k - (plans i).a1 d k) = 0)
+      ∧ (∀ i d k, 0 ≤ (plans i).a1 d k
+          + ((plans' i).a1 d k - (plans i).a1 d k))
+      ∧ (∀ (b : Bool) (d : D),
+          (∑ m : {m // group m = b}, (plans' m.1).b d)
+            = (∑ m : {m // group m = b},
+                (plans m.1).b d)
+              - ∑ k, P.r1 d k
+                  * ∑ m : {m // group m = b},
+                      ((plans' m.1).a1 d k
+                        - (plans m.1).a1 d k))
+      ∧ (∀ d, (∑ m : {m // group m = false},
+            (plans' m.1).b d)
+          - (∑ m : {m // group m = false},
+              (plans m.1).b d)
+          = - ∑ k, P.r1 d k
+              * ∑ m : {m // group m = false},
+                  ((plans' m.1).a1 d k
+                    - (plans m.1).a1 d k))
+      ∧ ((∀ d, ∑ m : {m // group m = false},
+            (plans' m.1).b d = 0)
+          ↔ ∀ d, (∑ m : {m // group m = false},
+              (plans m.1).b d)
+            = ∑ k, P.r1 d k
+                * ∑ m : {m // group m = false},
+                    ((plans' m.1).a1 d k
+                      - (plans m.1).a1 d k))
+      ∧ ((∀ d, (∑ m : {m // group m = false},
+              (plans m.1).b d)
+            = ∑ k, P.r1 d k
+                * ∑ m : {m // group m = false},
+                    ((plans' m.1).a1 d k
+                      - (plans m.1).a1 d k))
+          ↔ ∀ i d, (avg' i).b d = 0)
+      ∧ ((∀ i d, (avg' i).b d = 0)
+          ↔ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+      ∧ ((∀ d, ∑ m : {m // group m = false},
+            (plans' m.1).b d = 0)
+          ↔ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+      ∧ (∀ d, (∑ m : {m // group m = false},
+            (plans' m.1).b d)
+          = (∑ m : {m // group m = false},
+            (plans m.1).b d)
+            - (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+      ∧ ((((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∀ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) = 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              = (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) ≠ 0)
+          ∧ (∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              ≠ (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i))))
+        ∨ (¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∀ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) = 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              = (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) ≠ 0)
+          ∧ (∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              ≠ (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i))))
+        ∨ (¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∀ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) = 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              = (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) ≠ 0)
+          ∧ (∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              ≠ (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i))))
+        ∨ (¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∀ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) = 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              = (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ((∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) ≠ 0)
+          ∧ (∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              ≠ (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i))))) := by
+  obtain ⟨avg, avg', hAvgEq, hAvgCommon, hAvgBondConst,
+    hAvgAgg, hAvgClear, hAvgIff1, hAvgIff2, hAvg'Eq,
+    hAvg'Common, hAvg'BondConst, hAvg'Agg, hAvg'Clear,
+    hAvg'Iff1, hAvg'Iff2, hplans, hclear, ha1nn, hagg,
+    hdiff, hAB, hBavg', hAvg'Iff2dup, hAD⟩ :=
+    seqEquilibrium_sameBundle_groupAvg_bond_condition
+      J group hfalse htrue hRank hTheta hOmegaRoot
+      hOmegaMid hOmegaLeaf P z plans plans' heq heq'
+      hbundle
+  have hAinc : (∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+      ↔ incEquilibrium J P z
+          (fun i => incPlanOfSeq (avg i)) :=
+    hAvgIff1.trans hAvgIff2
+  have hASinc : (∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+        = (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+      ↔ incEquilibrium J P z
+          (fun i => incPlanOfSeq (avg' i)) :=
+    hBavg'.trans hAvg'Iff2dup
+  have hpartition : ((((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∀ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) = 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              = (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) ≠ 0)
+          ∧ (∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              ≠ (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i))))
+        ∨ (¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∀ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) = 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              = (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) ≠ 0)
+          ∧ (∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              ≠ (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i))))
+        ∨ (¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∀ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) = 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              = (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) ≠ 0)
+          ∧ (∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              ≠ (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i))))
+        ∨ (¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∀ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) = 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              = (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ((∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) ≠ 0)
+          ∧ (∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              ≠ (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i))))) := by
+    by_cases hA0 : ∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0
+    · by_cases hS0 : ∀ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) = 0
+      · refine Or.inl ⟨⟨hA0, hS0, hAinc.mp hA0,
+          hASinc.mp (fun d => by rw [hA0 d, hS0 d])⟩,
+          fun h => ?_, fun h => ?_, fun h => ?_⟩
+        · obtain ⟨-, ⟨d, hd⟩, -, -⟩ := h
+          exact hd (hS0 d)
+        · obtain ⟨-, ⟨d, hd⟩, -, -⟩ := h
+          exact hd (hS0 d)
+        · obtain ⟨⟨d, hd⟩, -, -, -⟩ := h
+          exact hd (hA0 d)
+      · push_neg at hS0
+        have hnotInc' : ¬ incEquilibrium J P z
+            (fun i => incPlanOfSeq (avg' i)) := by
+          intro hinc'
+          have hAS := hASinc.mpr hinc'
+          obtain ⟨d, hd⟩ := hS0
+          apply hd
+          have h1 := hAS d
+          have h2 := hA0 d
+          linarith
+        refine Or.inr (Or.inl ⟨fun h => ?_,
+          ⟨hA0, hS0, hAinc.mp hA0, hnotInc'⟩,
+          fun h => ?_, fun h => ?_⟩)
+        · obtain ⟨-, hSall, -, -⟩ := h
+          obtain ⟨d, hd⟩ := hS0
+          exact hd (hSall d)
+        · exact hnotInc' h.2.2.2
+        · obtain ⟨⟨d, hd⟩, -, -, -⟩ := h
+          exact hd (hA0 d)
+    · push_neg at hA0
+      have hnotInc : ¬ incEquilibrium J P z
+          (fun i => incPlanOfSeq (avg i)) := by
+        intro hinc
+        have hAall := hAinc.mpr hinc
+        obtain ⟨d, hd⟩ := hA0
+        exact hd (hAall d)
+      by_cases hAS : ∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+            = (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k))
+      · have hSnonzero : ∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0 := by
+          obtain ⟨d, hd⟩ := hA0
+          refine ⟨d, fun hSd => hd ?_⟩
+          rw [hAS d, hSd]
+        refine Or.inr (Or.inr (Or.inl ⟨fun h => ?_,
+          fun h => ?_,
+          ⟨hAS, hSnonzero, hnotInc, hASinc.mp hAS⟩,
+          fun h => ?_⟩))
+        · exact hnotInc h.2.2.1
+        · exact hnotInc h.2.2.1
+        · obtain ⟨-, ⟨d, hd⟩, -, -⟩ := h
+          exact hd (hAS d)
+      · push_neg at hAS
+        have hnotInc' : ¬ incEquilibrium J P z
+            (fun i => incPlanOfSeq (avg' i)) := by
+          intro hinc'
+          have hASall := hASinc.mpr hinc'
+          obtain ⟨d, hd⟩ := hAS
+          exact hd (hASall d)
+        refine Or.inr (Or.inr (Or.inr ⟨fun h => ?_,
+          fun h => ?_, fun h => ?_,
+          ⟨hA0, hAS, hnotInc, hnotInc'⟩⟩))
+        · exact hnotInc h.2.2.1
+        · exact hnotInc h.2.2.1
+        · exact hnotInc' h.2.2.2
+  exact ⟨avg, avg', hAvgEq, hAvgCommon, hAvgBondConst,
+    hAvgAgg, hAvgClear, hAvgIff1, hAvgIff2, hAvg'Eq,
+    hAvg'Common, hAvg'BondConst, hAvg'Agg, hAvg'Clear,
+    hAvg'Iff1, hAvg'Iff2, hplans, hclear, ha1nn, hagg,
+    hdiff, hAB, hBavg', hAvg'Iff2dup, hAD,
+    fun d => hagg false d, hpartition⟩
+
+/-- Exact repair witness, PROVED as stated composing
+`seqEquilibrium_sameBundle_groupAvg_partition`,
+`twoGroupStrict_pairOffset_witnesses`,
+`twoGroupStrictBasePlans_seqEquilibrium`,
+`seqOffsetPlans_bundle_utility` and
+`twoGroupStrict_group_hypotheses` by name. The cross
+group pair offset between households `0` and `2` at
+`1 / 16` and the base plans are distinct sequential
+equilibria with identical bundles and identical
+utility household by household. The false group
+aggregate of the offset plans equals the strip value
+of the purchase difference back to the base plans at
+every node, that strip value at the false node is
+`-1 / 16` and nonzero, the base false group aggregate
+is zero at every node and the shift at the false node
+is `1 / 16`. Averaged offset plans do not form an
+incomplete span equilibrium and averaged base plans
+do: the exact repair case. -/
+theorem twoGroupStrict_sameBundle_repair_witness :
+    ∃ avg avg' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
+      seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          twoGroupStrictBasePlans
+      ∧ (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+          ≠ twoGroupStrictBasePlans
+      ∧ twoGroupGroup 0 ≠ twoGroupGroup 2
+      ∧ (∀ i, seqBundle (twoGroupStrictBasePlans i)
+          = seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) i))
+      ∧ (∀ i, twoGroupStrictJointEconomy.E.U i
+            (planLeafWithDividends
+              (sectorOutMid cornerSector)
+              (sectorOutLeaf cornerSector)
+              (seqBundle (twoGroupStrictBasePlans i)))
+          = twoGroupStrictJointEconomy.E.U i
+              (planLeafWithDividends
+                (sectorOutMid cornerSector)
+                (sectorOutLeaf cornerSector)
+                (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) i))))
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b false) = -1 / 16
+      ∧ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b d)
+          = (∑ k, twoGroupPrices.r1 d k
+          * ∑ m : {m : Fin 4 //
+              twoGroupGroup m = false},
+              ((twoGroupStrictBasePlans m.1).a1 d k
+                - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 d k)))
+      ∧ (∑ k, twoGroupPrices.r1 false k
+          * ∑ m : {m : Fin 4 //
+              twoGroupGroup m = false},
+              ((twoGroupStrictBasePlans m.1).a1 false k
+                - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 false k)) = -1 / 16
+      ∧ (∑ k, twoGroupPrices.r1 false k
+          * ∑ m : {m : Fin 4 //
+              twoGroupGroup m = false},
+              ((twoGroupStrictBasePlans m.1).a1 false k
+                - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 false k)) ≠ 0
+      ∧ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          (twoGroupStrictBasePlans m.1).b d) = 0)
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          (twoGroupStrictBasePlans m.1).b false) - (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b false)
+          = 1 / 16
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector avg
+      ∧ (∀ i j : Fin 4, twoGroupGroup i
+            = twoGroupGroup j -> avg i = avg j)
+      ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (fun i => incPlanOfSeq (avg i))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector avg'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i
+            = twoGroupGroup j -> avg' i = avg' j)
+      ∧ incEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (fun i => incPlanOfSeq (avg' i))
+      ∧ ∀ (b : Bool) (d : Bool),
+          (∑ m : {m : Fin 4 // twoGroupGroup m = b},
+              (twoGroupStrictBasePlans m.1).b d)
+            = (∑ m : {m : Fin 4 // twoGroupGroup m = b},
+                ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b d)
+              - ∑ k, twoGroupPrices.r1 d k
+                  * ∑ m : {m : Fin 4 //
+                      twoGroupGroup m = b},
+                      ((twoGroupStrictBasePlans m.1).a1 d k
+                        - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 d k) := by
+  have hhyp := twoGroupStrict_group_hypotheses
+  have heqCross :=
+    twoGroupStrict_pairOffset_witnesses.1
+  have hcrossAggFalse :
+      (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b false) = -1 / 16 :=
+    twoGroupStrict_pairOffset_witnesses.2.1
+  have hbaseAgg : ∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          (twoGroupStrictBasePlans m.1).b d) = 0 := by
+    intro d
+    apply Finset.sum_eq_zero
+    intro m _
+    rfl
+  obtain ⟨avg, avg', hAvgEq, hAvgCommon, -, -, -,
+    hAvgIff1, hAvgIff2, hAvg'Eq, hAvg'Common, -, -,
+    -, -, -, -, -, -, hAgg, -, hAB, -, -, hAD, -,
+    _hpartition⟩ :=
+    seqEquilibrium_sameBundle_groupAvg_partition
+      twoGroupStrictJointEconomy twoGroupGroup
+      hhyp.1 hhyp.2.1 hhyp.2.2.2.2.1 hhyp.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.1 hhyp.2.2.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.2.2.1
+      twoGroupPrices cornerSector
+      (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+      twoGroupStrictBasePlans
+      heqCross twoGroupStrictBasePlans_seqEquilibrium
+      (fun i => (seqOffsetPlans_bundle _ _ _ i).symm)
+  have hAS : ∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b d)
+      = (∑ k, twoGroupPrices.r1 d k
+          * ∑ m : {m : Fin 4 //
+              twoGroupGroup m = false},
+              ((twoGroupStrictBasePlans m.1).a1 d k
+                - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 d k)) :=
+    hAB.mp hbaseAgg
+  have hSfalse : (∑ k, twoGroupPrices.r1 false k
+          * ∑ m : {m : Fin 4 //
+              twoGroupGroup m = false},
+              ((twoGroupStrictBasePlans m.1).a1 false k
+                - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 false k)) = -1 / 16 := by
+    rw [← hAS false]
+    exact hcrossAggFalse
+  have hshift : (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          (twoGroupStrictBasePlans m.1).b false) - (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b false)
+      = 1 / 16 := by
+    rw [hbaseAgg false, hcrossAggFalse]
+    norm_num
+  have ha1 : ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) 0).a1 false ()
+      = (twoGroupStrictBasePlans 0).a1 false () + 1 / 16 := by
+    norm_num [seqOffsetPlans, seqPairOffsetDelta]
+  refine ⟨avg, avg', heqCross,
+    twoGroupStrictBasePlans_seqEquilibrium,
+    fun h => ?_, by decide,
+    fun i => (seqOffsetPlans_bundle _ _ _ i).symm,
+    fun i => ((seqOffsetPlans_bundle_utility
+      twoGroupStrictJointEconomy cornerSector
+      twoGroupStrictBasePlans
+      (seqPairOffsetDelta 0 2 false () (1 / 16))
+      twoGroupPrices i).2).symm,
+    hcrossAggFalse, hAS, hSfalse,
+    by rw [hSfalse]; norm_num, hbaseAgg, hshift,
+    hAvgEq, hAvgCommon, fun hinc => ?_,
+    hAvg'Eq, hAvg'Common, hAD.mp hbaseAgg, hAgg⟩
+  · have hcoord := congrArg
+      (fun plans => (plans 0).a1 false ()) h
+    rw [ha1] at hcoord
+    linarith
+  · have hA0 := (hAvgIff1.trans hAvgIff2).mpr hinc
+    have hfalse0 := hA0 false
+    rw [hcrossAggFalse] at hfalse0
+    norm_num at hfalse0
+
+/-- NEGATIVE dropping exactly cross group incidence
+in the second offset, PROVED as stated composing
+`seqEquilibrium_sameBundle_groupAvg_partition`,
+`seqEquilibrium_pairOffset`,
+`seqPairOffset_aggregate`,
+`twoGroupStrict_pairOffset_witnesses`,
+`seqOffsetPlans_bundle_utility` and
+`twoGroupStrict_group_hypotheses` by name. The bond
+failing cross group pair offset between households
+`0` and `2` at `1 / 16`, followed by the within group
+pair offset between households `0` and `1` at
+`1 / 16`, gives sequential equilibria with identical
+bundles and identical utility, every group aggregate
+invariant, false group aggregate `-1 / 16` at the
+false node before and after, strip value of the
+purchase difference `0` at the false node, and the
+repair equation failing at the false node and as a
+statement over every node. Averaged plans and
+averaged second plans both fail to form incomplete
+span equilibria: a within group offset does not
+repair a cross group bond failure. -/
+theorem twoGroupStrict_sameBundle_repair_NEGATIVE :
+    ∃ avg avg' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
+      seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices)
+      ∧ twoGroupGroup 0 = twoGroupGroup 1
+      ∧ (∀ i, seqBundle ((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) i)
+          = seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) i))
+      ∧ (∀ i, twoGroupStrictJointEconomy.E.U i
+            (planLeafWithDividends
+              (sectorOutMid cornerSector)
+              (sectorOutLeaf cornerSector)
+              (seqBundle ((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) i)))
+          = twoGroupStrictJointEconomy.E.U i
+              (planLeafWithDividends
+                (sectorOutMid cornerSector)
+                (sectorOutLeaf cornerSector)
+                (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) i))))
+      ∧ (∀ (b : Bool) (d : Bool),
+          (∑ m : {m : Fin 4 // twoGroupGroup m = b},
+          ((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).b d)
+            = (∑ m : {m : Fin 4 // twoGroupGroup m = b},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b d))
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b false) = -1 / 16
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).b false) = -1 / 16
+      ∧ (∑ k, twoGroupPrices.r1 false k
+          * ∑ m : {m : Fin 4 //
+              twoGroupGroup m = false},
+              (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).a1 false k
+                - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 false k)) = 0
+      ∧ ¬ (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b false)
+          = (∑ k, twoGroupPrices.r1 false k
+          * ∑ m : {m : Fin 4 //
+              twoGroupGroup m = false},
+              (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).a1 false k
+                - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 false k))
+      ∧ ¬ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b d)
+          = (∑ k, twoGroupPrices.r1 d k
+          * ∑ m : {m : Fin 4 //
+              twoGroupGroup m = false},
+              (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).a1 d k
+                - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 d k)))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector avg
+      ∧ (∀ i j : Fin 4, twoGroupGroup i
+            = twoGroupGroup j -> avg i = avg j)
+      ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (fun i => incPlanOfSeq (avg i))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector avg'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i
+            = twoGroupGroup j -> avg' i = avg' j)
+      ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (fun i => incPlanOfSeq (avg' i))
+      ∧ ∀ (b : Bool) (d : Bool),
+          (∑ m : {m : Fin 4 // twoGroupGroup m = b},
+              ((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).b d)
+            = (∑ m : {m : Fin 4 // twoGroupGroup m = b},
+                ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b d)
+              - ∑ k, twoGroupPrices.r1 d k
+                  * ∑ m : {m : Fin 4 //
+                      twoGroupGroup m = b},
+                      (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).a1 d k
+                        - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 d k) := by
+  have hhyp := twoGroupStrict_group_hypotheses
+  have heqCross :=
+    twoGroupStrict_pairOffset_witnesses.1
+  have hcrossAggFalse :
+      (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b false) = -1 / 16 :=
+    twoGroupStrict_pairOffset_witnesses.2.1
+  have hdonor : (1 : ℝ) / 16
+      ≤ ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) 1).a1 false () := by
+    norm_num [seqOffsetPlans, seqPairOffsetDelta,
+      twoGroupStrictBasePlans, twoGroupBasePlan,
+      twoGroupGroup]
+  have heqWithin := seqEquilibrium_pairOffset
+    twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+    0 1 false () (1 / 16) heqCross (by decide)
+    (by norm_num) hdonor
+  obtain ⟨avg, avg', hAvgEq, hAvgCommon, -, -, -,
+    hAvgIff1, hAvgIff2, hAvg'Eq, hAvg'Common, -, -,
+    -, -, -, -, -, -, hAgg, -, -, -, -, hAD,
+    hAminusS, _hpartition⟩ :=
+    seqEquilibrium_sameBundle_groupAvg_partition
+      twoGroupStrictJointEconomy twoGroupGroup
+      hhyp.1 hhyp.2.1 hhyp.2.2.2.2.1 hhyp.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.1 hhyp.2.2.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.2.2.1
+      twoGroupPrices cornerSector
+      (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+      (seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices)
+      heqCross heqWithin
+      (fun i => seqOffsetPlans_bundle _ _ _ i)
+  have hinvariant : ∀ (b : Bool) (d : Bool),
+      (∑ m : {m : Fin 4 // twoGroupGroup m = b},
+          ((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).b d)
+        = (∑ m : {m : Fin 4 // twoGroupGroup m = b},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b d) := by
+    intro b d
+    have h := seqPairOffset_aggregate twoGroupGroup b d
+      (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) twoGroupPrices
+      0 1 false () (1 / 16)
+    rw [h]
+    have hg0 : twoGroupGroup 0 = false := rfl
+    have hg1 : twoGroupGroup 1 = false := rfl
+    rw [hg0, hg1]
+    simp
+  have hwithinAggFalse :
+      (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).b false) = -1 / 16 :=
+    (hinvariant false false).trans hcrossAggFalse
+  have hSfalse : (∑ k, twoGroupPrices.r1 false k
+          * ∑ m : {m : Fin 4 //
+              twoGroupGroup m = false},
+              (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).a1 false k
+                - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 false k)) = 0 := by
+    have h := hAminusS false
+    rw [hwithinAggFalse, hcrossAggFalse] at h
+    linarith
+  have hrepairFail : ¬ (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b false)
+      = (∑ k, twoGroupPrices.r1 false k
+          * ∑ m : {m : Fin 4 //
+              twoGroupGroup m = false},
+              (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).a1 false k
+                - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 false k)) := by
+    rw [hcrossAggFalse, hSfalse]
+    norm_num
+  refine ⟨avg, avg', heqCross, heqWithin, rfl,
+    fun i => seqOffsetPlans_bundle _ _ _ i,
+    fun i => (seqOffsetPlans_bundle_utility
+      twoGroupStrictJointEconomy cornerSector
+      (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+      (seqPairOffsetDelta 0 1 false () (1 / 16))
+      twoGroupPrices i).2,
+    hinvariant, hcrossAggFalse, hwithinAggFalse,
+    hSfalse, hrepairFail,
+    fun h => hrepairFail (h false),
+    hAvgEq, hAvgCommon, fun hinc => ?_,
+    hAvg'Eq, hAvg'Common, fun hinc' => ?_, hAgg⟩
+  · have hA0 := (hAvgIff1.trans hAvgIff2).mpr hinc
+    have hfalse0 := hA0 false
+    rw [hcrossAggFalse] at hfalse0
+    norm_num at hfalse0
+  · have hA'0 := hAD.mpr hinc'
+    have hfalse0 := hA'0 false
+    rw [hwithinAggFalse] at hfalse0
+    norm_num at hfalse0
+
+/-- R47 headline, PROVED as stated as a conditional
+general theorem and PARTIAL as equilibrium selection
+and as an incomplete asset span sequential market.
+The exact partition of same bundle equilibrium pairs
+under the R39 group hypotheses into preservation,
+destruction, exact repair and neither, with every
+averaged conjunct for both families retained and the
+false group aggregate of the second family equal to
+`A d - S d`, the exact repair witness with identical
+bundles and utility, `A = S` at every node, strip
+value `-1 / 16` at the false node, shift `1 / 16`,
+averaged first plans not incomplete span and averaged
+second plans incomplete span, and the NEGATIVE where
+a within group offset after the bond failing cross
+group offset leaves every group aggregate invariant,
+the repair equation fails at the false node and the
+averaged second plans are not incomplete span.
+Prices and sector tuples are given, not formed;
+which case a market selects, price formation and
+selection dynamics remain OPEN. -/
+theorem seqSameBundle_groupAvg_partition_headline :
+    (∀ (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+        (_hfalse : ∃ i, group i = false)
+        (_htrue : ∃ i, group i = true)
+        (_hRank : ∀ i j, group i = group j ->
+          ∀ c c' : Node D L -> G -> ℝ,
+            J.E.U i c ≤ J.E.U i c'
+              ↔ J.E.U j c ≤ J.E.U j c')
+        (_hTheta : ∀ i j, group i = group j ->
+          ∀ k, J.E.theta i k = J.E.theta j k)
+        (_hOmegaRoot : ∀ i j, group i = group j ->
+          ∀ g, J.E.omegaRoot i g = J.E.omegaRoot j g)
+        (_hOmegaMid : ∀ i j, group i = group j ->
+          ∀ d g, J.E.omegaMid i d g = J.E.omegaMid j d g)
+        (_hOmegaLeaf : ∀ i j, group i = group j ->
+          ∀ d e g, J.E.endowLeaf i d e g
+            = J.E.endowLeaf j d e g)
+        (P : SeqPrices D L G K)
+        (z : K -> TreeTuple D L G)
+        (plans plans' : I -> SeqPlan D L G K)
+        (_heq : seqEquilibrium J P z plans)
+        (_heq' : seqEquilibrium J P z plans')
+        (_hbundle : ∀ i,
+          seqBundle (plans' i) = seqBundle (plans i)),
+      ∃ avg avg' : I -> SeqPlan D L G K,
+      seqEquilibrium J P z avg
+      ∧ (∀ i j, group i = group j -> avg i = avg j)
+      ∧ (∀ i j d, group i = group j ->
+          (avg i).b d = (avg j).b d)
+      ∧ (∀ (b : Bool) (d : D) (i0 : I), group i0 = b ->
+          (Fintype.card {i // group i = b} : ℝ)
+              * (avg i0).b d
+            = ∑ m : {m // group m = b}, (plans m.1).b d)
+      ∧ (∀ (d : D) (i0 i1 : I), group i0 = false ->
+          group i1 = true ->
+          (Fintype.card {i // group i = false} : ℝ)
+              * (avg i0).b d
+            + (Fintype.card {i // group i = true} : ℝ)
+              * (avg i1).b d = 0)
+      ∧ ((∀ d, ∑ m : {m // group m = false},
+            (plans m.1).b d = 0)
+          ↔ ∀ i d, (avg i).b d = 0)
+      ∧ ((∀ i d, (avg i).b d = 0)
+          ↔ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i)))
+      ∧ seqEquilibrium J P z avg'
+      ∧ (∀ i j, group i = group j -> avg' i = avg' j)
+      ∧ (∀ i j d, group i = group j ->
+          (avg' i).b d = (avg' j).b d)
+      ∧ (∀ (b : Bool) (d : D) (i0 : I), group i0 = b ->
+          (Fintype.card {i // group i = b} : ℝ)
+              * (avg' i0).b d
+            = ∑ m : {m // group m = b},
+              (plans' m.1).b d)
+      ∧ (∀ (d : D) (i0 i1 : I), group i0 = false ->
+          group i1 = true ->
+          (Fintype.card {i // group i = false} : ℝ)
+              * (avg' i0).b d
+            + (Fintype.card {i // group i = true} : ℝ)
+              * (avg' i1).b d = 0)
+      ∧ ((∀ d, ∑ m : {m // group m = false},
+            (plans' m.1).b d = 0)
+          ↔ ∀ i d, (avg' i).b d = 0)
+      ∧ ((∀ i d, (avg' i).b d = 0)
+          ↔ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+      ∧ plans' = seqOffsetPlans plans
+          (fun i d k =>
+            (plans' i).a1 d k - (plans i).a1 d k) P
+      ∧ (∀ d k, ∑ i,
+          ((plans' i).a1 d k - (plans i).a1 d k) = 0)
+      ∧ (∀ i d k, 0 ≤ (plans i).a1 d k
+          + ((plans' i).a1 d k - (plans i).a1 d k))
+      ∧ (∀ (b : Bool) (d : D),
+          (∑ m : {m // group m = b}, (plans' m.1).b d)
+            = (∑ m : {m // group m = b},
+                (plans m.1).b d)
+              - ∑ k, P.r1 d k
+                  * ∑ m : {m // group m = b},
+                      ((plans' m.1).a1 d k
+                        - (plans m.1).a1 d k))
+      ∧ (∀ d, (∑ m : {m // group m = false},
+            (plans' m.1).b d)
+          - (∑ m : {m // group m = false},
+              (plans m.1).b d)
+          = - ∑ k, P.r1 d k
+              * ∑ m : {m // group m = false},
+                  ((plans' m.1).a1 d k
+                    - (plans m.1).a1 d k))
+      ∧ ((∀ d, ∑ m : {m // group m = false},
+            (plans' m.1).b d = 0)
+          ↔ ∀ d, (∑ m : {m // group m = false},
+              (plans m.1).b d)
+            = ∑ k, P.r1 d k
+                * ∑ m : {m // group m = false},
+                    ((plans' m.1).a1 d k
+                      - (plans m.1).a1 d k))
+      ∧ ((∀ d, (∑ m : {m // group m = false},
+              (plans m.1).b d)
+            = ∑ k, P.r1 d k
+                * ∑ m : {m // group m = false},
+                    ((plans' m.1).a1 d k
+                      - (plans m.1).a1 d k))
+          ↔ ∀ i d, (avg' i).b d = 0)
+      ∧ ((∀ i d, (avg' i).b d = 0)
+          ↔ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+      ∧ ((∀ d, ∑ m : {m // group m = false},
+            (plans' m.1).b d = 0)
+          ↔ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+      ∧ (∀ d, (∑ m : {m // group m = false},
+            (plans' m.1).b d)
+          = (∑ m : {m // group m = false},
+            (plans m.1).b d)
+            - (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+      ∧ ((((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∀ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) = 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              = (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) ≠ 0)
+          ∧ (∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              ≠ (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i))))
+        ∨ (¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∀ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) = 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              = (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) ≠ 0)
+          ∧ (∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              ≠ (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i))))
+        ∨ (¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∀ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) = 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              = (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) ≠ 0)
+          ∧ (∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              ≠ (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i))))
+        ∨ (¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∀ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) = 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) = 0)
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ¬ ((∀ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              = (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ (∃ d, (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)) ≠ 0)
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i)))
+          ∧ ((∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d) ≠ 0)
+          ∧ (∃ d, (∑ m : {m // group m = false},
+            (plans m.1).b d)
+              ≠ (∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                ((plans' m.1).a1 d k
+                  - (plans m.1).a1 d k)))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg' i))))))
+    ∧ (∃ avg avg' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
+      seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          twoGroupStrictBasePlans
+      ∧ (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+          ≠ twoGroupStrictBasePlans
+      ∧ twoGroupGroup 0 ≠ twoGroupGroup 2
+      ∧ (∀ i, seqBundle (twoGroupStrictBasePlans i)
+          = seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) i))
+      ∧ (∀ i, twoGroupStrictJointEconomy.E.U i
+            (planLeafWithDividends
+              (sectorOutMid cornerSector)
+              (sectorOutLeaf cornerSector)
+              (seqBundle (twoGroupStrictBasePlans i)))
+          = twoGroupStrictJointEconomy.E.U i
+              (planLeafWithDividends
+                (sectorOutMid cornerSector)
+                (sectorOutLeaf cornerSector)
+                (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) i))))
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b false) = -1 / 16
+      ∧ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b d)
+          = (∑ k, twoGroupPrices.r1 d k
+          * ∑ m : {m : Fin 4 //
+              twoGroupGroup m = false},
+              ((twoGroupStrictBasePlans m.1).a1 d k
+                - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 d k)))
+      ∧ (∑ k, twoGroupPrices.r1 false k
+          * ∑ m : {m : Fin 4 //
+              twoGroupGroup m = false},
+              ((twoGroupStrictBasePlans m.1).a1 false k
+                - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 false k)) = -1 / 16
+      ∧ (∑ k, twoGroupPrices.r1 false k
+          * ∑ m : {m : Fin 4 //
+              twoGroupGroup m = false},
+              ((twoGroupStrictBasePlans m.1).a1 false k
+                - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 false k)) ≠ 0
+      ∧ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          (twoGroupStrictBasePlans m.1).b d) = 0)
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          (twoGroupStrictBasePlans m.1).b false) - (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b false)
+          = 1 / 16
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector avg
+      ∧ (∀ i j : Fin 4, twoGroupGroup i
+            = twoGroupGroup j -> avg i = avg j)
+      ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (fun i => incPlanOfSeq (avg i))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector avg'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i
+            = twoGroupGroup j -> avg' i = avg' j)
+      ∧ incEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (fun i => incPlanOfSeq (avg' i))
+      ∧ ∀ (b : Bool) (d : Bool),
+          (∑ m : {m : Fin 4 // twoGroupGroup m = b},
+              (twoGroupStrictBasePlans m.1).b d)
+            = (∑ m : {m : Fin 4 // twoGroupGroup m = b},
+                ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b d)
+              - ∑ k, twoGroupPrices.r1 d k
+                  * ∑ m : {m : Fin 4 //
+                      twoGroupGroup m = b},
+                      ((twoGroupStrictBasePlans m.1).a1 d k
+                        - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 d k))
+    ∧ (∃ avg avg' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
+      seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices)
+      ∧ twoGroupGroup 0 = twoGroupGroup 1
+      ∧ (∀ i, seqBundle ((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) i)
+          = seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) i))
+      ∧ (∀ i, twoGroupStrictJointEconomy.E.U i
+            (planLeafWithDividends
+              (sectorOutMid cornerSector)
+              (sectorOutLeaf cornerSector)
+              (seqBundle ((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) i)))
+          = twoGroupStrictJointEconomy.E.U i
+              (planLeafWithDividends
+                (sectorOutMid cornerSector)
+                (sectorOutLeaf cornerSector)
+                (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) i))))
+      ∧ (∀ (b : Bool) (d : Bool),
+          (∑ m : {m : Fin 4 // twoGroupGroup m = b},
+          ((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).b d)
+            = (∑ m : {m : Fin 4 // twoGroupGroup m = b},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b d))
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b false) = -1 / 16
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).b false) = -1 / 16
+      ∧ (∑ k, twoGroupPrices.r1 false k
+          * ∑ m : {m : Fin 4 //
+              twoGroupGroup m = false},
+              (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).a1 false k
+                - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 false k)) = 0
+      ∧ ¬ (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b false)
+          = (∑ k, twoGroupPrices.r1 false k
+          * ∑ m : {m : Fin 4 //
+              twoGroupGroup m = false},
+              (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).a1 false k
+                - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 false k))
+      ∧ ¬ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b d)
+          = (∑ k, twoGroupPrices.r1 d k
+          * ∑ m : {m : Fin 4 //
+              twoGroupGroup m = false},
+              (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).a1 d k
+                - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 d k)))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector avg
+      ∧ (∀ i j : Fin 4, twoGroupGroup i
+            = twoGroupGroup j -> avg i = avg j)
+      ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (fun i => incPlanOfSeq (avg i))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector avg'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i
+            = twoGroupGroup j -> avg' i = avg' j)
+      ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (fun i => incPlanOfSeq (avg' i))
+      ∧ ∀ (b : Bool) (d : Bool),
+          (∑ m : {m : Fin 4 // twoGroupGroup m = b},
+              ((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).b d)
+            = (∑ m : {m : Fin 4 // twoGroupGroup m = b},
+                ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).b d)
+              - ∑ k, twoGroupPrices.r1 d k
+                  * ∑ m : {m : Fin 4 //
+                      twoGroupGroup m = b},
+                      (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices)
+            (seqPairOffsetDelta 0 1 false () (1 / 16))
+            twoGroupPrices) m.1).a1 d k
+                        - ((seqOffsetPlans twoGroupStrictBasePlans
+            (seqPairOffsetDelta 0 2 false () (1 / 16))
+            twoGroupPrices) m.1).a1 d k)) :=
+  ⟨fun J group hfalse htrue hRank hTheta hOmegaRoot
+        hOmegaMid hOmegaLeaf P z plans plans' heq heq'
+        hbundle =>
+      seqEquilibrium_sameBundle_groupAvg_partition
+        J group hfalse htrue hRank hTheta hOmegaRoot
+        hOmegaMid hOmegaLeaf P z plans plans' heq heq'
+        hbundle,
+    twoGroupStrict_sameBundle_repair_witness,
+    twoGroupStrict_sameBundle_repair_NEGATIVE⟩
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -61253,3 +63013,7 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_crossGroup_witness
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_withinGroup_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.seqSameBundle_groupAggregate_headline
+#print axioms GeneralOwnershipTreeTrade.seqEquilibrium_sameBundle_groupAvg_partition
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_repair_witness
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_repair_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.seqSameBundle_groupAvg_partition_headline
