@@ -65274,7 +65274,8 @@ theorem twoGroupStrict_reverseCrossOffset_threshold :
     · intro ht
       subst ht
       have hdelta0 :
-          seqPairOffsetDelta 2 0 false () 0 = 0 := by
+          (seqPairOffsetDelta 2 0 false () 0 :
+            Fin 4 -> Bool -> Unit -> ℝ) = 0 := by
         funext m d k
         simp [seqPairOffsetDelta]
       show seqOffsetPlans (twoGroupStrictCrossOffsetPlans eps)
