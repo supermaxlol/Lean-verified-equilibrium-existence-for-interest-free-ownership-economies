@@ -77229,6 +77229,17 @@ theorem incUtility_mix_ge
   rw [incBundle_mix]
   exact hconc
 
+/-- Mixture identity for price weighted sums. -/
+theorem incSum_mix {ι : Type*} [Fintype ι] (a b : ℝ)
+    (p x y : ι -> ℝ) :
+    (∑ i, p i * (a * x i + b * y i))
+      = a * (∑ i, p i * x i) + b * (∑ i, p i * y i) := by
+  rw [Finset.mul_sum, Finset.mul_sum,
+    ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
+
 /-- Boxed feasibility is preserved under plan mixtures:
 budgets are linear in the plan and the box is convex. -/
 theorem incBoxedFeasible_mix
@@ -77262,13 +77273,8 @@ theorem incBoxedFeasible_mix
         = a * incRootSpend P plan
           + b * incRootSpend P plan' := by
       unfold incRootSpend incPlanMix
-      simp only [Finset.mul_sum]
-      rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib,
-        ← Finset.sum_add_distrib]
-      refine congrArg₂ _ (congrArg₂ _ ?_ ?_) ?_ <;>
-        · apply Finset.sum_congr rfl
-          intro x _
-          ring
+      simp only [incSum_mix]
+      ring
     rw [hspend]
     have h1 := mul_le_mul_of_nonneg_left hroot ha
     have h2 := mul_le_mul_of_nonneg_left hroot' hb
@@ -77285,43 +77291,19 @@ theorem incBoxedFeasible_mix
         = a * incMidSpend P plan d
           + b * incMidSpend P plan' d := by
       unfold incMidSpend incPlanMix
-      simp only [Finset.mul_sum]
-      rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib,
-        ← Finset.sum_add_distrib]
-      refine congrArg₂ _ (congrArg₂ _ ?_ ?_) ?_
-      · apply Finset.sum_congr rfl
-        intro x _
-        ring
-      · apply Finset.sum_congr rfl
-        intro e _
-        rw [← Finset.sum_add_distrib]
-        apply Finset.sum_congr rfl
-        intro g _
-        ring
-      · apply Finset.sum_congr rfl
-        intro k _
-        ring
+      simp only [incSum_mix]
+      ring
     have hres : incMidResources J P z i
           (incPlanMix a b plan plan') d
         = a * incMidResources J P z i plan d
           + b * incMidResources J P z i plan' d := by
       unfold incMidResources incNodeTransfer incPlanMix
-      simp only [Finset.mul_sum]
-      rw [← Finset.sum_add_distrib]
+      simp only [incSum_mix]
       have hnode : a * seqNodeEndowmentValue J P z i d
           + b * seqNodeEndowmentValue J P z i d
           = seqNodeEndowmentValue J P z i d := by
         rw [← add_mul, hab, one_mul]
-      have hsum : (∑ k, P.r1 d k
-            * (a * plan.a1 d k + b * plan'.a1 d k))
-          = a * (∑ k, P.r1 d k * plan.a1 d k)
-            + b * (∑ k, P.r1 d k * plan'.a1 d k) := by
-        rw [Finset.mul_sum, Finset.mul_sum,
-          ← Finset.sum_add_distrib]
-        apply Finset.sum_congr rfl
-        intro k _
-        ring
-      rw [hsum]
+      rw [mul_add, mul_add]
       linarith [hnode]
     rw [hspend, hres]
     exact add_le_add
@@ -77429,7 +77411,7 @@ theorem incBoxedCoordSet_compact
                 - incNodeTransfer P (incPlanOfCoord w) d
                 ≤ seqNodeEndowmentValue J P z i d} := by
           ext w
-          simp only [Set.mem_setOf_eq, incMidBudget,
+          simp only [Set.mem_ofPred_eq, incMidBudget,
             incMidResources]
           constructor <;> intro h <;> linarith
         rw [heq]
@@ -77447,7 +77429,6 @@ theorem incBoxedCoordSet_compact
             (IsClosed.inter ?_ ?_)))) <;>
           · simp only [Set.ofPred_forall]
             refine isClosed_iInter fun x => ?_
-            simp only [incPlanOfCoord]
             exact isClosed_le continuous_const
               (continuous_apply _)
       have hset : {w : CommodityLeaf G D L K ⊕ (D × K)
@@ -77462,7 +77443,7 @@ theorem incBoxedCoordSet_compact
             ∩ ⋂ d, {w | incMidBudget J P z i
                 (incPlanOfCoord w) d} := by
         ext w
-        simp only [Set.mem_setOf_eq, Set.mem_inter_iff,
+        simp only [Set.mem_ofPred_eq, Set.mem_inter_iff,
           Set.mem_iInter, incFeasible]
         tauto
       rw [hset]
@@ -77593,7 +77574,8 @@ theorem incBoxedDemand_nonempty
                       | inl k => exact le_refl 0
                       | inr dk => exact le_refl 0
       | inr dk => exact le_refl 0
-    · rwa [incPlanOfCoord_coord]
+    · rw [incPlanOfCoord_coord]
+      exact h.1
   obtain ⟨w, hw, hmax⟩ :=
     (incBoxedCoordSet_compact J P z i M).exists_isMaxOn
       ⟨incPlanCoord incZeroPlan, hzero⟩
@@ -77624,13 +77606,15 @@ theorem incBoxedDemand_nonempty
                         | inl k => exact hplan'.1.2.2.2.1 k
                         | inr dk =>
                             obtain ⟨d, k⟩ := dk
+                            show 0 ≤ plan'.c1 d k
                             exact hplan'.1.2.2.2.2.1 d k
         | inr dk =>
             obtain ⟨d, k⟩ := dk
-            exact hplan'.1.2.2.2.2.2.1.1 d k
-      · rwa [incPlanOfCoord_coord]
-    have h := hmax hcoord
-    rwa [incPlanOfCoord_coord] at h
+            show 0 ≤ plan'.a1 d k
+            exact hplan'.1.2.2.2.1 d k
+      · rw [incPlanOfCoord_coord]
+        exact hplan'.1
+    simpa [incPlanOfCoord_coord] using hmax hcoord
 
 /-- Boxed demand is closed under plan mixtures, by
 utility concavity and boxed feasibility of mixtures. -/
@@ -77723,11 +77707,12 @@ theorem incBoxedDemand_witness :
                 ∈ incBoxedDemand twoGroupJointEconomy
                     twoGroupPrices cornerSector 0 10 := by
   refine incBoxedDemand_boundedPrice twoGroupJointEconomy
-    twoGroupPrices (z := cornerSector)
+    twoGroupPrices (z := cornerSector) (B := 1) (M := 10)
     (fun k => ?_) 0 ?_ (by norm_num)
   · have h := strict_strip_gap_equilibrium_NEGATIVE
     obtain ⟨-, -, -, -, hmem, -⟩ := h
     cases k
+    show cornerSector () ∈ treeTupleSet cornerTech ()
     exact hmem
   · refine ⟨fun k => ?_, fun d k => ?_, fun d => ?_,
       fun d e g => ?_⟩ <;>
@@ -77829,8 +77814,7 @@ theorem incPriceBounded_escape_NEGATIVE
       linarith }, ?_⟩
   intro hbounded
   obtain ⟨d⟩ : Nonempty D := inferInstance
-  have h := hbounded.2.2.1 d
-  simp only [] at h
+  have h : max B 0 + 1 ≤ B := hbounded.2.2.1 d
   have hmax : B ≤ max B 0 := le_max_left B 0
   linarith
 
@@ -79051,3 +79035,4 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.incBoxedDemand_witness
 #print axioms GeneralOwnershipTreeTrade.incUnboxedDemand_no_maximiser_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.incPriceBounded_escape_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.incSum_mix
