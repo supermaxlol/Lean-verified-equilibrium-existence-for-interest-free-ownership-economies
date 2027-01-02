@@ -77434,9 +77434,9 @@ theorem incBoxedCoordSet_compact
               = ⋂ g, {w | 0 ≤ w (Sum.inl (Sum.inl g))} := by
             ext w
             simp [incPlanOfCoord]
-          rw [heq]
-          exact isClosed_iInter fun g =>
+          have hclosed := isClosed_iInter fun g =>
             isClosed_le continuous_const (continuous_apply _)
+          rwa [← heq] at hclosed
         · have heq : {w : CommodityLeaf G D L K ⊕ (D × K)
                 -> ℝ | ∀ d g,
                   0 ≤ (incPlanOfCoord w).xMid d g}
@@ -77444,10 +77444,10 @@ theorem incBoxedCoordSet_compact
                   (Sum.inl (Sum.inr (Sum.inl (d, g))))} := by
             ext w
             simp [incPlanOfCoord]
-          rw [heq]
-          exact isClosed_iInter fun d =>
+          have hclosed := isClosed_iInter fun d =>
             isClosed_iInter fun g =>
               isClosed_le continuous_const (continuous_apply _)
+          rwa [← heq] at hclosed
         · have heq : {w : CommodityLeaf G D L K ⊕ (D × K)
                 -> ℝ | ∀ d e g,
                   0 ≤ (incPlanOfCoord w).xLeaf d e g}
@@ -77456,21 +77456,21 @@ theorem incBoxedCoordSet_compact
                     (Sum.inl ((d, e), g)))))} := by
             ext w
             simp [incPlanOfCoord]
-          rw [heq]
-          exact isClosed_iInter fun d =>
+          have hclosed := isClosed_iInter fun d =>
             isClosed_iInter fun e =>
               isClosed_iInter fun g =>
                 isClosed_le continuous_const
                   (continuous_apply _)
+          rwa [← heq] at hclosed
         · have heq : {w : CommodityLeaf G D L K ⊕ (D × K)
                 -> ℝ | ∀ k, 0 ≤ (incPlanOfCoord w).a0 k}
               = ⋂ k, {w | 0 ≤ w (Sum.inl (Sum.inr
                   (Sum.inr (Sum.inr (Sum.inl k)))))} := by
             ext w
             simp [incPlanOfCoord]
-          rw [heq]
-          exact isClosed_iInter fun k =>
+          have hclosed := isClosed_iInter fun k =>
             isClosed_le continuous_const (continuous_apply _)
+          rwa [← heq] at hclosed
         · have heq : {w : CommodityLeaf G D L K ⊕ (D × K)
                 -> ℝ | ∀ d k,
                   0 ≤ (incPlanOfCoord w).a1 d k}
@@ -77478,10 +77478,10 @@ theorem incBoxedCoordSet_compact
                   {w | 0 ≤ w (Sum.inr (d, k))} := by
             ext w
             simp [incPlanOfCoord]
-          rw [heq]
-          exact isClosed_iInter fun d =>
+          have hclosed := isClosed_iInter fun d =>
             isClosed_iInter fun k =>
               isClosed_le continuous_const (continuous_apply _)
+          rwa [← heq] at hclosed
         · have heq : {w : CommodityLeaf G D L K ⊕ (D × K)
                 -> ℝ | ∀ d k,
                   0 ≤ (incPlanOfCoord w).c1 d k}
@@ -77490,10 +77490,10 @@ theorem incBoxedCoordSet_compact
                     (Sum.inr (d, k))))))} := by
             ext w
             simp [incPlanOfCoord]
-          rw [heq]
-          exact isClosed_iInter fun d =>
+          have hclosed := isClosed_iInter fun d =>
             isClosed_iInter fun k =>
               isClosed_le continuous_const (continuous_apply _)
+          rwa [← heq] at hclosed
       have hset : {w : CommodityLeaf G D L K ⊕ (D × K)
             -> ℝ | incFeasible J P z i (incPlanOfCoord w)}
           = {w | (∀ g, 0 ≤ (incPlanOfCoord w).xRoot g)
