@@ -76930,6 +76930,913 @@ theorem seqFinancing_reconstruction_headline :
 
 end GeneralOwnershipTreeTrade
 
+/-! ### Stage B: boxed incomplete span demand at
+bounded prices, fixed point ingredient
+
+Statement first. Fix a joint leaf economy `J`, sequential
+prices `P`, sector tuples `z` and a household `i`, with
+arbitrary heterogeneous households: no group assignment,
+no identical ranking and no identical resources. The
+boxed incomplete span feasible set is incomplete span
+feasibility together with every plan coordinate at most
+`M`. Boxed demand is the set of utility maximisers over
+that set, utility evaluated at sector output dividends.
+This round proves boxed demand is nonempty and closed
+under plan mixtures at every sequential price vector, in
+particular at prices in the bounded price domain where
+root strip, contingent strip, bond weight and leaf prices
+are at most `B`. The price bound is not load bearing for
+demand existence or mixture convexity; it is the bounded
+domain a later fixed point correspondence must live on,
+and dropping it lets the bond weight escape every bound,
+proved below. No fixed point, no clearing, no budget
+equality and no incomplete span equilibrium is claimed
+in this round. Boxed optimality is not unboxed
+optimality, and the NEGATIVE below shows unboxed demand
+can have no maximiser at zero strip prices, so the box
+is load bearing and a later round must prove the box
+does not bind at a fixed point before any equilibrium
+claim. The bond weight `rho` has no clearing equation
+in the incomplete span market and is not determined
+here.
+
+Label: PROVED as stated, PARTIAL as heterogeneous
+incomplete span existence. It is a demand ingredient for
+a bounded price fixed point, not the fixed point.
+Deriving box largeness, price bounds nonbinding,
+clearing, budget equality, strip price equality and
+unconditional heterogeneous existence remain OPEN.
+
+Leak table, Stage B. Demand plans are chosen at given
+prices and sector tuples; no counterparty pays for a
+demand plan in this round. Strip purchases, resale
+proceeds, dividends in kind and investment deduction
+keep their Stage A classification only inside a clearing
+equilibrium, which is not claimed here. Sector profit
+cash receiver, output buyer, investment supplier, strip
+issuance proceeds, bond issuer, bond lender and price
+formation agent remain NOWHERE.
+-/
+
+/-- Coordinate encoding of an incomplete span plan: the
+enlarged commodity bundle coordinates together with the
+contingent strip purchase coordinates, which are a
+financing position and do not enter the bundle. -/
+def incPlanCoord (plan : IncPlan D L G K) :
+    CommodityLeaf G D L K ⊕ (D × K) -> ℝ :=
+  fun s => match s with
+    | Sum.inl t => incBundle plan t
+    | Sum.inr dk => plan.a1 dk.1 dk.2
+
+/-- Incomplete span plan reconstructed from coordinates. -/
+def incPlanOfCoord
+    (w : CommodityLeaf G D L K ⊕ (D × K) -> ℝ) :
+    IncPlan D L G K where
+  xRoot := fun g => w (Sum.inl (Sum.inl g))
+  xMid := fun d g => w (Sum.inl (Sum.inr (Sum.inl (d, g))))
+  xLeaf := fun d e g =>
+    w (Sum.inl (Sum.inr (Sum.inr (Sum.inl ((d, e), g)))))
+  a0 := fun k =>
+    w (Sum.inl (Sum.inr (Sum.inr (Sum.inr (Sum.inl k)))))
+  a1 := fun d k => w (Sum.inr (d, k))
+  c1 := fun d k =>
+    w (Sum.inl (Sum.inr (Sum.inr (Sum.inr (Sum.inr (d, k))))))
+
+theorem incPlanCoord_ofCoord
+    (w : CommodityLeaf G D L K ⊕ (D × K) -> ℝ) :
+    incPlanCoord (incPlanOfCoord w) = w := by
+  funext s
+  cases s with
+  | inl t =>
+      cases t with
+      | inl g => rfl
+      | inr t =>
+          cases t with
+          | inl dg => obtain ⟨d, g⟩ := dg; rfl
+          | inr t =>
+              cases t with
+              | inl deg => obtain ⟨⟨d, e⟩, g⟩ := deg; rfl
+              | inr t =>
+                  cases t with
+                  | inl k => rfl
+                  | inr dk => obtain ⟨d, k⟩ := dk; rfl
+  | inr dk => obtain ⟨d, k⟩ := dk; rfl
+
+theorem incPlanOfCoord_coord (plan : IncPlan D L G K) :
+    incPlanOfCoord (incPlanCoord plan) = plan := by
+  cases plan
+  rfl
+
+/-- Household utility of an incomplete span plan at
+sector output dividends, the objective in incomplete
+span equilibrium optimality. -/
+def incUtility (J : JointLeafEconomy I K D L G)
+    (z : K -> TreeTuple D L G) (i : I)
+    (plan : IncPlan D L G K) : ℝ :=
+  J.E.U i (planLeafWithDividends
+    (sectorOutMid z) (sectorOutLeaf z) (incBundle plan))
+
+/-- Boxed incomplete span feasibility: incomplete span
+feasibility with every plan coordinate at most `M`. -/
+def incBoxedFeasible (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I) (M : ℝ)
+    (plan : IncPlan D L G K) : Prop :=
+  incFeasible J P z i plan
+    ∧ ∀ s, incPlanCoord plan s ≤ M
+
+/-- Bounded sequential price domain: root strip prices,
+contingent strip prices, bond weights and leaf prices
+at most `B`. Root and intermediate goods prices are
+already normalised to sum one in `SeqPrices`. -/
+def incPriceBounded (B : ℝ) (P : SeqPrices D L G K) :
+    Prop :=
+  (∀ k, P.q0 k ≤ B)
+    ∧ (∀ d k, P.r1 d k ≤ B)
+    ∧ (∀ d, P.rho d ≤ B)
+    ∧ ∀ d e g, P.piLeaf d e g ≤ B
+
+/-- The zero incomplete span plan. -/
+def incZeroPlan : IncPlan D L G K where
+  xRoot := fun _ => 0
+  xMid := fun _ _ => 0
+  xLeaf := fun _ _ _ => 0
+  a0 := fun _ => 0
+  a1 := fun _ _ => 0
+  c1 := fun _ _ => 0
+
+/-- Root resources are nonnegative at feasible sector
+tuples, PROVED as stated: net root endowment value is
+positive by cap affordability and initial strip values
+are nonnegative. -/
+theorem seqRootResources_nonneg_of_feasible
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    {z : K -> TreeTuple D L G}
+    (hz : ∀ k, z k ∈ treeTupleSet J.S k) (i : I) :
+    0 ≤ seqRootResources J P z i := by
+  unfold seqRootResources
+  refine add_nonneg (add_nonneg ?_ ?_) ?_
+  · refine Finset.sum_nonneg fun g _ => ?_
+    refine mul_nonneg (P.piRoot_pos g).le ?_
+    have hsum : (∑ k, J.E.theta i k * (z k).2.2.1 g)
+        ≤ ∑ k, J.E.theta i k * J.S.cap k g :=
+      Finset.sum_le_sum fun k _ =>
+        mul_le_mul_of_nonneg_left
+          ((mem_treeTupleSet.mp (hz k)).2.1 g)
+          (J.E.theta_pos i k).le
+    have h := J.affordCap.1 i g
+    linarith
+  · exact Finset.sum_nonneg fun k _ =>
+      mul_nonneg (P.q0_nonneg k) (J.E.theta_pos i k).le
+  · refine Finset.sum_nonneg fun d _ => ?_
+    refine mul_nonneg (P.rho_pos d).le ?_
+    exact Finset.sum_nonneg fun k _ =>
+      mul_nonneg (P.r1_nonneg d k) (J.E.theta_pos i k).le
+
+/-- Node endowment value is nonnegative at feasible
+sector tuples, PROVED as stated, by cap affordability
+at the intermediate leg and nonnegative leaf endowment
+value. -/
+theorem seqNodeEndowmentValue_nonneg_of_feasible
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    {z : K -> TreeTuple D L G}
+    (hz : ∀ k, z k ∈ treeTupleSet J.S k) (i : I) (d : D) :
+    0 ≤ seqNodeEndowmentValue J P z i d := by
+  unfold seqNodeEndowmentValue
+  refine add_nonneg ?_ ?_
+  · refine Finset.sum_nonneg fun g _ => ?_
+    refine mul_nonneg (P.piMid_pos d g).le ?_
+    have hsum : (∑ k, J.E.theta i k * (z k).2.2.2.1 d g)
+        ≤ ∑ k, J.E.theta i k * J.S.cap k g :=
+      Finset.sum_le_sum fun k _ =>
+        mul_le_mul_of_nonneg_left
+          ((mem_treeTupleSet.mp (hz k)).2.2 d g)
+          (J.E.theta_pos i k).le
+    have h := J.affordCap.2 i d g
+    linarith
+  · refine Finset.sum_nonneg fun e _ =>
+      Finset.sum_nonneg fun g _ => ?_
+    exact mul_nonneg (P.piLeaf_pos d e g).le
+      (J.hendowLeaf_pos i d e g).le
+
+/-- The zero plan is boxed feasible at feasible sector
+tuples when the box bound is nonnegative, so the boxed
+feasible set is nonempty. -/
+theorem incBoxedFeasible_zero
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    {z : K -> TreeTuple D L G}
+    (hz : ∀ k, z k ∈ treeTupleSet J.S k) (i : I)
+    {M : ℝ} (hM : 0 ≤ M) :
+    incBoxedFeasible J P z i M incZeroPlan := by
+  refine ⟨⟨fun _ => le_refl 0, fun _ _ => le_refl 0,
+    fun _ _ _ => le_refl 0, fun _ => le_refl 0,
+    fun _ _ => le_refl 0, fun _ _ => le_refl 0, ?_, ?_⟩,
+    fun s => ?_⟩
+  · show incRootSpend P incZeroPlan
+        ≤ seqRootResources J P z i
+    have hspend : incRootSpend P incZeroPlan = 0 := by
+      simp [incRootSpend, incZeroPlan]
+    rw [hspend]
+    exact seqRootResources_nonneg_of_feasible J P hz i
+  · intro d
+    show incMidSpend P incZeroPlan d
+        ≤ incMidResources J P z i incZeroPlan d
+    have hspend : incMidSpend P incZeroPlan d = 0 := by
+      simp [incMidSpend, incZeroPlan]
+    have hres : incMidResources J P z i incZeroPlan d
+        = seqNodeEndowmentValue J P z i d := by
+      simp [incMidResources, incNodeTransfer, incZeroPlan]
+    rw [hspend, hres]
+    exact seqNodeEndowmentValue_nonneg_of_feasible J P hz i d
+  · cases s with
+    | inl t =>
+        cases t with
+        | inl g => exact hM
+        | inr t =>
+            cases t with
+            | inl dg => exact hM
+            | inr t =>
+                cases t with
+                | inl deg => exact hM
+                | inr t =>
+                    cases t with
+                    | inl k => exact hM
+                    | inr dk => exact hM
+    | inr dk => exact hM
+
+/-- Fieldwise mixture of incomplete span plans. -/
+def incPlanMix (a b : ℝ)
+    (plan plan' : IncPlan D L G K) : IncPlan D L G K where
+  xRoot := fun g => a * plan.xRoot g + b * plan'.xRoot g
+  xMid := fun d g => a * plan.xMid d g + b * plan'.xMid d g
+  xLeaf := fun d e g =>
+    a * plan.xLeaf d e g + b * plan'.xLeaf d e g
+  a0 := fun k => a * plan.a0 k + b * plan'.a0 k
+  a1 := fun d k => a * plan.a1 d k + b * plan'.a1 d k
+  c1 := fun d k => a * plan.c1 d k + b * plan'.c1 d k
+
+theorem incBundle_mix (a b : ℝ)
+    (plan plan' : IncPlan D L G K) :
+    incBundle (incPlanMix a b plan plan')
+      = a • incBundle plan + b • incBundle plan' := by
+  funext s
+  cases s with
+  | inl g =>
+      simp [incBundle, seqBundle, incPlanToSeq, incPlanMix,
+        Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  | inr s =>
+      cases s with
+      | inl dg =>
+          obtain ⟨d, g⟩ := dg
+          simp [incBundle, seqBundle, incPlanToSeq, incPlanMix,
+            Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      | inr s =>
+          cases s with
+          | inl deg =>
+              obtain ⟨⟨d, e⟩, g⟩ := deg
+              simp [incBundle, seqBundle, incPlanToSeq,
+                incPlanMix, Pi.add_apply, Pi.smul_apply,
+                smul_eq_mul]
+          | inr s =>
+              cases s with
+              | inl k =>
+                  simp [incBundle, seqBundle, incPlanToSeq,
+                    incPlanMix, Pi.add_apply, Pi.smul_apply,
+                    smul_eq_mul]
+              | inr dk =>
+                  obtain ⟨d, k⟩ := dk
+                  simp [incBundle, seqBundle, incPlanToSeq,
+                    incPlanMix, Pi.add_apply, Pi.smul_apply,
+                    smul_eq_mul]
+
+/-- Utility of a plan mixture is at least the mixture of
+utilities, composing
+`utilityLeafWithDividends_concave` by name. -/
+theorem incUtility_mix_ge
+    (J : JointLeafEconomy I K D L G)
+    (z : K -> TreeTuple D L G) (i : I)
+    {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1)
+    (plan plan' : IncPlan D L G K) :
+    a * incUtility J z i plan
+        + b * incUtility J z i plan'
+      ≤ incUtility J z i (incPlanMix a b plan plan') := by
+  have hconc := (utilityLeafWithDividends_concave J.E i
+    (sectorOutMid z) (sectorOutLeaf z)).2
+    (x := incBundle plan) (y := incBundle plan')
+    (Set.mem_univ _) (Set.mem_univ _) ha hb hab
+  unfold incUtility
+  rw [incBundle_mix]
+  exact hconc
+
+/-- Boxed feasibility is preserved under plan mixtures:
+budgets are linear in the plan and the box is convex. -/
+theorem incBoxedFeasible_mix
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I) (M : ℝ)
+    {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1)
+    {plan plan' : IncPlan D L G K}
+    (hplan : incBoxedFeasible J P z i M plan)
+    (hplan' : incBoxedFeasible J P z i M plan') :
+    incBoxedFeasible J P z i M
+      (incPlanMix a b plan plan') := by
+  obtain ⟨⟨hxR, hxM, hxL, ha0, ha1, hc1, hroot, hmid⟩,
+    hbox⟩ := hplan
+  obtain ⟨⟨hxR', hxM', hxL', ha0', ha1', hc1', hroot',
+    hmid'⟩, hbox'⟩ := hplan'
+  have hmix_nonneg : ∀ x y : ℝ, 0 ≤ x -> 0 ≤ y ->
+      0 ≤ a * x + b * y :=
+    fun x y hx hy =>
+      add_nonneg (mul_nonneg ha hx) (mul_nonneg hb hy)
+  refine ⟨⟨fun g => hmix_nonneg _ _ (hxR g) (hxR' g),
+    fun d g => hmix_nonneg _ _ (hxM d g) (hxM' d g),
+    fun d e g => hmix_nonneg _ _ (hxL d e g) (hxL' d e g),
+    fun k => hmix_nonneg _ _ (ha0 k) (ha0' k),
+    fun d k => hmix_nonneg _ _ (ha1 d k) (ha1' d k),
+    fun d k => hmix_nonneg _ _ (hc1 d k) (hc1' d k),
+    ?_, ?_⟩, fun s => ?_⟩
+  · show incRootSpend P (incPlanMix a b plan plan')
+        ≤ seqRootResources J P z i
+    have hspend : incRootSpend P (incPlanMix a b plan plan')
+        = a * incRootSpend P plan
+          + b * incRootSpend P plan' := by
+      unfold incRootSpend incPlanMix
+      simp only [Finset.mul_sum]
+      rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib,
+        ← Finset.sum_add_distrib]
+      refine congrArg₂ _ (congrArg₂ _ ?_ ?_) ?_ <;>
+        · apply Finset.sum_congr rfl
+          intro x _
+          ring
+    rw [hspend]
+    have h1 := mul_le_mul_of_nonneg_left hroot ha
+    have h2 := mul_le_mul_of_nonneg_left hroot' hb
+    have h3 : a * seqRootResources J P z i
+        + b * seqRootResources J P z i
+        = seqRootResources J P z i := by
+      rw [← add_mul, hab, one_mul]
+    linarith
+  · intro d
+    show incMidSpend P (incPlanMix a b plan plan') d
+        ≤ incMidResources J P z i
+            (incPlanMix a b plan plan') d
+    have hspend : incMidSpend P (incPlanMix a b plan plan') d
+        = a * incMidSpend P plan d
+          + b * incMidSpend P plan' d := by
+      unfold incMidSpend incPlanMix
+      simp only [Finset.mul_sum]
+      rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib,
+        ← Finset.sum_add_distrib]
+      refine congrArg₂ _ (congrArg₂ _ ?_ ?_) ?_
+      · apply Finset.sum_congr rfl
+        intro x _
+        ring
+      · apply Finset.sum_congr rfl
+        intro e _
+        rw [← Finset.sum_add_distrib]
+        apply Finset.sum_congr rfl
+        intro g _
+        ring
+      · apply Finset.sum_congr rfl
+        intro k _
+        ring
+    have hres : incMidResources J P z i
+          (incPlanMix a b plan plan') d
+        = a * incMidResources J P z i plan d
+          + b * incMidResources J P z i plan' d := by
+      unfold incMidResources incNodeTransfer incPlanMix
+      simp only [Finset.mul_sum]
+      rw [← Finset.sum_add_distrib]
+      have hnode : a * seqNodeEndowmentValue J P z i d
+          + b * seqNodeEndowmentValue J P z i d
+          = seqNodeEndowmentValue J P z i d := by
+        rw [← add_mul, hab, one_mul]
+      have hsum : (∑ k, P.r1 d k
+            * (a * plan.a1 d k + b * plan'.a1 d k))
+          = a * (∑ k, P.r1 d k * plan.a1 d k)
+            + b * (∑ k, P.r1 d k * plan'.a1 d k) := by
+        rw [Finset.mul_sum, Finset.mul_sum,
+          ← Finset.sum_add_distrib]
+        apply Finset.sum_congr rfl
+        intro k _
+        ring
+      rw [hsum]
+      linarith [hnode]
+    rw [hspend, hres]
+    exact add_le_add
+      (mul_le_mul_of_nonneg_left (hmid d) ha)
+      (mul_le_mul_of_nonneg_left (hmid' d) hb)
+  · have hcoord : incPlanCoord (incPlanMix a b plan plan') s
+        = a * incPlanCoord plan s
+          + b * incPlanCoord plan' s := by
+      cases s with
+      | inl t =>
+          have h := congrFun (incBundle_mix a b plan plan') t
+          simpa [incPlanCoord, Pi.add_apply, Pi.smul_apply,
+            smul_eq_mul] using h
+      | inr dk =>
+          obtain ⟨d, k⟩ := dk
+          rfl
+    rw [hcoord]
+    have h1 := mul_le_mul_of_nonneg_left (hbox s) ha
+    have h2 := mul_le_mul_of_nonneg_left (hbox' s) hb
+    have h3 : a * M + b * M = M := by
+      rw [← add_mul, hab, one_mul]
+    linarith
+
+/-- Boxed feasible set in plan coordinates. -/
+def incBoxedCoordSet (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I) (M : ℝ) :
+    Set (CommodityLeaf G D L K ⊕ (D × K) -> ℝ) :=
+  {w | (∀ s, 0 ≤ w s ∧ w s ≤ M)
+    ∧ incFeasible J P z i (incPlanOfCoord w)}
+
+/-- The boxed feasible coordinate set is compact: a
+closed subset of the coordinate box, budgets being
+continuous linear inequalities in coordinates. -/
+theorem incBoxedCoordSet_compact
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I) (M : ℝ) :
+    IsCompact (incBoxedCoordSet J P z i M) := by
+  have hroot_cont : Continuous
+      (fun w : CommodityLeaf G D L K ⊕ (D × K) -> ℝ =>
+        incRootSpend P (incPlanOfCoord w)) := by
+    unfold incRootSpend incPlanOfCoord
+    refine ((continuous_finsetSum _ fun g _ =>
+      continuous_const.mul
+        (continuous_apply (Sum.inl (Sum.inl g)))).add
+      (continuous_finsetSum _ fun k _ =>
+        continuous_const.mul
+          (continuous_apply
+            (Sum.inl (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inl k)))))))).add ?_
+    refine continuous_finsetSum _ fun d _ =>
+      continuous_const.mul ?_
+    exact continuous_finsetSum _ fun k _ =>
+      continuous_const.mul
+        (continuous_apply (Sum.inr (d, k)))
+  have hmid_cont : ∀ d, Continuous
+      (fun w : CommodityLeaf G D L K ⊕ (D × K) -> ℝ =>
+        incMidSpend P (incPlanOfCoord w) d
+          - incNodeTransfer P (incPlanOfCoord w) d) := by
+    intro d
+    unfold incMidSpend incNodeTransfer incPlanOfCoord
+    refine (((continuous_finsetSum _ fun g _ =>
+      continuous_const.mul
+        (continuous_apply
+          (Sum.inl (Sum.inr (Sum.inl (d, g)))))).add
+      (continuous_finsetSum _ fun e _ =>
+        continuous_finsetSum _ fun g _ =>
+          continuous_const.mul
+            (continuous_apply
+              (Sum.inl (Sum.inr (Sum.inr
+                (Sum.inl ((d, e), g)))))))).add
+      (continuous_finsetSum _ fun k _ =>
+        continuous_const.mul
+          (continuous_apply
+            (Sum.inl (Sum.inr (Sum.inr
+              (Sum.inr (Sum.inr (d, k))))))))).sub ?_
+    exact continuous_finsetSum _ fun k _ =>
+      continuous_const.mul
+        (continuous_apply (Sum.inr (d, k)))
+  have hclosed : IsClosed (incBoxedCoordSet J P z i M) := by
+    have hbox : IsClosed
+        {w : CommodityLeaf G D L K ⊕ (D × K) -> ℝ |
+          ∀ s, 0 ≤ w s ∧ w s ≤ M} := by
+      simp only [Set.ofPred_forall, Set.ofPred_and]
+      exact isClosed_iInter fun s =>
+        (isClosed_le continuous_const
+          (continuous_apply s)).inter
+          (isClosed_le (continuous_apply s) continuous_const)
+    have hfeas : IsClosed
+        {w : CommodityLeaf G D L K ⊕ (D × K) -> ℝ |
+          incFeasible J P z i (incPlanOfCoord w)} := by
+      have hroot : IsClosed
+          {w : CommodityLeaf G D L K ⊕ (D × K) -> ℝ |
+            incRootBudget J P z i (incPlanOfCoord w)} :=
+        isClosed_le hroot_cont continuous_const
+      have hmid : ∀ d, IsClosed
+          {w : CommodityLeaf G D L K ⊕ (D × K) -> ℝ |
+            incMidBudget J P z i (incPlanOfCoord w) d} := by
+        intro d
+        have heq : {w : CommodityLeaf G D L K ⊕ (D × K)
+              -> ℝ |
+              incMidBudget J P z i (incPlanOfCoord w) d}
+            = {w | incMidSpend P (incPlanOfCoord w) d
+                - incNodeTransfer P (incPlanOfCoord w) d
+                ≤ seqNodeEndowmentValue J P z i d} := by
+          ext w
+          simp only [Set.mem_setOf_eq, incMidBudget,
+            incMidResources]
+          constructor <;> intro h <;> linarith
+        rw [heq]
+        exact isClosed_le (hmid_cont d) continuous_const
+      have hnonneg : IsClosed
+          {w : CommodityLeaf G D L K ⊕ (D × K) -> ℝ |
+            (∀ g, 0 ≤ (incPlanOfCoord w).xRoot g)
+              ∧ (∀ d g, 0 ≤ (incPlanOfCoord w).xMid d g)
+              ∧ (∀ d e g, 0 ≤ (incPlanOfCoord w).xLeaf d e g)
+              ∧ (∀ k, 0 ≤ (incPlanOfCoord w).a0 k)
+              ∧ (∀ d k, 0 ≤ (incPlanOfCoord w).a1 d k)
+              ∧ ∀ d k, 0 ≤ (incPlanOfCoord w).c1 d k} := by
+        refine IsClosed.inter ?_ (IsClosed.inter ?_
+          (IsClosed.inter ?_ (IsClosed.inter ?_
+            (IsClosed.inter ?_ ?_)))) <;>
+          · simp only [Set.ofPred_forall]
+            refine isClosed_iInter fun x => ?_
+            simp only [incPlanOfCoord]
+            exact isClosed_le continuous_const
+              (continuous_apply _)
+      have hset : {w : CommodityLeaf G D L K ⊕ (D × K)
+            -> ℝ | incFeasible J P z i (incPlanOfCoord w)}
+          = {w | (∀ g, 0 ≤ (incPlanOfCoord w).xRoot g)
+              ∧ (∀ d g, 0 ≤ (incPlanOfCoord w).xMid d g)
+              ∧ (∀ d e g, 0 ≤ (incPlanOfCoord w).xLeaf d e g)
+              ∧ (∀ k, 0 ≤ (incPlanOfCoord w).a0 k)
+              ∧ (∀ d k, 0 ≤ (incPlanOfCoord w).a1 d k)
+              ∧ ∀ d k, 0 ≤ (incPlanOfCoord w).c1 d k}
+            ∩ {w | incRootBudget J P z i (incPlanOfCoord w)}
+            ∩ ⋂ d, {w | incMidBudget J P z i
+                (incPlanOfCoord w) d} := by
+        ext w
+        simp only [Set.mem_setOf_eq, Set.mem_inter_iff,
+          Set.mem_iInter, incFeasible]
+        tauto
+      rw [hset]
+      exact (hnonneg.inter hroot).inter
+        (isClosed_iInter hmid)
+    have hset2 : incBoxedCoordSet J P z i M
+        = {w : CommodityLeaf G D L K ⊕ (D × K) -> ℝ |
+            ∀ s, 0 ≤ w s ∧ w s ≤ M}
+          ∩ {w | incFeasible J P z i (incPlanOfCoord w)} :=
+      rfl
+    rw [hset2]
+    exact hbox.inter hfeas
+  have hsub : incBoxedCoordSet J P z i M
+      ⊆ Set.pi Set.univ
+          (fun _ : CommodityLeaf G D L K ⊕ (D × K) =>
+            Set.Icc (0 : ℝ) M) :=
+    fun w hw s _ => hw.1 s
+  exact (isCompact_univ_pi fun _ =>
+    isCompact_Icc).of_isClosed_subset hclosed hsub
+
+/-- Utility is continuous in plan coordinates at fixed
+sector output dividends. -/
+theorem incUtility_coord_continuous
+    (J : JointLeafEconomy I K D L G)
+    (z : K -> TreeTuple D L G) (i : I) :
+    Continuous
+      (fun w : CommodityLeaf G D L K ⊕ (D × K) -> ℝ =>
+        incUtility J z i (incPlanOfCoord w)) := by
+  have hchoice : ∀ s : CommodityLeaf G D L K, Continuous
+      (fun w : CommodityLeaf G D L K ⊕ (D × K) -> ℝ =>
+        incBundle (incPlanOfCoord w) s) := by
+    intro s
+    have heq : (fun w : CommodityLeaf G D L K ⊕ (D × K)
+          -> ℝ => incBundle (incPlanOfCoord w) s)
+        = fun w => w (Sum.inl s) := by
+      funext w
+      cases s with
+      | inl g => rfl
+      | inr s =>
+          cases s with
+          | inl dg => obtain ⟨d, g⟩ := dg; rfl
+          | inr s =>
+              cases s with
+              | inl deg => obtain ⟨⟨d, e⟩, g⟩ := deg; rfl
+              | inr s =>
+                  cases s with
+                  | inl k => rfl
+                  | inr dk => obtain ⟨d, k⟩ := dk; rfl
+    rw [heq]
+    exact continuous_apply (Sum.inl s)
+  unfold incUtility
+  refine (J.E.U_cont i).comp ?_
+  refine continuous_pi fun n => continuous_pi fun g => ?_
+  cases n with
+  | inl _ =>
+      show Continuous
+        (fun w : CommodityLeaf G D L K ⊕ (D × K) -> ℝ =>
+          incBundle (incPlanOfCoord w) (Sum.inl g))
+      exact hchoice (Sum.inl g)
+  | inr n =>
+      cases n with
+      | inl d =>
+          show Continuous
+            (fun w : CommodityLeaf G D L K ⊕ (D × K) -> ℝ =>
+              incBundle (incPlanOfCoord w)
+                  (Sum.inr (Sum.inl (d, g)))
+                + ∑ k, incBundle (incPlanOfCoord w)
+                    (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))
+                    * sectorOutMid z k d g)
+          exact (hchoice (Sum.inr (Sum.inl (d, g)))).add
+            (continuous_finsetSum _ fun k _ =>
+              (hchoice (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inl k))))).mul continuous_const)
+      | inr de =>
+          obtain ⟨d, e⟩ := de
+          show Continuous
+            (fun w : CommodityLeaf G D L K ⊕ (D × K) -> ℝ =>
+              incBundle (incPlanOfCoord w)
+                  (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))
+                + ∑ k, incBundle (incPlanOfCoord w)
+                    (Sum.inr (Sum.inr
+                      (Sum.inr (Sum.inr (d, k)))))
+                    * sectorOutLeaf z k d e g)
+          exact (hchoice
+            (Sum.inr (Sum.inr (Sum.inl ((d, e), g))))).add
+            (continuous_finsetSum _ fun k _ =>
+              (hchoice (Sum.inr (Sum.inr
+                (Sum.inr (Sum.inr (d, k)))))).mul
+                continuous_const)
+
+/-- Boxed incomplete span demand: utility maximisers
+over the boxed feasible set at given prices and sector
+tuples. -/
+def incBoxedDemand (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I) (M : ℝ) :
+    Set (IncPlan D L G K) :=
+  {plan | incBoxedFeasible J P z i M plan
+    ∧ ∀ plan', incBoxedFeasible J P z i M plan' ->
+        incUtility J z i plan' ≤ incUtility J z i plan}
+
+/-- Boxed demand is nonempty at feasible sector tuples
+and nonnegative box bound, at every sequential price
+vector. -/
+theorem incBoxedDemand_nonempty
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    {z : K -> TreeTuple D L G}
+    (hz : ∀ k, z k ∈ treeTupleSet J.S k) (i : I)
+    {M : ℝ} (hM : 0 ≤ M) :
+    (incBoxedDemand J P z i M).Nonempty := by
+  have hzero : incPlanCoord incZeroPlan
+      ∈ incBoxedCoordSet J P z i M := by
+    have h := incBoxedFeasible_zero J P hz i hM
+    refine ⟨fun s => ⟨?_, h.2 s⟩, ?_⟩
+    · cases s with
+      | inl t =>
+          cases t with
+          | inl g => exact le_refl 0
+          | inr t =>
+              cases t with
+              | inl dg => exact le_refl 0
+              | inr t =>
+                  cases t with
+                  | inl deg => exact le_refl 0
+                  | inr t =>
+                      cases t with
+                      | inl k => exact le_refl 0
+                      | inr dk => exact le_refl 0
+      | inr dk => exact le_refl 0
+    · rwa [incPlanOfCoord_coord]
+  obtain ⟨w, hw, hmax⟩ :=
+    (incBoxedCoordSet_compact J P z i M).exists_isMaxOn
+      ⟨incPlanCoord incZeroPlan, hzero⟩
+      (incUtility_coord_continuous J z i).continuousOn
+  refine ⟨incPlanOfCoord w, ⟨hw.2, fun s => ?_⟩, ?_⟩
+  · rw [incPlanCoord_ofCoord]
+    exact (hw.1 s).2
+  · intro plan' hplan'
+    have hcoord : incPlanCoord plan'
+        ∈ incBoxedCoordSet J P z i M := by
+      refine ⟨fun s => ⟨?_, hplan'.2 s⟩, ?_⟩
+      · cases s with
+        | inl t =>
+            cases t with
+            | inl g => exact hplan'.1.1 g
+            | inr t =>
+                cases t with
+                | inl dg =>
+                    obtain ⟨d, g⟩ := dg
+                    exact hplan'.1.2.1 d g
+                | inr t =>
+                    cases t with
+                    | inl deg =>
+                        obtain ⟨⟨d, e⟩, g⟩ := deg
+                        exact hplan'.1.2.2.1 d e g
+                    | inr t =>
+                        cases t with
+                        | inl k => exact hplan'.1.2.2.2.1 k
+                        | inr dk =>
+                            obtain ⟨d, k⟩ := dk
+                            exact hplan'.1.2.2.2.2.1 d k
+        | inr dk =>
+            obtain ⟨d, k⟩ := dk
+            exact hplan'.1.2.2.2.2.2.1.1 d k
+      · rwa [incPlanOfCoord_coord]
+    have h := hmax hcoord
+    rwa [incPlanOfCoord_coord] at h
+
+/-- Boxed demand is closed under plan mixtures, by
+utility concavity and boxed feasibility of mixtures. -/
+theorem incBoxedDemand_mix_mem
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G) (i : I) (M : ℝ)
+    {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1)
+    {plan plan' : IncPlan D L G K}
+    (hplan : plan ∈ incBoxedDemand J P z i M)
+    (hplan' : plan' ∈ incBoxedDemand J P z i M) :
+    incPlanMix a b plan plan' ∈ incBoxedDemand J P z i M := by
+  have hfeas := incBoxedFeasible_mix J P z i M ha hb hab
+    hplan.1 hplan'.1
+  refine ⟨hfeas, fun plan'' hplan'' => ?_⟩
+  have hge := incUtility_mix_ge J z i ha hb hab plan plan'
+  have hle1 := hplan.2 plan'' hplan''
+  have hle2 := hplan'.2 plan'' hplan''
+  have hmix : a * incUtility J z i plan''
+        + b * incUtility J z i plan''
+      ≤ a * incUtility J z i plan
+        + b * incUtility J z i plan' :=
+    add_le_add (mul_le_mul_of_nonneg_left hle1 ha)
+      (mul_le_mul_of_nonneg_left hle2 hb)
+  have hself : a * incUtility J z i plan''
+        + b * incUtility J z i plan''
+      = incUtility J z i plan'' := by
+    rw [← add_mul, hab, one_mul]
+  linarith
+
+/-- Stage B headline, PROVED as stated and PARTIAL as
+heterogeneous incomplete span existence: at bounded
+prices, feasible sector tuples and nonnegative box
+bound, boxed incomplete span demand is nonempty, every
+demand plan is boxed feasible and optimal over boxed
+feasible plans, and demand is closed under plan
+mixtures. The price bound is the bounded domain for a
+later fixed point and is not load bearing for demand
+existence. No clearing, budget equality, fixed point or
+equilibrium is claimed. -/
+theorem incBoxedDemand_boundedPrice
+    (J : JointLeafEconomy I K D L G)
+    (P : SeqPrices D L G K)
+    {z : K -> TreeTuple D L G}
+    (hz : ∀ k, z k ∈ treeTupleSet J.S k) (i : I)
+    {B M : ℝ} (_hB : incPriceBounded B P) (hM : 0 ≤ M) :
+    (incBoxedDemand J P z i M).Nonempty
+      ∧ (∀ plan ∈ incBoxedDemand J P z i M,
+          incBoxedFeasible J P z i M plan
+            ∧ ∀ plan', incBoxedFeasible J P z i M plan' ->
+                incUtility J z i plan'
+                  ≤ incUtility J z i plan)
+      ∧ ∀ (a b : ℝ), 0 ≤ a -> 0 ≤ b -> a + b = 1 ->
+          ∀ plan ∈ incBoxedDemand J P z i M,
+            ∀ plan' ∈ incBoxedDemand J P z i M,
+              incPlanMix a b plan plan'
+                ∈ incBoxedDemand J P z i M := by
+  refine ⟨incBoxedDemand_nonempty J P hz i hM,
+    fun plan hplan => hplan, ?_⟩
+  intro a b ha hb hab plan hplan plan' hplan'
+  exact incBoxedDemand_mix_mem J P z i M ha hb hab
+    hplan hplan'
+
+/-- Stage B witness, PROVED as stated: the headline
+applied by name to the two group economy at its explicit
+prices, bounded by one, corner sector tuples and box
+bound ten, for household zero. Households differ across
+groups in ranking and intermediate endowment in this
+economy; the demand statement itself is for arbitrary
+heterogeneous households. -/
+theorem incBoxedDemand_witness :
+    (incBoxedDemand twoGroupJointEconomy twoGroupPrices
+        cornerSector 0 10).Nonempty
+      ∧ (∀ plan ∈ incBoxedDemand twoGroupJointEconomy
+            twoGroupPrices cornerSector 0 10,
+          incBoxedFeasible twoGroupJointEconomy
+              twoGroupPrices cornerSector 0 10 plan
+            ∧ ∀ plan', incBoxedFeasible twoGroupJointEconomy
+                  twoGroupPrices cornerSector 0 10 plan' ->
+                incUtility twoGroupJointEconomy cornerSector
+                    0 plan'
+                  ≤ incUtility twoGroupJointEconomy
+                      cornerSector 0 plan)
+      ∧ ∀ (a b : ℝ), 0 ≤ a -> 0 ≤ b -> a + b = 1 ->
+          ∀ plan ∈ incBoxedDemand twoGroupJointEconomy
+              twoGroupPrices cornerSector 0 10,
+            ∀ plan' ∈ incBoxedDemand twoGroupJointEconomy
+                twoGroupPrices cornerSector 0 10,
+              incPlanMix a b plan plan'
+                ∈ incBoxedDemand twoGroupJointEconomy
+                    twoGroupPrices cornerSector 0 10 := by
+  refine incBoxedDemand_boundedPrice twoGroupJointEconomy
+    twoGroupPrices (z := cornerSector)
+    (fun k => ?_) 0 ?_ (by norm_num)
+  · have h := strict_strip_gap_equilibrium_NEGATIVE
+    obtain ⟨-, -, -, -, hmem, -⟩ := h
+    cases k
+    exact hmem
+  · refine ⟨fun k => ?_, fun d k => ?_, fun d => ?_,
+      fun d e g => ?_⟩ <;>
+      norm_num [twoGroupPrices]
+
+/-- Stage B NEGATIVE, PROVED as stated: dropping exactly
+the plan box, unboxed incomplete span demand at zero
+strip prices in the two group economy has no maximiser.
+Bumping the root strip holding by one keeps feasibility
+at zero root strip price and strictly raises utility
+through unit intermediate dividends. The box is load
+bearing for demand existence. -/
+theorem incUnboxedDemand_no_maximiser_NEGATIVE :
+    ¬ ∃ plan : IncPlan Bool Bool Unit Unit,
+        incFeasible twoGroupJointEconomy
+            sectorValueWitnessPrices cornerSector 0 plan
+          ∧ ∀ plan', incFeasible twoGroupJointEconomy
+                sectorValueWitnessPrices cornerSector 0 plan' ->
+              incUtility twoGroupJointEconomy cornerSector
+                  0 plan'
+                ≤ incUtility twoGroupJointEconomy cornerSector
+                    0 plan := by
+  rintro ⟨plan, hfeas, hopt⟩
+  set plan' : IncPlan Bool Bool Unit Unit :=
+    { plan with a0 := fun k => plan.a0 k + 1 } with hplan'
+  have hfeas' : incFeasible twoGroupJointEconomy
+      sectorValueWitnessPrices cornerSector 0 plan' := by
+    obtain ⟨hxR, hxM, hxL, ha0, ha1, hc1, hroot, hmid⟩ :=
+      hfeas
+    refine ⟨hxR, hxM, hxL, fun k => ?_, ha1, hc1, ?_, hmid⟩
+    · show 0 ≤ plan.a0 k + 1
+      have := ha0 k
+      linarith
+    · show incRootSpend sectorValueWitnessPrices plan'
+          ≤ seqRootResources twoGroupJointEconomy
+              sectorValueWitnessPrices cornerSector 0
+      have hspend : incRootSpend sectorValueWitnessPrices
+            plan'
+          = incRootSpend sectorValueWitnessPrices plan := by
+        simp [incRootSpend, sectorValueWitnessPrices, hplan']
+      rw [hspend]
+      exact hroot
+  have hlt : incUtility twoGroupJointEconomy cornerSector
+        0 plan
+      < incUtility twoGroupJointEconomy cornerSector
+          0 plan' := by
+    unfold incUtility
+    refine twoGroupJointEconomy.E.U_mono 0 _ _ ?_ ?_
+    · intro n g
+      cases n with
+      | inl _ => exact le_refl _
+      | inr n =>
+          cases n with
+          | inl d =>
+              show planLeafWithDividends
+                    (sectorOutMid cornerSector)
+                    (sectorOutLeaf cornerSector)
+                    (incBundle plan) (Sum.inr (Sum.inl d)) g
+                  ≤ planLeafWithDividends
+                    (sectorOutMid cornerSector)
+                    (sectorOutLeaf cornerSector)
+                    (incBundle plan') (Sum.inr (Sum.inl d)) g
+              simp only [planLeafWithDividends, incBundle,
+                seqBundle, incPlanToSeq, hplan',
+                Finset.univ_unique, Finset.sum_singleton,
+                sectorOutMid, cornerSector]
+              have hdiv : (0 : ℝ) ≤ 1 := by norm_num
+              linarith
+          | inr de => exact le_refl _
+    · refine ⟨Sum.inr (Sum.inl false), (), ?_⟩
+      show planLeafWithDividends
+            (sectorOutMid cornerSector)
+            (sectorOutLeaf cornerSector)
+            (incBundle plan) (Sum.inr (Sum.inl false)) ()
+          < planLeafWithDividends
+            (sectorOutMid cornerSector)
+            (sectorOutLeaf cornerSector)
+            (incBundle plan') (Sum.inr (Sum.inl false)) ()
+      simp only [planLeafWithDividends, incBundle, seqBundle,
+        incPlanToSeq, hplan', Finset.univ_unique,
+        Finset.sum_singleton, sectorOutMid, cornerSector]
+      norm_num
+  have hle := hopt plan' hfeas'
+  linarith
+
+/-- Dropping the price bound lets the bond weight escape
+every bound, PROVED as stated: for every bound there
+are sequential prices outside the bounded price domain.
+The bounded domain is a proper restriction, and no
+clearing equation in the incomplete span market pins
+the bond weight inside it. -/
+theorem incPriceBounded_escape_NEGATIVE
+    (P : SeqPrices D L G K) (B : ℝ) :
+    ∃ P' : SeqPrices D L G K, ¬ incPriceBounded B P' := by
+  refine ⟨{ P with
+    rho := fun _ => max B 0 + 1
+    rho_pos := fun _ => by
+      have h : (0 : ℝ) ≤ max B 0 := le_max_right B 0
+      linarith }, ?_⟩
+  intro hbounded
+  obtain ⟨d⟩ : Nonempty D := inferInstance
+  have h := hbounded.2.2.1 d
+  simp only [] at h
+  have hmax : B ≤ max B 0 := le_max_left B 0
+  linarith
+
+
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
 #print axioms GeneralOwnershipTreeTrade.reqMid_nonneg
 #print axioms GeneralOwnershipTreeTrade.stockMid_le_reqRoot
@@ -78119,3 +79026,28 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.twoGroupOneNegativeFinancingPlans
 #print axioms GeneralOwnershipTreeTrade.twoGroup_financing_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.seqFinancing_reconstruction_headline
+#print axioms GeneralOwnershipTreeTrade.incPlanCoord
+#print axioms GeneralOwnershipTreeTrade.incPlanOfCoord
+#print axioms GeneralOwnershipTreeTrade.incPlanCoord_ofCoord
+#print axioms GeneralOwnershipTreeTrade.incPlanOfCoord_coord
+#print axioms GeneralOwnershipTreeTrade.incUtility
+#print axioms GeneralOwnershipTreeTrade.incBoxedFeasible
+#print axioms GeneralOwnershipTreeTrade.incPriceBounded
+#print axioms GeneralOwnershipTreeTrade.incZeroPlan
+#print axioms GeneralOwnershipTreeTrade.seqRootResources_nonneg_of_feasible
+#print axioms GeneralOwnershipTreeTrade.seqNodeEndowmentValue_nonneg_of_feasible
+#print axioms GeneralOwnershipTreeTrade.incBoxedFeasible_zero
+#print axioms GeneralOwnershipTreeTrade.incPlanMix
+#print axioms GeneralOwnershipTreeTrade.incBundle_mix
+#print axioms GeneralOwnershipTreeTrade.incUtility_mix_ge
+#print axioms GeneralOwnershipTreeTrade.incBoxedFeasible_mix
+#print axioms GeneralOwnershipTreeTrade.incBoxedCoordSet
+#print axioms GeneralOwnershipTreeTrade.incBoxedCoordSet_compact
+#print axioms GeneralOwnershipTreeTrade.incUtility_coord_continuous
+#print axioms GeneralOwnershipTreeTrade.incBoxedDemand
+#print axioms GeneralOwnershipTreeTrade.incBoxedDemand_nonempty
+#print axioms GeneralOwnershipTreeTrade.incBoxedDemand_mix_mem
+#print axioms GeneralOwnershipTreeTrade.incBoxedDemand_boundedPrice
+#print axioms GeneralOwnershipTreeTrade.incBoxedDemand_witness
+#print axioms GeneralOwnershipTreeTrade.incUnboxedDemand_no_maximiser_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.incPriceBounded_escape_NEGATIVE
