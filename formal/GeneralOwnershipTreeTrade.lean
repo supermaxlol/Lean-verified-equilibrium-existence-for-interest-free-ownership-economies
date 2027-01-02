@@ -75392,7 +75392,7 @@ theorem seqGroupFinancing_false_add_true
     intro k _
     rw [← Finset.mul_sum, ha1clear d k, mul_one]
   unfold seqGroupFinancing
-  exact hpart.trans htotal
+  linarith
 
 /-- The strip price total less the false aggregate
 financing sum is exactly true group aggregate
@@ -76131,7 +76131,7 @@ theorem seqRepairInterval_financing_headline :
                   twoGroupPrices cornerSector avg
               ∧ ¬ incEquilibrium twoGroupJointEconomy
                   twoGroupPrices cornerSector
-                  (fun i => incPlanOfSeq (avg i))))
+                  (fun i => incPlanOfSeq (avg i)))
       ∧ jointLeafBoxLarge twoGroupJointEconomy)
     ∧ (seqEquilibrium twoGroupJointEconomy
           twoGroupPrices cornerSector
@@ -76160,7 +76160,7 @@ theorem seqRepairInterval_financing_headline :
                   twoGroupPrices cornerSector avg
               ∧ ¬ incEquilibrium twoGroupJointEconomy
                   twoGroupPrices cornerSector
-                  (fun i => incPlanOfSeq (avg i))))
+                  (fun i => incPlanOfSeq (avg i)))
       ∧ jointLeafBoxLarge twoGroupJointEconomy) := by
   refine ⟨fun J group P z plans heq d => ?_,
     fun J group P z plans heq =>
