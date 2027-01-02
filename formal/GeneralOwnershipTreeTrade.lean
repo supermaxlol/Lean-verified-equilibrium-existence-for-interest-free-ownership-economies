@@ -73460,6 +73460,1646 @@ theorem seqReverseCrossOffset_twoSided_maximal_headline :
     · rw [hSt] at hd
       exact hd rfl
 
+
+/-! ### Exact same bundle repair boundary (R52)
+
+Statement first. Fix a sequential equilibrium `plans`
+at given prices `P` and sector tuples `z`, and a group
+assignment `group` with both fibres nonempty. For a
+node `d`, let `F d` be the false group aggregate
+financing sum, namely the sum over the false fibre of
+`b d + ∑ k, P.r1 d k * a1 d k`, and let `R d` be
+`∑ k, P.r1 d k`. The interval condition is
+`0 ≤ F d ∧ F d ≤ R d` at every node. This round proves
+that the interval condition is the exact boundary for
+repair inside the same bundle class at the same prices
+and sector tuples.
+
+First, the repair construction. Under the interval
+condition there are representatives `i0` in the false
+fibre and `i1` in the true fibre, an explicit share
+`t d`, equal to `0` when `R d = 0` and to `F d / R d`
+otherwise, and an explicit offset `delta` concentrating
+contingent purchases so that the repaired contingent
+purchase is `t d` for `i0`, `1 - t d` for `i1`, and `0`
+for every other household, at every node and strip.
+The repaired plans are the offset of `plans` by
+`delta`, form a sequential equilibrium by
+`seqEquilibrium_offset` composed by name, have the same
+bundle and the same utility household by household by
+`seqOffsetPlans_bundle_utility` composed by name, and
+have false group aggregate bond holding zero at every
+node. The financing sum is invariant under offsets by
+`seqOffsetPlans_financing` composed by name, and the
+false fibre strip value of the repaired plans is
+`t d * R d = F d`, which is exactly why the aggregate
+bond leg is zero.
+
+Second, necessity. If `plans'` is a same bundle
+sequential equilibrium at the same prices and sector
+tuples and its false group aggregate bond holding is
+zero at a node `d`, then `0 ≤ F d ∧ F d ≤ R d` at that
+node, where `F` is computed from the original `plans`.
+The proof composes `seqEquilibrium_sameBundle_offset`
+by name, so `plans'` is an offset of `plans` and the
+financing sum is unchanged. In `plans'` the false
+aggregate financing sum equals the false aggregate
+strip value, since the aggregate bond leg is zero.
+Each false fibre contingent purchase aggregate lies
+between `0` and `1`, by nonnegativity and contingent
+purchase clearing to `1`, and strip prices are
+nonnegative, so that strip value lies between `0` and
+`R d`. Hence existence of a same bundle equilibrium
+with the bond condition, false aggregate bond zero at
+every node, is equivalent to the interval condition at
+every node.
+
+Third, averaging. Under the R39 group hypotheses,
+identical ranking and identical resources within each
+group, the interval condition gives repaired plans and
+averaged plans retaining every R39 conjunct from
+`seqEquilibrium_groupAvg_bond_condition` composed by
+name, with every averaged bond holding zero and the
+averaged plans forming an incomplete span equilibrium.
+Conversely, if the interval condition fails at some
+node, then every same bundle sequential equilibrium at
+the same prices and sector tuples has nonzero false
+aggregate bond holding at that node, and its R39
+averaged plans, retaining every R39 conjunct, do not
+form an incomplete span equilibrium.
+
+Fourth, conditional existence. Under
+`jointLeafBoxLarge`, the R39 group hypotheses, and the
+interval condition at every sequential equilibrium,
+composing `jointLeaf_sequential_market_exists` by name
+gives prices, sector tuples, a sequential equilibrium,
+repaired same bundle plans with the bond condition,
+and averaged plans forming an incomplete span
+equilibrium. Also, `incZeroBondEconomy` implies the
+interval condition at any given sequential equilibrium,
+by necessity applied to that equilibrium itself. No
+converse economy claim is made: the interval condition
+does not by itself give zero individual bond holdings,
+and repaired individual bond holdings can be nonzero,
+as the witness shows. Averaging is essential for the
+incomplete span conclusion in general.
+
+Status: PROVED as stated, as an exact conditional
+boundary inside the same bundle class at given prices
+and sector tuples. PARTIAL as an incomplete asset span
+sequential market and as equilibrium selection:
+unconditional heterogeneous incomplete span existence,
+selection dynamics, price formation, and deriving the
+interval condition, `jointLeafBoxLarge`, or the group
+hypotheses from primitives remain OPEN. A different
+bundle equilibrium is not ruled out by the obstruction,
+and no such claim is made. No new primitive is
+introduced.
+
+Overlap audit, exact names reused.
+`seqEquilibrium_offset` for the repaired equilibrium,
+`seqOffsetPlans_financing` for financing invariance,
+`seqOffsetPlans_bundle` and
+`seqOffsetPlans_bundle_utility` for identical bundles
+and utility, `seqEquilibrium_sameBundle_offset` for
+necessity, `seqEquilibrium_groupAvg_bond_condition`
+for averaging and both of its equivalences,
+`incEquilibrium_iff_bond_zero_of_seqEquilibrium`
+inside that R39 composition,
+`jointLeaf_sequential_market_exists` for conditional
+existence, `twoGroupStrict_pairOffset_witnesses` and
+`twoGroupStrict_group_hypotheses` for the witness,
+`twoGroup_seqEquilibrium_of` and
+`twoGroup_within_and_across` for the NEGATIVE, and
+`twoGroupStrict_boxLarge` and `twoGroupJoint_boxLarge`
+for box largeness in the two instances. R39, R44, R45
+and R46 are composed by name, not rederived.
+
+Leak table, R52.
+* Consumption bundle and utility: PAID unchanged,
+  household by household, in the repair construction
+  and the witness, and by the same bundle hypothesis
+  in necessity and the obstruction.
+* Contingent strip leg and bond leg: CANCEL in each
+  household financing sum under every offset, and
+  CANCEL in aggregate under clearing of the offset.
+  The strip purchase is paid at the root and credited
+  as resale proceeds at the node; the bond holding is
+  the offsetting financing position. The interval
+  condition records exactly when the false fibre strip
+  value can absorb the whole false aggregate financing
+  sum, leaving aggregate bond zero. No new cash is
+  created.
+* Averaging counterparty, bilateral trade counterparty,
+  sector profit receiver, output buyer, investment
+  supplier and strip issuance counterparty: NOWHERE,
+  as before. Averaging is a symmetrisation of plans,
+  not a trade with a counterparty inside the model,
+  and the repair offset is a holdings reallocation
+  inside the same bundle class, not a bilateral trade
+  with a named counterparty.
+* Repaired individual bond holdings: generally
+  nonzero. Only the false aggregate is zero before
+  averaging, and only the averaged bond holdings are
+  all zero. Averaging is essential.
+* Prices and sector tuples: given in the boundary
+  theorems, existential only through
+  `jointLeaf_sequential_market_exists` in the
+  conditional existence theorem. Price formation and
+  selection dynamics: NOWHERE.
+
+Witness and NEGATIVE. The witness is the cross group
+pair offset between households `0` and `2` at `1 / 16`
+at the false node in the strictly concave two group
+economy. Its false aggregate financing sums are
+`1 / 4` at the false node and `3 / 4` at the true node,
+strictly inside the interval with `R = 1` at both
+nodes, its false aggregate bond holding at the false
+node is `-1 / 16`, and its averaged plans do not form
+an incomplete span equilibrium. Repair concentrates
+contingent purchases at `1 / 4` and `3 / 4` as stated,
+repaired individual bond holdings at the false node
+are `-1 / 8` and `1 / 8`, and repair followed by
+averaging gives an incomplete span equilibrium in a
+genuinely heterogeneous two group instance. The
+NEGATIVE drops exactly the upper bound: explicit
+linear two group plans, equal to `twoGroupBondPlans`
+except false group bond `1 / 2` and true group bond
+`-1 / 2` at the false node, root goods `3 / 4` and
+`5 / 4`, and leaf goods `1` below the false node for
+both groups, form a sequential equilibrium by
+`twoGroup_seqEquilibrium_of` composed by name, satisfy
+the group hypotheses and the lower bound, but have
+false aggregate financing sum `5 / 4` at the false node
+against `R = 1`. No same bundle equilibrium at the
+same prices has the bond condition, and no such
+equilibrium has averaged incomplete span plans. A
+different bundle equilibrium is not ruled out. -/
+
+/-- False group aggregate financing sum at a node: the
+sum over the false fibre of bond holding plus strip
+value of contingent purchases. -/
+def seqFalseFinancing (group : I -> Bool)
+    (P : SeqPrices D L G K)
+    (plans : I -> SeqPlan D L G K) (d : D) : ℝ :=
+  ∑ m : {m // group m = false},
+    ((plans m.1).b d
+      + ∑ k, P.r1 d k * (plans m.1).a1 d k)
+
+/-- Total contingent strip price at a node. -/
+def seqStripPriceSum (P : SeqPrices D L G K)
+    (d : D) : ℝ :=
+  ∑ k, P.r1 d k
+
+/-- The exact repair interval condition at every node:
+the false aggregate financing sum lies between zero
+and the total contingent strip price. -/
+def seqRepairInterval (group : I -> Bool)
+    (P : SeqPrices D L G K)
+    (plans : I -> SeqPlan D L G K) : Prop :=
+  ∀ d, 0 ≤ seqFalseFinancing group P plans d
+    ∧ seqFalseFinancing group P plans d
+      ≤ seqStripPriceSum P d
+
+/-- Explicit repair share at a node: zero when the
+total strip price is zero, otherwise the false
+aggregate financing sum divided by the total strip
+price. -/
+def seqRepairShare (group : I -> Bool)
+    (P : SeqPrices D L G K)
+    (plans : I -> SeqPlan D L G K) (d : D) : ℝ :=
+  if seqStripPriceSum P d = 0 then 0
+  else seqFalseFinancing group P plans d
+    / seqStripPriceSum P d
+
+/-- Explicit repair offset: contingent purchases are
+concentrated at the repair share on the false fibre
+representative `i0`, at one minus the repair share on
+the true fibre representative `i1`, and at zero on
+every other household. The offset is the concentrated
+target minus the original contingent purchase. -/
+def seqRepairDelta [DecidableEq I] (group : I -> Bool)
+    (P : SeqPrices D L G K)
+    (plans : I -> SeqPlan D L G K) (i0 i1 : I) :
+    I -> D -> K -> ℝ :=
+  fun i d k =>
+    (if i = i0 then seqRepairShare group P plans d
+      else if i = i1 then
+        1 - seqRepairShare group P plans d
+      else 0)
+      - (plans i).a1 d k
+
+/-- The R39 group hypotheses as one named bundle: both
+fibres nonempty, identical ordinal ranking within each
+group, and identical theta, root, intermediate and
+leaf resources within each group. -/
+def seqTwoGroupHypotheses
+    (J : JointLeafEconomy I K D L G)
+    (group : I -> Bool) : Prop :=
+  (∃ i, group i = false)
+    ∧ (∃ i, group i = true)
+    ∧ (∀ i j, group i = group j ->
+        ∀ c c' : Node D L -> G -> ℝ,
+          J.E.U i c ≤ J.E.U i c'
+            ↔ J.E.U j c ≤ J.E.U j c')
+    ∧ (∀ i j, group i = group j ->
+        ∀ k, J.E.theta i k = J.E.theta j k)
+    ∧ (∀ i j, group i = group j ->
+        ∀ g, J.E.omegaRoot i g = J.E.omegaRoot j g)
+    ∧ (∀ i j, group i = group j ->
+        ∀ d g, J.E.omegaMid i d g = J.E.omegaMid j d g)
+    ∧ ∀ i j, group i = group j ->
+        ∀ d e g, J.E.endowLeaf i d e g
+          = J.E.endowLeaf j d e g
+
+/-- Total contingent strip price is nonnegative, since
+every contingent strip price is nonnegative. -/
+theorem seqStripPriceSum_nonneg
+    (P : SeqPrices D L G K) (d : D) :
+    0 ≤ seqStripPriceSum P d :=
+  Finset.sum_nonneg fun k _ => P.r1_nonneg d k
+
+/-- Under the interval condition at a node, repair
+share times total strip price is exactly the false
+aggregate financing sum, including the zero strip
+price case where the financing sum is forced to zero. -/
+theorem seqRepairShare_mul (group : I -> Bool)
+    (P : SeqPrices D L G K)
+    (plans : I -> SeqPlan D L G K) (d : D)
+    (h0 : 0 ≤ seqFalseFinancing group P plans d)
+    (hle : seqFalseFinancing group P plans d
+      ≤ seqStripPriceSum P d) :
+    seqRepairShare group P plans d
+        * seqStripPriceSum P d
+      = seqFalseFinancing group P plans d := by
+  unfold seqRepairShare
+  by_cases hR : seqStripPriceSum P d = 0
+  · rw [if_pos hR, hR]
+    simp only [zero_mul]
+    linarith
+  · rw [if_neg hR]
+    exact div_mul_cancel₀ _ hR
+
+/-- Under the interval condition at a node, the repair
+share lies between zero and one. -/
+theorem seqRepairShare_mem (group : I -> Bool)
+    (P : SeqPrices D L G K)
+    (plans : I -> SeqPlan D L G K) (d : D)
+    (h0 : 0 ≤ seqFalseFinancing group P plans d)
+    (hle : seqFalseFinancing group P plans d
+      ≤ seqStripPriceSum P d) :
+    0 ≤ seqRepairShare group P plans d
+      ∧ seqRepairShare group P plans d ≤ 1 := by
+  unfold seqRepairShare
+  by_cases hR : seqStripPriceSum P d = 0
+  · rw [if_pos hR]
+    norm_num
+  · rw [if_neg hR]
+    have hRpos : 0 < seqStripPriceSum P d :=
+      lt_of_le_of_ne (seqStripPriceSum_nonneg P d)
+        (Ne.symm hR)
+    exact ⟨div_nonneg h0 hRpos.le,
+      div_le_one_of_le₀ hle hRpos.le⟩
+
+/-- False aggregate financing decomposition, PROVED as
+stated: the financing sum is the false aggregate bond
+holding plus the strip value of the false aggregate
+contingent purchases. -/
+theorem seqFalseFinancing_eq (group : I -> Bool)
+    (P : SeqPrices D L G K)
+    (plans : I -> SeqPlan D L G K) (d : D) :
+    seqFalseFinancing group P plans d
+      = (∑ m : {m // group m = false}, (plans m.1).b d)
+        + ∑ k, P.r1 d k
+            * ∑ m : {m // group m = false},
+                (plans m.1).a1 d k := by
+  unfold seqFalseFinancing
+  rw [Finset.sum_add_distrib]
+  congr 1
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [Finset.mul_sum]
+
+/-- False aggregate financing invariance under a
+general offset, PROVED as stated by composing
+`seqOffsetPlans_financing` by name household by
+household. -/
+theorem seqFalseFinancing_offset (group : I -> Bool)
+    (P : SeqPrices D L G K)
+    (plans : I -> SeqPlan D L G K)
+    (delta : I -> D -> K -> ℝ) (d : D) :
+    seqFalseFinancing group P
+        (seqOffsetPlans plans delta P) d
+      = seqFalseFinancing group P plans d := by
+  unfold seqFalseFinancing
+  apply Finset.sum_congr rfl
+  intro m _
+  have h := seqOffsetPlans_financing plans delta P m.1 d
+  linarith
+
+/-- Same bundle repair construction, PROVED as stated.
+With both fibres nonempty, a sequential equilibrium
+and the interval condition at every node, there are
+representatives in the two fibres, the explicit repair
+share and the explicit repair offset concentrating
+contingent purchases on the representatives, such that
+the offset plans form a sequential equilibrium at the
+same prices and sector tuples, have the same bundle
+and utility household by household, and have false
+group aggregate bond holding zero at every node.
+Composes `seqEquilibrium_offset`,
+`seqOffsetPlans_bundle_utility` and
+`seqOffsetPlans_financing` through
+`seqFalseFinancing_offset` by name. -/
+theorem seqSameBundle_repair_construction
+    [DecidableEq I]
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (i0 i1 : I) (hi0 : group i0 = false)
+    (hi1 : group i1 = true)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans)
+    (hinterval : seqRepairInterval group P plans) :
+    ∃ (t : D -> ℝ)
+        (delta : I -> D -> K -> ℝ)
+        (repaired : I -> SeqPlan D L G K),
+      t = seqRepairShare group P plans
+      ∧ delta = seqRepairDelta group P plans i0 i1
+      ∧ repaired = seqOffsetPlans plans delta P
+      ∧ (∀ d, 0 ≤ t d ∧ t d ≤ 1)
+      ∧ (∀ d, t d * seqStripPriceSum P d
+          = seqFalseFinancing group P plans d)
+      ∧ (∀ d k, (repaired i0).a1 d k = t d)
+      ∧ (∀ d k, (repaired i1).a1 d k = 1 - t d)
+      ∧ (∀ i, i ≠ i0 -> i ≠ i1 ->
+          ∀ d k, (repaired i).a1 d k = 0)
+      ∧ seqEquilibrium J P z repaired
+      ∧ (∀ i, seqBundle (repaired i)
+          = seqBundle (plans i))
+      ∧ (∀ i, J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (seqBundle (repaired i)))
+          = J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z)
+              (seqBundle (plans i))))
+      ∧ ∀ d, ∑ m : {m // group m = false},
+          (repaired m.1).b d = 0 := by
+  have hi01 : i0 ≠ i1 := by
+    intro h
+    rw [h, hi1] at hi0
+    exact Bool.noConfusion hi0
+  set t : D -> ℝ := seqRepairShare group P plans with ht
+  set delta : I -> D -> K -> ℝ :=
+    seqRepairDelta group P plans i0 i1 with hdelta
+  set repaired : I -> SeqPlan D L G K :=
+    seqOffsetPlans plans delta P with hrepaired
+  have htmem : ∀ d, 0 ≤ t d ∧ t d ≤ 1 :=
+    fun d => seqRepairShare_mem group P plans d
+      (hinterval d).1 (hinterval d).2
+  have htmul : ∀ d, t d * seqStripPriceSum P d
+      = seqFalseFinancing group P plans d :=
+    fun d => seqRepairShare_mul group P plans d
+      (hinterval d).1 (hinterval d).2
+  have ha1 : ∀ i d k, (repaired i).a1 d k
+      = if i = i0 then t d
+        else if i = i1 then 1 - t d else 0 := by
+    intro i d k
+    show (plans i).a1 d k + delta i d k = _
+    rw [hdelta]
+    unfold seqRepairDelta
+    simp only [ht]
+    ring
+  have hclear : ∀ d k, ∑ i, delta i d k = 0 := by
+    intro d k
+    have htarget : (∑ i, (if i = i0 then t d
+          else if i = i1 then 1 - t d else 0)) = 1 := by
+      have hsplit : ∀ i : I,
+          (if i = i0 then t d
+            else if i = i1 then 1 - t d else 0)
+          = (if i = i0 then t d else 0)
+            + (if i = i1 then 1 - t d else 0) := by
+        intro i
+        by_cases h0 : i = i0
+        · subst h0
+          simp [hi01]
+        · by_cases h1 : i = i1 <;> simp [h0, h1]
+      rw [Finset.sum_congr rfl (fun i _ => hsplit i),
+        Finset.sum_add_distrib]
+      simp
+    have hbase : (∑ i, (plans i).a1 d k) = 1 :=
+      heq.2.2.2.2.2.2.2.1 d k
+    have hsum : (∑ i, delta i d k)
+        = (∑ i, (if i = i0 then t d
+            else if i = i1 then 1 - t d else 0))
+          - ∑ i, (plans i).a1 d k := by
+      rw [← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [hdelta]
+      unfold seqRepairDelta
+      rw [← ht]
+    rw [hsum, htarget, hbase, sub_self]
+  have ha1nn : ∀ i d k, 0 ≤ (repaired i).a1 d k := by
+    intro i d k
+    rw [ha1 i d k]
+    split_ifs
+    · exact (htmem d).1
+    · linarith [(htmem d).2]
+    · exact le_refl 0
+  have heqrep : seqEquilibrium J P z repaired :=
+    seqEquilibrium_offset J P z plans delta heq hclear
+      ha1nn
+  have hbond : ∀ d, ∑ m : {m // group m = false},
+        (repaired m.1).b d = 0 := by
+    intro d
+    have hfinrep : seqFalseFinancing group P repaired d
+        = seqFalseFinancing group P plans d :=
+      seqFalseFinancing_offset group P plans delta d
+    have hdecomp := seqFalseFinancing_eq group P repaired d
+    have haggA1 : ∀ k,
+        (∑ m : {m // group m = false},
+          (repaired m.1).a1 d k) = t d := by
+      intro k
+      rw [Finset.sum_eq_single ⟨i0, hi0⟩]
+      · rw [ha1 i0 d k]
+        simp
+      · intro m _ hm
+        have hm0 : m.1 ≠ i0 := by
+          intro h
+          apply hm
+          exact Subtype.ext h
+        have hm1 : m.1 ≠ i1 := by
+          intro h
+          rw [h, hi1] at m
+          exact Bool.noConfusion m.2
+        rw [ha1 m.1 d k]
+        simp [hm0, hm1]
+      · intro h
+        exact absurd (Finset.mem_univ ⟨i0, hi0⟩) h
+    have hstrip : (∑ k, P.r1 d k
+          * ∑ m : {m // group m = false},
+              (repaired m.1).a1 d k)
+        = seqFalseFinancing group P plans d := by
+      rw [Finset.sum_congr rfl (fun k _ => by
+        rw [haggA1 k])]
+      rw [← Finset.sum_mul]
+      exact htmul d
+    rw [hfinrep, hstrip] at hdecomp
+    linarith
+  refine ⟨t, delta, repaired, rfl, rfl,
+    rfl, htmem, htmul, fun d k => ?_, fun d k => ?_,
+    fun i hi0' hi1' d k => ?_, heqrep,
+    fun i => seqOffsetPlans_bundle plans delta P i,
+    fun i => (seqOffsetPlans_bundle_utility J z plans
+      delta P i).2, hbond⟩
+  · rw [ha1 i0 d k]
+    simp
+  · rw [ha1 i1 d k]
+    simp [Ne.symm hi01]
+  · rw [ha1 i d k]
+    simp [hi0', hi1']
+
+/-- Necessity of the interval condition, PROVED as
+stated. A same bundle sequential equilibrium at the
+same prices and sector tuples with false aggregate
+bond holding zero at a node forces the interval
+condition at that node for the original plans, and
+with the bond condition at every node forces the full
+interval condition. Composes
+`seqEquilibrium_sameBundle_offset` and
+`seqFalseFinancing_offset` by name. -/
+theorem seqSameBundle_bond_condition_interval_necessity
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans plans' : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans)
+    (heq' : seqEquilibrium J P z plans')
+    (hbundle : ∀ i, seqBundle (plans' i)
+      = seqBundle (plans i)) :
+    (∀ d, (∑ m : {m // group m = false},
+          (plans' m.1).b d) = 0 ->
+        0 ≤ seqFalseFinancing group P plans d
+          ∧ seqFalseFinancing group P plans d
+            ≤ seqStripPriceSum P d)
+    ∧ ((∀ d, ∑ m : {m // group m = false},
+          (plans' m.1).b d = 0) ->
+        seqRepairInterval group P plans) := by
+  obtain ⟨hplans', -, -⟩ :=
+    seqEquilibrium_sameBundle_offset J P z plans plans'
+      heq heq' hbundle
+  have hfin : ∀ d, seqFalseFinancing group P plans' d
+      = seqFalseFinancing group P plans d := by
+    intro d
+    rw [hplans']
+    exact seqFalseFinancing_offset group P plans _ d
+  have hpoint : ∀ d, (∑ m : {m // group m = false},
+        (plans' m.1).b d) = 0 ->
+      0 ≤ seqFalseFinancing group P plans d
+        ∧ seqFalseFinancing group P plans d
+          ≤ seqStripPriceSum P d := by
+    intro d hb0
+    have hdecomp := seqFalseFinancing_eq group P plans' d
+    rw [hfin d, hb0, zero_add] at hdecomp
+    have hA : ∀ k,
+        0 ≤ ∑ m : {m // group m = false},
+            (plans' m.1).a1 d k
+        ∧ (∑ m : {m // group m = false},
+            (plans' m.1).a1 d k) ≤ 1 := by
+      intro k
+      have hnn : ∀ i, 0 ≤ (plans' i).a1 d k :=
+        fun i => (heq'.2.1 i).1.2.2.2.2.1 d k
+      refine ⟨Finset.sum_nonneg fun m _ => hnn m.1, ?_⟩
+      have hsplit :
+          (∑ m : {m // group m = false},
+              (plans' m.1).a1 d k)
+            + (∑ m : {m // group m = true},
+                (plans' m.1).a1 d k)
+          = ∑ i, (plans' i).a1 d k := by
+        have h := Fintype.sum_fiberwise group
+          (fun i => (plans' i).a1 d k)
+        rw [Fintype.sum_bool] at h
+        linarith
+      have hclear : (∑ i, (plans' i).a1 d k) = 1 :=
+        heq'.2.2.2.2.2.2.2.1 d k
+      have htrue_nn :
+          0 ≤ ∑ m : {m // group m = true},
+              (plans' m.1).a1 d k :=
+        Finset.sum_nonneg fun m _ => hnn m.1
+      linarith
+    have hstrip0 : 0 ≤ ∑ k, P.r1 d k
+          * ∑ m : {m // group m = false},
+              (plans' m.1).a1 d k :=
+      Finset.sum_nonneg fun k _ =>
+        mul_nonneg (P.r1_nonneg d k) (hA k).1
+    have hstrip_le : (∑ k, P.r1 d k
+          * ∑ m : {m // group m = false},
+              (plans' m.1).a1 d k)
+        ≤ seqStripPriceSum P d := by
+      unfold seqStripPriceSum
+      calc (∑ k, P.r1 d k
+              * ∑ m : {m // group m = false},
+                  (plans' m.1).a1 d k)
+          ≤ ∑ k, P.r1 d k * 1 :=
+            Finset.sum_le_sum fun k _ =>
+              mul_le_mul_of_nonneg_left (hA k).2
+                (P.r1_nonneg d k)
+        _ = ∑ k, P.r1 d k := by simp
+    rw [← hdecomp]
+    exact ⟨hstrip0, hstrip_le⟩
+  exact ⟨hpoint, fun hall d => hpoint d (hall d)⟩
+
+/-- Exact same bundle bond condition boundary, PROVED
+as stated: with both fibres nonempty, existence of a
+same bundle sequential equilibrium at the same prices
+and sector tuples with false aggregate bond holding
+zero at every node is equivalent to the interval
+condition at every node. -/
+theorem seqSameBundle_bond_condition_exists_iff
+    [DecidableEq I]
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (hfalse : ∃ i, group i = false)
+    (htrue : ∃ i, group i = true)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) :
+    (∃ plans' : I -> SeqPlan D L G K,
+        seqEquilibrium J P z plans'
+        ∧ (∀ i, seqBundle (plans' i)
+            = seqBundle (plans i))
+        ∧ ∀ d, ∑ m : {m // group m = false},
+            (plans' m.1).b d = 0)
+      ↔ seqRepairInterval group P plans := by
+  constructor
+  · rintro ⟨plans', heq', hbundle, hb0⟩
+    exact (seqSameBundle_bond_condition_interval_necessity
+      J group P z plans plans' heq heq' hbundle).2 hb0
+  · intro hinterval
+    obtain ⟨i0, hi0⟩ := hfalse
+    obtain ⟨i1, hi1⟩ := htrue
+    obtain ⟨-, -, repaired, -, -, -, -, -, -, -, -,
+      heqrep, hbundle, -, hb0⟩ :=
+      seqSameBundle_repair_construction J group i0 i1
+        hi0 hi1 P z plans heq hinterval
+    exact ⟨repaired, heqrep, hbundle, hb0⟩
+
+/-- Averaged repair, PROVED as stated under the R39
+group hypotheses. The interval condition gives
+repaired same bundle plans with the bond condition and
+averaged plans retaining every R39 conjunct, with every
+averaged bond holding zero and an incomplete span
+equilibrium. Composes the repair construction and
+`seqEquilibrium_groupAvg_bond_condition` by name. -/
+theorem seqSameBundle_repair_groupAvg
+    [DecidableEq I]
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (hgroup : seqTwoGroupHypotheses J group)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans)
+    (hinterval : seqRepairInterval group P plans) :
+    ∃ repaired avg : I -> SeqPlan D L G K,
+      seqEquilibrium J P z repaired
+      ∧ (∀ i, seqBundle (repaired i)
+          = seqBundle (plans i))
+      ∧ (∀ i, J.E.U i (planLeafWithDividends
+            (sectorOutMid z) (sectorOutLeaf z)
+            (seqBundle (repaired i)))
+          = J.E.U i (planLeafWithDividends
+              (sectorOutMid z) (sectorOutLeaf z)
+              (seqBundle (plans i))))
+      ∧ (∀ d, ∑ m : {m // group m = false},
+          (repaired m.1).b d = 0)
+      ∧ seqEquilibrium J P z avg
+      ∧ (∀ i j, group i = group j -> avg i = avg j)
+      ∧ (∀ i j d, group i = group j ->
+          (avg i).b d = (avg j).b d)
+      ∧ (∀ (b : Bool) (d : D) (i0 : I), group i0 = b ->
+          (Fintype.card {i // group i = b} : ℝ)
+              * (avg i0).b d
+            = ∑ m : {m // group m = b},
+                (repaired m.1).b d)
+      ∧ (∀ (d : D) (i0 i1 : I), group i0 = false ->
+          group i1 = true ->
+          (Fintype.card {i // group i = false} : ℝ)
+              * (avg i0).b d
+            + (Fintype.card {i // group i = true} : ℝ)
+              * (avg i1).b d = 0)
+      ∧ ((∀ d, ∑ m : {m // group m = false},
+            (repaired m.1).b d = 0)
+          ↔ ∀ i d, (avg i).b d = 0)
+      ∧ ((∀ i d, (avg i).b d = 0)
+          ↔ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i)))
+      ∧ (∀ i d, (avg i).b d = 0)
+      ∧ incEquilibrium J P z
+          (fun i => incPlanOfSeq (avg i)) := by
+  obtain ⟨hfalse, htrue, hRank, hTheta, hOmegaRoot,
+    hOmegaMid, hOmegaLeaf⟩ := hgroup
+  obtain ⟨i0, hi0⟩ := hfalse
+  obtain ⟨i1, hi1⟩ := htrue
+  obtain ⟨-, -, repaired, -, -, -, -, -, -, -, -,
+    heqrep, hbundle, hutility, hb0⟩ :=
+    seqSameBundle_repair_construction J group i0 i1
+      hi0 hi1 P z plans heq hinterval
+  obtain ⟨avg, heqavg, hcommon, hbondconst, hagg,
+    hclearform, hiff1, hiff2⟩ :=
+    seqEquilibrium_groupAvg_bond_condition J group
+      hfalse htrue hRank hTheta hOmegaRoot hOmegaMid
+      hOmegaLeaf P z repaired heqrep
+  have hallzero : ∀ i d, (avg i).b d = 0 := hiff1.mp hb0
+  exact ⟨repaired, avg, heqrep, hbundle, hutility, hb0,
+    heqavg, hcommon, hbondconst, hagg, hclearform,
+    hiff1, hiff2, hallzero, hiff2.mp hallzero⟩
+
+/-- Averaged obstruction, PROVED as stated under the
+R39 group hypotheses. If the interval condition fails
+at some node, every same bundle sequential equilibrium
+at the same prices and sector tuples has nonzero false
+aggregate bond holding at that node, and its averaged
+plans, retaining every R39 conjunct, do not form an
+incomplete span equilibrium. -/
+theorem seqSameBundle_interval_failure_groupAvg_obstruction
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (hgroup : seqTwoGroupHypotheses J group)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans)
+    (hfail : ∃ d,
+      seqFalseFinancing group P plans d < 0
+        ∨ seqStripPriceSum P d
+          < seqFalseFinancing group P plans d) :
+    ∃ d, ∀ plans' : I -> SeqPlan D L G K,
+      seqEquilibrium J P z plans' ->
+      (∀ i, seqBundle (plans' i)
+        = seqBundle (plans i)) ->
+      (∑ m : {m // group m = false},
+          (plans' m.1).b d) ≠ 0
+      ∧ ∃ avg : I -> SeqPlan D L G K,
+          seqEquilibrium J P z avg
+          ∧ (∀ i j, group i = group j -> avg i = avg j)
+          ∧ (∀ i j d', group i = group j ->
+              (avg i).b d' = (avg j).b d')
+          ∧ (∀ (b : Bool) (d' : D) (i0 : I),
+              group i0 = b ->
+              (Fintype.card {i // group i = b} : ℝ)
+                  * (avg i0).b d'
+                = ∑ m : {m // group m = b},
+                    (plans' m.1).b d')
+          ∧ (∀ (d' : D) (i0 i1 : I),
+              group i0 = false -> group i1 = true ->
+              (Fintype.card {i // group i = false} : ℝ)
+                  * (avg i0).b d'
+                + (Fintype.card {i // group i = true} : ℝ)
+                  * (avg i1).b d' = 0)
+          ∧ ((∀ d', ∑ m : {m // group m = false},
+                (plans' m.1).b d' = 0)
+              ↔ ∀ i d', (avg i).b d' = 0)
+          ∧ ((∀ i d', (avg i).b d' = 0)
+              ↔ incEquilibrium J P z
+                  (fun i => incPlanOfSeq (avg i)))
+          ∧ ¬ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i)) := by
+  obtain ⟨hfalse, htrue, hRank, hTheta, hOmegaRoot,
+    hOmegaMid, hOmegaLeaf⟩ := hgroup
+  obtain ⟨d, hd⟩ := hfail
+  refine ⟨d, fun plans' heq' hbundle => ?_⟩
+  have hnecessity :=
+    (seqSameBundle_bond_condition_interval_necessity
+      J group P z plans plans' heq heq' hbundle).1 d
+  have hbne : (∑ m : {m // group m = false},
+        (plans' m.1).b d) ≠ 0 := by
+    intro hb0
+    obtain ⟨h0, hle⟩ := hnecessity hb0
+    rcases hd with hlt | hlt <;> linarith
+  obtain ⟨avg, heqavg, hcommon, hbondconst, hagg,
+    hclearform, hiff1, hiff2⟩ :=
+    seqEquilibrium_groupAvg_bond_condition J group
+      hfalse htrue hRank hTheta hOmegaRoot hOmegaMid
+      hOmegaLeaf P z plans' heq'
+  refine ⟨hbne, avg, heqavg, hcommon, hbondconst, hagg,
+    hclearform, hiff1, hiff2, fun hinc => ?_⟩
+  have hallzero : ∀ i d', (avg i).b d' = 0 :=
+    hiff2.mpr hinc
+  exact hbne (hiff1.mpr hallzero d)
+
+/-- Conditional incomplete span existence, PROVED as
+stated. Under `jointLeafBoxLarge`, the R39 group
+hypotheses and the interval condition at every
+sequential equilibrium, there are prices, sector
+tuples, a sequential equilibrium, repaired same bundle
+plans with the bond condition, and averaged plans
+retaining the R39 conclusions with every averaged bond
+holding zero and an incomplete span equilibrium.
+Composes `jointLeaf_sequential_market_exists` by name.
+The interval condition is assumed at every sequential
+equilibrium, not derived. -/
+theorem jointLeaf_sameBundle_repair_inc_exists
+    [DecidableEq I] [DecidableEq L]
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (hM : jointLeafBoxLarge J)
+    (hgroup : seqTwoGroupHypotheses J group)
+    (hinterval_all : ∀ (P : SeqPrices D L G K)
+        (z : K -> TreeTuple D L G)
+        (plans : I -> SeqPlan D L G K),
+        seqEquilibrium J P z plans ->
+        seqRepairInterval group P plans) :
+    ∃ (P : SeqPrices D L G K)
+        (z : K -> TreeTuple D L G)
+        (plans repaired avg : I -> SeqPlan D L G K),
+      seqEquilibrium J P z plans
+      ∧ seqRepairInterval group P plans
+      ∧ seqEquilibrium J P z repaired
+      ∧ (∀ i, seqBundle (repaired i)
+          = seqBundle (plans i))
+      ∧ (∀ d, ∑ m : {m // group m = false},
+          (repaired m.1).b d = 0)
+      ∧ seqEquilibrium J P z avg
+      ∧ (∀ i j, group i = group j -> avg i = avg j)
+      ∧ (∀ i d, (avg i).b d = 0)
+      ∧ incEquilibrium J P z
+          (fun i => incPlanOfSeq (avg i)) := by
+  obtain ⟨P, z, plans, heq⟩ :=
+    jointLeaf_sequential_market_exists J hM
+  have hinterval := hinterval_all P z plans heq
+  obtain ⟨repaired, avg, heqrep, hbundle, -, hb0,
+    heqavg, hcommon, -, -, -, -, -, hallzero, hinc⟩ :=
+    seqSameBundle_repair_groupAvg J group hgroup P z
+      plans heq hinterval
+  exact ⟨P, z, plans, repaired, avg, heq, hinterval,
+    heqrep, hbundle, hb0, heqavg, hcommon, hallzero,
+    hinc⟩
+
+/-- `incZeroBondEconomy` implies the interval
+condition at any given sequential equilibrium, PROVED
+as stated by necessity applied to that equilibrium
+itself. No converse economy claim is made. -/
+theorem incZeroBondEconomy_interval
+    (J : JointLeafEconomy I K D L G) (group : I -> Bool)
+    (hzero : incZeroBondEconomy J)
+    (P : SeqPrices D L G K)
+    (z : K -> TreeTuple D L G)
+    (plans : I -> SeqPlan D L G K)
+    (heq : seqEquilibrium J P z plans) :
+    seqRepairInterval group P plans := by
+  apply (seqSameBundle_bond_condition_interval_necessity
+    J group P z plans plans heq heq
+    (fun i => rfl)).2
+  intro d
+  apply Finset.sum_eq_zero
+  intro m _
+  exact hzero P z plans heq m.1 d
+
+/-- Cross group pair offset plans in the strictly
+concave two group economy: the base plans offset
+between households `0` and `2` at `1 / 16` at the
+false node. -/
+def twoGroupStrictPairCrossPlans :
+    Fin 4 -> SeqPlan Bool Bool Unit Unit :=
+  seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices
+
+/-- Two group witness, PROVED as stated composing
+`twoGroupStrict_pairOffset_witnesses`,
+`twoGroupStrict_group_hypotheses`, the repair
+construction and `seqEquilibrium_groupAvg_bond_condition`
+by name. The cross offset equilibrium has false
+aggregate financing sums `1 / 4` and `3 / 4`, strictly
+inside the interval with total strip price `1` at both
+nodes, false aggregate bond holding `-1 / 16` at the
+false node, and averaged plans that do not form an
+incomplete span equilibrium. Repair concentrates
+contingent purchases at `1 / 4` and `3 / 4`, repaired
+individual bond holdings at the false node are `-1 / 8`
+and `1 / 8`, so averaging is essential, and repair
+followed by averaging gives averaged bond holdings
+zero and an incomplete span equilibrium in a genuinely
+heterogeneous two group instance. -/
+theorem twoGroupStrict_sameBundle_repair_witness :
+    ∃ repaired avg avgCross :
+        Fin 4 -> SeqPlan Bool Bool Unit Unit,
+      seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          twoGroupStrictPairCrossPlans
+      ∧ seqFalseFinancing twoGroupGroup twoGroupPrices
+            twoGroupStrictPairCrossPlans false = 1 / 4
+      ∧ seqFalseFinancing twoGroupGroup twoGroupPrices
+            twoGroupStrictPairCrossPlans true = 3 / 4
+      ∧ seqStripPriceSum twoGroupPrices false = 1
+      ∧ seqStripPriceSum twoGroupPrices true = 1
+      ∧ 0 < seqFalseFinancing twoGroupGroup
+            twoGroupPrices twoGroupStrictPairCrossPlans
+            false
+      ∧ seqFalseFinancing twoGroupGroup twoGroupPrices
+            twoGroupStrictPairCrossPlans false
+          < seqStripPriceSum twoGroupPrices false
+      ∧ 0 < seqFalseFinancing twoGroupGroup
+            twoGroupPrices twoGroupStrictPairCrossPlans
+            true
+      ∧ seqFalseFinancing twoGroupGroup twoGroupPrices
+            twoGroupStrictPairCrossPlans true
+          < seqStripPriceSum twoGroupPrices true
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          (twoGroupStrictPairCrossPlans m.1).b false)
+          = -1 / 16
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector avgCross
+      ∧ (∀ i j : Fin 4, twoGroupGroup i
+            = twoGroupGroup j -> avgCross i = avgCross j)
+      ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (fun i => incPlanOfSeq (avgCross i))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector repaired
+      ∧ (∀ i, seqBundle (repaired i)
+          = seqBundle (twoGroupStrictPairCrossPlans i))
+      ∧ (∀ i, twoGroupStrictJointEconomy.E.U i
+            (planLeafWithDividends
+              (sectorOutMid cornerSector)
+              (sectorOutLeaf cornerSector)
+              (seqBundle (repaired i)))
+          = twoGroupStrictJointEconomy.E.U i
+              (planLeafWithDividends
+                (sectorOutMid cornerSector)
+                (sectorOutLeaf cornerSector)
+                (seqBundle
+                  (twoGroupStrictPairCrossPlans i))))
+      ∧ (∀ d, ∑ m : {m : Fin 4 //
+            twoGroupGroup m = false},
+          (repaired m.1).b d = 0)
+      ∧ (repaired 0).a1 false () = 1 / 4
+      ∧ (repaired 0).a1 true () = 3 / 4
+      ∧ (repaired 2).a1 false () = 3 / 4
+      ∧ (repaired 2).a1 true () = 1 / 4
+      ∧ (∀ i : Fin 4, i ≠ 0 -> i ≠ 2 ->
+          ∀ d k, (repaired i).a1 d k = 0)
+      ∧ (repaired 0).b false = -1 / 8
+      ∧ (repaired 1).b false = 1 / 8
+      ∧ seqEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector avg
+      ∧ (∀ i j : Fin 4, twoGroupGroup i
+            = twoGroupGroup j -> avg i = avg j)
+      ∧ (∀ i j d, twoGroupGroup i = twoGroupGroup j ->
+          (avg i).b d = (avg j).b d)
+      ∧ (∀ (b : Bool) (d : Bool) (i0 : Fin 4),
+          twoGroupGroup i0 = b ->
+          (Fintype.card {i : Fin 4 //
+              twoGroupGroup i = b} : ℝ)
+              * (avg i0).b d
+            = ∑ m : {m : Fin 4 // twoGroupGroup m = b},
+                (repaired m.1).b d)
+      ∧ (∀ (d : Bool) (i0 i1 : Fin 4),
+          twoGroupGroup i0 = false ->
+          twoGroupGroup i1 = true ->
+          (Fintype.card {i : Fin 4 //
+              twoGroupGroup i = false} : ℝ)
+              * (avg i0).b d
+            + (Fintype.card {i : Fin 4 //
+                twoGroupGroup i = true} : ℝ)
+              * (avg i1).b d = 0)
+      ∧ ((∀ d, ∑ m : {m : Fin 4 //
+            twoGroupGroup m = false},
+            (repaired m.1).b d = 0)
+          ↔ ∀ i d, (avg i).b d = 0)
+      ∧ ((∀ i d, (avg i).b d = 0)
+          ↔ incEquilibrium twoGroupStrictJointEconomy
+              twoGroupPrices cornerSector
+              (fun i => incPlanOfSeq (avg i)))
+      ∧ (∀ i d, (avg i).b d = 0)
+      ∧ incEquilibrium twoGroupStrictJointEconomy
+          twoGroupPrices cornerSector
+          (fun i => incPlanOfSeq (avg i))
+      ∧ seqTwoGroupHypotheses
+          twoGroupStrictJointEconomy twoGroupGroup
+      ∧ twoGroupStrictUtility 0
+            (fun n g =>
+              twoGroupStrictBaseConsumption 0 n g
+              + if n = Sum.inr (Sum.inl true)
+                then 1 else 0)
+          < twoGroupStrictUtility 0
+              (fun n g =>
+                twoGroupStrictBaseConsumption 0 n g
+                + if n = Sum.inr (Sum.inl false)
+                  then 1 else 0)
+      ∧ twoGroupStrictUtility 2
+            (fun n g =>
+              twoGroupStrictBaseConsumption 2 n g
+              + if n = Sum.inr (Sum.inl false)
+                then 1 else 0)
+          < twoGroupStrictUtility 2
+              (fun n g =>
+                twoGroupStrictBaseConsumption 2 n g
+                + if n = Sum.inr (Sum.inl true)
+                  then 1 else 0)
+      ∧ twoGroupStrictJointEconomy.E.omegaMid 0 false ()
+          ≠ twoGroupStrictJointEconomy.E.omegaMid 2
+            false ()
+      ∧ jointLeafBoxLarge twoGroupStrictJointEconomy := by
+  have hhyp := twoGroupStrict_group_hypotheses
+  obtain ⟨hfalse, htrue, -, -, hRank, hTheta,
+    hOmegaRoot, hOmegaMid, hOmegaLeaf, hrev0, hrev2,
+    hmidNe⟩ := hhyp
+  have hgroup : seqTwoGroupHypotheses
+      twoGroupStrictJointEconomy twoGroupGroup :=
+    ⟨hfalse, htrue, hRank, hTheta, hOmegaRoot,
+      hOmegaMid, hOmegaLeaf⟩
+  have heqCross : seqEquilibrium
+      twoGroupStrictJointEconomy twoGroupPrices
+      cornerSector twoGroupStrictPairCrossPlans :=
+    twoGroupStrict_pairOffset_witnesses.1
+  have haggCross :
+      (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          (twoGroupStrictPairCrossPlans m.1).b false)
+        = -1 / 16 :=
+    twoGroupStrict_pairOffset_witnesses.2.1
+  obtain ⟨avgCross, heqAvgCross, hcommonCross,
+    hnotIncCross⟩ :=
+    twoGroupStrict_pairOffset_witnesses.2.2.1
+  have huniv : (Finset.univ :
+        Finset {m : Fin 4 // twoGroupGroup m = false})
+      = {⟨0, rfl⟩, ⟨1, rfl⟩} := by decide
+  have hFfalse : seqFalseFinancing twoGroupGroup
+        twoGroupPrices twoGroupStrictPairCrossPlans
+        false = 1 / 4 := by
+    unfold seqFalseFinancing
+    rw [huniv, Finset.sum_pair (by decide)]
+    norm_num [twoGroupStrictPairCrossPlans,
+      seqOffsetPlans, seqPairOffsetDelta,
+      twoGroupStrictBasePlans, twoGroupBasePlan,
+      twoGroupGroup, twoGroupPrices,
+      Finset.univ_unique]
+  have hFtrue : seqFalseFinancing twoGroupGroup
+        twoGroupPrices twoGroupStrictPairCrossPlans
+        true = 3 / 4 := by
+    unfold seqFalseFinancing
+    rw [huniv, Finset.sum_pair (by decide)]
+    norm_num [twoGroupStrictPairCrossPlans,
+      seqOffsetPlans, seqPairOffsetDelta,
+      twoGroupStrictBasePlans, twoGroupBasePlan,
+      twoGroupGroup, twoGroupPrices,
+      Finset.univ_unique]
+  have hRfalse : seqStripPriceSum twoGroupPrices
+        false = 1 := by
+    norm_num [seqStripPriceSum, twoGroupPrices,
+      Finset.univ_unique]
+  have hRtrue : seqStripPriceSum twoGroupPrices
+        true = 1 := by
+    norm_num [seqStripPriceSum, twoGroupPrices,
+      Finset.univ_unique]
+  have hinterval : seqRepairInterval twoGroupGroup
+      twoGroupPrices twoGroupStrictPairCrossPlans := by
+    intro d
+    cases d
+    · rw [hFfalse, hRfalse]
+      norm_num
+    · rw [hFtrue, hRtrue]
+      norm_num
+  obtain ⟨t, delta, repaired, ht,
+    hdelta, hrepaired, -, -, ha1i0, ha1i1, ha1other,
+    heqrep, hbundle, hutility, hb0⟩ :=
+    seqSameBundle_repair_construction
+      twoGroupStrictJointEconomy twoGroupGroup
+      0 2 rfl rfl twoGroupPrices cornerSector
+      twoGroupStrictPairCrossPlans heqCross hinterval
+  have htfalse : t false = 1 / 4 := by
+    rw [ht]
+    unfold seqRepairShare
+    rw [hRfalse, hFfalse]
+    norm_num
+  have httrue : t true = 3 / 4 := by
+    rw [ht]
+    unfold seqRepairShare
+    rw [hRtrue, hFtrue]
+    norm_num
+  have hb0rep : (repaired 0).b false = -1 / 8 := by
+    have hfin := seqOffsetPlans_financing
+      twoGroupStrictPairCrossPlans delta twoGroupPrices
+      0 false
+    rw [← hrepaired] at hfin
+    have ha1 : (repaired 0).a1 false () = 1 / 4 := by
+      rw [ha1i0 false ()]
+      exact htfalse
+    norm_num [twoGroupStrictPairCrossPlans,
+      seqOffsetPlans, seqPairOffsetDelta,
+      twoGroupStrictBasePlans, twoGroupBasePlan,
+      twoGroupGroup, twoGroupPrices,
+      Finset.univ_unique, ha1] at hfin ⊢
+    linarith
+  have hb1rep : (repaired 1).b false = 1 / 8 := by
+    have hfin := seqOffsetPlans_financing
+      twoGroupStrictPairCrossPlans delta twoGroupPrices
+      1 false
+    rw [← hrepaired] at hfin
+    have ha1 : (repaired 1).a1 false () = 0 :=
+      ha1other 1 (by decide) (by decide) false ()
+    norm_num [twoGroupStrictPairCrossPlans,
+      seqOffsetPlans, seqPairOffsetDelta,
+      twoGroupStrictBasePlans, twoGroupBasePlan,
+      twoGroupGroup, twoGroupPrices,
+      Finset.univ_unique, ha1] at hfin ⊢
+    linarith
+  obtain ⟨avg, heqavg, hcommon, hbondconst, hagg,
+    hclearform, hiff1, hiff2⟩ :=
+    seqEquilibrium_groupAvg_bond_condition
+      twoGroupStrictJointEconomy twoGroupGroup
+      hfalse htrue hRank hTheta hOmegaRoot hOmegaMid
+      hOmegaLeaf twoGroupPrices cornerSector repaired
+      heqrep
+  have hallzero : ∀ i d, (avg i).b d = 0 :=
+    hiff1.mp hb0
+  refine ⟨repaired, avg, avgCross, heqCross, hFfalse,
+    hFtrue, hRfalse, hRtrue, by rw [hFfalse]; norm_num,
+    by rw [hFfalse, hRfalse]; norm_num,
+    by rw [hFtrue]; norm_num,
+    by rw [hFtrue, hRtrue]; norm_num, haggCross,
+    heqAvgCross, hcommonCross, hnotIncCross, heqrep,
+    hbundle, hutility, hb0, ?_, ?_, ?_, ?_, ha1other,
+    hb0rep, hb1rep, heqavg, hcommon, hbondconst, hagg,
+    hclearform, hiff1, hiff2, hallzero,
+    hiff2.mp hallzero, hgroup, hrev0, hrev2, hmidNe,
+    twoGroupStrict_boxLarge⟩
+  · rw [ha1i0 false ()]
+    exact htfalse
+  · rw [ha1i0 true ()]
+    exact httrue
+  · rw [ha1i1 false ()]
+    rw [htfalse]
+    norm_num
+  · rw [ha1i1 true ()]
+    rw [httrue]
+    norm_num
+
+/-- Explicit linear two group plans dropping exactly
+the upper bound: equal to `twoGroupBondPlans` except
+false group bond `1 / 2` and true group bond `-1 / 2`
+at the false node, root goods `3 / 4` for the false
+group and `5 / 4` for the true group, and leaf goods
+`1` below the false node for both groups. -/
+def twoGroupUpperBondPlans (i : Fin 4) :
+    SeqPlan Bool Bool Unit Unit :=
+  { twoGroupBondPlans i with
+    xRoot := fun _ =>
+      if twoGroupGroup i = false then 3 / 4 else 5 / 4
+    xLeaf := fun d e g =>
+      if d = false then 1
+      else (twoGroupBondPlans i).xLeaf d e g
+    b := fun d =>
+      if d = false then
+        (if twoGroupGroup i = false then 1 / 2
+          else -1 / 2)
+      else 0 }
+
+/-- NEGATIVE dropping exactly the upper bound, PROVED
+as stated composing `twoGroup_seqEquilibrium_of`,
+`twoGroup_within_and_across` and the averaged
+obstruction by name. The explicit plans form a
+sequential equilibrium of the linear two group economy
+at the explicit prices, satisfy the group hypotheses,
+the lower bound at the false node and the full
+interval condition at the true node, but the false
+aggregate financing sum at the false node is `5 / 4`
+against total strip price `1`. Every same bundle
+sequential equilibrium at the same prices and sector
+tuples has nonzero false aggregate bond holding at the
+false node and averaged plans, retaining every R39
+conjunct, that do not form an incomplete span
+equilibrium. A different bundle equilibrium is not
+ruled out. -/
+theorem twoGroupUpperBond_NEGATIVE :
+    seqEquilibrium twoGroupJointEconomy twoGroupPrices
+        cornerSector twoGroupUpperBondPlans
+    ∧ seqFalseFinancing twoGroupGroup twoGroupPrices
+          twoGroupUpperBondPlans false = 5 / 4
+    ∧ seqStripPriceSum twoGroupPrices false = 1
+    ∧ 0 ≤ seqFalseFinancing twoGroupGroup
+          twoGroupPrices twoGroupUpperBondPlans false
+    ∧ seqStripPriceSum twoGroupPrices false
+        < seqFalseFinancing twoGroupGroup
+            twoGroupPrices twoGroupUpperBondPlans false
+    ∧ seqFalseFinancing twoGroupGroup twoGroupPrices
+          twoGroupUpperBondPlans true = 3 / 4
+    ∧ seqStripPriceSum twoGroupPrices true = 1
+    ∧ 0 ≤ seqFalseFinancing twoGroupGroup
+          twoGroupPrices twoGroupUpperBondPlans true
+    ∧ seqFalseFinancing twoGroupGroup twoGroupPrices
+          twoGroupUpperBondPlans true
+        ≤ seqStripPriceSum twoGroupPrices true
+    ∧ seqTwoGroupHypotheses twoGroupJointEconomy
+        twoGroupGroup
+    ∧ twoGroupJointEconomy.E.U 0
+          (fun n _ =>
+            if n = Sum.inr (Sum.inl true) then 1 else 0)
+        < twoGroupJointEconomy.E.U 0
+            (fun n _ =>
+              if n = Sum.inr (Sum.inl false) then 1 else 0)
+    ∧ twoGroupJointEconomy.E.U 2
+          (fun n _ =>
+            if n = Sum.inr (Sum.inl false) then 1 else 0)
+        < twoGroupJointEconomy.E.U 2
+            (fun n _ =>
+              if n = Sum.inr (Sum.inl true) then 1 else 0)
+    ∧ twoGroupJointEconomy.E.omegaMid 0 false ()
+        ≠ twoGroupJointEconomy.E.omegaMid 2 false ()
+    ∧ (∀ plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
+        seqEquilibrium twoGroupJointEconomy
+            twoGroupPrices cornerSector plans' ->
+        (∀ i, seqBundle (plans' i)
+          = seqBundle (twoGroupUpperBondPlans i)) ->
+        (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+            (plans' m.1).b false) ≠ 0
+        ∧ ∃ avg : Fin 4 -> SeqPlan Bool Bool Unit Unit,
+            seqEquilibrium twoGroupJointEconomy
+                twoGroupPrices cornerSector avg
+            ∧ (∀ i j : Fin 4, twoGroupGroup i
+                  = twoGroupGroup j -> avg i = avg j)
+            ∧ ¬ incEquilibrium twoGroupJointEconomy
+                twoGroupPrices cornerSector
+                (fun i => incPlanOfSeq (avg i)))
+    ∧ (∃ avg : Fin 4 -> SeqPlan Bool Bool Unit Unit,
+        seqEquilibrium twoGroupJointEconomy
+            twoGroupPrices cornerSector avg
+        ∧ (∀ i j : Fin 4, twoGroupGroup i
+              = twoGroupGroup j -> avg i = avg j)
+        ∧ ¬ incEquilibrium twoGroupJointEconomy
+            twoGroupPrices cornerSector
+            (fun i => incPlanOfSeq (avg i)))
+    ∧ jointLeafBoxLarge twoGroupJointEconomy := by
+  have heqUpper : seqEquilibrium twoGroupJointEconomy
+      twoGroupPrices cornerSector twoGroupUpperBondPlans := by
+    refine twoGroup_seqEquilibrium_of
+      twoGroupUpperBondPlans ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+      ?_ ?_
+    · intro i
+      refine ⟨fun g => ?_, fun d g => ?_,
+        fun d e g => ?_, fun k => ?_, fun d k => ?_,
+        fun d k => ?_⟩ <;>
+        dsimp only [twoGroupUpperBondPlans,
+          twoGroupBondPlans, twoGroupBasePlan] <;>
+        (try split) <;> (try split) <;> norm_num
+    · intro i
+      fin_cases i <;>
+        norm_num [seqRootSpend, seqRootResources,
+          twoGroupUpperBondPlans, twoGroupBondPlans,
+          twoGroupBasePlan, twoGroupGroup,
+          twoGroupJointEconomy, twoGroupTreeEconomy,
+          twoGroupPrices, cornerSector, Fintype.sum_bool,
+          Finset.univ_unique]
+    · intro i d
+      fin_cases i <;> cases d <;>
+        norm_num [seqMidSpend, seqMidResources,
+          seqNodeEndowmentValue, twoGroupUpperBondPlans,
+          twoGroupBondPlans, twoGroupBasePlan,
+          twoGroupGroup, twoGroupJointEconomy,
+          twoGroupTreeEconomy, twoGroupPrices,
+          cornerSector, Fintype.sum_bool,
+          Finset.univ_unique]
+    · intro g
+      cases g
+      norm_num [twoGroupUpperBondPlans,
+        twoGroupBondPlans, twoGroupBasePlan,
+        twoGroupGroup, twoGroupJointEconomy,
+        twoGroupTreeEconomy, cornerSector,
+        Fin.sum_univ_four, Finset.univ_unique]
+    · intro d g
+      cases d <;> cases g <;>
+        norm_num [twoGroupUpperBondPlans,
+          twoGroupBondPlans, twoGroupBasePlan,
+          twoGroupGroup, twoGroupJointEconomy,
+          twoGroupTreeEconomy, cornerSector,
+          Fin.sum_univ_four, Finset.univ_unique]
+    · intro d e g
+      cases d <;> cases e <;> cases g <;>
+        norm_num [twoGroupUpperBondPlans,
+          twoGroupBondPlans, twoGroupBasePlan,
+          twoGroupGroup, twoGroupJointEconomy,
+          twoGroupTreeEconomy, Fin.sum_univ_four]
+    · intro k
+      cases k
+      norm_num [twoGroupUpperBondPlans,
+        twoGroupBondPlans, twoGroupBasePlan,
+        twoGroupGroup, Fin.sum_univ_four]
+    · intro d k
+      cases d <;> cases k <;>
+        norm_num [twoGroupUpperBondPlans,
+          twoGroupBondPlans, twoGroupBasePlan,
+          twoGroupGroup, Fin.sum_univ_four]
+    · intro d k
+      cases d <;> cases k <;>
+        norm_num [twoGroupUpperBondPlans,
+          twoGroupBondPlans, twoGroupBasePlan,
+          twoGroupGroup, Fin.sum_univ_four]
+    · intro d
+      cases d <;>
+        norm_num [twoGroupUpperBondPlans,
+          twoGroupGroup, Fin.sum_univ_four]
+    · intro i g
+      cases g
+      fin_cases i <;>
+        norm_num [twoGroupUpperBondPlans,
+          twoGroupBondPlans, twoGroupBasePlan,
+          twoGroupGroup]
+  have hhyp := twoGroup_within_and_across
+  obtain ⟨hfalse, htrue, -, -, hRank, hTheta,
+    hOmegaRoot, hOmegaMid, hOmegaLeaf, hrev0, hrev2,
+    hmidNe, -, -⟩ := hhyp
+  have hgroup : seqTwoGroupHypotheses
+      twoGroupJointEconomy twoGroupGroup :=
+    ⟨hfalse, htrue, hRank, hTheta, hOmegaRoot,
+      hOmegaMid, hOmegaLeaf⟩
+  have huniv : (Finset.univ :
+        Finset {m : Fin 4 // twoGroupGroup m = false})
+      = {⟨0, rfl⟩, ⟨1, rfl⟩} := by decide
+  have hFfalse : seqFalseFinancing twoGroupGroup
+        twoGroupPrices twoGroupUpperBondPlans
+        false = 5 / 4 := by
+    unfold seqFalseFinancing
+    rw [huniv, Finset.sum_pair (by decide)]
+    norm_num [twoGroupUpperBondPlans, twoGroupBondPlans,
+      twoGroupBasePlan, twoGroupGroup, twoGroupPrices,
+      Finset.univ_unique]
+  have hFtrue : seqFalseFinancing twoGroupGroup
+        twoGroupPrices twoGroupUpperBondPlans
+        true = 3 / 4 := by
+    unfold seqFalseFinancing
+    rw [huniv, Finset.sum_pair (by decide)]
+    norm_num [twoGroupUpperBondPlans, twoGroupBondPlans,
+      twoGroupBasePlan, twoGroupGroup, twoGroupPrices,
+      Finset.univ_unique]
+  have hRfalse : seqStripPriceSum twoGroupPrices
+        false = 1 := by
+    norm_num [seqStripPriceSum, twoGroupPrices,
+      Finset.univ_unique]
+  have hRtrue : seqStripPriceSum twoGroupPrices
+        true = 1 := by
+    norm_num [seqStripPriceSum, twoGroupPrices,
+      Finset.univ_unique]
+  have hfail : ∃ d : Bool,
+      seqFalseFinancing twoGroupGroup twoGroupPrices
+          twoGroupUpperBondPlans d < 0
+        ∨ seqStripPriceSum twoGroupPrices d
+          < seqFalseFinancing twoGroupGroup
+              twoGroupPrices twoGroupUpperBondPlans d :=
+    ⟨false, Or.inr (by rw [hRfalse, hFfalse]; norm_num)⟩
+  obtain ⟨d, hobstruction⟩ :=
+    seqSameBundle_interval_failure_groupAvg_obstruction
+      twoGroupJointEconomy twoGroupGroup hgroup
+      twoGroupPrices cornerSector twoGroupUpperBondPlans
+      heqUpper hfail
+  have hd : d = false := by
+    cases d
+    · rfl
+    · exfalso
+      have h := hobstruction twoGroupUpperBondPlans
+        heqUpper (fun i => rfl)
+      have hbtrue :
+          (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+              (twoGroupUpperBondPlans m.1).b true) = 0 := by
+        rw [huniv, Finset.sum_pair (by decide)]
+        norm_num [twoGroupUpperBondPlans, twoGroupGroup]
+      exact h.1 hbtrue
+  subst hd
+  have hall : ∀ plans' : Fin 4 ->
+        SeqPlan Bool Bool Unit Unit,
+      seqEquilibrium twoGroupJointEconomy
+          twoGroupPrices cornerSector plans' ->
+      (∀ i, seqBundle (plans' i)
+        = seqBundle (twoGroupUpperBondPlans i)) ->
+      (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+          (plans' m.1).b false) ≠ 0
+      ∧ ∃ avg : Fin 4 -> SeqPlan Bool Bool Unit Unit,
+          seqEquilibrium twoGroupJointEconomy
+              twoGroupPrices cornerSector avg
+          ∧ (∀ i j : Fin 4, twoGroupGroup i
+                = twoGroupGroup j -> avg i = avg j)
+          ∧ ¬ incEquilibrium twoGroupJointEconomy
+              twoGroupPrices cornerSector
+              (fun i => incPlanOfSeq (avg i)) := by
+    intro plans' heq' hbundle
+    obtain ⟨hbne, avg, heqavg, hcommon, -, -, -, -, -,
+      hnotInc⟩ := hobstruction plans' heq' hbundle
+    exact ⟨hbne, avg, heqavg, hcommon, hnotInc⟩
+  obtain ⟨-, avgUpper, heqAvgUpper, hcommonUpper,
+    hnotIncUpper⟩ :=
+    hall twoGroupUpperBondPlans heqUpper (fun i => rfl)
+  exact ⟨heqUpper, hFfalse, hRfalse,
+    by rw [hFfalse]; norm_num,
+    by rw [hRfalse, hFfalse]; norm_num, hFtrue, hRtrue,
+    by rw [hFtrue]; norm_num,
+    by rw [hFtrue, hRtrue]; norm_num, hgroup, hrev0,
+    hrev2, hmidNe, hall,
+    ⟨avgUpper, heqAvgUpper, hcommonUpper,
+      hnotIncUpper⟩, twoGroupJoint_boxLarge⟩
+
+/-- R52 headline, PROVED as stated as an exact
+conditional boundary inside the same bundle class at
+given prices and sector tuples, and PARTIAL as an
+incomplete asset span sequential market and as
+equilibrium selection. The repair construction,
+necessity, the exact existence equivalence, averaged
+repair, averaged obstruction, conditional existence
+under `jointLeafBoxLarge` and the interval condition
+at every sequential equilibrium,
+`incZeroBondEconomy` implying the interval condition
+at a given equilibrium with no converse economy claim,
+the strictly inside witness with repair followed by
+averaging, and the upper bound NEGATIVE are retained.
+Unconditional heterogeneous incomplete span existence,
+selection dynamics, price formation, and deriving the
+interval condition, box largeness or the group
+hypotheses remain OPEN. -/
+theorem seqSameBundle_repair_boundary_headline :
+    (∀ [DecidableEq I]
+        (J : JointLeafEconomy I K D L G)
+        (group : I -> Bool) (i0 i1 : I),
+        group i0 = false -> group i1 = true ->
+        ∀ (P : SeqPrices D L G K)
+          (z : K -> TreeTuple D L G)
+          (plans : I -> SeqPlan D L G K),
+        seqEquilibrium J P z plans ->
+        seqRepairInterval group P plans ->
+        ∃ (t : D -> ℝ)
+            (delta : I -> D -> K -> ℝ)
+            (repaired : I -> SeqPlan D L G K),
+          t = seqRepairShare group P plans
+          ∧ delta = seqRepairDelta group P plans i0 i1
+          ∧ repaired = seqOffsetPlans plans delta P
+          ∧ (∀ d, 0 ≤ t d ∧ t d ≤ 1)
+          ∧ (∀ d, t d * seqStripPriceSum P d
+              = seqFalseFinancing group P plans d)
+          ∧ (∀ d k, (repaired i0).a1 d k = t d)
+          ∧ (∀ d k, (repaired i1).a1 d k = 1 - t d)
+          ∧ (∀ i, i ≠ i0 -> i ≠ i1 ->
+              ∀ d k, (repaired i).a1 d k = 0)
+          ∧ seqEquilibrium J P z repaired
+          ∧ (∀ i, seqBundle (repaired i)
+              = seqBundle (plans i))
+          ∧ (∀ i, J.E.U i (planLeafWithDividends
+                (sectorOutMid z) (sectorOutLeaf z)
+                (seqBundle (repaired i)))
+              = J.E.U i (planLeafWithDividends
+                  (sectorOutMid z) (sectorOutLeaf z)
+                  (seqBundle (plans i))))
+          ∧ ∀ d, ∑ m : {m // group m = false},
+              (repaired m.1).b d = 0)
+    ∧ (∀ (J : JointLeafEconomy I K D L G)
+        (group : I -> Bool)
+        (P : SeqPrices D L G K)
+        (z : K -> TreeTuple D L G)
+        (plans plans' : I -> SeqPlan D L G K),
+        seqEquilibrium J P z plans ->
+        seqEquilibrium J P z plans' ->
+        (∀ i, seqBundle (plans' i)
+          = seqBundle (plans i)) ->
+        (∀ d, (∑ m : {m // group m = false},
+              (plans' m.1).b d) = 0 ->
+            0 ≤ seqFalseFinancing group P plans d
+              ∧ seqFalseFinancing group P plans d
+                ≤ seqStripPriceSum P d)
+        ∧ ((∀ d, ∑ m : {m // group m = false},
+              (plans' m.1).b d = 0) ->
+            seqRepairInterval group P plans))
+    ∧ (∀ [DecidableEq I]
+        (J : JointLeafEconomy I K D L G)
+        (group : I -> Bool)
+        (_hfalse : ∃ i, group i = false)
+        (_htrue : ∃ i, group i = true)
+        (P : SeqPrices D L G K)
+        (z : K -> TreeTuple D L G)
+        (plans : I -> SeqPlan D L G K),
+        seqEquilibrium J P z plans ->
+        ((∃ plans' : I -> SeqPlan D L G K,
+            seqEquilibrium J P z plans'
+            ∧ (∀ i, seqBundle (plans' i)
+                = seqBundle (plans i))
+            ∧ ∀ d, ∑ m : {m // group m = false},
+                (plans' m.1).b d = 0)
+          ↔ seqRepairInterval group P plans))
+    ∧ (∀ [DecidableEq I]
+        (J : JointLeafEconomy I K D L G)
+        (group : I -> Bool),
+        seqTwoGroupHypotheses J group ->
+        ∀ (P : SeqPrices D L G K)
+          (z : K -> TreeTuple D L G)
+          (plans : I -> SeqPlan D L G K),
+          seqEquilibrium J P z plans ->
+          seqRepairInterval group P plans ->
+          ∃ repaired avg : I -> SeqPlan D L G K,
+            seqEquilibrium J P z repaired
+            ∧ (∀ i, seqBundle (repaired i)
+                = seqBundle (plans i))
+            ∧ (∀ d, ∑ m : {m // group m = false},
+                (repaired m.1).b d = 0)
+            ∧ seqEquilibrium J P z avg
+            ∧ (∀ i d, (avg i).b d = 0)
+            ∧ incEquilibrium J P z
+                (fun i => incPlanOfSeq (avg i)))
+    ∧ (∀ (J : JointLeafEconomy I K D L G)
+        (group : I -> Bool),
+        seqTwoGroupHypotheses J group ->
+        ∀ (P : SeqPrices D L G K)
+          (z : K -> TreeTuple D L G)
+          (plans : I -> SeqPlan D L G K),
+          seqEquilibrium J P z plans ->
+          (∃ d,
+            seqFalseFinancing group P plans d < 0
+              ∨ seqStripPriceSum P d
+                < seqFalseFinancing group P plans d) ->
+          ∃ d, ∀ plans' : I -> SeqPlan D L G K,
+            seqEquilibrium J P z plans' ->
+            (∀ i, seqBundle (plans' i)
+              = seqBundle (plans i)) ->
+            (∑ m : {m // group m = false},
+                (plans' m.1).b d) ≠ 0
+            ∧ ∃ avg : I -> SeqPlan D L G K,
+                seqEquilibrium J P z avg
+                ∧ ¬ incEquilibrium J P z
+                    (fun i => incPlanOfSeq (avg i)))
+    ∧ (∀ [DecidableEq I] [DecidableEq L]
+        (J : JointLeafEconomy I K D L G)
+        (group : I -> Bool),
+        jointLeafBoxLarge J ->
+        seqTwoGroupHypotheses J group ->
+        (∀ (P : SeqPrices D L G K)
+            (z : K -> TreeTuple D L G)
+            (plans : I -> SeqPlan D L G K),
+            seqEquilibrium J P z plans ->
+            seqRepairInterval group P plans) ->
+        ∃ (P : SeqPrices D L G K)
+            (z : K -> TreeTuple D L G)
+            (plans repaired avg :
+              I -> SeqPlan D L G K),
+          seqEquilibrium J P z plans
+          ∧ seqRepairInterval group P plans
+          ∧ seqEquilibrium J P z repaired
+          ∧ (∀ i, seqBundle (repaired i)
+              = seqBundle (plans i))
+          ∧ (∀ d, ∑ m : {m // group m = false},
+              (repaired m.1).b d = 0)
+          ∧ seqEquilibrium J P z avg
+          ∧ (∀ i j, group i = group j -> avg i = avg j)
+          ∧ (∀ i d, (avg i).b d = 0)
+          ∧ incEquilibrium J P z
+              (fun i => incPlanOfSeq (avg i)))
+    ∧ (∀ (J : JointLeafEconomy I K D L G)
+        (group : I -> Bool),
+        incZeroBondEconomy J ->
+        ∀ (P : SeqPrices D L G K)
+          (z : K -> TreeTuple D L G)
+          (plans : I -> SeqPlan D L G K),
+          seqEquilibrium J P z plans ->
+          seqRepairInterval group P plans)
+    ∧ (∃ repaired avg avgCross :
+          Fin 4 -> SeqPlan Bool Bool Unit Unit,
+        seqEquilibrium twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector
+            twoGroupStrictPairCrossPlans
+        ∧ seqFalseFinancing twoGroupGroup twoGroupPrices
+              twoGroupStrictPairCrossPlans false = 1 / 4
+        ∧ seqFalseFinancing twoGroupGroup twoGroupPrices
+              twoGroupStrictPairCrossPlans true = 3 / 4
+        ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+            (twoGroupStrictPairCrossPlans m.1).b false)
+            = -1 / 16
+        ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector
+            (fun i => incPlanOfSeq (avgCross i))
+        ∧ seqEquilibrium twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector repaired
+        ∧ (repaired 0).b false = -1 / 8
+        ∧ (repaired 1).b false = 1 / 8
+        ∧ seqEquilibrium twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector avg
+        ∧ (∀ i d, (avg i).b d = 0)
+        ∧ incEquilibrium twoGroupStrictJointEconomy
+            twoGroupPrices cornerSector
+            (fun i => incPlanOfSeq (avg i))
+        ∧ seqTwoGroupHypotheses
+            twoGroupStrictJointEconomy twoGroupGroup
+        ∧ jointLeafBoxLarge twoGroupStrictJointEconomy)
+    ∧ (seqEquilibrium twoGroupJointEconomy
+          twoGroupPrices cornerSector
+          twoGroupUpperBondPlans
+      ∧ seqFalseFinancing twoGroupGroup twoGroupPrices
+            twoGroupUpperBondPlans false = 5 / 4
+      ∧ seqStripPriceSum twoGroupPrices false = 1
+      ∧ 0 ≤ seqFalseFinancing twoGroupGroup
+            twoGroupPrices twoGroupUpperBondPlans false
+      ∧ seqStripPriceSum twoGroupPrices false
+          < seqFalseFinancing twoGroupGroup
+              twoGroupPrices twoGroupUpperBondPlans false
+      ∧ seqTwoGroupHypotheses twoGroupJointEconomy
+          twoGroupGroup
+      ∧ (∀ plans' : Fin 4 ->
+            SeqPlan Bool Bool Unit Unit,
+          seqEquilibrium twoGroupJointEconomy
+              twoGroupPrices cornerSector plans' ->
+          (∀ i, seqBundle (plans' i)
+            = seqBundle (twoGroupUpperBondPlans i)) ->
+          (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+              (plans' m.1).b false) ≠ 0
+          ∧ ∃ avg : Fin 4 ->
+              SeqPlan Bool Bool Unit Unit,
+              seqEquilibrium twoGroupJointEconomy
+                  twoGroupPrices cornerSector avg
+              ∧ ¬ incEquilibrium twoGroupJointEconomy
+                  twoGroupPrices cornerSector
+                  (fun i => incPlanOfSeq (avg i))))
+      ∧ jointLeafBoxLarge twoGroupJointEconomy) := by
+  refine ⟨fun J group i0 i1 hi0 hi1 P z plans heq
+      hinterval =>
+      seqSameBundle_repair_construction J group i0 i1
+        hi0 hi1 P z plans heq hinterval,
+    fun J group P z plans plans' heq heq' hbundle =>
+      seqSameBundle_bond_condition_interval_necessity
+        J group P z plans plans' heq heq' hbundle,
+    fun J group hfalse htrue P z plans heq =>
+      seqSameBundle_bond_condition_exists_iff J group
+        hfalse htrue P z plans heq,
+    fun J group hgroup P z plans heq hinterval => ?_,
+    fun J group hgroup P z plans heq hfail => ?_,
+    fun J group hM hgroup hinterval_all =>
+      jointLeaf_sameBundle_repair_inc_exists J group hM
+        hgroup hinterval_all,
+    fun J group hzero P z plans heq =>
+      incZeroBondEconomy_interval J group hzero P z
+        plans heq, ?_, ?_⟩
+  · obtain ⟨repaired, avg, heqrep, hbundle, -, hb0,
+      heqavg, -, -, -, -, -, -, hallzero, hinc⟩ :=
+      seqSameBundle_repair_groupAvg J group hgroup P z
+        plans heq hinterval
+    exact ⟨repaired, avg, heqrep, hbundle, hb0, heqavg,
+      hallzero, hinc⟩
+  · obtain ⟨d, hobstruction⟩ :=
+      seqSameBundle_interval_failure_groupAvg_obstruction
+        J group hgroup P z plans heq hfail
+    refine ⟨d, fun plans' heq' hbundle => ?_⟩
+    obtain ⟨hbne, avg, heqavg, -, -, -, -, -, -,
+      hnotInc⟩ := hobstruction plans' heq' hbundle
+    exact ⟨hbne, avg, heqavg, hnotInc⟩
+  · obtain ⟨repaired, avg, avgCross, heqCross, hFfalse,
+      hFtrue, -, -, -, -, -, -, haggCross, -, -,
+      hnotIncCross, heqrep, -, -, -, -, -, -, -, -,
+      hb0rep, hb1rep, heqavg, -, -, -, -, -, -,
+      hallzero, hinc, hgroup, -, -, -, hbox⟩ :=
+      twoGroupStrict_sameBundle_repair_witness
+    exact ⟨repaired, avg, avgCross, heqCross, hFfalse,
+      hFtrue, haggCross, hnotIncCross, heqrep, hb0rep,
+      hb1rep, heqavg, hallzero, hinc, hgroup, hbox⟩
+  · obtain ⟨heqUpper, hFfalse, hRfalse, h0, hlt, -,
+      -, -, -, hgroup, -, -, -, hall, -, hbox⟩ :=
+      twoGroupUpperBond_NEGATIVE
+    refine ⟨heqUpper, hFfalse, hRfalse, h0, hlt, hgroup,
+      fun plans' heq' hbundle => ?_, hbox⟩
+    obtain ⟨hbne, avg, heqavg, -, hnotInc⟩ :=
+      hall plans' heq' hbundle
+    exact ⟨hbne, avg, heqavg, hnotInc⟩
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -74596,3 +76236,26 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrict_reverseCrossOffset_twoSided_maximal_witness
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrict_reverseCrossOffset_twoSided_maximal_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.seqReverseCrossOffset_twoSided_maximal_headline
+#print axioms GeneralOwnershipTreeTrade.seqFalseFinancing
+#print axioms GeneralOwnershipTreeTrade.seqStripPriceSum
+#print axioms GeneralOwnershipTreeTrade.seqRepairInterval
+#print axioms GeneralOwnershipTreeTrade.seqRepairShare
+#print axioms GeneralOwnershipTreeTrade.seqRepairDelta
+#print axioms GeneralOwnershipTreeTrade.seqTwoGroupHypotheses
+#print axioms GeneralOwnershipTreeTrade.seqStripPriceSum_nonneg
+#print axioms GeneralOwnershipTreeTrade.seqRepairShare_mul
+#print axioms GeneralOwnershipTreeTrade.seqRepairShare_mem
+#print axioms GeneralOwnershipTreeTrade.seqFalseFinancing_eq
+#print axioms GeneralOwnershipTreeTrade.seqFalseFinancing_offset
+#print axioms GeneralOwnershipTreeTrade.seqSameBundle_repair_construction
+#print axioms GeneralOwnershipTreeTrade.seqSameBundle_bond_condition_interval_necessity
+#print axioms GeneralOwnershipTreeTrade.seqSameBundle_bond_condition_exists_iff
+#print axioms GeneralOwnershipTreeTrade.seqSameBundle_repair_groupAvg
+#print axioms GeneralOwnershipTreeTrade.seqSameBundle_interval_failure_groupAvg_obstruction
+#print axioms GeneralOwnershipTreeTrade.jointLeaf_sameBundle_repair_inc_exists
+#print axioms GeneralOwnershipTreeTrade.incZeroBondEconomy_interval
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrictPairCrossPlans
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_repair_witness
+#print axioms GeneralOwnershipTreeTrade.twoGroupUpperBondPlans
+#print axioms GeneralOwnershipTreeTrade.twoGroupUpperBond_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.seqSameBundle_repair_boundary_headline
