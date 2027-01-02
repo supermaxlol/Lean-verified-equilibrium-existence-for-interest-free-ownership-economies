@@ -192,10 +192,7 @@ structure SupportProb [Fintype S] (W : VInf S I κ J) : Prop where
 unconditional history probability is positive. -/
 def Supported (W : VInf S I κ J) (n : IHist S) : Prop := 0 < W.pr n
 
-/-- Classical decidability is used only to split histories by positive mass. -/
-noncomputable section
-local instance (p : Prop) : Decidable p := Classical.propDecidable p
-
+/-- Classical decidability is introduced locally in proofs that split the support. -/
 
 /-- Probability-weighted node data are determined entirely by
 their values on the probability support. At an unsupported history the
@@ -205,6 +202,7 @@ theorem SupportProb.weighted_eq_of_supported_eq [Fintype S]
     {f g : IHist S → ℝ}
     (hfg : ∀ n, Supported W n → f n = g n) :
     ∀ n, W.pr n * f n = W.pr n * g n := by
+  classical
   intro n
   by_cases hn : Supported W n
   · rw [hfg n hn]
@@ -274,7 +272,7 @@ theorem SupportProb.child_le_parent [Fintype S] {W : VInf S I κ J}
 supported children. Zero-probability children contribute no mass. -/
 theorem SupportProb.supported_children_sum [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) (n : IHist S) :
-    ∑ s, if Supported W (ich n s) then W.pr (ich n s) else 0 = W.pr n := by
+    ∑ s, (if Supported W (ich n s) then W.pr (ich n s) else 0) = W.pr n := by
   classical
   rw [← h.pr_sum n]
   apply Finset.sum_congr rfl
@@ -380,8 +378,12 @@ theorem SupportProb.transition_sum_one [Fintype S] {W : VInf S I κ J}
     ∑ s, h.transition n s = 1 := by
   classical
   change (∑ s, W.pr (ich n.1 s) / W.pr n.1) = 1
-  rw [Finset.sum_div, h.pr_sum n.1]
-  exact div_self (ne_of_gt n.2)
+  calc
+    (∑ s, W.pr (ich n.1 s) / W.pr n.1)
+        = (∑ s, W.pr (ich n.1 s)) / W.pr n.1 := by
+            rw [← Finset.sum_div]
+    _ = W.pr n.1 / W.pr n.1 := by rw [h.pr_sum n.1]
+    _ = 1 := div_self (ne_of_gt n.2)
 
 /-- A child has positive conditional probability exactly when it
 belongs to the probability support. -/
@@ -397,10 +399,10 @@ conditional probability and therefore contribute no mass. -/
 theorem SupportProb.supported_transition_sum_one [Fintype S]
     {W : VInf S I κ J}
     (h : SupportProb W) (n : SupportHist W) :
-    ∑ s, if Supported W (ich n.1 s) then h.transition n s else 0 = 1 := by
+    ∑ s, (if Supported W (ich n.1 s) then h.transition n s else 0) = 1 := by
   classical
   calc
-    ∑ s, if Supported W (ich n.1 s) then h.transition n s else 0
+    ∑ s, (if Supported W (ich n.1 s) then h.transition n s else 0)
         = ∑ s, h.transition n s := by
             apply Finset.sum_congr rfl
             intro s hs
