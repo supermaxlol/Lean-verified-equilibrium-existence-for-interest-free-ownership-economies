@@ -61898,6 +61898,2618 @@ theorem seqSameBundle_groupAvg_partition_headline :
     twoGroupStrict_sameBundle_repair_witness,
     twoGroupStrict_sameBundle_repair_NEGATIVE⟩
 
+/-!
+# R48: all four same bundle partition cases in one economy
+
+Write `A d` for the false group aggregate bond holding
+of the first plans at node `d` and `S d` for the strip
+value of the false group aggregate contingent purchase
+difference from the first plans to the second plans at
+node `d`, as in R47. This round proves that all four
+cases of the R47 exact partition occur in the strict
+two group economy at `twoGroupPrices` and
+`cornerSector`, with the base bundle profile and the
+base utility profile in every pair and with the R39
+group hypotheses holding. Preservation: base plans to
+the within group pair offset between households `0`
+and `1` at `1 / 16`, with `A d = 0` and `S d = 0` at
+every node and both averaged families incomplete span
+equilibria. Destruction: base plans to the cross group
+pair offset between households `0` and `2` at `1 / 16`,
+with `A d = 0` at every node, `S false = 1 / 16`, the
+averaged first family incomplete span and the averaged
+second family not. Exact repair: the cross group
+offset plans to the base plans, with `A d = S d` at
+every node, `S false = -1 / 16`, the averaged first
+family not incomplete span and the averaged second
+family incomplete span. Neither: the cross group
+offset plans to the same plans followed by the within
+group pair offset between households `0` and `1` at
+`1 / 16`, with `A false = -1 / 16`, `S false = 0` and
+neither averaged family incomplete span. Each case is
+obtained through
+`seqEquilibrium_sameBundle_groupAvg_partition` by
+name and is stated together with the negations of the
+other three cases. The conclusion is that the economy,
+prices, sector tuple, bundle profile, utility profile
+and R39 group hypotheses do not determine the case:
+no one of the four case conditions on `A` and `S`
+holds for every same bundle equilibrium pair with the
+base bundle profile in this economy. The holdings
+pair selects the case. The NEGATIVE records that
+repair is directional: reversing the repair pair gives
+destruction, not repair, so there is no symmetric
+repair; and a within group second offset after the
+bond failure gives neither, not repair. Repair of the
+cross group offset requires cross group incidence in
+the purchase difference with the exact strip value
+`S false = -1 / 16`.
+
+Status: PROVED as stated for this fixed economy.
+PARTIAL as equilibrium selection, price formation and
+mechanism design: which case a market selects, how
+prices form and what mechanism would select a case
+remain OPEN. No new primitive is introduced.
+
+Overlap audit, exact names reused.
+`seqEquilibrium_sameBundle_groupAvg_partition` for
+each of the four cases and the negations of the other
+cases, composed by name and not rederived.
+`twoGroupStrict_pairOffset_witnesses` and
+`twoGroupStrictBasePlans_seqEquilibrium` for the base,
+within group and cross group equilibria and the cross
+group aggregate. `seqEquilibrium_pairOffset` for the
+within group offset of the cross group offset plans.
+`seqPairOffset_aggregate` for aggregate invariance
+under that within group offset.
+`seqOffsetPlans_bundle` and
+`seqOffsetPlans_bundle_utility` for identical bundles
+and identical utility. `twoGroupStrict_group_hypotheses`
+for the R39 group hypotheses.
+
+Leak table, R48.
+* Consumption bundle and utility: PAID unchanged,
+  household by household, in every pair. Every plans
+  family has the base bundle profile and the base
+  utility profile. The case moves no consumption.
+* Contingent strip leg and bond leg: CANCEL in each
+  household financing sum, and CANCEL in aggregate
+  under clearing of the purchase difference. `S d`
+  records exactly the part that does not cancel inside
+  the false group, and the false group aggregate bond
+  holding of the second family is `A d - S d`. No new
+  cash is created.
+* Cash receivers, sector profit receiver, output
+  buyer, investment supplier, strip issuance
+  counterparty and averaging counterparty: NOWHERE,
+  as before. Averaging is a symmetrisation of plans,
+  not a trade with a counterparty inside the model.
+* Prices, sector tuple and case selection: given or
+  NOWHERE. Price formation, selection dynamics and a
+  selecting mechanism remain OPEN.
+
+Witness and NEGATIVE. The witness is the four pairs
+above in one economy. The NEGATIVE drops exactly the
+direction of the repair pair, and separately drops
+exactly cross group incidence in the second offset
+after the bond failure. -/
+
+/-- All four partition cases occur in one economy,
+PROVED as stated composing
+`seqEquilibrium_sameBundle_groupAvg_partition` by
+name four times, with
+`twoGroupStrict_pairOffset_witnesses`,
+`twoGroupStrictBasePlans_seqEquilibrium`,
+`seqEquilibrium_pairOffset`,
+`seqPairOffset_aggregate`, `seqOffsetPlans_bundle`,
+`seqOffsetPlans_bundle_utility` and
+`twoGroupStrict_group_hypotheses`. Preservation,
+destruction, exact repair and neither all occur at
+the same economy, prices and sector tuple, with the
+base bundle and utility profiles and the R39 group
+hypotheses, each case with the negations of the other
+three, and no one case condition holds for every same
+bundle equilibrium pair with the base bundle profile.
+The holdings pair selects the case. -/
+theorem twoGroupStrict_sameBundle_fourCases_witness :
+    ∃ avgP avgP' avgD avgD' avgR avgR' avgN avgN' : Fin 4 -> SeqPlan
+      Bool Bool Unit Unit,
+      seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector twoGroupStrictBasePlans
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices)
+      ∧ twoGroupGroup 0 = twoGroupGroup 1
+      ∧ twoGroupGroup 0 ≠ twoGroupGroup 2
+      ∧ (∀ i, seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) i) =
+        seqBundle (twoGroupStrictBasePlans i))
+      ∧ (∀ i, seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) i) =
+        seqBundle (twoGroupStrictBasePlans i))
+      ∧ (∀ i, seqBundle ((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) i) = seqBundle (twoGroupStrictBasePlans i))
+      ∧ (∀ i, twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
+        (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
+        (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) i))) =
+        twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
+        (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
+        (seqBundle (twoGroupStrictBasePlans i))))
+      ∧ (∀ i, twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
+        (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
+        (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) i))) =
+        twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
+        (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
+        (seqBundle (twoGroupStrictBasePlans i))))
+      ∧ (∀ i, twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
+        (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
+        (seqBundle ((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) i))) = twoGroupStrictJointEconomy.E.U i
+        (planLeafWithDividends (sectorOutMid cornerSector) (sectorOutLeaf
+        cornerSector) (seqBundle (twoGroupStrictBasePlans i))))
+      ∧ (∃ i : Fin 4, twoGroupGroup i = false)
+      ∧ (∃ i : Fin 4, twoGroupGroup i = true)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> ∀ c c' :
+        Node Bool Bool -> Unit -> ℝ, twoGroupStrictJointEconomy.E.U i c ≤
+        twoGroupStrictJointEconomy.E.U i c' ↔
+        twoGroupStrictJointEconomy.E.U j c ≤
+        twoGroupStrictJointEconomy.E.U j c')
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> ∀ k,
+        twoGroupStrictJointEconomy.E.theta i k =
+        twoGroupStrictJointEconomy.E.theta j k)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> ∀ g,
+        twoGroupStrictJointEconomy.E.omegaRoot i g =
+        twoGroupStrictJointEconomy.E.omegaRoot j g)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> ∀ d g,
+        twoGroupStrictJointEconomy.E.omegaMid i d g =
+        twoGroupStrictJointEconomy.E.omegaMid j d g)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> ∀ d e g,
+        twoGroupStrictJointEconomy.E.endowLeaf i d e g =
+        twoGroupStrictJointEconomy.E.endowLeaf j d e g)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgP
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgP i =
+        avgP j)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgP'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgP' i =
+        avgP' j)
+      ∧ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0)
+      ∧ (∀ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - (twoGroupStrictBasePlans m.1).a1 d
+        k)) = 0)
+      ∧ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∀ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) = 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgP i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgP' i))) ∧ ¬
+        ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgP i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgP' i))) ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (twoGroupStrictBasePlans m.1).b d) = (∑
+        k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k))) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ ¬
+        incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgP i)) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgP' i))) ∧ ¬ ((∃ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (twoGroupStrictBasePlans m.1).b d) ≠ 0)
+        ∧ (∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k *
+        ∑ m : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - (twoGroupStrictBasePlans m.1).a1 d
+        k))) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgP i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgP' i)))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgD
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgD i =
+        avgD j)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgD'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgD' i =
+        avgD' j)
+      ∧ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0)
+      ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k - (twoGroupStrictBasePlans m.1).a1
+        false k)) = 1 / 16
+      ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∀ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) = 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i))) ∧
+        ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD' i))) ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (twoGroupStrictBasePlans m.1).b d) = (∑
+        k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k))) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ ¬
+        incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgD i)) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD' i))) ∧ ¬ ((∃ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (twoGroupStrictBasePlans m.1).b d) ≠ 0)
+        ∧ (∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k *
+        ∑ m : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - (twoGroupStrictBasePlans m.1).a1 d
+        k))) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgD i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD' i)))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgR
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgR i =
+        avgR j)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgR'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgR' i =
+        avgR' j)
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).b false) = -1 / 16
+      ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((twoGroupStrictBasePlans m.1).a1 false
+        k - ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0
+        2 false () (1 / 16)) twoGroupPrices) m.1).a1 false k)) = -1 / 16
+      ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∀ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) = 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgR i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR' i))) ∧ ¬
+        ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgR i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgR' i))) ∧ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).b
+        d) = (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((twoGroupStrictBasePlans m.1).a1 d k -
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).a1 d k))) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgR i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR' i))) ∧ ¬
+        ((∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) ≠ 0) ∧ (∃ d, (∑ m :
+        {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k * ∑ m : {m
+        : Fin 4 // twoGroupGroup m = false}, ((twoGroupStrictBasePlans
+        m.1).a1 d k - ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k))) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR i)) ∧ ¬
+        incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgR' i)))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgN
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgN i =
+        avgN j)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgN'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgN' i =
+        avgN' j)
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).b false) = -1 / 16
+      ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k)) = 0
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) (seqPairOffsetDelta 0 1 false
+        () (1 / 16)) twoGroupPrices) m.1).b false) = -1 / 16
+      ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∀ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices)
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta
+        0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d k)) = 0) ∧
+        incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgN i)) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN' i))) ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).b
+        d) = 0) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN' i))) ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).b
+        d) = (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k))) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k
+        * ∑ m : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+        (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) (seqPairOffsetDelta 0 1 false
+        () (1 / 16)) twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgN' i))) ∧
+        ((∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) ≠ 0) ∧ (∃ d, (∑ m :
+        {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k * ∑ m : {m
+        : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+        (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) (seqPairOffsetDelta 0 1 false
+        () (1 / 16)) twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k))) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN' i)))
+      ∧ (¬ ∀ (plans plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit),
+        seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector plans -> seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector plans' -> (∀ i, seqBundle (plans' i) =
+        seqBundle (twoGroupStrictBasePlans i)) -> (∀ i, seqBundle (plans
+        i) = seqBundle (twoGroupStrictBasePlans i)) -> ((∀ d, (∑ m : {m :
+        Fin 4 // twoGroupGroup m = false}, (plans m.1).b d) = 0) ∧ (∀ d,
+        (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m
+        = false}, ((plans' m.1).a1 d k - (plans m.1).a1 d k)) = 0)))
+      ∧ (¬ ∀ (plans plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit),
+        seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector plans -> seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector plans' -> (∀ i, seqBundle (plans' i) =
+        seqBundle (twoGroupStrictBasePlans i)) -> (∀ i, seqBundle (plans
+        i) = seqBundle (twoGroupStrictBasePlans i)) -> ((∀ d, (∑ m : {m :
+        Fin 4 // twoGroupGroup m = false}, (plans m.1).b d) = 0) ∧ (∃ d,
+        (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m
+        = false}, ((plans' m.1).a1 d k - (plans m.1).a1 d k)) ≠ 0)))
+      ∧ (¬ ∀ (plans plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit),
+        seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector plans -> seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector plans' -> (∀ i, seqBundle (plans' i) =
+        seqBundle (twoGroupStrictBasePlans i)) -> (∀ i, seqBundle (plans
+        i) = seqBundle (twoGroupStrictBasePlans i)) -> ((∀ d, (∑ m : {m :
+        Fin 4 // twoGroupGroup m = false}, (plans m.1).b d) = (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((plans' m.1).a1 d k - (plans m.1).a1 d k))) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((plans' m.1).a1 d k - (plans m.1).a1 d k)) ≠ 0)))
+      ∧ (¬ ∀ (plans plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit),
+        seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector plans -> seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector plans' -> (∀ i, seqBundle (plans' i) =
+        seqBundle (twoGroupStrictBasePlans i)) -> (∀ i, seqBundle (plans
+        i) = seqBundle (twoGroupStrictBasePlans i)) -> ((∃ d, (∑ m : {m :
+        Fin 4 // twoGroupGroup m = false}, (plans m.1).b d) ≠ 0) ∧ (∃ d,
+        (∑ m : {m : Fin 4 // twoGroupGroup m = false}, (plans m.1).b d) ≠
+        (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m
+        = false}, ((plans' m.1).a1 d k - (plans m.1).a1 d k))))) := by
+
+  have hhyp := twoGroupStrict_group_hypotheses
+  have heqB := twoGroupStrictBasePlans_seqEquilibrium
+  have heqC := twoGroupStrict_pairOffset_witnesses.1
+  have heqW := twoGroupStrict_pairOffset_witnesses.2.2.2.1
+  have hcrossAggFalse : (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) m.1).b false) = -1 / 16 :=
+    twoGroupStrict_pairOffset_witnesses.2.1
+  have hbaseAgg : ∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) = 0 := by
+    intro d
+    apply Finset.sum_eq_zero
+    intro m _
+    rfl
+  have hwithinInvariant :=
+    twoGroupStrict_pairOffset_witnesses.2.2.2.2.1
+  have hwithinAgg : ∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 1 false
+    () (1 / 16)) twoGroupPrices) m.1).b d) = 0 := by
+    intro d
+    rw [hwithinInvariant false d]
+    exact hbaseAgg d
+  have hdonor : (1 : ℝ) / 16 ≤ ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) 1).a1 false
+    () := by
+    norm_num [seqOffsetPlans, seqPairOffsetDelta,
+      twoGroupStrictBasePlans, twoGroupBasePlan,
+      twoGroupGroup]
+  have heqCW := seqEquilibrium_pairOffset
+    twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (seqOffsetPlans twoGroupStrictBasePlans
+      (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) 0 1 false
+      () (1 / 16) heqC
+    (by decide) (by norm_num) hdonor
+  have hCWInvariant : ∀ (b : Bool) (d : Bool),
+      (∑ m : {m : Fin 4 // twoGroupGroup m = b}, ((seqOffsetPlans
+        (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) (seqPairOffsetDelta 0 1 false
+        () (1 / 16)) twoGroupPrices) m.1).b d)
+        = (∑ m : {m : Fin 4 // twoGroupGroup m = b}, ((seqOffsetPlans
+          twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 /
+          16)) twoGroupPrices) m.1).b d) := by
+    intro b d
+    have h := seqPairOffset_aggregate twoGroupGroup b d
+      (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) twoGroupPrices 0 1 false () (1
+        / 16)
+    rw [h]
+    have hg0 : twoGroupGroup 0 = false := rfl
+    have hg1 : twoGroupGroup 1 = false := rfl
+    rw [hg0, hg1]
+    simp
+  have hCWaggFalse : (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices)
+    (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).b
+    false) = -1 / 16 :=
+    (hCWInvariant false false).trans hcrossAggFalse
+  have hbW : (∀ i, seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) i) =
+    seqBundle (twoGroupStrictBasePlans i)) :=
+    fun i => seqOffsetPlans_bundle _ _ _ i
+  have hbC : (∀ i, seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) i) =
+    seqBundle (twoGroupStrictBasePlans i)) :=
+    fun i => seqOffsetPlans_bundle _ _ _ i
+  have hbCW_C : (∀ i, seqBundle ((seqOffsetPlans (seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) i) = seqBundle ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) i)) :=
+    fun i => seqOffsetPlans_bundle _ _ _ i
+  have hbCW : (∀ i, seqBundle ((seqOffsetPlans (seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) i) = seqBundle (twoGroupStrictBasePlans i)) :=
+    fun i => (hbCW_C i).trans (hbC i)
+  have huW : (∀ i, twoGroupStrictJointEconomy.E.U i
+    (planLeafWithDividends (sectorOutMid cornerSector) (sectorOutLeaf
+    cornerSector) (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) i))) =
+    twoGroupStrictJointEconomy.E.U i (planLeafWithDividends (sectorOutMid
+    cornerSector) (sectorOutLeaf cornerSector) (seqBundle
+    (twoGroupStrictBasePlans i)))) := fun i =>
+    (seqOffsetPlans_bundle_utility
+      twoGroupStrictJointEconomy cornerSector twoGroupStrictBasePlans
+      (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices i).2
+  have huC : (∀ i, twoGroupStrictJointEconomy.E.U i
+    (planLeafWithDividends (sectorOutMid cornerSector) (sectorOutLeaf
+    cornerSector) (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) i))) =
+    twoGroupStrictJointEconomy.E.U i (planLeafWithDividends (sectorOutMid
+    cornerSector) (sectorOutLeaf cornerSector) (seqBundle
+    (twoGroupStrictBasePlans i)))) := fun i =>
+    (seqOffsetPlans_bundle_utility
+      twoGroupStrictJointEconomy cornerSector twoGroupStrictBasePlans
+      (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices i).2
+  have huCW_C : (∀ i, twoGroupStrictJointEconomy.E.U i
+    (planLeafWithDividends (sectorOutMid cornerSector) (sectorOutLeaf
+    cornerSector) (seqBundle ((seqOffsetPlans (seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) i))) = twoGroupStrictJointEconomy.E.U i
+    (planLeafWithDividends (sectorOutMid cornerSector) (sectorOutLeaf
+    cornerSector) (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) i)))) :=
+    fun i =>
+    (seqOffsetPlans_bundle_utility
+      twoGroupStrictJointEconomy cornerSector (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices)
+      (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices i).2
+  have huCW : (∀ i, twoGroupStrictJointEconomy.E.U i
+    (planLeafWithDividends (sectorOutMid cornerSector) (sectorOutLeaf
+    cornerSector) (seqBundle ((seqOffsetPlans (seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) i))) = twoGroupStrictJointEconomy.E.U i
+    (planLeafWithDividends (sectorOutMid cornerSector) (sectorOutLeaf
+    cornerSector) (seqBundle (twoGroupStrictBasePlans i)))) :=
+    fun i => (huCW_C i).trans (huC i)
+
+  obtain ⟨avgP, avgP', hEqP, hComP, -, -, -,
+    hIff1P, hIff2P, hEqP', hComP',
+    -, -, -, -, -, -, -, -, -, -, -, -, -, hADP, hMinusP, hPartP⟩ :=
+    seqEquilibrium_sameBundle_groupAvg_partition
+      twoGroupStrictJointEconomy twoGroupGroup
+      hhyp.1 hhyp.2.1 hhyp.2.2.2.2.1 hhyp.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.1 hhyp.2.2.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.2.2.1
+      twoGroupPrices cornerSector twoGroupStrictBasePlans
+        (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 1
+        false () (1 / 16)) twoGroupPrices)
+      heqB heqW (fun i => seqOffsetPlans_bundle _ _ _ i)
+
+  have hS0P : ∀ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1 d k
+    - (twoGroupStrictBasePlans m.1).a1 d k)) = 0 := by
+    intro d
+    have h := hMinusP d
+    rw [hwithinAgg d, hbaseAgg d] at h
+    linarith
+  have hIncP : incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (fun i => incPlanOfSeq (avgP i)) :=
+    (hIff1P.trans hIff2P).mp hbaseAgg
+  have hIncP' : incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (fun i => incPlanOfSeq (avgP' i)) :=
+    hADP.mp hwithinAgg
+
+  have hCaseP : ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∀ d, (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 1
+    false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
+    (twoGroupStrictBasePlans m.1).a1 d k)) = 0) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgP i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgP' i))) :=
+    ⟨hbaseAgg, hS0P, hIncP, hIncP'⟩
+  have hSelP : ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∀ d, (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 1
+    false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
+    (twoGroupStrictBasePlans m.1).a1 d k)) = 0) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgP i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgP' i))) ∧ ¬ ((∀
+    d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∃ d, (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 1
+    false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
+    (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgP i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgP' i))) ∧ ¬ ((∀
+    d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) = (∑ k, twoGroupPrices.r1 d k * ∑ m
+    : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k - (twoGroupStrictBasePlans m.1).a1 d k)))
+    ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1 d k
+    - (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ ¬ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgP i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgP' i))) ∧ ¬ ((∃
+    d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) ≠ 0) ∧ (∃ d, (∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (twoGroupStrictBasePlans m.1).b d) ≠ (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 1
+    false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
+    (twoGroupStrictBasePlans m.1).a1 d k))) ∧ ¬ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgP i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgP' i))) := by
+    rcases hPartP with h | h | h | h
+    · exact h
+    · exact absurd hCaseP h.1
+    · exact absurd hCaseP h.1
+    · exact absurd hCaseP h.1
+
+  obtain ⟨avgD, avgD', hEqD, hComD, -, -, -,
+    hIff1D, hIff2D, hEqD', hComD',
+    -, -, -, -, -, -, -, -, -, -, -, -, -, hADD, hMinusD, hPartD⟩ :=
+    seqEquilibrium_sameBundle_groupAvg_partition
+      twoGroupStrictJointEconomy twoGroupGroup
+      hhyp.1 hhyp.2.1 hhyp.2.2.2.2.1 hhyp.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.1 hhyp.2.2.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.2.2.1
+      twoGroupPrices cornerSector twoGroupStrictBasePlans
+        (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices)
+      heqB heqC (fun i => seqOffsetPlans_bundle _ _ _ i)
+
+  have hSfalseD : (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+    false k - (twoGroupStrictBasePlans m.1).a1 false k)) = 1 / 16 := by
+    have h := hMinusD false
+    rw [hcrossAggFalse, hbaseAgg false] at h
+    linarith
+  have hIncD : incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (fun i => incPlanOfSeq (avgD i)) :=
+    (hIff1D.trans hIff2D).mp hbaseAgg
+  have hNotIncD' : ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i)) := by
+    intro hinc
+    have hA := hADD.mpr hinc
+    have hfalse0 := hA false
+    rw [hcrossAggFalse] at hfalse0
+    norm_num at hfalse0
+
+  have hCaseD : ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∃ d, (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+    false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
+    (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgD i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i))) :=
+    ⟨hbaseAgg, ⟨false, by rw [hSfalseD]; norm_num⟩, hIncD, hNotIncD'⟩
+  have hSelD : ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∀ d, (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+    false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
+    (twoGroupStrictBasePlans m.1).a1 d k)) = 0) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgD i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i))) ∧ ((∀
+    d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∃ d, (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+    false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
+    (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgD i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i))) ∧ ¬ ((∀
+    d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) = (∑ k, twoGroupPrices.r1 d k * ∑ m
+    : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k - (twoGroupStrictBasePlans m.1).a1 d k)))
+    ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d k
+    - (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ ¬ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgD i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i))) ∧ ¬ ((∃
+    d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) ≠ 0) ∧ (∃ d, (∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (twoGroupStrictBasePlans m.1).b d) ≠ (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+    false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
+    (twoGroupStrictBasePlans m.1).a1 d k))) ∧ ¬ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgD i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i))) := by
+    rcases hPartD with h | h | h | h
+    · exact absurd hCaseD h.2.1
+    · exact h
+    · exact absurd hCaseD h.2.1
+    · exact absurd hCaseD h.2.1
+
+  obtain ⟨avgR, avgR', hEqR, hComR, -, -, -,
+    hIff1R, hIff2R, hEqR', hComR',
+    -, -, -, -, -, -, -, -, -, -, -, -, -, hADR, hMinusR, hPartR⟩ :=
+    seqEquilibrium_sameBundle_groupAvg_partition
+      twoGroupStrictJointEconomy twoGroupGroup
+      hhyp.1 hhyp.2.1 hhyp.2.2.2.2.1 hhyp.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.1 hhyp.2.2.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.2.2.1
+      twoGroupPrices cornerSector (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) twoGroupStrictBasePlans
+      heqC heqB (fun i => (seqOffsetPlans_bundle _ _ _ i).symm)
+
+  have hASR : ∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) m.1).b d) = (∑ k, twoGroupPrices.r1 d k *
+    ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k)) := by
+    intro d
+    have h := hMinusR d
+    rw [hbaseAgg d] at h
+    linarith
+  have hSfalseR : (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, ((twoGroupStrictBasePlans m.1).a1 false k -
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) m.1).a1 false k)) = -1 / 16 := by
+    have h := hASR false
+    rw [hcrossAggFalse] at h
+    exact h.symm
+  have hNotIncR : ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR i)) := by
+    intro hinc
+    have hA := (hIff1R.trans hIff2R).mpr hinc
+    have hfalse0 := hA false
+    rw [hcrossAggFalse] at hfalse0
+    norm_num at hfalse0
+  have hIncR' : incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (fun i => incPlanOfSeq (avgR' i)) :=
+    hADR.mp hbaseAgg
+
+  have hCaseR : ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) m.1).b d) = (∑ k, twoGroupPrices.r1 d k *
+    ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k))) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑
+    m : {m : Fin 4 // twoGroupGroup m = false}, ((twoGroupStrictBasePlans
+    m.1).a1 d k - ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d
+    k)) ≠ 0) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (fun i => incPlanOfSeq (avgR i)) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgR' i))) := ⟨hASR, ⟨false, by rw [hSfalseR];
+    norm_num⟩, hNotIncR, hIncR'⟩
+  have hSelR : ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∀ d, (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k)) = 0) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgR i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR' i))) ∧ ¬ ((∀
+    d, (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).b d) = 0) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑
+    m : {m : Fin 4 // twoGroupGroup m = false}, ((twoGroupStrictBasePlans
+    m.1).a1 d k - ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d
+    k)) ≠ 0) ∧ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (fun i => incPlanOfSeq (avgR i)) ∧ ¬ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgR' i))) ∧ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m
+    = false}, ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta
+    0 2 false () (1 / 16)) twoGroupPrices) m.1).b d) = (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k))) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑
+    m : {m : Fin 4 // twoGroupGroup m = false}, ((twoGroupStrictBasePlans
+    m.1).a1 d k - ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d
+    k)) ≠ 0) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (fun i => incPlanOfSeq (avgR i)) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgR' i))) ∧ ¬ ((∃ d, (∑ m : {m : Fin 4 // twoGroupGroup
+    m = false}, ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).b d) ≠
+    0) ∧ (∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k *
+    ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k))) ∧ ¬ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgR i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR' i))) := by
+    rcases hPartR with h | h | h | h
+    · exact absurd hCaseR h.2.2.1
+    · exact absurd hCaseR h.2.2.1
+    · exact h
+    · exact absurd hCaseR h.2.2.1
+
+  obtain ⟨avgN, avgN', hEqN, hComN, -, -, -,
+    hIff1N, hIff2N, hEqN', hComN',
+    -, -, -, -, -, -, -, -, -, -, -, -, -, hADN, hMinusN, hPartN⟩ :=
+    seqEquilibrium_sameBundle_groupAvg_partition
+      twoGroupStrictJointEconomy twoGroupGroup
+      hhyp.1 hhyp.2.1 hhyp.2.2.2.2.1 hhyp.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.1 hhyp.2.2.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.2.2.1
+      twoGroupPrices cornerSector (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices)
+      heqC heqCW (fun i => seqOffsetPlans_bundle _ _ _ i)
+
+  have hSfalseN : (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) m.1).a1 false k - ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 false k)) = 0 := by
+    have h := hMinusN false
+    rw [hCWaggFalse, hcrossAggFalse] at h
+    linarith
+  have hNotIncN : ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgN i)) := by
+    intro hinc
+    have hA := (hIff1N.trans hIff2N).mpr hinc
+    have hfalse0 := hA false
+    rw [hcrossAggFalse] at hfalse0
+    norm_num at hfalse0
+  have hNotIncN' : ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgN' i)) := by
+    intro hinc
+    have hA := hADN.mpr hinc
+    have hfalse0 := hA false
+    rw [hCWaggFalse] at hfalse0
+    norm_num at hfalse0
+
+  have hCaseN : ((∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) m.1).b d) ≠ 0) ∧ (∃ d, (∑ m : {m : Fin 4
+    // twoGroupGroup m = false}, ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).b d) ≠
+    (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+    false}, (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices)
+    (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1 d k
+    - ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+    false () (1 / 16)) twoGroupPrices) m.1).a1 d k))) ∧ ¬ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgN i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgN' i))) :=
+    ⟨⟨false, by rw [hcrossAggFalse]; norm_num⟩, ⟨false, by rw
+    [hcrossAggFalse, hSfalseN]; norm_num⟩, hNotIncN, hNotIncN'⟩
+  have hSelN : ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∀ d, (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices)
+    (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1 d k
+    - ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+    false () (1 / 16)) twoGroupPrices) m.1).a1 d k)) = 0) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgN i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgN' i))) ∧ ¬ ((∀
+    d, (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).b d) = 0) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑
+    m : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+    (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 /
+    16)) twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgN i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgN' i))) ∧ ¬ ((∀
+    d, (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).b d) = (∑ k, twoGroupPrices.r1 d k * ∑ m : {m :
+    Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d
+    k))) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d
+    k)) ≠ 0) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (fun i => incPlanOfSeq (avgN i)) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgN' i))) ∧ ((∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m
+    = false}, ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta
+    0 2 false () (1 / 16)) twoGroupPrices) m.1).b d) ≠ 0) ∧ (∃ d, (∑ m :
+    {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k * ∑ m : {m :
+    Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d
+    k))) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (fun i => incPlanOfSeq (avgN i)) ∧ ¬ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgN' i))) := by
+    rcases hPartN with h | h | h | h
+    · exact absurd hCaseN h.2.2.2
+    · exact absurd hCaseN h.2.2.2
+    · exact absurd hCaseN h.2.2.2
+    · exact h
+
+  have hNoPres : (¬ ∀ (plans plans' : Fin 4 -> SeqPlan Bool Bool Unit
+    Unit), seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector plans -> seqEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector plans' -> (∀ i, seqBundle (plans' i) =
+    seqBundle (twoGroupStrictBasePlans i)) -> (∀ i, seqBundle (plans i) =
+    seqBundle (twoGroupStrictBasePlans i)) -> ((∀ d, (∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (plans m.1).b d) = 0) ∧ (∀ d, (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((plans' m.1).a1 d k - (plans m.1).a1 d k)) = 0))) := by
+    intro h
+    have h2 := (h twoGroupStrictBasePlans (seqOffsetPlans
+      twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+      twoGroupPrices) heqB heqC hbC
+      (fun i => rfl)).2 false
+    rw [hSfalseD] at h2
+    norm_num at h2
+  have hNoDest : (¬ ∀ (plans plans' : Fin 4 -> SeqPlan Bool Bool Unit
+    Unit), seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector plans -> seqEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector plans' -> (∀ i, seqBundle (plans' i) =
+    seqBundle (twoGroupStrictBasePlans i)) -> (∀ i, seqBundle (plans i) =
+    seqBundle (twoGroupStrictBasePlans i)) -> ((∀ d, (∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (plans m.1).b d) = 0) ∧ (∃ d, (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((plans' m.1).a1 d k - (plans m.1).a1 d k)) ≠ 0))) := by
+    intro h
+    obtain ⟨d, hd⟩ := (h twoGroupStrictBasePlans (seqOffsetPlans
+      twoGroupStrictBasePlans (seqPairOffsetDelta 0 1 false () (1 / 16))
+      twoGroupPrices) heqB heqW hbW
+      (fun i => rfl)).2
+    exact hd (hS0P d)
+  have hNoRepair : (¬ ∀ (plans plans' : Fin 4 -> SeqPlan Bool Bool Unit
+    Unit), seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector plans -> seqEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector plans' -> (∀ i, seqBundle (plans' i) =
+    seqBundle (twoGroupStrictBasePlans i)) -> (∀ i, seqBundle (plans i) =
+    seqBundle (twoGroupStrictBasePlans i)) -> ((∀ d, (∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (plans m.1).b d) = (∑ k, twoGroupPrices.r1 d
+    k * ∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((plans' m.1).a1 d k
+    - (plans m.1).a1 d k))) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m
+    : Fin 4 // twoGroupGroup m = false}, ((plans' m.1).a1 d k - (plans
+    m.1).a1 d k)) ≠ 0))) := by
+    intro h
+    obtain ⟨d, hd⟩ := (h twoGroupStrictBasePlans (seqOffsetPlans
+      twoGroupStrictBasePlans (seqPairOffsetDelta 0 1 false () (1 / 16))
+      twoGroupPrices) heqB heqW hbW
+      (fun i => rfl)).2
+    exact hd (hS0P d)
+  have hNoNeither : (¬ ∀ (plans plans' : Fin 4 -> SeqPlan Bool Bool Unit
+    Unit), seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector plans -> seqEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector plans' -> (∀ i, seqBundle (plans' i) =
+    seqBundle (twoGroupStrictBasePlans i)) -> (∀ i, seqBundle (plans i) =
+    seqBundle (twoGroupStrictBasePlans i)) -> ((∃ d, (∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (plans m.1).b d) ≠ 0) ∧ (∃ d, (∑ m : {m :
+    Fin 4 // twoGroupGroup m = false}, (plans m.1).b d) ≠ (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((plans' m.1).a1 d k - (plans m.1).a1 d k))))) := by
+    intro h
+    obtain ⟨d, hd⟩ := (h twoGroupStrictBasePlans (seqOffsetPlans
+      twoGroupStrictBasePlans (seqPairOffsetDelta 0 1 false () (1 / 16))
+      twoGroupPrices) heqB heqW hbW
+      (fun i => rfl)).1
+    exact hd (hbaseAgg d)
+  exact ⟨avgP, avgP', avgD, avgD', avgR, avgR', avgN, avgN', heqB, heqW,
+    heqC, heqCW, rfl, by decide, hbW, hbC, hbCW, huW, huC, huCW, hhyp.1,
+    hhyp.2.1, hhyp.2.2.2.2.1, hhyp.2.2.2.2.2.1, hhyp.2.2.2.2.2.2.1,
+    hhyp.2.2.2.2.2.2.2.1, hhyp.2.2.2.2.2.2.2.2.1, hEqP, hComP, hEqP',
+    hComP', hbaseAgg, hS0P, hSelP, hEqD, hComD, hEqD', hComD', hbaseAgg,
+    hSfalseD, hSelD, hEqR, hComR, hEqR', hComR', hcrossAggFalse, hSfalseR,
+    hSelR, hEqN, hComN, hEqN', hComN', hcrossAggFalse, hSfalseN,
+    hCWaggFalse, hSelN, hNoPres, hNoDest, hNoRepair, hNoNeither⟩
+
+/-- NEGATIVE: repair is directional and a within
+group second offset does not repair, PROVED as stated
+composing `seqEquilibrium_sameBundle_groupAvg_partition`
+by name. The cross group offset plans to the base
+plans is exact repair with `S false = -1 / 16`;
+reversed, base plans to the cross group offset plans
+is destruction with `S false = 1 / 16` and the repair
+equation fails, so repair has no symmetric reverse.
+The cross group offset plans followed by the within
+group offset is neither, with `S false = 0`, the
+repair equation fails and neither averaged family is
+incomplete span. Repair of the cross group offset
+requires the exact strip value `S false = -1 / 16`,
+which a within group second offset does not supply. -/
+theorem twoGroupStrict_sameBundle_repair_direction_NEGATIVE :
+    ∃ avgD avgD' avgR avgR' avgN avgN' : Fin 4 -> SeqPlan Bool Bool Unit
+      Unit,
+      seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector twoGroupStrictBasePlans
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices)
+      ∧ twoGroupGroup 0 = twoGroupGroup 1
+      ∧ twoGroupGroup 0 ≠ twoGroupGroup 2
+      ∧ (∀ i, seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) i) =
+        seqBundle (twoGroupStrictBasePlans i))
+      ∧ (∀ i, seqBundle ((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) i) = seqBundle ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) i))
+      ∧ (∀ i, twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
+        (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
+        (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) i))) =
+        twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
+        (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
+        (seqBundle (twoGroupStrictBasePlans i))))
+      ∧ (∀ i, twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
+        (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
+        (seqBundle ((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) i))) = twoGroupStrictJointEconomy.E.U i
+        (planLeafWithDividends (sectorOutMid cornerSector) (sectorOutLeaf
+        cornerSector) (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) i))))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgR
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgR i =
+        avgR j)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgR'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgR' i =
+        avgR' j)
+      ∧ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)))
+      ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((twoGroupStrictBasePlans m.1).a1 false
+        k - ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0
+        2 false () (1 / 16)) twoGroupPrices) m.1).a1 false k)) = -1 / 16
+      ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgR i))
+      ∧ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgR' i))
+      ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∀ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) = 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgR i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR' i))) ∧ ¬
+        ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgR i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgR' i))) ∧ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).b
+        d) = (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((twoGroupStrictBasePlans m.1).a1 d k -
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).a1 d k))) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgR i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR' i))) ∧ ¬
+        ((∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) ≠ 0) ∧ (∃ d, (∑ m :
+        {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k * ∑ m : {m
+        : Fin 4 // twoGroupGroup m = false}, ((twoGroupStrictBasePlans
+        m.1).a1 d k - ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k))) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR i)) ∧ ¬
+        incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgR' i)))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgD
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgD i =
+        avgD j)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgD'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgD' i =
+        avgD' j)
+      ∧ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0)
+      ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k - (twoGroupStrictBasePlans m.1).a1
+        false k)) = 1 / 16
+      ∧ ¬ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = (∑ k, twoGroupPrices.r1 d k *
+        ∑ m : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - (twoGroupStrictBasePlans m.1).a1 d
+        k)))
+      ∧ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgD i))
+      ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgD' i))
+      ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∀ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) = 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i))) ∧
+        ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD' i))) ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (twoGroupStrictBasePlans m.1).b d) = (∑
+        k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k))) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ ¬
+        incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgD i)) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD' i))) ∧ ¬ ((∃ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (twoGroupStrictBasePlans m.1).b d) ≠ 0)
+        ∧ (∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k *
+        ∑ m : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - (twoGroupStrictBasePlans m.1).a1 d
+        k))) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgD i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD' i)))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgN
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgN i =
+        avgN j)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgN'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgN' i =
+        avgN' j)
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).b false) = -1 / 16
+      ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k)) = 0
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) (seqPairOffsetDelta 0 1 false
+        () (1 / 16)) twoGroupPrices) m.1).b false) = -1 / 16
+      ∧ ¬ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices)
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta
+        0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d k)))
+      ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgN i))
+      ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgN' i))
+      ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∀ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices)
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta
+        0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d k)) = 0) ∧
+        incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgN i)) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN' i))) ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).b
+        d) = 0) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN' i))) ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).b
+        d) = (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k))) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k
+        * ∑ m : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+        (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) (seqPairOffsetDelta 0 1 false
+        () (1 / 16)) twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgN' i))) ∧
+        ((∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) ≠ 0) ∧ (∃ d, (∑ m :
+        {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k * ∑ m : {m
+        : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+        (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) (seqPairOffsetDelta 0 1 false
+        () (1 / 16)) twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k))) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN' i)))
+      ∧ (¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k))) -> (∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (twoGroupStrictBasePlans m.1).b d) = (∑
+        k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)))))
+      ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k)) ≠ -1 / 16
+      ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k - (twoGroupStrictBasePlans m.1).a1
+        false k)) ≠ -1 / 16
+      ∧ (∀ (plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit),
+        seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector plans' -> (∀ i, seqBundle (plans' i) = seqBundle
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) i)) -> (∀ d, (∑ m : {m : Fin 4
+        // twoGroupGroup m = false}, ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).b d) = (∑ k, twoGroupPrices.r1 d k * ∑ m : {m
+        : Fin 4 // twoGroupGroup m = false}, ((plans' m.1).a1 d k -
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).a1 d k))) -> (∑ k,
+        twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((plans' m.1).a1 false k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k)) = -1 / 16) := by
+
+  have hhyp := twoGroupStrict_group_hypotheses
+  have heqB := twoGroupStrictBasePlans_seqEquilibrium
+  have heqC := twoGroupStrict_pairOffset_witnesses.1
+  have heqW := twoGroupStrict_pairOffset_witnesses.2.2.2.1
+  have hcrossAggFalse : (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) m.1).b false) = -1 / 16 :=
+    twoGroupStrict_pairOffset_witnesses.2.1
+  have hbaseAgg : ∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) = 0 := by
+    intro d
+    apply Finset.sum_eq_zero
+    intro m _
+    rfl
+  have hwithinInvariant :=
+    twoGroupStrict_pairOffset_witnesses.2.2.2.2.1
+  have hwithinAgg : ∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 1 false
+    () (1 / 16)) twoGroupPrices) m.1).b d) = 0 := by
+    intro d
+    rw [hwithinInvariant false d]
+    exact hbaseAgg d
+  have hdonor : (1 : ℝ) / 16 ≤ ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) 1).a1 false
+    () := by
+    norm_num [seqOffsetPlans, seqPairOffsetDelta,
+      twoGroupStrictBasePlans, twoGroupBasePlan,
+      twoGroupGroup]
+  have heqCW := seqEquilibrium_pairOffset
+    twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (seqOffsetPlans twoGroupStrictBasePlans
+      (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) 0 1 false
+      () (1 / 16) heqC
+    (by decide) (by norm_num) hdonor
+  have hCWInvariant : ∀ (b : Bool) (d : Bool),
+      (∑ m : {m : Fin 4 // twoGroupGroup m = b}, ((seqOffsetPlans
+        (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) (seqPairOffsetDelta 0 1 false
+        () (1 / 16)) twoGroupPrices) m.1).b d)
+        = (∑ m : {m : Fin 4 // twoGroupGroup m = b}, ((seqOffsetPlans
+          twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 /
+          16)) twoGroupPrices) m.1).b d) := by
+    intro b d
+    have h := seqPairOffset_aggregate twoGroupGroup b d
+      (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) twoGroupPrices 0 1 false () (1
+        / 16)
+    rw [h]
+    have hg0 : twoGroupGroup 0 = false := rfl
+    have hg1 : twoGroupGroup 1 = false := rfl
+    rw [hg0, hg1]
+    simp
+  have hCWaggFalse : (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices)
+    (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).b
+    false) = -1 / 16 :=
+    (hCWInvariant false false).trans hcrossAggFalse
+  have hbW : (∀ i, seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) i) =
+    seqBundle (twoGroupStrictBasePlans i)) :=
+    fun i => seqOffsetPlans_bundle _ _ _ i
+  have hbC : (∀ i, seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) i) =
+    seqBundle (twoGroupStrictBasePlans i)) :=
+    fun i => seqOffsetPlans_bundle _ _ _ i
+  have hbCW_C : (∀ i, seqBundle ((seqOffsetPlans (seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) i) = seqBundle ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) i)) :=
+    fun i => seqOffsetPlans_bundle _ _ _ i
+  have hbCW : (∀ i, seqBundle ((seqOffsetPlans (seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) i) = seqBundle (twoGroupStrictBasePlans i)) :=
+    fun i => (hbCW_C i).trans (hbC i)
+  have huW : (∀ i, twoGroupStrictJointEconomy.E.U i
+    (planLeafWithDividends (sectorOutMid cornerSector) (sectorOutLeaf
+    cornerSector) (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) i))) =
+    twoGroupStrictJointEconomy.E.U i (planLeafWithDividends (sectorOutMid
+    cornerSector) (sectorOutLeaf cornerSector) (seqBundle
+    (twoGroupStrictBasePlans i)))) := fun i =>
+    (seqOffsetPlans_bundle_utility
+      twoGroupStrictJointEconomy cornerSector twoGroupStrictBasePlans
+      (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices i).2
+  have huC : (∀ i, twoGroupStrictJointEconomy.E.U i
+    (planLeafWithDividends (sectorOutMid cornerSector) (sectorOutLeaf
+    cornerSector) (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) i))) =
+    twoGroupStrictJointEconomy.E.U i (planLeafWithDividends (sectorOutMid
+    cornerSector) (sectorOutLeaf cornerSector) (seqBundle
+    (twoGroupStrictBasePlans i)))) := fun i =>
+    (seqOffsetPlans_bundle_utility
+      twoGroupStrictJointEconomy cornerSector twoGroupStrictBasePlans
+      (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices i).2
+  have huCW_C : (∀ i, twoGroupStrictJointEconomy.E.U i
+    (planLeafWithDividends (sectorOutMid cornerSector) (sectorOutLeaf
+    cornerSector) (seqBundle ((seqOffsetPlans (seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) i))) = twoGroupStrictJointEconomy.E.U i
+    (planLeafWithDividends (sectorOutMid cornerSector) (sectorOutLeaf
+    cornerSector) (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) i)))) :=
+    fun i =>
+    (seqOffsetPlans_bundle_utility
+      twoGroupStrictJointEconomy cornerSector (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices)
+      (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices i).2
+  have huCW : (∀ i, twoGroupStrictJointEconomy.E.U i
+    (planLeafWithDividends (sectorOutMid cornerSector) (sectorOutLeaf
+    cornerSector) (seqBundle ((seqOffsetPlans (seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) i))) = twoGroupStrictJointEconomy.E.U i
+    (planLeafWithDividends (sectorOutMid cornerSector) (sectorOutLeaf
+    cornerSector) (seqBundle (twoGroupStrictBasePlans i)))) :=
+    fun i => (huCW_C i).trans (huC i)
+
+  obtain ⟨avgR, avgR', hEqR, hComR, -, -, -,
+    hIff1R, hIff2R, hEqR', hComR',
+    -, -, -, -, -, -, -, -, -, -, -, -, -, hADR, hMinusR, hPartR⟩ :=
+    seqEquilibrium_sameBundle_groupAvg_partition
+      twoGroupStrictJointEconomy twoGroupGroup
+      hhyp.1 hhyp.2.1 hhyp.2.2.2.2.1 hhyp.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.1 hhyp.2.2.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.2.2.1
+      twoGroupPrices cornerSector (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) twoGroupStrictBasePlans
+      heqC heqB (fun i => (seqOffsetPlans_bundle _ _ _ i).symm)
+
+  have hASR : ∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) m.1).b d) = (∑ k, twoGroupPrices.r1 d k *
+    ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k)) := by
+    intro d
+    have h := hMinusR d
+    rw [hbaseAgg d] at h
+    linarith
+  have hSfalseR : (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, ((twoGroupStrictBasePlans m.1).a1 false k -
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) m.1).a1 false k)) = -1 / 16 := by
+    have h := hASR false
+    rw [hcrossAggFalse] at h
+    exact h.symm
+  have hNotIncR : ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR i)) := by
+    intro hinc
+    have hA := (hIff1R.trans hIff2R).mpr hinc
+    have hfalse0 := hA false
+    rw [hcrossAggFalse] at hfalse0
+    norm_num at hfalse0
+  have hIncR' : incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (fun i => incPlanOfSeq (avgR' i)) :=
+    hADR.mp hbaseAgg
+
+  have hCaseR : ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) m.1).b d) = (∑ k, twoGroupPrices.r1 d k *
+    ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k))) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑
+    m : {m : Fin 4 // twoGroupGroup m = false}, ((twoGroupStrictBasePlans
+    m.1).a1 d k - ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d
+    k)) ≠ 0) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (fun i => incPlanOfSeq (avgR i)) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgR' i))) := ⟨hASR, ⟨false, by rw [hSfalseR];
+    norm_num⟩, hNotIncR, hIncR'⟩
+  have hSelR : ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∀ d, (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k)) = 0) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgR i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR' i))) ∧ ¬ ((∀
+    d, (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).b d) = 0) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑
+    m : {m : Fin 4 // twoGroupGroup m = false}, ((twoGroupStrictBasePlans
+    m.1).a1 d k - ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d
+    k)) ≠ 0) ∧ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (fun i => incPlanOfSeq (avgR i)) ∧ ¬ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgR' i))) ∧ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m
+    = false}, ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta
+    0 2 false () (1 / 16)) twoGroupPrices) m.1).b d) = (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k))) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑
+    m : {m : Fin 4 // twoGroupGroup m = false}, ((twoGroupStrictBasePlans
+    m.1).a1 d k - ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d
+    k)) ≠ 0) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (fun i => incPlanOfSeq (avgR i)) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgR' i))) ∧ ¬ ((∃ d, (∑ m : {m : Fin 4 // twoGroupGroup
+    m = false}, ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).b d) ≠
+    0) ∧ (∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k *
+    ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k))) ∧ ¬ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgR i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR' i))) := by
+    rcases hPartR with h | h | h | h
+    · exact absurd hCaseR h.2.2.1
+    · exact absurd hCaseR h.2.2.1
+    · exact h
+    · exact absurd hCaseR h.2.2.1
+
+  obtain ⟨avgD, avgD', hEqD, hComD, -, -, -,
+    hIff1D, hIff2D, hEqD', hComD',
+    -, -, -, -, -, -, -, -, -, -, -, -, -, hADD, hMinusD, hPartD⟩ :=
+    seqEquilibrium_sameBundle_groupAvg_partition
+      twoGroupStrictJointEconomy twoGroupGroup
+      hhyp.1 hhyp.2.1 hhyp.2.2.2.2.1 hhyp.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.1 hhyp.2.2.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.2.2.1
+      twoGroupPrices cornerSector twoGroupStrictBasePlans
+        (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices)
+      heqB heqC (fun i => seqOffsetPlans_bundle _ _ _ i)
+
+  have hSfalseD : (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+    false k - (twoGroupStrictBasePlans m.1).a1 false k)) = 1 / 16 := by
+    have h := hMinusD false
+    rw [hcrossAggFalse, hbaseAgg false] at h
+    linarith
+  have hIncD : incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (fun i => incPlanOfSeq (avgD i)) :=
+    (hIff1D.trans hIff2D).mp hbaseAgg
+  have hNotIncD' : ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i)) := by
+    intro hinc
+    have hA := hADD.mpr hinc
+    have hfalse0 := hA false
+    rw [hcrossAggFalse] at hfalse0
+    norm_num at hfalse0
+
+  have hCaseD : ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∃ d, (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+    false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
+    (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgD i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i))) :=
+    ⟨hbaseAgg, ⟨false, by rw [hSfalseD]; norm_num⟩, hIncD, hNotIncD'⟩
+  have hSelD : ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∀ d, (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+    false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
+    (twoGroupStrictBasePlans m.1).a1 d k)) = 0) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgD i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i))) ∧ ((∀
+    d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∃ d, (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+    false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
+    (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgD i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i))) ∧ ¬ ((∀
+    d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) = (∑ k, twoGroupPrices.r1 d k * ∑ m
+    : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k - (twoGroupStrictBasePlans m.1).a1 d k)))
+    ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d k
+    - (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ ¬ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgD i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i))) ∧ ¬ ((∃
+    d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) ≠ 0) ∧ (∃ d, (∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (twoGroupStrictBasePlans m.1).b d) ≠ (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+    false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
+    (twoGroupStrictBasePlans m.1).a1 d k))) ∧ ¬ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgD i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i))) := by
+    rcases hPartD with h | h | h | h
+    · exact absurd hCaseD h.2.1
+    · exact h
+    · exact absurd hCaseD h.2.1
+    · exact absurd hCaseD h.2.1
+
+  obtain ⟨avgN, avgN', hEqN, hComN, -, -, -,
+    hIff1N, hIff2N, hEqN', hComN',
+    -, -, -, -, -, -, -, -, -, -, -, -, -, hADN, hMinusN, hPartN⟩ :=
+    seqEquilibrium_sameBundle_groupAvg_partition
+      twoGroupStrictJointEconomy twoGroupGroup
+      hhyp.1 hhyp.2.1 hhyp.2.2.2.2.1 hhyp.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.1 hhyp.2.2.2.2.2.2.2.1
+      hhyp.2.2.2.2.2.2.2.2.1
+      twoGroupPrices cornerSector (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices)
+      heqC heqCW (fun i => seqOffsetPlans_bundle _ _ _ i)
+
+  have hSfalseN : (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) m.1).a1 false k - ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 false k)) = 0 := by
+    have h := hMinusN false
+    rw [hCWaggFalse, hcrossAggFalse] at h
+    linarith
+  have hNotIncN : ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgN i)) := by
+    intro hinc
+    have hA := (hIff1N.trans hIff2N).mpr hinc
+    have hfalse0 := hA false
+    rw [hcrossAggFalse] at hfalse0
+    norm_num at hfalse0
+  have hNotIncN' : ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgN' i)) := by
+    intro hinc
+    have hA := hADN.mpr hinc
+    have hfalse0 := hA false
+    rw [hCWaggFalse] at hfalse0
+    norm_num at hfalse0
+
+  have hCaseN : ((∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) m.1).b d) ≠ 0) ∧ (∃ d, (∑ m : {m : Fin 4
+    // twoGroupGroup m = false}, ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).b d) ≠
+    (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+    false}, (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices)
+    (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1 d k
+    - ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+    false () (1 / 16)) twoGroupPrices) m.1).a1 d k))) ∧ ¬ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgN i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgN' i))) :=
+    ⟨⟨false, by rw [hcrossAggFalse]; norm_num⟩, ⟨false, by rw
+    [hcrossAggFalse, hSfalseN]; norm_num⟩, hNotIncN, hNotIncN'⟩
+  have hSelN : ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∀ d, (∑ k,
+    twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices)
+    (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1 d k
+    - ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+    false () (1 / 16)) twoGroupPrices) m.1).a1 d k)) = 0) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgN i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgN' i))) ∧ ¬ ((∀
+    d, (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).b d) = 0) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑
+    m : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+    (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 /
+    16)) twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgN i)) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+    twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgN' i))) ∧ ¬ ((∀
+    d, (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).b d) = (∑ k, twoGroupPrices.r1 d k * ∑ m : {m :
+    Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d
+    k))) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d
+    k)) ≠ 0) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (fun i => incPlanOfSeq (avgN i)) ∧ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgN' i))) ∧ ((∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m
+    = false}, ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta
+    0 2 false () (1 / 16)) twoGroupPrices) m.1).b d) ≠ 0) ∧ (∃ d, (∑ m :
+    {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k * ∑ m : {m :
+    Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d
+    k))) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+    cornerSector (fun i => incPlanOfSeq (avgN i)) ∧ ¬ incEquilibrium
+    twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+    incPlanOfSeq (avgN' i))) := by
+    rcases hPartN with h | h | h | h
+    · exact absurd hCaseN h.2.2.2
+    · exact absurd hCaseN h.2.2.2
+    · exact absurd hCaseN h.2.2.2
+    · exact h
+
+  have hNotRev : ¬ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    (twoGroupStrictBasePlans m.1).b d) = (∑ k, twoGroupPrices.r1 d k * ∑ m
+    : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k - (twoGroupStrictBasePlans m.1).a1 d k)))
+    := by
+    intro h
+    have hfalse := h false
+    rw [hbaseAgg false, hSfalseD] at hfalse
+    norm_num at hfalse
+  have hNotWithinRepair :
+      ¬ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices)
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta
+        0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d k))) := by
+    intro h
+    have hfalse := h false
+    rw [hcrossAggFalse, hSfalseN] at hfalse
+    norm_num at hfalse
+  have hDir : ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false
+    () (1 / 16)) twoGroupPrices) m.1).b d) = (∑ k, twoGroupPrices.r1 d k *
+    ∑ m : {m : Fin 4 // twoGroupGroup m = false},
+    ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 d k)))
+      -> (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = (∑ k, twoGroupPrices.r1 d k *
+        ∑ m : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - (twoGroupStrictBasePlans m.1).a1 d
+        k)))) :=
+    fun h => hNotRev (h hASR)
+  have hSneWithin : (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4
+    // twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+    twoGroupPrices) m.1).a1 false k - ((seqOffsetPlans
+    twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+    twoGroupPrices) m.1).a1 false k)) ≠ -1 / 16 := by
+    rw [hSfalseN]
+    norm_num
+  have hSneRev : (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+    twoGroupGroup m = false}, (((seqOffsetPlans twoGroupStrictBasePlans
+    (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+    false k - (twoGroupStrictBasePlans m.1).a1 false k)) ≠ -1 / 16 := by
+    rw [hSfalseD]
+    norm_num
+  have hExact : ∀ (plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit),
+      seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector plans' -> (∀ i, seqBundle (plans' i) = seqBundle
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) i))
+      -> (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((plans' m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)))
+      -> (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((plans' m.1).a1 false k -
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).a1 false k)) = -1 / 16 :=
+        by
+    intro plans' _ _ h
+    have hfalse := h false
+    rw [hcrossAggFalse] at hfalse
+    exact hfalse.symm
+  exact ⟨avgD, avgD', avgR, avgR', avgN, avgN', heqB, heqC, heqCW, rfl,
+    by decide, hbC, hbCW_C, huC, huCW_C, hEqR, hComR, hEqR', hComR', hASR,
+    hSfalseR, hNotIncR, hIncR', hSelR, hEqD, hComD, hEqD', hComD',
+    hbaseAgg, hSfalseD, hNotRev, hIncD, hNotIncD', hSelD, hEqN, hComN,
+    hEqN', hComN', hcrossAggFalse, hSfalseN, hCWaggFalse,
+    hNotWithinRepair, hNotIncN, hNotIncN', hSelN, hDir, hSneWithin,
+    hSneRev, hExact⟩
+
+/-- R48 headline, PROVED as stated for this fixed
+economy and PARTIAL as equilibrium selection, price
+formation and mechanism design. All four R47 partition
+cases occur in the strict two group economy at the
+same prices and sector tuple with the base bundle and
+utility profiles and the R39 group hypotheses, each
+with the negations of the other three cases, and no
+one case is forced for every same bundle equilibrium
+pair with the base bundle profile. Repair is
+directional with no symmetric reverse, and a within
+group second offset after the bond failure gives
+neither, not repair. Which case a market selects, how
+prices form and what mechanism would select a case
+remain OPEN. -/
+theorem seqSameBundle_fourCases_headline :
+    (∃ avgP avgP' avgD avgD' avgR avgR' avgN avgN' : Fin 4 -> SeqPlan
+      Bool Bool Unit Unit,
+      seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector twoGroupStrictBasePlans
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices)
+      ∧ twoGroupGroup 0 = twoGroupGroup 1
+      ∧ twoGroupGroup 0 ≠ twoGroupGroup 2
+      ∧ (∀ i, seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) i) =
+        seqBundle (twoGroupStrictBasePlans i))
+      ∧ (∀ i, seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) i) =
+        seqBundle (twoGroupStrictBasePlans i))
+      ∧ (∀ i, seqBundle ((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) i) = seqBundle (twoGroupStrictBasePlans i))
+      ∧ (∀ i, twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
+        (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
+        (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) i))) =
+        twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
+        (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
+        (seqBundle (twoGroupStrictBasePlans i))))
+      ∧ (∀ i, twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
+        (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
+        (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) i))) =
+        twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
+        (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
+        (seqBundle (twoGroupStrictBasePlans i))))
+      ∧ (∀ i, twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
+        (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
+        (seqBundle ((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) i))) = twoGroupStrictJointEconomy.E.U i
+        (planLeafWithDividends (sectorOutMid cornerSector) (sectorOutLeaf
+        cornerSector) (seqBundle (twoGroupStrictBasePlans i))))
+      ∧ (∃ i : Fin 4, twoGroupGroup i = false)
+      ∧ (∃ i : Fin 4, twoGroupGroup i = true)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> ∀ c c' :
+        Node Bool Bool -> Unit -> ℝ, twoGroupStrictJointEconomy.E.U i c ≤
+        twoGroupStrictJointEconomy.E.U i c' ↔
+        twoGroupStrictJointEconomy.E.U j c ≤
+        twoGroupStrictJointEconomy.E.U j c')
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> ∀ k,
+        twoGroupStrictJointEconomy.E.theta i k =
+        twoGroupStrictJointEconomy.E.theta j k)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> ∀ g,
+        twoGroupStrictJointEconomy.E.omegaRoot i g =
+        twoGroupStrictJointEconomy.E.omegaRoot j g)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> ∀ d g,
+        twoGroupStrictJointEconomy.E.omegaMid i d g =
+        twoGroupStrictJointEconomy.E.omegaMid j d g)
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> ∀ d e g,
+        twoGroupStrictJointEconomy.E.endowLeaf i d e g =
+        twoGroupStrictJointEconomy.E.endowLeaf j d e g)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgP
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgP i =
+        avgP j)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgP'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgP' i =
+        avgP' j)
+      ∧ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0)
+      ∧ (∀ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - (twoGroupStrictBasePlans m.1).a1 d
+        k)) = 0)
+      ∧ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∀ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) = 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgP i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgP' i))) ∧ ¬
+        ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgP i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgP' i))) ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (twoGroupStrictBasePlans m.1).b d) = (∑
+        k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k))) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ ¬
+        incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgP i)) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgP' i))) ∧ ¬ ((∃ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (twoGroupStrictBasePlans m.1).b d) ≠ 0)
+        ∧ (∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k *
+        ∑ m : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - (twoGroupStrictBasePlans m.1).a1 d
+        k))) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgP i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgP' i)))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgD
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgD i =
+        avgD j)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgD'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgD' i =
+        avgD' j)
+      ∧ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0)
+      ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k - (twoGroupStrictBasePlans m.1).a1
+        false k)) = 1 / 16
+      ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∀ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) = 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i))) ∧
+        ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD' i))) ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (twoGroupStrictBasePlans m.1).b d) = (∑
+        k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k))) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ ¬
+        incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgD i)) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD' i))) ∧ ¬ ((∃ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (twoGroupStrictBasePlans m.1).b d) ≠ 0)
+        ∧ (∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k *
+        ∑ m : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - (twoGroupStrictBasePlans m.1).a1 d
+        k))) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgD i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD' i)))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgR
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgR i =
+        avgR j)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgR'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgR' i =
+        avgR' j)
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).b false) = -1 / 16
+      ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((twoGroupStrictBasePlans m.1).a1 false
+        k - ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0
+        2 false () (1 / 16)) twoGroupPrices) m.1).a1 false k)) = -1 / 16
+      ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∀ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) = 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgR i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR' i))) ∧ ¬
+        ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgR i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgR' i))) ∧ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).b
+        d) = (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((twoGroupStrictBasePlans m.1).a1 d k -
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).a1 d k))) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgR i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR' i))) ∧ ¬
+        ((∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) ≠ 0) ∧ (∃ d, (∑ m :
+        {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k * ∑ m : {m
+        : Fin 4 // twoGroupGroup m = false}, ((twoGroupStrictBasePlans
+        m.1).a1 d k - ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k))) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR i)) ∧ ¬
+        incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgR' i)))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgN
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgN i =
+        avgN j)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgN'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgN' i =
+        avgN' j)
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).b false) = -1 / 16
+      ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k)) = 0
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) (seqPairOffsetDelta 0 1 false
+        () (1 / 16)) twoGroupPrices) m.1).b false) = -1 / 16
+      ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∀ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices)
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta
+        0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d k)) = 0) ∧
+        incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgN i)) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN' i))) ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).b
+        d) = 0) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN' i))) ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).b
+        d) = (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k))) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k
+        * ∑ m : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+        (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) (seqPairOffsetDelta 0 1 false
+        () (1 / 16)) twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgN' i))) ∧
+        ((∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) ≠ 0) ∧ (∃ d, (∑ m :
+        {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k * ∑ m : {m
+        : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+        (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) (seqPairOffsetDelta 0 1 false
+        () (1 / 16)) twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k))) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN' i)))
+      ∧ (¬ ∀ (plans plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit),
+        seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector plans -> seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector plans' -> (∀ i, seqBundle (plans' i) =
+        seqBundle (twoGroupStrictBasePlans i)) -> (∀ i, seqBundle (plans
+        i) = seqBundle (twoGroupStrictBasePlans i)) -> ((∀ d, (∑ m : {m :
+        Fin 4 // twoGroupGroup m = false}, (plans m.1).b d) = 0) ∧ (∀ d,
+        (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m
+        = false}, ((plans' m.1).a1 d k - (plans m.1).a1 d k)) = 0)))
+      ∧ (¬ ∀ (plans plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit),
+        seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector plans -> seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector plans' -> (∀ i, seqBundle (plans' i) =
+        seqBundle (twoGroupStrictBasePlans i)) -> (∀ i, seqBundle (plans
+        i) = seqBundle (twoGroupStrictBasePlans i)) -> ((∀ d, (∑ m : {m :
+        Fin 4 // twoGroupGroup m = false}, (plans m.1).b d) = 0) ∧ (∃ d,
+        (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m
+        = false}, ((plans' m.1).a1 d k - (plans m.1).a1 d k)) ≠ 0)))
+      ∧ (¬ ∀ (plans plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit),
+        seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector plans -> seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector plans' -> (∀ i, seqBundle (plans' i) =
+        seqBundle (twoGroupStrictBasePlans i)) -> (∀ i, seqBundle (plans
+        i) = seqBundle (twoGroupStrictBasePlans i)) -> ((∀ d, (∑ m : {m :
+        Fin 4 // twoGroupGroup m = false}, (plans m.1).b d) = (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((plans' m.1).a1 d k - (plans m.1).a1 d k))) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((plans' m.1).a1 d k - (plans m.1).a1 d k)) ≠ 0)))
+      ∧ (¬ ∀ (plans plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit),
+        seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector plans -> seqEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector plans' -> (∀ i, seqBundle (plans' i) =
+        seqBundle (twoGroupStrictBasePlans i)) -> (∀ i, seqBundle (plans
+        i) = seqBundle (twoGroupStrictBasePlans i)) -> ((∃ d, (∑ m : {m :
+        Fin 4 // twoGroupGroup m = false}, (plans m.1).b d) ≠ 0) ∧ (∃ d,
+        (∑ m : {m : Fin 4 // twoGroupGroup m = false}, (plans m.1).b d) ≠
+        (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m
+        = false}, ((plans' m.1).a1 d k - (plans m.1).a1 d k))))))
+    ∧ (∃ avgD avgD' avgR avgR' avgN avgN' : Fin 4 -> SeqPlan Bool Bool
+      Unit Unit,
+      seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector twoGroupStrictBasePlans
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices)
+      ∧ twoGroupGroup 0 = twoGroupGroup 1
+      ∧ twoGroupGroup 0 ≠ twoGroupGroup 2
+      ∧ (∀ i, seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) i) =
+        seqBundle (twoGroupStrictBasePlans i))
+      ∧ (∀ i, seqBundle ((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) i) = seqBundle ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) i))
+      ∧ (∀ i, twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
+        (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
+        (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) i))) =
+        twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
+        (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
+        (seqBundle (twoGroupStrictBasePlans i))))
+      ∧ (∀ i, twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
+        (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
+        (seqBundle ((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) i))) = twoGroupStrictJointEconomy.E.U i
+        (planLeafWithDividends (sectorOutMid cornerSector) (sectorOutLeaf
+        cornerSector) (seqBundle ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) i))))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgR
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgR i =
+        avgR j)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgR'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgR' i =
+        avgR' j)
+      ∧ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)))
+      ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((twoGroupStrictBasePlans m.1).a1 false
+        k - ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0
+        2 false () (1 / 16)) twoGroupPrices) m.1).a1 false k)) = -1 / 16
+      ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgR i))
+      ∧ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgR' i))
+      ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∀ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) = 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgR i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR' i))) ∧ ¬
+        ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgR i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgR' i))) ∧ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).b
+        d) = (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((twoGroupStrictBasePlans m.1).a1 d k -
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).a1 d k))) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgR i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR' i))) ∧ ¬
+        ((∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) ≠ 0) ∧ (∃ d, (∑ m :
+        {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k * ∑ m : {m
+        : Fin 4 // twoGroupGroup m = false}, ((twoGroupStrictBasePlans
+        m.1).a1 d k - ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k))) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgR i)) ∧ ¬
+        incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgR' i)))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgD
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgD i =
+        avgD j)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgD'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgD' i =
+        avgD' j)
+      ∧ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0)
+      ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k - (twoGroupStrictBasePlans m.1).a1
+        false k)) = 1 / 16
+      ∧ ¬ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = (∑ k, twoGroupPrices.r1 d k *
+        ∑ m : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - (twoGroupStrictBasePlans m.1).a1 d
+        k)))
+      ∧ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgD i))
+      ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgD' i))
+      ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∀ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) = 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgD' i))) ∧
+        ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) = 0) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD' i))) ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (twoGroupStrictBasePlans m.1).b d) = (∑
+        k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k))) ∧ (∃ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)) ≠ 0) ∧ ¬
+        incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgD i)) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD' i))) ∧ ¬ ((∃ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (twoGroupStrictBasePlans m.1).b d) ≠ 0)
+        ∧ (∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        (twoGroupStrictBasePlans m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k *
+        ∑ m : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - (twoGroupStrictBasePlans m.1).a1 d
+        k))) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgD i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgD' i)))
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgN
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgN i =
+        avgN j)
+      ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector avgN'
+      ∧ (∀ i j : Fin 4, twoGroupGroup i = twoGroupGroup j -> avgN' i =
+        avgN' j)
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).b false) = -1 / 16
+      ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k)) = 0
+      ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) (seqPairOffsetDelta 0 1 false
+        () (1 / 16)) twoGroupPrices) m.1).b false) = -1 / 16
+      ∧ ¬ (∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices)
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta
+        0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d k)))
+      ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgN i))
+      ∧ ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgN' i))
+      ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = 0) ∧ (∀ d, (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans (seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices)
+        (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta
+        0 2 false () (1 / 16)) twoGroupPrices) m.1).a1 d k)) = 0) ∧
+        incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector (fun i => incPlanOfSeq (avgN i)) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN' i))) ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).b
+        d) = 0) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN' i))) ∧ ¬ ((∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, ((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).b
+        d) = (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k))) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k
+        * ∑ m : {m : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+        (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) (seqPairOffsetDelta 0 1 false
+        () (1 / 16)) twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k)) ≠ 0) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN i)) ∧ incEquilibrium twoGroupStrictJointEconomy
+        twoGroupPrices cornerSector (fun i => incPlanOfSeq (avgN' i))) ∧
+        ((∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) ≠ 0) ∧ (∃ d, (∑ m :
+        {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).b d) ≠ (∑ k, twoGroupPrices.r1 d k * ∑ m : {m
+        : Fin 4 // twoGroupGroup m = false}, (((seqOffsetPlans
+        (seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) (seqPairOffsetDelta 0 1 false
+        () (1 / 16)) twoGroupPrices) m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k))) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN i)) ∧ ¬ incEquilibrium
+        twoGroupStrictJointEconomy twoGroupPrices cornerSector (fun i =>
+        incPlanOfSeq (avgN' i)))
+      ∧ (¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).b d) = (∑ k,
+        twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((twoGroupStrictBasePlans m.1).a1 d k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 d k))) -> (∀ d, (∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (twoGroupStrictBasePlans m.1).b d) = (∑
+        k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, (((seqOffsetPlans twoGroupStrictBasePlans
+        (seqPairOffsetDelta 0 2 false () (1 / 16)) twoGroupPrices) m.1).a1
+        d k - (twoGroupStrictBasePlans m.1).a1 d k)))))
+      ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans (seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k)) ≠ -1 / 16
+      ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
+        twoGroupGroup m = false}, (((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k - (twoGroupStrictBasePlans m.1).a1
+        false k)) ≠ -1 / 16
+      ∧ (∀ (plans' : Fin 4 -> SeqPlan Bool Bool Unit Unit),
+        seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
+        cornerSector plans' -> (∀ i, seqBundle (plans' i) = seqBundle
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) i)) -> (∀ d, (∑ m : {m : Fin 4
+        // twoGroupGroup m = false}, ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).b d) = (∑ k, twoGroupPrices.r1 d k * ∑ m : {m
+        : Fin 4 // twoGroupGroup m = false}, ((plans' m.1).a1 d k -
+        ((seqOffsetPlans twoGroupStrictBasePlans (seqPairOffsetDelta 0 2
+        false () (1 / 16)) twoGroupPrices) m.1).a1 d k))) -> (∑ k,
+        twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 // twoGroupGroup m =
+        false}, ((plans' m.1).a1 false k - ((seqOffsetPlans
+        twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () (1 / 16))
+        twoGroupPrices) m.1).a1 false k)) = -1 / 16)) := by
+  exact ⟨twoGroupStrict_sameBundle_fourCases_witness,
+    twoGroupStrict_sameBundle_repair_direction_NEGATIVE⟩
+
 end GeneralOwnershipTreeTrade
 
 #print axioms GeneralOwnershipTreeTrade.reqRoot_nonneg
@@ -63017,3 +65629,6 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_repair_witness
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_repair_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.seqSameBundle_groupAvg_partition_headline
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_fourCases_witness
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_repair_direction_NEGATIVE
+#print axioms GeneralOwnershipTreeTrade.seqSameBundle_fourCases_headline
