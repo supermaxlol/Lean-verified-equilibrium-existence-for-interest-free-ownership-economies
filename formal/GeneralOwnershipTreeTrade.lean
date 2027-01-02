@@ -64666,14 +64666,14 @@ theorem twoGroupStrict_reverseCrossOffset_threshold :
     ∀ eps t : ℝ, 0 < eps -> eps ≤ 1 / 8 -> 0 ≤ t -> t ≤ 1 / 8 ->
       ∃ avg avg' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
       seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictCrossOffsetPlans eps
+        cornerSector (twoGroupStrictCrossOffsetPlans eps)
       ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictReverseCrossOffsetPlans eps t
+        cornerSector (twoGroupStrictReverseCrossOffsetPlans eps t)
       ∧ twoGroupStrictCrossOffsetPlans eps = seqOffsetPlans
         twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () eps)
         twoGroupPrices
       ∧ twoGroupStrictReverseCrossOffsetPlans eps t = seqOffsetPlans
-        twoGroupStrictCrossOffsetPlans eps (seqPairOffsetDelta 2 0 false
+        (twoGroupStrictCrossOffsetPlans eps) (seqPairOffsetDelta 2 0 false
         () t) twoGroupPrices
       ∧ twoGroupStrictCrossOffsetPlans eps ≠ twoGroupStrictBasePlans
       ∧ (twoGroupStrictReverseCrossOffsetPlans eps t =
@@ -65186,7 +65186,7 @@ theorem twoGroupStrict_reverseCrossOffset_threshold :
       (twoGroupStrictBasePlans 2).a1 false () = 3 / 8 := by
     norm_num [twoGroupStrictBasePlans, twoGroupBasePlan, twoGroupGroup]
   have hEqFirst : seqEquilibrium twoGroupStrictJointEconomy
-    twoGroupPrices cornerSector twoGroupStrictCrossOffsetPlans eps :=
+    twoGroupPrices cornerSector (twoGroupStrictCrossOffsetPlans eps) :=
     seqEquilibrium_pairOffset twoGroupStrictJointEconomy
       twoGroupPrices cornerSector twoGroupStrictBasePlans 0 2 false ()
         eps
@@ -65205,10 +65205,10 @@ theorem twoGroupStrict_reverseCrossOffset_threshold :
       seqPairOffsetDelta, twoGroupStrictBasePlans, twoGroupBasePlan,
       twoGroupGroup]
   have hEqSecond : seqEquilibrium twoGroupStrictJointEconomy
-    twoGroupPrices cornerSector twoGroupStrictReverseCrossOffsetPlans
-    eps t :=
+    twoGroupPrices cornerSector (twoGroupStrictReverseCrossOffsetPlans
+    eps t) :=
     seqEquilibrium_pairOffset twoGroupStrictJointEconomy
-      twoGroupPrices cornerSector twoGroupStrictCrossOffsetPlans eps 2 0
+      twoGroupPrices cornerSector (twoGroupStrictCrossOffsetPlans eps) 2 0
         false () t
       hEqFirst (by decide) ht0 (by
         rw [hFirstA1_0]; linarith)
@@ -65252,7 +65252,7 @@ theorem twoGroupStrict_reverseCrossOffset_threshold :
     (twoGroupStrictBasePlans i)))) :=
     fun i => ((seqOffsetPlans_bundle_utility
       twoGroupStrictJointEconomy cornerSector
-        twoGroupStrictCrossOffsetPlans eps
+        (twoGroupStrictCrossOffsetPlans eps)
       (seqPairOffsetDelta 2 0 false () t)
       twoGroupPrices i).2).trans (hUtilityFirst i)
   have hFirstNeBase : twoGroupStrictCrossOffsetPlans eps ≠
@@ -65274,7 +65274,7 @@ theorem twoGroupStrict_reverseCrossOffset_threshold :
           seqPairOffsetDelta 2 0 false () (0 : ℝ) = 0 := by
         funext m d k
         simp [seqPairOffsetDelta]
-      show seqOffsetPlans twoGroupStrictCrossOffsetPlans eps
+      show seqOffsetPlans (twoGroupStrictCrossOffsetPlans eps)
           (seqPairOffsetDelta 2 0 false () 0) twoGroupPrices
         = twoGroupStrictCrossOffsetPlans eps
       rw [hdelta0, seqOffsetPlans_zero]
@@ -65329,7 +65329,7 @@ theorem twoGroupStrict_reverseCrossOffset_threshold :
         = if d = false then t' - eps else 0 := by
     intro t' d
     have h := seqPairOffset_aggregate twoGroupGroup false d
-      twoGroupStrictCrossOffsetPlans eps twoGroupPrices 2 0 false () t'
+      (twoGroupStrictCrossOffsetPlans eps) twoGroupPrices 2 0 false () t'
     show (∑ m : {m : Fin 4 // twoGroupGroup m = false}, (seqOffsetPlans
       (twoGroupStrictCrossOffsetPlans eps) (seqPairOffsetDelta 2 0 false
       () t') twoGroupPrices m.1).b d)
@@ -65349,8 +65349,8 @@ theorem twoGroupStrict_reverseCrossOffset_threshold :
       hhyp.1 hhyp.2.1 hhyp.2.2.2.2.1 hhyp.2.2.2.2.2.1
       hhyp.2.2.2.2.2.2.1 hhyp.2.2.2.2.2.2.2.1
       hhyp.2.2.2.2.2.2.2.2.1
-      twoGroupPrices cornerSector twoGroupStrictCrossOffsetPlans eps
-        twoGroupStrictReverseCrossOffsetPlans eps t
+      twoGroupPrices cornerSector (twoGroupStrictCrossOffsetPlans eps)
+        (twoGroupStrictReverseCrossOffsetPlans eps t)
       hEqFirst hEqSecond
       (fun i => (hBundleSecond i).trans (hBundleFirst i).symm)
   have hS : ∀ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
@@ -65785,10 +65785,10 @@ identical utility and the R39 group hypotheses. -/
 theorem twoGroupStrict_reverseCrossOffset_witness :
     (∃ avg avg' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
       seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictCrossOffsetPlans (1 / 16)
+        cornerSector (twoGroupStrictCrossOffsetPlans (1 / 16))
       ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictReverseCrossOffsetPlans (1 / 16) (1 /
-        16)
+        cornerSector (twoGroupStrictReverseCrossOffsetPlans (1 / 16) (1 /
+        16))
       ∧ (∀ i, seqBundle (twoGroupStrictCrossOffsetPlans (1 / 16) i) =
         seqBundle (twoGroupStrictBasePlans i))
       ∧ (∀ i, seqBundle (twoGroupStrictReverseCrossOffsetPlans (1 / 16)
@@ -65908,10 +65908,10 @@ theorem twoGroupStrict_reverseCrossOffset_witness :
         cornerSector (fun i => incPlanOfSeq (avg' i)))
     ∧ (∃ avg avg' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
       seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictCrossOffsetPlans (1 / 16)
+        cornerSector (twoGroupStrictCrossOffsetPlans (1 / 16))
       ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictReverseCrossOffsetPlans (1 / 16) (1 /
-        32)
+        cornerSector (twoGroupStrictReverseCrossOffsetPlans (1 / 16) (1 /
+        32))
       ∧ (∀ i, seqBundle (twoGroupStrictCrossOffsetPlans (1 / 16) i) =
         seqBundle (twoGroupStrictBasePlans i))
       ∧ (∀ i, seqBundle (twoGroupStrictReverseCrossOffsetPlans (1 / 16)
@@ -66077,9 +66077,9 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
     (∀ t : ℝ, 0 ≤ t -> t ≤ 1 / 8 -> t ≠ 1 / 16 ->
       ∃ avg avg' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
       seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictCrossOffsetPlans (1 / 16)
+        cornerSector (twoGroupStrictCrossOffsetPlans (1 / 16))
       ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictReverseCrossOffsetPlans (1 / 16) t
+        cornerSector (twoGroupStrictReverseCrossOffsetPlans (1 / 16) t)
       ∧ twoGroupGroup 2 ≠ twoGroupGroup 0
       ∧ (∀ i, seqBundle (twoGroupStrictReverseCrossOffsetPlans (1 / 16)
         t i) = seqBundle (twoGroupStrictBasePlans i))
@@ -66231,18 +66231,18 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
         cornerSector (fun i => incPlanOfSeq (avg' i)))
     ∧ (∃ avg avg' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
       seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictCrossOffsetPlans (1 / 16)
+        cornerSector (twoGroupStrictCrossOffsetPlans (1 / 16))
       ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector (seqOffsetPlans twoGroupStrictCrossOffsetPlans (1 /
-        16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        cornerSector (seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1 /
+        16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
       ∧ twoGroupGroup 0 = twoGroupGroup 1
-      ∧ (∀ i, seqBundle ((seqOffsetPlans twoGroupStrictCrossOffsetPlans
-        (1 / 16) (seqPairOffsetDelta 0 1 false () (1 / 16))
+      ∧ (∀ i, seqBundle ((seqOffsetPlans (twoGroupStrictCrossOffsetPlans
+        (1 / 16)) (seqPairOffsetDelta 0 1 false () (1 / 16))
         twoGroupPrices) i) = seqBundle (twoGroupStrictBasePlans i))
       ∧ (∀ i, twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
         (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
-        (seqBundle ((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1 /
-        16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        (seqBundle ((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1 /
+        16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         i))) = twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
         (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
         (seqBundle (twoGroupStrictBasePlans i))))
@@ -66294,17 +66294,17 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b false) = -1 / 16
       ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
         twoGroupGroup m = false}, (((seqOffsetPlans
-        twoGroupStrictCrossOffsetPlans (1 / 16) (seqPairOffsetDelta 0 1
+        (twoGroupStrictCrossOffsetPlans (1 / 16)) (seqPairOffsetDelta 0 1
         false () (1 / 16)) twoGroupPrices) m.1).a1 false k -
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 false k)) = 0
       ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
-        twoGroupStrictCrossOffsetPlans (1 / 16) (seqPairOffsetDelta 0 1
+        (twoGroupStrictCrossOffsetPlans (1 / 16)) (seqPairOffsetDelta 0 1
         false () (1 / 16)) twoGroupPrices) m.1).b false) = -1 / 16
       ∧ (¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) = 0) ∧ (∀ d,
         (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup
-        m = false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1
-        / 16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        m = false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1
+        / 16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d
         k)) = 0) ∧ incEquilibrium twoGroupStrictJointEconomy
         twoGroupPrices cornerSector (fun i => incPlanOfSeq (avg i)) ∧
@@ -66313,8 +66313,8 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
         {m : Fin 4 // twoGroupGroup m = false},
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) = 0) ∧ (∃ d,
         (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup
-        m = false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1
-        / 16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        m = false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1
+        / 16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d
         k)) ≠ 0) ∧ incEquilibrium twoGroupStrictJointEconomy
         twoGroupPrices cornerSector (fun i => incPlanOfSeq (avg i)) ∧ ¬
@@ -66323,12 +66323,12 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
         {m : Fin 4 // twoGroupGroup m = false},
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) = (∑ k,
         twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
-        false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1 /
-        16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1 /
+        16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d
         k))) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
         twoGroupGroup m = false}, (((seqOffsetPlans
-        twoGroupStrictCrossOffsetPlans (1 / 16) (seqPairOffsetDelta 0 1
+        (twoGroupStrictCrossOffsetPlans (1 / 16)) (seqPairOffsetDelta 0 1
         false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d k)) ≠ 0) ∧ ¬
         incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
@@ -66339,8 +66339,8 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
         16) m.1).b d) ≠ 0) ∧ (∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m
         = false}, (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) ≠
         (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup
-        m = false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1
-        / 16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        m = false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1
+        / 16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d
         k))) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
         twoGroupPrices cornerSector (fun i => incPlanOfSeq (avg i)) ∧ ¬
@@ -66349,8 +66349,8 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
       ∧ ¬ (¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) = 0) ∧ (∀ d,
         (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup
-        m = false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1
-        / 16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        m = false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1
+        / 16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d
         k)) = 0) ∧ incEquilibrium twoGroupStrictJointEconomy
         twoGroupPrices cornerSector (fun i => incPlanOfSeq (avg i)) ∧
@@ -66359,8 +66359,8 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
         {m : Fin 4 // twoGroupGroup m = false},
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) = 0) ∧ (∃ d,
         (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup
-        m = false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1
-        / 16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        m = false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1
+        / 16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d
         k)) ≠ 0) ∧ incEquilibrium twoGroupStrictJointEconomy
         twoGroupPrices cornerSector (fun i => incPlanOfSeq (avg i)) ∧ ¬
@@ -66369,12 +66369,12 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
         {m : Fin 4 // twoGroupGroup m = false},
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) = (∑ k,
         twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
-        false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1 /
-        16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1 /
+        16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d
         k))) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
         twoGroupGroup m = false}, (((seqOffsetPlans
-        twoGroupStrictCrossOffsetPlans (1 / 16) (seqPairOffsetDelta 0 1
+        (twoGroupStrictCrossOffsetPlans (1 / 16)) (seqPairOffsetDelta 0 1
         false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d k)) ≠ 0) ∧ ¬
         incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
@@ -66385,8 +66385,8 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
         16) m.1).b d) ≠ 0) ∧ (∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m
         = false}, (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) ≠
         (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup
-        m = false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1
-        / 16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        m = false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1
+        / 16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d
         k))) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
         twoGroupPrices cornerSector (fun i => incPlanOfSeq (avg i)) ∧ ¬
@@ -66417,8 +66417,8 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
   · have hhyp := twoGroupStrict_group_hypotheses
     have heqBase := twoGroupStrictBasePlans_seqEquilibrium
     have hEqFirst : seqEquilibrium twoGroupStrictJointEconomy
-      twoGroupPrices cornerSector twoGroupStrictCrossOffsetPlans (1 /
-      16) :=
+      twoGroupPrices cornerSector (twoGroupStrictCrossOffsetPlans (1 /
+      16)) :=
       seqEquilibrium_pairOffset twoGroupStrictJointEconomy
         twoGroupPrices cornerSector twoGroupStrictBasePlans 0 2 false ()
         (1 / 16) heqBase (by decide) (by norm_num) (by
@@ -66432,20 +66432,20 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
         twoGroupGroup]
     have hEqWithin : seqEquilibrium twoGroupStrictJointEconomy
       twoGroupPrices cornerSector
-        (seqOffsetPlans twoGroupStrictCrossOffsetPlans (1 / 16)
+        (seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1 / 16))
           (seqPairOffsetDelta 0 1 false () (1 / 16))
           twoGroupPrices) :=
       seqEquilibrium_pairOffset twoGroupStrictJointEconomy
-        twoGroupPrices cornerSector twoGroupStrictCrossOffsetPlans (1 /
-          16)
+        twoGroupPrices cornerSector (twoGroupStrictCrossOffsetPlans (1 /
+          16))
         0 1 false () (1 / 16) hEqFirst (by decide)
         (by norm_num) (by rw [hFirstA1_1]; norm_num)
     have hBundleFirst : (∀ i, seqBundle (twoGroupStrictCrossOffsetPlans
       (1 / 16) i) = seqBundle (twoGroupStrictBasePlans i)) :=
       fun i => seqOffsetPlans_bundle _ _ _ i
     have hBundleWithin :
-        (∀ i, seqBundle ((seqOffsetPlans twoGroupStrictCrossOffsetPlans
-          (1 / 16) (seqPairOffsetDelta 0 1 false () (1 / 16))
+        (∀ i, seqBundle ((seqOffsetPlans (twoGroupStrictCrossOffsetPlans
+          (1 / 16)) (seqPairOffsetDelta 0 1 false () (1 / 16))
           twoGroupPrices) i) = seqBundle (twoGroupStrictBasePlans i)) :=
       fun i => (seqOffsetPlans_bundle _ _ _ i).trans
         (hBundleFirst i)
@@ -66462,15 +66462,15 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
     have hUtilityWithin :
         (∀ i, twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
           (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
-          (seqBundle ((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1
-          / 16) (seqPairOffsetDelta 0 1 false () (1 / 16))
+          (seqBundle ((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1
+          / 16)) (seqPairOffsetDelta 0 1 false () (1 / 16))
           twoGroupPrices) i))) = twoGroupStrictJointEconomy.E.U i
           (planLeafWithDividends (sectorOutMid cornerSector)
           (sectorOutLeaf cornerSector) (seqBundle
           (twoGroupStrictBasePlans i)))) :=
       fun i => ((seqOffsetPlans_bundle_utility
         twoGroupStrictJointEconomy cornerSector
-        twoGroupStrictCrossOffsetPlans (1 / 16)
+        (twoGroupStrictCrossOffsetPlans (1 / 16))
         (seqPairOffsetDelta 0 1 false () (1 / 16))
         twoGroupPrices i).2).trans (hUtilityFirst i)
     have hBaseAgg : ∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
@@ -66494,12 +66494,12 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
         norm_num
     have hAggWithin : ∀ d,
         (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
-          twoGroupStrictCrossOffsetPlans (1 / 16) (seqPairOffsetDelta 0
+          (twoGroupStrictCrossOffsetPlans (1 / 16)) (seqPairOffsetDelta 0
           1 false () (1 / 16)) twoGroupPrices) m.1).b d)
           = if d = false then -(1 / 16 : ℝ) else 0 := by
       intro d
       have h := seqPairOffset_aggregate twoGroupGroup false d
-        twoGroupStrictCrossOffsetPlans (1 / 16) twoGroupPrices 0 1 false
+        (twoGroupStrictCrossOffsetPlans (1 / 16)) twoGroupPrices 0 1 false
           ()
         (1 / 16)
       rw [h, hA d]
@@ -66513,9 +66513,9 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
         hhyp.1 hhyp.2.1 hhyp.2.2.2.2.1 hhyp.2.2.2.2.2.1
         hhyp.2.2.2.2.2.2.1 hhyp.2.2.2.2.2.2.2.1
         hhyp.2.2.2.2.2.2.2.2.1
-        twoGroupPrices cornerSector twoGroupStrictCrossOffsetPlans (1 /
-          16)
-        (seqOffsetPlans twoGroupStrictCrossOffsetPlans (1 / 16)
+        twoGroupPrices cornerSector (twoGroupStrictCrossOffsetPlans (1 /
+          16))
+        (seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1 / 16))
           (seqPairOffsetDelta 0 1 false () (1 / 16))
           twoGroupPrices)
         hEqFirst hEqWithin
@@ -66528,14 +66528,14 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
       rw [hA false]; norm_num
     have hAggWithinFalse :
         (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
-          twoGroupStrictCrossOffsetPlans (1 / 16) (seqPairOffsetDelta 0
+          (twoGroupStrictCrossOffsetPlans (1 / 16)) (seqPairOffsetDelta 0
           1 false () (1 / 16)) twoGroupPrices) m.1).b false)
           = -1 / 16 := by
       rw [hAggWithin false]; norm_num
     have hSWithinFalse :
         (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
           twoGroupGroup m = false}, (((seqOffsetPlans
-          twoGroupStrictCrossOffsetPlans (1 / 16) (seqPairOffsetDelta 0
+          (twoGroupStrictCrossOffsetPlans (1 / 16)) (seqPairOffsetDelta 0
           1 false () (1 / 16)) twoGroupPrices) m.1).a1 false k -
           (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 false k))
           = 0 := by
@@ -66561,7 +66561,7 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
           (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) = 0) ∧ (∀
           d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
           twoGroupGroup m = false}, (((seqOffsetPlans
-          twoGroupStrictCrossOffsetPlans (1 / 16) (seqPairOffsetDelta 0
+          (twoGroupStrictCrossOffsetPlans (1 / 16)) (seqPairOffsetDelta 0
           1 false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
           (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d k)) = 0) ∧
           incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
@@ -66577,7 +66577,7 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
           (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) = 0) ∧ (∃
           d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
           twoGroupGroup m = false}, (((seqOffsetPlans
-          twoGroupStrictCrossOffsetPlans (1 / 16) (seqPairOffsetDelta 0
+          (twoGroupStrictCrossOffsetPlans (1 / 16)) (seqPairOffsetDelta 0
           1 false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
           (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d k)) ≠ 0) ∧
           incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
@@ -66592,12 +66592,12 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
         ¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
           (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) = (∑ k,
           twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
-          false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1 /
-          16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+          false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1 /
+          16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
           m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1
           d k))) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4
           // twoGroupGroup m = false}, (((seqOffsetPlans
-          twoGroupStrictCrossOffsetPlans (1 / 16) (seqPairOffsetDelta 0
+          (twoGroupStrictCrossOffsetPlans (1 / 16)) (seqPairOffsetDelta 0
           1 false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
           (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d k)) ≠ 0) ∧
           ¬ incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
@@ -66614,8 +66614,8 @@ theorem twoGroupStrict_reverseCrossOffset_NEGATIVE :
           d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
           (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) ≠ (∑ k,
           twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
-          false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1 /
-          16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+          false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1 /
+          16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
           m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1
           d k))) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
           twoGroupPrices cornerSector (fun i => incPlanOfSeq (avg i)) ∧
@@ -66646,14 +66646,14 @@ theorem seqReverseCrossOffset_threshold_headline :
     (∀ eps t : ℝ, 0 < eps -> eps ≤ 1 / 8 -> 0 ≤ t -> t ≤ 1 / 8 ->
       ∃ avg avg' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
       seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictCrossOffsetPlans eps
+        cornerSector (twoGroupStrictCrossOffsetPlans eps)
       ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictReverseCrossOffsetPlans eps t
+        cornerSector (twoGroupStrictReverseCrossOffsetPlans eps t)
       ∧ twoGroupStrictCrossOffsetPlans eps = seqOffsetPlans
         twoGroupStrictBasePlans (seqPairOffsetDelta 0 2 false () eps)
         twoGroupPrices
       ∧ twoGroupStrictReverseCrossOffsetPlans eps t = seqOffsetPlans
-        twoGroupStrictCrossOffsetPlans eps (seqPairOffsetDelta 2 0 false
+        (twoGroupStrictCrossOffsetPlans eps) (seqPairOffsetDelta 2 0 false
         () t) twoGroupPrices
       ∧ twoGroupStrictCrossOffsetPlans eps ≠ twoGroupStrictBasePlans
       ∧ (twoGroupStrictReverseCrossOffsetPlans eps t =
@@ -67161,10 +67161,10 @@ theorem seqReverseCrossOffset_threshold_headline :
         ∧ eps ≤ 3 / 8 ∧ t ≤ 1 / 8 + eps))
     ∧ ((∃ avg avg' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
       seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictCrossOffsetPlans (1 / 16)
+        cornerSector (twoGroupStrictCrossOffsetPlans (1 / 16))
       ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictReverseCrossOffsetPlans (1 / 16) (1 /
-        16)
+        cornerSector (twoGroupStrictReverseCrossOffsetPlans (1 / 16) (1 /
+        16))
       ∧ (∀ i, seqBundle (twoGroupStrictCrossOffsetPlans (1 / 16) i) =
         seqBundle (twoGroupStrictBasePlans i))
       ∧ (∀ i, seqBundle (twoGroupStrictReverseCrossOffsetPlans (1 / 16)
@@ -67284,10 +67284,10 @@ theorem seqReverseCrossOffset_threshold_headline :
         cornerSector (fun i => incPlanOfSeq (avg' i)))
     ∧ (∃ avg avg' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
       seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictCrossOffsetPlans (1 / 16)
+        cornerSector (twoGroupStrictCrossOffsetPlans (1 / 16))
       ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictReverseCrossOffsetPlans (1 / 16) (1 /
-        32)
+        cornerSector (twoGroupStrictReverseCrossOffsetPlans (1 / 16) (1 /
+        32))
       ∧ (∀ i, seqBundle (twoGroupStrictCrossOffsetPlans (1 / 16) i) =
         seqBundle (twoGroupStrictBasePlans i))
       ∧ (∀ i, seqBundle (twoGroupStrictReverseCrossOffsetPlans (1 / 16)
@@ -67408,9 +67408,9 @@ theorem seqReverseCrossOffset_threshold_headline :
     ∧ ((∀ t : ℝ, 0 ≤ t -> t ≤ 1 / 8 -> t ≠ 1 / 16 ->
       ∃ avg avg' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
       seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictCrossOffsetPlans (1 / 16)
+        cornerSector (twoGroupStrictCrossOffsetPlans (1 / 16))
       ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictReverseCrossOffsetPlans (1 / 16) t
+        cornerSector (twoGroupStrictReverseCrossOffsetPlans (1 / 16) t)
       ∧ twoGroupGroup 2 ≠ twoGroupGroup 0
       ∧ (∀ i, seqBundle (twoGroupStrictReverseCrossOffsetPlans (1 / 16)
         t i) = seqBundle (twoGroupStrictBasePlans i))
@@ -67562,18 +67562,18 @@ theorem seqReverseCrossOffset_threshold_headline :
         cornerSector (fun i => incPlanOfSeq (avg' i)))
     ∧ (∃ avg avg' : Fin 4 -> SeqPlan Bool Bool Unit Unit,
       seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector twoGroupStrictCrossOffsetPlans (1 / 16)
+        cornerSector (twoGroupStrictCrossOffsetPlans (1 / 16))
       ∧ seqEquilibrium twoGroupStrictJointEconomy twoGroupPrices
-        cornerSector (seqOffsetPlans twoGroupStrictCrossOffsetPlans (1 /
-        16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        cornerSector (seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1 /
+        16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
       ∧ twoGroupGroup 0 = twoGroupGroup 1
-      ∧ (∀ i, seqBundle ((seqOffsetPlans twoGroupStrictCrossOffsetPlans
-        (1 / 16) (seqPairOffsetDelta 0 1 false () (1 / 16))
+      ∧ (∀ i, seqBundle ((seqOffsetPlans (twoGroupStrictCrossOffsetPlans
+        (1 / 16)) (seqPairOffsetDelta 0 1 false () (1 / 16))
         twoGroupPrices) i) = seqBundle (twoGroupStrictBasePlans i))
       ∧ (∀ i, twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
         (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
-        (seqBundle ((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1 /
-        16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        (seqBundle ((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1 /
+        16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         i))) = twoGroupStrictJointEconomy.E.U i (planLeafWithDividends
         (sectorOutMid cornerSector) (sectorOutLeaf cornerSector)
         (seqBundle (twoGroupStrictBasePlans i))))
@@ -67625,17 +67625,17 @@ theorem seqReverseCrossOffset_threshold_headline :
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b false) = -1 / 16
       ∧ (∑ k, twoGroupPrices.r1 false k * ∑ m : {m : Fin 4 //
         twoGroupGroup m = false}, (((seqOffsetPlans
-        twoGroupStrictCrossOffsetPlans (1 / 16) (seqPairOffsetDelta 0 1
+        (twoGroupStrictCrossOffsetPlans (1 / 16)) (seqPairOffsetDelta 0 1
         false () (1 / 16)) twoGroupPrices) m.1).a1 false k -
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 false k)) = 0
       ∧ (∑ m : {m : Fin 4 // twoGroupGroup m = false}, ((seqOffsetPlans
-        twoGroupStrictCrossOffsetPlans (1 / 16) (seqPairOffsetDelta 0 1
+        (twoGroupStrictCrossOffsetPlans (1 / 16)) (seqPairOffsetDelta 0 1
         false () (1 / 16)) twoGroupPrices) m.1).b false) = -1 / 16
       ∧ (¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) = 0) ∧ (∀ d,
         (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup
-        m = false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1
-        / 16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        m = false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1
+        / 16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d
         k)) = 0) ∧ incEquilibrium twoGroupStrictJointEconomy
         twoGroupPrices cornerSector (fun i => incPlanOfSeq (avg i)) ∧
@@ -67644,8 +67644,8 @@ theorem seqReverseCrossOffset_threshold_headline :
         {m : Fin 4 // twoGroupGroup m = false},
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) = 0) ∧ (∃ d,
         (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup
-        m = false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1
-        / 16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        m = false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1
+        / 16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d
         k)) ≠ 0) ∧ incEquilibrium twoGroupStrictJointEconomy
         twoGroupPrices cornerSector (fun i => incPlanOfSeq (avg i)) ∧ ¬
@@ -67654,12 +67654,12 @@ theorem seqReverseCrossOffset_threshold_headline :
         {m : Fin 4 // twoGroupGroup m = false},
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) = (∑ k,
         twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
-        false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1 /
-        16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1 /
+        16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d
         k))) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
         twoGroupGroup m = false}, (((seqOffsetPlans
-        twoGroupStrictCrossOffsetPlans (1 / 16) (seqPairOffsetDelta 0 1
+        (twoGroupStrictCrossOffsetPlans (1 / 16)) (seqPairOffsetDelta 0 1
         false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d k)) ≠ 0) ∧ ¬
         incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
@@ -67670,8 +67670,8 @@ theorem seqReverseCrossOffset_threshold_headline :
         16) m.1).b d) ≠ 0) ∧ (∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m
         = false}, (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) ≠
         (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup
-        m = false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1
-        / 16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        m = false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1
+        / 16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d
         k))) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
         twoGroupPrices cornerSector (fun i => incPlanOfSeq (avg i)) ∧ ¬
@@ -67680,8 +67680,8 @@ theorem seqReverseCrossOffset_threshold_headline :
       ∧ ¬ (¬ ((∀ d, (∑ m : {m : Fin 4 // twoGroupGroup m = false},
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) = 0) ∧ (∀ d,
         (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup
-        m = false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1
-        / 16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        m = false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1
+        / 16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d
         k)) = 0) ∧ incEquilibrium twoGroupStrictJointEconomy
         twoGroupPrices cornerSector (fun i => incPlanOfSeq (avg i)) ∧
@@ -67690,8 +67690,8 @@ theorem seqReverseCrossOffset_threshold_headline :
         {m : Fin 4 // twoGroupGroup m = false},
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) = 0) ∧ (∃ d,
         (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup
-        m = false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1
-        / 16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        m = false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1
+        / 16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d
         k)) ≠ 0) ∧ incEquilibrium twoGroupStrictJointEconomy
         twoGroupPrices cornerSector (fun i => incPlanOfSeq (avg i)) ∧ ¬
@@ -67700,12 +67700,12 @@ theorem seqReverseCrossOffset_threshold_headline :
         {m : Fin 4 // twoGroupGroup m = false},
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) = (∑ k,
         twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup m =
-        false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1 /
-        16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1 /
+        16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d
         k))) ∧ (∃ d, (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 //
         twoGroupGroup m = false}, (((seqOffsetPlans
-        twoGroupStrictCrossOffsetPlans (1 / 16) (seqPairOffsetDelta 0 1
+        (twoGroupStrictCrossOffsetPlans (1 / 16)) (seqPairOffsetDelta 0 1
         false () (1 / 16)) twoGroupPrices) m.1).a1 d k -
         (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d k)) ≠ 0) ∧ ¬
         incEquilibrium twoGroupStrictJointEconomy twoGroupPrices
@@ -67716,8 +67716,8 @@ theorem seqReverseCrossOffset_threshold_headline :
         16) m.1).b d) ≠ 0) ∧ (∃ d, (∑ m : {m : Fin 4 // twoGroupGroup m
         = false}, (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).b d) ≠
         (∑ k, twoGroupPrices.r1 d k * ∑ m : {m : Fin 4 // twoGroupGroup
-        m = false}, (((seqOffsetPlans twoGroupStrictCrossOffsetPlans (1
-        / 16) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
+        m = false}, (((seqOffsetPlans (twoGroupStrictCrossOffsetPlans (1
+        / 16)) (seqPairOffsetDelta 0 1 false () (1 / 16)) twoGroupPrices)
         m.1).a1 d k - (twoGroupStrictCrossOffsetPlans (1 / 16) m.1).a1 d
         k))) ∧ ¬ incEquilibrium twoGroupStrictJointEconomy
         twoGroupPrices cornerSector (fun i => incPlanOfSeq (avg i)) ∧ ¬
