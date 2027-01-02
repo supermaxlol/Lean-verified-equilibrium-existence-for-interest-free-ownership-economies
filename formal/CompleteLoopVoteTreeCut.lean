@@ -193,6 +193,7 @@ unconditional history probability is positive. -/
 def Supported (W : VInf S I κ J) (n : IHist S) : Prop := 0 < W.pr n
 
 /-- Classical decidability is used only to split histories by positive mass. -/
+noncomputable section
 local instance (p : Prop) : Decidable p := Classical.propDecidable p
 
 
@@ -326,10 +327,10 @@ def SupportProb.tree [Fintype S] {W : VInf S I κ J}
     intro n p hp
     cases hpar : ipar n.1 with
     | none =>
-      change none = some p at hp
+      simp only [hpar] at hp
       cases hp
     | some q =>
-      change some (⟨q, h.parent_supported hpar n.2⟩ : SupportHist W) = some p at hp
+      simp only [hpar] at hp
       cases hp
       exact (CompleteLoopTreeInf.itree S).rank_par n.1 q hpar
   rank_root := by
@@ -337,7 +338,7 @@ def SupportProb.tree [Fintype S] {W : VInf S I κ J}
     cases hpar : ipar n.1 with
     | none => exact (CompleteLoopTreeInf.itree S).rank_root n.1 hpar
     | some p =>
-      change some (⟨p, h.parent_supported hpar n.2⟩ : SupportHist W) = none at hn
+      simp only [hpar] at hn
       cases hn
 
 /-- A canonical supported root history. -/
@@ -378,9 +379,8 @@ theorem SupportProb.transition_sum_one [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) (n : SupportHist W) :
     ∑ s, h.transition n s = 1 := by
   classical
-  unfold SupportProb.transition
-  rw [← Finset.sum_div]
-  rw [h.pr_sum n.1]
+  change (∑ s, W.pr (ich n.1 s) / W.pr n.1) = 1
+  rw [Finset.sum_div, h.pr_sum n.1]
   exact div_self (ne_of_gt n.2)
 
 /-- A child has positive conditional probability exactly when it
@@ -426,10 +426,7 @@ theorem SupportProb.parent_child [Fintype S] {W : VInf S I κ J}
     (h : SupportProb W) (n : SupportHist W) (s : S)
     (hs : Supported W (ich n.1 s)) :
     (h.tree).par (h.child n s hs) = some n := by
-  change some (⟨n.1, h.parent_supported (ipar_ich n.1 s) hs⟩ : SupportHist W) = some n
-  congr 1
-  apply Subtype.ext
-  rfl
+  simp [SupportProb.tree, SupportProb.child, ipar_ich]
 
 omit [Fintype I] [DecidableEq I] [Fintype κ] [Fintype J] in
 /-- Closures in a row on the cut tree are those on the infinite tree. -/
@@ -694,11 +691,13 @@ structure VInf.SupportVoteEq (hp : SupportProb W) : Prop
 /-- A global vote equilibrium induces a support-relative vote equilibrium. -/
 theorem VInf.VoteEq.toSupportVoteEq (hp : SupportProb W)
     (h : W.VoteEq c z a) : W.SupportVoteEq c z a hp where
-  toSupportAlloc := h.toSupportAlloc hp
+  toSupportAlloc := VInf.Alloc.toSupportAlloc W c z a hp h.toAlloc
   split_unbeaten := fun n hn τ hτ => h.split_unbeaten n τ hτ
   invest_unbeaten := fun n hn θ hθ => h.invest_unbeaten n θ hθ
 
 end SupportVote
+
+end
 
 /-! ## Each finite vote equilibrium is a finite-date equilibrium of one family -/
 
