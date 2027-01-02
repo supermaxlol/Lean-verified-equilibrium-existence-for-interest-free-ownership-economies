@@ -73734,10 +73734,9 @@ theorem seqRepairShare_mul (group : I -> Bool)
       = seqFalseFinancing group P plans d := by
   unfold seqRepairShare
   by_cases hR : seqStripPriceSum P d = 0
-  · rw [if_pos hR, hR]
-    simp only [zero_mul]
+  · simp only [hR, ↓reduceIte, zero_mul]
     linarith
-  · rw [if_neg hR]
+  · simp only [hR, ↓reduceIte]
     exact div_mul_cancel₀ _ hR
 
 /-- Under the interval condition at a node, the repair
@@ -73752,9 +73751,9 @@ theorem seqRepairShare_mem (group : I -> Bool)
       ∧ seqRepairShare group P plans d ≤ 1 := by
   unfold seqRepairShare
   by_cases hR : seqStripPriceSum P d = 0
-  · rw [if_pos hR]
+  · simp only [hR, ↓reduceIte]
     norm_num
-  · rw [if_neg hR]
+  · simp only [hR, ↓reduceIte]
     have hRpos : 0 < seqStripPriceSum P d :=
       lt_of_le_of_ne (seqStripPriceSum_nonneg P d)
         (Ne.symm hR)
@@ -73884,7 +73883,7 @@ theorem seqSameBundle_repair_construction
         by_cases h0 : i = i0
         · subst h0
           simp [hi01]
-        · by_cases h1 : i = i1 <;> simp [h0, h1]
+        · by_cases h1 : i = i1 <;> simp [h0, h1, hi01, Ne.symm hi01]
       rw [Finset.sum_congr rfl (fun i _ => hsplit i),
         Finset.sum_add_distrib]
       simp
@@ -73932,19 +73931,20 @@ theorem seqSameBundle_repair_construction
           exact Subtype.ext h
         have hm1 : m.1 ≠ i1 := by
           intro h
-          rw [h, hi1] at m
-          exact Bool.noConfusion m.2
+          have hgroup : group i1 = false := h ▸ m.2
+          rw [hi1] at hgroup
+          exact Bool.noConfusion hgroup
         rw [ha1 m.1 d k]
         simp [hm0, hm1]
       · intro h
-        exact absurd (Finset.mem_univ ⟨i0, hi0⟩) h
+        exact absurd (Finset.mem_univ (⟨i0, hi0⟩ : {m // group m = false})) h
     have hstrip : (∑ k, P.r1 d k
           * ∑ m : {m // group m = false},
               (repaired m.1).a1 d k)
         = seqFalseFinancing group P plans d := by
       rw [Finset.sum_congr rfl (fun k _ => by
         rw [haggA1 k])]
-      rw [← Finset.sum_mul]
+      rw [← Finset.sum_mul, mul_comm]
       exact htmul d
     rw [hfinrep, hstrip] at hdecomp
     linarith
@@ -74047,7 +74047,7 @@ theorem seqSameBundle_bond_condition_interval_necessity
               mul_le_mul_of_nonneg_left (hA k).2
                 (P.r1_nonneg d k)
         _ = ∑ k, P.r1 d k := by simp
-    rw [← hdecomp]
+    rw [hdecomp]
     exact ⟨hstrip0, hstrip_le⟩
   exact ⟨hpoint, fun hall d => hpoint d (hall d)⟩
 
@@ -74138,10 +74138,8 @@ theorem seqSameBundle_repair_groupAvg
       ∧ (∀ i d, (avg i).b d = 0)
       ∧ incEquilibrium J P z
           (fun i => incPlanOfSeq (avg i)) := by
-  obtain ⟨hfalse, htrue, hRank, hTheta, hOmegaRoot,
-    hOmegaMid, hOmegaLeaf⟩ := hgroup
-  obtain ⟨i0, hi0⟩ := hfalse
-  obtain ⟨i1, hi1⟩ := htrue
+  obtain ⟨⟨i0, hi0⟩, ⟨i1, hi1⟩, hRank, hTheta,
+    hOmegaRoot, hOmegaMid, hOmegaLeaf⟩ := hgroup
   obtain ⟨-, -, repaired, -, -, -, -, -, -, -, -,
     heqrep, hbundle, hutility, hb0⟩ :=
     seqSameBundle_repair_construction J group i0 i1
@@ -74149,8 +74147,8 @@ theorem seqSameBundle_repair_groupAvg
   obtain ⟨avg, heqavg, hcommon, hbondconst, hagg,
     hclearform, hiff1, hiff2⟩ :=
     seqEquilibrium_groupAvg_bond_condition J group
-      hfalse htrue hRank hTheta hOmegaRoot hOmegaMid
-      hOmegaLeaf P z repaired heqrep
+      ⟨i0, hi0⟩ ⟨i1, hi1⟩ hRank hTheta hOmegaRoot
+      hOmegaMid hOmegaLeaf P z repaired heqrep
   have hallzero : ∀ i d, (avg i).b d = 0 := hiff1.mp hb0
   exact ⟨repaired, avg, heqrep, hbundle, hutility, hb0,
     heqavg, hcommon, hbondconst, hagg, hclearform,
@@ -74321,7 +74319,7 @@ and `1 / 8`, so averaging is essential, and repair
 followed by averaging gives averaged bond holdings
 zero and an incomplete span equilibrium in a genuinely
 heterogeneous two group instance. -/
-theorem twoGroupStrict_sameBundle_repair_witness :
+theorem twoGroupStrict_sameBundle_repair_boundary_witness :
     ∃ repaired avg avgCross :
         Fin 4 -> SeqPlan Bool Bool Unit Unit,
       seqEquilibrium twoGroupStrictJointEconomy
@@ -74676,12 +74674,13 @@ theorem twoGroupUpperBond_NEGATIVE :
       twoGroupUpperBondPlans ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
       ?_ ?_
     · intro i
-      refine ⟨fun g => ?_, fun d g => ?_,
-        fun d e g => ?_, fun k => ?_, fun d k => ?_,
-        fun d k => ?_⟩ <;>
+      fin_cases i <;>
+        refine ⟨fun g => ?_, fun d g => ?_,
+          fun d e g => ?_, fun k => ?_, fun d k => ?_,
+          fun d k => ?_⟩ <;>
         dsimp only [twoGroupUpperBondPlans,
-          twoGroupBondPlans, twoGroupBasePlan] <;>
-        (try split) <;> (try split) <;> norm_num
+          twoGroupBondPlans, twoGroupBasePlan,
+          twoGroupGroup] <;> norm_num
     · intro i
       fin_cases i <;>
         norm_num [seqRootSpend, seqRootResources,
@@ -75049,7 +75048,7 @@ theorem seqSameBundle_repair_boundary_headline :
                   twoGroupPrices cornerSector avg
               ∧ ¬ incEquilibrium twoGroupJointEconomy
                   twoGroupPrices cornerSector
-                  (fun i => incPlanOfSeq (avg i))))
+                  (fun i => incPlanOfSeq (avg i)))
       ∧ jointLeafBoxLarge twoGroupJointEconomy) := by
   refine ⟨fun J group i0 i1 hi0 hi1 P z plans heq
       hinterval =>
@@ -75087,7 +75086,7 @@ theorem seqSameBundle_repair_boundary_headline :
       hnotIncCross, heqrep, -, -, -, -, -, -, -, -,
       hb0rep, hb1rep, heqavg, -, -, -, -, -, -,
       hallzero, hinc, hgroup, -, -, -, hbox⟩ :=
-      twoGroupStrict_sameBundle_repair_witness
+      twoGroupStrict_sameBundle_repair_boundary_witness
     exact ⟨repaired, avg, avgCross, heqCross, hFfalse,
       hFtrue, haggCross, hnotIncCross, heqrep, hb0rep,
       hb1rep, heqavg, hallzero, hinc, hgroup, hbox⟩
@@ -76255,7 +76254,7 @@ end GeneralOwnershipTreeTrade
 #print axioms GeneralOwnershipTreeTrade.jointLeaf_sameBundle_repair_inc_exists
 #print axioms GeneralOwnershipTreeTrade.incZeroBondEconomy_interval
 #print axioms GeneralOwnershipTreeTrade.twoGroupStrictPairCrossPlans
-#print axioms GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_repair_witness
+#print axioms GeneralOwnershipTreeTrade.twoGroupStrict_sameBundle_repair_boundary_witness
 #print axioms GeneralOwnershipTreeTrade.twoGroupUpperBondPlans
 #print axioms GeneralOwnershipTreeTrade.twoGroupUpperBond_NEGATIVE
 #print axioms GeneralOwnershipTreeTrade.seqSameBundle_repair_boundary_headline
