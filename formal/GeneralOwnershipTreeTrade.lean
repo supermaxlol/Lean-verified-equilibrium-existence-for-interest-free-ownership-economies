@@ -77292,8 +77292,8 @@ theorem incBoxedFeasible_mix
           + b * incMidSpend P plan' d := by
       unfold incMidSpend incPlanMix
       simp only [incSum_mix]
-      rw [Finset.sum_add_distrib, Finset.mul_sum,
-        Finset.mul_sum]
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum,
+        ← Finset.mul_sum]
       ring
     have hres : incMidResources J P z i
           (incPlanMix a b plan plan') d
@@ -77428,10 +77428,72 @@ theorem incBoxedCoordSet_compact
               ∧ ∀ d k, 0 ≤ (incPlanOfCoord w).c1 d k} := by
         refine IsClosed.inter ?_ (IsClosed.inter ?_
           (IsClosed.inter ?_ (IsClosed.inter ?_
-            (IsClosed.inter ?_ ?_)))) <;>
-          · exact isClosed_iInter fun x =>
-              isClosed_le continuous_const
-                (continuous_apply _)
+            (IsClosed.inter ?_ ?_))))
+        · have heq : {w : CommodityLeaf G D L K ⊕ (D × K)
+                -> ℝ | ∀ g, 0 ≤ (incPlanOfCoord w).xRoot g}
+              = ⋂ g, {w | 0 ≤ w (Sum.inl (Sum.inl g))} := by
+            ext w
+            simp [incPlanOfCoord]
+          rw [heq]
+          exact isClosed_iInter fun g =>
+            isClosed_le continuous_const (continuous_apply _)
+        · have heq : {w : CommodityLeaf G D L K ⊕ (D × K)
+                -> ℝ | ∀ d g,
+                  0 ≤ (incPlanOfCoord w).xMid d g}
+              = ⋂ d, ⋂ g, {w | 0 ≤ w
+                  (Sum.inl (Sum.inr (Sum.inl (d, g))))} := by
+            ext w
+            simp [incPlanOfCoord]
+          rw [heq]
+          exact isClosed_iInter fun d =>
+            isClosed_iInter fun g =>
+              isClosed_le continuous_const (continuous_apply _)
+        · have heq : {w : CommodityLeaf G D L K ⊕ (D × K)
+                -> ℝ | ∀ d e g,
+                  0 ≤ (incPlanOfCoord w).xLeaf d e g}
+              = ⋂ d, ⋂ e, ⋂ g, {w | 0 ≤ w (Sum.inl
+                  (Sum.inr (Sum.inr
+                    (Sum.inl ((d, e), g)))))} := by
+            ext w
+            simp [incPlanOfCoord]
+          rw [heq]
+          exact isClosed_iInter fun d =>
+            isClosed_iInter fun e =>
+              isClosed_iInter fun g =>
+                isClosed_le continuous_const
+                  (continuous_apply _)
+        · have heq : {w : CommodityLeaf G D L K ⊕ (D × K)
+                -> ℝ | ∀ k, 0 ≤ (incPlanOfCoord w).a0 k}
+              = ⋂ k, {w | 0 ≤ w (Sum.inl (Sum.inr
+                  (Sum.inr (Sum.inr (Sum.inl k)))))} := by
+            ext w
+            simp [incPlanOfCoord]
+          rw [heq]
+          exact isClosed_iInter fun k =>
+            isClosed_le continuous_const (continuous_apply _)
+        · have heq : {w : CommodityLeaf G D L K ⊕ (D × K)
+                -> ℝ | ∀ d k,
+                  0 ≤ (incPlanOfCoord w).a1 d k}
+              = ⋂ d, ⋂ k,
+                  {w | 0 ≤ w (Sum.inr (d, k))} := by
+            ext w
+            simp [incPlanOfCoord]
+          rw [heq]
+          exact isClosed_iInter fun d =>
+            isClosed_iInter fun k =>
+              isClosed_le continuous_const (continuous_apply _)
+        · have heq : {w : CommodityLeaf G D L K ⊕ (D × K)
+                -> ℝ | ∀ d k,
+                  0 ≤ (incPlanOfCoord w).c1 d k}
+              = ⋂ d, ⋂ k, {w | 0 ≤ w (Sum.inl (Sum.inr
+                  (Sum.inr (Sum.inr
+                    (Sum.inr (d, k))))))} := by
+            ext w
+            simp [incPlanOfCoord]
+          rw [heq]
+          exact isClosed_iInter fun d =>
+            isClosed_iInter fun k =>
+              isClosed_le continuous_const (continuous_apply _)
       have hset : {w : CommodityLeaf G D L K ⊕ (D × K)
             -> ℝ | incFeasible J P z i (incPlanOfCoord w)}
           = {w | (∀ g, 0 ≤ (incPlanOfCoord w).xRoot g)
