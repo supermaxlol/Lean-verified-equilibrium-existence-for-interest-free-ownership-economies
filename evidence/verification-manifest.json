@@ -17,7 +17,7 @@
     "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
   },
   "module_count": 2124,
-  "audited_endpoints": 23839,
+  "audited_endpoints": 23852,
   "counts_are_not_distinct_discovery_counts": true,
   "modules": {
     "AutomaticFloorChoice": {
@@ -43346,7 +43346,20 @@
         "CompleteLoopVoteTreeCut.owner_no_last_date_witness",
         "CompleteLoopVoteTreeCut.VInf.keep_cut",
         "CompleteLoopVoteTreeCut.VInf.Plain.out",
-        "CompleteLoopVoteTreeCut.VInf.Plain.y"
+        "CompleteLoopVoteTreeCut.VInf.Plain.y",
+        "CompleteLoopVoteTreeCut.SupportProb.child_le_parent",
+        "CompleteLoopVoteTreeCut.SupportProb.child_supported_parent",
+        "CompleteLoopVoteTreeCut.SupportProb.root_supported",
+        "CompleteLoopVoteTreeCut.SupportProb.parent_supported",
+        "CompleteLoopVoteTreeCut.SupportProb.tree",
+        "CompleteLoopVoteTreeCut.SupportProb.tree_rank",
+        "CompleteLoopVoteTreeCut.SupportProb.child",
+        "CompleteLoopVoteTreeCut.SupportProb.parent_child",
+        "CompleteLoopVoteTreeCut.SupportProb.supported_children_sum",
+        "CompleteLoopVoteTreeCut.SupportProb.transition",
+        "CompleteLoopVoteTreeCut.SupportProb.transition_nonneg",
+        "CompleteLoopVoteTreeCut.SupportProb.transition_sum_one",
+        "CompleteLoopVoteTreeCut.SupportProb.transition_pos_iff"
       ],
       "lint_warnings": 0
     },
