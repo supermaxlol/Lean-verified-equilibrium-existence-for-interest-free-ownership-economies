@@ -1490,4 +1490,8 @@ Quot.sound]
 'GeneralOwnershipTreeTrade.twoGroupStrict_reverseCrossOffset_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GeneralOwnershipTreeTrade.twoGroupStrict_reverseCrossOffset_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GeneralOwnershipTreeTrade.seqReverseCrossOffset_threshold_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroupStrict_reverseCrossOffset_maximal_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroupStrict_reverseCrossOffset_maximal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.twoGroupStrict_reverseCrossOffset_maximal_NEGATIVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralOwnershipTreeTrade.seqReverseCrossOffset_maximal_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (9063 jobs).
